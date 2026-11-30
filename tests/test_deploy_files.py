@@ -1,9 +1,13 @@
 """The deploy files keep the platform's rules (vps-infra docs/platform.md) and the plan's limits."""
 
+import base64
+import hashlib
 import importlib.util
 import re
 import tomllib
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 DEPLOY = ROOT / "deploy"
@@ -26,12 +30,32 @@ def csp() -> dict[str, list[str]]:
     return policy
 
 
-def status_page_script_sources() -> list[str]:
+def csp_hashes():
+    """scripts/csp_hashes.py, loaded by path (scripts/ is not a package)."""
     spec = importlib.util.spec_from_file_location("csp_hashes", ROOT / "scripts" / "csp_hashes.py")
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.script_sources()
+    return module
+
+
+def status_page_script_sources() -> list[str]:
+    return csp_hashes().script_sources()
+
+
+def test_csp_hashes_takes_inline_scripts_only(tmp_path: Path):
+    """`data-src` is not `src`: such a script is inline and needs its hash; only `src=` scripts are skipped."""
+    (tmp_path / "a.html").write_text(
+        '<script data-src="x">one()</script><script src="/a.js"></script><script SRC = "/b.js"></script>'
+        '<script type="module">two()</script>',
+        encoding="utf-8",
+    )
+    module = csp_hashes()
+    found = module.script_sources(tmp_path)
+    assert len(found) == 2
+    assert found == sorted(
+        f"'sha256-{base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()}'" for body in ("one()", "two()")
+    )
 
 
 def test_compose_app_service():
@@ -85,6 +109,7 @@ def test_csp():
     assert policy["connect-src"] == [
         "'self'",
         "https://*.google-analytics.com",
+        "https://*.analytics.google.com",
         "https://www.googletagmanager.com",
         "https://o4512520735293440.ingest.de.sentry.io",
     ]
@@ -147,12 +172,17 @@ def test_deploy_and_rollback_workflows():
     assert "action: rollback" in rollback
     assert "url: https://homebrew.voronin.app" in rollback
     assert "group: deploy-homebrew" in rollback
+    # Only the secret deploy-app.yml@v1 declares (on.workflow_call.secrets), not every repository secret.
+    secrets = "    secrets:\n      GIT_CRYPT_KEY: ${{ secrets.GIT_CRYPT_KEY }}\n"
+    for workflow in (deploy, rollback):
+        assert re.sub(r" *#[^\n]*", "", workflow).count(secrets) == 1
+        assert "inherit" not in workflow
 
 
 def test_prod_env_has_the_settings():
     raw = (DEPLOY / "secrets" / "prod.env").read_bytes()
     if raw.startswith(b"\x00GITCRYPT"):
-        return  # encrypted checkout (no key): CI checks the encryption itself
+        pytest.skip("prod.env is encrypted (no git-crypt key)")
     names = {line.split("=", 1)[0] for line in raw.decode().splitlines() if "=" in line and not line.startswith("#")}
     assert {
         "HOMEBREW_ID_CLIENT_ID",
@@ -162,5 +192,4 @@ def test_prod_env_has_the_settings():
         "HOMEBREW_GA_ID",
         "HOMEBREW_SENTRY_DSN",
         "HOMEBREW_SENTRY_WEB_DSN",
-    } <= names
-    assert "HOMEBREW_DATABASE_URL" not in names  # database.env (vps-infra), the app role
+    } == names  # exactly these: HOMEBREW_DATABASE_URL is database.env's (vps-infra), the app role

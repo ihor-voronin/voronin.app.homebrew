@@ -16,8 +16,9 @@ import sys
 from pathlib import Path
 
 PAGES = Path(__file__).resolve().parents[1] / "src" / "homebrew" / "web" / "status_pages"
-#: An inline script: a <script> without `src` whose body the browser runs (JSON data blocks never appear here).
-INLINE_SCRIPT = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE)
+#: An inline script: a <script> without a `src` attribute (`data-src` is not one) whose body the browser runs
+#: (JSON data blocks never appear here).
+INLINE_SCRIPT = re.compile(r"<script(?![^>]*\ssrc\s*=)[^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE)
 
 
 def script_sources(pages: Path = PAGES) -> list[str]:

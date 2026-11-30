@@ -32,12 +32,15 @@ homebrew.voronin.app {
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
 		Referrer-Policy "strict-origin-when-cross-origin"
-		Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-Sh4OAutTp3+/+Wxg0X4UjU65se81PxHLX+C9TyKMpek='; connect-src 'self' https://*.google-analytics.com https://www.googletagmanager.com https://o4512520735293440.ingest.de.sentry.io; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://id.voronin.app"
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-Sh4OAutTp3+/+Wxg0X4UjU65se81PxHLX+C9TyKMpek='; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://o4512520735293440.ingest.de.sentry.io; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://id.voronin.app"
 		-Server
 	}
 
 	# Branded 502/503/504 and «Майстерня оновлюється» during a deploy (vps-infra edge, brand pages/homebrew).
 	# Only proxy errors get them; the app's own 4xx/500 pass through. vps-infra docs/platform.md § 3.
+	# Those pages come from vps-infra's `handle_errors` and today go out without this site's headers (no CSP,
+	# HSTS, nosniff: the deferred `header` block above does not reach them). If vps-infra ever adds the headers
+	# inside `(status)`, the edge pages' inline script hash must be in script-src too.
 	import status homebrew
 
 	reverse_proxy homebrew-app:8000

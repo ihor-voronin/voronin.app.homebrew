@@ -41,4 +41,5 @@ jobs:
       target: runtime
       git-sha: true # --build-arg GIT_SHA=<the deployed commit> → HOMEBREW_RELEASE (Dockerfile)
       url: https://homebrew.voronin.app
-    secrets: inherit # GIT_CRYPT_KEY
+    secrets: # only what deploy-app.yml@v1 declares (on.workflow_call.secrets)
+      GIT_CRYPT_KEY: ${{ secrets.GIT_CRYPT_KEY }}

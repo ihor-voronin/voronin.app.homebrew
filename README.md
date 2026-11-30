@@ -103,8 +103,9 @@ PNG cards (cgroup `memory.peak`, page cache included: 87 MiB).
 2. **vps-infra.** `projects/homebrew.toml` (slug `homebrew`, domain `homebrew.voronin.app`, `database = true`,
    the deploy key's public half), then
    `python scripts/new_project_secrets.py homebrew --app-repo ../voronin.app.homebrew --url-env HOMEBREW_DATABASE_URL`
-   (writes `deploy/secrets/database.env` and `migrate.env` here: commit them). Merge, `terraform apply`
-   (DNS `homebrew`), then the platform deploy (database, roles, the edge status pages).
+   (writes `deploy/secrets/database.env` and `migrate.env` here: commit them). vps-infra confirms the 192 MB
+   memory budget (measured: idle ~62–68 MiB, peak ~76 MiB). Merge, `terraform apply` (DNS `homebrew`), then the
+   platform deploy (database, roles, the edge status pages).
 3. **Deploy.** Set the repository variable `DEPLOY_ENABLED` to `true` (Settings → Secrets and variables → Actions →
    Variables); until then deploy.yml does nothing. Then press Deploy or push to main.
 4. **id.voronin.app.** Once DNS answers, the client `homebrew-web` gets its back-channel logout URL
