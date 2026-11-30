@@ -1,0 +1,1227 @@
+[
+  {
+    "key": "deepm_abhorrent-apparition",
+    "document": {
+      "name": "Deep Magic for 5th Edition",
+      "key": "deepm",
+      "type": "SOURCE",
+      "display_name": "Deep Magic for 5th Edition",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/deep-magic-for-5th-edition-hardcover/"
+    },
+    "casting_options": [
+      {
+        "type": "default",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_5",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_6",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_7",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_8",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_9",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      }
+    ],
+    "school": {
+      "name": "Illusion",
+      "key": "illusion"
+    },
+    "classes": [
+      {
+        "name": "Bard",
+        "key": "srd_bard"
+      },
+      {
+        "name": "Sorcerer",
+        "key": "srd_sorcerer"
+      },
+      {
+        "name": "Wizard",
+        "key": "srd_wizard"
+      }
+    ],
+    "range_unit": "feet",
+    "shape_size_unit": "feet",
+    "name": "Abhorrent Apparition",
+    "desc": "You imbue a terrifying visage onto a gourd and toss it ahead of you to a spot of your choosing within range. Each creature within 15 feet of that spot takes 6d8 psychic damage and becomes frightened of you for 1 minute; a successful Wisdom saving throw halves the damage and negates the fright. A creature frightened in this way repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.\n",
+    "level": 4,
+    "higher_level": "If you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot level above 4th.",
+    "target_type": "creature",
+    "range_text": "60 feet",
+    "range": 60,
+    "ritual": false,
+    "casting_time": "action",
+    "reaction_condition": null,
+    "verbal": false,
+    "somatic": false,
+    "material": true,
+    "material_specified": "a gourd with a face carved on it",
+    "material_cost": null,
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "wisdom",
+    "attack_roll": false,
+    "damage_roll": "6d8",
+    "damage_types": [
+      "psychic"
+    ],
+    "duration": "instantaneous",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": false,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "a5e-ag_arcane-riposte",
+    "document": {
+      "name": "Adventurer's Guide",
+      "key": "a5e-ag",
+      "type": "SOURCE",
+      "display_name": "Adventurer's Guide",
+      "publisher": {
+        "name": "EN Publishing",
+        "key": "en-publishing"
+      },
+      "gamesystem": {
+        "name": "Advanced 5th Edition",
+        "key": "a5e"
+      },
+      "permalink": "https://a5esrd.com/a5esrd"
+    },
+    "casting_options": [
+      {
+        "type": "default",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      }
+    ],
+    "school": {
+      "name": "Evocation",
+      "key": "evocation"
+    },
+    "classes": [],
+    "range_unit": "feet",
+    "shape_size_unit": "feet",
+    "name": "Arcane Riposte",
+    "desc": "You respond to an incoming attack with a magically-infused attack of your own. Make a melee spell attack against the creature that attacked you. If you hit, the creature takes 3d6 acid, cold, fire, lightning, poison, or thunder damage.",
+    "level": 1,
+    "higher_level": "The spell deals an extra 1d6 damage for each slot level above 1st. When using a 4th-level spell slot, you may choose to deal psychic, radiant, or necrotic damage. When using a 6th-level spell slot, you may choose to deal force damage.",
+    "target_type": "creature",
+    "range_text": "Self",
+    "range": 0,
+    "ritual": false,
+    "casting_time": "reaction",
+    "reaction_condition": "which you take when a creature makes a melee attack against you",
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_specified": "",
+    "material_cost": null,
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "",
+    "attack_roll": true,
+    "damage_roll": "3d6",
+    "damage_types": [
+      "acid",
+      "cold",
+      "fire",
+      "lightning",
+      "poison",
+      "thunder"
+    ],
+    "duration": "instantaneous",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": false,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "deepm_avronins-astral-assembly",
+    "document": {
+      "name": "Deep Magic for 5th Edition",
+      "key": "deepm",
+      "type": "SOURCE",
+      "display_name": "Deep Magic for 5th Edition",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/deep-magic-for-5th-edition-hardcover/"
+    },
+    "casting_options": [
+      {
+        "type": "default",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "ritual",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      }
+    ],
+    "school": {
+      "name": "Necromancy",
+      "key": "necromancy"
+    },
+    "classes": [
+      {
+        "name": "Warlock",
+        "key": "srd_warlock"
+      },
+      {
+        "name": "Wizard",
+        "key": "srd_wizard"
+      }
+    ],
+    "range_unit": "miles",
+    "shape_size_unit": "feet",
+    "name": "Avronin’s Astral Assembly",
+    "desc": "You alert a number of creatures that you are familiar with, up to your spellcasting ability modifier (minimum of 1), of your intent to communicate with them through spiritual projection. The invitation can extend any distance and even cross to other planes of existence. Once notified, the creatures can choose to accept this communication at any time during the duration of the spell.\n\nWhen a creature accepts, its spirit is projected into one of the gems used in casting the spell. The material body it leaves behind falls unconscious and doesn't need food or air. The creature's consciousness is present in the room with you, and its normal form appears as an astral projection within 5 feet of the gem its spirit occupies. You can see and hear all the creatures who have joined in the assembly, and they can see and hear you and each other as if they were present (which they are, astrally). They can't interact with anything physically.\n\nA creature can end the spell's effect on itself voluntarily at any time, as can you. When the effect ends or the duration expires, a creature's spirit returns to its body and it regains consciousness. A creature that withdraws voluntarily from the assembly can't rejoin it even if the spell is still active. If a gem is broken while occupied by a creature's astral self, the spirit in the gem returns to its body and the creature suffers two levels of exhaustion.",
+    "level": 6,
+    "higher_level": "",
+    "target_type": "creature",
+    "range_text": "Unlimited",
+    "range": 999999,
+    "ritual": true,
+    "casting_time": "10minutes",
+    "reaction_condition": null,
+    "verbal": true,
+    "somatic": false,
+    "material": true,
+    "material_specified": "a spool of fine copper wire and a gem worth at least 100 gp for each target",
+    "material_cost": "100.00",
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "",
+    "attack_roll": false,
+    "damage_roll": "",
+    "damage_types": [],
+    "duration": "1 hour",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": true,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "a5e-ag_haste",
+    "document": {
+      "name": "Adventurer's Guide",
+      "key": "a5e-ag",
+      "type": "SOURCE",
+      "display_name": "Adventurer's Guide",
+      "publisher": {
+        "name": "EN Publishing",
+        "key": "en-publishing"
+      },
+      "gamesystem": {
+        "name": "Advanced 5th Edition",
+        "key": "a5e"
+      },
+      "permalink": "https://a5esrd.com/a5esrd"
+    },
+    "casting_options": [
+      {
+        "type": "default",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_4",
+        "damage_roll": null,
+        "target_count": 2,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_5",
+        "damage_roll": null,
+        "target_count": 3,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_6",
+        "damage_roll": null,
+        "target_count": 4,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_7",
+        "damage_roll": null,
+        "target_count": 5,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_8",
+        "damage_roll": null,
+        "target_count": 6,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_9",
+        "damage_roll": null,
+        "target_count": 7,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      }
+    ],
+    "school": {
+      "name": "Transformation",
+      "key": "transformation"
+    },
+    "classes": [],
+    "range_unit": "feet",
+    "shape_size_unit": "feet",
+    "name": "Haste",
+    "desc": "Until the spell ends, the target's Speed is doubled, it gains a +2 bonus to AC, it has advantage on Dexterity saving throws, and it gains one additional action on each of its turns. This action can be used to make a single weapon attack, or to take the Dash, Disengage, Hide, or Use an Object action.\n\nWhen the spell ends, the target is tired and cannot move or take actions until after its next turn.",
+    "level": 3,
+    "higher_level": "Target one additional creature for each slot level above 3rd. All targets of this spell must be within 30 feet of each other.",
+    "target_type": "object",
+    "range_text": "30 feet",
+    "range": 30,
+    "ritual": false,
+    "casting_time": "action",
+    "reaction_condition": null,
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_specified": "",
+    "material_cost": null,
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "dexterity",
+    "attack_roll": false,
+    "damage_roll": "",
+    "damage_types": [],
+    "duration": "1 minute",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": true,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "a5e-ag_fireball",
+    "document": {
+      "name": "Adventurer's Guide",
+      "key": "a5e-ag",
+      "type": "SOURCE",
+      "display_name": "Adventurer's Guide",
+      "publisher": {
+        "name": "EN Publishing",
+        "key": "en-publishing"
+      },
+      "gamesystem": {
+        "name": "Advanced 5th Edition",
+        "key": "a5e"
+      },
+      "permalink": "https://a5esrd.com/a5esrd"
+    },
+    "casting_options": [
+      {
+        "type": "default",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_4",
+        "damage_roll": "7d6",
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_5",
+        "damage_roll": "8d6",
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_6",
+        "damage_roll": "9d6",
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_7",
+        "damage_roll": "10d6",
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_8",
+        "damage_roll": "11d6",
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_9",
+        "damage_roll": "12d6",
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      }
+    ],
+    "school": {
+      "name": "Evocation",
+      "key": "evocation"
+    },
+    "classes": [],
+    "range_unit": "feet",
+    "shape_size_unit": "feet",
+    "name": "Fireball",
+    "desc": "A fiery mote streaks to a point within range and explodes in a burst of flame. The fire spreads around corners and ignites unattended flammable objects. Each creature in the area takes 6d6 fire damage.",
+    "level": 3,
+    "higher_level": "The damage increases by 1d6 for each slot level above 3rd.",
+    "target_type": "point",
+    "range_text": "120 feet",
+    "range": 120,
+    "ritual": false,
+    "casting_time": "action",
+    "reaction_condition": null,
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_specified": "",
+    "material_cost": null,
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "",
+    "attack_roll": false,
+    "damage_roll": "6d6",
+    "damage_types": [
+      "fire"
+    ],
+    "duration": "instantaneous",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": false,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "deepm_benediction",
+    "document": {
+      "name": "Deep Magic for 5th Edition",
+      "key": "deepm",
+      "type": "SOURCE",
+      "display_name": "Deep Magic for 5th Edition",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/deep-magic-for-5th-edition-hardcover/"
+    },
+    "casting_options": [
+      {
+        "type": "default",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      }
+    ],
+    "school": {
+      "name": "Abjuration",
+      "key": "abjuration"
+    },
+    "classes": [
+      {
+        "name": "Cleric",
+        "key": "srd_cleric"
+      },
+      {
+        "name": "Warlock",
+        "key": "srd_warlock"
+      },
+      {
+        "name": "Wizard",
+        "key": "srd_wizard"
+      }
+    ],
+    "range_unit": "feet",
+    "shape_size_unit": "feet",
+    "name": "Benediction",
+    "desc": "You call down a blessing in the name of an angel of protection. A creature you can see within range shimmers with a faint white light. The next time the creature takes damage, it rolls a d4 and reduces the damage by the result. The spell then ends.",
+    "level": 0,
+    "higher_level": "",
+    "target_type": "creature",
+    "range_text": "60 feet",
+    "range": 60,
+    "ritual": false,
+    "casting_time": "action",
+    "reaction_condition": null,
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_specified": "",
+    "material_cost": null,
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "",
+    "attack_roll": false,
+    "damage_roll": "",
+    "damage_types": [],
+    "duration": "1 minute",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": true,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "spells-that-dont-suck_benediction",
+    "document": {
+      "name": "Spells That Don't Suck",
+      "key": "spells-that-dont-suck",
+      "type": "SOURCE",
+      "display_name": "Spells That Don't Suck",
+      "publisher": {
+        "name": "Somanyrobots",
+        "key": "somanyrobots"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://www.somanyrobots.com/s/Spells-That-Dont-Suck-compressed.pdf"
+    },
+    "casting_options": [],
+    "school": {
+      "name": "Divination",
+      "key": "divination"
+    },
+    "classes": [
+      {
+        "name": "Cleric",
+        "key": "srd_cleric"
+      },
+      {
+        "name": "Druid",
+        "key": "srd_druid"
+      }
+    ],
+    "range_unit": "ft",
+    "shape_size_unit": "feet",
+    "name": "Benediction",
+    "desc": "Magic enhances your words as you advise one creature that can see and understand you within range. Once before the spell ends, the target can roll a 1d4 and add the number rolled to one ability check of its choice. It can roll the die before or after making the ability check. The spell then ends.\n\nA creature with 4 Intelligence or higher that perceives your spellcasting is aware of its magical influence and responds accordingly.\n\n> _Stacking bonus-die buffs can easily break skill checks. The following house rule is strongly recommended:_ Only one bonus-die effect (the largest) can be applied to any given d20 roll.",
+    "level": 0,
+    "higher_level": "",
+    "target_type": "creature",
+    "range_text": "30 ft",
+    "range": 30,
+    "ritual": false,
+    "casting_time": "1minute",
+    "reaction_condition": null,
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_specified": "",
+    "material_cost": null,
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "",
+    "attack_roll": false,
+    "damage_roll": "",
+    "damage_types": [],
+    "duration": "1 minute",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": true,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "spells-that-dont-suck_adaptation",
+    "document": {
+      "name": "Spells That Don't Suck",
+      "key": "spells-that-dont-suck",
+      "type": "SOURCE",
+      "display_name": "Spells That Don't Suck",
+      "publisher": {
+        "name": "Somanyrobots",
+        "key": "somanyrobots"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://www.somanyrobots.com/s/Spells-That-Dont-Suck-compressed.pdf"
+    },
+    "casting_options": [
+      {
+        "type": "default",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_4",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": "Natural weapon bonus increases to +2. Target can select 1 additional option."
+      },
+      {
+        "type": "slot_level_5",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": "Natural weapon bonus increases to +2. Target can select 1 additional option."
+      },
+      {
+        "type": "slot_level_6",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": "Natural weapon bonus increases to +3. Target can select 2 additional options."
+      },
+      {
+        "type": "slot_level_7",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": "Natural weapon bonus increases to +3. Target can select 2 additional options."
+      },
+      {
+        "type": "slot_level_8",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": "Natural weapon bonus increases to +3. Target can select 3 additional options."
+      },
+      {
+        "type": "slot_level_9",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": "Natural weapon bonus increases to +3. Target can select 3 additional options."
+      }
+    ],
+    "school": {
+      "name": "Transmutation",
+      "key": "transmutation"
+    },
+    "classes": [
+      {
+        "name": "Sorcerer",
+        "key": "srd_sorcerer"
+      },
+      {
+        "name": "Wizard",
+        "key": "srd_wizard"
+      }
+    ],
+    "range_unit": "feet",
+    "shape_size_unit": "feet",
+    "name": "Adaptation",
+    "desc": "You touch a creature, modifying it for a specific environment. The target chooses one of the following options for the duration. It can end one option as an action to gain the benefits of a different one. The spell ends if you cast it again or dismiss it as an action.\n\n -  The creature grows gills and webbing between its digits. It can breathe underwater and gains a swimming speed equal to its walking speed.\n\n -  The creature grows a membrane between its limbs. When the creature falls, it can use its reaction to subtract up to 100 feet from the fall when calculating falling damage and can glide horizontally a number of feet equal to its walking speed.\n\n -  The creature grows a prehensile tail. The tail has a 5-foot reach and can lift a number of pounds equal to five times the creature’s Strength score. It can grasp, lift, drop, hold, push, or pull an object or a creature, open or close a door or a container, grapple someone, or make an unarmed strike.\n\n -  The creature’s appearance changes. For the duration, it can use an action to change its height, weight, facial features, voice, hair length and coloration, and distinguishing characteristics. It cannot change its size or number of limbs.\n\n -  The creature grows a natural weapon. Unarmed strikes with the weapon deal 1d6 bludgeoning, piercing, or slashing damage as appropriate. The natural weapon is magical and has a +1 bonus to its attack and damage rolls.",
+    "level": 2,
+    "higher_level": "When you cast this spell using a spell slot of 4th level or higher, the natural weapon’s bonus increases to +2. When you use a spell slot of 6th level or higher, the natural weapon’s bonus increases to +3. Additionally, the target can select one additional option for every two slot levels above 2nd.",
+    "target_type": "creature",
+    "range_text": "Touch",
+    "range": 0,
+    "ritual": false,
+    "casting_time": "action",
+    "reaction_condition": null,
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_specified": "",
+    "material_cost": null,
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "",
+    "attack_roll": true,
+    "damage_roll": "",
+    "damage_types": [],
+    "duration": "1 hour",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": false,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "spells-that-dont-suck_mind-link",
+    "document": {
+      "name": "Spells That Don't Suck",
+      "key": "spells-that-dont-suck",
+      "type": "SOURCE",
+      "display_name": "Spells That Don't Suck",
+      "publisher": {
+        "name": "Somanyrobots",
+        "key": "somanyrobots"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://www.somanyrobots.com/s/Spells-That-Dont-Suck-compressed.pdf"
+    },
+    "casting_options": [],
+    "school": {
+      "name": "Enchantment",
+      "key": "enchantment"
+    },
+    "classes": [
+      {
+        "name": "Wizard",
+        "key": "srd_wizard"
+      }
+    ],
+    "range_unit": "any",
+    "shape_size_unit": "feet",
+    "name": "Mind Link",
+    "desc": "You form a mental connection with another creature. The target must make a Wisdom saving throw modified by its location and your familiarity. The target is aware of the contact and can choose to fail its saving throw.\n\n| Circumstances | Save Modifier |\n| --- | --- |\n| On a different plane | +10 |\n| Secondhand (you know of the target) | +5 |\n| Firsthand (you have met the target) | 0 |\n| Familiar (you know the target well) | -5 |\n| Within sight or hearing | -5 |\n\nOn a failure, you and the target can communicate via the link, and the target recognizes you as a creature it is communicating with. Additionally, you can cast any divination or illusion spell of 4th level or lower that targets a creature on the creature you have linked to, regardless of the spell’s range requirement, such as detect thoughts or major image, but the spell only affects that creature. Finally, you can use your action to use its senses instead of your own until the start of your next turn.\n\nIf you cast a spell in this manner, the target may repeat its saving throw against this spell at the end of each of its turns.",
+    "level": 8,
+    "higher_level": "",
+    "target_type": "creature",
+    "range_text": " anys",
+    "range": null,
+    "ritual": false,
+    "casting_time": "action",
+    "reaction_condition": null,
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_specified": "a piece of sea coral and a spiderweb",
+    "material_cost": "0.00",
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "wisdom",
+    "attack_roll": false,
+    "damage_roll": "",
+    "damage_types": [],
+    "duration": "24 hours",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": false,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "kp_ambush",
+    "document": {
+      "name": "Kobold Press Compilation",
+      "key": "kp",
+      "type": "SOURCE",
+      "display_name": "Kobold Press Compilation",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/"
+    },
+    "casting_options": [
+      {
+        "type": "default",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_2",
+        "damage_roll": null,
+        "target_count": 2,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_3",
+        "damage_roll": null,
+        "target_count": 3,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_4",
+        "damage_roll": null,
+        "target_count": 4,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_5",
+        "damage_roll": null,
+        "target_count": 5,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_6",
+        "damage_roll": null,
+        "target_count": 6,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_7",
+        "damage_roll": null,
+        "target_count": 7,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_8",
+        "damage_roll": null,
+        "target_count": 8,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      },
+      {
+        "type": "slot_level_9",
+        "damage_roll": null,
+        "target_count": 9,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      }
+    ],
+    "school": {
+      "name": "Illusion",
+      "key": "illusion"
+    },
+    "classes": [],
+    "range_unit": "feet",
+    "shape_size_unit": "feet",
+    "name": "Ambush",
+    "desc": "The forest floor swirls and shifts around you to welcome you into its embrace. While in a forest, you have advantage on Dexterity (Stealth) checks to Hide. While hidden in a forest, you have advantage on your next Initiative check. The spell ends if you attack or cast a spell.",
+    "level": 1,
+    "higher_level": "When you cast this spell using a spell slot of 2nd level or higher, you can affect one additional creature for each slot level above 1st. The spell ends if you or any target of this spell attacks or casts a spell.",
+    "target_type": "creature",
+    "range_text": "Self",
+    "range": 0,
+    "ritual": false,
+    "casting_time": "action",
+    "reaction_condition": null,
+    "verbal": false,
+    "somatic": true,
+    "material": true,
+    "material_specified": "",
+    "material_cost": null,
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "",
+    "attack_roll": false,
+    "damage_roll": "",
+    "damage_types": [],
+    "duration": "1 hour",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": true,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "deepm_blood-armor",
+    "document": {
+      "name": "Deep Magic for 5th Edition",
+      "key": "deepm",
+      "type": "SOURCE",
+      "display_name": "Deep Magic for 5th Edition",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/deep-magic-for-5th-edition-hardcover/"
+    },
+    "casting_options": [
+      {
+        "type": "default",
+        "damage_roll": null,
+        "target_count": null,
+        "duration": null,
+        "range": null,
+        "concentration": null,
+        "shape_size": null,
+        "desc": null
+      }
+    ],
+    "school": {
+      "name": "Necromancy",
+      "key": "necromancy"
+    },
+    "classes": [
+      {
+        "name": "Sorcerer",
+        "key": "srd_sorcerer"
+      },
+      {
+        "name": "Warlock",
+        "key": "srd_warlock"
+      },
+      {
+        "name": "Wizard",
+        "key": "srd_wizard"
+      }
+    ],
+    "range_unit": "feet",
+    "shape_size_unit": "feet",
+    "name": "Blood Armor",
+    "desc": "When you strike a foe with a melee weapon attack, you can immediately cast **blood armor** as a bonus action. The foe you struck must contain blood; if the target doesn’t bleed, the spell ends without effect. The blood flowing from your foe magically increases in volume and forms a suit of armor around you, granting you an Armor Class of 18 + your Dexterity modifier for the spell’s duration. This armor has no Strength requirement, doesn’t hinder spellcasting, and doesn’t incur disadvantage on Dexterity (Stealth) checks.\n\nIf the creature you struck was a celestial, **blood armor** also grants you advantage on Charisma saving throws for the duration of the spell.",
+    "level": 3,
+    "higher_level": "",
+    "target_type": "creature",
+    "range_text": "Self",
+    "range": 0,
+    "ritual": false,
+    "casting_time": "bonus-action",
+    "reaction_condition": null,
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_specified": "you must have just struck a foe with a melee weapon",
+    "material_cost": null,
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "dexterity",
+    "attack_roll": false,
+    "damage_roll": "",
+    "damage_types": [],
+    "duration": "1 hour",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": false,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "spells-that-dont-suck_alter-weather",
+    "document": {
+      "name": "Spells That Don't Suck",
+      "key": "spells-that-dont-suck",
+      "type": "SOURCE",
+      "display_name": "Spells That Don't Suck",
+      "publisher": {
+        "name": "Somanyrobots",
+        "key": "somanyrobots"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://www.somanyrobots.com/s/Spells-That-Dont-Suck-compressed.pdf"
+    },
+    "casting_options": [],
+    "school": {
+      "name": "Transmutation",
+      "key": "transmutation"
+    },
+    "classes": [
+      {
+        "name": "Cleric",
+        "key": "srd_cleric"
+      },
+      {
+        "name": "Druid",
+        "key": "srd_druid"
+      },
+      {
+        "name": "Wizard",
+        "key": "srd_wizard"
+      }
+    ],
+    "range_unit": "feet",
+    "shape_size_unit": "feet",
+    "name": "Alter Weather",
+    "desc": "You seize the air currents above you, taking control of the local weather. You must have clear sight of the sky to cast this spell, and the spell ends early if you end your turn unable to see it.\n\nWhen you cast the spell, you can choose to shift the precipitation, temperature, and wind each by one stage on the charts below. It takes 30 minutes for the conditions to change, after which you can change them again. The charts suggest weather effects, and your GM may determine any additional effects resulting from the change in weather. Your GM may rule that fire or cold resistance, hot or cold weather gear, or other measures partly or completely protect a creature against the effects. After the spell ends, the weather returns to its original state, changing at the same rate. The spell ends if you cast it again or dismiss it as an action.\n\n##### Precipitation\n\nHigher stages include all the effects of lower stages.\n<table>\n<thead><tr>\n<th>Stage</th>\n<th>Condition</th>\n<th>Effects</th>\n</tr></thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Clear</td>\n<td>—</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Light clouds</td>\n<td>—</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Overcast or ground fog</td>\n<td>The area lacks sunlight, for effects or traits dependent on it.</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Rain, hail, or snow</td>\n<td>Objects and creatures are lightly obscured more than 60 feet away.</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Torrential rain, driving hail, or blizzard</td>\n<td>Objects and creatures are heavily obscured more than 30 feet away, and all terrain is difficult terrain.</td>\n</tr>\n</tbody>\n</table>\n<h5>Temperature</h5>\nStage 1 includes the effects of stage 2, and stage 7 includes the effects of stage 6.\n<table>\n<thead><tr>\n<th>Stage</th>\n<th>Condition</th>\n<th>Effects</th>\n</tr></thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Unbearable heat</td>\n<td>All creatures must make a DC 10 Constitution saving throw every hour or suffer one level of exhaustion.</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Hot</td>\n<td>All creatures suffer disadvantage on all Constitution saves except against weather effects.</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Warm</td>\n<td>—</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Pleasant</td>\n<td>—</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Cool</td>\n<td>—</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Cold</td>\n<td>All creatures suffer disadvantage on Dexterity checks.</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Bitter cold</td>\n<td>All creatures must make a DC 10 Constitution saving throw every hour or suffer one level of exhaustion.</td>\n</tr>\n</tbody>\n</table>\n<h5>Wind</h5>\nHigher stages include all the effects of lower stages.\n<table>\n<thead><tr>\n<th>Stage</th>\n<th>Condition</th>\n<th>Effects</th>\n</tr></thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Calm</td>\n<td>—</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Moderate wind</td>\n<td>—</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Strong wind</td>\n<td>Ranged attacks are made at disadvantage.</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Gale</td>\n<td>All creatures have resistance to damage from ranged attacks.</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Hurricane</td>\n<td>Ranged attacks are impossible, and all movement against the wind costs twice as much.</td>\n</tr>\n</tbody>\n</table>\n<em><strong>At Higher Levels.</strong></em> When you cast this spell using a spell slot of 7th level, the duration is 8 hours, and the area increases to a 5-mile radius. When you cast this spell using a spell slot of 8th level, the duration is 24 hours, and the area increases to a 10-mile radius. When you cast this spell using a spell slot of 9th level, the duration is 7 days, and the area increases to a 25-mile radius.",
+    "level": 6,
+    "higher_level": "",
+    "target_type": null,
+    "range_text": "Self (1-mile radius)",
+    "range": 0,
+    "ritual": false,
+    "casting_time": "action",
+    "reaction_condition": null,
+    "verbal": true,
+    "somatic": true,
+    "material": true,
+    "material_specified": "a silver dish and a glass tube filled with quicksilver",
+    "material_cost": "0.00",
+    "material_consumed": false,
+    "target_count": null,
+    "saving_throw_ability": "",
+    "attack_roll": false,
+    "damage_roll": "",
+    "damage_types": [],
+    "duration": "1 hour",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": true,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "spells-that-dont-suck_reanimation",
+    "document": {
+      "name": "Spells That Don't Suck",
+      "key": "spells-that-dont-suck",
+      "type": "SOURCE",
+      "display_name": "Spells That Don't Suck",
+      "publisher": {
+        "name": "Somanyrobots",
+        "key": "somanyrobots"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://www.somanyrobots.com/s/Spells-That-Dont-Suck-compressed.pdf"
+    },
+    "casting_options": [],
+    "school": {
+      "name": "Necromancy",
+      "key": "necromancy"
+    },
+    "classes": [
+      {
+        "name": "Cleric",
+        "key": "srd_cleric"
+      },
+      {
+        "name": "Wizard",
+        "key": "srd_wizard"
+      }
+    ],
+    "range_unit": "ft",
+    "shape_size_unit": "feet",
+    "name": "Reanimation",
+    "desc": "You channel necromantic energy to raise a corpse as an undead servant. Choose a pile of bones or corpse within range, which belonged in life to a humanoid of challenge rating 2 or lower. The target is raised as a skeleton or zombie, respectively, applying the Skeleton or Zombie template to its former stat block.\n\nOn each of your turns, you can use a bonus action to mentally command any or all minions you have created through this spell within 60 feet. You select an action for each creature and where it will move. If you issue no command, the creature moves to attack any creatures hostile to it or takes the Dodge action if it cannot detect any.\n\nThe creature is under your control for 24 hours, after which it becomes hostile to you and all living things. You can control a number of minions up to your proficiency bonus through this spell, but their combined challenge rating cannot exceed 3, and you must wait 24 hours after creating one before you can create another. If you cast the spell while you have any controlled reanimated servants, you may renew the duration of their control rather than creating a new one.",
+    "level": 3,
+    "higher_level": "When you cast this spell using a spell slot of 4th level or higher, the target’s maximum challenge rating and the combined maximum challenge rating of your minions both increase by 1 for each slot level above 3rd. When you cast this spell using a spell slot of 4th level or higher, you can also reanimate beast corpses. If you use a slot of 5th level or higher, you can reanimate giant or monstrosity corpses.\n\n<h5>Skeleton Template</h5>When reanimated as a skeleton, a creature receives the following modifications:g <ul><li>Its type becomes Undead.g</li> <li>Its Strength becomes 10 if it was lower.g</li> <li>Its Dexterity becomes 14 if it was lower.</li><li>Its Constitution becomes 15, Its Intelligence becomes 6, its Wisdom becomes 8, and its Charisma becomes 5.</li><li>It gains vulnerability to bludgeoning damage, immunity to poison damage, and immunity to the exhaustion and poisoned conditions.</li><li>It has 60-foot darkvision.</li><li>Its hit points become 13 if they were lower than 13.</li><li>Its challenge rating becomes 1/4 if it was lower than 1/4.</li></ul>A reanimated creature retains its weapon and armor proficiencies and any damage resistances or immunities. It loses all languages, but can understand its creator’s speech. It retains any natural weapon attacks. Other features are generally lost, but may be retained at your GM’s discretion. <h5>Zombie Template</h5> \nWhen reanimated as a zombie, a creature receives the following modifications:\n <ul>\n<li>Its type becomes Undead.</li>\n<li>Its Strength becomes 13 if it was lower.</li>\n<li>Its Dexterity becomes 6 if it was higher.</li>\n<li>Its Constitution becomes 16, Its Intelligence becomes 3, its Wisdom becomes 6, and its Charisma becomes 5.</li>\n<li>Its speed is reduced by 10 feet.</li>\n<li>It gains immunity to poison damage, and immunity to the poisoned condition.</li>\n<li>It has 60-foot darkvision.</li>\n<li>Its hit points become 22 if they were lower than 22.</li>\n<li>Its challenge rating becomes 1/4 if it was lower than 1/4.</li>\n<li>It gains the trait: <strong>Undead Fortitude</strong>. If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead.</li>\n</ul>\nA reanimated creature retains its weapon and armor proficiencies and any damage resistances or immunities. It loses all languages, but can understand its creator’s speech. It retains any natural weapon attacks. Other features are generally lost, but may be retained at your GM’s discretion.\n\n<blockquote>Note that if applied to commoners or other minimal-threat humanoids, these will produce ordinary skeletons and zombies.</blockquote>",
+    "target_type": "object",
+    "range_text": "10 ft",
+    "range": 10,
+    "ritual": false,
+    "casting_time": "1minute",
+    "reaction_condition": null,
+    "verbal": true,
+    "somatic": true,
+    "material": false,
+    "material_specified": "",
+    "material_cost": null,
+    "material_consumed": false,
+    "target_count": 1,
+    "saving_throw_ability": "",
+    "attack_roll": false,
+    "damage_roll": "",
+    "damage_types": [],
+    "duration": "24 hours",
+    "shape_type": null,
+    "shape_size": null,
+    "concentration": false,
+    "crossreferences": {
+      "to": []
+    }
+  }
+]

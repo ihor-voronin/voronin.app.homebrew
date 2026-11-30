@@ -1,0 +1,187 @@
+[
+  {
+    "key": "toh_boundless-reserves",
+    "has_prerequisite": true,
+    "benefits": [
+      {
+        "desc": "Increase your Wisdom score by 1, to a maximum of 20."
+      },
+      {
+        "desc": "When you start your turn and have no ki points remaining, you can use a reaction to spend one Hit Die. Roll the die and add your Constitution modifier to it. You regain expended ki points equal to up to half the total (minimum of 1). You can never have more ki points than the maximum for your level. Hit Dice spent using this feat can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal."
+      }
+    ],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "name": "Boundless Reserves",
+    "desc": "You have learned to harness your inner vitality to replenish your ki. You gain the following benefits:",
+    "prerequisite": "*Wisdom 13 or higher and the Ki class feature*",
+    "type": "GENERAL",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_harrier",
+    "has_prerequisite": true,
+    "benefits": [
+      {
+        "desc": "Increase your Strength or Dexterity score by 1, to a maximum of 20."
+      },
+      {
+        "desc": "When you use your Shadow Traveler trait or cast misty step, you have advantage on the next attack you make before the end of your turn."
+      }
+    ],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "name": "Harrier",
+    "desc": "You have learned to maximize the strategic impact of your misty step. You appear in a flash and, while your foe is disoriented, attack with deadly precision. You gain the following benefits:",
+    "prerequisite": "*The Shadow Traveler shadow fey trait or the ability to cast the* misty step *spell*",
+    "type": "GENERAL",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "tdcs_rapid-drinker",
+    "has_prerequisite": true,
+    "benefits": [
+      {
+        "desc": "You can drink a potion as a Bonus action, instead of as an action."
+      },
+      {
+        "desc": "You have advantage on any saving throws triggered by ingesting an alcoholic or dangerous substance."
+      }
+    ],
+    "document": {
+      "name": "Tal'dorei Campaign Setting",
+      "key": "tdcs",
+      "type": "SOURCE",
+      "display_name": "Tal'dorei Campaign Setting",
+      "publisher": {
+        "name": "Green Ronin Publishing",
+        "key": "green-ronin"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://en.wikipedia.org/wiki/Critical_Role%3A_Tal'Dorei_Campaign_Setting"
+    },
+    "name": "Rapid Drinker",
+    "desc": "Through a lifestyle of hard, competitive drinking, you’ve learned how to quaff drinks at an incredibly accelerated pace. You gain the following benefits:",
+    "prerequisite": "*N/A*",
+    "type": "GENERAL",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "a5e-ag_crossbow-expertise",
+    "has_prerequisite": false,
+    "benefits": [
+      {
+        "desc": "If proficient with a crossbow, you ignore its loading property."
+      },
+      {
+        "desc": "You do not have disadvantage on ranged attack rolls from being within 5 feet of a hostile creature."
+      },
+      {
+        "desc": "When you attack with a one-handed weapon using the Attack action, you can use a bonus action to attack with a hand crossbow wielded in your off-hand."
+      }
+    ],
+    "document": {
+      "name": "Adventurer's Guide",
+      "key": "a5e-ag",
+      "type": "SOURCE",
+      "display_name": "Adventurer's Guide",
+      "publisher": {
+        "name": "EN Publishing",
+        "key": "en-publishing"
+      },
+      "gamesystem": {
+        "name": "Advanced 5th Edition",
+        "key": "a5e"
+      },
+      "permalink": "https://a5esrd.com/a5esrd"
+    },
+    "name": "Crossbow Expertise",
+    "desc": "",
+    "prerequisite": "",
+    "type": "GENERAL",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "a5e-ag_ace-driver",
+    "has_prerequisite": true,
+    "benefits": [
+      {
+        "desc": "You gain an expertise die on ability checks made to drive or pilot a vehicle."
+      },
+      {
+        "desc": "While piloting a vehicle, you can use your reaction to take the Brake or Maneuver vehicle actions."
+      },
+      {
+        "desc": "A vehicle you load can carry 25% more cargo than normal."
+      },
+      {
+        "desc": "Vehicles you are piloting only suffer a malfunction when reduced to 25% of their hit points, not 50%. In addition, when the vehicle does suffer a malfunction, you roll twice on the maneuver table and choose which die to use for the result."
+      },
+      {
+        "desc": "Vehicles you are piloting gain a bonus to their Armor Class equal to half your proficiency bonus."
+      },
+      {
+        "desc": "When you Brake, you can choose to immediately stop the vehicle without traveling half of its movement speed directly forward."
+      }
+    ],
+    "document": {
+      "name": "Adventurer's Guide",
+      "key": "a5e-ag",
+      "type": "SOURCE",
+      "display_name": "Adventurer's Guide",
+      "publisher": {
+        "name": "EN Publishing",
+        "key": "en-publishing"
+      },
+      "gamesystem": {
+        "name": "Advanced 5th Edition",
+        "key": "a5e"
+      },
+      "permalink": "https://a5esrd.com/a5esrd"
+    },
+    "name": "Ace Driver",
+    "desc": "You are a virtuoso of driving and piloting vehicles, able to push them beyond their normal limits and maneuver them with fluid grace through hazardous situations. You gain the following benefits:",
+    "prerequisite": "Proficiency with a type of vehicle",
+    "type": "GENERAL",
+    "crossreferences": {
+      "to": []
+    }
+  }
+]

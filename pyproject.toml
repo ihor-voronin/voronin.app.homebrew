@@ -48,7 +48,7 @@ where = ["src"]
 "homebrew.web" = ["status_pages/*.html"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "tests"]
+pythonpath = ["src", "tests", "."]
 testpaths = ["tests"]
 addopts = "-ra -p no:cacheprovider -m 'not integration'"
 markers = ["integration: needs Docker (pytest -m integration)"]
