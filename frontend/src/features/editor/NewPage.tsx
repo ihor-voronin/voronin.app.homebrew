@@ -45,6 +45,8 @@ export function NewPage() {
         <p className="vo-lead">Оберіть, що створюєте. Тип після першої публікації змінити не можна.</p>
       </div>
       <form
+        id="entry-new"
+        name="entry-new"
         className="vo-form app-new-form"
         onSubmit={(event) => {
           event.preventDefault();

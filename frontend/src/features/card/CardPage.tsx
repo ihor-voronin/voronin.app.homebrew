@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { track } from "../../analytics";
@@ -8,6 +9,7 @@ import { Button, Notice, Spinner, Tag } from "../../brand";
 import { useMe } from "../../session";
 import { kindOf } from "../kinds";
 import { Card } from "./Card";
+import { downloadCard } from "./downloadCard";
 
 /** Where a spell or an item is added to a character: dnd's wizard takes `hb=<id>@<n>`. */
 const ADD_URL = "https://dnd.voronin.app/add";
@@ -58,6 +60,8 @@ export function CardPage() {
       void client.invalidateQueries({ queryKey: ["library"] });
     },
   });
+
+  const [pngFailed, setPngFailed] = useState(false);
 
   const name = String(version.data?.compendium.name_uk ?? "");
   const kind = kindOf(entry.data?.category ?? "");
@@ -116,6 +120,11 @@ export function CardPage() {
         {info.author ? <span className="app-muted">Автор: {info.author.name}</span> : null}
         {info.visibility === "private" ? <Tag tone="quiet">Приватний</Tag> : null}
       </div>
+      {pngFailed ? (
+        <Notice tone="error" title="Не вдалося завантажити PNG">
+          Спробуйте ще раз за хвилину.
+        </Notice>
+      ) : null}
       {toggle.isError ? (
         <Notice tone="error" title="Не вдалося зберегти">
           Спробуйте ще раз за хвилину.
@@ -132,13 +141,20 @@ export function CardPage() {
           </Button>
         )}
         {ADDABLE.has(info.category) ? (
-          <a className="vo-btn vo-btn-secondary" href={`${ADD_URL}?hb=${entryId}@${latest}`}>
+          // A button, not an <a href>: GA4 records clicks on links to other sites with their address, which has the id.
+          <Button variant="secondary" onClick={() => window.location.assign(`${ADD_URL}?hb=${entryId}@${latest}`)}>
             Додати до персонажа
-          </a>
+          </Button>
         ) : null}
-        <a className="vo-btn vo-btn-secondary" href={`/api/v1/entries/${entryId}/versions/${latest}/card.png`}>
+        <Button
+          variant="secondary"
+          onClick={() => {
+            setPngFailed(false);
+            downloadCard(info.id, latest).catch(() => setPngFailed(true));
+          }}
+        >
           PNG
-        </a>
+        </Button>
       </div>
     </main>
   );

@@ -1,7 +1,7 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { entryRoute, initAnalytics, pageView, screenOf, track } from "./analytics";
-import { grantConsent as consent, queue } from "./test/gtag";
+import { grantConsent as consent, pageConfigs, queue } from "./test/gtag";
 
 const events = () => queue().filter((command) => command[0] === "event");
 const custom = () => events().filter((command) => command[1] !== "page_view");
@@ -56,42 +56,54 @@ describe("before consent", () => {
     consent(null);
     pageView("/library");
     pageView("/e/hb-abcdefghij");
+    track("library_add");
     expect(window.gtag).toBeUndefined();
     expect(window.dataLayer).toBeUndefined();
   });
 
-  it("sends nothing when consent was refused, and nothing without consent.js at all", () => {
+  it("does not even call the helpers before the visitor agrees, or after a refusal", () => {
     consent("denied");
+    const page = vi.spyOn(window.VoConsent!, "page");
+    const event = vi.spyOn(window.VoConsent!, "event");
     pageView("/library");
     track("library_add");
+    expect(page).not.toHaveBeenCalled();
+    expect(event).not.toHaveBeenCalled();
     expect(events()).toEqual([]);
+  });
 
-    delete (window as { VoConsent?: unknown }).VoConsent;
+  it("does nothing without consent.js at all (no GA id)", () => {
     expect(() => pageView("/new")).not.toThrow();
     expect(() => track("library_add")).not.toThrow();
     expect(events()).toEqual([]);
   });
 });
 
-describe("page views after the visitor agrees", () => {
-  it("one page_view per route change, with exactly the template and the generic title", () => {
+describe("page views after the visitor agrees: VoConsent.page(template, title)", () => {
+  it("calls the helper once per route with the table's template and title", () => {
     agreed();
+    const page = vi.spyOn(window.VoConsent!, "page");
 
-    pageView("/");
-    pageView("/library");
-    pageView("/new");
-    pageView("/e/hb-abcdefghij");
-    pageView("/e/hb-abcdefghij/edit");
-    pageView("/nope");
+    for (const path of ["/", "/library", "/new", "/e/hb-abcdefghij", "/e/hb-abcdefghij/edit", "/nope"]) pageView(path);
 
-    expect(views()).toEqual([
-      ["event", "page_view", { page_location: `${origin()}/`, page_title: "homebrew", page_referrer: "" }],
-      ["event", "page_view", { page_location: `${origin()}/library`, page_title: "Бібліотека", page_referrer: `${origin()}/` }],
-      ["event", "page_view", { page_location: `${origin()}/new`, page_title: "Новий запис", page_referrer: `${origin()}/library` }],
-      ["event", "page_view", { page_location: `${origin()}/e/:id`, page_title: "Картка", page_referrer: `${origin()}/new` }],
-      ["event", "page_view", { page_location: `${origin()}/e/:id/edit`, page_title: "Редактор", page_referrer: `${origin()}/e/:id` }],
-      ["event", "page_view", { page_location: `${origin()}/:other`, page_title: "homebrew", page_referrer: `${origin()}/e/:id/edit` }],
+    expect(page.mock.calls).toEqual([
+      ["/", "homebrew"],
+      ["/library", "Бібліотека"],
+      ["/new", "Новий запис"],
+      ["/e/:id", "Картка"],
+      ["/e/:id/edit", "Редактор"],
+      ["/:other", "homebrew"],
     ]);
+  });
+
+  it("the helper sets the defaults (config) and sends a bare page_view; the app adds no overrides of its own", () => {
+    agreed();
+    pageView("/e/hb-abcdefghij");
+    track("entry_publish", { kind: "spell" });
+
+    expect(pageConfigs()).toEqual([[`${origin()}/e/:id`, "Картка"]]);
+    expect(views()).toEqual([["event", "page_view"]]);
+    expect(custom()).toEqual([["event", "entry_publish", { kind: "spell" }]]);
   });
 
   it("does not repeat a page view for the route it is already on (StrictMode runs effects twice)", () => {
@@ -127,13 +139,6 @@ describe("page views after the visitor agrees", () => {
     expect(text).not.toContain("?");
   });
 
-  it("sets no page defaults and sends no page_path", () => {
-    agreed();
-    pageView("/library");
-    expect(queue().some((command) => command[0] === "set")).toBe(false);
-    expect(JSON.stringify(views())).not.toMatch(/page_path/);
-  });
-
   it("the grant itself sends no automatic page view (manual mode)", () => {
     agreed();
     expect(views()).toEqual([]);
@@ -147,9 +152,12 @@ describe("page views after the visitor agrees", () => {
     expect(events()).toEqual([]);
   });
 
-  it("never lets a failing gtag break the page", () => {
+  it("never lets a failing helper break the page", () => {
     agreed();
-    (window as { gtag?: unknown }).gtag = () => {
+    window.VoConsent!.page = () => {
+      throw new Error("blocked");
+    };
+    window.VoConsent!.event = () => {
       throw new Error("blocked");
     };
     expect(() => track("library_add")).not.toThrow();
@@ -158,14 +166,15 @@ describe("page views after the visitor agrees", () => {
 });
 
 describe("the visitor agrees while on a route (vo:consent)", () => {
-  it("sends the page_view of the current route, once, right after the grant", () => {
+  it("reports the current route once, right after the grant", () => {
     const choose = consent(null);
     pageView("/e/hb-abcdefghij");
     expect(views()).toEqual([]);
 
     choose("granted");
 
-    expect(views()).toEqual([["event", "page_view", { page_location: `${origin()}/e/:id`, page_title: "Картка", page_referrer: `${origin()}/` }]]);
+    expect(pageConfigs()).toEqual([[`${origin()}/e/:id`, "Картка"]]);
+    expect(views()).toHaveLength(1);
   });
 
   it("then sends one per route change", () => {
@@ -173,10 +182,7 @@ describe("the visitor agrees while on a route (vo:consent)", () => {
     pageView("/library");
     choose("granted");
     pageView("/new");
-    expect(views().map((command) => (command[2] as { page_location: string }).page_location)).toEqual([
-      `${origin()}/library`,
-      `${origin()}/new`,
-    ]);
+    expect(pageConfigs().map(([location]) => location)).toEqual([`${origin()}/library`, `${origin()}/new`]);
   });
 
   it("a refusal sends nothing; a later grant sends the current route", () => {
@@ -215,8 +221,32 @@ describe("entryRoute()", () => {
   });
 });
 
-describe("the page an event carries (consent.js's config holds the real path at load)", () => {
-  it("an event after loading on a card sends the template and the generic title, never the id or the name", () => {
+describe("events: VoConsent.event(name, params)", () => {
+  it("are sent in snake_case with just their properties, after consent only", () => {
+    const choose = consent(null);
+    track("entry_create", { kind: "spell" });
+    expect(events()).toEqual([]);
+
+    choose("granted");
+    expect(custom()).toEqual([]);
+    const event = vi.spyOn(window.VoConsent!, "event");
+    track("entry_create", { kind: "spell" });
+    track("entry_publish", { kind: "item" });
+    track("library_add");
+
+    expect(event.mock.calls).toEqual([
+      ["entry_create", { kind: "spell" }],
+      ["entry_publish", { kind: "item" }],
+      ["library_add", undefined],
+    ]);
+    expect(custom()).toEqual([
+      ["event", "entry_create", { kind: "spell" }],
+      ["event", "entry_publish", { kind: "item" }],
+      ["event", "library_add", {}],
+    ]);
+  });
+
+  it("an event after loading on a card inherits the template and generic title from the helper, never the id or name", () => {
     window.history.replaceState(null, "", "/e/hb-abcdefghij");
     document.title = "Мій Вогняний Спис — homebrew закляття для D&D 5e";
     const choose = consent(null);
@@ -224,46 +254,11 @@ describe("the page an event carries (consent.js's config holds the real path at 
     pageView("/e/hb-abcdefghij");
     choose("granted");
 
-    track("entry_publish", { kind: "spell" });
     track("library_add");
 
-    const found = events().filter((command) => command[1] !== "page_view");
-    expect(found).toEqual([
-      ["event", "entry_publish", { kind: "spell", page_location: `${origin()}/e/:id`, page_title: "Картка", page_referrer: "" }],
-      ["event", "library_add", { page_location: `${origin()}/e/:id`, page_title: "Картка", page_referrer: "" }],
-    ]);
+    expect(pageConfigs().at(-1)).toEqual([`${origin()}/e/:id`, "Картка"]);
     expect(JSON.stringify(queue())).not.toMatch(/hb-[a-z2-7]{10}|Спис/);
     window.history.replaceState(null, "", "/");
-  });
-
-  it("names the previous route as the templated referrer, in page views and events", () => {
-    agreed();
-    pageView("/e/hb-abcdefghij");
-    pageView("/library");
-    track("library_add");
-    expect(views().at(-1)![2]).toMatchObject({ page_referrer: `${origin()}/e/:id` });
-    expect(events().at(-1)![2]).toMatchObject({ page_referrer: `${origin()}/e/:id`, page_location: `${origin()}/library` });
-  });
-});
-
-describe("events", () => {
-  it("are sent in snake_case with their properties, after consent only", () => {
-    const choose = consent(null);
-    track("entry_create", { kind: "spell" });
-    expect(events()).toEqual([]);
-
-    choose("granted");
-    expect(custom()).toEqual([]);
-    track("entry_create", { kind: "spell" });
-    track("entry_publish", { kind: "item" });
-    track("library_add");
-
-    const page = { page_location: `${origin()}/`, page_title: "homebrew", page_referrer: "" };
-    expect(custom()).toEqual([
-      ["event", "entry_create", { kind: "spell", ...page }],
-      ["event", "entry_publish", { kind: "item", ...page }],
-      ["event", "library_add", page],
-    ]);
   });
 });
 

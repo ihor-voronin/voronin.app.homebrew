@@ -74,7 +74,7 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, onClose,
         </>
       }
     >
-      <div className="vo-stack">
+      <form id="entry-publish" name="entry-publish" className="vo-stack" onSubmit={(event) => event.preventDefault()}>
         {error ? <Notice tone="error" title={error} /> : null}
         <fieldset className="vo-fieldset">
           <legend className="vo-label">Хто бачить</legend>
@@ -99,7 +99,7 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, onClose,
           checked={showAuthor}
           onChange={(event) => setShowAuthor(event.target.checked)}
         />
-      </div>
+      </form>
     </Dialog>
   );
 }

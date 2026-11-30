@@ -134,7 +134,7 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
         ))}
       </div>
       <div className="app-editor" data-pane={pane}>
-        <form className="vo-form app-editor-form" onSubmit={(event) => event.preventDefault()} noValidate>
+        <form id="entry-editor" name="entry-editor" className="vo-form app-editor-form" onSubmit={(event) => event.preventDefault()} noValidate>
           <Form draft={draft} onChange={edit} errors={errors} />
         </form>
         <aside className="app-editor-preview" aria-label="Перегляд картки">

@@ -31,6 +31,15 @@ function setup(routes: Parameters<typeof stubApi>[0] = {}) {
 }
 
 describe("PublishDialog", () => {
+  it("wraps its fields in a form with the technical id and name GA4 records (no entry id or name)", () => {
+    setup();
+    const forms = document.querySelectorAll("dialog form");
+    expect(forms).toHaveLength(1);
+    expect(forms[0]).toHaveAttribute("id", "entry-publish");
+    expect(forms[0]).toHaveAttribute("name", "entry-publish");
+    expect(forms[0].contains(screen.getByRole("radio", { name: /Приватний/ }))).toBe(true);
+  });
+
   it("sends visibility and show_author", async () => {
     const { fetchMock, onPublished } = setup();
 
