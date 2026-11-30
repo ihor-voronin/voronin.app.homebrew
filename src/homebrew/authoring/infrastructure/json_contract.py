@@ -1,8 +1,7 @@
-"""`FormatContract` from dnd-sheet's contract files (`<repo>/contract`): the entry JSON schema with homebrew's
-overlay, the category `data` types of `compendium-format.json`, the mechanics fields and `rules` bounds of
+"""`FormatContract` from dnd-sheet's contract files (`<repo>/contract`): the entry JSON schema, the `homebrew` block
+and the category `data` types of `compendium-format.json`, the mechanics fields, skills and `rules` bounds of
 `mechanics-format.json`. Messages are for the author, in Ukrainian."""
 
-import copy
 import json
 import re
 from collections.abc import Callable
@@ -11,17 +10,15 @@ from typing import Any
 
 from jsonschema import Draft7Validator, ValidationError
 
-from homebrew.authoring.domain.build import CATEGORIES, ENTRY_ID_PATTERN, MECHANICS_CONSTANTS, SOURCE_ID
+from homebrew.authoring.domain.build import CATEGORIES, MECHANICS_CONSTANTS
 from homebrew.authoring.domain.contract import Problem
 from homebrew.authoring.domain.draft import is_int
 
 SCHEMA_FILE = "compendium-entry.schema.json"
 FORMAT_FILE = "compendium-format.json"
 MECHANICS_FILE = "mechanics-format.json"
-OVERLAY_FILE = "homebrew-overlay.json"
 
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
-_ENTRY_ID = re.compile(rf"{SOURCE_ID}/(?P<category>[a-z]+)/{ENTRY_ID_PATTERN}")
 _TYPE_NAMES = {
     "string": "рядок",
     "integer": "ціле число",
@@ -56,15 +53,16 @@ class JsonFormatContract:
             "background": files["origin"]["required_background"],
         }
         self._rules: dict[str, Any] = mechanics_spec["rules"]
+        self.skills: tuple[str, ...] = tuple(self._rules["skills"])
         self._mechanics_checks = _mechanics_checks(self._rules)
+        self._homebrew = _HomebrewBlock(format_spec["homebrew"], self._rules["levels"])
 
     @classmethod
     def load(cls, directory: Path) -> "JsonFormatContract":
         def read(name: str) -> dict:
             return json.loads((directory / name).read_text(encoding="utf-8"))
 
-        schema = apply_overlay(read(SCHEMA_FILE), read(OVERLAY_FILE))
-        return cls(schema, read(FORMAT_FILE), read(MECHANICS_FILE))
+        return cls(read(SCHEMA_FILE), read(FORMAT_FILE), read(MECHANICS_FILE))
 
     def data_keys(self, category: str) -> tuple[str, ...]:
         return tuple(self._data_kinds[category])
@@ -75,7 +73,7 @@ class JsonFormatContract:
         found = [problem for error in self._schema_errors(compendium) for problem in _schema_problems(error)]
         if not isinstance(compendium, dict):
             return found
-        found += _identity_problems(category, compendium)
+        found += self._identity_problems(category, compendium, {problem.path for problem in found})
         found += self._data_problems(category, compendium)
         found += self._mechanics_problems(category, mechanics, compendium.get("name_en"))
         return found
@@ -84,6 +82,24 @@ class JsonFormatContract:
 
     def _schema_errors(self, compendium: Any) -> list[ValidationError]:
         return sorted(self._validator.iter_errors(compendium), key=lambda error: [str(p) for p in error.path])
+
+    def _identity_problems(self, category: str, compendium: dict, reported: set[str]) -> list[Problem]:
+        found = []
+        if compendium.get("category") != category:
+            found.append(Problem("category", f"Категорія запису має бути «{category}»"))
+        record_id = str(compendium.get("id", ""))
+        # The contract's pattern (`hb-` and 10 of a-z0-9) is dnd-sheet's: what we generate (`ENTRY_ID`, a-z2-7) is a
+        # subset of it, and a record from dnd-sheet's own examples must pass.
+        wrong_id = not self._homebrew.id_pattern.fullmatch(record_id) or record_id.split("/")[1] != category
+        if wrong_id and "id" not in reported:
+            found.append(Problem("id", f"Id має бути homebrew/{category}/hb-… (10 символів a-z, 0-9)"))
+        for key, expected in self._homebrew.constants.items():
+            if key not in reported and key in compendium and compendium[key] != expected:
+                found.append(Problem(key, f"Має бути «{expected}»"))
+        name_uk = compendium.get("name_uk")
+        if not isinstance(name_uk, str) or not name_uk.strip():
+            found.append(Problem("name_uk", "Назва українською не може бути порожньою"))
+        return found
 
     def _data_problems(self, category: str, compendium: dict) -> list[Problem]:
         if "data" not in compendium:
@@ -97,8 +113,8 @@ class JsonFormatContract:
             for key in data
             if key not in kinds and key != "homebrew"
         ]
-        if "homebrew" in data and not isinstance(data["homebrew"], dict):
-            found.append(Problem("data.homebrew", "Має бути обʼєктом"))
+        if "homebrew" in data:
+            found += self._homebrew.problems("data.homebrew", data["homebrew"])
         for key, kind in kinds.items():
             if key not in data:
                 found.append(Problem(f"data.{key}", "Немає поля; невідоме значення пишіть як null"))
@@ -148,31 +164,6 @@ class JsonFormatContract:
         return found
 
 
-def apply_overlay(schema: dict, overlay: dict) -> dict:
-    """The entry schema with `homebrew-overlay.json`: one more `license` value, nothing else."""
-    extra = sorted(set(overlay) - {"$comment", "license"})
-    if extra:
-        raise ValueError(f"{OVERLAY_FILE} may add only `license`, found {extra}")
-    schema = copy.deepcopy(schema)
-    licenses = schema["properties"]["license"]["enum"]
-    if overlay["license"] not in licenses:
-        licenses.append(overlay["license"])
-    return schema
-
-
-def _identity_problems(category: str, compendium: dict) -> list[Problem]:
-    found = []
-    if compendium.get("category") != category:
-        found.append(Problem("category", f"Категорія запису має бути «{category}»"))
-    match = _ENTRY_ID.fullmatch(str(compendium.get("id", "")))
-    if not match or match["category"] != category:
-        found.append(Problem("id", f"Id має бути homebrew/{category}/hb-… (10 символів a-z, 2-7)"))
-    name_uk = compendium.get("name_uk")
-    if not isinstance(name_uk, str) or not name_uk.strip():
-        found.append(Problem("name_uk", "Назва українською не може бути порожньою"))
-    return found
-
-
 def _schema_problems(error: ValidationError) -> list[Problem]:
     path = ".".join(str(part) for part in error.absolute_path)
     instance = error.instance
@@ -210,6 +201,60 @@ def _schema_message(error: ValidationError) -> str:
 
 def _join(path: str, key: str) -> str:
     return f"{path}.{key}" if path else key
+
+
+# --- the `homebrew` block of compendium-format.json -----------------------------
+
+
+class _HomebrewBlock:
+    """What `compendium-format.json` → `homebrew` says: the id pattern, the constants of a record and the only
+    thing `data.homebrew` may hold (`features`, each exactly `name`, `level`, `uses: {count, per}`)."""
+
+    def __init__(self, spec: dict, levels: int) -> None:
+        if set(spec["categories"]) != set(CATEGORIES):
+            raise ValueError(f"{FORMAT_FILE}: homebrew categories {spec['categories']} are not ours {CATEGORIES}")
+        self.id_pattern = re.compile(spec["id"])
+        self.constants = {key: spec[key] for key in ("source_id", "license", "edition", "status")}
+        self._levels = levels
+        self._keys = [key for key in spec["data_extra"]["homebrew"] if key != "$comment"]
+        item = spec["data_extra"]["homebrew"]["features"]["item"]
+        self._item_keys = list(item)
+        self._uses_keys = list(item["uses"])
+        self._rests: list[str] = item["uses"]["per"]
+
+    def problems(self, path: str, block: Any) -> list[Problem]:
+        if not isinstance(block, dict):
+            return [Problem(path, "Має бути обʼєктом")]
+        found = [
+            Problem(_join(path, key), f"Зайве поле: у data.homebrew дозволено лише {', '.join(self._keys)}")
+            for key in block
+            if key not in self._keys
+        ]
+        items = block.get("features")
+        where = f"{path}.features"
+        if not isinstance(items, list) or not items:
+            return [*found, Problem(where, "Має бути непорожнім списком вмінь (без вмінь — без data.homebrew)")]
+        for i, item in enumerate(items):
+            found += self._item_problems(f"{where}.{i}", item)
+        return found
+
+    def _item_problems(self, path: str, item: Any) -> list[Problem]:
+        if not isinstance(item, dict) or set(item) != set(self._item_keys):
+            return [Problem(path, f"Має бути рівно {', '.join(self._item_keys)}")]
+        found = []
+        if not isinstance(item["name"], str) or not item["name"].strip():
+            found.append(Problem(f"{path}.name", "Назва вміння не може бути порожньою"))
+        if not is_int(item["level"]) or not 1 <= item["level"] <= self._levels:
+            found.append(Problem(f"{path}.level", f"Рівень вміння має бути цілим від 1 до {self._levels}"))
+        uses = item["uses"]
+        if not isinstance(uses, dict) or set(uses) != set(self._uses_keys):
+            found.append(Problem(f"{path}.uses", f"Має бути рівно {', '.join(self._uses_keys)}"))
+            return found
+        if not is_int(uses["count"]) or uses["count"] < 1:
+            found.append(Problem(f"{path}.uses.count", "Кількість використань має бути цілим від 1"))
+        if uses["per"] not in self._rests:
+            found.append(Problem(f"{path}.uses.per", f"Відпочинок має бути одним із: {', '.join(self._rests)}"))
+        return found
 
 
 # --- data types of compendium-format.json -------------------------------------
@@ -323,11 +368,34 @@ def _mechanics_checks(rules: dict) -> dict[str, Check]:
             if not optional_step(step)
         ]
 
+    skills = rules["skills"]
+
+    def known_skills(path: str, names: Any) -> list[Problem]:
+        if not isinstance(names, list):
+            return []  # the list's shape is not this rule's
+        return [
+            Problem(f"{path}.{i}", f"Невідома навичка «{name}»; можна: {', '.join(skills)}")
+            for i, name in enumerate(names)
+            if name not in skills
+        ]
+
+    def skill_choices(path: str, value: Any) -> list[Problem]:
+        if not isinstance(value, list):
+            return []
+        return [
+            problem
+            for i, choice in enumerate(value)
+            if isinstance(choice, dict)
+            for problem in known_skills(f"{path}.{i}.from", choice.get("from"))
+        ]
+
     known = f"Має бути порожнім або мати {levels} чисел від 0, по одному на рівень"
     return {
         "hit_die": bounded("Кістка хітів", rules["hit_die"]["min"], rules["hit_die"]["max"]),
         "speed": bounded("Швидкість", rules["speed"]["min"], rules["speed"]["max"]),
         "darkvision": bounded("Темнозір", rules["darkvision"]["min"], rules["darkvision"]["max"]),
+        "skill_choices": skill_choices,
+        "skill_proficiencies": known_skills,
         "subclass_level": bounded("Рівень підкласу", 1, levels, nullable=True),
         "features": features,
         "optional_features": optional_features,

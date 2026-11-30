@@ -13,7 +13,7 @@ export function ItemForm(props: FormProps) {
   return (
     <>
       <NameFields {...props} />
-      <TextField label="Тип" options={TYPE_OPTIONS} {...data.text("item_type")} />
+      <TextField label="Тип" required options={TYPE_OPTIONS} {...data.text("item_type")} />
       <StrLowerField label="Рідкість" options={RARITY_OPTIONS} {...data.text("rarity")} />
       <div className="vo-cluster app-flags">
         <BoolField label="Магічний" {...data.bool("magical")} />

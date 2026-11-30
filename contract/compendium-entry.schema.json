@@ -34,7 +34,7 @@
     "edition": { "type": "string", "const": "2014" },
     "license": {
       "type": "string",
-      "enum": ["srd", "proprietary", "free", "third_party"]
+      "enum": ["srd", "proprietary", "free", "third_party", "homebrew"]
     },
     "url": { "type": ["string", "null"] },
     "page": { "type": ["integer", "null"] },
@@ -46,7 +46,7 @@
     "text_uk": { "type": ["string", "null"], "default": null },
     "data": {
       "type": "object",
-      "description": "Структуровані поля категорії. Набір ключів залежить від category; невідоме лишається null.",
+      "description": "Структуровані поля категорії. Набір ключів залежить від category; невідоме лишається null. Лише в записів license \"homebrew\" може бути ще data.homebrew (compendium-format.json → homebrew).",
       "additionalProperties": true
     },
     "status": {

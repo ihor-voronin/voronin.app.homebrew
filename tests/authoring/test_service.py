@@ -108,6 +108,27 @@ def test_publish_with_problems_creates_nothing(service, store, bus):
     assert bus.of(VersionPublished) == []
 
 
+def test_publish_refuses_an_incomplete_draft_with_one_problem_per_field(service, store):
+    entry = service.create(ALICE, "spell", spell(data={**fixture("spell").data, "level": None, "school": None}))
+
+    result = service.publish(ALICE, entry.id)
+
+    assert result.changed is False
+    assert [(problem.path, problem.message_uk) for problem in result.problems] == [
+        ("data.level", "Заповніть поле «Рівень»"),
+        ("data.school", "Заповніть поле «Школа»"),
+    ]
+    assert store.versions[entry.id] == []
+
+
+def test_publish_lists_incompleteness_beside_contract_problems(service):
+    entry = service.create(ALICE, "spell", spell(data={**fixture("spell").data, "level": None, "classes": ["Wizard"]}))
+
+    result = service.publish(ALICE, entry.id)
+
+    assert [problem.path for problem in result.problems] == ["data.level", "data.classes"]
+
+
 def test_publish_reports_builder_errors_as_problems(service, store):
     draft = replace(fixture("class"), mechanics={**fixture("class").mechanics, "caster_progression": "weird"})
     entry = service.create(ALICE, "class", draft)

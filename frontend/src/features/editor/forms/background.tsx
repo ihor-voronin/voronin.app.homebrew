@@ -23,7 +23,7 @@ export function BackgroundForm(props: FormProps) {
   return (
     <>
       <NameFields {...props} />
-      <TextField label="Особливість" hint="Назва вміння передісторії, його опис пишіть у тексті нижче." {...data.text("feature")} onChange={setFeature} />
+      <TextField label="Особливість" required hint="Назва вміння передісторії, його опис пишіть у тексті нижче." {...data.text("feature")} onChange={setFeature} />
       <TextBody {...props} hint="Опис передісторії та її особливості." />
       <LowerField label="Навички" hint="Володіння навичками, які дає передісторія." options={SKILL_OPTIONS} {...list("skill_proficiencies")} />
       <IntField label="Навичок на вибір" min={0} max={4} {...mech.int("skill_any")} />

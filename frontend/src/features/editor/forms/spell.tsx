@@ -21,8 +21,8 @@ export function SpellForm(props: FormProps) {
   return (
     <>
       <NameFields {...props} />
-      <IntField label="Рівень" hint="0 — замовляння." min={0} max={9} {...data.int("level")} />
-      <TextField label="Школа" options={SCHOOL_OPTIONS} {...data.text("school")} />
+      <IntField label="Рівень" hint="0 — замовляння." min={0} max={9} required {...data.int("level")} />
+      <TextField label="Школа" required options={SCHOOL_OPTIONS} {...data.text("school")} />
       <TextField label="Час накладання" hint="Наприклад: 1 дія, 1 бонусна дія, 1 хвилина." {...data.text("casting_time")} />
       <TextField label="Дистанція" hint="Наприклад: 18 метрів, на дотик, на себе." {...data.text("range")} />
       <TextField label="Компоненти" hint="Наприклад: V, S, M (мідний дріт)." {...data.text("components")} />

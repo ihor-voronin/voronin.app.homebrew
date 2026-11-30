@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, time
 
 from homebrew.authoring.domain.build import CATEGORIES, ENTRY_ID, build_compendium, build_mechanics, normalize_data
+from homebrew.authoring.domain.completeness import completeness_problems
 from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry, Visibility, content_hash
@@ -207,7 +208,13 @@ class AuthoringService:
         except ValueError as error:
             return [Problem("draft", str(error))]
         compendium["data"] = normalize_data(compendium["data"], self._contract.data_keys(entry.category))
-        problems = self._contract.problems(entry.category, compendium, mechanics)
+        problems = completeness_problems(entry.category, entry.draft)
+        named = {problem.path for problem in problems}  # the contract would only say the same again
+        problems += [
+            problem
+            for problem in self._contract.problems(entry.category, compendium, mechanics)
+            if problem.path not in named
+        ]
         return problems if problems else (compendium, mechanics)
 
     def _state(self, entry: HomebrewEntry) -> str:

@@ -179,5 +179,45 @@
       "feats",
       "items"
     ]
+  },
+  "homebrew": {
+    "$comment": "Записи з homebrew.voronin.app (voronin.app.homebrew docs/dnd-integration.md). Не з корпусу: приходять через API бібліотеки гравця і ніколи не потрапляють у /kb, мапи сайту й пошук.",
+    "license": "homebrew",
+    "source_id": "homebrew",
+    "edition": "2014",
+    "status": "verified",
+    "id": "^homebrew/(class|subclass|species|background|feat|optionalfeature|spell|item)/hb-[a-z0-9]{10}$",
+    "categories": [
+      "class",
+      "subclass",
+      "species",
+      "background",
+      "feat",
+      "optionalfeature",
+      "spell",
+      "item"
+    ],
+    "text": "markdown",
+    "text_rule": "text_en = text_uk = текст автора, Markdown без скелета книги: читачі беруть дані лише з data, текст не розбирають.",
+    "data_extra": {
+      "homebrew": {
+        "$comment": "Те, для чого у форматах dnd-sheet нема ключа. Лише в записах license homebrew; відсутнє, коли порожнє.",
+        "features": {
+          "$comment": "Лише вміння з використаннями: «N разів до відпочинку».",
+          "item": {
+            "name": "str",
+            "level": "int 1..20",
+            "uses": {
+              "count": "int >= 1",
+              "per": [
+                "short",
+                "long"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "version_key": "hb:<id>@<n>"
   }
 }

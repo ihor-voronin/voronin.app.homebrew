@@ -1,4 +1,0 @@
-{
-  "$comment": "Homebrew's only addition to dnd-sheet's contract (the byte copies beside this file): the value `homebrew` for `license` in compendium-entry.schema.json. JsonFormatContract adds it to the schema's enum when it loads; an overlay with any other key is refused. A new key appears in dnd-sheet first, then here.",
-  "license": "homebrew"
-}

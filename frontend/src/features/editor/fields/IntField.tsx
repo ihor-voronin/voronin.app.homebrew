@@ -1,4 +1,5 @@
 import { Field } from "../../../brand";
+import { requiredProps } from "./required";
 
 export interface IntFieldProps {
   label: string;
@@ -10,9 +11,11 @@ export interface IntFieldProps {
   note?: string;
   min?: number;
   max?: number;
+  /** Must be filled before publishing: marked with an asterisk and `aria-required`. */
+  required?: boolean;
 }
 
-export function IntField({ label, value, onChange, ...rest }: IntFieldProps) {
+export function IntField({ label, value, onChange, required, ...rest }: IntFieldProps) {
   return (
     <Field
       type="number"
@@ -25,6 +28,7 @@ export function IntField({ label, value, onChange, ...rest }: IntFieldProps) {
         const number = Number(raw);
         onChange(raw === "" || !Number.isFinite(number) ? null : Math.trunc(number));
       }}
+      {...requiredProps(required)}
       {...rest}
     />
   );

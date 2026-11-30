@@ -61,7 +61,7 @@ latest published version.
 ```
 
 - `category`: `class`, `subclass`, `species`, `background`, `feat`, `optionalfeature`, `spell`, `item`.
-- `compendium`: a `compendium-entry/1` record of dnd-sheet's `contract/` (copied here at commit `e78de08`):
+- `compendium`: a `compendium-entry/1` record of dnd-sheet's `contract/` (copied here at commit `ce81d2c`):
   `source_id: "homebrew"`, `edition: "2014"`, `license: "homebrew"`, `status: "verified"`,
   `url: "https://homebrew.voronin.app/e/<id>"`, `page: null`, `text_en` = `text_uk` = the author's text.
 - `mechanics`: the mechanics record for `class`, `species`, `background` (`source_id: "homebrew"`,
