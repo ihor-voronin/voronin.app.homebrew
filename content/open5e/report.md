@@ -9,24 +9,21 @@ Do not edit: run the mapper again.
 | Document | Kind | Fetched | Mapped | Skipped (dnd-sheet) | Skipped (duplicate) | Unmappable |
 |---|---|---:|---:|---:|---:|---:|
 | deepm | spell | 515 | 511 | 4 | 0 | 0 |
-| deepmx | spell | 64 | 64 | 0 | 0 | 0 |
 | toh | spell | 91 | 91 | 0 | 0 | 0 |
-| wz | spell | 43 | 43 | 0 | 0 | 0 |
 | a5e-ag | spell | 371 | 55 | 316 | 0 | 0 |
 | spells-that-dont-suck | spell | 180 | 180 | 0 | 0 | 0 |
 | open5e | spell | 2 | 0 | 2 | 0 | 0 |
-| kp | spell | 31 | 31 | 0 | 0 | 0 |
 | vom | item | 1063 | 1063 | 0 | 0 | 0 |
 | toh | feat | 13 | 13 | 0 | 0 | 0 |
 | tdcs | feat | 1 | 1 | 0 | 0 | 0 |
 | a5e-ag | feat | 59 | 59 | 0 | 0 | 0 |
-| **all** | **spell** | **1297** | **975** | **322** | **0** | **0** |
+| **all** | **spell** | **1159** | **837** | **322** | **0** | **0** |
 | **all** | **item** | **1063** | **1063** | **0** | **0** | **0** |
 | **all** | **feat** | **73** | **73** | **0** | **0** | **0** |
 
-## Batches (59 files)
+## Batches (54 files)
 
-- `content/open5e/spell/`: 28
+- `content/open5e/spell/`: 23
 - `content/open5e/item/`: 27
 - `content/open5e/feat/`: 4
 
@@ -383,20 +380,17 @@ None.
 - `vom_feather-token` Feather Token: dnd-sheet has a item named 'Feather Token', but this is another one: new kinds of feather token (Cloud, ...), not the DMG's Feather Token
 - `vom_spider-staff` Spider Staff: dnd-sheet has a item named 'Spider Staff', but this is another one: a staff of spider-web carving with charges, not Princes of the Apocalypse's Spider Staff
 
-## Left for Task 4 (licenses and translation)
+## Authors and source text
 
-Authors as the cards would show them (Open5e's, typos fixed in `AUTHOR_FIXES`); set them from each book's
-Section 15, placeholders such as «Not sure.» or «Various» especially:
+Authors as the cards show them: Open5e's, or `AUTHORS` (`common.py`) where the document's own notice
+(`translation/licenses/<document>.md`) says otherwise:
 
 - deepm: Dan Dillon, Chris Harris, and Jeff Lee
-- deepmx: Not sure.
-- toh: Kelly Pawlik, Ben McFarland, and Brian Suskind (fixed)
+- toh: Kelly Pawlik, Ben McFarland, and Brian Suskind (`AUTHORS`)
 - vom: Phillip Larwood, Jeff Lee, and Christopher Lockey
-- wz: Wolfgang Baur and others (fixed)
 - tdcs: Matthew Mercer, James Haeck
 - a5e-ag: EN Publishing
-- spells-that-dont-suck: Ben Somers / somanyrobots, Omega Ankh
-- kp: Various
+- spells-that-dont-suck: Omega Ankh and somanyrobots, with spells by KibblesTasty (`AUTHORS`)
 
 Source text is kept verbatim, its typos and stray characters included (e.g. «modifications:g» in
 `spells-that-dont-suck_reanimation`): the translation leaves such slips out rather than translating them.

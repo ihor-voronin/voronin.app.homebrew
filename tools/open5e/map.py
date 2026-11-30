@@ -36,11 +36,13 @@ from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import SOURCE_FIELDS, parse_record
 from tools.open5e.common import (
+    AUTHORS,
     DND_NAMES,
     INCLUDED,
     KINDS,
     OUT_DIR,
     RAW_DIR,
+    SAME_NAME_AS_DND,
     SRD_SPELL_NAMES,
     Kind,
     compact_name,
@@ -57,20 +59,8 @@ BATCH_SIZE = 40
 #: An English draft may take half of the import's size limit: Ukrainian letters take two bytes in UTF-8.
 MAX_ENGLISH_BYTES = MAX_DRAFT_BYTES // 2
 
-#: Open5e's document authors with their typos fixed (Open5e's own spelling otherwise).
-AUTHOR_FIXES = {
-    "toh": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
-    "wz": "Wolfgang Baur and others",
-}
-
 STATUSES = ("mapped", "skipped-dnd", "skipped-dup", "unmappable")
 
-#: Records whose name dnd-sheet also has, but which are other things: imported all the same (the report lists
-#: them; the translation keeps their own name instead of dnd-sheet's).
-SAME_NAME_AS_DND = {
-    "vom_feather-token": "new kinds of feather token (Cloud, ...), not the DMG's Feather Token",
-    "vom_spider-staff": "a staff of spider-web carving with charges, not Princes of the Apocalypse's Spider Staff",
-}
 #: Two same-name records of different documents are one reprint (the later one skipped) when their texts are at
 #: least this alike (`difflib` ratio) and their key facts (level and school, type and rarity, prerequisite) agree;
 #: otherwise both are imported.
@@ -523,7 +513,7 @@ def load_documents(raw_dir: Path) -> dict[str, Document]:
             key=key,
             title=(raw.get("name") or raw.get("display_name") or key).strip(),
             publisher=((raw.get("publisher") or {}).get("name") or "").strip(),
-            authors=AUTHOR_FIXES.get(key, (raw.get("author") or "").strip()),
+            authors=AUTHORS.get(key, (raw.get("author") or "").strip()),
             game_system=((raw.get("gamesystem") or {}).get("key") or "").strip(),
             licenses=tuple(sorted(_key(item) or "" for item in raw.get("licenses") or [])),
         )
@@ -797,25 +787,24 @@ def report(
         _list_section(lines, title, found, lambda o: o.reason)
     noted = [outcome for outcome in outcomes if outcome.status == "mapped" and outcome.note]
     _list_section(lines, "Imported although the name is shared (each keeps its own name)", noted, lambda o: o.note)
-    _left_for_task_4(lines, outcomes, documents or {})
+    _authors_section(lines, outcomes, documents or {})
     return "\n".join(lines) + "\n"
 
 
-def _left_for_task_4(lines: list[str], outcomes: Sequence[Outcome], documents: dict[str, Document]) -> None:
-    """What the mapper leaves as Open5e has it: the authors of the documents in the batches (to be set from each
-    book's Section 15 before the cards go live) and the source text, kept verbatim."""
+def _authors_section(lines: list[str], outcomes: Sequence[Outcome], documents: dict[str, Document]) -> None:
+    """The authors the cards show per document in the batches, and how the source text is kept."""
     used = sorted({o.document for o in outcomes if o.status == "mapped"}, key=INCLUDED.index)
     lines += [
         "",
-        "## Left for Task 4 (licenses and translation)",
+        "## Authors and source text",
         "",
-        "Authors as the cards would show them (Open5e's, typos fixed in `AUTHOR_FIXES`); set them from each book's",
-        "Section 15, placeholders such as «Not sure.» or «Various» especially:",
+        "Authors as the cards show them: Open5e's, or `AUTHORS` (`common.py`) where the document's own notice",
+        "(`translation/licenses/<document>.md`) says otherwise:",
         "",
     ]
     for key in used:
         if (document := documents.get(key)) is not None:
-            fixed = " (fixed)" if key in AUTHOR_FIXES else ""
+            fixed = " (`AUTHORS`)" if key in AUTHORS else ""
             lines.append(f"- {key}: {document.authors or '(none)'}{fixed}")
     lines += [
         "",

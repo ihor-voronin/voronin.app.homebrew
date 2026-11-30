@@ -11,7 +11,7 @@ from homebrew.authoring.domain.build import build_records
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import parse_record
-from tools.open5e.common import KIND_BY_ENDPOINT, write_json
+from tools.open5e.common import INCLUDED, KIND_BY_ENDPOINT, write_json
 from tools.open5e.map import (
     Unmappable,
     load_documents,
@@ -33,6 +33,13 @@ def recorded(endpoint: str) -> dict[str, dict]:
 
 
 SPELLS, ITEMS, FEATS = recorded("spells"), recorded("magicitems"), recorded("feats")
+
+
+@pytest.fixture(autouse=True)
+def _kp_taken(monkeypatch):
+    """The recorded fixtures use `kp` (left out since Task 4: no verifiable Section 15) as the compilation listed
+    last; the preference logic is the same for any document, so the tests take it back in."""
+    monkeypatch.setattr("tools.open5e.map.INCLUDED", (*INCLUDED, "kp"))
 
 
 def spell(key: str, **changes) -> dict:
@@ -522,9 +529,9 @@ def test_unknown_html_is_unmappable():
         map_spell(record)
 
 
-def test_report_leaves_authors_and_source_quirks_for_task_4(tmp_path: Path):
+def test_report_lists_the_cards_authors_and_source_quirks(tmp_path: Path):
     _, out = run(tmp_path, spells=[SPELLS["kp_ambush"]], feats=[FEATS["toh_harrier"]])
     report = (out / "report.md").read_text(encoding="utf-8")
-    assert "## Left for Task 4" in report
-    assert "- toh: Kelly Pawlik, Ben McFarland, and Brian Suskind (fixed)" in report
+    assert "## Authors and source text" in report
+    assert "- toh: Kelly Pawlik, Ben McFarland, and Brian Suskind (`AUTHORS`)" in report
     assert "- kp: Various" in report

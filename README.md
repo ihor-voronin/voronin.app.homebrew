@@ -145,8 +145,9 @@ For each record it does the following:
 
 A re-run with the same files changes nothing.
 
-1. **Batch files to the server**, readable by the image's user (uid 10001):
-   `scp -r <batch dir> <server>:/tmp/<wave>`, then on the server
+1. **Batch files to the server**, readable by the image's user (uid 10001). Only translated batches that pass
+   `tools.open5e.check` (`*.uk.json`; never `content/open5e` as a whole: it also holds the English batches and
+   `_excluded/`): `scp -r <batch dir> <server>:/tmp/<wave>`, then on the server
    `sudo mkdir -p /opt/homebrew/import && sudo mv /tmp/<wave> /opt/homebrew/import/ && sudo chmod -R a+rX /opt/homebrew/import`.
 2. **The running image**: `IMAGE=$(docker inspect -f '{{.Image}}' homebrew-app)`, the image id of the running
    container. A tag such as `homebrew:local` may already point at a newer build. The import must match the code

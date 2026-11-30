@@ -11,6 +11,7 @@ Run everything from the repo root:
 uv run python -m tools.open5e.fetch            # API → var/open5e/raw/ (git-ignored cache)
 uv run python -m tools.open5e.map              # raw → content/open5e/<kind>/<document>-NNN.en.json + report.md
 uv run python -m tools.open5e.dnd              # re-pin dnd-sheet's names (needs ../dnd-sheet), then map again
+uv run python -m tools.open5e.check FILE.uk.json   # a translated batch against its English one (translation/BRIEF.md)
 ```
 
 ## fetch
@@ -26,11 +27,15 @@ A listing whose records do not add up to the API's `count` is an error.
 ## What is taken
 
 `common.py`: `INCLUDED` lists the documents in order of preference (it decides which copy of a name is kept),
-`EXCLUDED` the ones left out (the SRDs, creature-only books, `core`, the icons). Task 4 removes a document from
-`INCLUDED` when no verifiable OGL Section 15 is found for it. The license on a card: CC-BY-4.0 when the document has
-it (dual-licensed included), else OGL-1.0a (else ORC). `url`: the record's page on open5e.com (`/spells/<key>`,
-`/magic-items/<key>`, `/feats/<key>`). `authors`: the document's author as Open5e gives it, with `AUTHOR_FIXES`
-(`map.py`) for its typos.
+`EXCLUDED` the ones left out (the SRDs, creature-only books, `core`, the icons) and `NO_NOTICE` the open documents
+left out because their license notice could not be verified (Task 4: `deepmx`, `wz`, `kp` — Open5e's only notice is
+«© Open Design LLC»; `open5e-2024` — none; `bfrd` — Open5e and the publisher disagree on the license). Their English
+batches are in `content/open5e/_excluded/`, never applied. Every document in `INCLUDED` has its notice in
+`translation/licenses/<document>.md` (OGL Section 15 verbatim, or the CC-BY attribution, with the URL it came from)
+and the full OGL in `translation/licenses/OGL-1.0a.md`; a test holds the batches to them. The license on a card:
+CC-BY-4.0 when the document has it (dual-licensed included), else OGL-1.0a (else ORC). `url`: the record's page on
+open5e.com (`/spells/<key>`, `/magic-items/<key>`, `/feats/<key>`). `authors`: the document's author as Open5e gives
+it, or `AUTHORS` (`common.py`) where the document's own notice says otherwise (Open5e's typos and placeholders).
 
 ## map
 
@@ -44,13 +49,13 @@ Every fetched record gets exactly one outcome, counted per document and kind in 
   name (accents, case, apostrophes and punctuation ignored; also with the spaces removed, so `Eye bite` is
   `Eyebite`). The names are pinned in `dnd_names/names.json` with the dnd-sheet commit (`python -m tools.open5e.dnd`),
   so the tools work without the sibling repo. A spell under its SRD name (`Arcane Hand`) counts as the handbook's
-  (`Bigby's Hand`): `SRD_SPELL_NAMES` in `common.py`. Exceptions: `SAME_NAME_AS_DND` in `map.py` lists records that
+  (`Bigby's Hand`): `SRD_SPELL_NAMES` in `common.py`. Exceptions: `SAME_NAME_AS_DND` in `common.py` lists records that
   share a dnd-sheet name but are other things (vom's Feather Token and Spider Staff); they are imported and the
   report lists them, so the translation keeps their own name instead of dnd-sheet's.
 - **skipped (duplicate)** — a reprint: another taken document has a mapped record with the same name (same keys as
   above), a text at least 80% alike (`REPRINT_RATIO`, `difflib`) and the same key facts (level and school, type and
-  rarity, or prerequisite). The document listed first in `INCLUDED` keeps it (`kp`, the Kobold Press compilation, is
-  last). Same-name records that differ are all imported and listed in the report as «same name, different content».
+  rarity, or prerequisite). The document listed first in `INCLUDED` keeps it (the original books before the reference
+  documents). Same-name records that differ are all imported and listed in the report as «same name, different content».
 - **unmappable** — the mapper cannot say it in homebrew's format (an unknown school, item category or rarity, no
   level, an unknown casting time, HTML it cannot convert, a draft the contract refuses): listed with the reason.
 
@@ -91,3 +96,25 @@ list (an item per benefit). Open5e's `type` is `GENERAL` for all of them.
 `tests/tools/test_open5e_fetch.py` (a fake transport) and `tests/tools/test_open5e_map.py` (records recorded from the
 API in `tests/tools/fixtures/open5e/`; edge cases are copies of them changed in the test). No test reaches the
 network.
+
+## Translation and check
+
+The translation kit is `translation/`: byte copies of dnd-sheet's translation rules, glossary and name layers
+(`SOURCE` names the dnd-sheet commit; a test compares them with `../dnd-sheet` when it is there), homebrew's
+Russianism list `avoid-homebrew.yml`, the translators' brief `BRIEF.md` and the license notices `licenses/`. A
+translator writes `content/open5e/<kind>/<document>-NNN.uk.json` next to the English batch and runs
+
+```sh
+uv run python -m tools.open5e.check content/open5e/<kind>/<document>-NNN.uk.json [--en ENGLISH.en.json]
+```
+
+which prints `<source_key>: <reason>` per problem and exits 1, or `<file>: записів N, зауважень немає` and 0:
+records matched by `source_key` (missing, extra, repeated), fields (missing, extra, a non-text field or `name_en`
+changed), and per text: empty, dice and numbers (thousands separators and ordinals aside), Markdown link targets and
+shape (paragraphs, list items, table rows, headings, `**`), Latin-letter words (dice, links, Roman numerals aside),
+the glossary's and homebrew's `avoid` patterns (a match inside a name dnd-sheet has is allowed), the apostrophe `’`,
+length 60–180% of the English (texts of 80+ characters); `name_uk` without parentheses and equal to dnd-sheet's name
+for a name dnd-sheet has (`SAME_NAME_AS_DND` aside). Tests: `tests/tools/test_check.py` (a test per rule, the pinned
+files, the licenses, the brief's examples).
+
+Apply only the `*.uk.json` files: `content/open5e` as a whole also holds the English batches and `_excluded/`.

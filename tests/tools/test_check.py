@@ -1,0 +1,565 @@
+"""`tools.open5e.check`: every rule a translated batch is held to, and the pinned dnd-sheet files."""
+
+import copy
+import json
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+import yaml
+
+from tools.open5e.check import TRANSLATION, Problem, check_batch, load_rules, main, read_source
+from tools.open5e.common import INCLUDED, NO_NOTICE, REPO
+
+RULES = load_rules()
+DND_SHEET = REPO.parent / "dnd-sheet"
+
+TEXT = (
+    "You imbue a terrifying visage onto a gourd and toss it ahead of you to a spot of your choosing within range. "
+    "Each creature within 15 feet of that spot takes 6d8 psychic damage and becomes frightened of you for 1 minute; "
+    "a successful Wisdom saving throw halves the damage and negates the fright."
+)
+TEXT_UK = (
+    "Ви надаєте гарбузу жахливого обличчя й кидаєте його в обрану точку в межах дистанції. Кожна істота в межах "
+    "15 футів від цієї точки отримує 6d8 психічного урону й стає переляканою вами на 1 хвилину; успішний рятівний "
+    "кидок Мудрості вдвічі зменшує урон і скасовує переляк."
+)
+HIGHER = (
+    "If you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot "
+    "level above 4th."
+)
+HIGHER_UK = (
+    "Якщо ви чаруєте це закляття, використовуючи комірку 5-го рівня або вищого, урон збільшується на 1d8 за кожен "
+    "рівень комірки вище 4-го."
+)
+SOURCE = {
+    "document_key": "deepm",
+    "document_title": "Deep Magic for 5th Edition",
+    "publisher": "Kobold Press",
+    "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+    "game_system": "5e-2014",
+    "license": "OGL-1.0a",
+    "url": "https://open5e.com/spells/deepm_abhorrent-apparition",
+}
+
+
+def spell_en(key: str = "deepm_abhorrent-apparition", name: str = "Abhorrent Apparition") -> dict:
+    return {
+        "source_key": key,
+        "kind": "spell",
+        "draft": {
+            "name_uk": name,
+            "name_en": name,
+            "text_uk": TEXT,
+            "data": {
+                "level": 4,
+                "school": "illusion",
+                "ritual": False,
+                "concentration": False,
+                "casting_time": "1 action",
+                "range": "60 feet",
+                "components": "M (a gourd with a face carved on it)",
+                "duration": "Instantaneous",
+                "classes": ["bard", "sorcerer", "wizard"],
+                "at_higher_levels": HIGHER,
+            },
+            "mechanics": None,
+            "features": [],
+        },
+        "source": dict(SOURCE),
+    }
+
+
+def spell_uk(
+    key: str = "deepm_abhorrent-apparition", name: str = "Жахлива примара", name_en: str = "Abhorrent Apparition"
+) -> dict:
+    record = spell_en(key, name_en)
+    record["draft"].update(name_uk=name, text_uk=TEXT_UK)
+    record["draft"]["data"].update(
+        casting_time="1 дія",
+        range="60 футів",
+        components="М (гарбуз із вирізаним на ньому обличчям)",
+        duration="Миттєва",
+        at_higher_levels=HIGHER_UK,
+    )
+    return record
+
+
+def item_en() -> dict:
+    return {
+        "source_key": "vom_test-blade",
+        "kind": "item",
+        "draft": {
+            "name_uk": "Test Blade",
+            "name_en": "Test Blade",
+            "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. It weighs 3 lb.",
+            "data": {
+                "item_type": "weapon",
+                "rarity": "uncommon",
+                "magical": True,
+                "attunement": False,
+                "base_item": "Longsword",
+                "group": "martial weapon",
+                "cost": None,
+                "weight": "3 lb.",
+                "armor_class": None,
+                "damage": "1d8 slashing",
+                "properties": "Versatile (1d10)",
+                "stealth": None,
+                "strength": None,
+            },
+            "mechanics": None,
+            "features": [],
+        },
+        "source": {**SOURCE, "document_key": "vom", "url": "https://open5e.com/magic-items/vom_test-blade"},
+    }
+
+
+def item_uk() -> dict:
+    record = item_en()
+    record["draft"].update(
+        name_uk="Випробувальний клинок",
+        text_uk="Ви отримуєте бонус +1 до кидків атаки й урону цією магічною зброєю. Вона важить 3 фнт.",
+    )
+    record["draft"]["data"].update(
+        base_item="Довгий меч",
+        group="бойова зброя",
+        weight="3 фнт.",
+        damage="1d8 рубаний",
+        properties="Універсальна (1d10)",
+    )
+    return record
+
+
+def batch(*records: dict) -> dict:
+    return {"records": [copy.deepcopy(record) for record in records]}
+
+
+def problems(en: dict, uk: dict) -> list[str]:
+    return [problem.line() for problem in check_batch(en, uk, RULES)]
+
+
+def one_uk(change) -> list[str]:
+    """The problems of a one-spell batch whose Ukrainian record `change` edits in place."""
+    uk = spell_uk()
+    change(uk)
+    return problems(batch(spell_en()), batch(uk))
+
+
+def text(value: str):
+    def change(record: dict) -> None:
+        record["draft"]["text_uk"] = value
+
+    return change
+
+
+# --- a good batch -------------------------------------------------------------
+
+
+def test_a_good_translation_passes():
+    assert problems(batch(spell_en(), item_en()), batch(item_uk(), spell_uk())) == []
+
+
+def test_problem_line_is_key_and_reason():
+    assert Problem("deepm_x", "немає запису").line() == "deepm_x: немає запису"
+
+
+# --- records and fields -------------------------------------------------------
+
+
+def test_missing_record_is_reported_by_key():
+    found = problems(batch(spell_en(), item_en()), batch(spell_uk()))
+    assert found == ["vom_test-blade: немає запису в перекладі"]
+
+
+def test_records_are_matched_by_key_not_position():
+    other_en, other_uk = spell_en("deepm_other", "Other"), spell_uk("deepm_other", "Інша примара", "Other")
+    assert problems(batch(spell_en(), other_en), batch(other_uk, spell_uk())) == []
+
+
+def test_extra_and_repeated_records_are_reported():
+    found = problems(batch(spell_en()), batch(spell_uk(), spell_uk(), spell_uk("deepm_stray")))
+    assert "deepm_abhorrent-apparition: запис повторюється" in found
+    assert "deepm_stray: зайвий запис: в англійському файлі його немає" in found
+
+
+def test_a_file_that_is_not_a_batch_is_reported():
+    assert problems(batch(spell_en()), {"rows": []}) == ["файл: немає списку records"]
+
+
+def test_missing_field_is_reported():
+    found = one_uk(lambda r: r["draft"]["data"].pop("range"))
+    assert found == ["deepm_abhorrent-apparition: немає поля draft.data.range"]
+
+
+def test_extra_field_is_reported():
+    found = one_uk(lambda r: r["draft"].update(notes="мої нотатки"))
+    assert found == ["deepm_abhorrent-apparition: зайве поле draft.notes"]
+
+
+@pytest.mark.parametrize(
+    ("path", "value"),
+    [
+        (("kind",), "feat"),
+        (("source", "authors"), "Хтось"),
+        (("draft", "data", "level"), 5),
+        (("draft", "data", "school"), "ілюзія"),
+        (("draft", "data", "classes"), ["бард"]),
+        (("draft", "mechanics"), {}),
+    ],
+)
+def test_fields_that_are_not_text_must_stay_as_in_english(path, value):
+    def change(record: dict) -> None:
+        target = record
+        for step in path[:-1]:
+            target = target[step]
+        target[path[-1]] = value
+
+    found = one_uk(change)
+    assert len(found) == 1
+    assert found[0].startswith(f"deepm_abhorrent-apparition: змінено {'.'.join(path)}")
+
+
+def test_name_en_must_stay_unchanged():
+    found = one_uk(lambda r: r["draft"].update(name_en="Жахлива примара"))
+    assert found == ["deepm_abhorrent-apparition: змінено draft.name_en (було «Abhorrent Apparition»)"]
+
+
+def test_a_null_text_field_stays_null():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["data"]["at_higher_levels"] = None
+    assert problems(batch(en), batch(uk)) == [
+        "deepm_abhorrent-apparition: draft.data.at_higher_levels: в англійському null, у перекладі теж має бути null"
+    ]
+
+
+# --- empty text and names -----------------------------------------------------
+
+
+@pytest.mark.parametrize("value", ["", "   ", None])
+def test_empty_text_is_reported(value):
+    assert one_uk(text(value)) == ["deepm_abhorrent-apparition: draft.text_uk: порожній текст"]
+
+
+def test_empty_data_text_is_reported():
+    found = one_uk(lambda r: r["draft"]["data"].update(duration=""))
+    assert found == ["deepm_abhorrent-apparition: draft.data.duration: порожній текст"]
+
+
+def test_name_uk_must_be_present():
+    found = one_uk(lambda r: r["draft"].update(name_uk=" "))
+    assert found == ["deepm_abhorrent-apparition: draft.name_uk: порожній текст"]
+
+
+def test_name_uk_has_no_parentheses():
+    found = one_uk(lambda r: r["draft"].update(name_uk="Жахлива примара (Abhorrent Apparition)"))
+    assert "deepm_abhorrent-apparition: draft.name_uk: без дужок — англійську назву сайт додає сам" in found
+
+
+def test_a_name_dnd_sheet_has_must_be_dnd_sheets():
+    en, uk = spell_en("deepm_fireball", "Fireball"), spell_uk("deepm_fireball", "Вогняна сфера", "Fireball")
+    assert problems(batch(en), batch(uk)) == [
+        "deepm_fireball: draft.name_uk: dnd-sheet називає «Fireball» «Вогняна куля» — пишіть так само"
+    ]
+    assert problems(batch(en), batch(spell_uk("deepm_fireball", "Вогняна куля", "Fireball"))) == []
+
+
+def test_the_same_name_exceptions_keep_their_own_name():
+    en = item_en()
+    en["source_key"] = "vom_feather-token"
+    en["draft"]["name_uk"] = en["draft"]["name_en"] = "Feather Token"
+    uk = item_uk()
+    uk["source_key"] = "vom_feather-token"
+    uk["draft"].update(name_en="Feather Token", name_uk="Пір’яний жетон")
+    assert all("dnd-sheet називає" not in line for line in problems(batch(en), batch(uk)))
+
+
+# --- numbers, dice, markdown --------------------------------------------------
+
+
+def test_lost_dice_is_reported():
+    found = one_uk(text(TEXT_UK.replace("6d8", "6к8")))
+    assert "deepm_abhorrent-apparition: draft.text_uk: загублено кістку 6d8" in found
+
+
+def test_changed_dice_is_reported_both_ways():
+    found = one_uk(text(TEXT_UK.replace("6d8", "6d6")))
+    assert "deepm_abhorrent-apparition: draft.text_uk: загублено кістку 6d8" in found
+    assert "deepm_abhorrent-apparition: draft.text_uk: зайва кістка 6d6" in found
+
+
+def test_lost_number_is_reported():
+    found = one_uk(text(TEXT_UK.replace("15 футів", "4,5 метра")))
+    assert "deepm_abhorrent-apparition: draft.text_uk: загублено число 15" in found
+
+
+def test_numbers_in_data_fields_are_checked():
+    found = one_uk(lambda r: r["draft"]["data"].update(range="18 метрів"))
+    assert found == ["deepm_abhorrent-apparition: draft.data.range: загублено число 60"]
+
+
+def test_ordinals_and_thousands_are_not_false_alarms():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + " It costs 1,000 gp at 5th level."
+    uk["draft"]["text_uk"] = TEXT_UK + " На 5-му рівні це коштує 1 000 зм."
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_markdown_links_keep_their_target():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + " As [dispel magic](https://api.open5e.com/spells/dispel-magic)."
+    uk["draft"]["text_uk"] = TEXT_UK + " Як [розвіювання магії](https://api.open5e.com/spells/dispel-magic)."
+    assert problems(batch(en), batch(uk)) == []
+    uk["draft"]["text_uk"] = TEXT_UK + " Як розвіювання магії."
+    assert problems(batch(en), batch(uk)) == [
+        "deepm_abhorrent-apparition: draft.text_uk: загублено посилання https://api.open5e.com/spells/dispel-magic"
+    ]
+
+
+def test_markdown_structure_must_stay():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + "\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |"
+    uk["draft"]["text_uk"] = TEXT_UK + "\n\n- один\n- два\n\n| а | б |\n|---|---|\n| 1 | 2 |"
+    assert problems(batch(en), batch(uk)) == []
+    uk["draft"]["text_uk"] = TEXT_UK + "\n\nОдин і два.\n\n| а | б |\n|---|---|\n| 1 | 2 |"
+    assert problems(batch(en), batch(uk)) == [
+        "deepm_abhorrent-apparition: draft.text_uk: markdown змінено: пунктів списку 2 → 0"
+    ]
+
+
+# --- Latin letters ------------------------------------------------------------
+
+
+def test_a_latin_word_left_is_reported():
+    found = one_uk(text(TEXT_UK.replace("Мудрості", "Wisdom")))
+    assert "deepm_abhorrent-apparition: draft.text_uk: латиницею «Wisdom»" in found
+
+
+def test_abbreviations_left_in_latin_are_reported():
+    found = one_uk(lambda r: r["draft"]["data"].update(components="M (гарбуз із вирізаним на ньому обличчям)"))
+    assert found == ["deepm_abhorrent-apparition: draft.data.components: латиницею «M»"]
+
+
+def test_dice_roman_numerals_and_links_are_allowed_in_latin():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + " Roll a d20 and a d% for type II, see [wish](https://api.open5e.com/spells/wish)."
+    uk["draft"]["text_uk"] = (
+        TEXT_UK + " Киньте d20 і d% для типу II, див. [бажання](https://api.open5e.com/spells/wish)."
+    )
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_a_latin_name_is_reported():
+    found = one_uk(lambda r: r["draft"].update(name_uk="Abhorrent Apparition"))
+    assert "deepm_abhorrent-apparition: draft.name_uk: латиницею «Abhorrent», «Apparition»" in found
+
+
+# --- forbidden words ----------------------------------------------------------
+
+
+def test_a_glossary_avoid_hit_is_reported():
+    found = one_uk(text(TEXT_UK.replace("рятівний кидок", "кидок порятунку")))
+    assert "deepm_abhorrent-apparition: draft.text_uk: «кидок порятунку» — за глосарієм «Рятівний кидок»" in found
+
+
+def test_a_homebrew_avoid_hit_is_reported():
+    found = one_uk(lambda r: r["draft"]["data"].update(at_higher_levels=HIGHER_UK.replace("комірку", "ячейку")))
+    assert found == ["deepm_abhorrent-apparition: draft.data.at_higher_levels: «ячейк» — пишіть «Комірка закляття»"]
+
+
+@pytest.mark.parametrize(
+    ("russianism", "fixed"),
+    [
+        ("заклинання", "закляття"),
+        ("персонаж 5-го уровня", "персонаж 5-го рівня"),
+        ("палаючий гарбуз", "вогняний гарбуз"),
+        ("магический гарбуз", "магічний гарбуз"),
+        ("если гарбуз", "якщо гарбуз"),
+    ],
+)
+def test_russianisms_are_reported(russianism, fixed):
+    assert one_uk(text(f"{TEXT_UK} {fixed}.")) == []
+    found = one_uk(text(f"{TEXT_UK} {russianism}."))
+    assert len(found) == 1
+    assert "— пишіть" in found[0]
+
+
+def test_a_dnd_sheet_name_is_never_a_forbidden_word():
+    # «Бойовий заклинатель» (War Caster) and «Палаюча сфера» (Flaming Sphere) are dnd-sheet's names.
+    assert one_uk(text(f"{TEXT_UK} Риса «Бойовий заклинатель» і закляття *палаюча сфера*.")) == []
+
+
+def test_canonical_terms_trip_no_forbidden_pattern():
+    terms = [term["uk"] for term in yaml.safe_load(read(TRANSLATION / "glossary.uk.yml"))["terms"]]
+    assert [term for term in terms if RULES.forbidden_hits(term)] == []
+
+
+def test_few_dnd_names_need_the_exemption():
+    # A pattern that matched many of dnd-sheet's names would be too broad: only a handful may need the exemption.
+    assert 0 < len(RULES.exempt_names) < 30
+    assert "бойовий заклинатель" in RULES.exempt_names
+
+
+def test_every_forbidden_pattern_compiles_and_has_a_replacement():
+    data = yaml.safe_load(read(TRANSLATION / "avoid-homebrew.yml"))
+    for term in data["terms"]:
+        assert term["uk"].strip()
+        for pattern in term["avoid"]:
+            re.compile(pattern)
+
+
+# --- apostrophe and length ----------------------------------------------------
+
+
+@pytest.mark.parametrize("apostrophe", ["'", "ʼ"])
+def test_the_apostrophe_is_typographic(apostrophe):
+    found = one_uk(text(TEXT_UK.replace("обличчя", f"обличчя м{apostrophe}яке")))
+    assert found == [f"deepm_abhorrent-apparition: draft.text_uk: апостроф {apostrophe} — пишіть ’"]
+
+
+def test_too_short_translation_is_reported():
+    found = one_uk(text("Кожна істота в межах 15 футів отримує 6d8 психічного урону на 1 хвилину."))
+    assert found == ["deepm_abhorrent-apparition: draft.text_uk: довжина 24% від англійського (норма 60–180%)"]
+
+
+def test_too_long_translation_is_reported():
+    found = one_uk(text(TEXT_UK + " " + TEXT_UK.replace("6d8", "ще раз").replace("15", "ці").replace("1 ", "")))
+    assert len(found) == 1
+    assert "довжина" in found[0]
+    assert "(норма 60–180%)" in found[0]
+
+
+def test_short_fields_have_no_length_rule():
+    assert one_uk(lambda r: r["draft"]["data"].update(duration="Миттєва дія закляття, що триває одну мить")) == []
+
+
+# --- the command --------------------------------------------------------------
+
+
+def write(path: Path, value: object) -> Path:
+    path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def test_command_reads_the_english_next_to_the_file(tmp_path, capsys):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk = write(tmp_path / "deepm-001.uk.json", batch(spell_uk()))
+    assert main([str(uk)]) == 0
+    assert "deepm-001.uk.json: записів 1, зауважень немає" in capsys.readouterr().out
+
+
+def test_command_lists_problems_and_fails(tmp_path, capsys):
+    en = write(tmp_path / "english.json", batch(spell_en(), item_en()))
+    uk = write(tmp_path / "deepm-001.uk.json", batch(spell_uk()))
+    assert main([str(uk), "--en", str(en)]) == 1
+    assert "vom_test-blade: немає запису в перекладі" in capsys.readouterr().out.splitlines()
+
+
+def test_command_reports_unreadable_json(tmp_path, capsys):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk = tmp_path / "deepm-001.uk.json"
+    uk.write_text("{", encoding="utf-8")
+    assert main([str(uk)]) == 1
+    assert "файл: невалідний JSON" in capsys.readouterr().out
+
+
+def test_command_needs_an_english_file(tmp_path):
+    uk = write(tmp_path / "notes.json", batch(spell_uk()))
+    with pytest.raises(SystemExit) as stopped:
+        main([str(uk)])
+    assert stopped.value.code == 2
+
+
+# --- pinned dnd-sheet files ---------------------------------------------------
+
+
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def test_source_names_the_commit_and_every_pinned_file():
+    commit, files = read_source()
+    assert re.fullmatch(r"[0-9a-f]{40}", commit)
+    pinned = sorted(
+        str(path.relative_to(TRANSLATION)).replace("\\", "/")
+        for path in TRANSLATION.rglob("*")
+        if path.is_file() and path.parent != TRANSLATION / "licenses"
+    )
+    ours = {"SOURCE", "avoid-homebrew.yml", "BRIEF.md"}
+    assert sorted(files) == [path for path in pinned if path not in ours]
+    assert {"translation-rules.md", "glossary.uk.yml", "names/spells.json"} <= set(files)
+
+
+@pytest.mark.skipif(not (DND_SHEET / ".git").exists(), reason="the dnd-sheet checkout is not next to this repo")
+def test_pinned_files_equal_dnd_sheet_at_the_source_commit():
+    commit, files = read_source()
+    for here, there in files.items():
+        original = subprocess.run(
+            ["git", "-C", str(DND_SHEET), "show", f"{commit}:{there}"], check=True, capture_output=True
+        ).stdout
+        assert (TRANSLATION / here).read_bytes() == original, here
+
+
+# --- licenses -----------------------------------------------------------------
+
+LICENSES = TRANSLATION / "licenses"
+HEADINGS = {"OGL-1.0a": "## OGL Section 15", "CC-BY-4.0": "## Атрибуція (CC-BY-4.0)"}
+
+
+def test_every_document_taken_has_its_license_file_and_none_left_out_has():
+    assert sorted(path.stem for path in LICENSES.glob("*.md")) == sorted([*INCLUDED, "OGL-1.0a"])
+    assert not set(NO_NOTICE) & set(INCLUDED)
+    assert "END OF LICENSE" in read(LICENSES / "OGL-1.0a.md")
+
+
+def test_every_batch_record_matches_its_documents_license_file():
+    for path in sorted((REPO / "content" / "open5e").glob("*/*.en.json")):
+        if path.parent.name.startswith("_"):
+            continue
+        for record in json.loads(read(path))["records"]:
+            source = record["source"]
+            assert source["document_key"] in INCLUDED, record["source_key"]
+            notice = read(LICENSES / f"{source['document_key']}.md")
+            assert HEADINGS[source["license"]] in notice, record["source_key"]
+            assert f"- Автори: {source['authors']}\n" in notice, record["source_key"]
+
+
+def test_an_untranslated_text_names_a_few_latin_words_only():
+    found = one_uk(text(TEXT))
+    latin = [line for line in found if "латиницею" in line]
+    assert latin == [
+        "deepm_abhorrent-apparition: draft.text_uk: латиницею «You», «imbue», «a», «terrifying», «visage», «onto», "
+        "«gourd», «and», «toss», «it» і ще 28"
+    ]
+
+
+# --- the brief ----------------------------------------------------------------
+
+
+def brief_examples() -> list[tuple[str, dict, dict]]:
+    """The brief's worked examples: (source_key, English draft, Ukrainian draft) as its JSON blocks give them."""
+    brief = read(TRANSLATION / "BRIEF.md")
+    brief = brief[brief.index("## Приклади") : brief.index("## Перевірка")]
+    examples = []
+    for section in re.split(r"^### ", brief, flags=re.M)[1:]:
+        key = re.search(r"\(`([^`]+)`", section).group(1)
+        blocks = [json.loads("{" + block + "}") for block in re.findall(r"```json\n(.*?)\n```", section, re.S)]
+        examples.append((key, *blocks))
+    return examples
+
+
+def test_the_brief_examples_pass_the_check():
+    examples = brief_examples()
+    assert [key for key, *_ in examples] == ["deepm_boiling-oil", "vom_blackguards-handaxe", "toh_harrier"]
+    by_key = {
+        record["source_key"]: record
+        for path in (REPO / "content" / "open5e").glob("*/*.en.json")
+        for record in json.loads(read(path))["records"]
+    }
+    for key, english, ukrainian in examples:
+        record = by_key[key]
+        assert {name: record["draft"][name] for name in english} == english, key
+        translated = copy.deepcopy(record)
+        translated["draft"].update(ukrainian)
+        assert problems(batch(record), batch(translated)) == [], key
