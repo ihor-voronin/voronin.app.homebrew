@@ -1,0 +1,34 @@
+# CI: every PR into main and every push to main.
+#
+#   checks  every file in deploy/secrets/ is encrypted in git (git-crypt) and the rulesets parse.
+#           Ruff, the unit tests and the deploy files join it with the first code (stage 1);
+#           an `integration` job comes with the image.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Secrets are encrypted
+        run: python scripts/check_secrets_encrypted.py
+      - name: Rulesets parse
+        run: for f in .github/rulesets/*.json; do python -m json.tool "$f" > /dev/null; done
