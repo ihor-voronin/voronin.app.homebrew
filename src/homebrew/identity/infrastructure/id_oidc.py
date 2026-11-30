@@ -204,8 +204,12 @@ class IdClient:
         return IdTokens(profile=profile_from_claims(claims), id_token=id_token)
 
     def verify_logout_token(self, token: str) -> LogoutClaims:
-        """`logout_token` → its `sid` and `sub`, at least one of them; otherwise `IdError`."""
-        claims = self._decode(token, require=["iat"])
+        """`logout_token` → its `sid` and `sub`, at least one of them; otherwise `IdError`.
+
+        `exp` and `jti` are required too: ZITADEL's back-channel worker always sets both (exp = now + the token
+        lifetime, jti from its id generator). No replay cache: replaying a logout only logs out again.
+        """
+        claims = self._decode(token, require=["iat", "exp", "jti"])
         events = claims.get("events")
         if not isinstance(events, dict) or LOGOUT_EVENT not in events:
             raise IdError("logout_token без події виходу")

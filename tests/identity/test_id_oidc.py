@@ -90,6 +90,7 @@ class FakeId:
             "iss": ISSUER,
             "aud": CLIENT,
             "iat": int(time.time()),
+            "exp": int(time.time()) + 120,
             "jti": "j1",
             "events": {LOGOUT_EVENT: {}},
             "sid": "sid-1",
@@ -235,6 +236,9 @@ def test_logout_token(client: IdClient, fake: FakeId) -> None:
         fake.logout_token(nonce="n"),
         fake.logout_token(sid=None, sub=None),
         fake.logout_token(iss="https://evil.example"),
+        fake.logout_token(exp=None),  # ZITADEL always sets exp and jti (its back-channel worker)
+        fake.logout_token(exp=int(time.time()) - 3600),
+        fake.logout_token(jti=None),
         "not-a-jwt",
     ):
         with pytest.raises(IdError):

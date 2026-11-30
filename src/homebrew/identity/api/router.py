@@ -16,6 +16,7 @@ import base64
 import hashlib
 import hmac
 import json
+import logging
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -30,6 +31,7 @@ from homebrew.identity.domain.user import User
 from homebrew.settings import Settings
 from homebrew.web.problem import problem
 
+logger = logging.getLogger("homebrew.identity")
 router = APIRouter(prefix="/api/v1", tags=["auth"])
 
 CALLBACK_PATH = "/api/v1/auth/callback"
@@ -130,7 +132,8 @@ def login(request: Request, return_to: str | None = None) -> Response:
     target = local_path(return_to)
     try:
         start = _auth(request).start_login(_redirect_uri(settings))
-    except IdError:
+    except IdError as exc:
+        logger.warning("id.voronin.app is unavailable at /login: %s", exc)
         return _back(target, "unavailable")
     flow = {
         "state": start.state,
@@ -162,11 +165,8 @@ def callback(request: Request) -> Response:
     params = request.query_params
     if params.get("error"):
         return _back(target, "cancelled")  # cancelled at id, or id refused
-    state = str(params.get("state", ""))
-    if not state or not hmac.compare_digest(state.encode(), str(flow.get("state", "")).encode()):
-        return _back(target, "failed")
-    code = params.get("code", "")
-    if not code:
+    state, code = str(params.get("state", "")), params.get("code", "")
+    if not state or not code or not hmac.compare_digest(state.encode(), str(flow.get("state", "")).encode()):
         return _back(target, "failed")
     auth = _auth(request)
     settings = _settings(request)
@@ -174,9 +174,14 @@ def callback(request: Request) -> Response:
         token = auth.finish_login(
             code, str(flow.get("verifier", "")), str(flow.get("nonce", "")), _redirect_uri(settings)
         )
-    except IdError:
+        auth.sign_out(request.cookies.get(SESSION_COOKIE))  # the browser's previous session, if any
+    except IdError as exc:
+        logger.warning("id.voronin.app refused the sign-in: %s", exc)
         return _back(target, "failed")
-    auth.sign_out(request.cookies.get(SESSION_COOKIE))  # the browser's previous session, if any
+    except Exception:
+        # A browser navigation never gets a JSON 500 (the database, a merge handler of another context, ...).
+        logger.exception("Sign-in failed after id.voronin.app answered")
+        return _back(target, "failed")
     response = RedirectResponse(target, status_code=303, headers=NO_STORE)
     response.set_cookie(
         SESSION_COOKIE,

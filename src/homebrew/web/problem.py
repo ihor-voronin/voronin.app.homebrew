@@ -56,11 +56,13 @@ def is_api(request: Request) -> bool:
 
 
 def install_problem_handlers(app: FastAPI) -> None:
-    """`AppError` anywhere, and under `/api` FastAPI's HTTP and validation errors and every unhandled exception
-    (a 500, logged here with its traceback; the body says nothing about it)."""
+    """Under `/api`: `AppError`, FastAPI's HTTP and validation errors and every unhandled exception (a 500, logged
+    here with its traceback; the body says nothing about it). Elsewhere FastAPI's own handling stays."""
 
     @app.exception_handler(AppError)
     async def app_error(request: Request, exc: AppError) -> Response:
+        if not is_api(request):
+            raise exc  # normal handling (a 500); the brand's error pages outside /api come with the SPA
         return problem(exc.status, exc.title, exc.detail, exc.code, request)
 
     @app.exception_handler(StarletteHTTPException)

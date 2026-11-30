@@ -1,6 +1,7 @@
 """The sign-in HTTP flow on fakes: /login, /callback, /me, /logout, /backchannel-logout, the cross-site guard."""
 
 import json
+import logging
 from datetime import timedelta
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -166,6 +167,38 @@ def test_callback_bad_code_refused(app: App) -> None:
     assert response.status_code == 303
     assert response.headers["location"] == "/library?login_error=failed"
     assert app.deps.sessions.sessions == {}
+
+
+def test_id_errors_are_logged_server_side(app: App, caplog: pytest.LogCaptureFixture) -> None:
+    state = app.login()
+    with caplog.at_level(logging.WARNING):
+        app.client.get(CALLBACK, params={"code": "stolen-code", "state": state})
+        app.id.unavailable = True
+        app.client.get("/api/v1/auth/login")
+    warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
+    assert [r.getMessage() for r in warnings] == [
+        "id.voronin.app refused the sign-in: id відмовив",
+        "id.voronin.app is unavailable at /login: id недоступний",
+    ]
+
+
+def test_callback_failure_after_id_goes_back_with_failed(app: App, caplog: pytest.LogCaptureFixture) -> None:
+    """A browser navigation never gets a JSON 500: e.g. the database or a merge handler raising inside sign-in."""
+    state = app.login()
+
+    def broken(user) -> None:
+        raise RuntimeError("database is down")
+
+    app.deps.users.upsert = broken
+    with caplog.at_level(logging.ERROR):
+        response = app.client.get(CALLBACK, params={"code": "good-code", "state": state})
+
+    assert response.status_code == 303
+    assert response.headers["location"] == "/library?login_error=failed"
+    assert all("Max-Age=0" in c for c in cookie_headers(response))  # the flow cookie is cleared
+    assert "homebrew_session" not in app.client.cookies
+    assert "database is down" in caplog.text
+    assert "database is down" not in response.text
 
 
 def test_cancelled_sign_in_goes_back(app: App) -> None:

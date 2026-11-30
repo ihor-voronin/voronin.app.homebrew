@@ -29,6 +29,10 @@ def app() -> FastAPI:
     def number(n: int) -> dict[str, int]:
         return {"n": n}
 
+    @app.get("/not-api/needs-sign-in")
+    def not_api_needs_sign_in() -> None:
+        raise Unauthorized
+
     @app.get("/not-api/boom")
     def not_api_boom() -> None:
         raise RuntimeError("outside /api")
@@ -85,3 +89,7 @@ def test_outside_api_errors_are_left_alone(app: FastAPI) -> None:
     assert client.get("/nothing-here").headers["content-type"] != PROBLEM
     assert client.get("/not-api/boom").status_code == 500
     assert client.get("/not-api/boom").headers.get("content-type") != PROBLEM
+    # AppError too: the brand's error pages outside /api come with the SPA (Task 10).
+    outside = client.get("/not-api/needs-sign-in")
+    assert outside.status_code == 500
+    assert outside.headers.get("content-type") != PROBLEM
