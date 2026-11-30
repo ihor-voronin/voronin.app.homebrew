@@ -95,7 +95,8 @@ describe("CardPage", () => {
     await waitFor(() => expect(clicked).toHaveLength(1));
     expect(clicked[0]).toEqual({ download: "card.png", href: "blob:http://localhost/abc", connected: false });
     expect(create).toHaveBeenCalledTimes(1);
-    expect((create.mock.calls[0] as unknown as [Blob])[0]).toBeInstanceOf(Blob);
+    // by shape: on Node 22 `Response.blob()` is undici's Blob, not jsdom's global one
+    expect((create.mock.calls[0] as unknown as [Blob])[0]).toMatchObject({ size: 7, type: "image/png" });
     // the blob address lives 30 s (a slow save dialog), then is revoked
     expect(revoke).not.toHaveBeenCalled();
     expect(timers.mock.calls.some(([, delay]) => delay === 30_000)).toBe(true);
