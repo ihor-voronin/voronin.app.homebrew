@@ -106,6 +106,38 @@ describe("LicensesPage", () => {
     expect(scroll.mock.instances[0]).toBe(document.getElementById("vom"));
   });
 
+  it("a fragment that is not valid percent-encoding does not break the page", async () => {
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    open(licenses(), "/licenses#%E0%A4%A");
+
+    await screen.findAllByRole("heading", { level: 2 });
+    expect(screen.getByRole("heading", { level: 1, name: "Ліцензії" })).toBeInTheDocument();
+    expect(scroll).not.toHaveBeenCalled();
+  });
+
+  it("joins a paragraph's hard-wrapped lines and shows inline code as plain words", async () => {
+    const wrapped = "# Book\n\nThe first line of a note\nthat goes on here, about `vom`.\n\n## `Heading` too\n";
+    open(
+      licenses({
+        documents: [
+          { key: "book", title: "Book", markdown: wrapped },
+          { key: "vom", title: "Vault of Magic", markdown: VOM },
+        ],
+      }),
+    );
+
+    const section = await screen.findByRole("region", { name: "Book" });
+    const [paragraph] = within(section).getAllByText(/first line/);
+    expect(paragraph.tagName).toBe("P");
+    expect(paragraph.textContent).toBe("The first line of a note that goes on here, about vom.");
+    expect(within(section).getByRole("heading", { level: 3, name: "Heading too" })).toBeInTheDocument();
+    expect(within(document.getElementById("vom")!).getAllByRole("listitem")[0]).toHaveTextContent(
+      "Документ Open5e: vom",
+    );
+    expect(section.textContent).not.toContain("`");
+  });
+
   it("sets the tab title", async () => {
     open(licenses());
     await screen.findAllByRole("heading", { level: 2 });

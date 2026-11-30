@@ -31,7 +31,13 @@ export function SourceBlock({ source, kind }: Props) {
         {WEB_URL.test(source.url) ? (
           <>
             {" · "}
-            <a className="vo-link" href={source.url} target="_blank" rel="noopener noreferrer">
+            <a
+              className="vo-link"
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Оригінал (нове вікно)"
+            >
               Оригінал ↗
             </a>
           </>

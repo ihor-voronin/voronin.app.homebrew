@@ -9,15 +9,21 @@ import { blocks } from "../card/blocks";
 
 type Piece = { kind: "heading"; text: string } | { kind: "list"; items: string[] } | { kind: "text"; text: string };
 
+/** Inline code (`` `vom` ``) shown as plain words: the files use it for keys and file names. */
+function plain(text: string): string {
+  return text.replace(/`([^`\n]*)`/g, "$1");
+}
+
 /** The license's markdown as pieces, through the card's own block splitter: headings, `- ` lists (a line that goes
- * on indented belongs to the item above) and paragraphs. Everything stays a string: React renders it as text, so
- * markup and links in a license are never HTML. */
+ * on indented belongs to the item above) and paragraphs. A paragraph's single line breaks are the files' hard wraps
+ * (every separate notice is a paragraph of its own), so its lines join into one flowing paragraph. Everything stays
+ * a string: React renders it as text, so markup and links in a license are never HTML. */
 function pieces(markdown: string, title: string): Piece[] {
   const result: Piece[] = [];
   for (const block of blocks(markdown)) {
     if (block.heading) {
       if (result.length === 0 && block.text === title) continue; // the document's own title is the section's `h2`
-      result.push({ kind: "heading", text: block.text });
+      result.push({ kind: "heading", text: plain(block.text) });
       continue;
     }
     const lines = block.text.split("\n");
@@ -27,12 +33,21 @@ function pieces(markdown: string, title: string): Piece[] {
         if (line.startsWith("- ")) items.push(line.slice(2).trim());
         else items[items.length - 1] += ` ${line.trim()}`;
       }
-      result.push({ kind: "list", items });
+      result.push({ kind: "list", items: items.map(plain) });
     } else {
-      result.push({ kind: "text", text: block.text });
+      result.push({ kind: "text", text: plain(lines.map((line) => line.trim()).join(" ")) });
     }
   }
   return result;
+}
+
+/** The address's `#<key>` as an element id: a fragment that is not valid percent-encoding is used as it is. */
+function fragmentId(hash: string): string {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    return hash.slice(1);
+  }
 }
 
 function Document({ license }: { license: LicenseText }) {
@@ -74,7 +89,7 @@ export function LicensesPage() {
   const loaded = licenses.isSuccess;
   useEffect(() => {
     if (!loaded || !hash) return;
-    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    document.getElementById(fragmentId(hash))?.scrollIntoView();
   }, [loaded, hash]);
 
   let body;

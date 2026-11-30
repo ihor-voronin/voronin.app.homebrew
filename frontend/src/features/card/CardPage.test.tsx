@@ -302,7 +302,7 @@ describe("CardPage: the source of an open material", () => {
   it("the original opens in a new tab with noopener noreferrer, and no link on the page carries an entry id", async () => {
     importedCard();
 
-    const original = await screen.findByRole("link", { name: /Оригінал/ });
+    const original = await screen.findByRole("link", { name: "Оригінал (нове вікно)" }); // not «↗» to a screen reader
     expect(original).toHaveAttribute("href", SOURCE.url);
     expect(original).toHaveAttribute("target", "_blank");
     expect(original).toHaveAttribute("rel", "noopener noreferrer");
@@ -400,7 +400,29 @@ describe("CardPage: the source of an open material", () => {
 
     await userEvent.click(await screen.findByRole("button", { name: "Створити копію" }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("Не вдалося створити копію");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Забагато записів"); // the server's reason
     expect(screen.getByRole("heading", { level: 1, name: "Іскристий ланцюг" })).toBeInTheDocument();
+  });
+
+  it("a copy over the entry limit says which limit, not «try in a minute»", async () => {
+    stubApi({
+      "GET /api/v1/me": { status: 200, body: ME },
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell", { visibility: "public", source: SOURCE, based_on: null }) },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+      "GET /api/v1/library/me": { status: 200, body: { items: [] } },
+      [`POST /api/v1/entries/${ID}/fork`]: {
+        status: 429,
+        contentType: PROBLEM,
+        body: problemBody(429, "limit", "Ліміт вичерпано", { detail: "Не більше 200 записів на автора." }),
+      },
+    });
+    renderCard();
+
+    await userEvent.click(await screen.findByRole("button", { name: "Створити копію" }));
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Ліміт вичерпано");
+    expect(alert).toHaveTextContent("Не більше 200 записів на автора.");
+    expect(alert).not.toHaveTextContent("за хвилину");
   });
 });

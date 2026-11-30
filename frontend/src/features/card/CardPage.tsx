@@ -144,8 +144,12 @@ export function CardPage() {
         </Notice>
       ) : null}
       {fork.isError ? (
-        <Notice tone="error" title="Не вдалося створити копію">
-          Спробуйте ще раз за хвилину.
+        // The server says why (a 429 for the entry limit names the limit), as `Failure` shows a load error.
+        <Notice
+          tone="error"
+          title={fork.error instanceof ApiError ? fork.error.title : "Не вдалося створити копію"}
+        >
+          {fork.error instanceof ApiError && fork.error.detail ? fork.error.detail : "Спробуйте ще раз за хвилину."}
         </Notice>
       ) : null}
       {toggle.isError ? (
