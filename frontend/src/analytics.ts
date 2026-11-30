@@ -1,126 +1,135 @@
-// The self-hosted Umami (brand docs/guide/analytics.md, stats guide docs/analytics.md). The script is on the page only
-// when the server has HOMEBREW_UMAMI_WEBSITE_ID, so `window.umami` may not exist: then nothing happens.
+// Google Analytics 4, only after the visitor agrees (brand docs/guide/analytics.md, docs/components/Consent.md).
 //
-// What reaches stats.voronin.app, and why no private path or real entry id can:
-//  - The tag has `data-auto-track="false"`: Umami sends no page view by itself, neither on load nor on navigation.
-//  - The app sends page views for `/` and `/e/[id]` only (`usePageViews`, `trackPageView`), with the url already
-//    rewritten. `/library`, `/new`, the editor and unknown paths send nothing.
-//  - Events (`track`) carry the screen's path with ids replaced by `[id]`.
-//  - `beforeSend` (the tag's `data-before-send`) is the safety net: it rewrites ids in `url` and `referrer`, drops
-//    page views of anything but the public pages and everything that is not an event.
+// The brand's consent.js owns the consent: the banner, the cookie `vo_consent`, loading gtag.js (nothing is requested
+// from Google before «Дозволити аналітику»). The server puts it on the page only when `HOMEBREW_GA_ID` is set. This
+// file never loads Google and never forks that logic: it reads `window.VoConsent` and talks to the `gtag` queue.
 //
-// Names are kebab-case; properties are short keys with values from a list, never free text or ids of people or
-// entries. A new event is a row of the brand's table in the same change as the code that sends it.
+// What reaches Google, and why no private path or real entry id can:
+//  - consent.js runs `gtag('config', id)`, and gtag.js then reports a page view of the page's own address. So before
+//    that can happen the app records, with a `set` pushed to `dataLayer` (no request; `window.gtag` is not defined by the app), where the visitor is, as a
+//    template: `page_location` / `page_path` have ids as `[id]` and no query, `page_title` is «homebrew» (a card's
+//    title is its name), `page_referrer` is templated too. `set` is gtag's default for every later call, so the
+//    events carry the same location. The app's script runs before consent.js (spa.py puts consent.js last), so this
+//    holds for a visitor who agreed earlier as well as for one who agrees now.
+//  - Later client-side moves update the same `set` and, only if the visitor agreed, send `page_view` by hand.
+//    (The stream's «Page changes based on browser history events» must be off in GA4, else gtag.js reports them.)
+//  - Events carry short property values from a list, never names, texts or ids.
+//
+// Event names are snake_case (GA4); a new event is a row of the brand's table in the same change as the code.
 
 /** What is measured, and the question each answers: what is created, and does it get published. */
-export type AnalyticsEvent = "entry-create" | "entry-publish" | "library-add";
+export type AnalyticsEvent = "entry_create" | "entry_publish" | "library_add";
 
 type EventProps = Record<string, string | number | boolean>;
-type Payload = Record<string, unknown>;
 
-interface Umami {
-  track: (event: string | ((props: Payload) => Payload), props?: EventProps) => void;
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    /** The brand's consent.js: `get()` is the visitor's choice, `null` while they have not chosen. */
+    VoConsent?: { get: () => "granted" | "denied" | null };
+  }
 }
 
-/** The only urls that may be reported (events included); anything else is dropped. */
+/** The screens of the app, as they are reported. */
 const KNOWN = new Set(["/", "/library", "/new", "/e/[id]", "/e/[id]/edit"]);
-const LANDING_TITLE = "homebrew.voronin.app — конструктор homebrew для D&D 5e";
-
-/** The title that is reported: the landing's own, «homebrew» for everything else (a card's title is its name). */
-function titleFor(url: string): string {
-  return url === "/" ? LANDING_TITLE : "homebrew";
-}
-
+const OTHER = "/[other]";
+const TITLE = "homebrew";
 const ENTRY_PATH = /^\/e\/[^/]+(\/edit)?\/?$/;
 
-/** The path as it may be reported: ids are `[id]`. Anything else is the path itself (they are fixed screen names). */
+/** The path as it may be reported: ids are `[id]`. Anything else is the path itself. */
 export function template(pathname: string): string {
   const found = ENTRY_PATH.exec(pathname);
   if (!found) return pathname;
   return found[1] ? "/e/[id]/edit" : "/e/[id]";
 }
 
-/** What a page view of `pathname` is reported as, or `null` when the page is private and must send nothing. */
-export function pageTemplate(pathname: string): string | null {
-  if (pathname === "/") return "/";
-  const found = ENTRY_PATH.exec(pathname);
-  return found && !found[1] ? "/e/[id]" : null;
+/** What a screen is reported as: its template without a query, or `/[other]` for a path that is not a screen. */
+export function reportable(pathname: string): string {
+  const path = template(pathname.split(/[?#]/)[0]);
+  return KNOWN.has(path) ? path : OTHER;
 }
 
-function umami(): Umami | undefined {
-  return (window as { umami?: Umami }).umami;
+/** Queues a command for gtag.js (it reads `arguments` objects from `dataLayer`, not arrays). The app never defines
+ * `window.gtag`: consent.js treats its presence as "Google is loaded" and would queue a consent update on a stale
+ * refusal, which Consent Mode would then let win over a later grant. */
+function queue(..._command: unknown[]): void {
+  window.dataLayer = window.dataLayer ?? [];
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer.push(arguments);
 }
 
-let currentPath = "/";
-
-/** The router's path, kept here so that an event is reported against the screen it came from (Umami's own notion of
- * the current url is off: it does not follow client-side navigation while `data-auto-track="false"`). */
-export function setCurrentPath(pathname: string): void {
-  currentPath = pathname;
+/** Calls consent.js's own `window.gtag`, which exists only once the visitor agreed. */
+function gtag(...args: unknown[]): void {
+  if (typeof window.gtag === "function") window.gtag(...args);
 }
 
-export function trackPageView(pathname: string): void {
-  const url = pageTemplate(pathname);
-  const tracker = umami();
-  if (url === null || !tracker) return;
+function granted(): boolean {
+  return window.VoConsent?.get() === "granted";
+}
+
+/** `document.referrer` as it may be reported: this site's address as a template, another site's without its query. */
+function referrerNow(): string {
+  if (!document.referrer) return "";
   try {
-    // `title` is the card's name on a card page: not reported.
-    tracker.track((props) => ({ ...props, url, title: titleFor(url) }));
+    const url = new URL(document.referrer);
+    const own = url.origin === window.location.origin;
+    return `${url.origin}${own ? reportable(url.pathname) : url.pathname}`;
+  } catch {
+    return "";
+  }
+}
+
+let shown: string | null = null;
+let previous = "";
+
+/** Records the screen as gtag's page defaults. Returns the params of a page view of it. */
+function enter(pathname: string, referrer: string): Record<string, string> {
+  const path = reportable(pathname);
+  const params = {
+    page_location: `${window.location.origin}${path}`,
+    page_path: path,
+    page_title: TITLE,
+    page_referrer: referrer,
+  };
+  shown = pathname;
+  previous = params.page_location;
+  try {
+    queue("set", params);
   } catch {
     // Analytics must never break the page.
   }
+  return params;
+}
+
+/** Called once, before the app renders: the screen the visitor opened. The page view of it is consent.js's own
+ * (`gtag('config')`), reported with the location recorded here. */
+export function initAnalytics(): void {
+  enter(window.location.pathname, referrerNow());
+}
+
+/** A client-side move to `pathname`: the new defaults, and a page view if the visitor agreed. */
+export function pageView(pathname: string): void {
+  if (pathname === shown) return; // StrictMode runs effects twice in development; the first screen is `initAnalytics`
+  const params = enter(pathname, previous);
+  if (!granted()) return;
+  try {
+    gtag("event", "page_view", params);
+  } catch {
+    // Analytics must never break the page.
+  }
+}
+
+/** True when the page carries consent.js (the server adds it only with `HOMEBREW_GA_ID`). */
+export function consentAvailable(): boolean {
+  return document.querySelector("script[data-ga]") !== null;
 }
 
 export function track(event: AnalyticsEvent, props?: EventProps): void {
-  const tracker = umami();
-  if (!tracker) return;
-  const url = template(currentPath);
+  if (!granted()) return;
   try {
-    tracker.track((base) => ({ ...base, url, name: event, data: props, title: titleFor(url) }));
+    gtag("event", event, props);
   } catch {
     // Analytics must never break the page.
   }
 }
-
-function pathOf(url: string): string | null {
-  try {
-    return new URL(url, window.location.origin).pathname;
-  } catch {
-    return null;
-  }
-}
-
-const OWN_HOSTS = new Set(["homebrew.voronin.app"]);
-
-/** An address of this site reduced to its template path (Umami sends the page's own url whole, the referrer as a
- * path when it is ours); an external referrer is left as it is. */
-function clean(url: unknown, external = false): unknown {
-  if (typeof url !== "string" || url === "") return url;
-  if (url.startsWith("/")) return template(url.split(/[?#]/)[0]);
-  try {
-    const parsed = new URL(url);
-    const ours = parsed.host === window.location.host || OWN_HOSTS.has(parsed.hostname);
-    return ours || !external ? template(parsed.pathname) : url;
-  } catch {
-    return external ? url : "/";
-  }
-}
-
-/** The hook Umami calls before every send (`data-before-send`); `undefined` cancels the send. */
-export function beforeSend(type: string, payload: Payload): Payload | undefined {
-  if (type !== "event") return undefined;
-  const url = clean(payload.url);
-  const path = typeof url === "string" ? (pathOf(url) ?? "") : "";
-  if (!KNOWN.has(path)) return undefined;
-  const named = typeof payload.name === "string" && payload.name !== "";
-  if (!named && pageTemplate(path) === null) return undefined;
-  return { ...payload, url: path, title: titleFor(path), referrer: clean(payload.referrer, true) };
-}
-
-declare global {
-  interface Window {
-    homebrewBeforeSend?: typeof beforeSend;
-  }
-}
-
-window.homebrewBeforeSend = beforeSend;

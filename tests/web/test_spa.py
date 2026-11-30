@@ -223,56 +223,68 @@ def test_robots_and_sitemap(w: World) -> None:
     assert re.findall(r"<loc>(.*?)</loc>", sitemap.text) == [f"{PUBLIC}/"]
 
 
-def umami_tags(page: str) -> list[str]:
-    return re.findall(r"<script[^>]*stats\.voronin\.app[^>]*></script>|<script[^>]*umami[^>]*></script>", page)
+def consent_tags(page: str) -> list[str]:
+    return re.findall(r"<script[^>]*consent\.js[^>]*></script>", page)
 
 
-def test_umami_script_only_when_configured(dist: Path) -> None:
+def test_consent_script_only_with_a_ga_id(dist: Path) -> None:
     for path in ("/", "/library", "/new", "/e/hb-abcdefghij/edit"):
         plain = World(dist).anon.get(path).text
-        assert "umami" not in plain.lower()
-        assert "stats.voronin.app" not in plain
+        assert "consent.js" not in plain
+        assert "googletagmanager" not in plain
+        assert "G-" not in plain
 
-    configured = World(dist, HOMEBREW_UMAMI_WEBSITE_ID="site-123")
-    tags = umami_tags(configured.anon.get("/").text)
-    assert len(tags) == 1
-    assert tags[0].startswith('<script defer src="https://stats.voronin.app/script.js" data-website-id="site-123"')
-    for attr in ('data-domains="homebrew.voronin.app"', 'data-do-not-track="true"', 'data-exclude-search="true"'):
-        assert attr in tags[0]
-    assert "recorder.js" not in configured.anon.get("/").text
-
-    own = World(dist, HOMEBREW_UMAMI_WEBSITE_ID="s", HOMEBREW_UMAMI_SCRIPT_URL="https://u.example/s.js")
-    assert 'src="https://u.example/s.js"' in own.anon.get("/").text
+    configured = World(dist, HOMEBREW_GA_ID="G-TEST123")
+    (tag,) = consent_tags(configured.anon.get("/").text)
+    assert tag == (
+        '<script defer src="/assets/brand/consent.js" data-ga="G-TEST123"'
+        ' data-privacy="https://id.voronin.app/privacy"></script>'
+    )
+    # The id is the config's, never hard-coded; a blank one is no id.
+    assert not consent_tags(World(dist, HOMEBREW_GA_ID="  ").anon.get("/").text)
 
 
-def test_umami_never_reports_a_page_view_on_its_own(dist: Path) -> None:
-    """The tag is on every app screen so that events work, but with `data-auto-track="false"`: Umami sends no page
-    view by itself (neither on load nor on `pushState`), the app sends them for `/` and `/e/[id]` only, and the
-    `before-send` hook rewrites ids. So no private path or real id reaches stats."""
-    world = World(dist, HOMEBREW_UMAMI_WEBSITE_ID="site-123")
+def test_consent_script_is_on_every_app_screen_after_the_apps_own_script(dist: Path) -> None:
+    """The app seeds the templated page location (a `gtag('set')`) before consent.js can send the first page view,
+    so its script comes first in document order (both are deferred: they run in that order)."""
+    world = World(dist, HOMEBREW_GA_ID="G-TEST123")
     entry_id = world.created()
-    pages = ["/", "/library", "/new", f"/e/{entry_id}", f"/e/{entry_id}/edit"]
-    for path in pages:
-        client = world.alice if path != "/" else world.anon
-        response = client.get(path)
+    for path in ("/", "/library", "/new", f"/e/{entry_id}", f"/e/{entry_id}/edit"):
+        response = (world.anon if path == "/" else world.alice).get(path)
         assert response.status_code == 200, path
-        (tag,) = umami_tags(response.text)
-        assert 'data-auto-track="false"' in tag, path
-        assert 'data-before-send="homebrewBeforeSend"' in tag, path
-    # The head carries no id of the entry in the analytics tag itself.
-    assert entry_id not in umami_tags(world.alice.get(f"/e/{entry_id}").text)[0]
+        (tag,) = consent_tags(response.text)
+        assert response.text.index("/assets/app-abc123.js") < response.text.index(tag), path
+        assert entry_id not in tag
+
+
+def test_consent_js_is_served_from_the_same_origin(dist: Path) -> None:
+    (dist / "assets" / "brand" / "consent.js").write_text("window.VoConsent = {}", encoding="utf-8")
+    response = World(dist, HOMEBREW_GA_ID="G-TEST123").anon.get("/assets/brand/consent.js")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/javascript")
+    assert response.headers["cache-control"] == "public, max-age=86400"
 
 
 def test_status_pages_never_load_analytics(dist: Path) -> None:
-    world = World(dist, HOMEBREW_UMAMI_WEBSITE_ID="site-123")
+    world = World(dist, HOMEBREW_GA_ID="G-TEST123")
     for response in (
         world.anon.get("/nope"),  # 404
         world.anon.get("/e/hb-aaaaaaaaaa"),  # an unknown card: the id stays home
         world.anon.post("/library"),  # 405
     ):
         assert "vo-status-page" in response.text
-        assert "stats.voronin.app" not in response.text
-        assert "umami" not in response.text.lower()
+        assert "consent.js" not in response.text
+        assert "G-TEST123" not in response.text
+
+
+def test_umami_is_gone(dist: Path) -> None:
+    world = World(dist, HOMEBREW_UMAMI_WEBSITE_ID="site-123", HOMEBREW_GA_ID="G-TEST123")
+    for path in ("/", "/library"):
+        text = world.anon.get(path).text
+        assert "umami" not in text.lower()
+        assert "stats.voronin.app" not in text
+    assert not hasattr(world.app.state, "umami")
 
 
 def test_unknown_path_is_branded_404(w: World) -> None:
@@ -304,7 +316,7 @@ def test_wrong_method_outside_api_is_a_branded_page_with_its_status(w: World) ->
 
 
 def test_server_error_outside_api_is_the_brand_500_without_details(dist: Path) -> None:
-    world = World(dist, HOMEBREW_UMAMI_WEBSITE_ID="site-123")
+    world = World(dist, HOMEBREW_GA_ID="G-TEST123")
 
     @world.app.get("/boom")
     def boom() -> None:
@@ -317,8 +329,7 @@ def test_server_error_outside_api_is_the_brand_500_without_details(dist: Path) -
     assert "hunter2" not in response.text
     assert response.headers["cache-control"] == "no-store"
     assert "noindex" in response.headers["x-robots-tag"]
-    assert "umami" not in response.text.lower()  # no analytics on 5xx
-    assert "stats.voronin.app" not in response.text
+    assert "consent.js" not in response.text  # no analytics on 5xx
     assert 'data-fill="request"' not in response.text  # the request-id row is dropped
 
 

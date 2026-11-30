@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { stubApi } from "../../test/api";
 import { ID, PROBLEM, problemBody } from "../../test/fixtures";
+import { gtagEvents, grantConsent } from "../../test/gtag";
 import { renderAt } from "../../test/render";
 import { PublishDialog } from "./PublishDialog";
 
@@ -49,21 +50,18 @@ describe("PublishDialog", () => {
     expect(calls[1][1]).toBe("POST");
   });
 
-  it("tracks entry-publish with kind", async () => {
-    const track = vi.fn();
-    (window as { umami?: unknown }).umami = { track };
+  it("tracks entry_publish with kind", async () => {
+    grantConsent();
     const { onPublished } = setup();
 
     await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
 
     await waitFor(() => expect(onPublished).toHaveBeenCalled());
-    expect(track).toHaveBeenCalledTimes(1);
-    expect(track.mock.calls[0][0]({ url: "real" })).toMatchObject({ name: "entry-publish", data: { kind: "spell" } });
+    expect(gtagEvents()).toEqual([["entry_publish", { kind: "spell" }]]);
   });
 
   it("hands the 422 problems to the editor and does not track", async () => {
-    const track = vi.fn();
-    (window as { umami?: unknown }).umami = { track };
+    grantConsent();
     const problems = [{ path: "data.school", message: "Немає поля" }];
     const { onProblems, onPublished } = setup({
       [`POST /api/v1/entries/${ID}/publish`]: {
@@ -77,6 +75,6 @@ describe("PublishDialog", () => {
 
     await waitFor(() => expect(onProblems).toHaveBeenCalledWith(problems));
     expect(onPublished).not.toHaveBeenCalled();
-    expect(track).not.toHaveBeenCalled();
+    expect(gtagEvents()).toEqual([]);
   });
 });

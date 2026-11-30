@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Route, Routes, useNavigate } from "react-router-dom";
 
+import { consentAvailable } from "../analytics";
 import { SiteFooter } from "../brand";
 import { CardPage } from "../features/card/CardPage";
 import { EditorPage } from "../features/editor/EditorPage";
@@ -52,7 +53,7 @@ export function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
-      <SiteFooter />
+      <SiteFooter consent={consentAvailable()} />
     </>
   );
 }

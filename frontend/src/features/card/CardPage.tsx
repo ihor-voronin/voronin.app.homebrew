@@ -54,7 +54,7 @@ export function CardPage() {
   const toggle = useMutation({
     mutationFn: () => (saved ? unsave(id) : saveToLibrary(id)),
     onSuccess: () => {
-      if (!saved) track("library-add");
+      if (!saved) track("library_add");
       void client.invalidateQueries({ queryKey: ["library"] });
     },
   });

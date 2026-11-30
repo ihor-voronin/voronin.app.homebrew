@@ -41,7 +41,7 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, onClose,
       }
       await setSharing(id, visibility, showAuthor);
       const { n } = await publish(id);
-      track("entry-publish", { kind });
+      track("entry_publish", { kind });
       onPublished(n);
     } catch (failure) {
       if (failure instanceof ApiError && failure.status === 422) {

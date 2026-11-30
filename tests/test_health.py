@@ -71,14 +71,8 @@ def test_secrets_are_not_in_repr():
     assert repr(settings.login_key) not in text
 
 
-def test_umami_settings():
-    default = make_settings()
-    assert default.umami_website_id is None
-    assert default.umami_script_url == "https://stats.voronin.app/script.js"
-
-    configured = make_settings(
-        HOMEBREW_UMAMI_WEBSITE_ID=" site-1 ", HOMEBREW_UMAMI_SCRIPT_URL="https://u.example/s.js"
-    )
-    assert configured.umami_website_id == "site-1"
-    assert configured.umami_script_url == "https://u.example/s.js"
-    assert make_settings(HOMEBREW_UMAMI_WEBSITE_ID="  ").umami_website_id is None
+def test_ga_settings():
+    assert make_settings().ga_id is None
+    assert make_settings(HOMEBREW_GA_ID=" G-TEST123 ").ga_id == "G-TEST123"
+    assert make_settings(HOMEBREW_GA_ID="  ").ga_id is None
+    assert not hasattr(make_settings(), "umami_website_id")

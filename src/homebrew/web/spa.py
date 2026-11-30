@@ -2,7 +2,8 @@
 route, plus `/assets/*`, `robots.txt` and `sitemap.xml`.
 
 `index.html` carries a marked region (`<!--app-head--> … <!--/app-head-->`) that is replaced per request with the
-page's `<title>`, description, `robots`, canonical, Open Graph tags, JSON-LD and, when configured, the Umami script.
+page's `<title>`, description, `robots`, canonical, Open Graph tags, JSON-LD and, when configured, the browser's
+error-reporting block. The consent banner's script (`HOMEBREW_GA_ID`) goes at the end of `<body>`.
 So search engines and link previews (Telegram, Discord) see the real head without running any JavaScript.
 
 SEO rules (brand `docs/guide/seo.md`, `docs/projects/homebrew.md`): stage 1 indexes only the landing page `/`;
@@ -28,7 +29,7 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, HTMLResponse
 
 from homebrew.settings import Settings
-from homebrew.web.analytics import umami_tag
+from homebrew.web.analytics import consent_tag
 from homebrew.web.errors import sentry_script
 from homebrew.web.status_pages import status_page
 
@@ -37,7 +38,6 @@ logger = logging.getLogger("homebrew.web")
 ENTRY_ID = re.compile(r"^hb-[a-z2-7]{10}$")
 HEAD_REGION = re.compile(r"<!--app-head-->.*?<!--/app-head-->", re.DOTALL)
 SITE = "homebrew.voronin.app"
-HEAD_JOIN = "\n    "
 BRAND_OG = "/assets/brand/og.png"
 BRAND_PREFIX = "brand/"
 IMMUTABLE = "public, max-age=31536000, immutable"
@@ -182,8 +182,10 @@ def install_spa(app: FastAPI, settings: Settings, entry_pages: EntryPages) -> No
     """Registers the SPA's routes. Without `HOMEBREW_SPA_DIST` (or a build in it) the app's pages are 404 and
     only `robots.txt` and `sitemap.xml` are served."""
     public = settings.public_url.rstrip("/")
-    # The page head's scripts: Umami and the browser's error reporting, each only when configured.
-    analytics = HEAD_JOIN.join(tag for tag in (umami_tag(settings), sentry_script(settings)) if tag)
+    # The page head's browser error reporting, when configured; the consent banner's script, when configured, goes
+    # at the end of the body (see `web/analytics.py`).
+    analytics = sentry_script(settings)
+    consent = consent_tag(settings)
     dist = settings.spa_dist
     index = _read_index(dist)
     brand_og = f"{public}{BRAND_OG}"
@@ -191,6 +193,8 @@ def install_spa(app: FastAPI, settings: Settings, entry_pages: EntryPages) -> No
     def page(head: Head, *, cache: str = "no-cache") -> Response:
         assert index is not None
         body = HEAD_REGION.sub(lambda _: render_head(head, analytics), index, count=1)
+        if consent:
+            body = _with_consent(body, consent)
         headers = {"Cache-Control": cache}
         if not head.indexable:
             headers.update(NOINDEX)
@@ -290,6 +294,11 @@ def install_spa(app: FastAPI, settings: Settings, entry_pages: EntryPages) -> No
             "</urlset>\n"
         )
         return Response(body, media_type="application/xml", headers=SITE_CACHE)
+
+
+def _with_consent(page: str, tag: str) -> str:
+    end = page.rfind("</body>")
+    return page + tag if end < 0 else f"{page[:end]}{tag}{page[end:]}"
 
 
 def _read_index(dist: Path | None) -> str | None:
