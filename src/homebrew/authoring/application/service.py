@@ -45,6 +45,14 @@ class PublishResult:
     problems: list[Problem] = field(default_factory=list)
 
 
+@dataclass(frozen=True)
+class EntryRecord:
+    """An entry with its latest published version (`None` when nothing is published), for other contexts to read."""
+
+    entry: HomebrewEntry
+    latest: EntryVersion | None
+
+
 class AuthoringService:
     def __init__(self, store: EntryStore, contract: FormatContract, clock: Clock, bus: EventBus) -> None:
         self._store = store
@@ -145,6 +153,19 @@ class AuthoringService:
         return [
             MineRow(entry, self._state(entry)) for entry in self._store.by_author(sub) if entry.archived_at is None
         ]
+
+    def record(self, entry_id: str) -> EntryRecord | None:
+        """The entry whatever its visibility or archived state, with its latest version; `None` for an unknown id.
+        For other contexts' read models: the caller decides what to reveal."""
+        entry = self._store.get(entry_id)
+        return None if entry is None else self._record(entry)
+
+    def records_of(self, sub: str) -> list[EntryRecord]:
+        """Every entry of the author (archived ones too) with its latest version."""
+        return [self._record(entry) for entry in self._store.by_author(sub)]
+
+    def _record(self, entry: HomebrewEntry) -> EntryRecord:
+        return EntryRecord(entry, self._store.latest(entry.id) if entry.latest_version else None)
 
     def is_link(self, entry_id: str) -> bool:
         """Whether the entry exists and is shared by link (so its existence is no secret)."""

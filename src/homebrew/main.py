@@ -15,6 +15,10 @@ from homebrew.authoring.domain.ports import EntryStore
 from homebrew.identity.api.router import router as identity_router
 from homebrew.identity.application.auth import AuthService
 from homebrew.identity.domain.ports import IdProvider, SessionStore, UserStore
+from homebrew.library.api.errors import install_library_errors
+from homebrew.library.api.router import router as library_router
+from homebrew.library.application.service import LibraryService
+from homebrew.library.domain.ports import LibraryStore
 from homebrew.settings import Settings
 from homebrew.shared.clock import Clock, SystemClock
 from homebrew.shared.events import AccountsMerged, EventBus
@@ -31,6 +35,7 @@ class Deps:
     id_provider: IdProvider
     entries: EntryStore
     contract: FormatContract
+    library: LibraryStore
     clock: Clock = field(default_factory=SystemClock)
     #: The database pool behind the stores, opened and closed with the app (none in tests).
     pool: ConnectionPool | None = None
@@ -46,6 +51,7 @@ def build_deps(settings: Settings) -> Deps:
         PostgresSessionStore,
         PostgresUserStore,
     )
+    from homebrew.library.infrastructure.postgres_library import PostgresLibraryStore  # noqa: PLC0415
 
     pool = make_pool(settings.database_url)
     return Deps(
@@ -54,6 +60,7 @@ def build_deps(settings: Settings) -> Deps:
         id_provider=IdClient(issuer=settings.id_issuer, client_id=settings.id_client_id),
         entries=PostgresEntryStore(pool.connection),
         contract=JsonFormatContract.load(repo_contract_dir()),
+        library=PostgresLibraryStore(pool.connection),
         pool=pool,
     )
 
@@ -79,17 +86,25 @@ def create_app(settings: Settings, *, deps: Deps | None = None) -> FastAPI:
     bus = EventBus()
     authoring = AuthoringService(deps.entries, deps.contract, deps.clock, bus)
     auth = AuthService(deps.users, deps.sessions, deps.id_provider, deps.clock, bus)
+    from homebrew.library.infrastructure.authoring_catalog import AuthoringCatalog  # noqa: PLC0415
+
+    catalog = AuthoringCatalog(authoring, lambda sub: u.name if (u := auth.user(sub)) else None)
+    library = LibraryService(deps.library, catalog, bus, deps.clock)
     # Accounts id merged: each context moves its own rows, before identity deletes the old user.
     bus.subscribe(AccountsMerged, lambda event: authoring.reassign(event.from_sub, event.to_sub))
+    bus.subscribe(AccountsMerged, library.on_accounts_merged)
     app.state.bus = bus
     app.state.authoring = authoring
     app.state.auth = auth
+    app.state.library = library
 
     install_problem_handlers(app)
     install_cross_site_guard(app)
     install_authoring_errors(app)
+    install_library_errors(app)
     app.include_router(identity_router)
     app.include_router(authoring_router)
+    app.include_router(library_router)
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:
