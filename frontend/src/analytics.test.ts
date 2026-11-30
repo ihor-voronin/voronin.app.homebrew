@@ -1,26 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { initAnalytics, pageView, reportable, template, track } from "./analytics";
+import { grantConsent as consent, queue } from "./test/gtag";
 
-type Command = unknown[];
-
-/** What was pushed to the gtag queue (gtag.js reads `arguments` objects; they are shown here as arrays). */
-function queue(): Command[] {
-  return ((window as { dataLayer?: unknown[] }).dataLayer ?? []).map((item) => Array.from(item as ArrayLike<unknown>));
-}
 
 const events = () => queue().filter((command) => command[0] === "event");
 const sets = () => queue().filter((command) => command[0] === "set");
-
-/** Stands in for the brand's consent.js (`window.VoConsent`, the `vo:consent` event); returns `choose`. */
-function consent(initial: "granted" | "denied" | null) {
-  let value = initial;
-  (window as { VoConsent?: unknown }).VoConsent = { get: () => value };
-  return (next: "granted" | "denied") => {
-    value = next;
-    document.dispatchEvent(new CustomEvent("vo:consent", { detail: next }));
-  };
-}
 
 function at(path: string): void {
   window.history.replaceState(null, "", path);
@@ -62,6 +47,25 @@ describe("before consent", () => {
     expect(events()).toEqual([]);
     expect(queue().some((command) => command[0] === "config" || command[0] === "js")).toBe(false);
     expect(document.querySelector("script[src*='googletagmanager']")).toBeNull();
+  });
+
+  it("never defines window.gtag itself (consent.js reads it as «Google is loaded»)", () => {
+    consent(null);
+    pageView("/library");
+    expect(window.gtag).toBeUndefined();
+  });
+
+  it("a stale refusal then a grant: no consent update is queued before consent.js's own default", () => {
+    // The cookie says denied: consent.js has no gtag yet, so it queues no update. Reopening the banner and agreeing
+    // must leave `consent default granted` first, as Consent Mode lets the earliest command win.
+    const choose = consent("denied");
+    initAnalytics();
+    pageView("/library");
+    choose("granted");
+
+    const commands = queue().map((command) => command[0] === "consent" ? `consent:${String(command[1])}` : command[0]);
+    expect(commands).not.toContain("consent:update");
+    expect(commands.indexOf("consent:default")).toBeGreaterThan(-1);
   });
 
   it("sends nothing when consent was refused, and nothing without consent.js at all", () => {

@@ -6,7 +6,7 @@
 //
 // What reaches Google, and why no private path or real entry id can:
 //  - consent.js runs `gtag('config', id)`, and gtag.js then reports a page view of the page's own address. So before
-//    that can happen the app records, with `gtag('set', …)` (a queue entry; no request), where the visitor is, as a
+//    that can happen the app records, with a `set` pushed to `dataLayer` (no request; `window.gtag` is not defined by the app), where the visitor is, as a
 //    template: `page_location` / `page_path` have ids as `[id]` and no query, `page_title` is «homebrew» (a card's
 //    title is its name), `page_referrer` is templated too. `set` is gtag's default for every later call, so the
 //    events carry the same location. The app's script runs before consent.js (spa.py puts consent.js last), so this
@@ -50,16 +50,18 @@ export function reportable(pathname: string): string {
   return KNOWN.has(path) ? path : OTHER;
 }
 
-function gtag(...args: unknown[]): void {
+/** Queues a command for gtag.js (it reads `arguments` objects from `dataLayer`, not arrays). The app never defines
+ * `window.gtag`: consent.js treats its presence as "Google is loaded" and would queue a consent update on a stale
+ * refusal, which Consent Mode would then let win over a later grant. */
+function queue(..._command: unknown[]): void {
   window.dataLayer = window.dataLayer ?? [];
-  if (!window.gtag) {
-    // gtag.js reads `arguments` objects from the queue, not arrays: the same function consent.js would define.
-    window.gtag = function () {
-      // eslint-disable-next-line prefer-rest-params
-      window.dataLayer?.push(arguments);
-    };
-  }
-  window.gtag(...args);
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer.push(arguments);
+}
+
+/** Calls consent.js's own `window.gtag`, which exists only once the visitor agreed. */
+function gtag(...args: unknown[]): void {
+  if (typeof window.gtag === "function") window.gtag(...args);
 }
 
 function granted(): boolean {
@@ -93,7 +95,7 @@ function enter(pathname: string, referrer: string): Record<string, string> {
   shown = pathname;
   previous = params.page_location;
   try {
-    gtag("set", params);
+    queue("set", params);
   } catch {
     // Analytics must never break the page.
   }

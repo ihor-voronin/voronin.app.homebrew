@@ -1,8 +1,32 @@
-// Stands in for the brand's consent.js and gtag.js in tests: `window.VoConsent` answers with the visitor's choice,
-// and what the app pushes to `window.dataLayer` can be read back as plain arrays.
+// Stands in for the brand's consent.js and gtag.js in tests, with the same observable behaviour: `window.VoConsent`
+// answers with the visitor's choice; `window.gtag` and the `consent` / `js` / `config` commands appear only when
+// the visitor agrees (`loadGa`), and a refusal queues `consent update denied` only if gtag exists (`apply`).
 
-export function grantConsent(choice: "granted" | "denied" | null = "granted"): void {
-  (window as { VoConsent?: unknown }).VoConsent = { get: () => choice };
+/** Returns `choose(value)`, which acts like a click on the banner. */
+export function grantConsent(initial: "granted" | "denied" | null = "granted") {
+  let value: "granted" | "denied" | null = null;
+  const w = window as unknown as Record<string, unknown>;
+  function loadGa() {
+    if (typeof w.gtag === "function") return;
+    w.dataLayer = w.dataLayer ?? [];
+    w.gtag = function () {
+      // eslint-disable-next-line prefer-rest-params
+      (w.dataLayer as unknown[]).push(arguments);
+    };
+    const gtag = w.gtag as (...args: unknown[]) => void;
+    gtag("consent", "default", { analytics_storage: "granted" });
+    gtag("js", new Date());
+    gtag("config", "G-TEST123");
+  }
+  function choose(next: "granted" | "denied") {
+    value = next;
+    if (next === "granted") loadGa();
+    else if (typeof w.gtag === "function") (w.gtag as (...args: unknown[]) => void)("consent", "update", { analytics_storage: "denied" });
+    document.dispatchEvent(new CustomEvent("vo:consent", { detail: next }));
+  }
+  w.VoConsent = { get: () => value };
+  if (initial) choose(initial);
+  return choose;
 }
 
 export function queue(): unknown[][] {
