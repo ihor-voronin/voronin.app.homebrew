@@ -1,7 +1,9 @@
 # CI: every PR into main and every push to main.
 #
-#   checks  ruff, the unit tests, the import contracts (DDD layers), every file in deploy/secrets/ is encrypted in git (git-crypt)
-#           and the rulesets parse. An `integration` job comes with the image.
+#   checks       ruff, the unit tests, the import contracts (DDD layers), every file in deploy/secrets/ is
+#                encrypted in git (git-crypt) and the rulesets parse;
+#   integration  the migrations and the schema against PostgreSQL 18 set up like vps-infra does it
+#                (tests/integration: pytest starts the container through Docker itself).
 name: CI
 
 on:
@@ -39,3 +41,16 @@ jobs:
         run: python scripts/check_secrets_encrypted.py
       - name: Rulesets parse
         run: for f in .github/rulesets/*.json; do python -m json.tool "$f" > /dev/null; done
+
+  integration:
+    name: integration
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: pip install uv && uv sync --frozen
+      - name: Migrations and schema on PostgreSQL 18
+        run: uv run pytest -m integration -v
