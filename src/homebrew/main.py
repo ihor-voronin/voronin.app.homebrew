@@ -3,6 +3,7 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
+from typing import Any
 
 from fastapi import FastAPI
 from psycopg_pool import ConnectionPool
@@ -11,6 +12,7 @@ from homebrew.authoring.api.errors import install_authoring_errors
 from homebrew.authoring.api.router import router as authoring_router
 from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.contract import FormatContract
+from homebrew.authoring.domain.errors import AuthoringError
 from homebrew.authoring.domain.ports import EntryStore
 from homebrew.cards.api.router import router as cards_router
 from homebrew.cards.application.on_version_published import subscribe as subscribe_cards
@@ -19,21 +21,36 @@ from homebrew.cards.domain.ports import CardRenderer, CardStore
 from homebrew.entry_pages import entry_pages
 from homebrew.identity.api.router import router as identity_router
 from homebrew.identity.application.auth import AuthService
+from homebrew.identity.domain.errors import IdError
 from homebrew.identity.domain.ports import IdProvider, SessionStore, UserStore
 from homebrew.library.api.errors import install_library_errors
 from homebrew.library.api.router import router as library_router
 from homebrew.library.application.service import LibraryService
+from homebrew.library.domain.errors import LibraryError
 from homebrew.library.domain.ports import LibraryStore
 from homebrew.publishing.api.errors import install_publishing_errors
 from homebrew.publishing.api.router import router as publishing_router
 from homebrew.publishing.application.service import PublishingService
+from homebrew.publishing.domain.errors import PublishingError
 from homebrew.publishing.domain.ports import DndTokenVerifier
 from homebrew.settings import Settings
 from homebrew.shared.clock import Clock, SystemClock
+from homebrew.shared.errors import AppError
 from homebrew.shared.events import AccountsMerged, EventBus
 from homebrew.web.cross_site import install_cross_site_guard
+from homebrew.web.errors import init_error_reporting
 from homebrew.web.problem import install_problem_handlers
 from homebrew.web.spa import install_spa
+
+#: Failures that are expected, answered as 4xx problems and never reported to Sentry: the one list that decides it
+#: (every context's own error family, the shared `AppError`, and sign-in / dnd-sheet token failures).
+EXPECTED_ERRORS: tuple[type[BaseException], ...] = (
+    AppError,
+    AuthoringError,
+    LibraryError,
+    PublishingError,  # includes InvalidDndToken
+    IdError,
+)
 
 
 @dataclass
@@ -84,7 +101,9 @@ def build_deps(settings: Settings) -> Deps:
     )
 
 
-def create_app(settings: Settings, *, deps: Deps | None = None) -> FastAPI:
+def create_app(settings: Settings, *, deps: Deps | None = None, error_transport: Any | None = None) -> FastAPI:
+    """`error_transport` replaces the SDK's HTTP transport (tests only; Sentry is off without a DSN anyway)."""
+    init_error_reporting(settings, EXPECTED_ERRORS, transport=error_transport)
     deps = deps if deps is not None else build_deps(settings)
 
     @asynccontextmanager

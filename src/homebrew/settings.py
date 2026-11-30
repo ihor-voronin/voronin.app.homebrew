@@ -24,6 +24,11 @@ class Settings:
     #: Umami (self-hosted analytics); the script loads only when the site id is set.
     umami_website_id: str | None = None
     umami_script_url: str = "https://stats.voronin.app/script.js"
+    #: Sentry (EU): the API's and the browser's DSNs; off without them.
+    sentry_dsn: str | None = field(default=None, repr=False)
+    sentry_web_dsn: str | None = field(default=None, repr=False)
+    #: The git sha of the build (`HOMEBREW_RELEASE`), which groups errors by release.
+    release: str | None = None
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> "Settings":
@@ -43,6 +48,9 @@ class Settings:
             not in {"0", "false", "no", "off"},
             umami_website_id=env.get("HOMEBREW_UMAMI_WEBSITE_ID", "").strip() or None,
             umami_script_url=env.get("HOMEBREW_UMAMI_SCRIPT_URL", "").strip() or cls.umami_script_url,
+            sentry_dsn=env.get("HOMEBREW_SENTRY_DSN", "").strip() or None,
+            sentry_web_dsn=env.get("HOMEBREW_SENTRY_WEB_DSN", "").strip() or None,
+            release=env.get("HOMEBREW_RELEASE", "").strip() or None,
         )
 
 

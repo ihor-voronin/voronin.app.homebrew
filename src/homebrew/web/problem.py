@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from homebrew.shared.errors import AppError
+from homebrew.web.errors import report_unhandled
 from homebrew.web.status_pages import status_page
 
 logger = logging.getLogger("homebrew.web")
@@ -89,8 +90,9 @@ def install_problem_handlers(app: FastAPI) -> None:
     async def unhandled(request: Request, call_next: Any) -> Response:
         try:
             return await call_next(request)
-        except Exception:
+        except Exception as exc:
             logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+            report_unhandled(exc)
             if not is_api(request):
                 return status_page(request, 500)
             return problem(500, "Щось зламалося з нашого боку", "Спробуйте ще раз за хвилину.", "internal", request)
