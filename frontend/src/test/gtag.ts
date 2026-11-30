@@ -1,4 +1,4 @@
-// Stands in for the brand's consent.js (brand 2d3b47a, `data-pageview="manual"`) and gtag.js in tests, with the same
+// Stands in for the brand's consent.js (brand 701ef46, `data-pageview="manual"`) and gtag.js in tests, with the same
 // observable behaviour: `window.VoConsent` is `{ get, open, set, page, event }`; `window.gtag` and the `consent` / `js` /
 // `config` commands appear only when the visitor agrees (`loadGa`); that first `config` has `send_page_view: false` and
 // the generic defaults («/», no referrer); `page(path, title)` re-sets the defaults with the template and sends
