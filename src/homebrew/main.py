@@ -4,10 +4,12 @@
 `Settings.from_env(os.environ)`, built on first access, so importing this module (tests do) needs no environment.
 """
 
+import asyncio
 import logging
 import os
+import time
 from collections.abc import AsyncIterator, Callable
-from contextlib import asynccontextmanager
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -135,18 +137,7 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     init_error_reporting(settings, EXPECTED_ERRORS, transport=error_transport)
     deps = deps if deps is not None else build_deps(settings)
 
-    @asynccontextmanager
-    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        if deps.pool is not None:
-            deps.pool.open()
-        try:
-            await _reconcile_catalog(app, deps)
-            yield
-        finally:
-            if deps.pool is not None:
-                deps.pool.close()
-
-    app = FastAPI(title="homebrew.voronin.app", lifespan=lifespan)
+    app = FastAPI(title="homebrew.voronin.app", lifespan=_lifespan(deps))
     app.state.settings = settings
     app.state.deps = deps
     app.state.clock = deps.clock
@@ -206,17 +197,36 @@ def _wire_catalog(deps: Deps, authoring: AuthoringService, bus: EventBus) -> Cat
     return catalog
 
 
+def _lifespan(deps: Deps) -> Callable[[FastAPI], AbstractAsyncContextManager[None]]:
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        if deps.pool is not None:
+            deps.pool.open()
+        # In the background: the app serves (and /healthz answers) while the catalog is repaired.
+        reconcile = asyncio.create_task(_reconcile_catalog(app, deps))
+        try:
+            yield
+        finally:
+            reconcile.cancel()  # a thread already running is left to finish; its result is dropped
+            await asyncio.gather(reconcile, return_exceptions=True)
+            if deps.pool is not None:
+                deps.pool.close()
+
+    return lifespan
+
+
 async def _reconcile_catalog(app: FastAPI, deps: Deps) -> None:
     """Makes the catalog equal to authoring's public entries (repairs any stale row on every start). It must never
     keep the app from starting: a failure is logged and reported, and the event handlers carry on."""
     catalog: CatalogService | None = app.state.catalog
     if catalog is None or not deps.reconcile_catalog:
         return
+    started = time.monotonic()
     try:
         rows = await run_in_threadpool(catalog.reconcile)
-        logger.info("catalog reconciled: %d public entries", rows)
+        logger.info("catalog reconciled: %d public entries in %.2f s", rows, time.monotonic() - started)
     except Exception as error:
-        logger.exception("catalog reconcile failed; the app starts anyway")
+        logger.exception("catalog reconcile failed after %.2f s; the app serves anyway", time.monotonic() - started)
         report_unhandled(error)
 
 

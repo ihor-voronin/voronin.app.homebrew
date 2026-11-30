@@ -8,7 +8,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Query, Request, Response
 
 from homebrew.catalog.api.errors import NO_STORE, InvalidCatalogQuery
-from homebrew.catalog.api.lines import line
+from homebrew.catalog.api.lines import RARITIES, line
 from homebrew.catalog.api.schemas import CatalogItem, CatalogResponse
 from homebrew.catalog.application.service import MAX_PAGE
 from homebrew.catalog.domain.catalog import CatalogQuery
@@ -52,6 +52,8 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
     rarity = (rarity or "").strip().lower() or None
     if level is not None and kind != "spell":
         raise InvalidCatalogQuery("Рівень можна вказати лише для заклять.")
+    if rarity is not None and rarity not in RARITIES:
+        raise InvalidCatalogQuery("Невідома рідкість.")
     if rarity is not None and kind != "item":
         raise InvalidCatalogQuery("Рідкість можна вказати лише для предметів.")
     user = request.app.state.auth.current(request.cookies.get(SESSION_COOKIE))

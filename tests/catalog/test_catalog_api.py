@@ -1,6 +1,8 @@
 """`GET /api/v1/catalog`: the anonymous first page, sign in for more, validation, names joined at query time, and the
 catalog's rebuild at startup."""
 
+import threading
+import time
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
@@ -255,7 +257,7 @@ def test_startup_reconciles_the_catalog() -> None:
     store.upsert(entry(1))  # not public in authoring: removed by the reconcile
 
     with TestClient(app):
-        assert store.is_empty()
+        assert wait_for(store.is_empty)
 
 
 def test_startup_does_not_reconcile_unless_asked() -> None:
@@ -266,6 +268,15 @@ def test_startup_does_not_reconcile_unless_asked() -> None:
         pass
 
     assert not store.is_empty()
+
+
+def wait_for(condition, seconds: float = 5.0) -> bool:
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        if condition():
+            return True
+        time.sleep(0.01)
+    return False
 
 
 def test_a_failing_reconcile_does_not_stop_the_app(monkeypatch: pytest.MonkeyPatch, caplog) -> None:
@@ -279,8 +290,100 @@ def test_a_failing_reconcile_does_not_stop_the_app(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(app.state.catalog, "reconcile", broken)
 
     with TestClient(app) as client:
+        assert wait_for(lambda: reported)
         assert client.get("/healthz").status_code == 200
         assert client.get("/api/v1/catalog").status_code == 200
 
     assert [str(error) for error in reported] == ["database down"]
     assert "catalog reconcile failed" in caplog.text
+
+
+def test_the_app_is_ready_while_the_reconcile_still_runs(monkeypatch: pytest.MonkeyPatch, caplog) -> None:
+    caplog.set_level("INFO", logger="homebrew.main")
+    app, store = reconciling()
+    store.upsert(entry(1))  # stale: the slow reconcile will remove it
+    release = threading.Event()
+    original = app.state.catalog.reconcile
+
+    def slow() -> int:
+        assert release.wait(10)
+        return original()
+
+    monkeypatch.setattr(app.state.catalog, "reconcile", slow)
+
+    with TestClient(app) as client:
+        assert client.get("/healthz").status_code == 200
+        assert client.get("/api/v1/catalog").json()["total"] == 1  # served while it runs
+        release.set()
+        assert wait_for(store.is_empty)
+        assert wait_for(lambda: "catalog reconciled: 0 public entries" in caplog.text)
+
+
+def test_shutdown_during_a_running_reconcile_is_clean(monkeypatch: pytest.MonkeyPatch, caplog) -> None:
+    app, _ = reconciling()
+    started, release = threading.Event(), threading.Event()
+    reported: list[BaseException] = []
+    monkeypatch.setattr("homebrew.main.report_unhandled", reported.append)
+
+    def stuck() -> int:
+        started.set()
+        release.wait(10)
+        return 0
+
+    monkeypatch.setattr(app.state.catalog, "reconcile", stuck)
+
+    with TestClient(app):
+        assert started.wait(5)
+    # leaving the block (shutdown) did not wait for the thread, nor fail, nor report
+    release.set()
+
+    assert reported == []
+    assert "catalog reconcile failed" not in caplog.text
+
+
+# --- session edge cases, wildcards, headers --------------------------------------------------------------------------
+
+
+def test_garbage_cookie_is_anonymous() -> None:
+    site = Site(count=PAGE_SIZE + 1)
+    site.client.cookies.set("homebrew_session", "garbage")
+
+    assert site.get().status_code == 200
+    assert site.get(page=2).status_code == 401
+
+
+def test_expired_session_is_anonymous() -> None:
+    site = Site(count=PAGE_SIZE + 1)
+    site.login()
+    assert site.get(page=2).status_code == 200
+
+    site.app.state.clock.current += timedelta(days=365)
+
+    assert site.get().status_code == 200
+    assert site.get(page=2).status_code == 401
+
+
+@pytest.mark.parametrize("q", ["%", "_", "\\", "%%", r"\%"])
+def test_wildcard_q_does_not_match_everything_or_fail(q: str) -> None:
+    site = Site(count=3)
+
+    response = site.get(q=q)
+
+    assert response.status_code == 200
+    assert response.json()["total"] == 0
+
+
+def test_unknown_rarity_is_422() -> None:
+    site = Site()
+    assert site.get(kind="item", rarity="foo").status_code == 422
+    assert site.get(kind="item", rarity="Very Rare").json()["total"] == 0
+
+
+@pytest.mark.parametrize(
+    "params",
+    [{}, {"page": 2}, {"page": 0}, {"page": "abc"}, {"kind": "monster"}, {"q": "x" * 101}, {"level": 1}, {"q": "a\0"}],
+)
+def test_every_answer_is_never_cached(params: dict) -> None:
+    response = Site(count=PAGE_SIZE + 1).get(**params)
+
+    assert response.headers["cache-control"] == "private, no-store"

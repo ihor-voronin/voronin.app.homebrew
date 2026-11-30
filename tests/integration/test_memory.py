@@ -281,6 +281,9 @@ def catalog_api(app: App, cookie: dict[str, str]) -> str:
         assert status == 401 and json.loads(body)["code"] == "sign_in_required", body[:300]
         status, _, body = get(f"{app.url}/api/v1/catalog?page=2&kind=spell&level=1", cookie)
         assert status == 200, body[:500]
+    for wildcard in ("%25", "_", "%5C", "%25%25"):  # `%`, `_`, `\`: literal text, never everything, never a 500
+        status, _, body = get(f"{app.url}/api/v1/catalog?q={wildcard}", {})
+        assert status == 200 and json.loads(body)["total"] == 0, (wildcard, body[:300])
     return f"{len(found['items'])} of {found['total']} items, {len(body)} B"
 
 
