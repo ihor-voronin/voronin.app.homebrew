@@ -1,0 +1,51 @@
+"""The publishing errors as problems: every token failure is the same 401 (the reason goes to the log only), keys
+that cannot be had are 503, too many ids 422."""
+
+import logging
+
+from fastapi import FastAPI, Request
+from fastapi.responses import Response
+
+from homebrew.publishing.domain.errors import DndKeysUnavailable, InvalidDndToken, TooManyIds
+from homebrew.web.problem import problem
+
+logger = logging.getLogger("homebrew.publishing")
+
+UNAUTHORIZED = (
+    "Запит не авторизовано",
+    "Потрібен чинний токен dnd.voronin.app з доступом до бібліотеки.",
+)
+UNAVAILABLE = (
+    "Сервіс тимчасово недоступний",
+    "Зараз не вдається перевірити запит від dnd.voronin.app. Спробуйте за хвилину.",
+)
+NO_STORE = {"Cache-Control": "no-store"}
+
+
+def install_publishing_errors(app: FastAPI) -> None:
+    @app.exception_handler(InvalidDndToken)
+    async def invalid_token(request: Request, exc: InvalidDndToken) -> Response:
+        logger.info("dnd token refused on %s: %s", request.url.path, exc)
+        response = problem(401, *UNAUTHORIZED, "unauthorized", request)
+        response.headers.update({"WWW-Authenticate": "Bearer", **NO_STORE})
+        return response
+
+    @app.exception_handler(DndKeysUnavailable)
+    async def keys_unavailable(request: Request, exc: DndKeysUnavailable) -> Response:
+        logger.warning("dnd token not verifiable on %s: %s", request.url.path, exc)
+        response = problem(503, *UNAVAILABLE, "unavailable", request)
+        response.headers.update({"Retry-After": "60", **NO_STORE})
+        return response
+
+    @app.exception_handler(TooManyIds)
+    async def too_many_ids(request: Request, exc: TooManyIds) -> Response:
+        response = problem(
+            422,
+            "Некоректні дані",
+            "Перевірте дані запиту й спробуйте ще раз.",
+            "invalid",
+            request,
+            problems=[{"path": "ids", "message": str(exc)}],
+        )
+        response.headers.update(NO_STORE)
+        return response

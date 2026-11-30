@@ -1,10 +1,11 @@
 """The authoring use cases: create, edit, publish, share, archive, fork."""
 
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, time
 
-from homebrew.authoring.domain.build import CATEGORIES, build_compendium, build_mechanics, normalize_data
+from homebrew.authoring.domain.build import CATEGORIES, ENTRY_ID, build_compendium, build_mechanics, normalize_data
 from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry, Visibility, content_hash
@@ -148,6 +149,22 @@ class AuthoringService:
         if version is None:
             raise NotFound(f"{entry_id}@{n}")
         return entry, version
+
+    def latest_numbers(self, sub: str, ids: Iterable[str]) -> dict[str, int]:
+        """The latest version number of each entry `sub` may read, as `published_version` allows: its own, or a
+        `link` one (archived ones too). Private entries of others, unknown or malformed ids and entries with
+        nothing published are left out, so the answer reveals nothing about them."""
+        numbers: dict[str, int] = {}
+        for entry_id in dict.fromkeys(ids):
+            if not ENTRY_ID.fullmatch(entry_id):
+                continue
+            try:
+                entry = self._visible(sub, entry_id)  # the same access rule as `published_version`
+            except NotFound:
+                continue
+            if entry.latest_version >= 1:
+                numbers[entry_id] = entry.latest_version
+        return numbers
 
     def mine(self, sub: str) -> list[MineRow]:
         return [
