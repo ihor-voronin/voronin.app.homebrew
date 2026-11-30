@@ -1,0 +1,924 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_ace-driver",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Ace Driver",
+        "name_en": "Ace Driver",
+        "text_uk": "You are a virtuoso of driving and piloting vehicles, able to push them beyond their normal limits and maneuver them with fluid grace through hazardous situations. You gain the following benefits:\n\n- You gain an expertise die on ability checks made to drive or pilot a vehicle.\n\n- While piloting a vehicle, you can use your reaction to take the Brake or Maneuver vehicle actions.\n\n- A vehicle you load can carry 25% more cargo than normal.\n\n- Vehicles you are piloting only suffer a malfunction when reduced to 25% of their hit points, not 50%. In addition, when the vehicle does suffer a malfunction, you roll twice on the maneuver table and choose which die to use for the result.\n\n- Vehicles you are piloting gain a bonus to their Armor Class equal to half your proficiency bonus.\n\n- When you Brake, you can choose to immediately stop the vehicle without traveling half of its movement speed directly forward.",
+        "data": {
+          "prerequisite": "Proficiency with a type of vehicle"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_ace-driver"
+      }
+    },
+    {
+      "source_key": "a5e-ag_athletic",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Athletic",
+        "name_en": "Athletic",
+        "text_uk": "Your enhanced physical training grants you the following benefits:\n\n- Your Strength or Dexterity score increases by 1, to a maximum of 20.\n\n- When you are prone, standing up uses only 5 feet of your movement (instead of half).\n\n- Your speed is not halved from climbing.\n\n- You can make a running long jump or a running high jump after moving 5 feet on foot (instead of 10 feet).",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_athletic"
+      }
+    },
+    {
+      "source_key": "a5e-ag_attentive",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Attentive",
+        "name_en": "Attentive",
+        "text_uk": "Always aware of your surroundings, you gain the following benefits:\n\n- When rolling initiative you gain a +5 bonus.\n\n- You can only be surprised if you are unconscious. A creature attacking you does not gain advantage from being hidden from you or unseen by you.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_attentive"
+      }
+    },
+    {
+      "source_key": "a5e-ag_battle-caster",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Battle Caster",
+        "name_en": "Battle Caster",
+        "text_uk": "You're comfortable casting, even in the chaos of battle.\n\n- You gain a 1d6 expertise die on concentration checks to maintain spells you have cast.\n\n- While wielding weapons and shields, you may cast spells with a seen component.\n\n- Instead of making an opportunity attack with a weapon, you may use your reaction to cast a spell with a casting time of 1 action. The spell must be one that only targets that creature.",
+        "data": {
+          "prerequisite": "Requires the ability to cast at least one spell of 1st-level or higher"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_battle-caster"
+      }
+    },
+    {
+      "source_key": "a5e-ag_brutal-attack",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Brutal Attack",
+        "name_en": "Brutal Attack",
+        "text_uk": "After making a melee attack, you may reroll any weapon damage and choose the better result. This feat can be used no more than once per turn.\n\n- After making a melee attack, you may reroll any weapon damage and choose the better result. This feat can be used no more than once per turn.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_brutal-attack"
+      }
+    },
+    {
+      "source_key": "a5e-ag_bull-rush",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Bull Rush",
+        "name_en": "Bull Rush",
+        "text_uk": "Your headlong rush devastates your foes. After dashing (with the Dash Action) at least ten feet towards a foe, you may perform a bonus action to select one of the following options.\n**Attack.** Make one melee weapon attack, dealing an extra 5 damage on a hit.\n**Shove.** Use the Shove maneuver, pushing the target 10 feet directly away on a success.\n\n- After dashing (with the Dash Action) at least ten feet towards a foe, you may perform a bonus action to select one of the following options.\n**Attack.** Make one melee weapon attack, dealing an extra 5 damage on a hit.\n**Shove.** Use the Shove maneuver, pushing the target 10 feet directly away on a success.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_bull-rush"
+      }
+    },
+    {
+      "source_key": "a5e-ag_combat-thievery",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Combat Thievery",
+        "name_en": "Combat Thievery",
+        "text_uk": "You know how to trade blows for more than inflicting harm.\n\n- You gain proficiency with the Deceptive Stance and Painful Pickpocket maneuvers, and do not have to spend exertion to activate them.\n\n- You gain an expertise die on Sleight of Hand checks.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_combat-thievery"
+      }
+    },
+    {
+      "source_key": "a5e-ag_covert-training",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Covert Training",
+        "name_en": "Covert Training",
+        "text_uk": "You have absorbed some of the lessons of the world of spies, criminals, and others who operate in the shadows. You gain the following benefits:\n\n- You gain proficiency with thieves' tools, the poisoner's kit, or a rare weapon with the stealthy property.\n\n- You gain two skill tricks of your choice from the rogue class.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_covert-training"
+      }
+    },
+    {
+      "source_key": "a5e-ag_crafting-expert",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Crafting Expert",
+        "name_en": "Crafting Expert",
+        "text_uk": "You have devoted time to studying and practicing the art of crafting, gaining the following benefits:\n\n- Choose one of the following types of crafted item: armor, engineered items, potions, rings and rods, staves and wands, weapons, wondrous items.\n\nThis feat can be selected multiple times, choosing a different type of crafted item each time.\n\n- You gain advantage on checks made to craft, maintain, and repair that type of item.\n\n- You gain an expertise die on checks made to craft, maintain, and repair items.\n\n- You gain proficiency with two tools of your choice.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_crafting-expert"
+      }
+    },
+    {
+      "source_key": "a5e-ag_crossbow-expertise",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Crossbow Expertise",
+        "name_en": "Crossbow Expertise",
+        "text_uk": "- If proficient with a crossbow, you ignore its loading property.\n\n- You do not have disadvantage on ranged attack rolls from being within 5 feet of a hostile creature.\n\n- When you attack with a one-handed weapon using the Attack action, you can use a bonus action to attack with a hand crossbow wielded in your off-hand.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_crossbow-expertise"
+      }
+    },
+    {
+      "source_key": "a5e-ag_deadeye",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Deadeye",
+        "name_en": "Deadeye",
+        "text_uk": "Your natural talent or skill makes you lethal with a ranged weapon.\n\n- You gain proficiency with the Farshot Stance and Ricochet maneuvers, and do not have to spend exertion to activate them.\n\n- Before you make an attack with a ranged weapon you are proficient with, you can choose to take a penalty on the attack roll equal to your proficiency bonus. If the attack hits, you deal extra damage equal to double your proficiency bonus. This extra damage does not double on a critical hit.\n\n- You ignore half cover and three-quarters cover when making a ranged weapon attack.",
+        "data": {
+          "prerequisite": "8th level or higher"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_deadeye"
+      }
+    },
+    {
+      "source_key": "a5e-ag_deflector",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Deflector",
+        "name_en": "Deflector",
+        "text_uk": "When you are wielding a finesse weapon with which you are proficient and would be hit by a melee attack, you can use your reaction to add your proficiency bonus to your Armor Class against that attack.\n\n- When you are wielding a finesse weapon with which you are proficient and would be hit by a melee attack, you can use your reaction to add your proficiency bonus to your Armor Class against that attack.",
+        "data": {
+          "prerequisite": "Dexterity 13 or higher"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_deflector"
+      }
+    },
+    {
+      "source_key": "a5e-ag_destinys-call",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Destiny’s Call",
+        "name_en": "Destiny’s Call",
+        "text_uk": "- An ability score of your choice increases by 1.\n\n- When you gain inspiration through your destiny’s source of inspiration, you can choose one party member within 30 feet of you. That party member gains inspiration if they don’t have it already. Once you inspire a party member in this way, you can’t use this feature again on that party member until you finish a long rest.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_destinys-call"
+      }
+    },
+    {
+      "source_key": "a5e-ag_dual-wielding-expert",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Dual-Wielding Expert",
+        "name_en": "Dual-Wielding Expert",
+        "text_uk": "- While wielding a separate melee weapon in each hand, you gain a +1 bonus to Armor Class.\n\n- You can use two-weapon fighting with any two one-handed melee weapons so long as neither has the heavy property.\n\n- When you would normally draw or sheathe a one-handed weapon, you can instead draw or sheathe two one-handed weapons.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_dual-wielding-expert"
+      }
+    },
+    {
+      "source_key": "a5e-ag_dungeoneer",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Dungeoneer",
+        "name_en": "Dungeoneer",
+        "text_uk": "- You have advantage on Investigation and Perception checks made to detect secret doors.\n\n- You have advantage on saving throws made against traps.\n\n- You have resistance to damage dealt by traps.\n\n- You don’t take a −5 penalty on your passive Perception score from traveling at a fast pace.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_dungeoneer"
+      }
+    },
+    {
+      "source_key": "a5e-ag_empathic",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Empathic",
+        "name_en": "Empathic",
+        "text_uk": "- Your Wisdom or Charisma score increases by 1.\n\n- You gain an expertise die on Insight checks made against other creatures.\n\n- When using a social skill and making a Charisma check another creature, you score a critical success on a roll of 19–20.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_empathic"
+      }
+    },
+    {
+      "source_key": "a5e-ag_fear-breaker",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Fear Breaker",
+        "name_en": "Fear Breaker",
+        "text_uk": "- You gain proficiency with the Victory Pose maneuver and do not have to spend exertion to activate it. In addition, you may use this maneuver with up to three different weapons you select instead of just one, and affect allies within 60 feet.\n\n- An ally affected by your Victory Pose gains an expertise die on their next saving throw against fear, and if they are rattled the condition ends for them.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_fear-breaker"
+      }
+    },
+    {
+      "source_key": "a5e-ag_fortunate",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Fortunate",
+        "name_en": "Fortunate",
+        "text_uk": "- You gain 3 fate points.\n\n- Whenever you make an attack roll, ability check, or saving throw and do not have disadvantage, you can spend a fate point to roll an additional d20 and choose whichever result you wish.\nYou may do this after the initial roll has occurred, but before the outcome is known. If you have disadvantage, you may instead spend a fate point to choose one of the d20 rolls and reroll it.\n\n- Alternatively, when you are attacked, you can choose to spend a fate point to force the attacking creature to reroll the attack. The creature resolves the attack with the result you choose.\n\n- You regain all expended fate points when you finish a long rest.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_fortunate"
+      }
+    },
+    {
+      "source_key": "a5e-ag_guarded-warrior",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Guarded Warrior",
+        "name_en": "Guarded Warrior",
+        "text_uk": "- A creature that takes the Disengage action still provokes opportunity attacks from you.\n\n- You gain proficiency with the Warning Strike maneuver and do not have to spend exertion to activate it.\n\n- You can use your reaction to make a melee weapon attack against a creature within 5 feet that makes an attack against a target other than you if the target does not also have this feat.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_guarded-warrior"
+      }
+    },
+    {
+      "source_key": "a5e-ag_hardy-adventurer",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Hardy Adventurer",
+        "name_en": "Hardy Adventurer",
+        "text_uk": "- When you take this feat, you gain a number of hit points equal to twice your level.\n\n- Whenever you gain a new level, you gain an additional 2 hit points to your hit point maximum.\n\n- During a short rest, you regain 1 additional hit point per hit die spent to heal.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_hardy-adventurer"
+      }
+    },
+    {
+      "source_key": "a5e-ag_heavily-outfitted",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Heavily Outfitted",
+        "name_en": "Heavily Outfitted",
+        "text_uk": "- Your Strength score increases by 1, to a maximum of 20.\n\n- You gain proficiency with heavy armor.",
+        "data": {
+          "prerequisite": "Proficiency with medium armor"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_heavily-outfitted"
+      }
+    },
+    {
+      "source_key": "a5e-ag_heavy-armor-expertise",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Heavy Armor Expertise",
+        "name_en": "Heavy Armor Expertise",
+        "text_uk": "- Your Strength score increases by 1, to a maximum of 20.\n\n- While wearing heavy armor, you reduce all bludgeoning, piercing, and slashing damage from nonmagical weapons by 3.",
+        "data": {
+          "prerequisite": "Proficiency with heavy armor"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_heavy-armor-expertise"
+      }
+    },
+    {
+      "source_key": "a5e-ag_heraldic-training",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Heraldic Training",
+        "name_en": "Heraldic Training",
+        "text_uk": "- You gain proficiency in your choice of one martial weapon, one rare weapon, or shields.\n\n- You gain two divine lessons of your choice from the herald class.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_heraldic-training"
+      }
+    },
+    {
+      "source_key": "a5e-ag_idealistic-leader",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Idealistic Leader",
+        "name_en": "Idealistic Leader",
+        "text_uk": "- Any stronghold you have or buy that is of frugal quality is automatically upgraded to average quality at no additional cost.\n\n- You gain a new follower for every 50 staff you have in your stronghold, rather than every 100 staff.\n\n- When you fulfill your destiny, choose a number of followers equal to your proficiency bonus. Each is upgraded to their most expensive version.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_idealistic-leader"
+      }
+    },
+    {
+      "source_key": "a5e-ag_intuitive",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Intuitive",
+        "name_en": "Intuitive",
+        "text_uk": "- Your Intelligence or Wisdom score increases by 1, to a maximum of 20.\n\n- Your passive Perception and passive Investigation scores increase by 5.\n\n- If you can see a creature’s mouth while it is speaking a language you know, you can read its lips.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_intuitive"
+      }
+    },
+    {
+      "source_key": "a5e-ag_keen-intellect",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Keen Intellect",
+        "name_en": "Keen Intellect",
+        "text_uk": "- Your Intelligence score increases by 1, to a maximum of 20.\n\n- You can recall anything you’ve seen or heard within a number of weeks equal to your Intelligence  modifier.\n\n- You know how long it will be before the next sunset or sunrise.\n\n- You know which way is north.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_keen-intellect"
+      }
+    },
+    {
+      "source_key": "a5e-ag_lightly-outfitted",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Lightly Outfitted",
+        "name_en": "Lightly Outfitted",
+        "text_uk": "- Your Strength or Dexterity score increases by 1, to a maximum of 20.\n\n- You gain proficiency with light armor.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_lightly-outfitted"
+      }
+    },
+    {
+      "source_key": "a5e-ag_linguistics-expert",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Linguistics Expert",
+        "name_en": "Linguistics Expert",
+        "text_uk": "- Your Intelligence score increases by 1, to a maximum of 20.\n\n- You learn three languages of your choice.\n\n- You can invent ciphers and are able to teach a cipher you create to others. Anyone who knows the cipher can encode and read hidden messages made with it; the apparent text must be at least four times longer than the hidden message. A creature can detect the cipher’s presence if it spends a minute examining it and succeeds on an Investigation check against a DC of 8+ your proficiency bonus + your Intelligence modifier. If the check succeeds by 5 or more, they can read the hidden message.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_linguistics-expert"
+      }
+    },
+    {
+      "source_key": "a5e-ag_martial-scholar",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Martial Scholar",
+        "name_en": "Martial Scholar",
+        "text_uk": "- You gain proficiency in a combat tradition of your choice.\n\n- You learn two combat maneuvers from a combat tradition you know. If you don’t already know any combat maneuvers, both must be 1st degree. Combat maneuvers gained from this feat do not count toward the maximum number of combat maneuvers you know.\n\n- Your exertion pool increases by 3. If you do not have an exertion pool, you gain an exertion pool with 3 exertion, regaining your exertion whenever you finish a rest.",
+        "data": {
+          "prerequisite": "Proficiency with at least one martial weapon"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_martial-scholar"
+      }
+    },
+    {
+      "source_key": "a5e-ag_medium-armor-expert",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Medium Armor Expert",
+        "name_en": "Medium Armor Expert",
+        "text_uk": "- Medium armor doesn’t impose disadvantage on your Dexterity (Stealth) checks.\n\n- When you are wearing medium armor, the maximum Dexterity modifier you can add to your Armor Class increases to 3.",
+        "data": {
+          "prerequisite": "Proficiency with medium armor"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_medium-armor-expert"
+      }
+    },
+    {
+      "source_key": "a5e-ag_moderately-outfitted",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Moderately Outfitted",
+        "name_en": "Moderately Outfitted",
+        "text_uk": "- Your Strength or Dexterity score increases by 1, to a maximum of 20.\n\n- You gain proficiency with medium armor and shields.",
+        "data": {
+          "prerequisite": "Proficiency with light armor"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_moderately-outfitted"
+      }
+    },
+    {
+      "source_key": "a5e-ag_monster-hunter",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Monster Hunter",
+        "name_en": "Monster Hunter",
+        "text_uk": "- You gain an expertise die on checks made to learn legends and lore about a creature you can see.\n\n- You learn the altered strike cantrip.\n\n- You gain proficiency with the Douse maneuver and do not have to spend exertion to activate it.\n\n- You gain the tracking skill specialty in Survival.",
+        "data": {
+          "prerequisite": "Proficiency with Survival, 8th level or higher"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_monster-hunter"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mounted-warrior",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Mounted Warrior",
+        "name_en": "Mounted Warrior",
+        "text_uk": "- You gain proficiency with the Lancer Strike maneuver and do not have to spend exertion to activate it.\n\n- When your mount is targeted by an attack, you can instead make yourself the attack’s target.\n\n- When your mount makes a Dexterity saving throw against an effect that deals half damage on a success, it takes no damage on a success and half damage on a failure.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_mounted-warrior"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mystical-talent",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Mystical Talent",
+        "name_en": "Mystical Talent",
+        "text_uk": "Choose a class: bard, cleric, druid, herald, sorcerer, warlock, or wizard.\n\n- You learn two cantrips of your choice from the class’s spell list.\n\n- Choose a 1st-level spell to learn from that spell list. Once between long rests, you can cast this spell without expending a spell slot. You can also cast this spell using a spell slot of the appropriate level (or the appropriate number of spell points if you have warlock levels).\n\nYour spellcasting ability for these spells is Intelligence for wizard, Wisdom for cleric or druid, Charisma for bard, herald, or sorcerer, or your choice of Intelligence, Wisdom, or Charisma for warlock.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_mystical-talent"
+      }
+    },
+    {
+      "source_key": "a5e-ag_natural-warrior",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Natural Warrior",
+        "name_en": "Natural Warrior",
+        "text_uk": "- Your Speed increases by 5 feet.\n\n- When making an Acrobatics or Athletics check during combat, you can choose to use your Strength or Dexterity modifier for either skill.\n\n- You gain proficiency with the Bounding Strike maneuver and do not have to spend exertion to activate it.\n\n- You can roll 1d4 in place of your normal damage for unarmed strikes. When rolling damage for your unarmed strikes, you can choose to deal bludgeoning, piercing, or slashing damage.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_natural-warrior"
+      }
+    },
+    {
+      "source_key": "a5e-ag_physician",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Physician",
+        "name_en": "Physician",
+        "text_uk": "- When you use a healer’s satchel to stabilize a dying creature, it regains a number of hit points equal to your Wisdom modifier.\n\n- You can spend an action and one use of a healer’s satchel to tend to a creature. The creature regains 1d6 + 4 hit points, plus one hit point for each of its hit dice. The creature can’t regain hit points from this feat again until it finishes a rest.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_physician"
+      }
+    },
+    {
+      "source_key": "a5e-ag_polearm-savant",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Polearm Savant",
+        "name_en": "Polearm Savant",
+        "text_uk": "- When you attack with a glaive, halberd, quarterstaff, or spear and no other weapon using the Attack action, as a bonus action you can make a melee attack with the weapon’s opposite end. This attack uses the same ability modifier as the primary attack, dealing 1d4 bludgeoning damage on a hit.\n\n- While you are wielding a glaive, halberd, pike, quarterstaff, or spear, a creature that enters your reach provokes an opportunity attack from you. A creature can use its reaction to avoid provoking an opportunity attack from you in this way.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_polearm-savant"
+      }
+    },
+    {
+      "source_key": "a5e-ag_power-caster",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Power Caster",
+        "name_en": "Power Caster",
+        "text_uk": "- The range is doubled for any spell you cast that requires a spell attack roll.\n\n- You ignore half cover and three-quarters cover when making a ranged spell attack.\n\n- Choose one cantrip that requires an attack roll. The cantrip must be from the bard, cleric, druid, herald, sorcerer, warlock, or wizard spell list. You learn this cantrip and your spellcasting ability for it depends on the spell list you chose from: Intelligence for wizard, Wisdom for cleric or druid, Charisma for bard, herald, or sorcerer, or your choice of Intelligence, Wisdom, or Charisma for warlock.",
+        "data": {
+          "prerequisite": "The ability to cast at least one spell"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_power-caster"
+      }
+    },
+    {
+      "source_key": "a5e-ag_powerful-attacker",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Powerful Attacker",
+        "name_en": "Powerful Attacker",
+        "text_uk": "- You gain proficiency with the Cleaving Swing maneuver and do not have to spend exertion to activate it. In addition, you can use Cleaving Swing with a versatile weapon wielded with two hands.\n\n- Before you make a melee attack with a two-handed weapon or versatile weapon wielded with two hands, if you are proficient with the weapon and do not have disadvantage you can declare a powerful attack. A powerful attack has disadvantage, but on a hit deals 10 extra damage.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_powerful-attacker"
+      }
+    },
+    {
+      "source_key": "a5e-ag_primordial-caster",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Primordial Caster",
+        "name_en": "Primordial Caster",
+        "text_uk": "Upon gaining this feat, choose one of the following damage types: acid, cold, fire, lightning, or thunder.\n\n- When you cast a spell that deals damage, your spell’s damage ignores damage resistance to the chosen type.\n\n- When you cast a spell that deals damage of the chosen type, you deal 1 additional damage for every damage die with a result of 1.\n\n- This feat can be selected multiple times, choosing a different damage type each time.",
+        "data": {
+          "prerequisite": "The ability to cast at least one spell"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_primordial-caster"
+      }
+    }
+  ]
+}

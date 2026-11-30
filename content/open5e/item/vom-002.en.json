@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_baba-yagas-cinderskull",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Baba Yaga's Cinderskull",
+        "name_en": "Baba Yaga's Cinderskull",
+        "text_uk": "Warm to the touch, this white, dry skull radiates dim, orange light from its eye sockets in a 30-foot radius. While attuned to the skull, you only require half of the daily food and water a creature of your size and type normally requires. In addition, you can withstand extreme temperatures indefinitely, and you automatically succeed on saving throws against extreme temperatures.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_baba-yagas-cinderskull"
+      }
+    },
+    {
+      "source_key": "vom_badger-hide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Badger Hide",
+        "name_en": "Badger Hide",
+        "text_uk": "While wearing this hairy, black and white armor, you have a burrowing speed of 20 feet, and you have advantage on Wisdom (Perception) checks that rely on smell.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Hide",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "12 lb.",
+          "armor_class": "12 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_badger-hide"
+      }
+    },
+    {
+      "source_key": "vom_bag-of-bramble-beasts",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bag of Bramble Beasts",
+        "name_en": "Bag of Bramble Beasts",
+        "text_uk": "This ordinary bag, made from green cloth, appears empty. Reaching inside the bag, however, reveals the presence of a small, spiky object. The bag weighs 1/2 pound. You can use an action to pull the spiky object from the bag and throw it up to 20 feet. When the object lands, it transforms into a creature you determine by rolling a 1d8 and consulting the below table. The creature is a bramble version (see sidebar) of the beast listed in the table. The creature vanishes at the next dawn or when it is reduced to 0 hit points. The creature is friendly to you and your companions, and it acts on your turn. You can use a bonus action to command how the creature moves and what action it takes on its next turn, or give it general orders, such as to attack your enemies. In the absence of such orders, the creature acts in a fashion appropriate to its nature. Once three spiky objects have been pulled from the bag, the bag can't be used again until the next dawn. Alternatively, one willing animal companion or familiar can be placed in the bag for 1 week. A non-beast animal companion or familiar that is placed in the bag is treated as if it had been placed into a bag of holding and can be removed from the bag at any time. A beast animal companion or familiar disappears once placed in the bag, and the bag's magic is dormant until the week is up. At the end of the week, the animal companion or familiar exits the bag as a bramble creature (see the template in the sidebar) and can be returned to its original form only with a wish. The creature retains its status as an animal companion or familiar after its transformation and can choose to activate or deactivate its Thorn Body trait as a bonus action. A transformed familiar can be re-summoned with the find familiar spell. Once the bag has been used to change an animal companion or familiar into a bramble creature, it becomes an ordinary, nonmagical bag. | 1d8 | Creature |\n| --- | ------------ |\n| 1 | Weasel |\n| 2 | Giant rat |\n| 3 | Badger |\n| 4 | Boar |\n| 5 | Panther |\n| 6 | Giant badger | Only a beast can become a bramble creature. It retains all its statistics except as noted below.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bag-of-bramble-beasts"
+      }
+    },
+    {
+      "source_key": "vom_bag-of-traps",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bag of Traps",
+        "name_en": "Bag of Traps",
+        "text_uk": "Anyone reaching into this apparently empty bag feels a small coin, which resembles no known currency. Removing the coin and placing or tossing it up to 20 feet creates a random mechanical trap that remains for 10 minutes or until discharged or disarmed, whereupon it disappears. The coin returns to the bag only after the trap disappears. You may draw up to 10 traps from the bag each week. The GM has the statistics for mechanical traps.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bag-of-traps"
+      }
+    },
+    {
+      "source_key": "vom_bagpipes-of-battle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bagpipes of Battle",
+        "name_en": "Bagpipes of Battle",
+        "text_uk": "Inspire friends and strike fear in the hearts of your enemies with the drone of valor and the shrill call of martial might! You must be proficient with wind instruments to use these bagpipes. You can use an action to play them and create a fearsome and inspiring tune. Each ally within 60 feet of you that can hear the tune gains a d12 Bardic Inspiration die for 10 minutes. Each creature within 60 feet of you that can hear the tune and that is hostile to you must succeed on a DC 15 Wisdom saving throw or be frightened of you for 1 minute. A hostile creature has disadvantage on this saving throw if it is within 5 feet of you or your ally. A frightened creature must take the Dash action and move away from you by the safest available route on each of its turns, unless there is nowhere to move. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Once used, the bagpipes can't be used in this way again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bagpipes-of-battle"
+      }
+    },
+    {
+      "source_key": "vom_baleful-wardrums",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Baleful Wardrums",
+        "name_en": "Baleful Wardrums",
+        "text_uk": "You must be proficient with percussion instruments to use these drums. The drums have 3 charges. You can use an action to play them and expend 1 charge to create a baleful rumble. Each creature of your choice within 60 feet of you that hears you play must succeed on a DC 13 Wisdom saving throw or have disadvantage on its next weapon or spell attack roll. A creature that succeeds on its saving throw is immune to the effect of these drums for 24 hours. The drum regains 1d3 expended charges daily at dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_baleful-wardrums"
+      }
+    },
+    {
+      "source_key": "vom_band-of-iron-thorns",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Band of Iron Thorns",
+        "name_en": "Band of Iron Thorns",
+        "text_uk": "This black iron armband bristles with long, needle-sharp iron thorns. When you attune to the armband, the thorns bite into your flesh. The armband doesn't function unless the thorns pierce your skin and are able to reach your blood. While wearing the band, after you roll a saving throw but before the GM reveals if the roll is a success or failure, you can use your reaction to expend one Hit Die. Roll the die, and add the number rolled to your saving throw.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_band-of-iron-thorns"
+      }
+    },
+    {
+      "source_key": "vom_band-of-restraint",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Band of Restraint",
+        "name_en": "Band of Restraint",
+        "text_uk": "These simple leather straps are nearly unbreakable when used as restraints. If you spend 1 minute tying a Small or Medium creature's limbs with these straps, the creature is restrained (escape DC 17) until it escapes or until you speak a command word to release the straps. While restrained by these straps, the target has disadvantage on Strength checks.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_band-of-restraint"
+      }
+    },
+    {
+      "source_key": "vom_bandana-of-brachiation",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bandana of Brachiation",
+        "name_en": "Bandana of Brachiation",
+        "text_uk": "While wearing this bright yellow bandana, you have a climbing speed of 30 feet, and you gain a +5 bonus to Strength (Athletics) and Dexterity (Acrobatics) checks to jump over obstacles, to land on your feet, and to land safely on a breakable or unstable surface, such as a tree branch or rotting wooden rafters.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bandana-of-brachiation"
+      }
+    },
+    {
+      "source_key": "vom_bandana-of-bravado",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bandana of Bravado",
+        "name_en": "Bandana of Bravado",
+        "text_uk": "While wearing this bright red bandana, you have advantage on Charisma (Intimidation) checks and on saving throws against being frightened.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bandana-of-bravado"
+      }
+    },
+    {
+      "source_key": "vom_banner-of-the-fortunate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Banner of the Fortunate",
+        "name_en": "Banner of the Fortunate",
+        "text_uk": "While holding this banner aloft with one hand, you can use an action to inspire creatures nearby. Each creature of your choice within 60 feet of you that can see the banner has advantage on its next attack roll. The banner can't be used this way again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_banner-of-the-fortunate"
+      }
+    },
+    {
+      "source_key": "vom_battle-standard-of-passage",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Battle Standard of Passage",
+        "name_en": "Battle Standard of Passage",
+        "text_uk": "This battle standard hangs from a 4-foot-long pole and bears the colors and heraldry of a long-forgotten nation. You can use an action to plant the pole in the ground, causing the standard to whip and wave as if in a breeze. Choose up to six creatures within 30 feet of the standard, which can include yourself. Nonmagical difficult terrain costs the creatures you chose no extra movement. In addition, each creature you chose can pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard. The standard stops waving and the effect ends after 10 minutes, or when a creature uses an action to pull the pole from the ground. The standard can't be used this way again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_battle-standard-of-passage"
+      }
+    },
+    {
+      "source_key": "vom_bead-of-exsanguination",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bead of Exsanguination",
+        "name_en": "Bead of Exsanguination",
+        "text_uk": "This small, black bead measures 3/4 of an inch in diameter and weights an ounce. Typically, 1d4 + 1 beads of exsanguination are found together. When thrown, the bead absorbs hit points from creatures near its impact site, damaging them. A bead can store up to 50 hit points at a time. When found, a bead contains 2d10 stored hit points. You can use an action to throw the bead up to 60 feet. Each creature within a 20-foot radius of where the bead landed must make a DC 15 Constitution saving throw, taking 3d6 necrotic damage on a failed save, or half as much damage on a successful one. The bead stores hit points equal to the necrotic damage dealt. The bead turns from black to crimson the more hit points are stored in it. If the bead absorbs 50 hit points or more, it explodes and is destroyed. Each creature within a 20-foot radius of the bead when it explodes must make a DC 15 Dexterity saving throw, taking 6d6 necrotic damage on a failed save, or half as much damage on a successful one. If you are holding the bead, you can use a bonus action to determine if the bead is below or above half its maximum stored hit points. If you hold and study the bead over the course of 1 hour, which can be done during a short rest, you know exactly how many hit points are stored in the bead.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bead-of-exsanguination"
+      }
+    },
+    {
+      "source_key": "vom_bear-paws",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bear Paws",
+        "name_en": "Bear Paws",
+        "text_uk": "These hand wraps are made of flexible beeswax that ooze sticky honey. While wearing these gloves, you have advantage on grapple checks. In addition, creatures grappled by you have disadvantage on any checks made to escape your grapple.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bear-paws"
+      }
+    },
+    {
+      "source_key": "vom_bed-of-spikes",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bed of Spikes",
+        "name_en": "Bed of Spikes",
+        "text_uk": "This wide, wooden plank holds hundreds of two-inch long needle-like spikes. When you finish a long rest on the bed, you have resistance to piercing damage and advantage on Constitution saving throws to maintain your concentration on spells you cast for 8 hours or until you finish a short or long rest. Once used, the bed can't be used again until the next dusk.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bed-of-spikes"
+      }
+    },
+    {
+      "source_key": "vom_belt-of-the-wilds",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Belt of the Wilds",
+        "name_en": "Belt of the Wilds",
+        "text_uk": "This thin cord is made from animal sinew. While wearing the cord, you have advantage on Wisdom (Survival) checks to follow tracks left by beasts, giants, and humanoids. While wearing the belt, you can use a bonus action to speak the belt's command word. If you do, you leave tracks of the animal of your choice instead of your regular tracks. These tracks can be those of a Large or smaller beast with a CR of 1 or lower, such as a pony, rabbit, or lion. If you repeat the command word, you end the effect.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_belt-of-the-wilds"
+      }
+    },
+    {
+      "source_key": "vom_berserkers-kilt-bear",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Berserker's Kilt (Bear)",
+        "name_en": "Berserker's Kilt (Bear)",
+        "text_uk": "This kilt is made from bear, elk, or wolf fur. While wearing this kilt, your Unarmored Defense increases by 1, and you gain additional benefits while raging, depending on the type of kilt you are wearing. Bear Fur (Very Rare). This kilt empowers your rage with the vigor of a bear. When you enter a rage, you gain 20 temporary hit points. These temporary hit points last until your rage ends. Elk Fur (Rare). This kilt empowers your rage with the nimble ferocity of an elk. While raging, if you move at least 30 feet straight toward a target and then hit it with a melee weapon attack on the same turn, the target takes an extra 1d6 damage of the weapon’s type. Wolf Fur (Uncommon). This kilt empowers your rage with the speed of a wolf. While raging, your walking speed increases by 10 feet.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_berserkers-kilt-bear"
+      }
+    },
+    {
+      "source_key": "vom_berserkers-kilt-elk",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Berserker's Kilt (Elk)",
+        "name_en": "Berserker's Kilt (Elk)",
+        "text_uk": "This kilt is made from bear, elk, or wolf fur. While wearing this kilt, your Unarmored Defense increases by 1, and you gain additional benefits while raging, depending on the type of kilt you are wearing. Bear Fur (Very Rare). This kilt empowers your rage with the vigor of a bear. When you enter a rage, you gain 20 temporary hit points. These temporary hit points last until your rage ends. Elk Fur (Rare). This kilt empowers your rage with the nimble ferocity of an elk. While raging, if you move at least 30 feet straight toward a target and then hit it with a melee weapon attack on the same turn, the target takes an extra 1d6 damage of the weapon’s type. Wolf Fur (Uncommon). This kilt empowers your rage with the speed of a wolf. While raging, your walking speed increases by 10 feet.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_berserkers-kilt-elk"
+      }
+    },
+    {
+      "source_key": "vom_berserkers-kilt-wolf",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Berserker's Kilt (Wolf)",
+        "name_en": "Berserker's Kilt (Wolf)",
+        "text_uk": "This kilt is made from bear, elk, or wolf fur. While wearing this kilt, your Unarmored Defense increases by 1, and you gain additional benefits while raging, depending on the type of kilt you are wearing. Bear Fur (Very Rare). This kilt empowers your rage with the vigor of a bear. When you enter a rage, you gain 20 temporary hit points. These temporary hit points last until your rage ends. Elk Fur (Rare). This kilt empowers your rage with the nimble ferocity of an elk. While raging, if you move at least 30 feet straight toward a target and then hit it with a melee weapon attack on the same turn, the target takes an extra 1d6 damage of the weapon’s type. Wolf Fur (Uncommon). This kilt empowers your rage with the speed of a wolf. While raging, your walking speed increases by 10 feet.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_berserkers-kilt-wolf"
+      }
+    },
+    {
+      "source_key": "vom_big-dipper",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Big Dipper",
+        "name_en": "Big Dipper",
+        "text_uk": "This wooden rod is topped with a ridged ball. The rod has 7 charges for the following properties. It regains 1d6 + 1 expended charges daily at dawn. If you expend the rod's last charge, roll a d20. On a 1, the rod melts into a pool of nonmagical honey and is destroyed. Anytime you expend 1 or more charges for this rod's properties, the ridged ball flows with delicious, nonmagical honey for 1 minute.",
+        "data": {
+          "item_type": "rod",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_big-dipper"
+      }
+    },
+    {
+      "source_key": "vom_binding-oath",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Binding Oath",
+        "name_en": "Binding Oath",
+        "text_uk": "This lengthy scroll is the testimony of a pious individual's adherence to their faith. The author has emphatically rewritten these claims many times, and its two slim, metal rollers are wrapped in yards of parchment. When you attune to the item, you rewrite certain passages to align with your own religious views. You can use an action to throw the scroll at a Huge or smaller creature you can see within 30 feet of you. Make a ranged attack roll. On a hit, the scroll unfurls and wraps around the creature. The target is restrained until you take a bonus action to command the scroll to release the creature. If you command it to release the creature or if you miss with the attack, the scroll curls back into a rolled-up scroll. If the restrained target's alignment is the opposite of yours along the law/chaos or good/evil axis, you can use a bonus action to cause the writing to blaze with light, dealing 2d6 radiant damage to the target. A creature, including the restrained target, can use an action to make a DC 17 Strength check to tear apart the scroll. On a success, the scroll is destroyed. Such an attempt causes the writing to blaze with light, dealing 2d6 radiant damage to both the creature making the attempt and the restrained target, whether or not the attempt is successful. Alternatively, the restrained creature can use an action to make a DC 17 Dexterity check to slip free of the scroll. This action also triggers the damage effect, but it doesn't destroy the scroll. Once used, the scroll can't be used again until the next dawn.",
+        "data": {
+          "item_type": "scroll",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_binding-oath"
+      }
+    },
+    {
+      "source_key": "vom_bituminous-orb",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bituminous Orb",
+        "name_en": "Bituminous Orb",
+        "text_uk": "A tarlike substance leaks continually from this orb, which radiates a cloying darkness and emanates an unnatural chill. While attuned to the orb, you have darkvision out to a range of 60 feet. In addition, you have immunity to necrotic damage, and you have advantage on saving throws against spells and effects that deal radiant damage. This orb has 6 charges and regains 1d6 daily at dawn. You can expend 1 charge as an action to lob some of the orb's viscous darkness at a creature you can see within 60 feet of you. The target must succeed on a DC 15 Dexterity saving throw or be grappled (escape DC 15). Until this grapple ends, the creature is blinded and takes 2d8 necrotic damage at the start of each of its turns, and you can use a bonus action to move the grappled creature up to 20 feet in any direction. You can't move the creature more than 60 feet away from the orb. Alternatively, you can use an action to expend 2 charges and crush the grappled creature. The creature must make a DC 15 Constitution saving throw, taking 6d8 bludgeoning damage on a failed save, or half as much damage on a successful one. You can end the grapple at any time (no action required). The orb's power can grapple only one creature at a time.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bituminous-orb"
+      }
+    },
+    {
+      "source_key": "vom_black-and-white-daggers",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Black and White Daggers",
+        "name_en": "Black and White Daggers",
+        "text_uk": "These matched daggers are identical except for the stones set in their pommels. One pommel is chalcedony (opaque white), the other is obsidian (opaque black). You gain a +1 bonus to attack and damage rolls with both magic weapons. The bonus increases to +3 when you use the white dagger to attack a monstrosity, and it increases to +3 when you use the black dagger to attack an undead. When you hit a monstrosity or undead with both daggers in the same turn, that creature takes an extra 1d6 piercing damage from the second attack.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Dagger",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 piercing",
+          "properties": "Finesse, Light, Thrown (range 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_black-and-white-daggers"
+      }
+    },
+    {
+      "source_key": "vom_black-dragon-oil",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Black Dragon Oil",
+        "name_en": "Black Dragon Oil",
+        "text_uk": "The viscous green-black oil within this magical ceramic pot bubbles slightly. The pot's stone stopper is sealed with greasy, dark wax. The pot contains 5 ounces of pure black dragon essence, obtained by slowly boiling the dragon in its own acidic secretions. You can use an action to apply 1 ounce of the oil to a weapon or single piece of ammunition. The next attack made with that weapon or ammunition deals an extra 2d8 acid damage to the target. A creature that takes the acid damage must succeed on a DC 15 Constitution saving throw at the start of its next turn or be burned for an extra 2d8 acid damage.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_black-dragon-oil"
+      }
+    },
+    {
+      "source_key": "vom_black-honey-buckle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Black Honey Buckle",
+        "name_en": "Black Honey Buckle",
+        "text_uk": "While wearing this bear head-shaped belt buckle, you can use an action to cast polymorph on yourself, transforming into a type of bear determined by the type of belt buckle you are wearing. While you are in the form of a bear, you retain your Intelligence, Wisdom, and Charisma scores. In addition, you don’t need to maintain concentration on the spell, and the transformation lasts for 1 hour, until you use a bonus action to revert to your normal form, or until you drop to 0 hit points or die. The belt buckle can’t be used this way again until the next dawn. Black Honey Buckle (Uncommon). When you use this belt buckle to cast polymorph on yourself, you transform into a black bear. Brown Honey Buckle (Rare). When you use this belt buckle to cast polymorph on yourself, you transform into a brown bear. White Honey Buckle (Very Rare). When you use this belt buckle to cast polymorph on yourself, you transform into a polar bear.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_black-honey-buckle"
+      }
+    },
+    {
+      "source_key": "vom_black-phial",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Black Phial",
+        "name_en": "Black Phial",
+        "text_uk": "This black stone phial has a tightly fitting stopper and 3 charges. As an action, you can fill the phial with blood taken from a living, or recently deceased (dead no longer than 1 minute), humanoid and expend 1 charge. When you do so, the black phial transforms the blood into a potion of greater healing. A creature who drinks this potion must succeed on a DC 12 Constitution saving throw or be poisoned for 1 hour. The phial regains 1d3 expended charges daily at midnight. If you expend the phial's last charge, roll a d20: 1d20. On a 1, the phial crumbles into dust and is destroyed.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_black-phial"
+      }
+    },
+    {
+      "source_key": "vom_blackguards-dagger",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blackguard's Dagger",
+        "name_en": "Blackguard's Dagger",
+        "text_uk": "You have advantage on attack rolls made with this weapon against a target if another enemy of the target is within 5 feet of it, and it has no allies within 5 feet of it.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Dagger",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 piercing",
+          "properties": "Finesse, Light, Thrown (range 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blackguards-dagger"
+      }
+    },
+    {
+      "source_key": "vom_blackguards-handaxe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blackguard's Handaxe",
+        "name_en": "Blackguard's Handaxe",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. When you draw this weapon, you can use a bonus action to cast the thaumaturgy spell from it. You can have only one of the spell's effects active at a time when you cast it in this way.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Handaxe",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 slashing",
+          "properties": "Light",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blackguards-handaxe"
+      }
+    },
+    {
+      "source_key": "vom_blackguards-shortsword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blackguard's Shortsword",
+        "name_en": "Blackguard's Shortsword",
+        "text_uk": "You have advantage on attack rolls made with this weapon against a target if another enemy of the target is within 5 feet of it, and it has no allies within 5 feet of it.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Shortsword",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 slashing",
+          "properties": "Finesse, Light",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blackguards-shortsword"
+      }
+    },
+    {
+      "source_key": "vom_blacktooth",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blacktooth",
+        "name_en": "Blacktooth",
+        "text_uk": "This black ivory, rune-carved wand has 7 charges. It regains 1d6 + 1 expended charges daily at dawn. While holding it, you can use an action to expend 1 or more of its charges to cast the guiding bolt spell from it, using an attack bonus of +7. For 1 charge, you cast the 1st-level version of the spell. You can increase the spell slot level by one for each additional charge you expend.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blacktooth"
+      }
+    },
+    {
+      "source_key": "vom_blade-of-petals",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blade of Petals",
+        "name_en": "Blade of Petals",
+        "text_uk": "You gain a +2 bonus to attack and damage rolls made with this magic weapon. This brightly-colored shortsword is kept in a wooden scabbard with eternally blooming flowers. The blade is made of dull green steel, and its pommel is fashioned from hard rosewood. As a bonus action, you can conjure a flowery mist which fills a 20-foot area around you with pleasant-smelling perfume. The scent dissipates after 1 minute. A creature damaged by the blade must succeed on a DC 15 Charisma saving throw or be charmed by you until the end of its next turn. A creature can't be charmed this way more than once every 24 hours.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Shortsword",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 slashing",
+          "properties": "Finesse, Light",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blade-of-petals"
+      }
+    },
+    {
+      "source_key": "vom_blade-of-the-dervish",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blade of the Dervish",
+        "name_en": "Blade of the Dervish",
+        "text_uk": "This magic scimitar is empowered by your movements. For every 10 feet you move before making an attack, you gain a +1 bonus to the attack and damage rolls of that attack, and the scimitar deals an extra 1d6 slashing damage if the attack hits (maximum of +3 and 3d6). In addition, if you use the Dash action and move within 5 feet of a creature, you can attack that creature as a bonus action. On a hit, the target takes an extra 2d6 slashing damage.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Scimitar",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 slashing",
+          "properties": "Finesse, Light",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blade-of-the-dervish"
+      }
+    },
+    {
+      "source_key": "vom_blade-of-the-temple-guardian",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blade of the Temple Guardian",
+        "name_en": "Blade of the Temple Guardian",
+        "text_uk": "This simple but elegant shortsword is a magic weapon. When you are wielding it and use the Flurry of Blows class feature, you can make your bonus attacks with the sword rather than unarmed strikes. If you deal damage to a creature with this weapon and reduce it to 0 hit points, you absorb some of its energy, regaining 1 expended ki point.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Shortsword",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 slashing",
+          "properties": "Finesse, Light",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blade-of-the-temple-guardian"
+      }
+    },
+    {
+      "source_key": "vom_blasphemous-writ",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blasphemous Writ",
+        "name_en": "Blasphemous Writ",
+        "text_uk": "The Infernal runes inscribed upon this vellum scroll radiate a faint, crimson glow. When you use this spell scroll of command, the save DC is 15 instead of 13, and you can also affect targets that are undead or that don't understand your language.",
+        "data": {
+          "item_type": "scroll",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blasphemous-writ"
+      }
+    },
+    {
+      "source_key": "vom_blessed-paupers-purse",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blessed Pauper's Purse",
+        "name_en": "Blessed Pauper's Purse",
+        "text_uk": "This worn cloth purse appears empty, even when opened, yet seems to always have enough copper pieces in it to make any purchase of urgent necessity when you dig inside. The purse produces enough copper pieces to provide for a poor lifestyle. In addition, if anyone asks you for charity, you can always open the purse to find 1 or 2 cp available to give away. These coins appear only if you truly intend to gift them to one who asks.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blessed-paupers-purse"
+      }
+    },
+    {
+      "source_key": "vom_blinding-lantern",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blinding Lantern",
+        "name_en": "Blinding Lantern",
+        "text_uk": "This ornate brass lantern comes fitted with heavily inscribed plates shielding the cut crystal lens. With a flick of a lever, as an action, the plates rise and unleash a dazzling array of lights at a single target within 30 feet. You must use two hands to direct the lights precisely into the eyes of a foe. The target must succeed on a DC 11 Wisdom saving throw or be blinded until the end of its next turn. A creature blinded by the lantern is immune to its effects for 1 minute afterward. This property can't be used in a brightly lit area. By opening the shutter on the opposite side, the device functions as a normal bullseye lantern, yet illuminates magically, requiring no fuel and giving off no heat.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blinding-lantern"
+      }
+    },
+    {
+      "source_key": "vom_blood-mark",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blood Mark",
+        "name_en": "Blood Mark",
+        "text_uk": "Used as a form of currency between undead lords and the humanoids of their lands, this coin resembles a gold ring with a single hole in the center. It holds 1 charge, visible as a red glow in the center of the coin. While holding the coin, you can use an action to expend 1 charge and regain 1d3 hit points. At the same time, the humanoid who pledged their blood to the coin takes necrotic damage and reduces their hit point maximum by an equal amount. This reduction lasts until the creature finishes a long rest. It dies if this reduces its hit point maximum to 0. You can expend the charges in up to 5 blood marks as part of the same action. To replenish an expended charge in a blood mark, a humanoid must pledge a pint of their blood in a 10-minute ritual that involves letting a drop of their blood fall through the center of the coin. The drop disappears in the process and the center fills with a red glow. There is no limit to how much blood a humanoid may pledge, but each coin can hold only 1 charge. To pledge more, the humanoid must perform the ritual on another blood mark. Any person foolish enough to pledge more than a single blood coin might find the coins all redeemed at once, since such redemptions often happen at great blood feasts held by vampires and other undead.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blood-mark"
+      }
+    },
+    {
+      "source_key": "vom_blood-pearl",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blood Pearl",
+        "name_en": "Blood Pearl",
+        "text_uk": "This crimson pearl feels slick to the touch and contains a mote of blood imbued with malign purpose. As an action, you can break the pearl, destroying it, and conjure a Blood Elemental (see Creature Codex) for 1 hour. The elemental is friendly to you and your companions for the duration. Roll initiative for the elemental, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you). If you don't issue any commands to the elemental, it defends itself from hostile creatures but otherwise takes no actions.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blood-pearl"
+      }
+    },
+    {
+      "source_key": "vom_blood-soaked-hide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blood-Soaked Hide",
+        "name_en": "Blood-Soaked Hide",
+        "text_uk": "A creature that starts its turn in your space must succeed on a DC 15 Constitution saving throw or lose 3d6 hit points due to blood loss, and you regain a number of hit points equal to half the number of hit points the creature lost. Constructs and undead who aren't vampires are immune to this effect. Once used, you can't use this property of the armor again until the next dawn.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Hide",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "12 lb.",
+          "armor_class": "12 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blood-soaked-hide"
+      }
+    },
+    {
+      "source_key": "vom_bloodbow",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodbow",
+        "name_en": "Bloodbow",
+        "text_uk": "This longbow is carved of a light, sturdy wood such as hickory or yew, and it is almost always stained a deep maroon hue, lacquered and aged under layers of sundried blood. The bow is sometimes decorated with reptilian teeth, centaur tails, or other battle trophies. The bow is designed to harm the particular type of creature whose blood most recently soaked the weapon. When you make a ranged attack roll with this magic weapon against a creature of that type, you have a +1 bonus to the attack and damage rolls. If the attack hits, the target must succeed on a DC 15 Wisdom saving throw or become enraged until the end of your next turn. While enraged, the target suffers a random short-term madness.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Longbow",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 piercing",
+          "properties": "Ammunition (range 150/600), Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodbow"
+      }
+    }
+  ]
+}

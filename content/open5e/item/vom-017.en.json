@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_mountaineers-heavy-crossbow",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mountaineer's Heavy Crossbow",
+        "name_en": "Mountaineer's Heavy Crossbow",
+        "text_uk": "This crossbow has a weathered look, and scenes of mountains are etched across its stock. An adamantine grappling hook and cable are built into this magic crossbow. While no ammunition is loaded in the crossbow, you can use an action to fire the grappling hook at a surface, structure, precipice, or other similar location that you can see within 60 feet of you. The grappling hook magically attaches to the surface and connects to the crossbow via an adamantine cable. While the grappling hook is attached to a surface and you are holding the crossbow, you can use an action to speak a command word to reel yourself and up to 1,000 pounds of willing creatures and objects connected to you to the surface. Speaking a second command word as a bonus action releases the grappling hook from the surface, reattaching it to the crossbow, and winds the cable back into a tiny pocket dimension inside the crossbow. This cable has AC 12, 20 hit points, and immunity to all damage except acid, lightning, and slashing damage from adamantine weapons. If the cable drops to 0 hit points, the crossbow can't be used in this way again until 24 hours have passed.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Crossbow, heavy",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 piercing",
+          "properties": "Loading, Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mountaineers-heavy-crossbow"
+      }
+    },
+    {
+      "source_key": "vom_mountaineers-light-crossbow",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mountaineer's Light Crossbow",
+        "name_en": "Mountaineer's Light Crossbow",
+        "text_uk": "This crossbow has a weathered look, and scenes of mountains are etched across its stock. An adamantine grappling hook and cable are built into this magic crossbow. While no ammunition is loaded in the crossbow, you can use an action to fire the grappling hook at a surface, structure, precipice, or other similar location that you can see within 60 feet of you. The grappling hook magically attaches to the surface and connects to the crossbow via an adamantine cable. While the grappling hook is attached to a surface and you are holding the crossbow, you can use an action to speak a command word to reel yourself and up to 1,000 pounds of willing creatures and objects connected to you to the surface. Speaking a second command word as a bonus action releases the grappling hook from the surface, reattaching it to the crossbow, and winds the cable back into a tiny pocket dimension inside the crossbow. This cable has AC 12, 20 hit points, and immunity to all damage except acid, lightning, and slashing damage from adamantine weapons. If the cable drops to 0 hit points, the crossbow can't be used in this way again until 24 hours have passed.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Crossbow, light",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 piercing",
+          "properties": "Ammunition (range 80/320), Loading",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mountaineers-light-crossbow"
+      }
+    },
+    {
+      "source_key": "vom_muffled-chain-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Muffled Chain Mail",
+        "name_en": "Muffled Chain Mail",
+        "text_uk": "This magical armor is laid with enchantments to mute its noise and ease movement, even muting and dulling its colors and shine when you attempt to conceal yourself. While wearing this armor, you don't have disadvantage on Dexterity (Stealth) checks as a result of wearing the armor, but you might still have disadvantage on such checks from other effects.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Chain mail",
+          "group": "heavy armor",
+          "cost": null,
+          "weight": "55 lb.",
+          "armor_class": "16",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": "Str 13"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_muffled-chain-mail"
+      }
+    },
+    {
+      "source_key": "vom_muffled-half-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Muffled Half Plate",
+        "name_en": "Muffled Half Plate",
+        "text_uk": "This magical armor is laid with enchantments to mute its noise and ease movement, even muting and dulling its colors and shine when you attempt to conceal yourself. While wearing this armor, you don't have disadvantage on Dexterity (Stealth) checks as a result of wearing the armor, but you might still have disadvantage on such checks from other effects.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Half plate",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "40 lb.",
+          "armor_class": "15 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_muffled-half-plate"
+      }
+    },
+    {
+      "source_key": "vom_muffled-padded",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Muffled Padded",
+        "name_en": "Muffled Padded",
+        "text_uk": "This magical armor is laid with enchantments to mute its noise and ease movement, even muting and dulling its colors and shine when you attempt to conceal yourself. While wearing this armor, you don't have disadvantage on Dexterity (Stealth) checks as a result of wearing the armor, but you might still have disadvantage on such checks from other effects.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Padded",
+          "group": "light armor",
+          "cost": null,
+          "weight": "8 lb.",
+          "armor_class": "11 + Dex modifier",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_muffled-padded"
+      }
+    },
+    {
+      "source_key": "vom_muffled-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Muffled Plate",
+        "name_en": "Muffled Plate",
+        "text_uk": "This magical armor is laid with enchantments to mute its noise and ease movement, even muting and dulling its colors and shine when you attempt to conceal yourself. While wearing this armor, you don't have disadvantage on Dexterity (Stealth) checks as a result of wearing the armor, but you might still have disadvantage on such checks from other effects.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Plate",
+          "group": "heavy armor",
+          "cost": null,
+          "weight": "65 lb.",
+          "armor_class": "18",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": "Str 15"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_muffled-plate"
+      }
+    },
+    {
+      "source_key": "vom_muffled-ring-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Muffled Ring Mail",
+        "name_en": "Muffled Ring Mail",
+        "text_uk": "This magical armor is laid with enchantments to mute its noise and ease movement, even muting and dulling its colors and shine when you attempt to conceal yourself. While wearing this armor, you don't have disadvantage on Dexterity (Stealth) checks as a result of wearing the armor, but you might still have disadvantage on such checks from other effects.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Ring mail",
+          "group": "heavy armor",
+          "cost": null,
+          "weight": "40 lb.",
+          "armor_class": "14",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_muffled-ring-mail"
+      }
+    },
+    {
+      "source_key": "vom_muffled-scale-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Muffled Scale Mail",
+        "name_en": "Muffled Scale Mail",
+        "text_uk": "This magical armor is laid with enchantments to mute its noise and ease movement, even muting and dulling its colors and shine when you attempt to conceal yourself. While wearing this armor, you don't have disadvantage on Dexterity (Stealth) checks as a result of wearing the armor, but you might still have disadvantage on such checks from other effects.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Scale mail",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "45 lb.",
+          "armor_class": "14 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_muffled-scale-mail"
+      }
+    },
+    {
+      "source_key": "vom_muffled-splint",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Muffled Splint",
+        "name_en": "Muffled Splint",
+        "text_uk": "This magical armor is laid with enchantments to mute its noise and ease movement, even muting and dulling its colors and shine when you attempt to conceal yourself. While wearing this armor, you don't have disadvantage on Dexterity (Stealth) checks as a result of wearing the armor, but you might still have disadvantage on such checks from other effects.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Splint",
+          "group": "heavy armor",
+          "cost": null,
+          "weight": "60 lb.",
+          "armor_class": "17",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": "Str 15"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_muffled-splint"
+      }
+    },
+    {
+      "source_key": "vom_mug-of-merry-drinking",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mug of Merry Drinking",
+        "name_en": "Mug of Merry Drinking",
+        "text_uk": "While you hold this broad, tall mug, any liquid placed inside it warms or cools to exactly the temperature you want it, though the mug can't freeze or boil the liquid. If you drop the mug or it is knocked from your hand, it always lands upright without spilling its contents.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mug-of-merry-drinking"
+      }
+    },
+    {
+      "source_key": "vom_murderous-bombard",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Murderous Bombard",
+        "name_en": "Murderous Bombard",
+        "text_uk": "These brass and crystal cylinders are 6 inches long with 1-inch diameters. Each cylinder has a funnel on one end and a wooden plunger on the other end. You can use an action to quickly press the plunger, expelling the cylinder’s contents out through the funnel in a 30-foot line that is 5 feet wide. Once its contents are expelled, a cylinder is destroyed, and there is a 25 percent chance you are also subjected to the bombard’s effects as if you were caught in the line. Mindshatter Bombard (Rare). A vermilion solution sloshes and boils inside this canister. Each creature in the line of this substance must make a DC 15 Wisdom saving throw. On a failure, a creature takes 3d6 psychic damage and is incapacitated for 1 minute. On a success, a creature takes half the damage and isn’t incapacitated. An incapacitated creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Murderous Bombard (Uncommon). A gruesome crimson slurry sloshes inside this canister with strange bits of ivory floating in it. Each creature in the line of this substance must succeed on a DC 13 Wisdom saving throw or be overcome with rage for 1 minute. While overcome with rage, the creature can’t distinguish friend from foe and must attack the nearest creature. If no other creature is near enough to move to and attack, the creature stalks off in a random direction, seeking a target for its rage. A creature overcome with rage can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Sloughide Bombard (Very Rare). A clear, gelatinous substance fills this canister. Each creature in the line of this substance must make a DC 17 Constitution saving throw. On a failure, a creature takes 6d6 acid damage and is paralyzed for 1 minute. On a success, a creature takes half the damage and isn’t paralyzed. While paralyzed, the creature takes 2d6 acid damage at the start of each of its turns. A paralyzed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_murderous-bombard"
+      }
+    },
+    {
+      "source_key": "vom_mutineers-blade",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mutineer's Blade",
+        "name_en": "Mutineer's Blade",
+        "text_uk": "This finely balanced scimitar has an elaborate brass hilt. You gain a +2 bonus on attack and damage rolls made with this magic weapon. You can use a bonus action to speak the scimitar's command word, causing the blade to shed bright green light in a 10-foot radius and dim light for an additional 10 feet. The light lasts until you use a bonus action to speak the command word again or until you drop or sheathe the scimitar. When you roll a 20 on an attack roll made with this weapon, the target is overcome with the desire for mutiny. On the target's next turn, it must make one attack against its nearest ally, then the effect ends, whether or not the attack was successful.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Scimitar",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 slashing",
+          "properties": "Finesse, Light",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mutineers-blade"
+      }
+    },
+    {
+      "source_key": "vom_nameless-cults",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Nameless Cults",
+        "name_en": "Nameless Cults",
+        "text_uk": "This dubious old book, bound in heavy leather with iron hasps, details the forbidden secrets and monstrous blasphemy of a multitude of nightmare cults that worship nameless and ghastly entities. It reads like the monologue of a maniac, illustrated with unsettling glyphs and filled with fluctuating moments of vagueness and clarity. The tome is a spellbook that contains the following spells, all of which can be found in the Mythos Magic Chapter of Deep Magic for 5th Edition: black goat's blessing, curse of Yig, ectoplasm, eldritch communion, emanation of Yoth, green decay, hunger of Leng, mind exchange, seed of destruction, semblance of dread, sign of Koth, sleep of the deep, summon eldritch servitor, summon avatar, unseen strangler, voorish sign, warp mind and matter, and yellow sign. At the GM's discretion, the tome can contain other spells similarly related to the Great Old Ones. While attuned to the book, you can reference it whenever you make an Intelligence check to recall information about any aspect of evil or the occult, such as lore about Great Old Ones, mythos creatures, or the cults that worship them. When doing so, your proficiency bonus for that check is doubled.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_nameless-cults"
+      }
+    },
+    {
+      "source_key": "vom_necromantic-ink",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Necromantic Ink",
+        "name_en": "Necromantic Ink",
+        "text_uk": "The scent of death and decay hangs around this grey ink. It is typically found in 1d4 pots, and each pot contains 2 doses. If you spend 1 minute using one dose of the ink to draw symbols of death on a dead creature that has been dead no longer than 10 days, you can imbue the creature with the ink's magic. The creature rises 24 hours later as a skeleton or zombie (your choice), unless the creature is restored to life or its body is destroyed. You have no control over the undead creature.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_necromantic-ink"
+      }
+    },
+    {
+      "source_key": "vom_neutralizing-bead",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Neutralizing Bead",
+        "name_en": "Neutralizing Bead",
+        "text_uk": "This hard, gritty, flavorless bead can be dissolved in liquid or powdered between your fingers and sprinkled over food. Doing so neutralizes any poisons that may be present. If the food or liquid is poisoned, it takes on a brief reddish hue where it makes contact with the bead as the bead dissolves. Alternatively, you can chew and swallow the bead and gain the effects of an antitoxin.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_neutralizing-bead"
+      }
+    },
+    {
+      "source_key": "vom_nithing-pole",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Nithing Pole",
+        "name_en": "Nithing Pole",
+        "text_uk": "This pole is crafted to exact retribution for an act of cowardice or dishonor. It's a sturdy wooden stave, 6 to 10 feet long, carved with runes that name the dishonored target of the pole's curse. The carved shaft is draped in horsehide, topped with a horse's skull, and placed where its target is expected to pass by. Typically, the pole is driven into the ground or wedged into a rocky cleft in a remote spot where the intended victim won't see it until it's too late. The pole is created to punish a specific person for a specific crime. The exact target must be named on the pole; a generic identity such as “the person who blinded Lars Gustafson” isn't precise enough. The moment the named target approaches within 333 feet, the pole casts bestow curse (with a range of 333 feet instead of touch) on the target. The DC for the target's Wisdom saving throw is 15. If the saving throw is successful, the pole recasts the spell at the end of each round until the saving throw fails, the target retreats out of range, or the pole is destroyed. Anyone other than the pole's creator who tries to destroy or knock down the pole is also targeted by a bestow curse spell, but only once. The effect of the curse is set when the pole is created, and the curse lasts 8 hours without requiring concentration. The pole becomes nonmagical once it has laid its curse on its intended target. An untriggered and forgotten nithing pole remains dangerous for centuries.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_nithing-pole"
+      }
+    },
+    {
+      "source_key": "vom_nullifiers-lexicon",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Nullifier's Lexicon",
+        "name_en": "Nullifier's Lexicon",
+        "text_uk": "This book has a black leather cover with silver bindings and a silver front plate. Void Speech glyphs adorn the front plate, which is pitted and tarnished. The pages are thin sheets of corrupted brass and are inscribed with more blasphemous glyphs. While you are attuned to the lexicon, you can speak, read, and write Void Speech, and you know the crushing curse* cantrip. At the GM's discretion, you know the chill touch cantrip instead.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_nullifiers-lexicon"
+      }
+    },
+    {
+      "source_key": "vom_oakwood-wand",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oakwood Wand",
+        "name_en": "Oakwood Wand",
+        "text_uk": "You can use this wand as a spellcasting focus. The wand has 3 charges and regains 1d3 expended charges daily at dawn. While holding it, you can expend 1 charge as an action to cast the detect poison and disease spell from it. When you cast a spell that deals cold damage while using this wand as your spellcasting focus, the spell deals 1 extra cold damage.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_oakwood-wand"
+      }
+    },
+    {
+      "source_key": "vom_octopus-bracers",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Octopus Bracers",
+        "name_en": "Octopus Bracers",
+        "text_uk": "These bronze bracers are etched with depictions of frolicking octopuses. While wearing these bracers, you can use an action to speak their command word and transform your arms into tentacles. You can use a bonus action to repeat the command word and return your arms to normal. The tentacles are natural melee weapons, which you can use to make unarmed strikes. Your reach extends by 5 feet while your arms are tentacles. When you hit with a tentacle, it deals bludgeoning damage equal to 1d8 + your Strength or Dexterity modifier (your choice). If you hit a creature of your size or smaller than you, it is grappled. Each tentacle can grapple only one target. While grappling a target with a tentacle, you can't attack other creatures with that tentacle. While your arms are tentacles, you can't wield weapons that require two hands, and you can't wield shields. In addition, you can't cast a spell that has a somatic component. When the bracers' property has been used for a total of 10 minutes, the magic ceases to function until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_octopus-bracers"
+      }
+    },
+    {
+      "source_key": "vom_oculi-of-the-ancestor",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oculi of the Ancestor",
+        "name_en": "Oculi of the Ancestor",
+        "text_uk": "An intricately depicted replica of an eyeball, right down to the blood vessels and other fine details, this item is carved from sacred hardwoods by soothsayers using a specialized ceremonial blade handcrafted specifically for this purpose. When you use an action to place the orb within the eye socket of a skull, it telepathically shows you the last thing that was experienced by the creature before it died. This lasts for up to 1 minute and is limited to only what the creature saw or heard in the final moments of its life. The orb can't show you what the creature might have detected using another sense, such as tremorsense.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_oculi-of-the-ancestor"
+      }
+    },
+    {
+      "source_key": "vom_odd-bodkin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Odd Bodkin",
+        "name_en": "Odd Bodkin",
+        "text_uk": "This dagger has a twisted, jagged blade. You gain a +1 bonus to attack and damage rolls made with this magic weapon. When you hit a creature other than a construct or an undead with this weapon, it loses 1d4 hit points at the start of each of its turns from a jagged wound. Each time you successfully hit the wounded target with this dagger, the damage dealt by the wound increases by 1d4. Any creature can take an action to stanch the wound with a successful DC 11 Wisdom (Medicine) check. The wound also closes if the wounded creature receives magical healing.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Dagger",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 piercing",
+          "properties": "Finesse, Light, Thrown (range 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_odd-bodkin"
+      }
+    },
+    {
+      "source_key": "vom_odorless-oil",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Odorless Oil",
+        "name_en": "Odorless Oil",
+        "text_uk": "This odorless, colorless oil can cover a Medium or smaller object or creature, along with the equipment the creature is wearing or carrying (one additional vial is required for each size category above Medium). Applying the oil takes 10 minutes. For 1 hour, the affected target gives off no scent, can't be tracked by scent, and can't be detected with Wisdom (Perception) checks that rely on smell.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_odorless-oil"
+      }
+    },
+    {
+      "source_key": "vom_ogres-pot",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ogre's Pot",
+        "name_en": "Ogre's Pot",
+        "text_uk": "This cauldron boils anything placed inside it, whether venison or timber, to a vaguely edible paste. A spoonful of the paste provides enough nourishment to sustain a creature for one day. As a bonus action, you can speak the pot's command word and force it to roll directly to you at a speed of 40 feet per round as long as you and the pot are on the same plane of existence. It follows the shortest possible path, stopping when it moves to within 5 feet of you, and it bowls over or knocks down any objects or creatures in its path. A creature in its path must succeed on a DC 13 Dexterity saving throw or take 2d6 bludgeoning damage and be knocked prone. When this magic pot comes into contact with an object or structure, it deals 4d6 bludgeoning damage. If the damage doesn't destroy or create a path through the object or structure, the pot continues to deal damage at the end of each round, carving a path through the obstacle.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ogres-pot"
+      }
+    },
+    {
+      "source_key": "vom_oil-of-concussion",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oil of Concussion",
+        "name_en": "Oil of Concussion",
+        "text_uk": "You can apply this thick, gray oil to one bludgeoning weapon or up to 5 pieces of bludgeoning ammunition. Applying the oil takes 1 minute. For 1 hour, any attack with the coated item scores a critical hit on a roll of 19 or 20.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_oil-of-concussion"
+      }
+    },
+    {
+      "source_key": "vom_oil-of-defoliation",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oil of Defoliation",
+        "name_en": "Oil of Defoliation",
+        "text_uk": "Sometimes known as weedkiller oil, this greasy amber fluid contains the crushed husks of dozens of locusts. One vial of the oily substance can coat one weapon or up to 5 pieces of ammunition. Applying the oil takes 1 minute. For 1 hour, the coated item deals an extra 1d6 necrotic damage to plants or plant creatures on a successful hit. The oil can also be applied directly to a willing, restrained, or immobile plant or plant creature. In this case, the substance deals 4d6 necrotic damage, which is enough to kill most ordinary plant life smaller than a large tree.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_oil-of-defoliation"
+      }
+    },
+    {
+      "source_key": "vom_oil-of-extreme-bludgeoning",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oil of Extreme Bludgeoning",
+        "name_en": "Oil of Extreme Bludgeoning",
+        "text_uk": "This viscous indigo-hued oil smells of iron. The oil can coat one bludgeoning weapon or up to 5 pieces of bludgeoning ammunition. Applying the oil takes 1 minute. For 1 hour, the coated item is magical, has a +1 bonus to attack and damage rolls, and deals an extra 1d4 force damage on a hit.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_oil-of-extreme-bludgeoning"
+      }
+    },
+    {
+      "source_key": "vom_oil-of-numbing",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oil of Numbing",
+        "name_en": "Oil of Numbing",
+        "text_uk": "This astringent-smelling oil stings slightly when applied to flesh, but the feeling quickly fades. The oil can cover a Medium or smaller creature (one additional vial is required for each size category above Medium). Applying the oil takes 10 minutes. For 1 hour, the affected creature has advantage on Constitution saving throws to maintain its concentration on a spell when it takes damage, and it has advantage on ability checks and saving throws made to endure pain. However, the affected creature's flesh is slightly numbed and senseless, and it has disadvantage on ability checks that require fine motor skills or a sense of touch.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_oil-of-numbing"
+      }
+    },
+    {
+      "source_key": "vom_oil-of-sharpening",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oil of Sharpening",
+        "name_en": "Oil of Sharpening",
+        "text_uk": "You can apply this fine, silvery oil to one piercing or slashing weapon or up to 5 pieces of piercing or slashing ammunition. Applying the oil takes 1 minute. For 1 hour, any attack with the coated item scores a critical hit on a roll of 19 or 20.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_oil-of-sharpening"
+      }
+    },
+    {
+      "source_key": "vom_oni-mask",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oni Mask",
+        "name_en": "Oni Mask",
+        "text_uk": "This horned mask is fashioned into the fearsome likeness of a pale oni. The mask has 6 charges for the following properties. The mask regains 1d6 expended charges daily at dawn. Spells. While wearing the mask, you can use an action to expend 1 or more of its charges to cast one of the following spells (save DC 15): charm person (1 charge), invisibility (2 charges), or sleep (1 charge). Change Shape. You can expend 3 charges as an action to magically polymorph into a Small or Medium humanoid, into a Large giant, or back into your true form. Other than your size, your statistics are the same in each form. The only equipment that is transformed is your weapon, which enlarges or shrinks so that it can be wielded in any form. If you die, you revert to your true form, and your weapon reverts to its normal size.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_oni-mask"
+      }
+    },
+    {
+      "source_key": "vom_oracle-charm",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oracle Charm",
+        "name_en": "Oracle Charm",
+        "text_uk": "This small charm resembles a human finger bone engraved with runes and complicated knotwork patterns. As you contemplate a specific course of action that you plan to take within the next 30 minutes, you can use an action to snap the charm in half to gain the benefit of an augury spell. Once used, the charm is destroyed.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_oracle-charm"
+      }
+    },
+    {
+      "source_key": "vom_orb-of-enthralling-patterns",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Orb of Enthralling Patterns",
+        "name_en": "Orb of Enthralling Patterns",
+        "text_uk": "This plain, glass orb shimmers with iridescence. While holding this orb, you can use an action to speak its command word, which causes it to levitate and emit multicolored light. Each creature other than you within 10 feet of the orb must succeed on a DC 13 Wisdom saving throw or look at only the orb for 1 minute. For the duration, a creature looking at the orb has disadvantage on Wisdom (Perception) checks to perceive anything that is not the orb. Creatures that failed the saving throw have no memory of what happened while they were looking at the orb. Once used, the orb can't be used again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_orb-of-enthralling-patterns"
+      }
+    },
+    {
+      "source_key": "vom_orb-of-obfuscation",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Orb of Obfuscation",
+        "name_en": "Orb of Obfuscation",
+        "text_uk": "Originally fashioned in the laboratory of the archmage Lugax for his good natured but often roguish friend, Kennich, these spherical ceramic containers are the size of a large human fist. Arcane sigils decorate each orb, detailing its properties to those capable of reading the sigils. The magic-infused chemicals in each orb must be briefly exposed to air before being thrown to activate them. A metal rod sits in the cork of each orb, allowing you to quickly twist open the container before throwing it. Typically, 1d4 + 1 orbs of obfuscation are found together. You can use an action to activate and throw the orb up to 60 feet. The orb explodes on impact and is destroyed. The orb's effects are determined by its type. Orb of Obfuscation (Uncommon). This orb is a dark olive color with a stripe of bright blue paint encircling it. When activated, the orb releases an opaque grey gas and creates a 30-foot-radius sphere of this gas centered on the point where the orb landed. The sphere spreads around corners, and its area is heavily obscured. The magical gas also dampens sound. Each creature in the gas can hear only sounds originating within 5 feet of it, and creatures outside of the gas can’t hear sounds originating inside the gas. The gas lasts for 5 minutes or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it. Explosive Orb of Obfuscation (Rare). This oblong orb has a putty grey color with a stripe of yellow paint encircling it. When activated, this orb releases the same opaque grey gas as the orb of obfuscation. In addition to the effects of that gas, this orb also releases a burst of caustic chemicals on impact. Each creature within a 15-foot radius of where the orb landed must make a DC 15 Dexterity saving throw, taking 4d4 acid damage on a failed save, or half as much damage on a successful one. If a creature fails this saving throw, the chemicals cling to it for 1 minute. At the end of each of its turns, the creature must succeed on a DC 15 Constitution saving throw or take 2d4 acid damage from the clinging chemicals. Any creature can take an action to remove the clinging chemicals with a successful DC 15 Wisdom (Medicine) check.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_orb-of-obfuscation"
+      }
+    },
+    {
+      "source_key": "vom_ouroboros-amulet",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ouroboros Amulet",
+        "name_en": "Ouroboros Amulet",
+        "text_uk": "Carved in the likeness of a serpent swallowing its own tail, this circular jade amulet is frequently worn by serpentfolk mystics and the worshippers of dark and forgotten gods. While wearing this amulet, you have advantage on saving throws against being charmed. In addition, you can use an action to cast the suggestion spell (save DC 13). The amulet can't be used this way again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ouroboros-amulet"
+      }
+    },
+    {
+      "source_key": "vom_pact-paper",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Pact Paper",
+        "name_en": "Pact Paper",
+        "text_uk": "This smooth paper is like vellum but is prepared from dozens of scales cast off by a Pact Drake (see Creature Codex). A contract can be inked on this paper, and the paper limns all falsehoods on it with a fiery glow. A command word clears the paper, allowing for several drafts. Another command word locks the contract in place and leaves space for signatures. Creatures signing the contract are afterward bound by the contract with all other signatories alerted when one of the signatories breaks the contract. The creature breaking the contract must succeed on a DC 15 Charisma saving throw or become blinded, deafened, and stunned for 1d6 minutes. A creature can repeat the saving throw at the end of each of minute, ending the conditions on itself on a success. After the conditions end, the creature has disadvantage on saving throws until it finishes a long rest. Once a contract has been locked in place and signed, the paper can't be cleared. If the contract has a duration or stipulation for its end, the pact paper is destroyed when the contract ends, releasing all signatories from any further obligations and immediately ending any effects on them.",
+        "data": {
+          "item_type": "scroll",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_pact-paper"
+      }
+    },
+    {
+      "source_key": "vom_padded-armor-of-the-leaf",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Padded Armor of the Leaf",
+        "name_en": "Padded Armor of the Leaf",
+        "text_uk": "This suit of armor always has a forest or leaf motif and is usually green or brown in color. While wearing this armor in forest terrain, you have advantage on\nStrength (Athletics) and Dexterity (Stealth) checks. You can use an action to transform the armor into a cloud of swirling razor-sharp leaves, and each creature within 10 feet of you must succeed on a DC 13 Dexterity saving throw or take 2d8 slashing damage. For 1 minute, the cloud of leaves spreads out in a 10-foot radius from you, making the area lightly obscured for creatures other than you. The cloud moves with you, remaining centered on you. A wind of at least 10 miles per hour disperses the cloud and ends the effect. While the armor is transformed, you don't gain a base Armor Class from the armor. The armor can't be used this way again until the next dawn.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Padded",
+          "group": "light armor",
+          "cost": null,
+          "weight": "8 lb.",
+          "armor_class": "11 + Dex modifier",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_padded-armor-of-the-leaf"
+      }
+    },
+    {
+      "source_key": "vom_padded-armor-of-warding-1",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Padded Armor of Warding (+1)",
+        "name_en": "Padded Armor of Warding (+1)",
+        "text_uk": "Charms and wards made of claws, feathers, scales, or similar objects adorn this armor, which is etched with the likenesses of the creatures that contributed the adornments. The armor provides protection against a specific type of foe, indicated by its adornments. While wearing this armor, you have a bonus to AC against attacks from creatures of the type the armor wards against. The bonus is determined by its rarity. The armor provides protection against one of the following creature types: aberration, beast, celestial, construct, dragon, elemental, fey, fiend, giant, humanoid, monstrosity, ooze, plant, or undead.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_padded-armor-of-warding-1"
+      }
+    },
+    {
+      "source_key": "vom_padded-armor-of-warding-2",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Padded Armor of Warding (+2)",
+        "name_en": "Padded Armor of Warding (+2)",
+        "text_uk": "Charms and wards made of claws, feathers, scales, or similar objects adorn this armor, which is etched with the likenesses of the creatures that contributed the adornments. The armor provides protection against a specific type of foe, indicated by its adornments. While wearing this armor, you have a bonus to AC against attacks from creatures of the type the armor wards against. The bonus is determined by its rarity. The armor provides protection against one of the following creature types: aberration, beast, celestial, construct, dragon, elemental, fey, fiend, giant, humanoid, monstrosity, ooze, plant, or undead.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_padded-armor-of-warding-2"
+      }
+    },
+    {
+      "source_key": "vom_padded-armor-of-warding-3",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Padded Armor of Warding (+3)",
+        "name_en": "Padded Armor of Warding (+3)",
+        "text_uk": "Charms and wards made of claws, feathers, scales, or similar objects adorn this armor, which is etched with the likenesses of the creatures that contributed the adornments. The armor provides protection against a specific type of foe, indicated by its adornments. While wearing this armor, you have a bonus to AC against attacks from creatures of the type the armor wards against. The bonus is determined by its rarity. The armor provides protection against one of the following creature types: aberration, beast, celestial, construct, dragon, elemental, fey, fiend, giant, humanoid, monstrosity, ooze, plant, or undead.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_padded-armor-of-warding-3"
+      }
+    },
+    {
+      "source_key": "vom_parasol-of-temperate-weather",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Parasol of Temperate Weather",
+        "name_en": "Parasol of Temperate Weather",
+        "text_uk": "This fine, cloth-wrapped 2-foot-long pole unfolds into a parasol with a diameter of 3 feet, which is large enough to cover one Medium or smaller creature. While traveling under the parasol, you ignore the drawbacks of traveling in hot weather or a hot environment. Though it protects you from the sun's heat in the desert or geothermal heat in deep caverns, the parasol doesn't protect you from damage caused by super-heated environments or creatures, such as lava or an azer's Heated Body trait, or magic that deals fire damage, such as the fire bolt spell.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_parasol-of-temperate-weather"
+      }
+    },
+    {
+      "source_key": "vom_pavilion-of-dreams",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Pavilion of Dreams",
+        "name_en": "Pavilion of Dreams",
+        "text_uk": "This foot-long box is 6 inches wide and 6 inches deep. With 1 minute of work, the box's poles and multicolored silks can be unfolded into a pavilion expansive enough to sleep eight Medium or smaller creatures comfortably. The pavilion can stand in winds of up to 60 miles per hour without suffering damage or collapsing, and its interior remains comfortable and dry no matter the weather conditions or temperature outside. Creatures who sleep within the pavilion are immune to spells and other magical effects that would disrupt their sleep or negatively affect their dreams, such as the monstrous messenger version of the dream spell or a night hag's Nightmare Haunting. Creatures who take a long rest in the pavilion, and who sleep for at least half that time, have shared dreams of future events. Though unclear upon waking, these premonitions sit in the backs of the creatures' minds for the next 24 hours. Before the duration ends, a creature can call on the premonitions, expending them and immediately gaining one of the following benefits.\n- If you are surprised during combat, you can choose instead to not be surprised.\n- If you are not surprised at the beginning of combat, you have advantage on the initiative roll.\n- You have advantage on a single attack roll, ability check, or saving throw.\n- If you are adjacent to a creature that is attacked, you can use a reaction to interpose yourself between the creature and the attack. You become the new target of the attack.\n- When in combat, you can use a reaction to distract an enemy within 30 feet of you that attacks an ally you can see. If you do so, the enemy has disadvantage on the attack roll.\n- When an enemy uses the Disengage action, you can use a reaction to move up to your speed toward that enemy. Once used, the pavilion can't be used again until the next dusk.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_pavilion-of-dreams"
+      }
+    }
+  ]
+}

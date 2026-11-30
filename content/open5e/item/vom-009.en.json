@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_devilish-doubloon",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Devilish Doubloon",
+        "name_en": "Devilish Doubloon",
+        "text_uk": "This gold coin bears the face of a leering devil on the obverse. If it is placed among other coins, it changes its appearance to mimic its neighbors, doing so over the course of 1 hour. This is a purely cosmetic change, and it returns to its original appearance when grasped by a creature with an Intelligence of 5 or higher. You can use a bonus action to toss the coin up to 20 feet. When the coin lands, it transforms into a barbed devil. The devil vanishes after 1 hour or when it is reduced to 0 hit points. When the devil vanishes, the coin reappears in a collection of at least 20 gold coins elsewhere on the same plane where it vanished. The devil is friendly to you and your companions. Roll initiative for the devil, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you). If you don't issue any commands to the devil, it defends itself from hostile creatures but otherwise takes no actions. If you are reduced to 0 hit points and the devil is still alive, it moves to your body and uses its action to grab your soul. You must succeed on a DC 15 Charisma saving throw or the devil steals your soul and you die. If the devil fails to grab your soul, it vanishes as if slain. If the devil grabs your soul, it uses its next action to transport itself back to the Hells, disappearing in a flash of brimstone. If the devil returns to the Hells with your soul, its coin doesn't reappear, and you can be restored to life only by means of a true resurrection or wish spell.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_devilish-doubloon"
+      }
+    },
+    {
+      "source_key": "vom_devils-barb",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Devil's Barb",
+        "name_en": "Devil's Barb",
+        "text_uk": "This thin wand is fashioned from the fiendish quill of a barbed devil. While attuned to it, you have resistance to cold damage. The wand has 6 charges for the following properties. It regains 1d6 expended charges daily at dusk. If you expend the wand's last charge, roll a d20. On a 1, the wand crumbles into cinders and is destroyed. Hurl Flame. While holding the wand, you can expend 2 charges as an action to hurl a ball of devilish flame at a target you can see within 150 feet of you. The target must succeed on a DC 15 Dexterity check or take 3d6 fire damage. If the target is a flammable object that isn't being worn or carried, it also catches fire. Devil's Sight. While holding the wand, you can expend 1 charge as an action to cast the darkvision spell on yourself. Magical darkness doesn't impede this darkvision.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_devils-barb"
+      }
+    },
+    {
+      "source_key": "vom_digger-shabti",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Digger Shabti",
+        "name_en": "Digger Shabti",
+        "text_uk": "Crafted to serve in place of the dead in the afterlife, shabti are often used by the living for their own ends. These 1-foot-tall statuettes are crafted of ceramic, stone, or terracotta and are garbed in gear indicative of their function. If you use an action to speak the command word and throw the shabti to a point on the ground within 30 feet of you, it grows into a Medium construct that performs the tasks for which it was created. If the space where the shabti would grow is occupied by other creatures or objects, or if there isn’t enough space for the shabti, the shabti doesn’t grow. Unless stated otherwise in an individual shabti’s description, a servile shabti uses the statistics of animated armor, except the servile shabti’s Armor Class is 13, and it doesn’t have the Multiattack or Slam actions. When the shabti is motionless, it is indistinguishable from a ceramic, stone, or terracotta statue, rather than a suit of armor. The shabti is friendly to you and your companions, and it acts immediately after you. It understands your languages and obeys your spoken commands (no action required by you unless specified in the shabti’s description). If you issue no commands, the shabti takes the Dodge action and no other actions. The shabti exists for a duration specific to each shabti. At the end of the duration, it reverts to its statuette form. It reverts to a statuette early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the shabti becomes a statuette again, its property can't be used again until a certain amount of time has passed, as specified in the shabti’s description. Crafter Shabti (Uncommon). This shabti wears a leather apron and carries the tools of its trade. Each crafting shabti is skilled in a single craft— weaponsmithing, pottery, carpentry, or another trade—and has proficiency with the appropriate artisan’s tools. You can use an action to command the shabti to craft a single, nonmagical item within its skill set, so long as you provide it the raw materials to do so. The shabti works at incredible speeds, needing only 10 minutes per 100 gp value of the item to finish its task. A crafting shabti can never create magic items. Once it completes its task, the shabti reverts to statuette form, and it can’t be used again until a number of hours have passed equal to twice the market value in gold pieces of the item crafted (minimum of 10 hours). Defender Shabti (Uncommon). This shabti carries a shield, increasing its AC by 2. You can use a bonus action to command the shabti to either defend you or harass an enemy you can see within 30 feet of you. If the shabti defends you, each creature within 5 feet of the shabti has disadvantage on melee weapon attack rolls against you. If the shabti harasses a creature, each creature within 5 feet of the shabti has advantage on melee weapon attack rolls against that creature. The shabti remains active for up to 8 hours, after which it reverts to statuette form and can’t be used again until 3 days have passed. Digger Shabti (Uncommon). The shabti carries a shovel and pick. You can command the shabti to excavate earthworks to your specifications. The shabti can manipulate a 10-foot cube of earth or mud in any fashion (digging a hole or trench, raising a rampart, or similar), which takes 1 minute to complete. The shabti can manipulate a 10-foot cube of stone in a similar fashion, but it takes 10 minutes to complete. The shabti can work for up to 1 hour before reverting to statuette form. Once used, the shabti can’t be used again until 2 days have passed. Farmer Shabti (Rare). This shabti carries farming implements. If you activate it in an area with sufficient soil and a climate suitable for growing crops, the shabti begins tilling the earth and planting seeds it carries, which are magically replenished during its time in statuette form. The shabti tends its field, magically bringing the crops to full growth and harvesting them in a period of 8 hours. The yield from the harvest is enough to feed up to twelve creatures for 7 days, and the crops remain edible for 30 days before perishing. Alternately, the shabti can spend 10 minutes planting magical crops. The magical crops take 30 minutes to grow and harvest and 30 minutes to consume. Up to twelve creatures can consume the magical crops, gaining benefits as if partaking in a heroes' feast. The benefits don’t set in until 30 minutes after the crops were harvested, and any uneaten crops disappear at that time. Once the shabti is used to perform either function, the shabti returns to statuette form, and it can’t be used again until 30 days have passed. Healer Shabti (Very Rare). This shabti is dressed in scholarly robes and carries a bag of medical supplies. It is proficient with a healer’s kit, has Medicine +7, and tends to the wounds of you and your companions. If directed to administer care when you take a short rest, the shabti can tend the wounds of up to six creatures over the course of the hour. Each creature that spends Hit Dice to regain hit points during that short rest increases the amount gained per Hit Die by 2, up to the maximum number that can be rolled. The shabti follows you and tends to the wounds of you and your companions, as directed, for up to 8 hours before reverting to statuette form. While the shabti is active, you can use a bonus action to command it to cast cure wounds (4th-level version), lesser restoration, or protection from poison on one creature you can see within 30 feet of you on its next turn. The shabti can cast each spell only once. When it has cast all three spells, the shabti reverts to statuette form, even if its normal duration hasn’t ended. Once the shabti has been used, it can’t be used again until 5 days have passed. Warrior Shabti (Rare). This shabti wields a spear and carries a shield, increasing its AC by 2. This shabti has the animated armor’s Multiattack and Slam actions, except the shabti’s Slam attack deals piercing damage instead of the bludgeoning damage normal for the animated armor’s Slam attack. This shabti can understand and carry out fairly complex commands, such as standing watch while you and your companions rest or guarding a room and letting only specific creatures in or out. The shabti follows you and acts as directed for up to 8 hours or until it is reduced to 0 hit points, at which point it returns to statuette form. Once the shabti has been used, it can’t be used again until 5 days have passed.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_digger-shabti"
+      }
+    },
+    {
+      "source_key": "vom_dimensional-net",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dimensional Net",
+        "name_en": "Dimensional Net",
+        "text_uk": "Woven from the hair of celestials and fiends, this shimmering iridescent net can subdue and capture otherworldly creatures. You have a +1 bonus to attack rolls with this magic weapon. In addition to the normal effects of a net, this net prevents any Large or smaller aberration, celestial, or fiend hit by it from using any method of extradimensional movement, including teleportation or travel to a different plane of existence. When such a creature is bound in this way, a creature must succeed on a DC 30 Strength (Athletics) check to free the bound creature. The net has immunity to damage dealt by the bound creature, but another creature can deal 20 slashing damage to the net and free the bound creature, ending the effect. The net has AC 15 and 30 hit points. It regains 1 hit point every 5 minutes as long as it has at least 1 hit point. If the net drops to 0 hit points, it is destroyed.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Net",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "0 bludgeoning",
+          "properties": "Special (Net), Thrown (range 5/15)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_dimensional-net"
+      }
+    },
+    {
+      "source_key": "vom_dirgeblade",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dirgeblade",
+        "name_en": "Dirgeblade",
+        "text_uk": "This weapon is an exquisitely crafted rapier set in a silver and leather scabbard. The blade glows a faint stormy blue and is encircled by swirling wisps of clouds. You gain a +3 bonus to attack and damage rolls made with this magic weapon. This weapon, when unsheathed, sheds dim blue light in a 20-foot radius. When you hit a creature with it, you can expend 1 Bardic Inspiration to impart a sense of overwhelming grief in the target. A creature affected by this grief must succeed on a DC 15 Wisdom saving throw or fall prone and become incapacitated by sadness until the end of its next turn. Once a month under an open sky, you can use a bonus action to speak this magic sword's command word and cause the sword to sing a sad dirge. This dirge conjures heavy rain (or snow in freezing temperatures) in the region for 2d6 hours. The precipitation falls in an X-mile radius around you, where X is equal to your level.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Rapier",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 piercing",
+          "properties": "Finesse",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_dirgeblade"
+      }
+    },
+    {
+      "source_key": "vom_dirk-of-daring",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dirk of Daring",
+        "name_en": "Dirk of Daring",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. While holding the dagger, you have advantage on saving throws against being frightened.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Dagger",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 piercing",
+          "properties": "Finesse, Light, Thrown (range 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_dirk-of-daring"
+      }
+    },
+    {
+      "source_key": "vom_distracting-doubloon",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Distracting Doubloon",
+        "name_en": "Distracting Doubloon",
+        "text_uk": "This gold coin is plain and matches the dominant coin of the region. Typically, 2d6 distracting doubloons are found together. You can use an action to toss the coin up to 20 feet. The coin bursts into a flash of golden light on impact. Each creature within a 15-foot radius of where the coin landed must succeed on a DC 11 Wisdom saving throw or have disadvantage on Wisdom (Perception) checks made to perceive any creature or object other than the coin for 1 minute. If an affected creature takes damage, it can repeat the saving throw, ending the effect on itself on a success. At the end of the duration, the coin crumbles to dust and is destroyed.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_distracting-doubloon"
+      }
+    },
+    {
+      "source_key": "vom_djinn-vessel",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Djinn Vessel",
+        "name_en": "Djinn Vessel",
+        "text_uk": "A rough predecessor to the ring of djinni summoning and the ring elemental command, this clay vessel is approximately a foot long and half as wide. An iron stopper engraved with a rune of binding seals its entrance. If the vessel is empty, you can use an action to remove the stopper and cast the banishment spell (save DC 15) on a celestial, elemental, or fiend within 60 feet of you. At the end of the spell's duration, if the target is an elemental, it is trapped in this vessel. While trapped, the elemental can take no actions, but it is aware of occurrences outside of the vessel and of other djinn vessels. You can use an action to remove the vessel's stopper and release the elemental the vessel contains. Once released, the elemental acts in accordance with its normal disposition and alignment.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_djinn-vessel"
+      }
+    },
+    {
+      "source_key": "vom_doppelganger-ointment",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Doppelganger Ointment",
+        "name_en": "Doppelganger Ointment",
+        "text_uk": "This ceramic jar contains 1d4 + 1 doses of a thick, creamy substance that smells faintly of pork fat. The jar and its contents weigh 1/2 a pound. Applying a single dose to your body takes 1 minute. For 24 hours or until it is washed off with an alcohol solution, you can change your appearance, as per the Change Appearance option of the alter self spell. For the duration, you can use a bonus action to return to your normal form, and you can use an action to return to the form of the mimicked creature. If you add a piece of a specific creature (such as a single hair, nail paring, or drop of blood), the ointment becomes more powerful allowing you to flawlessly imitate that creature, as long as its body shape is humanoid and within one size category of your own. While imitating that creature, you have advantage on Charisma checks made to convince others you are that specific creature, provided they didn't see you change form.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_doppelganger-ointment"
+      }
+    },
+    {
+      "source_key": "vom_dragonstooth-blade",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dragonstooth Blade",
+        "name_en": "Dragonstooth Blade",
+        "text_uk": "This razor-sharp blade, little more than leather straps around the base of a large tooth, still carries the power of a dragon. This weapon's properties are determined by the type of dragon that once owned this tooth. The GM chooses the dragon type or determines it randomly from the options below. When you hit with an attack using this magic sword, the target takes an extra 1d6 damage of a type determined by the kind of dragon that once owned the tooth. In addition, you have resistance to the type of damage associated with that dragon. | d6 | Damage Type | Dragon Type |\n| --- | ----------- | ------------------- |\n| 1 | Acid | Black or Copper |\n| 2 | Fire | Brass, Gold, or Red |\n| 3 | Poison | Green |\n| 4 | Lightning | Blue or Bronze |\n| 5 | Cold | Silver or White |\n| 6 | Necrotic | Undead |",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Longsword",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 slashing",
+          "properties": "Versatile (1d10)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_dragonstooth-blade"
+      }
+    },
+    {
+      "source_key": "vom_draught-of-ambrosia",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Draught of Ambrosia",
+        "name_en": "Draught of Ambrosia",
+        "text_uk": "The liquid in this tiny vial is golden and has a heady, floral scent. When you drink the draught, it fortifies your body and mind, removing any infirmity caused by old age. You stop aging and are immune to any magical and nonmagical aging effects. The magic of the ambrosia lasts ten years, after which time its power fades, and you are once again subject to the ravages of time and continue aging.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_draught-of-ambrosia"
+      }
+    },
+    {
+      "source_key": "vom_draught-of-the-black-owl",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Draught of the Black Owl",
+        "name_en": "Draught of the Black Owl",
+        "text_uk": "When you drink this potion, you transform into a black-feathered owl for 1 hour. This effect works like the polymorph spell, except you can take only the form of an owl. While you are in the form of an owl, you retain your Intelligence, Wisdom, and Charisma scores. If you are a druid with the Wild Shape feature, you can transform into a giant owl instead. Drinking this potion doesn't expend a use of Wild Shape.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_draught-of-the-black-owl"
+      }
+    },
+    {
+      "source_key": "vom_dread-scarab",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dread Scarab",
+        "name_en": "Dread Scarab",
+        "text_uk": "The abdomen of this beetleshaped brooch is decorated with the grim semblance of a human skull. If you hold it in your hand for 1 round, an Abyssal inscription appears on its surface, revealing its magical nature. While wearing this brooch, you gain the following benefits:\n- You have advantage on saving throws against spells.\n- The scarab has 9 charges. If you fail a saving throw against a conjuration spell or a harmful effect originating from a celestial creature, you can use your reaction to expend 1 charge and turn the failed save into a successful one. The scarab crumbles into dust and is destroyed when its last charge is expended.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_dread-scarab"
+      }
+    },
+    {
+      "source_key": "vom_dust-of-desiccation",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dust of Desiccation",
+        "name_en": "Dust of Desiccation",
+        "text_uk": "This small packet contains soot-like dust. There is enough of it for one use. When you use an action to blow the choking dust from your palm, each creature in a 30-foot cone must make a DC 15 Dexterity saving throw, taking 3d10 necrotic damage on a failed save, or half as much damage on a successful one. A creature that fails this saving throw can't speak until the end of its next turn as it chokes on the dust. Alternatively, you can use an action to throw the dust into the air, affecting yourself and each creature within 30 feet of you with the dust.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_dust-of-desiccation"
+      }
+    },
+    {
+      "source_key": "vom_dust-of-muffling",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dust of Muffling",
+        "name_en": "Dust of Muffling",
+        "text_uk": "You can scatter this fine, silvery-gray dust on the ground as an action, covering a 10-foot-square area. There is enough dust in one container for up to 5 uses. When a creature moves over an area covered in the dust, it has advantage on Dexterity (Stealth) checks to remain unheard. The effect remains until the dust is swept up, blown away, or tracked away by the traffic of eight or more creatures passing through the area.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_dust-of-muffling"
+      }
+    },
+    {
+      "source_key": "vom_dust-of-the-dead",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dust of the Dead",
+        "name_en": "Dust of the Dead",
+        "text_uk": "This stoppered vial is filled with dust and ash. There is enough of it for one use. When you use an action to sprinkle the dust on a willing humanoid, the target falls into a death-like slumber for 8 hours. While asleep, the target appears dead to all mundane and magical means, but spells that target the dead, such as the speak with dead spell, fail when used on the target. The cause of death is not evident, though any wounds the target has taken remain visible. If the target takes damage while asleep, it has resistance to the damage. If the target is reduced to below half its hit points while asleep, it must succeed on a DC 15 Constitution saving throw to wake up. If the target is reduced to 5 hit points or fewer while asleep, it wakes up. If the target is unwilling, it must succeed on a DC 11 Constitution saving throw to avoid the effect of the dust. A sleeping creature is considered an unwilling target.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_dust-of-the-dead"
+      }
+    },
+    {
+      "source_key": "vom_eagle-cape",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Eagle Cape",
+        "name_en": "Eagle Cape",
+        "text_uk": "The exterior of this silk cape is lined with giant eagle feathers. When you fall while wearing this cape, you descend 60 feet per round, take no damage from falling, and always land on your feet. In addition, you can use an action to speak the cloak's command word. This turns the cape into a pair of eagle wings which give you a flying speed of 60 feet for 1 hour or until you repeat the command word as an action. When the wings revert back to a cape, you can't use the cape in this way again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_eagle-cape"
+      }
+    },
+    {
+      "source_key": "vom_earrings-of-the-agent",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Earrings of the Agent",
+        "name_en": "Earrings of the Agent",
+        "text_uk": "Aside from a minor difference in size, these simple golden hoops are identical to one another. Each hoop has 1 charge and provides a different magical effect. Each hoop regains its expended charge daily at dawn. You must be wearing both hoops to use the magic of either hoop.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_earrings-of-the-agent"
+      }
+    },
+    {
+      "source_key": "vom_earrings-of-the-eclipse",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Earrings of the Eclipse",
+        "name_en": "Earrings of the Eclipse",
+        "text_uk": "These two cubes of smoked quartz are mounted on simple, silver posts. While you are wearing these earrings, you can take the Hide action while you are motionless in an area of dim light or darkness even when a creature can see you or when you have nothing to obscure you from the sight of a creature that can see you. If you are in darkness when you use the Hide action, you have advantage on the Dexterity (Stealth) check. If you move, attack, cast a spell, or do anything other than remain motionless, you are no longer hidden and can be detected normally.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_earrings-of-the-eclipse"
+      }
+    },
+    {
+      "source_key": "vom_earrings-of-the-storm-oyster",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Earrings of the Storm Oyster",
+        "name_en": "Earrings of the Storm Oyster",
+        "text_uk": "The deep blue pearls forming the core of these earrings come from oysters that survive being struck by lightning. While wearing these earrings, you gain the following benefits:\n- You have resistance to lightning and thunder damage.\n- You can understand Primordial. When it is spoken, the pearls echo the words in a language you can understand, at a whisper only you can hear.\n- You can't be deafened.\n- You can breathe air and water. - As an action, you can cast the sleet storm spell (save DC 15) from the earrings. The earrings can't be used this way again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_earrings-of-the-storm-oyster"
+      }
+    },
+    {
+      "source_key": "vom_ebon-shards",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ebon Shards",
+        "name_en": "Ebon Shards",
+        "text_uk": "These obsidian shards are engraved with words in Deep Speech, and their presence disquiets non-evil, intelligent creatures. The writing on the shards is obscure, esoteric, and possibly incomplete. The shards have 10 charges and give you access to a powerful array of Void magic spells. While holding the shards, you use an action to expend 1 or more of its charges to cast one of the following spells from them, using your spell save DC and spellcasting ability: living shadows* (5 charges), maddening whispers* (2 charges), or void strike* (3 charges). You can also use an action to cast the crushing curse* spell from the shards without using any charges. Spells marked with an asterisk (*) can be found in Deep Magic for 5th Edition. At the GM's discretion, spells from Deep Magic for 5th Edition can be replaced with other spells of similar levels and similarly related to darkness or madness. The shards regain 1d6 + 4 expended charges daily at dusk. Each time you use the ebon shards to cast a spell, you must succeed on a DC 12 Charisma saving throw or take 2d6 psychic damage.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ebon-shards"
+      }
+    },
+    {
+      "source_key": "vom_efficacious-eyewash",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Efficacious Eyewash",
+        "name_en": "Efficacious Eyewash",
+        "text_uk": "This clear liquid glitters with miniscule particles of light. A bottle of this potion contains 6 doses, and its lid comes with a built-in dropper. You can use an action to apply 1 dose to the eyes of a blinded creature. The blinded condition is suppressed for 2d4 rounds. If the blinded condition has a duration, subtract those rounds from the total duration; if doing so reduces the overall duration to 0 rounds or less, then the condition is removed rather than suppressed. This eyewash doesn't work on creatures that are naturally blind, such as grimlocks, or creatures blinded by severe damage or removal of their eyes.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_efficacious-eyewash"
+      }
+    },
+    {
+      "source_key": "vom_eldritch-rod",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Eldritch Rod",
+        "name_en": "Eldritch Rod",
+        "text_uk": "This bone rod is carved into the shape of twisting tendrils or tentacles. You can use this rod as an arcane focus. The rod has 3 charges and regains all expended charges daily at dawn. When you cast a spell that requires an attack roll and that deals damage while holding this rod, you can expend 1 of its charges as part of the casting to enhance that spell. If the attack hits, the spell also releases tendrils that bind the target, grappling it for 1 minute. At the start of each of your turns, the grappled target takes 1d6 damage of the same type dealt by the spell. At the end of each of its turns, the grappled target can make a Dexterity saving throw against your spell save DC, freeing itself from the tendrils on a success. The rod's magic can grapple only one target at a time. If you use the rod to grapple another target, the effect on the previous target ends.",
+        "data": {
+          "item_type": "rod",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_eldritch-rod"
+      }
+    },
+    {
+      "source_key": "vom_elemental-wraps",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elemental Wraps",
+        "name_en": "Elemental Wraps",
+        "text_uk": "These cloth arm wraps are decorated with elemental symbols depicting flames, lightning bolts, snowflakes, and similar. You have resistance to acid, cold, fire, lightning, or thunder damage while you wear these arm wraps. You choose the type of damage when you first attune to the wraps, and you can choose a different type of damage at the end of a short or long rest. The wraps have 10 charges. When you hit with an unarmed strike while wearing these wraps, you can expend up to 3 of its charges. For each charge you expend, the target takes an extra 1d6 damage of the type to which you have resistance. The wraps regain 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a 1d20. On a 1, the wraps unravel and fall to the ground, becoming nonmagical.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elemental-wraps"
+      }
+    },
+    {
+      "source_key": "vom_elixir-of-corruption",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elixir of Corruption",
+        "name_en": "Elixir of Corruption",
+        "text_uk": "This elixir looks, smells, and tastes like a potion of heroism; however, it is actually a poisonous elixir masked by illusion magic. An identify spell reveals its true nature. If you drink it, you must succeed on a DC 15 Constitution saving throw or be corrupted by the diabolical power within the elixir for 1 week. While corrupted, you lose immunity to diseases, poison damage, and the poisoned condition. If you aren't normally immune to poison damage, you instead have vulnerability to poison damage while corrupted. The corruption can be removed with greater restoration or similar magic.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elixir-of-corruption"
+      }
+    },
+    {
+      "source_key": "vom_elixir-of-deep-slumber",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elixir of Deep Slumber",
+        "name_en": "Elixir of Deep Slumber",
+        "text_uk": "The milky-white liquid in this vial smells of jasmine and sandalwood. When you drink this potion, you fall into a deep sleep, from which you can't be physically awakened, for 1 hour. A successful dispel magic (DC 13) cast on you awakens you but cancels any beneficial effects of the elixir. When you awaken at the end of the hour, you benefit from the sleep as if you had finished a long rest.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elixir-of-deep-slumber"
+      }
+    },
+    {
+      "source_key": "vom_elixir-of-focus",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elixir of Focus",
+        "name_en": "Elixir of Focus",
+        "text_uk": "This deep amber concoction seems to glow with an inner light. When you drink this potion, you have advantage on the next ability check you make within 10 minutes, then the elixir's effect ends.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elixir-of-focus"
+      }
+    },
+    {
+      "source_key": "vom_elixir-of-mimicry",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elixir of Mimicry",
+        "name_en": "Elixir of Mimicry",
+        "text_uk": "When you drink this sweet, oily, black liquid, you can imitate the voice of a single creature that you have heard speak within the past 24 hours. The effects last for 3 minutes.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elixir-of-mimicry"
+      }
+    },
+    {
+      "source_key": "vom_elixir-of-oracular-delirium",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elixir of Oracular Delirium",
+        "name_en": "Elixir of Oracular Delirium",
+        "text_uk": "This pearlescent fluid perpetually swirls inside its container with a slow kaleidoscopic churn. When you drink this potion, you can cast the guidance spell for 1 hour at will. You can end this effect early as an action and gain the effects of the augury spell. If you do, you are afflicted with short-term madness after learning the spell's results.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elixir-of-oracular-delirium"
+      }
+    },
+    {
+      "source_key": "vom_elixir-of-spike-skin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elixir of Spike Skin",
+        "name_en": "Elixir of Spike Skin",
+        "text_uk": "Slivers of bone float in the viscous, gray liquid inside this vial. When you drink this potion, bone-like spikes protrude from your skin for 1 hour. Each time a creature hits you with a melee weapon attack while within 5 feet of you, it must succeed on a DC 15 Dexterity saving throw or take 1d4 piercing damage from the spikes. In addition, while you are grappling a creature or while a creature is grappling you, it takes 1d4 piercing damage at the start of your turn.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elixir-of-spike-skin"
+      }
+    },
+    {
+      "source_key": "vom_elixir-of-the-clear-mind",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elixir of the Clear Mind",
+        "name_en": "Elixir of the Clear Mind",
+        "text_uk": "This cerulean blue liquid sits calmly in its flask even when jostled or shaken. When you drink this potion, you have advantage on Wisdom checks and saving throws for 1 hour. For the duration, if you fail a saving throw against an enchantment or illusion spell or similar magic effect, you can choose to succeed instead. If you do, you draw upon all the potion's remaining power, and its effects end immediately thereafter.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elixir-of-the-clear-mind"
+      }
+    },
+    {
+      "source_key": "vom_elixir-of-the-deep",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elixir of the Deep",
+        "name_en": "Elixir of the Deep",
+        "text_uk": "This thick, green, swirling liquid tastes like salted mead. For 1 hour after drinking this elixir, you can breathe underwater, and you can see clearly underwater out to a range of 60 feet. The elixir doesn't allow you to see through magical darkness, but you can see through nonmagical clouds of silt and other sedimentary particles as if they didn't exist. For the duration, you also have advantage on saving throws against the spells and other magical effects of fey creatures native to water environments, such as a Lorelei (see Tome of Beasts) or Water Horse (see Creature Codex).",
+        "data": {
+          "item_type": "potion",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elixir-of-the-deep"
+      }
+    },
+    {
+      "source_key": "vom_elixir-of-wakefulness",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elixir of Wakefulness",
+        "name_en": "Elixir of Wakefulness",
+        "text_uk": "This effervescent, crimson liquid is commonly held in a thin, glass vial capped in green wax. When you drink this elixir, its effects last for 8 hours. While the elixir is in effect, you can't fall asleep by normal means. You have advantage on saving throws against effects that would put you to sleep. If you are affected by the sleep spell, your current hit points are considered 10 higher when determining the effects of the spell.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elixir-of-wakefulness"
+      }
+    },
+    {
+      "source_key": "vom_elk-horn-rod",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elk Horn Rod",
+        "name_en": "Elk Horn Rod",
+        "text_uk": "This rod is fashioned from elk or reindeer horn. As an action, you can grant a +1 bonus on saving throws against spells and magical effects to a target touched by the wand, including yourself. The bonus lasts 1 round. If you are holding the rod while performing the somatic component of a dispel magic spell or comparable magic, you have a +1 bonus on your spellcasting ability check.",
+        "data": {
+          "item_type": "rod",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_elk-horn-rod"
+      }
+    },
+    {
+      "source_key": "vom_encouraging-breastplate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Encouraging Breastplate",
+        "name_en": "Encouraging Breastplate",
+        "text_uk": "While wearing this armor, you gain a +1 bonus to AC. In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws. If you are a paladin with the Aura of Courage feature, this bonus increases to +2.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Breastplate",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "20 lb.",
+          "armor_class": "14 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_encouraging-breastplate"
+      }
+    },
+    {
+      "source_key": "vom_encouraging-chain-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Encouraging Chain Mail",
+        "name_en": "Encouraging Chain Mail",
+        "text_uk": "While wearing this armor, you gain a +1 bonus to AC. In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws. If you are a paladin with the Aura of Courage feature, this bonus increases to +2.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Chain mail",
+          "group": "heavy armor",
+          "cost": null,
+          "weight": "55 lb.",
+          "armor_class": "16",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": "Str 13"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_encouraging-chain-mail"
+      }
+    },
+    {
+      "source_key": "vom_encouraging-chain-shirt",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Encouraging Chain Shirt",
+        "name_en": "Encouraging Chain Shirt",
+        "text_uk": "While wearing this armor, you gain a +1 bonus to AC. In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws. If you are a paladin with the Aura of Courage feature, this bonus increases to +2.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Chain shirt",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "20 lb.",
+          "armor_class": "13 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_encouraging-chain-shirt"
+      }
+    },
+    {
+      "source_key": "vom_encouraging-half-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Encouraging Half Plate",
+        "name_en": "Encouraging Half Plate",
+        "text_uk": "While wearing this armor, you gain a +1 bonus to AC. In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws. If you are a paladin with the Aura of Courage feature, this bonus increases to +2.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Half plate",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "40 lb.",
+          "armor_class": "15 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_encouraging-half-plate"
+      }
+    },
+    {
+      "source_key": "vom_encouraging-hide-armor",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Encouraging Hide Armor",
+        "name_en": "Encouraging Hide Armor",
+        "text_uk": "While wearing this armor, you gain a +1 bonus to AC. In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws. If you are a paladin with the Aura of Courage feature, this bonus increases to +2.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Hide",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "12 lb.",
+          "armor_class": "12 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_encouraging-hide-armor"
+      }
+    },
+    {
+      "source_key": "vom_encouraging-leather-armor",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Encouraging Leather Armor",
+        "name_en": "Encouraging Leather Armor",
+        "text_uk": "While wearing this armor, you gain a +1 bonus to AC. In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws. If you are a paladin with the Aura of Courage feature, this bonus increases to +2.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Leather",
+          "group": "light armor",
+          "cost": null,
+          "weight": "10 lb.",
+          "armor_class": "11 + Dex modifier",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_encouraging-leather-armor"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_blooddrinker-spear",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Blooddrinker Spear",
+        "name_en": "Blooddrinker Spear",
+        "text_uk": "Prized by gnolls, the upper haft of this spear is decorated with tiny animal skulls, feathers, and other adornments. You gain a +1 bonus to attack and damage rolls with this magic weapon. When you hit a creature with this spear, you mark that creature for 1 hour. Until the mark ends, you deal an extra 1d6 damage to the target whenever you hit it with the spear, and you have advantage on any Wisdom (Perception) or Wisdom (Survival) check you make to find the target. If the target drops to 0 hit points, the mark ends. This property can't be used on a different creature until you spend a short rest cleaning the previous target's blood from the spear.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Spear",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 piercing",
+          "properties": "Thrown (range 20/60), Versatile (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blooddrinker-spear"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-battleaxe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Battleaxe",
+        "name_en": "Bloodfuel Battleaxe",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Battleaxe",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 slashing",
+          "properties": "Versatile (1d10)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-battleaxe"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-blowgun",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Blowgun",
+        "name_en": "Bloodfuel Blowgun",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Blowgun",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1 piercing",
+          "properties": "Ammunition (range 25/100), Loading",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-blowgun"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-crossbow-hand",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Crossbow Hand",
+        "name_en": "Bloodfuel Crossbow Hand",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Crossbow, hand",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 piercing",
+          "properties": "Ammunition (range 30/120), Light, Loading",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-crossbow-hand"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-crossbow-heavy",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Crossbow Heavy",
+        "name_en": "Bloodfuel Crossbow Heavy",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Crossbow, heavy",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 piercing",
+          "properties": "Loading, Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-crossbow-heavy"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-crossbow-light",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Crossbow Light",
+        "name_en": "Bloodfuel Crossbow Light",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Crossbow, light",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 piercing",
+          "properties": "Ammunition (range 80/320), Loading",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-crossbow-light"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-dagger",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Dagger",
+        "name_en": "Bloodfuel Dagger",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Dagger",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 piercing",
+          "properties": "Finesse, Light, Thrown (range 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-dagger"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-dart",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Dart",
+        "name_en": "Bloodfuel Dart",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Dart",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 piercing",
+          "properties": "Finesse, Thrown (range 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-dart"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-glaive",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Glaive",
+        "name_en": "Bloodfuel Glaive",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Glaive",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 slashing",
+          "properties": "Reach, Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-glaive"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-greataxe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Greataxe",
+        "name_en": "Bloodfuel Greataxe",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Greataxe",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d12 slashing",
+          "properties": "Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-greataxe"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-greatsword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Greatsword",
+        "name_en": "Bloodfuel Greatsword",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Greatsword",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "2d6 slashing",
+          "properties": "Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-greatsword"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-halberd",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Halberd",
+        "name_en": "Bloodfuel Halberd",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Halberd",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 slashing",
+          "properties": "Reach, Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-halberd"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-handaxe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Handaxe",
+        "name_en": "Bloodfuel Handaxe",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Handaxe",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 slashing",
+          "properties": "Light",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-handaxe"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-javelin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Javelin",
+        "name_en": "Bloodfuel Javelin",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Javelin",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 piercing",
+          "properties": "Thrown (range 30/120)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-javelin"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-lance",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Lance",
+        "name_en": "Bloodfuel Lance",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Lance",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d12 piercing",
+          "properties": "Special (Lance), Reach",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-lance"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-longbow",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Longbow",
+        "name_en": "Bloodfuel Longbow",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Longbow",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 piercing",
+          "properties": "Ammunition (range 150/600), Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-longbow"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-longsword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Longsword",
+        "name_en": "Bloodfuel Longsword",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Longsword",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 slashing",
+          "properties": "Versatile (1d10)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-longsword"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-morningstar",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Morningstar",
+        "name_en": "Bloodfuel Morningstar",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Morningstar",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 piercing",
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-morningstar"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-pike",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Pike",
+        "name_en": "Bloodfuel Pike",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Pike",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 piercing",
+          "properties": "Reach, Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-pike"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-rapier",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Rapier",
+        "name_en": "Bloodfuel Rapier",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Rapier",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 piercing",
+          "properties": "Finesse",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-rapier"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-scimitar",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Scimitar",
+        "name_en": "Bloodfuel Scimitar",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Scimitar",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 slashing",
+          "properties": "Finesse, Light",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-scimitar"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-shortbow",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Shortbow",
+        "name_en": "Bloodfuel Shortbow",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Shortbow",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 piercing",
+          "properties": "Ammunition (range 80/320), Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-shortbow"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-shortsword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Shortsword",
+        "name_en": "Bloodfuel Shortsword",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Shortsword",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 slashing",
+          "properties": "Finesse, Light",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-shortsword"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-sickle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Sickle",
+        "name_en": "Bloodfuel Sickle",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Sickle",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 slashing",
+          "properties": "Light",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-sickle"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-spear",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Spear",
+        "name_en": "Bloodfuel Spear",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Spear",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 piercing",
+          "properties": "Thrown (range 20/60), Versatile (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-spear"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-trident",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Trident",
+        "name_en": "Bloodfuel Trident",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Trident",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 piercing",
+          "properties": "Two-Handed, Thrown (range 20/60), Versatile (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-trident"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-warpick",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Warpick",
+        "name_en": "Bloodfuel Warpick",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "War Pick",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 piercing",
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-warpick"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-whip",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodfuel Whip",
+        "name_en": "Bloodfuel Whip",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. The first time you attack with the weapon on each of your turns, you can spend one or more Hit Dice, up to your maximum Hit Dice. For each Hit Die spent in this way, you roll the die and add your Constitution modifier to it. You lose hit points equal to the total, and the target takes extra necrotic damage equal to the total. You can't use this feature of the weapon if you don't have blood. Hit Dice spent using this weapon's feature can't be used to regain hit points during a short rest. You regain spent Hit Dice as normal.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Whip",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 slashing",
+          "properties": "Reach",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-whip"
+      }
+    },
+    {
+      "source_key": "vom_bloodlink-potion",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodlink Potion",
+        "name_en": "Bloodlink Potion",
+        "text_uk": "When you and another willing creature each drink at least half this potion, your life energies are linked for 1 hour. When you or the creature who drank the potion with you take damage while your life energies are linked, the total damage is divided equally between you. If the damage is an odd number, roll randomly to assign the extra point of damage. The effect is halted while you and the other creature are separated by more than 60 feet. The effect ends if either of you drop to 0 hit points. This potion's red liquid is viscous and has a metallic taste.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodlink-potion"
+      }
+    },
+    {
+      "source_key": "vom_bloodpearl-bracelet-gold",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodpearl Bracelet (Gold)",
+        "name_en": "Bloodpearl Bracelet (Gold)",
+        "text_uk": "This silver or gold bracelet features three red pearls. You can use an action to remove a pearl and throw it up to 20 feet. When the pearl lands, it transforms into an ooze you determine by rolling a d6 and consulting the table that corresponds to the bracelet's color. The ooze vanishes at the next dawn or when it is reduced to 0 hit points. When you throw a pearl, your hit point maximum is reduced by the amount listed in the Blood Price column. This reduction can't be removed with the greater restoration spell or similar magic and lasts until the ooze vanishes or is reduced to 0 hit points. The ooze is friendly to you and your companions and acts on your turn. You can use a bonus action to command how the creature moves and what action it takes on its turn, or to give it general orders, such as to attack your enemies. In the absence of such orders, the ooze acts in a fashion appropriate to its nature. Once all three pearls have been used, the bracelet can't be used again until the next dawn when the pearls regrow. | d6 | Ooze | CR | Blood Price |\n| --- | --------------------------- | --- | ---------------- |\n| 1 | Dipsa | 1/4 | 5 HP |\n| 2 | Treacle | 1/4 | 5 HP |\n| 3 | Gray Ooze | 1/2 | 5 HP |\n| 4 | Alchemy Apprentice Ooze | 1 | 7 ( 2d6) |\n| 5 | Suppurating Ooze | 1 | 7 ( 2d6) |\n| 6 | Gelatinous Cube | 2 | 10 ( 3d6) | | d6 | Ooze | CR | Blood Price |\n| --- | ----------------------- | --- | ---------------- |\n| 1 | Philosopher's Ghost | 4 | 17 ( 5d6) |\n| 2 | Ink Guardian Ooze | 4 | 17 ( 5d6) |\n| 3 | Black Pudding | 4 | 17 ( 5d6) |\n| 4 | Corrupting Ooze | 5 | 21 ( 6d6) |\n| 5 | Blood Ooze | 6 | 24 ( 7d6) |\n| 6 | Ruby ooze | 6 | 24 ( 7d6) |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodpearl-bracelet-gold"
+      }
+    },
+    {
+      "source_key": "vom_bloodpearl-bracelet-silver",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodpearl Bracelet (Silver)",
+        "name_en": "Bloodpearl Bracelet (Silver)",
+        "text_uk": "This silver or gold bracelet features three red pearls. You can use an action to remove a pearl and throw it up to 20 feet. When the pearl lands, it transforms into an ooze you determine by rolling a d6 and consulting the table that corresponds to the bracelet's color. The ooze vanishes at the next dawn or when it is reduced to 0 hit points. When you throw a pearl, your hit point maximum is reduced by the amount listed in the Blood Price column. This reduction can't be removed with the greater restoration spell or similar magic and lasts until the ooze vanishes or is reduced to 0 hit points. The ooze is friendly to you and your companions and acts on your turn. You can use a bonus action to command how the creature moves and what action it takes on its turn, or to give it general orders, such as to attack your enemies. In the absence of such orders, the ooze acts in a fashion appropriate to its nature. Once all three pearls have been used, the bracelet can't be used again until the next dawn when the pearls regrow. | d6 | Ooze | CR | Blood Price |\n| --- | --------------------------- | --- | ---------------- |\n| 1 | Dipsa | 1/4 | 5 HP |\n| 2 | Treacle | 1/4 | 5 HP |\n| 3 | Gray Ooze | 1/2 | 5 HP |\n| 4 | Alchemy Apprentice Ooze | 1 | 7 ( 2d6) |\n| 5 | Suppurating Ooze | 1 | 7 ( 2d6) |\n| 6 | Gelatinous Cube | 2 | 10 ( 3d6) | | d6 | Ooze | CR | Blood Price |\n| --- | ----------------------- | --- | ---------------- |\n| 1 | Philosopher's Ghost | 4 | 17 ( 5d6) |\n| 2 | Ink Guardian Ooze | 4 | 17 ( 5d6) |\n| 3 | Black Pudding | 4 | 17 ( 5d6) |\n| 4 | Corrupting Ooze | 5 | 21 ( 6d6) |\n| 5 | Blood Ooze | 6 | 24 ( 7d6) |\n| 6 | Ruby ooze | 6 | 24 ( 7d6) |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodpearl-bracelet-silver"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-breastplate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodprice Breastplate",
+        "name_en": "Bloodprice Breastplate",
+        "text_uk": "When a melee attack would hit you while you are wearing this armor, you can use your reaction to increase your Armor Class by up to 10 against that attack. If you do so, you lose hit points equal to 5 times the bonus you want to add to your AC. For example, if you want to increase your AC by 2 against that attack, you lose 10 hit points.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Breastplate",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "20 lb.",
+          "armor_class": "14 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-breastplate"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-chain-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodprice Chain-Mail",
+        "name_en": "Bloodprice Chain-Mail",
+        "text_uk": "When a melee attack would hit you while you are wearing this armor, you can use your reaction to increase your Armor Class by up to 10 against that attack. If you do so, you lose hit points equal to 5 times the bonus you want to add to your AC. For example, if you want to increase your AC by 2 against that attack, you lose 10 hit points.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Chain mail",
+          "group": "heavy armor",
+          "cost": null,
+          "weight": "55 lb.",
+          "armor_class": "16",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": "Str 13"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-chain-mail"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-chain-shirt",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodprice Chain-Shirt",
+        "name_en": "Bloodprice Chain-Shirt",
+        "text_uk": "When a melee attack would hit you while you are wearing this armor, you can use your reaction to increase your Armor Class by up to 10 against that attack. If you do so, you lose hit points equal to 5 times the bonus you want to add to your AC. For example, if you want to increase your AC by 2 against that attack, you lose 10 hit points.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Chain shirt",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "20 lb.",
+          "armor_class": "13 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-chain-shirt"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-half-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodprice Half-Plate",
+        "name_en": "Bloodprice Half-Plate",
+        "text_uk": "When a melee attack would hit you while you are wearing this armor, you can use your reaction to increase your Armor Class by up to 10 against that attack. If you do so, you lose hit points equal to 5 times the bonus you want to add to your AC. For example, if you want to increase your AC by 2 against that attack, you lose 10 hit points.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Half plate",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "40 lb.",
+          "armor_class": "15 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-half-plate"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-hide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodprice Hide",
+        "name_en": "Bloodprice Hide",
+        "text_uk": "When a melee attack would hit you while you are wearing this armor, you can use your reaction to increase your Armor Class by up to 10 against that attack. If you do so, you lose hit points equal to 5 times the bonus you want to add to your AC. For example, if you want to increase your AC by 2 against that attack, you lose 10 hit points.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Hide",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "12 lb.",
+          "armor_class": "12 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-hide"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-leather",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodprice Leather",
+        "name_en": "Bloodprice Leather",
+        "text_uk": "When a melee attack would hit you while you are wearing this armor, you can use your reaction to increase your Armor Class by up to 10 against that attack. If you do so, you lose hit points equal to 5 times the bonus you want to add to your AC. For example, if you want to increase your AC by 2 against that attack, you lose 10 hit points.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Leather",
+          "group": "light armor",
+          "cost": null,
+          "weight": "10 lb.",
+          "armor_class": "11 + Dex modifier",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-leather"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-padded",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodprice Padded",
+        "name_en": "Bloodprice Padded",
+        "text_uk": "When a melee attack would hit you while you are wearing this armor, you can use your reaction to increase your Armor Class by up to 10 against that attack. If you do so, you lose hit points equal to 5 times the bonus you want to add to your AC. For example, if you want to increase your AC by 2 against that attack, you lose 10 hit points.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Padded",
+          "group": "light armor",
+          "cost": null,
+          "weight": "8 lb.",
+          "armor_class": "11 + Dex modifier",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-padded"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodprice Plate",
+        "name_en": "Bloodprice Plate",
+        "text_uk": "When a melee attack would hit you while you are wearing this armor, you can use your reaction to increase your Armor Class by up to 10 against that attack. If you do so, you lose hit points equal to 5 times the bonus you want to add to your AC. For example, if you want to increase your AC by 2 against that attack, you lose 10 hit points.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Plate",
+          "group": "heavy armor",
+          "cost": null,
+          "weight": "65 lb.",
+          "armor_class": "18",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": "Str 15"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-plate"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-ring-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodprice Ring-Mail",
+        "name_en": "Bloodprice Ring-Mail",
+        "text_uk": "When a melee attack would hit you while you are wearing this armor, you can use your reaction to increase your Armor Class by up to 10 against that attack. If you do so, you lose hit points equal to 5 times the bonus you want to add to your AC. For example, if you want to increase your AC by 2 against that attack, you lose 10 hit points.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Ring mail",
+          "group": "heavy armor",
+          "cost": null,
+          "weight": "40 lb.",
+          "armor_class": "14",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-ring-mail"
+      }
+    }
+  ]
+}

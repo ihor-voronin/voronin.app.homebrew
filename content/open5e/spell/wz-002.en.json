@@ -1,0 +1,100 @@
+{
+  "records": [
+    {
+      "source_key": "wz_vengeful-panopy-of-the-ley-line-ignited",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Vengeful Panopy of the Ley Line Ignited",
+        "name_en": "Vengeful Panopy of the Ley Line Ignited",
+        "text_uk": "Deep Magic: ley line While bound to a ley line, you draw directly from its power, becoming cloaked in a magical heliotropic fire that sheds dim light in a 10-foot radius. Additionally, each round, including the round it is cast, you may make a ranged spell attack as an action. On a hit, the target takes 6d6 force damage. Every 3 minutes the effect is active, your bond with the ley line is reduced by one step; a bond to a Titanic ley line becomes effectively a Strong, then a Weak, and after 10 minutes, the bond is broken. The strength of the bond is only restored after a long rest; if the bond was broken, it can only be restored at the next weakest level for a week. A bond broken from a Weak ley line cannot be restored for two weeks. Some believe this spell damages ley lines, and there is some evidence to support this claim. Additionally, whenever a creature within 5 feet hits you with a melee attack, the cloak erupts with a heliotropic flare. The attacker takes 3d6 force damage.",
+        "data": {
+          "level": 6,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "10 minutes",
+          "classes": null,
+          "at_higher_levels": "When casting this spell using a spell slot of 6th level, the damage from all effects of the spell increase by 1d6 for each slot level above 6th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "wz",
+        "document_title": "Warlock Zine",
+        "publisher": "Kobold Press",
+        "authors": "Wolfgang Baur and others",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/wz_vengeful-panopy-of-the-ley-line-ignited"
+      }
+    },
+    {
+      "source_key": "wz_who-goes-there",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Who Goes There?",
+        "name_en": "Who Goes There?",
+        "text_uk": "You sift the surrounding air for sound wave remnants of recent conversations to discern passwords or other important information gleaned from a conversation, such as by guards on a picket line. The spell creates a cloud of words in the caster's mind, assigning relevance to them. Selecting the correct word or phrase is not foolproof, but you can make an educated guess. You make a Wisdom (Perception) check against the target person's Wisdom score (DC 10, if not specified) to successfully pick the key word or phrase.",
+        "data": {
+          "level": 5,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "10 minutes",
+          "range": "60 feet",
+          "components": "V, S, M",
+          "duration": "10 minutes",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "wz",
+        "document_title": "Warlock Zine",
+        "publisher": "Kobold Press",
+        "authors": "Wolfgang Baur and others",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/wz_who-goes-there"
+      }
+    },
+    {
+      "source_key": "wz_zymurgic-aura",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Zymurgic Aura",
+        "name_en": "Zymurgic Aura",
+        "text_uk": "A wave of putrefaction surges from you, targeting creatures of your choice within a 30-foot radius around you, speeding the rate of decay in those it touches. The target must make a Constitution saving throw. It takes 10d6 necrotic damage on a failed save or half as much on a successful save. Its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the creature takes a long rest.",
+        "data": {
+          "level": 7,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, M",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "wz",
+        "document_title": "Warlock Zine",
+        "publisher": "Kobold Press",
+        "authors": "Wolfgang Baur and others",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/wz_zymurgic-aura"
+      }
+    }
+  ]
+}
