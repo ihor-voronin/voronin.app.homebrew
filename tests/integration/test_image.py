@@ -43,9 +43,12 @@ published, _, _ = call("POST", "/api/v1/entries/" + entry + "/publish")
 card, card_type, png = call("GET", "/api/v1/entries/" + entry + "/versions/1/card.png")
 page, page_type, html = call("GET", "/e/" + entry)
 landing, _, index = call("GET", "/")
+_, _, licenses = call("GET", "/api/v1/licenses")
+licenses = json.loads(licenses)
 print(json.dumps({
     "created": status, "published": published, "card": card, "card_type": card_type, "png": png[:8].hex(),
     "page": page, "page_type": page_type, "landing": landing, "spa": b'id="root"' in index,
+    "licenses": len(licenses["documents"]), "ogl": "COPYRIGHT NOTICE" in (licenses["ogl"] or {}).get("markdown", ""),
 }))
 """
 
@@ -162,6 +165,8 @@ def test_image_migrates_as_owner_and_runs_as_the_app_role(stack: Stack) -> None:
         "page_type": "text/html; charset=utf-8",
         "landing": 200,
         "spa": True,
+        "licenses": 9,  # the image carries translation/licenses (the files but OGL-1.0a.md), and the OGL's text
+        "ogl": True,
     }
 
     logs = docker("logs", app, check=False)

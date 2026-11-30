@@ -72,6 +72,7 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
                 line=line(row.category, row.facets),
                 author=names.get(row.author_sub) if row.show_author else None,
                 version=row.latest_version,
+                game_system=row.game_system,
             )
             for row in result.items
         ],

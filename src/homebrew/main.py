@@ -56,6 +56,7 @@ from homebrew.shared.events import AccountsMerged, EventBus
 from homebrew.web.access_log import install_access_log_filter
 from homebrew.web.cross_site import install_cross_site_guard
 from homebrew.web.errors import init_error_reporting, report_unhandled
+from homebrew.web.licenses import install_licenses
 from homebrew.web.problem import install_problem_handlers, problem
 from homebrew.web.spa import install_spa, no_sitemap_urls
 
@@ -212,6 +213,7 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     app.include_router(cards_router)
     app.include_router(catalog_router)
 
+    install_licenses(app, settings.licenses_dir)
     _install_healthz(app, deps)
 
     # Last: the SPA's pages, assets, robots.txt and sitemap.xml (never under /api).

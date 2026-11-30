@@ -7,8 +7,8 @@ error-reporting block. The consent banner's script (`HOMEBREW_GA_ID`) goes at th
 So search engines and link previews (Telegram, Discord) see the real head without running any JavaScript.
 
 SEO rules (brand `docs/guide/seo.md`, `docs/projects/homebrew.md`): indexed are the landing page `/`, `/catalog`
-(without a query: with one it is `noindex, follow` and its canonical is `/catalog`) and the card pages of public
-entries; everything else is `noindex` (`<meta name="robots">` and `X-Robots-Tag`), cards by link included.
+(without a query: with one it is `noindex, follow` and its canonical is `/catalog`), `/licenses` and the card pages
+of public entries; everything else is `noindex` (`<meta name="robots">` and `X-Robots-Tag`), cards by link included.
 `sitemap.xml` lists them all (a sitemap index of `/sitemap-N.xml` above 50 000 URLs). A card page
 `/e/{id}` has the title «<Назва> — homebrew <тип> для D&D 5e», the card PNG as `og:image` and `CreativeWork` JSON-LD.
 
@@ -100,6 +100,11 @@ CATALOG_TITLE = "Каталог homebrew для D&D 5e"
 CATALOG_DESCRIPTION = (
     "Каталог публічного homebrew для D&D 5e: класи, види, закляття, предмети та інші записи спільноти "
     "з готовими картками. Шукайте за назвою й додавайте до персонажа."
+)
+LICENSES_TITLE = "Ліцензії"
+LICENSES_DESCRIPTION = (
+    "Ліцензії відкритих матеріалів, перекладених на homebrew.voronin.app: повний текст Open Game License 1.0a, "
+    "повідомлення Section 15 і атрибуції кожної книги."
 )
 EDIT_PAGE = ("Редактор", "Редактор запису homebrew для D&D 5e з живим переглядом картки.")
 
@@ -271,6 +276,21 @@ def install_spa(
                 indexable=not request.url.query,
                 robots=NOINDEX_FOLLOW,
                 canonical=f"{public}/catalog",
+            )
+            return page(head)
+
+        @app.api_route("/licenses", methods=["GET", "HEAD"], include_in_schema=False)
+        def licenses_page() -> Response:
+            # Indexed: it is where every card's «Ліцензія» and the OGL's Section 15 point.
+            head = Head(
+                f"{LICENSES_TITLE} · {SITE}",
+                LICENSES_TITLE,
+                LICENSES_DESCRIPTION,
+                brand_og,
+                BRAND_OG_SIZE,
+                SITE,
+                indexable=True,
+                canonical=f"{public}/licenses",
             )
             return page(head)
 

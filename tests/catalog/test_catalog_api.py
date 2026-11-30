@@ -67,8 +67,19 @@ def test_anonymous_first_page_has_items_total_and_pages() -> None:
     body = response.json()
     assert (body["page"], body["pages"], body["total"], len(body["items"])) == (1, 2, PAGE_SIZE + 1, PAGE_SIZE)
     first = body["items"][0]
-    assert set(first) == {"id", "kind", "name_uk", "name_en", "line", "author", "version"}
+    assert set(first) == {"id", "kind", "name_uk", "name_en", "line", "author", "version", "game_system"}
     assert (first["kind"], first["version"], first["author"]) == ("spell", 2, "Аліса")
+    assert first["game_system"] is None  # a user's entry has no system marker
+
+
+def test_an_open_material_result_names_its_game_system() -> None:
+    site = Site(count=0)
+    site.store.upsert(entry(1, game_system="a5e"))
+    site.store.upsert(entry(2, game_system="5e-2014"))
+
+    items = {item["name_uk"]: item["game_system"] for item in site.get().json()["items"]}
+
+    assert items == {"Закляття 1": "a5e", "Закляття 2": "5e-2014"}
 
 
 def test_anonymous_page_two_is_sign_in_required() -> None:

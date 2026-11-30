@@ -23,6 +23,10 @@ class Settings:
     #: dnd-sheet's contract files (`HOMEBREW_CONTRACT_DIR`); `None` is `<repo>/contract` of a source checkout.
     #: The image installs the package into a virtualenv, away from the checkout, so it points at the copy it carries.
     contract_dir: Path | None = None
+    #: The license texts (`HOMEBREW_LICENSES_DIR`, `*.md`: one per open-licensed document and `OGL-1.0a.md`) that
+    #: `GET /api/v1/licenses` serves; `None` is `<repo>/translation/licenses` of a source checkout. The image carries
+    #: a copy (`/app/licenses`).
+    licenses_dir: Path | None = None
     secure_cookies: bool = True
     #: Google Analytics 4 measurement id (`G-…`); the consent banner and, after consent, gtag load only when it is set.
     ga_id: str | None = None
@@ -39,6 +43,7 @@ class Settings:
         print(secrets.token_hex(32))"`."""
         spa_dist = env.get("HOMEBREW_SPA_DIST")
         contract_dir = env.get("HOMEBREW_CONTRACT_DIR")
+        licenses_dir = env.get("HOMEBREW_LICENSES_DIR")
         return cls(
             database_url=env["HOMEBREW_DATABASE_URL"],
             id_client_id=env["HOMEBREW_ID_CLIENT_ID"],
@@ -48,6 +53,7 @@ class Settings:
             id_issuer=env.get("HOMEBREW_ID_ISSUER", cls.id_issuer),
             spa_dist=Path(spa_dist) if spa_dist else None,
             contract_dir=Path(contract_dir) if contract_dir else None,
+            licenses_dir=Path(licenses_dir) if licenses_dir else None,
             secure_cookies=env.get("HOMEBREW_SECURE_COOKIES", "true").strip().lower()
             not in {"0", "false", "no", "off"},
             ga_id=env.get("HOMEBREW_GA_ID", "").strip() or None,

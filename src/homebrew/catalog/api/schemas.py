@@ -12,6 +12,9 @@ class CatalogItem(BaseModel):
     #: The author's current name; `null` when they hide it or the account is unknown.
     author: str | None
     version: int
+    #: Open5e's game system key of an open material (`5e-2014`, `a5e`, `5e-2024`); `null` for a user's entry. The
+    #: page marks anything but `5e-2014`.
+    game_system: str | None = None
 
 
 class CatalogResponse(BaseModel):

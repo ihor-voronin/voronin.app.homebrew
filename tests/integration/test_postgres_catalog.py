@@ -19,7 +19,7 @@ from conftest import Postgres
 
 from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import EntrySource, EntryVersion, HomebrewEntry, Visibility
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore
 from homebrew.catalog.application.service import PAGE_SIZE, CatalogService, subscribe
@@ -394,3 +394,69 @@ def test_published_public_entry_reaches_the_search_through_events(pg: Postgres) 
 
     authoring.set_sharing(ALICE, created.id, Visibility.PRIVATE, True)
     assert catalog_store.is_empty()
+
+
+# --- migration 0006 and the game system ------------------------------------------------------
+
+
+def test_0006_on_a_live_0005_database_adds_a_nullable_game_system(pg: Postgres, tmp_path: Path) -> None:
+    """The release migrates a database whose catalog has rows already: they get `NULL` until the startup reconcile."""
+    for file in sorted(migrations.default_directory().glob("000[12345]_*.sql")):
+        shutil.copy(file, tmp_path / file.name)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        assert len(migrations.migrate(connection, tmp_path)) == 5
+        connection.execute("INSERT INTO users (sub, name) VALUES (%s, %s)", (ALICE, ALICE))
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    public_entry(entries, SPARK)
+    catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        assert migrations.pending(connection, tmp_path) == []
+        assert migrations.pending(connection) == ["0006_catalog_game_system"]
+        connection.execute(
+            "INSERT INTO catalog_entries (entry_id, category, name_uk, facets, author_sub, show_author, "
+            "latest_version, published_at, search_text, search_lemmas) "
+            "VALUES (%s, 'spell', 'Іскра', '{}', %s, true, 1, now(), 'іскра', to_tsvector('simple', 'іскра'))",
+            (SPARK, ALICE),
+        )
+        assert migrations.migrate(connection) == ["0006_catalog_game_system"]
+    [item] = catalog.search(CatalogQuery(), PAGE_SIZE).items
+    assert (item.entry_id, item.game_system) == (SPARK, None)
+    catalog.upsert(replace(ROWS[0], game_system="a5e"))  # the app role writes the new column
+    assert catalog.search(CatalogQuery(), PAGE_SIZE).items[0].game_system == "a5e"
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection, pytest.raises(psycopg.errors.CheckViolation):
+        connection.execute("UPDATE catalog_entries SET game_system = ''")
+
+
+def test_an_imported_entry_is_listed_with_its_game_system_and_reconcile_backfills_it(pg: Postgres) -> None:
+    migrated(pg)
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    catalog_store = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    bus = EventBus()
+    authoring = AuthoringService(entries, JsonFormatContract.load(repo_contract_dir()), SystemClock(), bus)
+    catalog = CatalogService(catalog_store, AuthoringCatalogSource(authoring))
+    subscribe(bus, catalog)
+    draft = Draft.from_json(json.loads(SPELL.read_text(encoding="utf-8")))
+    source = EntrySource(
+        source_key="spells/a5e-ag/spark",
+        document_key="a5e-ag",
+        document_title="Adventurer’s Guide",
+        publisher="EN Publishing",
+        authors="EN Publishing",
+        game_system="a5e",
+        license="CC-BY-4.0",
+        url="https://a5esrd.com/a5esrd",
+    )
+
+    authoring.import_entry(source, "spell", replace(draft, name_uk="Іскра A5E"))
+    own = authoring.create(ALICE, "spell", replace(draft, name_uk="Моя іскра"))
+    authoring.publish(ALICE, own.id)
+    authoring.set_sharing(ALICE, own.id, Visibility.PUBLIC, True)
+
+    systems = {item.name_uk: item.game_system for item in catalog_store.search(CatalogQuery(), PAGE_SIZE).items}
+    assert systems == {"Іскра A5E": "a5e", "Моя іскра": None}
+
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:  # rows as they were before the column
+        connection.execute("UPDATE catalog_entries SET game_system = NULL")
+    assert catalog.reconcile() == 2
+    systems = {item.name_uk: item.game_system for item in catalog_store.search(CatalogQuery(), PAGE_SIZE).items}
+    assert systems == {"Іскра A5E": "a5e", "Моя іскра": None}

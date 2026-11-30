@@ -1,7 +1,8 @@
 """`python -m homebrew.imports.open5e apply [--dry-run] PATH...`: puts translated open materials on the site.
 
-Each PATH is a batch file, a directory (its `*.json`, recursively) or a glob pattern (expanded here, since the host
-shell of `docker run` cannot see the container's files). A batch file (UTF-8, a BOM is fine) is
+Each PATH is a batch file, a directory (its `*.uk.json`, recursively, minus `_excluded/`) or a glob pattern
+(expanded here, since the host shell of `docker run` cannot see the container's files). A batch file (UTF-8,
+a BOM is fine) is
 
     {"records": [{"source_key": "...", "kind": "spell", "draft": {...}, "source": {...}}, ...]}
 
@@ -105,14 +106,19 @@ class Streams:
     err: TextIO = field(default_factory=lambda: sys.stderr)
 
 
+#: A directory of translations holds, besides the books taken, the ones left out: nothing in there is imported.
+EXCLUDED = "_excluded"
+
+
 def batch_files(paths: Sequence[str]) -> list[Path]:
-    """The files to apply, in order: a directory gives its `*.json` (recursively, sorted), a pattern its matches
-    (sorted), anything else itself (a missing file is reported when it is read)."""
+    """The files to apply, in order: a directory gives its translations, `*.uk.json` (recursively, sorted; the
+    English sources `*.en.json` and anything under an `_excluded` directory are never taken by a directory), a
+    pattern its matches (sorted), anything else itself (a missing file is reported when it is read)."""
     found: list[Path] = []
     for raw in paths:
         path = Path(raw)
         if path.is_dir():
-            found += sorted(path.rglob("*.json"))
+            found += sorted(file for file in path.rglob("*.uk.json") if EXCLUDED not in file.parts)
         elif glob.has_magic(raw):
             found += sorted(Path(match) for match in glob.glob(raw))
         else:

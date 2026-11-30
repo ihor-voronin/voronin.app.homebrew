@@ -35,7 +35,9 @@ WORD_SIMILARITY = 0.5
 SEARCH_SETTINGS = (
     f"SET LOCAL statement_timeout = '2s'; SET LOCAL pg_trgm.word_similarity_threshold = {WORD_SIMILARITY}"
 )
-COLUMNS = "entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at"
+COLUMNS = (
+    "entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at, game_system"
+)
 
 #: Guarded: the row is written only while the entry is public, published at exactly this version and not archived
 #: (a stale read never lists a non-public entry, nor rolls a row back to an older version); while it is not public,
@@ -52,18 +54,18 @@ WITH live AS (
 )
 INSERT INTO catalog_entries (
     entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at,
-    search_text, search_lemmas, updated_at
+    game_system, search_text, search_lemmas, updated_at
 )
 SELECT %(id)s, live.category, %(name_uk)s, %(name_en)s, %(facets)s, live.author_sub, live.show_author,
-       %(latest_version)s, %(published_at)s, %(search_text)s,
+       %(latest_version)s, %(published_at)s, %(game_system)s, %(search_text)s,
        setweight(to_tsvector('simple', %(lemmas)s), 'A') || setweight(to_tsvector('english', %(english)s), 'B'),
        now()
 FROM live WHERE live.latest_version = %(latest_version)s
 ON CONFLICT (entry_id) DO UPDATE SET
     category = EXCLUDED.category, name_uk = EXCLUDED.name_uk, name_en = EXCLUDED.name_en, facets = EXCLUDED.facets,
     author_sub = EXCLUDED.author_sub, show_author = EXCLUDED.show_author, latest_version = EXCLUDED.latest_version,
-    published_at = EXCLUDED.published_at, search_text = EXCLUDED.search_text, search_lemmas = EXCLUDED.search_lemmas,
-    updated_at = now()
+    published_at = EXCLUDED.published_at, game_system = EXCLUDED.game_system, search_text = EXCLUDED.search_text,
+    search_lemmas = EXCLUDED.search_lemmas, updated_at = now()
 WHERE catalog_entries.latest_version <= EXCLUDED.latest_version
 """
 
@@ -85,6 +87,7 @@ class PostgresCatalogStore:
             "facets": Jsonb(entry.facets),
             "latest_version": entry.latest_version,
             "published_at": entry.published_at,
+            "game_system": entry.game_system,
             "search_text": " ".join(normalize(" ".join(names)).split()),
             "lemmas": " ".join(_lexeme(lemma) for lemma in self._lemmas(" ".join(names))),
             "english": entry.name_en or "",
@@ -204,7 +207,7 @@ def _quoted(lexeme: str) -> str:
 
 
 def _entry(row: tuple) -> CatalogEntry:
-    entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at = row
+    entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at, system = row
     return CatalogEntry(
         entry_id=entry_id,
         category=category,
@@ -215,4 +218,5 @@ def _entry(row: tuple) -> CatalogEntry:
         show_author=show_author,
         latest_version=latest_version,
         published_at=published_at,
+        game_system=system,
     )

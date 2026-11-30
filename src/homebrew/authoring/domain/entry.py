@@ -129,6 +129,8 @@ class PublicEntry:
     name_uk: str
     name_en: str | None
     facets: dict[str, str | int]
+    #: Open5e's game system of an open material (`5e-2014`, `a5e`, `5e-2024`...); `None` for a user's entry.
+    game_system: str | None = None
 
 
 #: The licenses an open material may be under (the card names it; `/licenses` has the texts).

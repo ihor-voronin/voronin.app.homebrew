@@ -175,6 +175,7 @@ class InMemoryEntryStore:
                     latest.compendium["name_uk"],
                     latest.compendium.get("name_en"),
                     facets,
+                    source.game_system if (source := self.source(entry.id)) else None,
                 )
             )
         return sorted(found, key=lambda p: (-p.published_at.timestamp(), p.id))

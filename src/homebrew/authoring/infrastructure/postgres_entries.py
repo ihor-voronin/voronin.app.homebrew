@@ -44,8 +44,9 @@ PUBLIC = (
     "SELECT e.id, e.author_sub, e.category, e.show_author, e.latest_version, v.published_at, "
     "v.compendium->>'name_uk', v.compendium->>'name_en', "
     "v.compendium->'data'->>'level', v.compendium->'data'->>'school', "
-    "v.compendium->'data'->>'rarity', v.compendium->'data'->>'item_type' "
+    "v.compendium->'data'->>'rarity', v.compendium->'data'->>'item_type', s.game_system "
     "FROM entries e JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
+    "LEFT JOIN entry_sources s ON s.entry_id = e.id "
     "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
 )
 #: The facet keys each category has: facet name -> key in the record's `data`.
@@ -299,14 +300,17 @@ def _hash_columns(draft_hash: DraftHash | None, draft_rev: int) -> tuple[str | N
 
 
 def _public(row: tuple) -> PublicEntry:
-    id_, author_sub, category, show_author, latest, published, name_uk, name_en, level, school, rarity, item_type = row
+    id_, author_sub, category, show_author, latest, published, name_uk, name_en = row[:8]
+    level, school, rarity, item_type, game_system = row[8:]
     found = {"level": level, "school": school, "rarity": rarity, "type": item_type}
     facets: dict[str, str | int] = {}
     for facet in FACET_KEYS.get(category, {}):
         value = found[facet]
         if value is not None:
             facets[facet] = int(value) if facet == "level" else value
-    return PublicEntry(id_, author_sub, category, show_author, latest, published, name_uk, name_en, facets)
+    return PublicEntry(
+        id_, author_sub, category, show_author, latest, published, name_uk, name_en, facets, game_system
+    )
 
 
 def _entry(row: tuple) -> HomebrewEntry:

@@ -28,4 +28,5 @@ def _row(public: PublicEntry) -> CatalogEntry:
         show_author=public.show_author,
         latest_version=public.latest_version,
         published_at=public.published_at,
+        game_system=public.game_system,
     )

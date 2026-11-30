@@ -209,10 +209,11 @@ def _author(request: Request, entry: HomebrewEntry) -> dict | None:
 
 def _source(source: EntrySource | None) -> dict | None:
     """Provenance as the card shows it: `source` of an open material, `based_on` of a fork of one (`null` when
-    there is none). The `source_key` and the document key stay internal."""
+    there is none). The `document_key` anchors `/licenses`; the `source_key` stays internal."""
     if source is None:
         return None
     return {
+        "document_key": source.document_key,
         "document_title": source.document_title,
         "publisher": source.publisher,
         "authors": source.authors,

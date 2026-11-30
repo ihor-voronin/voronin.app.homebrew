@@ -50,6 +50,7 @@ SOURCE = EntrySource(
     url="https://open5e.com/spells/deepm_abhorrent-apparition",
 )
 API_SOURCE = {
+    "document_key": "deepm",  # the card links /licenses#deepm
     "document_title": "Deep Magic for 5th Edition",
     "publisher": "Kobold Press",
     "authors": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",

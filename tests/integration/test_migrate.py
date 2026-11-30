@@ -23,6 +23,7 @@ ALL = [
     "0003_visibility_public",
     "0004_catalog",
     "0005_entry_sources",
+    "0006_catalog_game_system",
 ]
 TABLES = ["catalog_entries", "entries", "entry_sources", "entry_versions", "library_saves", "sessions", "users"]
 SOURCE_ROW = (
@@ -144,8 +145,8 @@ def test_0005_on_a_live_0004_database(pg: Postgres, tmp_path: Path) -> None:
             "INSERT INTO entries (id, author_sub, category, draft, visibility) "
             "VALUES ('hb-aaaaaaaaaa', 's1', 'spell', '{}', 'public')"
         )
-        assert migrations.pending(connection) == ["0005_entry_sources"]
-        assert migrations.migrate(connection) == ["0005_entry_sources"]
+        assert migrations.pending(connection) == ["0005_entry_sources", "0006_catalog_game_system"]
+        assert migrations.migrate(connection) == ["0005_entry_sources", "0006_catalog_game_system"]
         assert migrations.pending(connection) == []
         assert connection.execute("SELECT count(*) FROM entry_sources").fetchone() == (0,)
         assert connection.execute("SELECT count(*) FROM entries").fetchone() == (1,)
