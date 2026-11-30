@@ -34,7 +34,7 @@ function titleFor(url: string): string {
 const ENTRY_PATH = /^\/e\/[^/]+(\/edit)?\/?$/;
 
 /** The path as it may be reported: ids are `[id]`. Anything else is the path itself (they are fixed screen names). */
-function template(pathname: string): string {
+export function template(pathname: string): string {
   const found = ENTRY_PATH.exec(pathname);
   if (!found) return pathname;
   return found[1] ? "/e/[id]/edit" : "/e/[id]";

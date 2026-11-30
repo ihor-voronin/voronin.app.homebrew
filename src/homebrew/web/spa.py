@@ -29,6 +29,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 
 from homebrew.settings import Settings
 from homebrew.web.analytics import umami_tag
+from homebrew.web.errors import sentry_script
 from homebrew.web.status_pages import status_page
 
 logger = logging.getLogger("homebrew.web")
@@ -36,6 +37,7 @@ logger = logging.getLogger("homebrew.web")
 ENTRY_ID = re.compile(r"^hb-[a-z2-7]{10}$")
 HEAD_REGION = re.compile(r"<!--app-head-->.*?<!--/app-head-->", re.DOTALL)
 SITE = "homebrew.voronin.app"
+HEAD_JOIN = "\n    "
 BRAND_OG = "/assets/brand/og.png"
 BRAND_PREFIX = "brand/"
 IMMUTABLE = "public, max-age=31536000, immutable"
@@ -180,7 +182,8 @@ def install_spa(app: FastAPI, settings: Settings, entry_pages: EntryPages) -> No
     """Registers the SPA's routes. Without `HOMEBREW_SPA_DIST` (or a build in it) the app's pages are 404 and
     only `robots.txt` and `sitemap.xml` are served."""
     public = settings.public_url.rstrip("/")
-    analytics = umami_tag(settings)
+    # The page head's scripts: Umami and the browser's error reporting, each only when configured.
+    analytics = HEAD_JOIN.join(tag for tag in (umami_tag(settings), sentry_script(settings)) if tag)
     dist = settings.spa_dist
     index = _read_index(dist)
     brand_og = f"{public}{BRAND_OG}"
