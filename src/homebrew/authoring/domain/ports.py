@@ -34,6 +34,11 @@ class EntryStore(Protocol):
         """The author's entries that are not archived (archiving is the user's delete and frees room)."""
         ...
 
+    def created_since(self, sub: str, since: datetime) -> int:
+        """Entries the author created at or after `since`, archived ones included (archiving does not undo a
+        creation, so create-then-delete cannot get round the daily cap)."""
+        ...
+
     def published_since(self, sub: str, since: datetime) -> int:
         """Versions published by the author's entries at or after `since`."""
         ...

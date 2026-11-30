@@ -85,6 +85,13 @@ class InMemoryEntryStore:
     def count_by_author(self, sub: str) -> int:
         return sum(1 for e in self.entries.values() if e.author_sub == sub and e.archived_at is None)
 
+    def created_since(self, sub: str, since: datetime) -> int:
+        return sum(
+            1
+            for e in self.entries.values()
+            if e.author_sub == sub and e.created_at is not None and e.created_at >= since
+        )
+
     def published_since(self, sub: str, since: datetime) -> int:
         return sum(
             1

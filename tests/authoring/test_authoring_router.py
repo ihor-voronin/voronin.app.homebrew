@@ -9,7 +9,11 @@ from authoring.fakes import FixedClock, at
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
-from homebrew.authoring.application.service import MAX_ENTRIES_PER_AUTHOR, MAX_PUBLISHES_PER_DAY
+from homebrew.authoring.application.service import (
+    MAX_ENTRIES_CREATED_PER_DAY,
+    MAX_ENTRIES_PER_AUTHOR,
+    MAX_PUBLISHES_PER_DAY,
+)
 from homebrew.authoring.domain.build import slot_tables
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import HomebrewEntry
@@ -56,6 +60,10 @@ class World:
             f"/api/v1/entries/{entry_id}/draft", json={"draft": draft_of(**changes), "draft_rev": rev}
         )
         assert response.status_code == 200, response.text
+
+    def delete(self, entry_id: str) -> None:
+        response = self.alice.delete(f"/api/v1/entries/{entry_id}")
+        assert response.status_code == 204, response.text
 
     def publish(self, entry_id: str) -> dict:
         response = self.alice.post(f"/api/v1/entries/{entry_id}/publish")
@@ -417,8 +425,23 @@ def test_limits_429(w: World) -> None:
     assert str(MAX_ENTRIES_PER_AUTHOR) in body["detail"]
 
 
+def test_create_day_limit_429(w: World) -> None:
+    for _ in range(MAX_ENTRIES_CREATED_PER_DAY):
+        w.delete(w.create())  # archived entries still count: create-then-delete is capped too
+
+    response = w.alice.post("/api/v1/entries", json={"category": "spell", "draft": draft_of()})
+
+    body = assert_problem(response, 429, "limit")
+    assert str(MAX_ENTRIES_CREATED_PER_DAY) in body["detail"]
+    w.clock.current += timedelta(days=1)
+    w.create()
+
+
 def test_publish_limit_429(w: World) -> None:
-    ids = [w.create(name_uk=f"Закляття {i}") for i in range(MAX_PUBLISHES_PER_DAY + 1)]
+    w.clock.current = at(2026, 11, 29)  # the entries are created over two days: creation has a daily cap too
+    ids = [w.create(name_uk=f"Закляття {i}") for i in range(MAX_ENTRIES_CREATED_PER_DAY)]
+    w.clock.current = at(2026, 11, 30)
+    ids += [w.create(name_uk=f"Закляття {i}") for i in range(MAX_PUBLISHES_PER_DAY + 1 - len(ids))]
     for entry_id in ids[:MAX_PUBLISHES_PER_DAY]:
         w.publish(entry_id)
 
