@@ -25,6 +25,9 @@ from homebrew.cards.api.router import router as cards_router
 from homebrew.cards.application.on_version_published import subscribe as subscribe_cards
 from homebrew.cards.application.service import CardService
 from homebrew.cards.domain.ports import CardRenderer, CardStore
+from homebrew.catalog.application.service import CatalogService
+from homebrew.catalog.application.service import subscribe as subscribe_catalog
+from homebrew.catalog.domain.ports import CatalogStore
 from homebrew.entry_pages import entry_pages
 from homebrew.identity.api.router import router as identity_router
 from homebrew.identity.application.auth import AuthService
@@ -78,6 +81,9 @@ class Deps:
     dnd_verifier: DndTokenVerifier | None = None
     #: Draws the PNG cards; `None` is the Pillow renderer.
     card_renderer: CardRenderer | None = None
+    #: The catalog's read model. `None` in production until the Postgres store lands (public-catalog Task 3): the
+    #: catalog is then not wired at all (no subscribers, `app.state.catalog` is None).
+    catalog_store: CatalogStore | None = None
     #: The database pool behind the stores, opened and closed with the app (none in tests).
     pool: ConnectionPool | None = None
     #: `/healthz`'s database check (`SELECT 1` through the pool, short timeout); raises when the database is not
@@ -148,6 +154,7 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     cards = CardService(authoring, auth, deps.card_renderer or PillowCardRenderer(), deps.cards)
     subscribe_cards(bus, cards)
     app.state.bus = bus
+    app.state.catalog = _wire_catalog(deps, authoring, bus)
     app.state.authoring = authoring
     app.state.auth = auth
     app.state.library = library
@@ -171,6 +178,18 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     install_spa(app, settings, entry_pages(authoring, auth))
 
     return app
+
+
+def _wire_catalog(deps: Deps, authoring: AuthoringService, bus: EventBus) -> CatalogService | None:
+    """The catalog service with its event subscriptions, or `None` while there is no store (production, until the
+    Postgres store lands: TODO public-catalog Task 3, which also builds it in `build_deps`)."""
+    if deps.catalog_store is None:
+        return None
+    from homebrew.catalog.infrastructure.authoring_source import AuthoringCatalogSource  # noqa: PLC0415
+
+    catalog = CatalogService(deps.catalog_store, AuthoringCatalogSource(authoring))
+    subscribe_catalog(bus, catalog)
+    return catalog
 
 
 def _install_healthz(app: FastAPI, deps: Deps) -> None:

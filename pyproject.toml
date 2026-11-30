@@ -56,6 +56,7 @@ source_modules = [
     "homebrew.library.domain",
     "homebrew.cards.domain",
     "homebrew.publishing.domain",
+    "homebrew.catalog.domain",
     "homebrew.shared",
 ]
 forbidden_modules = [
@@ -74,6 +75,9 @@ forbidden_modules = [
     "homebrew.publishing.application",
     "homebrew.publishing.infrastructure",
     "homebrew.publishing.api",
+    "homebrew.catalog.application",
+    "homebrew.catalog.infrastructure",
+    "homebrew.catalog.api",
     "homebrew.db",
     "homebrew.web",
     "fastapi",
@@ -131,6 +135,15 @@ layers = [
 ]
 
 [[tool.importlinter.contracts]]
+name = "catalog: api -> application -> domain"
+type = "layers"
+layers = [
+    "homebrew.catalog.api",
+    "homebrew.catalog.application",
+    "homebrew.catalog.domain",
+]
+
+[[tool.importlinter.contracts]]
 name = "identity: no other context's infrastructure or api"
 type = "forbidden"
 source_modules = [
@@ -148,6 +161,7 @@ forbidden_modules = [
     "homebrew.cards.api",
     "homebrew.publishing.infrastructure",
     "homebrew.publishing.api",
+    "homebrew.catalog",
 ]
 
 [[tool.importlinter.contracts]]
@@ -168,6 +182,7 @@ forbidden_modules = [
     "homebrew.cards.api",
     "homebrew.publishing.infrastructure",
     "homebrew.publishing.api",
+    "homebrew.catalog",
 ]
 
 [[tool.importlinter.contracts]]
@@ -188,6 +203,7 @@ forbidden_modules = [
     "homebrew.cards.api",
     "homebrew.publishing.infrastructure",
     "homebrew.publishing.api",
+    "homebrew.catalog",
 ]
 
 [[tool.importlinter.contracts]]
@@ -208,6 +224,7 @@ forbidden_modules = [
     "homebrew.library.api",
     "homebrew.publishing.infrastructure",
     "homebrew.publishing.api",
+    "homebrew.catalog",
 ]
 
 [[tool.importlinter.contracts]]
@@ -228,6 +245,29 @@ forbidden_modules = [
     "homebrew.library.api",
     "homebrew.cards.infrastructure",
     "homebrew.cards.api",
+    "homebrew.catalog",
+]
+
+[[tool.importlinter.contracts]]
+name = "catalog: no other context's infrastructure or api"
+type = "forbidden"
+source_modules = [
+    "homebrew.catalog.domain",
+    "homebrew.catalog.application",
+    "homebrew.catalog.infrastructure",
+    "homebrew.catalog.api",
+]
+forbidden_modules = [
+    "homebrew.identity.infrastructure",
+    "homebrew.identity.api",
+    "homebrew.authoring.infrastructure",
+    "homebrew.authoring.api",
+    "homebrew.library.infrastructure",
+    "homebrew.library.api",
+    "homebrew.cards.infrastructure",
+    "homebrew.cards.api",
+    "homebrew.publishing.infrastructure",
+    "homebrew.publishing.api",
 ]
 
 [[tool.importlinter.contracts]]
@@ -240,6 +280,7 @@ forbidden_modules = [
     "homebrew.library",
     "homebrew.cards",
     "homebrew.publishing",
+    "homebrew.catalog",
     "homebrew.db",
 ]
 
@@ -252,4 +293,5 @@ modules = [
     "homebrew.library.domain",
     "homebrew.cards.domain",
     "homebrew.publishing.domain",
+    "homebrew.catalog.domain",
 ]
