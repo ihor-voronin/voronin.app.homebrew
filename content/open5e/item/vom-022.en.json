@@ -1,6 +1,41 @@
 {
   "records": [
     {
+      "source_key": "vom_shadow-tome",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Shadow Tome",
+        "name_en": "Shadow Tome",
+        "text_uk": "This unassuming book possesses powerful illusory magics. When you write on its pages while attuned to it, you can choose for the contents to appear to be something else entirely. A shadow tome used as a spellbook could be made to look like a cookbook, for example. To read the true text, you must speak a command word. A second speaking of the word hides the true text once more. A true seeing spell can see past the shadow tome’s magic and reveals the true text to the reader. Most shadow tomes already contain text, and it is rare to find one filled with blank pages. When you first attune to the book, you can choose to keep or remove the book’s previous contents.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_shadow-tome"
+      }
+    },
+    {
       "source_key": "vom_shadowhounds-muzzle",
       "kind": "item",
       "draft": {
@@ -1363,41 +1398,6 @@
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/magic-items/vom_smugglers-bag"
-      }
-    },
-    {
-      "source_key": "vom_smugglers-coat",
-      "kind": "item",
-      "draft": {
-        "name_uk": "Smuggler's Coat",
-        "name_en": "Smuggler's Coat",
-        "text_uk": "When you attune yourself to this coat, it conforms to you in a color and style of your choice. It has no visible pockets, but they appear if you place your hands against the side of the coat and expect pockets. Once your hand is withdrawn, the pockets vanish and take anything placed in them to an extradimensional space. The coat can hold up to 40 pounds of material in up to 10 different extradimensional pockets. Nothing can be placed inside the coat that won't fit in a pocket. Retrieving an item from a pocket requires you to use an action. When you reach into the coat for a specific item, the correct pocket always appears with the desired item magically on top. As a bonus action, you can force the pockets to become visible on the coat. While you maintain concentration, the coat displays its four outer pockets, two on each side, four inner pockets, and two pockets on each sleeve. While the pockets are visible, any creature you allow can store or retrieve an item as an action. If the coat is destroyed, its contents are lost forever, although an artifact always turns up again somewhere. Placing the coat inside an extradimensional space, such as a bag of holding, instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened.",
-        "data": {
-          "item_type": "wondrous item",
-          "rarity": "very rare",
-          "magical": true,
-          "attunement": true,
-          "base_item": null,
-          "group": null,
-          "cost": null,
-          "weight": null,
-          "armor_class": null,
-          "damage": null,
-          "properties": null,
-          "stealth": null,
-          "strength": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "vom",
-        "document_title": "Vault of Magic",
-        "publisher": "Kobold Press",
-        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
-        "game_system": "5e-2014",
-        "license": "OGL-1.0a",
-        "url": "https://open5e.com/magic-items/vom_smugglers-coat"
       }
     }
   ]

@@ -1,6 +1,41 @@
 {
   "records": [
     {
+      "source_key": "vom_gritless-grease",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Gritless Grease",
+        "name_en": "Gritless Grease",
+        "text_uk": "This small, metal jar, 3 inches in diameter, holds 1d4 + 1 doses of a pungent waxy oil. As an action, one dose can be applied to or swallowed by a clockwork creature or device. The clockwork creature or device ignores difficult terrain, and magical effects can't reduce its speed for 8 hours. As an action, the clockwork creature, or a creature holding a clockwork device, can gain the effect of the haste spell until the end of its next turn (no concentration required). The effects of the haste spell melt the grease, ending all its effects at the end of the spell's duration.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_gritless-grease"
+      }
+    },
+    {
       "source_key": "vom_hair-pick-of-protection",
       "kind": "item",
       "draft": {
@@ -1363,41 +1398,6 @@
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/magic-items/vom_hunters-charm-3"
-      }
-    },
-    {
-      "source_key": "vom_iceblink-greatsword",
-      "kind": "item",
-      "draft": {
-        "name_uk": "Iceblink Greatsword",
-        "name_en": "Iceblink Greatsword",
-        "text_uk": "The blade of this weapon is cool to the touch and gives off a yellow-white radiance, shedding bright light in a 10-foot radius and dim light for an additional 10 feet. In temperatures above freezing, vapor wafts off the chilled blade. When you hit with an attack using this magic sword, the target takes an extra 1d6 cold damage.",
-        "data": {
-          "item_type": "weapon",
-          "rarity": "rare",
-          "magical": true,
-          "attunement": true,
-          "base_item": "Greatsword",
-          "group": "martial weapon",
-          "cost": null,
-          "weight": null,
-          "armor_class": null,
-          "damage": "2d6 slashing",
-          "properties": "Two-Handed",
-          "stealth": null,
-          "strength": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "vom",
-        "document_title": "Vault of Magic",
-        "publisher": "Kobold Press",
-        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
-        "game_system": "5e-2014",
-        "license": "OGL-1.0a",
-        "url": "https://open5e.com/magic-items/vom_iceblink-greatsword"
       }
     }
   ]

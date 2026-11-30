@@ -736,6 +736,41 @@
       }
     },
     {
+      "source_key": "vom_feather-token",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Feather Token",
+        "name_en": "Feather Token",
+        "text_uk": "The following are additional feather token options. Cloud (Uncommon). This white feather is shaped like a cloud. You can use an action to step on the token, which expands into a 10-foot-diameter cloud that immediately begins to rise slowly to a height of up to 20 feet. Any creatures standing on the cloud rise with it. The cloud disappears after 10 minutes, and anything that was on the cloud falls slowly to the ground.\nDark of the Moon (Rare). This black feather is shaped like a crescent moon. As an action, you can brush the feather over a willing creature’s eyes to grant it the ability to see in the dark. For 1 hour, that creature has darkvision out to a range of 60 feet, including in magical darkness. Afterwards, the feather disappears.\n Held Heart (Very Rare). This red feather is shaped like a heart. While carrying this token, you have advantage on initiative rolls. As an action, you can press the feather against a willing, injured creature. The target regains all its missing hit points and the feather disappears.\nJackdaw’s Dart (Common). This black feather is shaped like a dart. While holding it, you can use an action to throw it at a creature you can see within 30 feet of you. As it flies, the feather transforms into a blot of black ink. The target must succeed on a DC 11 Dexterity saving throw or the feather leaves a black mark of misfortune on it. The target has disadvantage on its next ability check, attack roll, or saving throw then the mark disappears. A remove curse spell ends the mark early.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_feather-token"
+      }
+    },
+    {
       "source_key": "vom_fellforged-armor",
       "kind": "item",
       "draft": {
@@ -1363,41 +1398,6 @@
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/magic-items/vom_fleshspurned-mask"
-      }
-    },
-    {
-      "source_key": "vom_flood-charm",
-      "kind": "item",
-      "draft": {
-        "name_uk": "Flood Charm",
-        "name_en": "Flood Charm",
-        "text_uk": "This smooth, blue-gray stone is carved with stylized waves or rows of wavy lines. When you are in water too deep to stand, the charm activates. You automatically become buoyant enough to float to the surface unless you are grappled or restrained. If you are unable to surface—such as if you are grappled or restrained, or if the water completely fills the area—the charm surrounds you with a bubble of breathable air that lasts for 5 minutes. At the end of the air bubble's duration, or when you leave the water, the charm's effects end and it becomes a nonmagical stone.",
-        "data": {
-          "item_type": "wondrous item",
-          "rarity": "common",
-          "magical": true,
-          "attunement": false,
-          "base_item": null,
-          "group": null,
-          "cost": null,
-          "weight": null,
-          "armor_class": null,
-          "damage": null,
-          "properties": null,
-          "stealth": null,
-          "strength": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "vom",
-        "document_title": "Vault of Magic",
-        "publisher": "Kobold Press",
-        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
-        "game_system": "5e-2014",
-        "license": "OGL-1.0a",
-        "url": "https://open5e.com/magic-items/vom_flood-charm"
       }
     }
   ]

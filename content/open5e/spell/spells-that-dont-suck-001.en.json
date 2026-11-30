@@ -497,6 +497,41 @@
       }
     },
     {
+      "source_key": "spells-that-dont-suck_benediction",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Benediction",
+        "name_en": "Benediction",
+        "text_uk": "Magic enhances your words as you advise one creature that can see and understand you within range. Once before the spell ends, the target can roll a 1d4 and add the number rolled to one ability check of its choice. It can roll the die before or after making the ability check. The spell then ends.\n\nA creature with 4 Intelligence or higher that perceives your spellcasting is aware of its magical influence and responds accordingly.\n\n> _Stacking bonus-die buffs can easily break skill checks. The following house rule is strongly recommended:_ Only one bonus-die effect (the largest) can be applied to any given d20 roll.",
+        "data": {
+          "level": 0,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 minute",
+          "range": "30 ft",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "cleric",
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Ben Somers / somanyrobots, Omega Ankh",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_benediction"
+      }
+    },
+    {
       "source_key": "spells-that-dont-suck_bewilder",
       "kind": "spell",
       "draft": {
@@ -1012,7 +1047,7 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "100 ft",
-          "components": "V, S, M (ruby dust worth 1,500 gp)",
+          "components": "V, S, M (ruby dust worth 1,500 gp, which the spell consumes)",
           "duration": "1 hour",
           "classes": [
             "bard",
@@ -1385,41 +1420,6 @@
         "game_system": "5e-2014",
         "license": "CC-BY-4.0",
         "url": "https://open5e.com/spells/spells-that-dont-suck_detect-hazards"
-      }
-    },
-    {
-      "source_key": "spells-that-dont-suck_detect-otherworldly-influence",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Detect Otherworldly Influence",
-        "name_en": "Detect Otherworldly Influence",
-        "text_uk": "You sense the presence of unnatural or extraplanar creatures. The spell reveals the existence of any aberrations, celestials, elementals, fey, fiends, or undead within 30 feet of you, as well as their locations. You also have advantage on Wisdom (Perception) and Wisdom (Insight) checks against such creatures for the duration.\n\nThe spell is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt.",
-        "data": {
-          "level": 1,
-          "school": "divination",
-          "ritual": true,
-          "concentration": true,
-          "casting_time": "1 action",
-          "range": "30 ft",
-          "components": "V, S",
-          "duration": "Concentration, up to 10 minutes",
-          "classes": [
-            "cleric",
-            "paladin"
-          ],
-          "at_higher_levels": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "spells-that-dont-suck",
-        "document_title": "Spells That Don't Suck",
-        "publisher": "Somanyrobots",
-        "authors": "Ben Somers / somanyrobots, Omega Ankh",
-        "game_system": "5e-2014",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/spells-that-dont-suck_detect-otherworldly-influence"
       }
     }
   ]

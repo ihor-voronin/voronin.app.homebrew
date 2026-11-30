@@ -1,6 +1,41 @@
 {
   "records": [
     {
+      "source_key": "vom_leather-armor-of-warding-3",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Leather Armor of Warding (+3)",
+        "name_en": "Leather Armor of Warding (+3)",
+        "text_uk": "Charms and wards made of claws, feathers, scales, or similar objects adorn this armor, which is etched with the likenesses of the creatures that contributed the adornments. The armor provides protection against a specific type of foe, indicated by its adornments. While wearing this armor, you have a bonus to AC against attacks from creatures of the type the armor wards against. The bonus is determined by its rarity. The armor provides protection against one of the following creature types: aberration, beast, celestial, construct, dragon, elemental, fey, fiend, giant, humanoid, monstrosity, ooze, plant, or undead.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_leather-armor-of-warding-3"
+      }
+    },
+    {
       "source_key": "vom_leonino-wings",
       "kind": "item",
       "draft": {
@@ -1363,41 +1398,6 @@
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/magic-items/vom_mask-of-the-war-chief"
-      }
-    },
-    {
-      "source_key": "vom_master-anglers-tackle",
-      "kind": "item",
-      "draft": {
-        "name_uk": "Master Angler's Tackle",
-        "name_en": "Master Angler's Tackle",
-        "text_uk": "This is a set of well-worn but finely crafted fishing gear. You have advantage on any Wisdom (Survival) checks made to catch fish or other seafood when using it. If you ever roll a 1 on your check while using the tackle, roll again. If the second roll is a 20, you still fail to catch anything edible, but you pull up something interesting or valuable—a bottle with a note in it, a fragment of an ancient tablet carved in ancient script, a mermaid in need of help, or similar. The GM decides what you pull up and its value, if it has one.",
-        "data": {
-          "item_type": "wondrous item",
-          "rarity": "common",
-          "magical": true,
-          "attunement": false,
-          "base_item": null,
-          "group": null,
-          "cost": null,
-          "weight": null,
-          "armor_class": null,
-          "damage": null,
-          "properties": null,
-          "stealth": null,
-          "strength": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "vom",
-        "document_title": "Vault of Magic",
-        "publisher": "Kobold Press",
-        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
-        "game_system": "5e-2014",
-        "license": "OGL-1.0a",
-        "url": "https://open5e.com/magic-items/vom_master-anglers-tackle"
       }
     }
   ]

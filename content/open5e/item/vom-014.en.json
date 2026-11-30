@@ -1,6 +1,41 @@
 {
   "records": [
     {
+      "source_key": "vom_iceblink-greatsword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Iceblink Greatsword",
+        "name_en": "Iceblink Greatsword",
+        "text_uk": "The blade of this weapon is cool to the touch and gives off a yellow-white radiance, shedding bright light in a 10-foot radius and dim light for an additional 10 feet. In temperatures above freezing, vapor wafts off the chilled blade. When you hit with an attack using this magic sword, the target takes an extra 1d6 cold damage.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Greatsword",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "2d6 slashing",
+          "properties": "Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_iceblink-greatsword"
+      }
+    },
+    {
       "source_key": "vom_iceblink-longsword",
       "kind": "item",
       "draft": {
@@ -1363,41 +1398,6 @@
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/magic-items/vom_leather-armor-of-warding-2"
-      }
-    },
-    {
-      "source_key": "vom_leather-armor-of-warding-3",
-      "kind": "item",
-      "draft": {
-        "name_uk": "Leather Armor of Warding (+3)",
-        "name_en": "Leather Armor of Warding (+3)",
-        "text_uk": "Charms and wards made of claws, feathers, scales, or similar objects adorn this armor, which is etched with the likenesses of the creatures that contributed the adornments. The armor provides protection against a specific type of foe, indicated by its adornments. While wearing this armor, you have a bonus to AC against attacks from creatures of the type the armor wards against. The bonus is determined by its rarity. The armor provides protection against one of the following creature types: aberration, beast, celestial, construct, dragon, elemental, fey, fiend, giant, humanoid, monstrosity, ooze, plant, or undead.",
-        "data": {
-          "item_type": "armor",
-          "rarity": "very rare",
-          "magical": true,
-          "attunement": false,
-          "base_item": null,
-          "group": null,
-          "cost": null,
-          "weight": null,
-          "armor_class": null,
-          "damage": null,
-          "properties": null,
-          "stealth": null,
-          "strength": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "vom",
-        "document_title": "Vault of Magic",
-        "publisher": "Kobold Press",
-        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
-        "game_system": "5e-2014",
-        "license": "OGL-1.0a",
-        "url": "https://open5e.com/magic-items/vom_leather-armor-of-warding-3"
       }
     }
   ]

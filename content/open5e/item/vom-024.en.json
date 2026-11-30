@@ -1,6 +1,76 @@
 {
   "records": [
     {
+      "source_key": "vom_staff-of-the-four-winds",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Staff of the Four Winds",
+        "name_en": "Staff of the Four Winds",
+        "text_uk": "Made of gently twisting ash and engraved with spiraling runes, the staff feels strangely lighter than its size would otherwise suggest. This staff has 10 charges. While holding the staff, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC and spellcasting ability: circle of wind* (1 charge), feather fall (1 charge), gust of wind (2 charges), storm god's doom* (3 charges), wind tunnel* (1 charge), wind walk (6 charges), wind wall (3 charges), or wresting wind* (2 charges). You can also use an action to cast the wind lash* spell from the staff without using any charges. Spells marked with an asterisk (*) can be found in Deep Magic for 5th Edition. At the GM's discretion, spells from Deep Magic for 5th Edition can be replaced with other spells of similar levels and similarly related to breezes, wind, or movement. The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff crumbles into ashes and is taken away with the breeze.",
+        "data": {
+          "item_type": "staff",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Quarterstaff",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 bludgeoning",
+          "properties": "Versatile (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_staff-of-the-four-winds"
+      }
+    },
+    {
+      "source_key": "vom_staff-of-the-lantern-bearer",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Staff of the Lantern Bearer",
+        "name_en": "Staff of the Lantern Bearer",
+        "text_uk": "An iron hook is affixed to the top of this plain, wooden staff. While holding this staff, you can use an action to cast the light spell from it at will, but the light can emanate only from the staff 's hook. If a lantern hangs from the staff 's hook, you gain the following benefits while holding the staff: - You can control the light of the lantern, lighting or extinguishing it as a bonus action. The lantern must still have oil, if it requires oil to produce a flame.\n- The lantern's flame can't be extinguished by wind or water.\n- If you are a spellcaster, you can use the staff as a spellcasting focus. When you cast a spell that deals fire or radiant damage while using this staff as your spellcasting focus, you gain a +1 bonus to the spell's attack roll, or the spell's save DC increases by 1 (your choice).",
+        "data": {
+          "item_type": "staff",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Quarterstaff",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 bludgeoning",
+          "properties": "Versatile (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_staff-of-the-lantern-bearer"
+      }
+    },
+    {
       "source_key": "vom_staff-of-the-peaks",
       "kind": "item",
       "draft": {
@@ -1328,76 +1398,6 @@
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/magic-items/vom_talking-tablets"
-      }
-    },
-    {
-      "source_key": "vom_talking-torches",
-      "kind": "item",
-      "draft": {
-        "name_uk": "Talking Torches",
-        "name_en": "Talking Torches",
-        "text_uk": "These heavy iron and wood torches are typically found in pairs or sets of four. While holding this torch, you can use an action to speak a command word and cause it to produce a magical, heatless flame that sheds bright light in a 20-foot radius and dim light for an additional 20 feet. You can use a bonus action to repeat the command word to extinguish the light. If more than one talking torch remain lit and touching for 1 minute, they become magically bound to each other. A torch remains bound until the torch is destroyed or until it is bound to another talking torch or set of talking torches. While holding or carrying the torch, you can communicate telepathically with any creature holding or carrying one of the torches bound to your torch, as long as both torches are lit and within 5 miles of each other.",
-        "data": {
-          "item_type": "wondrous item",
-          "rarity": "rare",
-          "magical": true,
-          "attunement": false,
-          "base_item": null,
-          "group": null,
-          "cost": null,
-          "weight": null,
-          "armor_class": null,
-          "damage": null,
-          "properties": null,
-          "stealth": null,
-          "strength": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "vom",
-        "document_title": "Vault of Magic",
-        "publisher": "Kobold Press",
-        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
-        "game_system": "5e-2014",
-        "license": "OGL-1.0a",
-        "url": "https://open5e.com/magic-items/vom_talking-torches"
-      }
-    },
-    {
-      "source_key": "vom_tamers-whip",
-      "kind": "item",
-      "draft": {
-        "name_uk": "Tamer's Whip",
-        "name_en": "Tamer's Whip",
-        "text_uk": "This whip is braided from leather tanned from the hides of a dozen different, dangerous beasts. You gain a +1 bonus to attack and damage rolls made with this magic weapon. When you attack a beast using this weapon, you have advantage on the attack roll.\nWhen you roll a 20 on the attack roll made with this weapon and the target is a beast, the beast must succeed on a DC 15 Wisdom saving throw or become charmed or frightened (your choice) for 1 minute.\nIf the creature is charmed, it understands and obeys one-word commands, such as “attack,” “approach,” “stay,” or similar. If it is charmed and understands a language, it obeys any command you give it in that language. The charmed or frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
-        "data": {
-          "item_type": "weapon",
-          "rarity": "rare",
-          "magical": true,
-          "attunement": true,
-          "base_item": "Whip",
-          "group": "martial weapon",
-          "cost": null,
-          "weight": null,
-          "armor_class": null,
-          "damage": "1d4 slashing",
-          "properties": "Reach",
-          "stealth": null,
-          "strength": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "vom",
-        "document_title": "Vault of Magic",
-        "publisher": "Kobold Press",
-        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
-        "game_system": "5e-2014",
-        "license": "OGL-1.0a",
-        "url": "https://open5e.com/magic-items/vom_tamers-whip"
       }
     }
   ]

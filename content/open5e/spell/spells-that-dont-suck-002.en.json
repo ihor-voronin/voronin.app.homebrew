@@ -1,6 +1,41 @@
 {
   "records": [
     {
+      "source_key": "spells-that-dont-suck_detect-otherworldly-influence",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Detect Otherworldly Influence",
+        "name_en": "Detect Otherworldly Influence",
+        "text_uk": "You sense the presence of unnatural or extraplanar creatures. The spell reveals the existence of any aberrations, celestials, elementals, fey, fiends, or undead within 30 feet of you, as well as their locations. You also have advantage on Wisdom (Perception) and Wisdom (Insight) checks against such creatures for the duration.\n\nThe spell is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": true,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 ft",
+          "components": "V, S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Ben Somers / somanyrobots, Omega Ankh",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_detect-otherworldly-influence"
+      }
+    },
+    {
       "source_key": "spells-that-dont-suck_devil-binding",
       "kind": "spell",
       "draft": {
@@ -1396,42 +1431,6 @@
         "game_system": "5e-2014",
         "license": "CC-BY-4.0",
         "url": "https://open5e.com/spells/spells-that-dont-suck_glacial-orbs"
-      }
-    },
-    {
-      "source_key": "spells-that-dont-suck_glyph-of-power",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Glyph of Power",
-        "name_en": "Glyph of Power",
-        "text_uk": "When you cast this spell, you mark a fixed surface with an arcane inscription, occupying a 5-foot diameter circle. When a creature enters the glyph’s space or otherwise disturbs it, the glyph triggers.\n\nYou can refine the trigger by specifying or exempting creatures or creature types, or by specifying a password a creature can speak as a reaction to prevent the glyph from triggering.\n\nThe glyph is nearly invisible and requires a successful Intelligence (Investigation) check against your spell save DC to be found. A creature has advantage on this check if it is able to perceive magical effects, such as by casting detect magic. If a creature uses its action to destroy the glyph, or the surface is destroyed, the spell ends without triggering.\n\nWhen you create the glyph, choose one of the options below, expending its material component. When the glyph triggers, it flares with colored light until destroyed. The effect immediately occurs, targeting every non-exempt creature within 60 feet.\n\n -  **Weakness (Amethyst).** Each target must make a Strength saving throw. On a failure, it suffers crippling weakness for 1 hour. Its speed drops to 15 feet, and all its weapon attacks deal damage as if it rolled the minimum result.\n\n -  **Binding (Topaz).** Each target must make a Dexterity saving throw. On a failure, it is restrained by magical lines of force for 1 hour.\n\n -  **Death (Black Sapphire).** Each target must make a Constitution saving throw, dropping to 0 hit points on a failure or suffering 10d8 necrotic damage on a success.\n\n -  **Bafflement (Citrine).** Each target must make an Intelligence saving throw. On a failed save, it loses its ability to understand the world for 1 hour. It cannot cast spells and has disadvantage on all ability checks and attack rolls.\n\n -  **Rage (Garnet).** Each target must make a Wisdom saving throw. On a failed save, it becomes hostile to all other creatures and attacks the nearest target. It can repeat the save at the end of each of its turns.\n\n -  **Stupor (Emerald).** Each target must make a Charisma saving throw, or enter a dazed state, its mind disconnected from its body. A creature takes no actions, and its speed is reduced by half. It recovers after 1 hour or when it takes any damage.",
-        "data": {
-          "level": 7,
-          "school": "abjuration",
-          "ritual": false,
-          "concentration": false,
-          "casting_time": "1 minute",
-          "range": "Touch",
-          "components": "V, S, M (500 gp worth of gem dust, dependent on effect, which the spell consumes)",
-          "duration": "Until dispelled",
-          "classes": [
-            "bard",
-            "cleric",
-            "wizard"
-          ],
-          "at_higher_levels": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "spells-that-dont-suck",
-        "document_title": "Spells That Don't Suck",
-        "publisher": "Somanyrobots",
-        "authors": "Ben Somers / somanyrobots, Omega Ankh",
-        "game_system": "5e-2014",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/spells-that-dont-suck_glyph-of-power"
       }
     }
   ]

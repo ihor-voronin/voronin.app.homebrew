@@ -1,6 +1,112 @@
 {
   "records": [
     {
+      "source_key": "spells-that-dont-suck_phantasm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Phantasm",
+        "name_en": "Phantasm",
+        "text_uk": "You plant a debilitating phantasm into the mind of a creature you can see within range. The target must succeed on a Wisdom saving throw or it believes the phantasm to be real and capable of hindering and harming it. When you cast the spell, select one of the following options:\n\n -  **Blinded.** Your phantasm blocks the target’s sight, blinding it.\n\n -  **Restrained.** Your phantasm entangles the target, restraining it.\n\n -  **Terrified.** Your phantasm takes the form of the target’s greatest fears, making it frightened.\n\n -  **Assailed.** Your phantasm is real enough to cause harm. The target takes 2d10 psychic damage at the start of each of its turns.\n\nThe target can repeat the saving throw at the end of each of its turns, ending the spell on a success.",
+        "data": {
+          "level": 2,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "60 ft",
+          "components": "V, S, M (a small piece of lambs' wool)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Ben Somers / somanyrobots, Omega Ankh",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_phantasm"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_phantasmal-horror",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Phantasmal Horror",
+        "name_en": "Phantasmal Horror",
+        "text_uk": "You select a creature you can see within range and create an illusion of its worst nightmares, which only it can see. At the start of each of the target’s turns, it must make a Wisdom saving throw. On a failure, it takes 4d10 psychic damage and is frightened. On a success, the spell ends.",
+        "data": {
+          "level": 4,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 ft",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "bard",
+            "wizard"
+          ],
+          "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d10 for each slot level above 4th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Ben Somers / somanyrobots, Omega Ankh",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_phantasmal-horror"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_phantasmal-nightmares",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Phantasmal Nightmares",
+        "name_en": "Phantasmal Nightmares",
+        "text_uk": "You create horrifying illusions in the minds of creatures you can see. Select any number of creatures within 30 feet of a point you can see within range. Each target must make a Wisdom saving throw or become frightened for the duration. While frightened in this way, at the start of a creature’s turn, it takes 6d10 psychic damage and must roll 1d10, suffering an effect from the table below. Unless noted, effects last until the start of the creature’s next turn.\n\n| d10 | Effect |\n| --- | --- |\n| 1 | The creature believes itself dead and falls unconscious until it takes damage or is awoken as an action. |\n| 2-3 | The creature is paralyzed with fear. |\n| 4-5 | The creature is stunned. |\n| 6-7 | The creature's speed is reduced to 0. |\n| 8-10 | The creature screams uncontrollably and can make no other sounds. |\n\nA creature can repeat the saving throw at the end of each of its turns, ending the spell for itself on a success.",
+        "data": {
+          "level": 9,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 ft",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Ben Somers / somanyrobots, Omega Ankh",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_phantasmal-nightmares"
+      }
+    },
+    {
       "source_key": "spells-that-dont-suck_poison-fang",
       "kind": "spell",
       "draft": {
@@ -318,6 +424,42 @@
         "game_system": "5e-2014",
         "license": "CC-BY-4.0",
         "url": "https://open5e.com/spells/spells-that-dont-suck_rejuvenation"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_riptide",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Riptide",
+        "name_en": "Riptide",
+        "text_uk": "You conjure a sudden wave in a 20-foot square on the ground or in a body of water which you can see within range. Each creature in the area must make a Strength saving throw. On a failure, it takes 4d8 bludgeoning damage and a Huge or smaller creature is knocked prone. On a success, it takes half as much damage and is not knocked prone. All creatures failing the save are moved 15 feet in a direction of your choice.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 ft",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When you cast this spell with a spell slot of 4th level or higher, the damage increases by 1d8 and the distance moved on a failed save increases by 5 feet for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Ben Somers / somanyrobots, Omega Ankh",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_riptide"
       }
     },
     {
@@ -1270,147 +1412,6 @@
         "game_system": "5e-2014",
         "license": "CC-BY-4.0",
         "url": "https://open5e.com/spells/spells-that-dont-suck_symbol-of-resilience"
-      }
-    },
-    {
-      "source_key": "spells-that-dont-suck_synaptic-shockwave",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Synaptic Shockwave",
-        "name_en": "Synaptic Shockwave",
-        "text_uk": "You send a roiling wave of psionic energy outward in a 60-foot cone of psionic power, creating psychic storms in the brains of affected creatures. All creatures in the area must make an Intelligence saving throw. On a failure, a creature takes 10d8 psychic damage and is stunned. On a success, it suffers half as much damage and no other effects.\n\nAt the end of each of a stunned creature’s turns, it rolls 1d6. Its Intelligence score is reduced by an amount equal to the roll. The creature then repeats the saving throw using its original intelligence score, gaining a bonus to the roll equal to the total amount its Intelligence score has been reduced. On a success, it is no longer stunned. If a creature’s Intelligence is reduced to 0, it dies.\n\nA creature regains 1 point of lost Intelligence after finishing a long rest. The _heal_, _mass heal_, _regenerate_, and _wish_ spells can instantly restore all lost Intelligence. _Greater restoration_ can restore 1d6 points of lost Intelligence.",
-        "data": {
-          "level": 9,
-          "school": "enchantment",
-          "ritual": false,
-          "concentration": false,
-          "casting_time": "1 action",
-          "range": "60 ft",
-          "components": "S",
-          "duration": "Instantaneous",
-          "classes": [
-            "bard",
-            "sorcerer",
-            "warlock",
-            "wizard"
-          ],
-          "at_higher_levels": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "spells-that-dont-suck",
-        "document_title": "Spells That Don't Suck",
-        "publisher": "Somanyrobots",
-        "authors": "Ben Somers / somanyrobots, Omega Ankh",
-        "game_system": "5e-2014",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/spells-that-dont-suck_synaptic-shockwave"
-      }
-    },
-    {
-      "source_key": "spells-that-dont-suck_synaptic-spear",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Synaptic Spear",
-        "name_en": "Synaptic Spear",
-        "text_uk": "You send a spear of psychic energy at a creature within range. The target must make an Intelligence saving throw. On a failure, it takes 6d8 psychic damage and is blinded and deafened until the end of your next turn. On a success, it takes half as much damage and suffers no other effects.",
-        "data": {
-          "level": 4,
-          "school": "enchantment",
-          "ritual": false,
-          "concentration": false,
-          "casting_time": "1 action",
-          "range": "120 ft",
-          "components": "V, S",
-          "duration": "Instantaneous",
-          "classes": [
-            "sorcerer",
-            "warlock",
-            "wizard"
-          ],
-          "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot level above 4th."
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "spells-that-dont-suck",
-        "document_title": "Spells That Don't Suck",
-        "publisher": "Somanyrobots",
-        "authors": "Ben Somers / somanyrobots, Omega Ankh",
-        "game_system": "5e-2014",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/spells-that-dont-suck_synaptic-spear"
-      }
-    },
-    {
-      "source_key": "spells-that-dont-suck_tempest",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Tempest",
-        "name_en": "Tempest",
-        "text_uk": "You create a swirling storm cloud, centered on a point you can see and covering a cylinder with a 60-foot radius and a height up to 2,000 feet. Each creature starting its turn below the cloud must succeed on a Constitution saving throw or take 4d8 thunder damage and be deafened until the start of its next turn.\n\nAs long as you maintain concentration on the spell, you can use your action to intensify the storm. You can add one of the following effects to the storm, which lasts for the duration. Adding an effect does not remove prior effects, though most effects can be added only once.\n\n -  **Lightning.** Lightning strikes rain down. As a bonus action, you can designate two points below the cloud to be struck by lightning. All creatures within a 10-foot radius of either point must make a Dexterity saving throw, taking 4d12 lightning damage on a failure or half as much on a success.\n\n -  **Downpour.** Torrential rain falls. The storm’s entire area becomes difficult terrain, and heavily obscured to every creature except you.\n\n -  **Hurricane.** Gusting winds whip with brutal ferocity. Ranged weapon attacks in the area automatically miss. Every Huge or smaller creature starting its turn below the cloud must succeed on a Strength saving throw or be thrown 30 feet in a random direction and knocked prone.\n\n -  **Hailstorm.** Icy stones rain down. Each creature starting its turn below the cloud takes 2d10 bludgeoning damage. Any creature below the cloud has disadvantage on saving throws it makes to maintain concentration.\n\n -  **Expansion.** You can move the storm 120 feet or increase its radius by 60 feet. You can add this effect any number of times.",
-        "data": {
-          "level": 9,
-          "school": "conjuration",
-          "ritual": false,
-          "concentration": true,
-          "casting_time": "1 action",
-          "range": "360 ft",
-          "components": "V, S",
-          "duration": "Concentration, up to 1 minute",
-          "classes": [
-            "druid"
-          ],
-          "at_higher_levels": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "spells-that-dont-suck",
-        "document_title": "Spells That Don't Suck",
-        "publisher": "Somanyrobots",
-        "authors": "Ben Somers / somanyrobots, Omega Ankh",
-        "game_system": "5e-2014",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/spells-that-dont-suck_tempest"
-      }
-    },
-    {
-      "source_key": "spells-that-dont-suck_thought-wisp",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Thought Wisp",
-        "name_en": "Thought Wisp",
-        "text_uk": "You touch your head, transferring a thought into a cloud-like wisp, which appears in your hand as a Tiny, weightless, semisolid object. The color of the thought-wisp depends on the thought: ideas are yellow, memories are silver, and messages are blue.\n\nWhen you cast the spell, you can limit who can receive the contents to specific creatures or creature types. A specified creature can use its action to receive whatever the thought-wisp contains, ending the spell. If no limit is specified, any creature can do so.\n\nAny creature who can cast this spell or is concentrating on a spell that allows thought reading (such as detect thoughts or modify memory) can use its action to receive what a thought-wisp contains, ending the spell. A creature concentrating in this manner can also cast this spell to transform thoughts it reads into a thought-wisp. Additionally, modify memory can affect thought-wisps.\n\nA creature can touch a thought-wisp and use its action to disperse it, ending the spell.",
-        "data": {
-          "level": 0,
-          "school": "transmutation",
-          "ritual": false,
-          "concentration": false,
-          "casting_time": "1 action",
-          "range": "Self",
-          "components": "S",
-          "duration": "24 hours",
-          "classes": [
-            "wizard"
-          ],
-          "at_higher_levels": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "spells-that-dont-suck",
-        "document_title": "Spells That Don't Suck",
-        "publisher": "Somanyrobots",
-        "authors": "Ben Somers / somanyrobots, Omega Ankh",
-        "game_system": "5e-2014",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/spells-that-dont-suck_thought-wisp"
       }
     }
   ]

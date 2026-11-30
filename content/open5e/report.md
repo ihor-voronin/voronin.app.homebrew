@@ -13,26 +13,26 @@ Do not edit: run the mapper again.
 | toh | spell | 91 | 91 | 0 | 0 | 0 |
 | wz | spell | 43 | 43 | 0 | 0 | 0 |
 | a5e-ag | spell | 371 | 55 | 316 | 0 | 0 |
-| spells-that-dont-suck | spell | 180 | 176 | 0 | 4 | 0 |
-| open5e | spell | 2 | 1 | 1 | 0 | 0 |
+| spells-that-dont-suck | spell | 180 | 180 | 0 | 0 | 0 |
+| open5e | spell | 2 | 0 | 2 | 0 | 0 |
 | kp | spell | 31 | 31 | 0 | 0 | 0 |
-| vom | item | 1063 | 1061 | 2 | 0 | 0 |
+| vom | item | 1063 | 1063 | 0 | 0 | 0 |
 | toh | feat | 13 | 13 | 0 | 0 | 0 |
 | tdcs | feat | 1 | 1 | 0 | 0 | 0 |
 | a5e-ag | feat | 59 | 59 | 0 | 0 | 0 |
-| **all** | **spell** | **1297** | **972** | **321** | **4** | **0** |
-| **all** | **item** | **1063** | **1061** | **2** | **0** | **0** |
+| **all** | **spell** | **1297** | **975** | **322** | **0** | **0** |
+| **all** | **item** | **1063** | **1063** | **0** | **0** | **0** |
 | **all** | **feat** | **73** | **73** | **0** | **0** | **0** |
 
-## Batches (60 files)
+## Batches (59 files)
 
-- `content/open5e/spell/`: 29
+- `content/open5e/spell/`: 28
 - `content/open5e/item/`: 27
 - `content/open5e/feat/`: 4
 
-## Skipped: dnd-sheet already has the name (323)
+## Skipped: dnd-sheet already has the name (322)
 
-### spell (321)
+### spell (322)
 
 - `a5e-ag_acid-arrow` Acid Arrow: dnd-sheet has a spell named 'Melf’s Acid Arrow' (the SRD calls it 'Acid Arrow')
 - `a5e-ag_acid-splash` Acid Splash: dnd-sheet has a spell named 'Acid Splash'
@@ -354,22 +354,49 @@ Do not edit: run the mapper again.
 - `deepm_frostbite` Frostbite: dnd-sheet has a spell named 'Frostbite'
 - `deepm_power-word-pain` Power Word Pain: dnd-sheet has a spell named 'Power Word Pain'
 - `deepm_thunderclap` Thunderclap: dnd-sheet has a spell named 'Thunderclap'
+- `open5e_eye-bite` Eye bite: dnd-sheet has a spell named 'Eyebite'
 - `open5e_ray-of-sickness` Ray of Sickness: dnd-sheet has a spell named 'Ray of Sickness'
 
-### item (2)
+## Skipped: the same name in another taken document (0)
 
-- `vom_feather-token` Feather Token: dnd-sheet has a item named 'Feather Token'
-- `vom_spider-staff` Spider Staff: dnd-sheet has a item named 'Spider Staff'
-
-## Skipped: the same name in another taken document (4)
-
-### spell (4)
-
-- `spells-that-dont-suck_benediction` Benediction: same name as `deepm_benediction` (deepm), kept there; texts 27% alike; level 0 abjuration vs level 0 divination: likely a different one, not a reprint
-- `spells-that-dont-suck_life-drain` Life Drain: same name as `deepm_life-drain` (deepm), kept there; texts 37% alike; level 6 evocation vs level 3 necromancy: likely a different one, not a reprint
-- `spells-that-dont-suck_misdirection` Misdirection: same name as `toh_misdirection` (toh), kept there; texts 15% alike; level 1 illusion vs level 5 illusion: likely a different one, not a reprint
-- `spells-that-dont-suck_riptide` Riptide: same name as `deepm_riptide` (deepm), kept there; texts 34% alike
+None.
 
 ## Unmappable (0)
 
 None.
+
+## Imported although the name is shared (each keeps its own name) (10)
+
+### spell (8)
+
+- `deepm_benediction` Benediction: same name, different content: `spells-that-dont-suck_benediction` (spells-that-dont-suck, level 0 divination; texts 27% alike)
+- `deepm_life-drain` Life Drain: same name, different content: `spells-that-dont-suck_life-drain` (spells-that-dont-suck, level 3 necromancy; texts 37% alike)
+- `deepm_riptide` Riptide: same name, different content: `spells-that-dont-suck_riptide` (spells-that-dont-suck, level 3 conjuration; texts 34% alike)
+- `spells-that-dont-suck_benediction` Benediction: same name, different content: `deepm_benediction` (deepm, level 0 abjuration; texts 28% alike)
+- `spells-that-dont-suck_life-drain` Life Drain: same name, different content: `deepm_life-drain` (deepm, level 6 evocation; texts 36% alike)
+- `spells-that-dont-suck_misdirection` Misdirection: same name, different content: `toh_misdirection` (toh, level 1 illusion; texts 14% alike)
+- `spells-that-dont-suck_riptide` Riptide: same name, different content: `deepm_riptide` (deepm, level 3 conjuration; texts 35% alike)
+- `toh_misdirection` Misdirection: same name, different content: `spells-that-dont-suck_misdirection` (spells-that-dont-suck, level 5 illusion; texts 15% alike)
+
+### item (2)
+
+- `vom_feather-token` Feather Token: dnd-sheet has a item named 'Feather Token', but this is another one: new kinds of feather token (Cloud, ...), not the DMG's Feather Token
+- `vom_spider-staff` Spider Staff: dnd-sheet has a item named 'Spider Staff', but this is another one: a staff of spider-web carving with charges, not Princes of the Apocalypse's Spider Staff
+
+## Left for Task 4 (licenses and translation)
+
+Authors as the cards would show them (Open5e's, typos fixed in `AUTHOR_FIXES`); set them from each book's
+Section 15, placeholders such as «Not sure.» or «Various» especially:
+
+- deepm: Dan Dillon, Chris Harris, and Jeff Lee
+- deepmx: Not sure.
+- toh: Kelly Pawlik, Ben McFarland, and Brian Suskind (fixed)
+- vom: Phillip Larwood, Jeff Lee, and Christopher Lockey
+- wz: Wolfgang Baur and others (fixed)
+- tdcs: Matthew Mercer, James Haeck
+- a5e-ag: EN Publishing
+- spells-that-dont-suck: Ben Somers / somanyrobots, Omega Ankh
+- kp: Various
+
+Source text is kept verbatim, its typos and stray characters included (e.g. «modifications:g» in
+`spells-that-dont-suck_reanimation`): the translation leaves such slips out rather than translating them.

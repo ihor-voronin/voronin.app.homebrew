@@ -1,6 +1,42 @@
 {
   "records": [
     {
+      "source_key": "spells-that-dont-suck_glyph-of-power",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Glyph of Power",
+        "name_en": "Glyph of Power",
+        "text_uk": "When you cast this spell, you mark a fixed surface with an arcane inscription, occupying a 5-foot diameter circle. When a creature enters the glyph’s space or otherwise disturbs it, the glyph triggers.\n\nYou can refine the trigger by specifying or exempting creatures or creature types, or by specifying a password a creature can speak as a reaction to prevent the glyph from triggering.\n\nThe glyph is nearly invisible and requires a successful Intelligence (Investigation) check against your spell save DC to be found. A creature has advantage on this check if it is able to perceive magical effects, such as by casting detect magic. If a creature uses its action to destroy the glyph, or the surface is destroyed, the spell ends without triggering.\n\nWhen you create the glyph, choose one of the options below, expending its material component. When the glyph triggers, it flares with colored light until destroyed. The effect immediately occurs, targeting every non-exempt creature within 60 feet.\n\n -  **Weakness (Amethyst).** Each target must make a Strength saving throw. On a failure, it suffers crippling weakness for 1 hour. Its speed drops to 15 feet, and all its weapon attacks deal damage as if it rolled the minimum result.\n\n -  **Binding (Topaz).** Each target must make a Dexterity saving throw. On a failure, it is restrained by magical lines of force for 1 hour.\n\n -  **Death (Black Sapphire).** Each target must make a Constitution saving throw, dropping to 0 hit points on a failure or suffering 10d8 necrotic damage on a success.\n\n -  **Bafflement (Citrine).** Each target must make an Intelligence saving throw. On a failed save, it loses its ability to understand the world for 1 hour. It cannot cast spells and has disadvantage on all ability checks and attack rolls.\n\n -  **Rage (Garnet).** Each target must make a Wisdom saving throw. On a failed save, it becomes hostile to all other creatures and attacks the nearest target. It can repeat the save at the end of each of its turns.\n\n -  **Stupor (Emerald).** Each target must make a Charisma saving throw, or enter a dazed state, its mind disconnected from its body. A creature takes no actions, and its speed is reduced by half. It recovers after 1 hour or when it takes any damage.",
+        "data": {
+          "level": 7,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "Touch",
+          "components": "V, S, M (500 gp worth of gem dust, dependent on effect, which the spell consumes)",
+          "duration": "Until dispelled",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Ben Somers / somanyrobots, Omega Ankh",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_glyph-of-power"
+      }
+    },
+    {
       "source_key": "spells-that-dont-suck_grave-call",
       "kind": "spell",
       "draft": {
@@ -423,6 +459,42 @@
         "game_system": "5e-2014",
         "license": "CC-BY-4.0",
         "url": "https://open5e.com/spells/spells-that-dont-suck_lashing-vine"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_life-drain",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Life Drain",
+        "name_en": "Life Drain",
+        "text_uk": "You send tendrils of necrotic energy out, sucking the life essence from your foes. Select up to three creatures within range that aren’t constructs or undead. Make a ranged spell attack against each target, dealing 3d6 necrotic damage on a hit. You regain hit points equal to half the damage dealt.",
+        "data": {
+          "level": 3,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 ft",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d6 for every two slot levels above 5th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Ben Somers / somanyrobots, Omega Ankh",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_life-drain"
       }
     },
     {
@@ -960,6 +1032,42 @@
       }
     },
     {
+      "source_key": "spells-that-dont-suck_misdirection",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Misdirection",
+        "name_en": "Misdirection",
+        "text_uk": "As an action, or as a reaction when you are hit by an attack, you become invisible, hidden and create an illusory double of yourself in your space. The double can move at your speed, can gesture or speak as you choose, and mimics any action you take (your attacks or spells appear to originate from the double). The double has the same AC as you.\n\nAny time a creature would damage the double, or perceives the double making an attack or casting a spell, it makes an Intelligence (Investigation) check against your spell save DC. If the check succeeds, it realizes the double is an illusion and you are no longer invisible to that creature.\n\nAs an action, you can use the double’s senses instead of your own until you use your action to return to your normal senses, or until the spell ends. While you do so, you are blinded and deafened to your own surroundings.",
+        "data": {
+          "level": 5,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Ben Somers / somanyrobots, Omega Ankh",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_misdirection"
+      }
+    },
+    {
       "source_key": "spells-that-dont-suck_misfortune",
       "kind": "spell",
       "draft": {
@@ -1310,112 +1418,6 @@
         "game_system": "5e-2014",
         "license": "CC-BY-4.0",
         "url": "https://open5e.com/spells/spells-that-dont-suck_petrify"
-      }
-    },
-    {
-      "source_key": "spells-that-dont-suck_phantasm",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Phantasm",
-        "name_en": "Phantasm",
-        "text_uk": "You plant a debilitating phantasm into the mind of a creature you can see within range. The target must succeed on a Wisdom saving throw or it believes the phantasm to be real and capable of hindering and harming it. When you cast the spell, select one of the following options:\n\n -  **Blinded.** Your phantasm blocks the target’s sight, blinding it.\n\n -  **Restrained.** Your phantasm entangles the target, restraining it.\n\n -  **Terrified.** Your phantasm takes the form of the target’s greatest fears, making it frightened.\n\n -  **Assailed.** Your phantasm is real enough to cause harm. The target takes 2d10 psychic damage at the start of each of its turns.\n\nThe target can repeat the saving throw at the end of each of its turns, ending the spell on a success.",
-        "data": {
-          "level": 2,
-          "school": "illusion",
-          "ritual": false,
-          "concentration": true,
-          "casting_time": "1 action",
-          "range": "60 ft",
-          "components": "V, S, M (a small piece of lambs' wool)",
-          "duration": "Concentration, up to 1 minute",
-          "classes": [
-            "bard",
-            "sorcerer",
-            "wizard"
-          ],
-          "at_higher_levels": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "spells-that-dont-suck",
-        "document_title": "Spells That Don't Suck",
-        "publisher": "Somanyrobots",
-        "authors": "Ben Somers / somanyrobots, Omega Ankh",
-        "game_system": "5e-2014",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/spells-that-dont-suck_phantasm"
-      }
-    },
-    {
-      "source_key": "spells-that-dont-suck_phantasmal-horror",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Phantasmal Horror",
-        "name_en": "Phantasmal Horror",
-        "text_uk": "You select a creature you can see within range and create an illusion of its worst nightmares, which only it can see. At the start of each of the target’s turns, it must make a Wisdom saving throw. On a failure, it takes 4d10 psychic damage and is frightened. On a success, the spell ends.",
-        "data": {
-          "level": 4,
-          "school": "illusion",
-          "ritual": false,
-          "concentration": true,
-          "casting_time": "1 action",
-          "range": "120 ft",
-          "components": "V, S",
-          "duration": "Concentration, up to 1 minute",
-          "classes": [
-            "bard",
-            "wizard"
-          ],
-          "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d10 for each slot level above 4th."
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "spells-that-dont-suck",
-        "document_title": "Spells That Don't Suck",
-        "publisher": "Somanyrobots",
-        "authors": "Ben Somers / somanyrobots, Omega Ankh",
-        "game_system": "5e-2014",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/spells-that-dont-suck_phantasmal-horror"
-      }
-    },
-    {
-      "source_key": "spells-that-dont-suck_phantasmal-nightmares",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Phantasmal Nightmares",
-        "name_en": "Phantasmal Nightmares",
-        "text_uk": "You create horrifying illusions in the minds of creatures you can see. Select any number of creatures within 30 feet of a point you can see within range. Each target must make a Wisdom saving throw or become frightened for the duration. While frightened in this way, at the start of a creature’s turn, it takes 6d10 psychic damage and must roll 1d10, suffering an effect from the table below. Unless noted, effects last until the start of the creature’s next turn.\n\n| d10 | Effect |\n| --- | --- |\n| 1 | The creature believes itself dead and falls unconscious until it takes damage or is awoken as an action. |\n| 2-3 | The creature is paralyzed with fear. |\n| 4-5 | The creature is stunned. |\n| 6-7 | The creature's speed is reduced to 0. |\n| 8-10 | The creature screams uncontrollably and can make no other sounds. |\n\nA creature can repeat the saving throw at the end of each of its turns, ending the spell for itself on a success.",
-        "data": {
-          "level": 9,
-          "school": "illusion",
-          "ritual": false,
-          "concentration": true,
-          "casting_time": "1 action",
-          "range": "120 ft",
-          "components": "V, S",
-          "duration": "Concentration, up to 1 minute",
-          "classes": [
-            "warlock",
-            "wizard"
-          ],
-          "at_higher_levels": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "spells-that-dont-suck",
-        "document_title": "Spells That Don't Suck",
-        "publisher": "Somanyrobots",
-        "authors": "Ben Somers / somanyrobots, Omega Ankh",
-        "game_system": "5e-2014",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/spells-that-dont-suck_phantasmal-nightmares"
       }
     }
   ]
