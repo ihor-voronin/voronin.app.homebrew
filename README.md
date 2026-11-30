@@ -145,6 +145,8 @@ the app's settings (`.env`). It uses the app's own services and event subscriber
 catalog rows are written as a publish in the app writes them. PNG cards are not drawn by the import: the card route
 draws a missing card on its first request and stores it.
 
+The batch directory you mount must be readable by the image's user (uid 10001): `chmod 755` the directory and `chmod 644` the files, or the command sees no batch files (exit 2).
+
 For each record it does the following:
 
 - Creates or updates the entry by its `source_key`. The id is deterministic, the author is «Відкриті матеріали»,

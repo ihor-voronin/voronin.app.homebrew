@@ -214,6 +214,10 @@ def test_import_command_in_a_one_off_container(stack: Stack, tmp_path: Path) -> 
         "HOMEBREW_DATABASE_URL": stack.owner_url})  # fmt: skip
     assert migrate.returncode == 0, migrate.stdout + migrate.stderr
     (tmp_path / "batch-001.uk.json").write_text(json.dumps(import_batch(), ensure_ascii=False), encoding="utf-8")
+    # The image runs as uid 10001: on Linux pytest's tmp dir is 0700 to the runner, so make the batch readable (as the
+    # runbook asks for the server's batch directory).
+    tmp_path.chmod(0o755)
+    (tmp_path / "batch-001.uk.json").chmod(0o644)
     command = "python -m homebrew.imports.open5e apply /import; code=$?; cat /sys/fs/cgroup/memory.peak; exit $code"
     env = {
         "HOMEBREW_DATABASE_URL": stack.app_url,
