@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import type { SlotTables } from "../../api/client";
 import { levelName, RULES } from "./rules";
 
@@ -23,11 +25,19 @@ function perLevel(value: number[]): number[] {
 }
 
 /**
- * A number set at a level also holds at the later levels that had fewer, as in the books' tables (cantrips and spells
- * known only grow); all zeros is `[]`, as dnd-sheet writes a class that has none.
+ * A number set at a level carries on to the later levels, as in the books' tables (cantrips and spells known only
+ * grow): raising lifts the later levels that had fewer; lowering lowers the later levels that had the old number and
+ * leaves the larger ones. All zeros is `[]`, as dnd-sheet writes a class that has none.
  */
 export function setAtLevel(value: number[], level: number, count: number): number[] {
-  const next = perLevel(value).map((current, i) => (i === level - 1 ? count : i >= level && current < count ? count : current));
+  const current = perLevel(value);
+  const old = current[level - 1];
+  const next = current.map((n, i) => {
+    if (i === level - 1) return count;
+    if (i < level) return n;
+    if (n < count) return count;
+    return count < old && n === old ? count : n;
+  });
   return next.every((n) => n === 0) ? [] : next;
 }
 
@@ -55,7 +65,19 @@ function slotColumns(progression: string, tables: SlotTables | null): SlotColumn
   }));
 }
 
+/** A count at one level. A cleared field stays empty while the author types and becomes 0 only on leaving it. */
 function CountInput({ label, value, onChange }: { label: string; value: number; onChange: (value: number) => void }) {
+  const [raw, setRaw] = useState(String(value));
+  const [seen, setSeen] = useState(value);
+  if (value !== seen) {
+    // Changed by another level's edit (carried on) or from outside.
+    setSeen(value);
+    setRaw(String(value));
+  }
+  const commit = (count: number) => {
+    setSeen(count);
+    onChange(count);
+  };
   return (
     <input
       className="vo-input app-level-input"
@@ -64,10 +86,19 @@ function CountInput({ label, value, onChange }: { label: string; value: number; 
       min={0}
       step={1}
       aria-label={label}
-      value={value}
+      value={raw}
       onChange={(event) => {
-        const number = Math.trunc(Number(event.target.value));
-        onChange(Number.isFinite(number) && number > 0 ? number : 0);
+        const next = event.target.value;
+        setRaw(next);
+        if (next.trim() === "") return;
+        const number = Math.trunc(Number(next));
+        commit(Number.isFinite(number) && number > 0 ? number : 0);
+      }}
+      onBlur={() => {
+        if (raw.trim() === "") {
+          setRaw("0");
+          commit(0);
+        }
       }}
     />
   );
@@ -82,73 +113,76 @@ export function LevelTable({ progression, tables, features, cantrips, spellsKnow
   const loading = progression !== "none" && tables === null;
 
   return (
-    <div className="vo-table-wrap app-level-table">
-      <table className="vo-table">
-        <caption className="app-level-caption">
-          Клас за рівнями{loading ? ": завантажуємо таблицю комірок…" : null}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col" className="vo-num">
-              Рівень
-            </th>
-            <th scope="col">Вміння</th>
-            {cantripRow ? (
+    <>
+      <div className="vo-table-wrap app-level-table" tabIndex={0} role="region" aria-label="Таблиця класу за рівнями">
+        <table className="vo-table">
+          <caption className="app-level-caption">
+            Клас за рівнями{loading ? ": завантажуємо таблицю комірок…" : null}
+          </caption>
+          <thead>
+            <tr>
               <th scope="col" className="vo-num">
-                Замовляння
+                Рівень
               </th>
-            ) : null}
-            {knownRow ? (
-              <th scope="col" className="vo-num">
-                Відомі закляття
-              </th>
-            ) : null}
-            {slots.map((column) => (
-              <th key={column.label} scope="col" className="vo-num">
-                {column.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {LEVELS.map((level) => (
-            <tr key={level}>
-              <th scope="row" className="vo-num">
-                {level}
-              </th>
-              <td>
-                {features
-                  .filter((feature) => feature.level === level)
-                  .map((feature) => feature.name)
-                  .join(", ")}
-              </td>
+              <th scope="col">Вміння</th>
               {cantripRow ? (
-                <td className="vo-num">
-                  <CountInput
-                    label={`Замовляння на ${level}-му рівні`}
-                    value={cantripRow[level - 1]}
-                    onChange={(count) => onCantrips(setAtLevel(cantrips ?? [], level, count))}
-                  />
-                </td>
+                <th scope="col" className="vo-num">
+                  Замовляння
+                </th>
               ) : null}
               {knownRow ? (
-                <td className="vo-num">
-                  <CountInput
-                    label={`Відомі закляття на ${level}-му рівні`}
-                    value={knownRow[level - 1]}
-                    onChange={(count) => onSpellsKnown(setAtLevel(spellsKnown ?? [], level, count))}
-                  />
-                </td>
+                <th scope="col" className="vo-num">
+                  Відомі закляття
+                </th>
               ) : null}
               {slots.map((column) => (
-                <td key={column.label} className="vo-num">
-                  {column.at(level)}
-                </td>
+                <th key={column.label} scope="col" className="vo-num">
+                  {column.label}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {LEVELS.map((level) => (
+              <tr key={level}>
+                <th scope="row" className="vo-num">
+                  {level}
+                </th>
+                <td>
+                  {features
+                    .filter((feature) => feature.level === level)
+                    .map((feature) => feature.name)
+                    .join(", ")}
+                </td>
+                {cantripRow ? (
+                  <td className="vo-num">
+                    <CountInput
+                      label={`Замовляння на ${level}-му рівні`}
+                      value={cantripRow[level - 1]}
+                      onChange={(count) => onCantrips(setAtLevel(cantrips ?? [], level, count))}
+                    />
+                  </td>
+                ) : null}
+                {knownRow ? (
+                  <td className="vo-num">
+                    <CountInput
+                      label={`Відомі закляття на ${level}-му рівні`}
+                      value={knownRow[level - 1]}
+                      onChange={(count) => onSpellsKnown(setAtLevel(spellsKnown ?? [], level, count))}
+                    />
+                  </td>
+                ) : null}
+                {slots.map((column) => (
+                  <td key={column.label} className="vo-num">
+                    {column.at(level)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {slots.length > 0 ? <p className="vo-hint app-scroll-hint">Гортайте вбік, щоб побачити комірки.</p> : null}
+    </>
   );
 }

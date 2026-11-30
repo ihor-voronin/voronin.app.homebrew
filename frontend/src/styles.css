@@ -42,16 +42,20 @@
   margin-top: var(--space-1);
 }
 
-/* On a phone the avatar alone says who is signed in. */
-@media (max-width: 520px) {
-  .app-user-name {
-    display: none;
-  }
+/* The level table scrolls sideways inside its wrapper; below 640 px a line under it says so (the rule that shows it is
+   in the 640 px block below). */
+.app-scroll-hint {
+  display: none;
+  margin: 0;
 }
 
 /* Phone: the brand's header is one 56 px row, too tight for mark, sections and sign-in. Below 640 px the mark and the
    account stay on the first row and the sections get their own scrollable row beneath (nothing overlaps). */
 @media (max-width: 640px) {
+  .app-scroll-hint {
+    display: block;
+  }
+
   .vo-header {
     height: auto;
     flex-wrap: wrap;
@@ -305,7 +309,13 @@
   margin-right: var(--space-1);
 }
 
+/* Phone: the avatar alone says who is signed in; a multiclass requirement's «Прибрати» goes under its fields. (One
+   block for this width, at the end, so it wins over the rules above.) */
 @media (max-width: 520px) {
+  .app-user-name {
+    display: none;
+  }
+
   .app-requirement {
     grid-template-columns: minmax(0, 1fr) 80px;
   }
@@ -318,4 +328,9 @@
 
 .app-subform > legend {
   margin-bottom: var(--space-2);
+}
+
+.app-level-table:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
