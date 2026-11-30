@@ -34,7 +34,7 @@ function template(pathname: string): string {
   return entry.kind === "edit" ? "/e/[id]/edit" : "/e/[id]";
 }
 
-const KNOWN = new Set(["/", "/library", "/new", "/e/[id]", "/e/[id]/edit"]);
+const KNOWN = new Set(["/", "/catalog", "/library", "/new", "/e/[id]", "/e/[id]/edit"]);
 const ENTRY_ID = /hb-[a-z2-7]{10}/g;
 const ID = "[id]";
 /** Breadcrumbs that can hold what a person typed. */

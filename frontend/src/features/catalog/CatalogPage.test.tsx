@@ -7,7 +7,7 @@ import { ME, NOT_SIGNED_IN, stubApi } from "../../test/api";
 import { PROBLEM, problemBody } from "../../test/fixtures";
 import { gtagEvents, grantConsent } from "../../test/gtag";
 import { renderAt } from "../../test/render";
-import { CatalogPage } from "./CatalogPage";
+import { CatalogPage, paramsOf } from "./CatalogPage";
 
 const ITEM = {
   id: "hb-aaaaaaaaaa",
@@ -96,6 +96,14 @@ describe("CatalogPage", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("an empty ?level= is no level filter, not cantrips", async () => {
+    open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=spell&level=");
+    await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+    expect(paramsOf(new URLSearchParams("kind=spell&level="))).toMatchObject({ kind: "spell", level: null });
+    expect(paramsOf(new URLSearchParams("kind=spell&level=0")).level).toBe(0);
   });
 
   it("kind chips set ?kind= (and toggle it off), dropping the filters of the other kind", async () => {

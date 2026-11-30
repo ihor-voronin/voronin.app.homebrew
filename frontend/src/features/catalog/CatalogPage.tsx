@@ -42,7 +42,7 @@ export function paramsOf(search: URLSearchParams): CatalogParams {
   return {
     q: (search.get("q") ?? "").trim().slice(0, MAX_Q),
     kind: isCategory(kind) ? kind : null,
-    level: kind === "spell" && search.get("level") !== null && Number.isInteger(level) && level >= 0 && level <= 9 ? level : null,
+    level: kind === "spell" && /^\d$/.test(search.get("level") ?? "") && Number.isInteger(level) && level >= 0 && level <= 9 ? level : null,
     rarity: kind === "item" && RARITIES.some((entry) => entry.value === rarity) ? rarity : null,
     page: Number.isInteger(page) && page >= 1 && page <= 1000 ? page : 1,
   };

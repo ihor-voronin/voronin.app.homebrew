@@ -103,7 +103,11 @@ running release with the previous one.
 
 **Rollback**: once any entry is `public`, rolling back to a release before the one that added that visibility breaks
 reads of it (the old code does not know `public`: its entry, its author's list and the libraries of everyone who saved
-it answer 500). Roll forward instead.
+it answer 500). Roll forward instead. To roll back below this release anyway, first switch the public entries to
+`link` (save their ids), then roll back; flip them back after rolling forward.
+
+**Runbook**: Sentry reports a failed catalog refresh → the row was dropped (fail closed); the next event or a restart
+(the startup reconcile) repairs it.
 
 The edge (`deploy/site.caddy`): HSTS, `nosniff`, no frames, a Content-Security-Policy (the app's own scripts, gtag
 after consent, the brand status pages' one inline script by its sha256: `python scripts/csp_hashes.py`; a test fails

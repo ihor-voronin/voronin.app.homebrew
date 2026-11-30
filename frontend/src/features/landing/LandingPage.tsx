@@ -43,7 +43,7 @@ function CatalogSearch() {
   );
 }
 
-/** The first screen and the only page search engines index: what homebrew is and where to start. */
+/** The first screen: what homebrew is and where to start (search engines index it, `/catalog` and public cards). */
 export function LandingPage() {
   useTitle("Конструктор homebrew для D&D 5e");
   const me = useMe();

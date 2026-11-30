@@ -139,6 +139,7 @@ describe("scrubEvent()", () => {
   it.each([
     ["https://homebrew.voronin.app/", "/"],
     ["https://homebrew.voronin.app/library?x=1", "/library"],
+    ["https://homebrew.voronin.app/catalog?q=secret", "/catalog"],
     ["https://homebrew.voronin.app/new", "/new"],
     [`https://homebrew.voronin.app/e/${ID}`, "/e/[id]"],
     [`https://homebrew.voronin.app/e/${ID}/edit`, "/e/[id]/edit"],

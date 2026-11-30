@@ -50,6 +50,8 @@ SITE_CACHE = {"Cache-Control": "public, max-age=3600"}
 SUMMARY_LENGTH = 155
 #: The sitemap protocol's cap per file. The first file also carries the landing and `/catalog`.
 SITEMAP_MAX_URLS = 50_000
+#: More files than this is not a sitemap anyone has (50 million URLs); numbers above it are a 404 without a query.
+SITEMAP_MAX_FILES = 1000
 SITEMAP_STATIC_PAGES = ("/", "/catalog")
 SITEMAP_CARDS_PER_FILE = SITEMAP_MAX_URLS - len(SITEMAP_STATIC_PAGES)
 NOINDEX_FOLLOW = "noindex, follow"
@@ -409,7 +411,7 @@ def _install_sitemap(app: FastAPI, public: str, sitemap_urls: SitemapUrls) -> No
             urls.append(f"  <url><loc>{escape(public)}/e/{entry_id}</loc><lastmod>{day}</lastmod></url>")
         return '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
 
-    @app.get("/sitemap.xml", include_in_schema=False)
+    @app.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
     def sitemap() -> Response:
         # One file while the cards fit; above that an index of `/sitemap-N.xml`. Each probe is one id at an offset.
         files = 1
@@ -422,8 +424,14 @@ def _install_sitemap(app: FastAPI, public: str, sitemap_urls: SitemapUrls) -> No
         )
         return xml(f'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}\n</sitemapindex>\n')
 
-    @app.get("/sitemap-{number}.xml", include_in_schema=False)
-    def sitemap_file(number: int, request: Request) -> Response:
-        if number < 1 or (number > 1 and not sitemap_urls((number - 1) * SITEMAP_CARDS_PER_FILE, 1)):
+    @app.api_route("/sitemap-{name}.xml", methods=["GET", "HEAD"], include_in_schema=False)
+    def sitemap_file(name: str, request: Request) -> Response:
+        # Read as text: anything but 1..SITEMAP_MAX_FILES in digits is a 404 (never a huge offset to the database).
+        if (
+            not (name.isascii() and name.isdigit() and len(name) <= 4)
+            or not 1 <= (number := int(name)) <= SITEMAP_MAX_FILES
+        ):
+            return status_page(request, 404)
+        if number > 1 and not sitemap_urls((number - 1) * SITEMAP_CARDS_PER_FILE, 1):
             return status_page(request, 404)
         return xml(urlset(number))

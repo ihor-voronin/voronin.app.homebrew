@@ -167,6 +167,10 @@ def test_over_fifty_thousand_urls_make_a_sitemap_index(tmp_path: Path) -> None:
     assert len(locs(last)) == 120_000 - 2 * 49_998
     assert client.get("/sitemap-4.xml").status_code == 404
     assert client.get("/sitemap-0.xml").status_code == 404
+    for name in ("99999999999999999999999", "1001", "abc", "-1", "%D9%A1"):  # never a huge offset or a 500
+        assert client.get(f"/sitemap-{name}.xml").status_code == 404, name
+    assert client.head("/sitemap-1.xml").status_code == 200
+    assert client.head("/sitemap.xml").status_code == 200
 
 
 def test_exactly_one_full_file_is_not_an_index(tmp_path: Path) -> None:

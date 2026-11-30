@@ -32,6 +32,7 @@ from homebrew.catalog.api.errors import install_catalog_errors
 from homebrew.catalog.api.router import router as catalog_router
 from homebrew.catalog.application.service import CatalogService
 from homebrew.catalog.application.service import subscribe as subscribe_catalog
+from homebrew.catalog.domain.errors import CatalogError
 from homebrew.catalog.domain.ports import CatalogStore
 from homebrew.entry_pages import entry_pages
 from homebrew.identity.api.router import router as identity_router
@@ -52,6 +53,7 @@ from homebrew.settings import Settings
 from homebrew.shared.clock import Clock, SystemClock
 from homebrew.shared.errors import AppError
 from homebrew.shared.events import AccountsMerged, EventBus
+from homebrew.web.access_log import install_access_log_filter
 from homebrew.web.cross_site import install_cross_site_guard
 from homebrew.web.errors import init_error_reporting, report_unhandled
 from homebrew.web.problem import install_problem_handlers, problem
@@ -66,6 +68,7 @@ EXPECTED_ERRORS: tuple[type[BaseException], ...] = (
     AuthoringError,
     LibraryError,
     PublishingError,  # includes InvalidDndToken
+    CatalogError,  # SignInRequired, InvalidPage
     IdError,
 )
 
@@ -135,6 +138,7 @@ def build_deps(settings: Settings) -> Deps:
 def create_app(settings: Settings, *, deps: Deps | None = None, error_transport: Any | None = None) -> FastAPI:
     """`error_transport` replaces the SDK's HTTP transport (tests only; Sentry is off without a DSN anyway)."""
     init_error_reporting(settings, EXPECTED_ERRORS, transport=error_transport)
+    install_access_log_filter()
     deps = deps if deps is not None else build_deps(settings)
 
     app = FastAPI(title="homebrew.voronin.app", lifespan=_lifespan(deps))
