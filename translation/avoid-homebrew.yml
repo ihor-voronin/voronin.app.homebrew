@@ -3,9 +3,11 @@
 #   uk     — what to write instead;
 #   en     — what it translates (when it is a term);
 #   avoid  — Python regular expressions; a translated text that matches one is rejected by tools/open5e/check.py.
-# A match inside one of dnd-sheet's own names (translation/names/: «Бойовий заклинатель», «Палаюча сфера») is allowed:
-# a name dnd-sheet already has is written as dnd-sheet writes it. tests/tools/test_check.py keeps the glossary's
-# canonical terms and dnd-sheet's names clear of everything else here.
+# The patterns here are matched ignoring case («ЯЧЕЙКА» too); the glossary's are not (its «ОС» relies on case).
+# A match inside one of dnd-sheet's own multi-word names (translation/names/, after names-override.yml), in any case
+# form («палаючої сфери», «бойового заклинателя»), is allowed: a name dnd-sheet already has is written as dnd-sheet
+# writes it. tests/tools/test_check.py keeps the glossary's canonical terms and a list of correct Ukrainian words
+# («з’являються», «цілющий», «наносять отруту», «заклинання»…) clear of every pattern here.
 #
 # Not here on purpose: «урон». dnd-sheet's glossary makes «Урон» the canonical Damage term (combat.damage, ~1900 uses
 # in its corpus) and the import follows dnd-sheet's glossary, so «урон» stays allowed (and «шкода» stays harm only).
@@ -30,9 +32,12 @@ terms:
 - id: spell.spell
   en: Spell
   uk: Закляття
-  note: Не «заклинання» (так у dnd-sheet ніде), не російське «заклинание»/«заклятие».
+  note: >-
+    Термін для spell — «закляття». «Заклинання» — українське слово (incantation; так і в dnd-sheet: «Заклинання
+    Іріолартаса»), тож воно дозволене, але це не глосарний термін для spell. Заборонені лише російські форми
+    «заклинание», «заклятие».
   avoid:
-  - '[Зз]аклинан'
+  - '[Зз]аклинани(?:е|я|ю|ем|й|ями|ях)\b'
   - '[Зз]аклят(?:ие|ия|ием|ию|иям|иями|иях)\b'
 - id: char.spellcaster
   en: Spellcaster
@@ -80,9 +85,9 @@ terms:
 - id: combat.deal_damage
   en: Deal damage
   uk: Завдавати урону
-  note: «завдає 2d6 урону вогнем», не «наносить урон».
+  note: «завдає 2d6 урону вогнем», не «наносить урон». «Наносити» (отруту, олію, мазь) — українське слово.
   avoid:
-  - '[Нн]анос(?:ит|ите|ять|ят|ить)\b'
+  - '[Нн]анос\w*(?:\s+\S+){0,3}?\s+урон'
 - id: units.grid
   en: Square (on a grid)
   uk: Клітинка
@@ -111,6 +116,9 @@ terms:
 - id: item.wand
   en: Wand
   uk: Паличка
+  note: >-
+    homebrew пише «паличка» скрізь, і в назвах, які dnd-sheet пише «Палочка …» (names-override.yml замінює їх на
+    «Паличка …»).
   avoid:
   - '[Пп]алочк'
 - id: item.scroll
@@ -158,4 +166,4 @@ terms:
   uk: якщо, який, також, тільки/лише, або/чи, його, щоб, є, час, поки, після, коли, може, треба
   note: Російські службові слова.
   avoid:
-  - '\b(?:[Ее]сли|[Кк]отор\w+|[Тт]акже|[Тт]олько|[Ии]ли|[Ее]го|[Чч]тобы|[Яя]вля(?:ет|ют)\w*|[Вв]ремя|[Пп]ока|[Пп]осле|[Кк]огда|[Нн]ужно|[Мм]ожет)\b'
+  - '\b(?:[Ее]сли|[Кк]отор\w+|[Тт]акже|[Тт]олько|[Ии]ли|[Ее]го|[Чч]тобы|[Яя]вля(?:ет|ют)(?:ся)?|[Вв]ремя|[Пп]ока|[Пп]осле|[Кк]огда|[Нн]ужно|[Мм]ожет)\b'

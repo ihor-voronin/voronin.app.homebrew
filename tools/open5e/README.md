@@ -101,20 +101,26 @@ network.
 
 The translation kit is `translation/`: byte copies of dnd-sheet's translation rules, glossary and name layers
 (`SOURCE` names the dnd-sheet commit; a test compares them with `../dnd-sheet` when it is there), homebrew's
-Russianism list `avoid-homebrew.yml`, the translators' brief `BRIEF.md` and the license notices `licenses/`. A
-translator writes `content/open5e/<kind>/<document>-NNN.uk.json` next to the English batch and runs
+corrections to those names `names-override.yml` (dnd-sheet's «Палочка …» → «Паличка …»; a test fails when a re-pin
+changes the name an override corrects), homebrew's Russianism list `avoid-homebrew.yml`, the translators' brief
+`BRIEF.md` and the license notices `licenses/`. A translator writes `content/open5e/<kind>/<document>-NNN.uk.json`
+next to the English batch and runs
 
 ```sh
 uv run python -m tools.open5e.check content/open5e/<kind>/<document>-NNN.uk.json [--en ENGLISH.en.json]
 ```
 
-which prints `<source_key>: <reason>` per problem and exits 1, or `<file>: записів N, зауважень немає` and 0:
-records matched by `source_key` (missing, extra, repeated), fields (missing, extra, a non-text field or `name_en`
-changed), and per text: empty, dice and numbers (thousands separators and ordinals aside), Markdown link targets and
-shape (paragraphs, list items, table rows, headings, `**`), Latin-letter words (dice, links, Roman numerals aside),
-the glossary's and homebrew's `avoid` patterns (a match inside a name dnd-sheet has is allowed), the apostrophe `’`,
-length 60–180% of the English (texts of 80+ characters); `name_uk` without parentheses and equal to dnd-sheet's name
-for a name dnd-sheet has (`SAME_NAME_AS_DND` aside). Tests: `tests/tools/test_check.py` (a test per rule, the pinned
-files, the licenses, the brief's examples).
+which prints `<source_key>: <reason>` per problem and exits 1, or `<file>: записів N, зауважень немає` and 0
+(every path is checked for its English batch first: a usage error exits 2 before anything is printed). It checks:
+records matched by `source_key` (missing, extra, repeated); fields (missing, extra, a non-text field or `name_en`
+changed); and per text: empty; dice and numbers counted both ways (none lost, none added; thousands separators
+dropped, ordinals compared by their number, `3rd` = `3-го`); Markdown link targets (counted) and shape (paragraphs,
+list items, table rows and their `|` counts, headings, `**`, single `*`); Latin-letter words (dice and links aside;
+a Roman numeral only where the English field has it, none in `components`); the glossary's `avoid` patterns and
+homebrew's (any case), a match inside a multi-word dnd-sheet name in any case form allowed; the apostrophe `’`;
+each paragraph of 80+ characters at 60–180% of the English; the sentence count within ±15% (at least one) of the
+English; `name_uk` without parentheses and equal to dnd-sheet's (overridden) name for a name dnd-sheet has
+(`SAME_NAME_AS_DND` aside). Tests: `tests/tools/test_check.py` (a test per rule, correct Ukrainian that must pass,
+the pinned files and overrides, the licenses, the brief's examples).
 
 Apply only the `*.uk.json` files: `content/open5e` as a whole also holds the English batches and `_excluded/`.

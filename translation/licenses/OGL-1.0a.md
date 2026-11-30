@@ -3,8 +3,10 @@
 Повний текст ліцензії, за якою опубліковано документи з ліцензією OGL-1.0a (кожен — у `<документ>.md` поруч зі своїм
 повідомленням Section 15). Розділи 1–14 — дослівно з даних Open5e
 (https://github.com/open5e/open5e-api/blob/7d21c969d9290259a04ab678addc6c758f4ffa03/data/v2/License.json, ліцензія `ogl-10a`, перевірено 2026-11-30); розділ 15 складено за розділом 6 ліцензії:
-повідомлення самої ліцензії, SRD 5.1 (на якому побудовано всі ці книжки) і кожного документа, з якого взято відкритий
-ігровий вміст, плюс повідомлення цього перекладу.
+повідомлення самої ліцензії, SRD 5.1 (на якому побудовано всі ці книжки) і дослівне повідомлення кожного документа
+з ліцензією OGL-1.0a, з якого взято відкритий ігровий вміст (Deep Magic for 5th Edition, Tome of Heroes, Vault of
+Magic, Critical Role: Tal’Dorei Campaign Setting, Open5e Originals; звідки кожне — у `<документ>.md`), плюс
+повідомлення цього перекладу. Документи A5E SRD (`a5e-*.md`) мають також OGL-1.0a, але на сайті йдуть за CC-BY-4.0.
 
 The following text is the property of Wizards of the Coast, Inc. and is Copyright 2000 Wizards of the Coast, Inc ("Wizards"). All Rights Reserved.
 
@@ -42,8 +44,15 @@ Open Game License v 1.0a Copyright 2000, Wizards of the Coast, Inc.
 
 System Reference Document 5.1 Copyright 2016, Wizards of the Coast, Inc.; Authors Mike Mearls, Jeremy Crawford, Chris Perkins, Rodney Thompson, Peter Lee, James Wyatt, Robert J. Schwalb, Bruce R. Cordell, Chris Sims, and Steve Townshend, based on original material by E. Gary Gygax and Dave Arneson.
 
-Повідомлення кожного документа — дослівно в його файлі: `deepm.md`, `toh.md`, `vom.md`, `tdcs.md`, `open5e.md`
-(OGL-1.0a), а також `a5e-ag.md`, `a5e-ddg.md`, `a5e-gpg.md` (A5E SRD: CC-BY-4.0, також OGL-1.0a).
+Deep Magic for 5th Edition © 2020 Open Design LLC; Authors: Dan Dillon, Chris Harris, and Jeff Lee.
+
+Tome of Heroes. Copyright 2022, Open Design; Authors Kelly Pawlik, Ben Mcfarland, and Briand Suskind.
+
+Vault of Magic. Copyright 2021 Open Design LLC; Authors Phillip Larwood, Jeff Lee, and Christopher Lockey.
+
+Critical Role: Tal’Dorei Campaign Setting is ©2017 Green Ronin Publishing, LLC. All rights reserved.
+
+Open5e.com Copyright 2019.
 
 Ukrainian translation of the Open Game Content above, Copyright 2026, homebrew.voronin.app.
 

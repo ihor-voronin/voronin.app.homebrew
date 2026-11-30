@@ -9,7 +9,16 @@ from pathlib import Path
 import pytest
 import yaml
 
-from tools.open5e.check import TRANSLATION, Problem, check_batch, load_rules, main, read_source
+from tools.open5e.check import (
+    TRANSLATION,
+    Problem,
+    check_batch,
+    load_rules,
+    main,
+    name_rows,
+    read_overrides,
+    read_source,
+)
 from tools.open5e.common import INCLUDED, NO_NOTICE, REPO
 
 RULES = load_rules()
@@ -124,7 +133,7 @@ def item_uk() -> dict:
     )
     record["draft"]["data"].update(
         base_item="Довгий меч",
-        group="бойова зброя",
+        group="Військова зброя",
         weight="3 фнт.",
         damage="1d8 рубаний",
         properties="Універсальна (1d10)",
@@ -296,7 +305,10 @@ def test_lost_number_is_reported():
 
 def test_numbers_in_data_fields_are_checked():
     found = one_uk(lambda r: r["draft"]["data"].update(range="18 метрів"))
-    assert found == ["deepm_abhorrent-apparition: draft.data.range: загублено число 60"]
+    assert found == [
+        "deepm_abhorrent-apparition: draft.data.range: загублено число 60",
+        "deepm_abhorrent-apparition: draft.data.range: зайве число 18",
+    ]
 
 
 def test_ordinals_and_thousands_are_not_false_alarms():
@@ -304,6 +316,44 @@ def test_ordinals_and_thousands_are_not_false_alarms():
     en["draft"]["text_uk"] = TEXT + " It costs 1,000 gp at 5th level."
     uk["draft"]["text_uk"] = TEXT_UK + " На 5-му рівні це коштує 1 000 зм."
     assert problems(batch(en), batch(uk)) == []
+
+
+def test_a_changed_ordinal_is_reported():
+    found = one_uk(
+        lambda r: r["draft"]["data"].update(at_higher_levels=HIGHER_UK.replace("5-го", "7-го").replace("4-го", "9-го"))
+    )
+    assert found == [
+        "deepm_abhorrent-apparition: draft.data.at_higher_levels: загублено число 4",
+        "deepm_abhorrent-apparition: draft.data.at_higher_levels: загублено число 5",
+        "deepm_abhorrent-apparition: draft.data.at_higher_levels: зайве число 7",
+        "deepm_abhorrent-apparition: draft.data.at_higher_levels: зайве число 9",
+    ]
+
+
+def test_ordinals_in_both_languages_compare_by_number():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + " A 1st-level or 3rd level slot, the 2nd time."
+    uk["draft"]["text_uk"] = TEXT_UK + " Комірка 1-го чи 3-го рівня, удруге — 2-й раз."
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_an_added_number_is_reported():
+    found = one_uk(text(TEXT_UK.replace("15 футів", "15 футів (99999 кроків)")))
+    assert found == ["deepm_abhorrent-apparition: draft.text_uk: зайве число 99999"]
+
+
+def test_a_die_dropped_from_a_pair_is_reported():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + " Roll 2d6 and then 2d6 again."
+    uk["draft"]["text_uk"] = TEXT_UK + " Киньте 2d6, а потім ще раз."
+    assert problems(batch(en), batch(uk)) == ["deepm_abhorrent-apparition: draft.text_uk: загублено кістку 2d6"]
+
+
+def test_a_number_repeated_less_often_is_reported():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + " It lasts 10 rounds, then 10 more."
+    uk["draft"]["text_uk"] = TEXT_UK + " Це триває 10 раундів, а потім ще стільки ж."
+    assert problems(batch(en), batch(uk)) == ["deepm_abhorrent-apparition: draft.text_uk: загублено число 10"]
 
 
 def test_markdown_links_keep_their_target():
@@ -325,6 +375,17 @@ def test_markdown_structure_must_stay():
     uk["draft"]["text_uk"] = TEXT_UK + "\n\nОдин і два.\n\n| а | б |\n|---|---|\n| 1 | 2 |"
     assert problems(batch(en), batch(uk)) == [
         "deepm_abhorrent-apparition: draft.text_uk: markdown змінено: пунктів списку 2 → 0"
+    ]
+
+
+def test_dropped_italics_and_changed_table_cells_are_reported():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + " See *wish*.\n\n| a | b |\n|---|---|\n| 1 | 2 |"
+    uk["draft"]["text_uk"] = TEXT_UK + " Див. бажання.\n\n| а | б |\n|---|---|\n| 1, 2 |"
+    assert problems(batch(en), batch(uk)) == [
+        "deepm_abhorrent-apparition: draft.text_uk: markdown змінено: комірок у рядках таблиці (позначок |) "
+        "[3, 3, 3] → [3, 3, 2]",
+        "deepm_abhorrent-apparition: draft.text_uk: markdown змінено: позначок * (курсив) 2 → 0",
     ]
 
 
@@ -350,6 +411,20 @@ def test_dice_roman_numerals_and_links_are_allowed_in_latin():
     assert problems(batch(en), batch(uk)) == []
 
 
+def test_a_roman_numeral_the_english_has_not_is_reported():
+    found = one_uk(text(TEXT_UK + " Тип II."))
+    assert "deepm_abhorrent-apparition: draft.text_uk: латиницею «II»" in found
+
+
+def test_components_allow_no_latin_letter():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["data"]["components"] = "V"
+    uk["draft"]["data"]["components"] = "V"
+    assert problems(batch(en), batch(uk)) == ["deepm_abhorrent-apparition: draft.data.components: латиницею «V»"]
+    uk["draft"]["data"]["components"] = "В"
+    assert problems(batch(en), batch(uk)) == []
+
+
 def test_a_latin_name_is_reported():
     found = one_uk(lambda r: r["draft"].update(name_uk="Abhorrent Apparition"))
     assert "deepm_abhorrent-apparition: draft.name_uk: латиницею «Abhorrent», «Apparition»" in found
@@ -371,8 +446,9 @@ def test_a_homebrew_avoid_hit_is_reported():
 @pytest.mark.parametrize(
     ("russianism", "fixed"),
     [
-        ("заклинання", "закляття"),
-        ("персонаж 5-го уровня", "персонаж 5-го рівня"),
+        ("заклинание", "закляття"),
+        ("персонаж першого уровня", "персонаж першого рівня"),
+        ("ЯЧЕЙКА", "КОМІРКА"),
         ("палаючий гарбуз", "вогняний гарбуз"),
         ("магический гарбуз", "магічний гарбуз"),
         ("если гарбуз", "якщо гарбуз"),
@@ -387,7 +463,67 @@ def test_russianisms_are_reported(russianism, fixed):
 
 def test_a_dnd_sheet_name_is_never_a_forbidden_word():
     # «Бойовий заклинатель» (War Caster) and «Палаюча сфера» (Flaming Sphere) are dnd-sheet's names.
-    assert one_uk(text(f"{TEXT_UK} Риса «Бойовий заклинатель» і закляття *палаюча сфера*.")) == []
+    assert one_uk(text(f"{TEXT_UK} Риса «Бойовий заклинатель» і закляття палаюча сфера.")) == []
+
+
+def test_a_declined_dnd_sheet_name_is_never_a_forbidden_word():
+    declined = "Завдяки рисі бойового заклинателя ви чаруєте палаючу сферу або літаючий диск Тензера з палаючої сфери"
+    assert one_uk(text(f"{TEXT_UK} {declined}.")) == []
+
+
+def test_a_forbidden_word_outside_a_name_is_still_reported():
+    found = one_uk(text(f"{TEXT_UK} Палаючий вогонь лиже палаючу сферу."))
+    assert len(found) == 1
+    assert found[0].startswith("deepm_abhorrent-apparition: draft.text_uk: «Палаючий» — пишіть")
+
+
+@pytest.mark.parametrize("wand", ["Ця палочка", "палочкою", "палочки", "Палочка зими"])
+def test_the_wand_is_palychka_everywhere(wand):
+    found = one_uk(text(f"{TEXT_UK} {wand}."))
+    assert len(found) == 1
+    assert "— пишіть «Паличка»" in found[0]
+
+
+#: Correct Ukrainian that no forbidden pattern may reject (the review's examples and their neighbours).
+CORRECT_UKRAINIAN = (
+    "з’являються",
+    "з’являється",
+    "являють собою",
+    "являє собою",
+    "цілющий",
+    "колючий",
+    "найкращий",
+    "наносять отруту",
+    "наносите олію на клинок",
+    "наносить мазь",
+    "існує",
+    "заклинання",
+    "заклинань",
+    "заклинач",
+    "заговори",
+    "заговору",
+    "паличка",
+    "кістка",
+    "кість хітів",
+    "клітинка",
+    "свитка",
+    "посох",
+    "його",
+    "хода",
+    "футів",
+    "отримуєте",
+    "використовуючи",
+    "починаючи",
+    "зелень",
+    "урон",
+    "завдає урону",
+)
+
+
+@pytest.mark.parametrize("word", CORRECT_UKRAINIAN)
+def test_correct_ukrainian_trips_no_forbidden_pattern(word):
+    assert RULES.forbidden_hits(word) == []
+    assert one_uk(text(f"{TEXT_UK} {word}.")) == []
 
 
 def test_canonical_terms_trip_no_forbidden_pattern():
@@ -395,10 +531,38 @@ def test_canonical_terms_trip_no_forbidden_pattern():
     assert [term for term in terms if RULES.forbidden_hits(term)] == []
 
 
-def test_few_dnd_names_need_the_exemption():
+def test_few_dnd_names_need_the_exemption_and_all_are_multi_word():
     # A pattern that matched many of dnd-sheet's names would be too broad: only a handful may need the exemption.
     assert 0 < len(RULES.exempt_names) < 30
     assert "бойовий заклинатель" in RULES.exempt_names
+    assert all(len(name.split()) > 1 for name in RULES.exempt_names)
+    assert not [name for name in RULES.exempt_names if "палочк" in name]
+
+
+def test_name_overrides_match_the_pinned_names_and_trip_nothing():
+    rows = name_rows()
+    overrides = read_overrides()
+    assert overrides
+    for override in overrides:
+        pinned = json.loads(read(TRANSLATION / override["file"]))
+        pinned_rows = pinned["items"] if isinstance(pinned, dict) else pinned
+        assert {"id": override["id"], "name_uk": override["dnd"]} in [
+            {"id": row["id"], "name_uk": row["name_uk"]} for row in pinned_rows
+        ]
+        assert any(row["name_uk"] == override["uk"] for row in rows[override["file"]])
+        assert RULES.forbidden_hits(override["uk"]) == []
+
+
+def test_a_wand_dnd_sheet_has_is_named_by_the_override():
+    en = item_en()
+    en["source_key"] = "vom_wand-of-winter"
+    en["draft"]["name_uk"] = en["draft"]["name_en"] = "Wand of Winter"
+    uk = item_uk()
+    uk["source_key"] = "vom_wand-of-winter"
+    uk["draft"].update(name_en="Wand of Winter", name_uk="Жезл зими")
+    assert problems(batch(en), batch(uk)) == [
+        "vom_wand-of-winter: draft.name_uk: dnd-sheet називає «Wand of Winter» «Паличка зими» — пишіть так само"
+    ]
 
 
 def test_every_forbidden_pattern_compiles_and_has_a_replacement():
@@ -424,10 +588,41 @@ def test_too_short_translation_is_reported():
 
 
 def test_too_long_translation_is_reported():
-    found = one_uk(text(TEXT_UK + " " + TEXT_UK.replace("6d8", "ще раз").replace("15", "ці").replace("1 ", "")))
+    longer = TEXT_UK.replace("6d8", "ще раз").replace("15", "ці").replace("1 ", "").replace(".", ",")
+    found = one_uk(text(TEXT_UK[:-1] + ", " + longer))
+    assert found == ["deepm_abhorrent-apparition: draft.text_uk: довжина 184% від англійського (норма 60–180%)"]
+
+
+LONG_EN = " ".join(f"Sentence number {n} tells the reader one more rule of this spell in detail." for n in range(10))
+LONG_UK = " ".join(f"Речення номер {n} докладно розповідає читачеві ще одне правило закляття." for n in range(10))
+
+
+def test_three_of_ten_sentences_dropped_are_reported():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = LONG_EN
+    uk["draft"]["text_uk"] = LONG_UK
+    assert problems(batch(en), batch(uk)) == []
+    en["draft"]["text_uk"] = LONG_EN.replace(" 7 ", " seven ").replace(" 8 ", " eight ").replace(" 9 ", " nine ")
+    uk["draft"]["text_uk"] = LONG_UK.split(" Речення номер 7")[0]
+    found = problems(batch(en), batch(uk))
+    reason = "речень менше, ніж в англійському: 10 → 7 (пропущено чи додано речення?)"
+    assert f"deepm_abhorrent-apparition: draft.text_uk: {reason}" in found
+
+
+def test_one_merged_sentence_of_ten_is_fine():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = LONG_EN
+    uk["draft"]["text_uk"] = LONG_UK.replace("закляття. Речення номер 5", "закляття, а речення номер 5", 1)
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_the_length_rule_is_per_paragraph():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + "\n\n" + TEXT
+    uk["draft"]["text_uk"] = TEXT_UK + "\n\n" + "Кожна істота отримує 6d8 урону на 1 хвилину в межах 15 футів."
+    found = problems(batch(en), batch(uk))
     assert len(found) == 1
-    assert "довжина" in found[0]
-    assert "(норма 60–180%)" in found[0]
+    assert found[0].startswith("deepm_abhorrent-apparition: draft.text_uk: абзац 2: довжина ")
 
 
 def test_short_fields_have_no_length_rule():
@@ -471,6 +666,16 @@ def test_command_needs_an_english_file(tmp_path):
     assert stopped.value.code == 2
 
 
+def test_command_checks_every_path_before_reading_any(tmp_path, capsys):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en(), item_en()))
+    first = write(tmp_path / "deepm-001.uk.json", batch(spell_uk()))
+    second = write(tmp_path / "notes.json", batch(spell_uk()))
+    with pytest.raises(SystemExit) as stopped:
+        main([str(first), str(second)])
+    assert stopped.value.code == 2
+    assert "немає запису" not in capsys.readouterr().out
+
+
 # --- pinned dnd-sheet files ---------------------------------------------------
 
 
@@ -486,7 +691,7 @@ def test_source_names_the_commit_and_every_pinned_file():
         for path in TRANSLATION.rglob("*")
         if path.is_file() and path.parent != TRANSLATION / "licenses"
     )
-    ours = {"SOURCE", "avoid-homebrew.yml", "BRIEF.md"}
+    ours = {"SOURCE", "avoid-homebrew.yml", "names-override.yml", "BRIEF.md"}
     assert sorted(files) == [path for path in pinned if path not in ours]
     assert {"translation-rules.md", "glossary.uk.yml", "names/spells.json"} <= set(files)
 
@@ -511,6 +716,17 @@ def test_every_document_taken_has_its_license_file_and_none_left_out_has():
     assert sorted(path.stem for path in LICENSES.glob("*.md")) == sorted([*INCLUDED, "OGL-1.0a"])
     assert not set(NO_NOTICE) & set(INCLUDED)
     assert "END OF LICENSE" in read(LICENSES / "OGL-1.0a.md")
+
+
+def test_ogl_section_15_quotes_every_ogl_documents_notice():
+    ogl = read(LICENSES / "OGL-1.0a.md")
+    section_15 = ogl[ogl.index("15. COPYRIGHT NOTICE") : ogl.index("END OF LICENSE")]
+    ogl_documents = [key for key in INCLUDED if HEADINGS["OGL-1.0a"] in read(LICENSES / f"{key}.md")]
+    assert sorted(ogl_documents) == ["deepm", "open5e", "tdcs", "toh", "vom"]
+    for key in ogl_documents:
+        notice = read(LICENSES / f"{key}.md").split(HEADINGS["OGL-1.0a"] + "\n\n", 1)[1].split("\n", 1)[0]
+        assert notice.strip(), key
+        assert notice in section_15, key
 
 
 def test_every_batch_record_matches_its_documents_license_file():
