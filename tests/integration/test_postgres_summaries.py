@@ -254,3 +254,27 @@ def test_list_paths_query_counts(pg: Postgres) -> None:
 
     # /mine: 1; /library/me and dnd's library state: own + names + saves + saved + names; versions/latest: 1.
     assert counts == [(1, 5, 5, 1), (1, 5, 5, 1)]
+
+
+# --- a species through jsonb ---------------------------------------------------------
+
+
+@pytest.mark.parametrize("subrace_of", [None, "Frostborn"])
+def test_species_saved_to_postgres_and_read_back_publishes(store: PostgresEntryStore, subrace_of: str | None) -> None:
+    """The real reproduction: jsonb gives the draft's `data.ability_increases` back as wisdom, charisma, strength…
+    The records are built in the contract's order anyway, so the entry publishes (and so do entries saved before)."""
+    draft = json.loads((FIXTURES / "species.json").read_text(encoding="utf-8"))
+    draft["data"]["subrace_of"] = draft["mechanics"]["subrace_of"] = subrace_of
+    authoring = AuthoringService(store, JsonFormatContract.load(repo_contract_dir()), SystemClock(), EventBus())
+    entry = authoring.create(ALICE, "species", Draft.from_json(draft))
+    stored = list(store.get(entry.id).draft.data["ability_increases"])
+    assert stored[:2] == ["wisdom", "charisma"]  # what PostgreSQL gives back
+
+    result = authoring.publish(ALICE, entry.id)
+
+    assert (result.n, result.changed, result.problems) == (1, True, [])
+    increases = store.latest(entry.id).compendium["data"]["ability_increases"]
+    assert increases == draft["data"]["ability_increases"]
+    assert [row.state for row in authoring.mine(ALICE)] == ["published"]
+    rev = authoring.edit(ALICE, entry.id, store.get(entry.id).draft, 1)  # saved again as read back
+    assert (rev, authoring.publish(ALICE, entry.id).changed) == (2, False)
