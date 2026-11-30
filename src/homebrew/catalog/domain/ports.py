@@ -9,8 +9,9 @@ from homebrew.catalog.domain.catalog import CatalogEntry, CatalogPage, CatalogQu
 class CatalogStore(Protocol):
     def upsert(self, entry: CatalogEntry) -> None:
         """Replaces the whole row, facets included (a spell that lost a facet key must lose it in the row).
-        Task 3 (Postgres): make it guarded, e.g. `INSERT ... SELECT` from the entries table with `WHERE visibility =
-        'public' AND archived_at IS NULL`, so a concurrent stale upsert can never list a non-public entry."""
+        The Postgres store is guarded by the entries table: it writes only while the entry is public, published at
+        this very version and not archived (else it drops the row), so a stale upsert never lists a non-public entry
+        nor rolls a row back to an older version."""
         ...
 
     def delete(self, entry_id: str) -> None:
@@ -29,7 +30,8 @@ class CatalogStore(Protocol):
     def is_empty(self) -> bool: ...
 
     def search(self, query: CatalogQuery, page_size: int) -> CatalogPage:
-        """Order: `published_at` DESC, then `entry_id` DESC. `kind`, `level`, `rarity` match exactly. `total` counts
+        """Order: `published_at` DESC, then `entry_id` DESC; with `q`, relevance may come first (Postgres: word-form
+        hits, then word similarity). `kind`, `level`, `rarity` match exactly. `total` counts
         every match, `pages` = max(1, ceil(total / page_size)); a page past the last has empty `items` and the real
         `total`. `page` is already validated (1..MAX_PAGE) by the service."""
         ...

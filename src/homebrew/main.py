@@ -81,8 +81,8 @@ class Deps:
     dnd_verifier: DndTokenVerifier | None = None
     #: Draws the PNG cards; `None` is the Pillow renderer.
     card_renderer: CardRenderer | None = None
-    #: The catalog's read model. `None` in production until the Postgres store lands (public-catalog Task 3): the
-    #: catalog is then not wired at all (no subscribers, `app.state.catalog` is None).
+    #: The catalog's read model (production: PostgreSQL with the app's Ukrainian lemmas). `None` leaves the catalog
+    #: unwired: no subscribers, `app.state.catalog` is None (tests that do not need it).
     catalog_store: CatalogStore | None = None
     #: The database pool behind the stores, opened and closed with the app (none in tests).
     pool: ConnectionPool | None = None
@@ -96,6 +96,8 @@ def build_deps(settings: Settings) -> Deps:
     from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir  # noqa: PLC0415
     from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore  # noqa: PLC0415
     from homebrew.cards.infrastructure.postgres_cards import PostgresCardStore  # noqa: PLC0415
+    from homebrew.catalog.infrastructure import lemmas  # noqa: PLC0415
+    from homebrew.catalog.infrastructure.postgres_catalog import PostgresCatalogStore  # noqa: PLC0415
     from homebrew.db.postgres import make_pool, ping  # noqa: PLC0415
     from homebrew.identity.infrastructure.id_oidc import IdClient  # noqa: PLC0415
     from homebrew.identity.infrastructure.postgres_identity import (  # noqa: PLC0415
@@ -106,6 +108,7 @@ def build_deps(settings: Settings) -> Deps:
     from homebrew.publishing.infrastructure.dnd_jwt import DndJwtVerifier  # noqa: PLC0415
 
     pool = make_pool(settings.database_url)
+    lemmas.load()  # the Ukrainian analyzer (~25 MB), once per process, before the first request needs it
     return Deps(
         users=PostgresUserStore(pool.connection),
         sessions=PostgresSessionStore(pool.connection),
@@ -114,6 +117,7 @@ def build_deps(settings: Settings) -> Deps:
         contract=JsonFormatContract.load(settings.contract_dir or repo_contract_dir()),
         library=PostgresLibraryStore(pool.connection),
         cards=PostgresCardStore(pool.connection),
+        catalog_store=PostgresCatalogStore(pool.connection, lemmas.lemmas),
         dnd_verifier=DndJwtVerifier(settings.dnd_jwks_url) if settings.dnd_jwks_url else None,
         pool=pool,
         db_ping=lambda: ping(pool),
@@ -181,8 +185,8 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
 
 
 def _wire_catalog(deps: Deps, authoring: AuthoringService, bus: EventBus) -> CatalogService | None:
-    """The catalog service with its event subscriptions, or `None` while there is no store (production, until the
-    Postgres store lands: TODO public-catalog Task 3, which also builds it in `build_deps`)."""
+    """The catalog service with its event subscriptions (failures of its handlers go to Sentry), or `None` without a
+    store."""
     if deps.catalog_store is None:
         return None
     from homebrew.catalog.infrastructure.authoring_source import AuthoringCatalogSource  # noqa: PLC0415

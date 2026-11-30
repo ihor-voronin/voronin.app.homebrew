@@ -1,4 +1,4 @@
-"""An in-memory `CatalogStore`: tests and the wiring before the Postgres store, and the reference for its semantics
+"""An in-memory `CatalogStore`: tests, and the reference for its semantics
 (see the port's docstrings): order `published_at` DESC then `entry_id` DESC, exact `kind`/`level`/`rarity`, `pages`
 at least 1, a page past the end is empty with the real `total`. Name matching is a plain substring here; the Postgres
 store does the real (lemma) search."""

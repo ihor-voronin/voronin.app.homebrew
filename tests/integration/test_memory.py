@@ -4,8 +4,10 @@ published (each version ~0.5 MB: the text is both `text_uk` and `text_en`), writ
 (a stored draft hash under another build key; on an image from before N1, no hash at all), so the first `/mine`
 recomputes every hash, as it does after any release that changes the build.
 
-The image runs with `--memory 128m --memory-swap 128m` (no swap to hide in) and is called from outside the
-container: `/api/v1/mine` (cold, then warm), `/api/v1/library/me`, dnd-sheet's `/api/v1/library` (the whole ~100 MB
+The image runs with `--memory 128m --memory-swap 128m` (no swap to hide in), with the Ukrainian analyzer of the
+catalog loaded at startup (pymorphy3, ~25 MB), and is called from outside the container: every entry made public
+through `PUT /api/v1/entries/{id}/sharing` (the app writes 200 catalog rows, lemmatizing each name), `/api/v1/mine`
+(cold, then warm), `/api/v1/library/me`, dnd-sheet's `/api/v1/library` (the whole ~100 MB
 body, then 304, then three bodies at once) and `/api/v1/versions/latest` for every id. The container must not be
 OOM-killed; the cgroup's memory is sampled during each call and logged (`-o log_cli=true --log-cli-level=INFO`, or
 written to the file `HOMEBREW_MEMORY_REPORT` names). `HOMEBREW_MEMORY_IMAGE` runs the same load against another
@@ -39,6 +41,10 @@ from homebrew.authoring.domain.build import build_compendium, build_mechanics, n
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import content_hash
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
+from homebrew.catalog.application.service import PAGE_SIZE
+from homebrew.catalog.domain.catalog import CatalogQuery
+from homebrew.catalog.infrastructure.lemmas import lemmas
+from homebrew.catalog.infrastructure.postgres_catalog import PostgresCatalogStore
 from homebrew.shared.ids import new_entry_id
 
 pytestmark = pytest.mark.integration
@@ -47,7 +53,7 @@ logger = logging.getLogger(__name__)
 IMAGE = os.environ.get("HOMEBREW_MEMORY_IMAGE", "homebrew:local")
 ENTRIES = int(os.environ.get("HOMEBREW_MEMORY_ENTRIES", "200"))
 #: Which calls to make (to measure one path alone against an image where an earlier one is fatal).
-CALLS = os.environ.get("HOMEBREW_MEMORY_CALLS", "mine,library_me,dnd_library,latest").split(",")
+CALLS = os.environ.get("HOMEBREW_MEMORY_CALLS", "catalog,mine,library_me,dnd_library,latest").split(",")
 SPELL = Path(__file__).resolve().parents[1] / "authoring" / "fixtures" / "spell.json"
 SUB = "sub-memory"
 MIB = 1024 * 1024
@@ -120,8 +126,13 @@ def mib(value: int | None) -> float | None:
     return None if value is None else round(value / MIB, 1)
 
 
-def get(url: str, headers: dict[str, str]) -> tuple[int, dict[str, str], bytes]:
-    request = urllib.request.Request(url, headers=headers)
+def get(
+    url: str, headers: dict[str, str], *, method: str = "GET", body: dict | None = None
+) -> tuple[int, dict[str, str], bytes]:
+    data = None if body is None else json.dumps(body).encode()
+    if data is not None:
+        headers = {**headers, "Content-Type": "application/json"}
+    request = urllib.request.Request(url, headers=headers, method=method, data=data)
     try:
         with urllib.request.urlopen(request, timeout=300) as response:
             chunks = []
@@ -229,6 +240,24 @@ ThreadingHTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
 JWKS_URL = "http://dndsheet-app:8000/.well-known/jwks.json"
 #: Run inside the app container: can it fetch the JWKS (exit 0) or not.
 JWKS_PROBE = f"import urllib.request; urllib.request.urlopen({JWKS_URL!r}, timeout=2).read()"
+
+
+def make_public(app: App, cookie: dict[str, str]) -> str:
+    """Every entry public: each `SharingChanged` makes the app lemmatize the name and write the catalog row."""
+    for entry_id in app.ids:
+        status, _, body = get(
+            f"{app.url}/api/v1/entries/{entry_id}/sharing",
+            cookie,
+            method="PUT",
+            body={"visibility": "public", "show_author": True},
+        )
+        assert status == 200, body[:500]
+    # The rows the app wrote, searched as the app does (the HTTP route belongs to the catalog API's task).
+    store = PostgresCatalogStore(lambda: psycopg.connect(app.owner_url), lemmas)
+    assert store.ids() == set(app.ids)
+    page = store.search(CatalogQuery(q="ланцюгом"), PAGE_SIZE)  # the fixture's «Іскристий ланцюг», a word form
+    assert page.total == len(app.ids) and len(page.items) == min(PAGE_SIZE, len(app.ids)), page.total
+    return f"{len(app.ids)} rows; search «ланцюгом»: {page.total} hits"
 
 
 @pytest.fixture(scope="module")
@@ -364,6 +393,7 @@ def test_list_paths_fit_in_128_mib(app: App) -> None:
 
     idle, idle_peak = mib(cgroup(app.name, "memory.current")), mib(cgroup(app.name, "memory.peak"))
     calls = [
+        ("catalog", "catalog: every entry made public (rows written by the app)", lambda: make_public(app, cookie)),
         ("mine", "/api/v1/mine (cold: every stored hash is another build's, all recomputed)", mine),
         ("mine", "/api/v1/mine (warm)", mine),
         ("library_me", "/api/v1/library/me", library_me),

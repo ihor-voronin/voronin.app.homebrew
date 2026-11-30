@@ -1,0 +1,372 @@
+"""`PostgresCatalogStore` against a real PostgreSQL 18 (`pytest -m integration`): migration 0004 as the owner role
+(pg_trgm included), the store as the app role, Ukrainian word forms through the app's lemmas, typos through
+trigrams, apostrophes and case, SQL wildcards in the query, filters, order, and two queries per search."""
+
+from __future__ import annotations
+
+import json
+import shutil
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import psycopg
+import pytest
+from conftest import Postgres
+
+from homebrew.authoring.application.service import AuthoringService
+from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
+from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore
+from homebrew.catalog.application.service import PAGE_SIZE, CatalogService, subscribe
+from homebrew.catalog.domain.catalog import CatalogEntry, CatalogQuery
+from homebrew.catalog.infrastructure.authoring_source import AuthoringCatalogSource
+from homebrew.catalog.infrastructure.lemmas import lemmas
+from homebrew.catalog.infrastructure.postgres_catalog import PostgresCatalogStore, search_sql
+from homebrew.db import migrate as migrations
+from homebrew.shared.clock import SystemClock
+from homebrew.shared.events import EventBus
+
+pytestmark = pytest.mark.integration
+
+ALICE, BOB = "sub-alice", "sub-bob"
+SPARK, PRISONER, CLOAK = "hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-cccccccccc"
+DAY = datetime(2026, 11, 1, tzinfo=UTC)
+SPELL = Path(__file__).resolve().parents[1] / "authoring" / "fixtures" / "spell.json"
+
+
+def row(entry_id: str, name_uk: str, category: str = "spell", *, day: int = 1, **facets: str | int) -> CatalogEntry:
+    return CatalogEntry(
+        entry_id=entry_id,
+        category=category,
+        name_uk=name_uk,
+        name_en=None,
+        facets=dict(facets),
+        author_sub=ALICE,
+        show_author=True,
+        latest_version=1,
+        published_at=DAY + timedelta(days=day),
+    )
+
+
+ROWS = [
+    row(SPARK, "Вогняна іскра", day=1, level=1, school="evocation"),
+    row(PRISONER, "Крижаний вʼязень", day=2, level=3, school="abjuration"),
+    row(CLOAK, "Плащ тіней", "item", day=3, rarity="rare", type="wondrous"),
+]
+
+
+class Counting:
+    """`psycopg.connect(app_url)` that records every statement run on the connections it hands out."""
+
+    def __init__(self, url: str) -> None:
+        self.url = url
+        self.statements: list[str] = []
+
+    @contextmanager
+    def __call__(self) -> Iterator[psycopg.Connection]:
+        with psycopg.connect(self.url) as connection:
+            execute = connection.execute
+
+            def recorded(query, params=None, **kwargs):
+                self.statements.append(str(query))
+                return execute(query, params, **kwargs)
+
+            connection.execute = recorded  # type: ignore[method-assign]
+            yield connection
+
+
+def public_entry(entries: PostgresEntryStore, entry_id: str, category: str = "spell", n: int = 1) -> None:
+    """An entry the guarded upsert accepts: published (`latest_version = n`) and public."""
+    draft = Draft.from_json(json.loads(SPELL.read_text(encoding="utf-8")))
+    entries.create(HomebrewEntry(id=entry_id, author_sub=ALICE, category=category, draft=draft, created_at=DAY))
+    for k in range(1, n + 1):
+        entries.add_version(EntryVersion(entry_id, k, {"name_uk": "Назва"}, None, f"h{k}", DAY))
+    entries.set_sharing(entry_id, Visibility.PUBLIC, True)
+
+
+def migrated(pg: Postgres) -> None:
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        migrations.migrate(connection)
+        for sub in (ALICE, BOB):
+            connection.execute("INSERT INTO users (sub, name) VALUES (%s, %s)", (sub, sub))
+
+
+@pytest.fixture
+def entries(pg: Postgres) -> PostgresEntryStore:
+    migrated(pg)
+    return PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+
+
+@pytest.fixture
+def store(pg: Postgres, entries: PostgresEntryStore) -> PostgresCatalogStore:
+    catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    for entry in ROWS:
+        public_entry(entries, entry.entry_id, entry.category)
+        catalog.upsert(entry)
+    return catalog
+
+
+def names(store: PostgresCatalogStore, **query) -> list[str]:
+    return [item.name_uk for item in store.search(CatalogQuery(**query), PAGE_SIZE).items]
+
+
+# --- migration 0004 -------------------------------------------------------------------
+
+
+def test_0004_as_the_owner_creates_pg_trgm_and_the_table(pg: Postgres) -> None:
+    migrated(pg)
+    with psycopg.connect(pg.owner_url) as connection:
+        assert connection.execute("SELECT 1 FROM pg_extension WHERE extname = 'pg_trgm'").fetchone()
+        indexes = dict(
+            connection.execute("SELECT indexname, indexdef FROM pg_indexes WHERE tablename = 'catalog_entries'")
+        )
+    assert any("gin (search_lemmas)" in d for d in indexes.values()), indexes
+    assert any("gin (search_text gin_trgm_ops)" in d for d in indexes.values()), indexes
+    assert any("(category, published_at DESC" in d for d in indexes.values()), indexes
+
+
+def test_0004_on_a_live_0003_database(pg: Postgres, tmp_path: Path) -> None:
+    """The release migrates a database that already has entries (0001..0003 applied, a public entry in it)."""
+    for file in sorted(migrations.default_directory().glob("000[123]_*.sql")):
+        shutil.copy(file, tmp_path / file.name)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        assert migrations.migrate(connection, tmp_path) == [
+            "0001_initial",
+            "0002_entries_draft_hash",
+            "0003_visibility_public",
+        ]
+        connection.execute("INSERT INTO users (sub, name) VALUES (%s, %s)", (ALICE, ALICE))
+    public_entry(PostgresEntryStore(lambda: psycopg.connect(pg.app_url)), SPARK)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        assert migrations.pending(connection) == ["0004_catalog"]
+        assert migrations.migrate(connection) == ["0004_catalog"]
+        assert migrations.pending(connection) == []
+
+
+# --- the store as the app role ---------------------------------------------------------------
+
+
+def test_app_role_writes_reads_and_deletes(store: PostgresCatalogStore) -> None:
+    assert store.ids() == {SPARK, PRISONER, CLOAK}
+    assert not store.is_empty()
+
+    store.delete(PRISONER)
+    store.delete(PRISONER)  # idempotent
+
+    assert store.ids() == {SPARK, CLOAK}
+    for entry_id in (SPARK, CLOAK):
+        store.delete(entry_id)
+    assert store.is_empty()
+
+
+def test_upsert_replaces_the_whole_row(store: PostgresCatalogStore) -> None:
+    store.upsert(replace(ROWS[0], name_uk="Іскра без школи", facets={"level": 2}))
+
+    [item] = store.search(CatalogQuery(q="без школи"), PAGE_SIZE).items
+
+    assert (item.name_uk, item.facets) == ("Іскра без школи", {"level": 2})
+    assert names(store, q="вогняна") == []  # the old name is gone from the search columns too
+
+
+def test_upsert_is_guarded_by_the_entries_table(pg: Postgres, store: PostgresCatalogStore) -> None:
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+
+    entries.set_sharing(PRISONER, Visibility.LINK, True)  # a stale upsert after the entry stopped being public
+    store.upsert(ROWS[1])
+    assert PRISONER not in store.ids()  # not written, and an existing row is dropped
+
+    entries.set_sharing(PRISONER, Visibility.PUBLIC, True)
+    entries.archive(PRISONER, DAY)
+    store.upsert(ROWS[1])
+    assert PRISONER not in store.ids()
+
+    store.upsert(row("hb-dddddddddd", "Невідомий запис"))  # no such entry
+    assert "hb-dddddddddd" not in store.ids()
+
+
+def test_upsert_never_goes_back_to_an_older_version(pg: Postgres, store: PostgresCatalogStore) -> None:
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    entries.add_version(EntryVersion(SPARK, 2, {"name_uk": "Назва"}, None, "h2", DAY))
+    store.upsert(replace(ROWS[0], name_uk="Вогняна іскра II", latest_version=2))
+
+    store.upsert(ROWS[0])  # a stale read of version 1
+
+    [item] = store.search(CatalogQuery(q="іскра"), PAGE_SIZE).items
+    assert (item.name_uk, item.latest_version) == ("Вогняна іскра II", 2)
+
+
+def test_reassign_moves_rows_to_the_merged_account(store: PostgresCatalogStore) -> None:
+    store.reassign(ALICE, BOB)
+
+    page = store.search(CatalogQuery(), PAGE_SIZE)
+
+    assert {item.author_sub for item in page.items} == {BOB}
+    assert all(item.show_author for item in page.items)
+
+
+def test_sitemap_newest_first(store: PostgresCatalogStore) -> None:
+    assert store.sitemap(0, 10) == [(CLOAK, ROWS[2].published_at), (PRISONER, ROWS[1].published_at),
+                                     (SPARK, ROWS[0].published_at)]  # fmt: skip
+    assert store.sitemap(1, 1) == [(PRISONER, ROWS[1].published_at)]
+
+
+# --- search ----------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("q", ["іскри", "іскрою", "вогняною", "Вогняною іскрою", "іскра"])
+def test_word_forms_find_the_entry_first(store: PostgresCatalogStore, q: str) -> None:
+    assert names(store, q=q)[0] == "Вогняна іскра"
+
+
+@pytest.mark.parametrize(
+    ("q", "found"),
+    [
+        ("іскрою", {SPARK}),
+        ("вогняною іскрою", {SPARK}),
+        ("крижаного в'язня", {PRISONER}),
+        ("В’ЯЗНЯМИ", {PRISONER}),
+        ("тінню", {CLOAK}),
+        ("плащем ті", {CLOAK}),
+        ("іскрою тінню", set()),  # every word must match
+    ],
+)
+def test_the_lemma_match_alone(pg: Postgres, store: PostgresCatalogStore, q: str, found: set[str]) -> None:
+    """Word forms match by lemmas, not only by trigram luck: the tsvector condition on its own."""
+    _, params = search_sql(CatalogQuery(q=q), PAGE_SIZE, lemmas)
+    with psycopg.connect(pg.app_url) as connection:
+        rows = connection.execute(
+            "SELECT entry_id FROM catalog_entries WHERE search_lemmas @@ to_tsquery('simple', %s)",
+            (params["tsquery"],),
+        ).fetchall()
+    assert {r[0] for r in rows} == found, params["tsquery"]
+
+
+@pytest.mark.parametrize("q", ["іскар", "вогнянна", "вгняна"])
+def test_typos_still_find_the_entry(store: PostgresCatalogStore, q: str) -> None:
+    assert "Вогняна іскра" in names(store, q=q)
+
+
+@pytest.mark.parametrize("q", ["в'язень", "В’ЯЗЕНЬ", "вʼязень", "вʼязнями", "крижаного в'язня"])
+def test_apostrophes_and_case(store: PostgresCatalogStore, q: str) -> None:
+    assert names(store, q=q)[0] == "Крижаний вʼязень"
+
+
+@pytest.mark.parametrize("q", ["%", "_", "\\", "%%", "_%_", "''", "&", "!", ":*", "|", "("])
+def test_wildcards_and_query_syntax_match_nothing(store: PostgresCatalogStore, q: str) -> None:
+    page = store.search(CatalogQuery(q=q), PAGE_SIZE)
+    assert (page.items, page.total, page.pages) == ([], 0, 1)
+
+
+def test_a_lone_apostrophe_is_a_literal_substring(store: PostgresCatalogStore) -> None:
+    assert names(store, q="ʼ") == names(store, q="'") == ["Крижаний вʼязень"]
+
+
+def test_a_name_with_a_wildcard_is_found_literally(pg: Postgres, store: PostgresCatalogStore) -> None:
+    public_entry(PostgresEntryStore(lambda: psycopg.connect(pg.app_url)), "hb-dddddddddd")
+    store.upsert(row("hb-dddddddddd", "Знижка 100% на_зілля", day=4))
+
+    assert names(store, q="100%") == ["Знижка 100% на_зілля"]
+    assert names(store, q="на_з") == ["Знижка 100% на_зілля"]
+
+
+def test_prefix_of_the_last_word_while_typing(store: PostgresCatalogStore) -> None:
+    assert names(store, q="плащ ті")[0] == "Плащ тіней"
+    assert names(store, q="крижан")[0] == "Крижаний вʼязень"
+
+
+def test_blank_query_is_no_query(store: PostgresCatalogStore) -> None:
+    assert names(store, q="   ") == ["Плащ тіней", "Крижаний вʼязень", "Вогняна іскра"]
+
+
+def test_filters(store: PostgresCatalogStore) -> None:
+    assert names(store, kind="spell", level=3) == ["Крижаний вʼязень"]
+    assert names(store, kind="spell", level=1) == ["Вогняна іскра"]
+    assert names(store, kind="item", rarity="rare") == ["Плащ тіней"]
+    assert names(store, kind="item", rarity="common") == []
+    assert names(store, kind="spell") == ["Крижаний вʼязень", "Вогняна іскра"]
+    assert names(store, kind="spell", q="іскри") == ["Вогняна іскра"]
+    assert names(store, kind="item", q="іскри") == []
+
+
+def test_no_query_newest_first_with_total_and_pages(pg: Postgres, store: PostgresCatalogStore) -> None:
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    extra = [row(f"hb-{chr(ord('d') + n) * 10}", f"Запис {n}", day=10 + n) for n in range(4)]
+    for entry in extra:
+        public_entry(entries, entry.entry_id)
+        store.upsert(entry)
+
+    first = store.search(CatalogQuery(page=1), 3)
+    second = store.search(CatalogQuery(page=3), 3)
+    past = store.search(CatalogQuery(page=4), 3)
+
+    assert [i.name_uk for i in first.items] == ["Запис 3", "Запис 2", "Запис 1"]
+    assert (first.total, first.pages, first.page) == (7, 3, 1)
+    assert [i.name_uk for i in second.items] == ["Вогняна іскра"]
+    assert (past.items, past.total, past.pages, past.page) == ([], 7, 3, 4)
+
+
+def test_same_day_ties_break_by_id_descending(pg: Postgres, store: PostgresCatalogStore) -> None:
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    for entry_id in ("hb-dddddddddd", "hb-eeeeeeeeee"):
+        public_entry(entries, entry_id)
+        store.upsert(row(entry_id, "Близнюк", day=9))
+
+    assert [i.entry_id for i in store.search(CatalogQuery(q="близнюк"), PAGE_SIZE).items] == [
+        "hb-eeeeeeeeee",
+        "hb-dddddddddd",
+    ]
+
+
+def test_two_queries_per_search_under_a_statement_timeout(pg: Postgres, store: PostgresCatalogStore) -> None:
+    counting = Counting(pg.app_url)
+    catalog = PostgresCatalogStore(counting, lemmas)
+
+    for query in (CatalogQuery(), CatalogQuery(q="іскри", kind="spell", level=1), CatalogQuery(q="%", page=2)):
+        counting.statements.clear()
+        catalog.search(query, PAGE_SIZE)
+        assert counting.statements[0].startswith("SET LOCAL statement_timeout = '2s';"), counting.statements
+        assert len(counting.statements) == 3, counting.statements  # the timeout, the page, the capped count
+
+
+def test_text_search_uses_the_gin_indexes(pg: Postgres, store: PostgresCatalogStore) -> None:
+    sql, params = search_sql(CatalogQuery(q="іскрою"), PAGE_SIZE, lemmas)
+    with psycopg.connect(pg.app_url) as connection:
+        connection.execute("SET LOCAL enable_seqscan = off")  # 3 rows: force the plan a big table would get
+        plan = "\n".join(r[0] for r in connection.execute("EXPLAIN " + sql, params).fetchall())
+
+    assert "catalog_entries_lemmas_idx" in plan, plan
+    assert "catalog_entries_text_trgm_idx" in plan, plan
+
+
+# --- through the real events ----------------------------------------------------------------
+
+
+def test_published_public_entry_reaches_the_search_through_events(pg: Postgres) -> None:
+    migrated(pg)
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    catalog_store = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    bus = EventBus()
+    authoring = AuthoringService(entries, JsonFormatContract.load(repo_contract_dir()), SystemClock(), bus)
+    subscribe(bus, CatalogService(catalog_store, AuthoringCatalogSource(authoring)))
+    draft = Draft.from_json(json.loads(SPELL.read_text(encoding="utf-8")))
+
+    created = authoring.create(ALICE, "spell", replace(draft, name_uk="Вогняна іскра", name_en="Fire Spark"))
+    authoring.publish(ALICE, created.id)
+    assert catalog_store.is_empty()  # link by default
+
+    authoring.set_sharing(ALICE, created.id, Visibility.PUBLIC, True)
+    [item] = catalog_store.search(CatalogQuery(q="іскрою"), PAGE_SIZE).items
+    assert (item.entry_id, item.name_uk, item.name_en, item.latest_version) == (
+        created.id,
+        "Вогняна іскра",
+        "Fire Spark",
+        1,
+    )
+    assert catalog_store.search(CatalogQuery(q="sparks"), PAGE_SIZE).total == 1  # English, via trigrams
+
+    authoring.set_sharing(ALICE, created.id, Visibility.PRIVATE, True)
+    assert catalog_store.is_empty()

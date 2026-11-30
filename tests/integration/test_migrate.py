@@ -17,13 +17,14 @@ from homebrew.db.postgres import PING_TIMEOUT_S, make_pool, ping
 
 pytestmark = pytest.mark.integration
 
-TABLES = ["entries", "entry_versions", "library_saves", "sessions", "users"]
+ALL = ["0001_initial", "0002_entries_draft_hash", "0003_visibility_public", "0004_catalog"]
+TABLES = ["catalog_entries", "entries", "entry_versions", "library_saves", "sessions", "users"]
 
 
 def test_migrate_applies_then_noop(pg: Postgres) -> None:
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
-        assert migrations.pending(connection) == ["0001_initial", "0002_entries_draft_hash", "0003_visibility_public"]
-        assert migrations.migrate(connection) == ["0001_initial", "0002_entries_draft_hash", "0003_visibility_public"]
+        assert migrations.pending(connection) == ALL
+        assert migrations.migrate(connection) == ALL
         assert migrations.migrate(connection) == []
         assert migrations.pending(connection) == []
         found = connection.execute(
