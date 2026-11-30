@@ -264,7 +264,13 @@ def test_create_imported_is_one_transaction(store: PostgresEntryStore) -> None:
 
 @pytest.mark.parametrize(
     ("column", "value"),
-    [("license", "MIT"), ("url", "javascript:alert(1)"), ("source_key", ""), ("game_system", "")],
+    [
+        ("license", "MIT"),
+        ("url", "javascript:alert(1)"),
+        ("url", "https://example.com/a b"),
+        ("source_key", ""),
+        ("game_system", ""),
+    ],
 )
 def test_entry_sources_checks(store: PostgresEntryStore, pg: Postgres, column: str, value: str) -> None:
     store.create(imported_entry())
@@ -316,3 +322,28 @@ def test_import_entry_on_postgres(store: PostgresEntryStore) -> None:
     fork = service.fork(ALICE, entry_id)
 
     assert (store.get(fork.id).author_sub, store.get(fork.id).visibility) == (ALICE, Visibility.PRIVATE)
+
+
+def test_origin_source_walks_forks_on_postgres(store: PostgresEntryStore) -> None:
+    store.create_imported(imported_entry(), None, SOURCE, IMPORTED_AT)
+    store.create(new_entry("hb-bbbbbbbbbb", forked_from="hb-aaaaaaaaaa"))
+    store.create(new_entry("hb-cccccccccc", forked_from="hb-bbbbbbbbbb"))
+    store.create(new_entry("hb-dddddddddd"))
+
+    assert store.origin_source("hb-aaaaaaaaaa", 20) is None  # the open material itself: that is `source`
+    assert store.origin_source("hb-bbbbbbbbbb", 20) == SOURCE
+    assert store.origin_source("hb-cccccccccc", 20) == SOURCE
+    assert store.origin_source("hb-cccccccccc", 1) is None  # out of reach
+    assert store.origin_source("hb-dddddddddd", 20) is None
+    assert store.origin_source("hb-zzzzzzzzzz", 20) is None
+
+
+def test_origin_source_stops_at_a_cycle_on_postgres(store: PostgresEntryStore, pg: Postgres) -> None:
+    store.create_imported(imported_entry(), None, SOURCE, IMPORTED_AT)
+    store.create(new_entry("hb-bbbbbbbbbb", forked_from="hb-cccccccccc"))
+    store.create(new_entry("hb-cccccccccc", forked_from="hb-bbbbbbbbbb"))
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:  # a cycle through the open material too
+        connection.execute("UPDATE entries SET forked_from = 'hb-aaaaaaaaaa' WHERE id = 'hb-aaaaaaaaaa'")
+
+    assert store.origin_source("hb-bbbbbbbbbb", 20) is None
+    assert store.origin_source("hb-aaaaaaaaaa", 20) is None  # never its own ancestor

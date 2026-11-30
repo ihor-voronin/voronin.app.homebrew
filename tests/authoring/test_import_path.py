@@ -14,6 +14,7 @@ from identity.identity_fakes import fake_deps, make_settings
 
 from homebrew.authoring.application.service import (
     MAX_ENTRIES_CREATED_PER_DAY,
+    MAX_FORK_HOPS,
     MAX_PUBLISHES_PER_DAY,
     AuthoringService,
     ImportResult,
@@ -157,6 +158,16 @@ def test_import_changed_provenance_only_updates_the_source(service, bus):
     assert result == ImportResult("updated", first.entry_id, 1)
     assert service.source_of(first.entry_id) == moved
     assert len(bus.of(VersionPublished)) == 1
+
+
+def test_imported_at_follows_every_change(service, store):
+    first = service.import_entry(SOURCE, "spell", spell(), now=at(2026, 11, 30))
+
+    service.import_entry(SOURCE, "spell", spell(), now=at(2026, 12, 1))  # unchanged: nothing written
+    assert store.sources[first.entry_id][1] == at(2026, 11, 30)
+
+    service.import_entry(SOURCE, "spell", spell(name_uk="Огидна поява"), now=at(2026, 12, 2))  # a new version only
+    assert store.sources[first.entry_id] == (SOURCE, at(2026, 12, 2))
 
 
 def test_import_restores_public_sharing(service, store, bus):
@@ -311,6 +322,51 @@ def test_fork_of_an_imported_entry_is_the_users_private_copy(service, store, bus
     assert service.edit(BOB, fork.id, spell(name_uk="Моя"), 1) == 2
 
 
+def test_forks_keep_the_credit_of_the_open_material(service, store):
+    entry_id = service.import_entry(SOURCE, "spell", spell()).entry_id
+    fork = service.fork(BOB, entry_id)
+    fork_of_fork = service.fork(BOB, fork.id)
+    plain = service.create(BOB, "spell", spell())
+
+    assert (service.source_of(entry_id), service.based_on(entry_id)) == (SOURCE, None)
+    assert (service.source_of(fork.id), service.based_on(fork.id)) == (None, SOURCE)
+    assert (service.source_of(fork_of_fork.id), service.based_on(fork_of_fork.id)) == (None, SOURCE)
+    assert service.based_on(plain.id) is None
+    assert service.based_on("hb-zzzzzzzzzz") is None
+    assert service.based_on("not-an-id") is None
+
+
+def test_based_on_is_the_nearest_open_material(service, store):
+    """An open material forked from another one (not something the import does, but the walk must stop at the
+    first) credits its own source; its fork credits that one."""
+    first = service.import_entry(SOURCE, "spell", spell()).entry_id
+    other = replace(SOURCE, source_key="spells/other/x", document_title="Інша книга")
+    second = service.import_entry(other, "spell", spell(name_uk="Інше")).entry_id
+    store.entries[second].forked_from = first
+
+    fork = service.fork(BOB, second)
+
+    assert service.based_on(second) == SOURCE
+    assert service.based_on(fork.id) == other
+
+
+def test_based_on_stops_at_a_cycle_and_at_the_hop_limit(store, service):
+    for entry_id, parent in (("hb-aaaaaaaaaa", "hb-bbbbbbbbbb"), ("hb-bbbbbbbbbb", "hb-aaaaaaaaaa")):
+        store.create(HomebrewEntry(id=entry_id, author_sub=BOB, category="spell", draft=spell(), forked_from=parent))
+    assert service.based_on("hb-aaaaaaaaaa") is None  # a cycle never made by the app: no loop, no credit
+
+    imported = service.import_entry(SOURCE, "spell", spell()).entry_id
+    parent = imported
+    chain = []
+    for i in range(MAX_FORK_HOPS + 1):
+        entry_id = f"hb-chain{'abcdefghijklmnopqrstuvwxyz'[i]}aaaa"
+        store.create(HomebrewEntry(id=entry_id, author_sub=BOB, category="spell", draft=spell(), forked_from=parent))
+        chain.append(entry_id)
+        parent = entry_id
+    assert service.based_on(chain[MAX_FORK_HOPS - 1]) == SOURCE  # exactly MAX_FORK_HOPS steps away
+    assert service.based_on(chain[MAX_FORK_HOPS]) is None  # one step too far
+
+
 def test_fork_of_an_archived_imported_entry_is_refused(service, store):
     entry_id = service.import_entry(SOURCE, "spell", spell()).entry_id
     store.archive(entry_id, at(2026, 12, 1))
@@ -423,6 +479,7 @@ def test_api_entry_has_the_source_of_an_imported_entry(w: World) -> None:
         "latest_version": 1,
         "versions": [1],
         "source": API_SOURCE,
+        "based_on": None,  # it is the open material itself
     }
 
 
@@ -433,13 +490,43 @@ def test_api_entry_source_is_null_for_user_entries(w: World) -> None:
     body = w.bob.get(f"/api/v1/entries/{entry_id}").json()
 
     assert body["source"] is None
+    assert body["based_on"] is None
     assert body["author"] == {"name": "Богдан", "picture": None}
 
 
-def test_imported_entry_card_names_open_materials(w: World) -> None:
+def test_imported_entry_card_names_open_materials_and_credits_the_source(w: World) -> None:
     entry_id = w.imported()
 
     response = w.anon.get(f"/api/v1/entries/{entry_id}/versions/1/card.png")
 
     assert response.status_code == 200
-    assert [card.author for card in w.renderer.drawn] == [OPEN_MATERIALS_NAME]
+    assert [(card.author, card.credit) for card in w.renderer.drawn] == [
+        (OPEN_MATERIALS_NAME, "Джерело: Deep Magic for 5th Edition, Kobold Press · OGL-1.0a")
+    ]
+
+
+def test_a_published_fork_credits_what_it_is_based_on(w: World) -> None:
+    entry_id = w.imported()
+    fork_id = w.bob.post(f"/api/v1/entries/{entry_id}/fork").json()["id"]
+    sharing = {"visibility": "public", "show_author": True}
+    assert w.bob.put(f"/api/v1/entries/{fork_id}/sharing", json=sharing).status_code == 200
+    assert w.bob.post(f"/api/v1/entries/{fork_id}/publish").json()["n"] == 1
+
+    body = w.anon.get(f"/api/v1/entries/{fork_id}").json()
+    w.anon.get(f"/api/v1/entries/{fork_id}/versions/1/card.png")
+
+    assert (body["source"], body["based_on"]) == (None, API_SOURCE)
+    assert body["author"] == {"name": "Богдан", "picture": None}
+    fork_cards = [card for card in w.renderer.drawn if card.entry_id == fork_id]
+    assert {(card.author, card.credit) for card in fork_cards} == {
+        ("Богдан", "На основі: Deep Magic for 5th Edition, Kobold Press · OGL-1.0a")
+    }
+
+
+def test_a_user_entry_card_has_no_credit(w: World) -> None:
+    entry_id = w.bob.post("/api/v1/entries", json={"category": "spell", "draft": spell().to_json()}).json()["id"]
+    w.bob.post(f"/api/v1/entries/{entry_id}/publish")
+
+    w.bob.get(f"/api/v1/entries/{entry_id}/versions/1/card.png")
+
+    assert [card.credit for card in w.renderer.drawn] == [None]

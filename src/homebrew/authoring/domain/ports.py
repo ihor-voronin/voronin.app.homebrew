@@ -39,6 +39,12 @@ class EntryStore(Protocol):
         """Replaces the provenance of an imported entry (its `source_key` stays the same)."""
         ...
 
+    def origin_source(self, entry_id: str, max_hops: int) -> EntrySource | None:
+        """The provenance of the nearest imported ancestor of the entry, following `forked_from` (the entry itself
+        not included) at most `max_hops` steps, in one query; `None` when there is none in reach. A cycle in
+        `forked_from` (never made by the app) ends the walk instead of looping."""
+        ...
+
     def get(self, entry_id: str) -> HomebrewEntry | None: ...
 
     def save_draft(self, entry_id: str, draft: Draft, expected_rev: int, draft_hash: DraftHash | None = None) -> int:

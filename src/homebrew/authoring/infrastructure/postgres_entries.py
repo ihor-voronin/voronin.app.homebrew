@@ -98,6 +98,11 @@ class PostgresEntryStore:
                 (str(entry_id), *_source_values(source), imported_at),
             )
 
+    def origin_source(self, entry_id: str, max_hops: int) -> EntrySource | None:
+        with self._connection() as conn:
+            row = conn.execute(ORIGIN_SOURCE, {"id": str(entry_id), "max_hops": max_hops}).fetchone()
+        return EntrySource(*row) if row else None
+
     def get(self, entry_id: str) -> HomebrewEntry | None:
         with self._connection() as conn:
             row = conn.execute(f"SELECT {ENTRY_COLUMNS} FROM entries WHERE id = %s", (str(entry_id),)).fetchone()
@@ -235,6 +240,21 @@ class PostgresEntryStore:
             conn.execute(
                 "UPDATE entries SET author_sub = %s, updated_at = now() WHERE author_sub = %s", (to_sub, from_sub)
             )
+
+
+#: The nearest imported ancestor's provenance: walk `forked_from` from the entry's parent, at most `max_hops` steps,
+#: never revisiting an entry (`path`), and take the closest one that has an `entry_sources` row.
+ORIGIN_SOURCE = (
+    "WITH RECURSIVE chain (id, hops, path) AS ("
+    " SELECT e.forked_from, 1, ARRAY[e.id] FROM entries e WHERE e.id = %(id)s AND e.forked_from IS NOT NULL"
+    " UNION ALL"
+    " SELECT e.forked_from, c.hops + 1, c.path || e.id FROM chain c JOIN entries e ON e.id = c.id"
+    " WHERE e.forked_from IS NOT NULL AND c.hops < %(max_hops)s AND NOT e.id = ANY(c.path)"
+    ") "
+    f"SELECT {', '.join(f's.{column}' for column in SOURCE_COLUMNS.split(', '))} "
+    "FROM chain c JOIN entry_sources s ON s.entry_id = c.id "
+    "WHERE NOT c.id = ANY(c.path) ORDER BY c.hops LIMIT 1"
+)
 
 
 def _insert_entry(conn: psycopg.Connection, entry: HomebrewEntry, draft_hash: DraftHash | None) -> None:

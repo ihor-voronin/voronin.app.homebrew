@@ -61,7 +61,18 @@ class CardService:
             data=record.get("data") or {},
             mechanics=version.mechanics,
             author=self._author(entry),
+            credit=self._credit(entry),
         )
+
+    def _credit(self, entry: HomebrewEntry) -> str | None:
+        """«Джерело: <книга>, <видавець> · <ліцензія>» of an open material, «На основі: …» of a fork of one."""
+        label, source = "Джерело", self._authoring.source_of(entry.id)
+        if source is None:
+            label, source = "На основі", self._authoring.based_on(entry.id)
+        if source is None:
+            return None
+        book = ", ".join(part for part in (source.document_title, source.publisher) if part.strip())
+        return f"{label}: {book} · {source.license}"
 
     def _author(self, entry: HomebrewEntry) -> str | None:
         if not entry.show_author:

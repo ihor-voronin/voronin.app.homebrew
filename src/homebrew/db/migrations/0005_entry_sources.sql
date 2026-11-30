@@ -7,7 +7,9 @@
 --   document_key    Open5e's document key; document_title, publisher and authors as the card credits them.
 --   game_system     Open5e's game system key (5e-2014, 5e-2024, a5e...): the card marks anything not 5e-2014.
 --   license         the license the card states; url: the original (http(s), the card links it).
---   imported_at     when the import last changed the entry or this row.
+--   imported_at     when an import last changed the entry or this row.
+-- A fork of an open material has no row: it is the user's entry. Its credit is the nearest imported ancestor's
+-- row, found through entries.forked_from (the entry API's `based_on`, the card's «На основі»).
 -- The import writes the entry and this row in one transaction.
 --
 -- The system author: entries.author_sub references users, so the author of open materials has a users row. It is
@@ -29,7 +31,7 @@ CREATE TABLE entry_sources (
     authors        text NOT NULL,
     game_system    text NOT NULL CHECK (game_system <> ''),
     license        text NOT NULL CHECK (license IN ('CC-BY-4.0', 'OGL-1.0a', 'ORC')),
-    url            text NOT NULL CHECK (url ~ '^https?://[^\s/?#]+'),
+    url            text NOT NULL CHECK (url ~ '^https?://[^\s/?#]+\S*$'),
     imported_at    timestamptz NOT NULL
 );
 

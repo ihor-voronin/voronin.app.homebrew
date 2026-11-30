@@ -101,6 +101,29 @@ def test_long_title_wraps_and_is_cut() -> None:
     assert layout.title_lines[-1].endswith("…")
 
 
+def test_credit_line_sits_over_the_footer_and_shortens_the_text() -> None:
+    renderer = PillowCardRenderer()
+    long_text = "Слово " * 2000
+    credit = "Джерело: Deep Magic for 5th Edition, Kobold Press · OGL-1.0a"
+
+    plain = renderer.layout(card(text=long_text))
+    credited = renderer.layout(card(text=long_text, credit=credit))
+
+    assert plain.credit is None
+    assert credited.credit == credit
+    assert credited.text_limit < plain.text_limit
+    assert all(line.bottom <= credited.text_limit for line in credited.text_lines)
+    assert len(credited.text_lines) < len(plain.text_lines)
+    assert renderer.render(card(credit=credit)) != renderer.render(card())
+
+
+def test_a_long_credit_is_cut_to_one_line() -> None:
+    layout = PillowCardRenderer().layout(card(credit="На основі: " + "Дуже довга назва книги " * 20 + " · ORC"))
+
+    assert layout.credit.endswith("…")
+    assert load_font("sans", False, 22).getlength(layout.credit) <= WIDTH - 160
+
+
 def test_footer_with_and_without_author() -> None:
     assert footer(card()) == "homebrew.voronin.app · Аліса · v1"
     assert footer(card(author=None)) == "homebrew.voronin.app · v1"

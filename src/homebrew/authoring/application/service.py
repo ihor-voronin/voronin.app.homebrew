@@ -56,6 +56,9 @@ VERSIONS_PER_QUERY = 4
 #: Candidate ids an import tries for a new entry (`source_entry_id` with attempts 0, 1, ...) before giving up: with
 #: 50-bit ids even the second is all but never needed.
 MAX_ID_ATTEMPTS = 16
+#: How far `based_on` follows `forked_from` looking for an open material: forks of forks of forks are rare, and
+#: the walk is one query either way.
+MAX_FORK_HOPS = 20
 
 
 @dataclass(frozen=True)
@@ -159,10 +162,11 @@ class AuthoringService:
         """A copy of the author's own entry, from its current draft (a version keeps only the built records, not
         the draft, so the draft is what there is to copy). Sharing settings are copied too.
 
-        An open material (a shared entry of a system author) can be forked by anyone: its draft is always what it
-        published (`import_entry` never stores a draft that does not build, and publishes every one it stores), so
-        the copy reveals nothing unpublished. That copy is the user's own and private. Other users' entries stay
-        unforkable: their drafts may hold unpublished changes."""
+        An open material (a shared entry of a system author) can be forked by anyone: after a completed import its
+        draft is what it published (`import_entry` never stores a draft that does not build, and publishes every one
+        it stores), and in any case it is open-licensed text. The copy is the user's own and private, and keeps the
+        credit: `based_on` finds the open material through `forked_from`, and the entry page and the card show it.
+        Other users' entries stay unforkable: their drafts may hold unpublished changes."""
         source = self._forkable(sub, entry_id)
         own = source.author_sub == sub
         now = self._check_entry_quota(sub)
@@ -207,6 +211,14 @@ class AuthoringService:
         if not ENTRY_ID.fullmatch(entry_id):
             return None
         return self._store.source(entry_id)
+
+    def based_on(self, entry_id: str) -> EntrySource | None:
+        """The provenance of the open material the entry was forked from, directly or through forks of forks (the
+        nearest one, `MAX_FORK_HOPS` at most); `None` for an entry that is no such fork, an open material itself
+        included (that is `source_of`). OGL 1.0a and CC-BY-4.0 allow derivatives with credit: this is the credit."""
+        if not ENTRY_ID.fullmatch(entry_id):
+            return None
+        return self._store.origin_source(entry_id, MAX_FORK_HOPS)
 
     def _import_new(self, source: EntrySource, category: str, draft: Draft, now: datetime) -> ImportResult:
         entry = HomebrewEntry(
@@ -258,7 +270,7 @@ class AuthoringService:
             self._store.add_version(EntryVersion(entry_id, n, compendium, mechanics, digest, now))
             self._bus.publish(VersionPublished(entry_id=entry_id, n=n, author_sub=entry.author_sub))
             changed = True
-        if self._store.source(entry_id) != source:
+        if changed or self._store.source(entry_id) != source:  # `imported_at`: the last import that changed it
             self._store.save_source(entry_id, source, now)
             changed = True
         return ImportResult("updated" if changed else "unchanged", entry_id, n)

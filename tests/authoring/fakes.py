@@ -109,6 +109,20 @@ class InMemoryEntryStore:
     def save_source(self, entry_id: str, source: EntrySource, imported_at: datetime) -> None:
         self.sources[entry_id] = (source, imported_at)
 
+    def origin_source(self, entry_id: str, max_hops: int) -> EntrySource | None:
+        entry = self.entries.get(entry_id)
+        seen = {entry_id}
+        current = None if entry is None else entry.forked_from
+        for _ in range(max_hops):
+            if current is None or current in seen:
+                return None
+            if current in self.sources:
+                return self.sources[current][0]
+            seen.add(current)
+            parent = self.entries.get(current)
+            current = None if parent is None else parent.forked_from
+        return None
+
     def get(self, entry_id: str) -> HomebrewEntry | None:
         entry = self.entries.get(entry_id)
         return copy.deepcopy(entry) if entry else None

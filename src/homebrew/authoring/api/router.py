@@ -193,6 +193,7 @@ def get_entry(
         "latest_version": entry.latest_version,
         "versions": list(range(1, entry.latest_version + 1)),
         "source": _source(service.source_of(entry.id)),
+        "based_on": _source(service.based_on(entry.id)),
     }
     if sub == entry.author_sub:
         body["show_author"] = entry.show_author
@@ -207,8 +208,8 @@ def _author(request: Request, entry: HomebrewEntry) -> dict | None:
 
 
 def _source(source: EntrySource | None) -> dict | None:
-    """An open material's provenance as the card shows it (`null` for a user's entry). The `source_key` and the
-    document key stay internal."""
+    """Provenance as the card shows it: `source` of an open material, `based_on` of a fork of one (`null` when
+    there is none). The `source_key` and the document key stay internal."""
     if source is None:
         return None
     return {
