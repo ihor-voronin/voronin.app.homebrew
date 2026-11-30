@@ -4,6 +4,7 @@
   "private": true,
   "description": "End-to-end перевірки живого homebrew.voronin.app (Playwright)",
   "type": "module",
+  "engines": { "node": ">=22.18" },
   "scripts": {
     "login": "node scripts/login.ts",
     "test": "playwright test --project=anon --project=main --project=second",

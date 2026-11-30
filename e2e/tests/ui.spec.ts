@@ -22,7 +22,11 @@ test.describe("інтерфейс", () => {
   test.beforeAll(async ({ browser }) => {
     const context = await browser.newContext({ baseURL: BASE_URL, storageState: statePath("main") });
     try {
-      entryId = (await apiPublishedSpell(context, e2eName("інтерфейс"))).id;
+      await apiPublishedSpell(context, e2eName("інтерфейс"), {
+        track: (id) => {
+          entryId = id;
+        },
+      });
     } finally {
       await context.close();
     }
