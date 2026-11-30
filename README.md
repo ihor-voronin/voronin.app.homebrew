@@ -28,6 +28,17 @@ Nothing runs yet. Stage 1 (MVP) starts with a written plan in `docs/`.
 Repo `voronin.app.homebrew`, domain `homebrew.voronin.app`, slug `homebrew` (database `homebrew`,
 roles `homebrew`/`homebrew_app`, `/opt/homebrew`), containers `homebrew-*`, bot `@voronin_homebrew_bot`.
 
+## Secrets (`deploy/secrets/`, git-crypt)
+
+Every file in `deploy/secrets/` goes into git encrypted with git-crypt (`deploy/secrets/.gitattributes`);
+CI's `checks` fails if one reaches the index as plaintext (`scripts/check_secrets_encrypted.py`).
+The key is the Actions secret `GIT_CRYPT_KEY` (`git-crypt export-key` → base64); the owner keeps a
+copy in `deploy/secrets/local/` (ignored, never committed). On a new machine: `git-crypt unlock <key file>`.
+
+| File | What | Written by |
+| --- | --- | --- |
+| `prod.env` | the app's settings: id.voronin.app client id, keys | stage 1 |
+
 ## Rules for main (only the owner merges)
 
 Two rulesets in `.github/rulesets/`, the same model as dnd-sheet, voronin.app.id and vps-infra
