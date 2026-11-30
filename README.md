@@ -52,7 +52,7 @@ never migrates. `tests/integration/fixtures/` are copies of vps-infra's `postgre
 | --- | --- |
 | id.voronin.app | sign-in; homebrew keeps its own session (`homebrew_session`) and knows people by the id `sub` |
 | dnd.voronin.app | reads a player's library server to server (`GET /api/v1/library`, an Ed25519 JWT signed by dnd-sheet, 60 s) and keeps snapshots of the versions a character took |
-| homebrew | entries, versions, library, cards (screen, PNG, A4 print); never reads or writes characters |
+| homebrew | entries, versions, library, cards (screen, PNG); never reads or writes characters |
 
 ## Names (voronin.app convention)
 

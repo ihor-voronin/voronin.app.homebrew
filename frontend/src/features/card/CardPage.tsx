@@ -139,9 +139,6 @@ export function CardPage() {
         <a className="vo-btn vo-btn-secondary" href={`/api/v1/entries/${entryId}/versions/${latest}/card.png`}>
           PNG
         </a>
-        <Link className="vo-btn vo-btn-secondary" to={`/print?ids=${entryId}`}>
-          Друк
-        </Link>
       </div>
     </main>
   );

@@ -45,7 +45,7 @@ function open(routes: Parameters<typeof stubApi>[0]) {
 }
 
 describe("CardPage", () => {
-  it("shows the latest version with the author, PNG, print and add-to-character actions", async () => {
+  it("shows the latest version with the author, PNG and add-to-character actions, and no print", async () => {
     open({
       [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell") },
       [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
@@ -57,7 +57,7 @@ describe("CardPage", () => {
       "href",
       `/api/v1/entries/${ID}/versions/3/card.png`,
     );
-    expect(screen.getByRole("link", { name: "Друк" })).toHaveAttribute("href", `/print?ids=${ID}`);
+    expect(screen.queryByRole("link", { name: "Друк" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Додати до персонажа" })).toHaveAttribute(
       "href",
       `https://dnd.voronin.app/add?hb=${ID}@3`,

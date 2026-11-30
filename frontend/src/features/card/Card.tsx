@@ -29,7 +29,7 @@ function blocks(source: string): { heading: boolean; text: string }[] {
 
 /**
  * The card's own content: a frame with brass corner marks, the title in Alegreya, the facts as lines, the text.
- * One component for the screen, the editor's preview and (Task 13) the print sheet; the PNG is drawn by the server
+ * One component for the screen and the editor's preview; the PNG is drawn by the server
  * with the same labels (`facts.ts` mirrors `cards/domain/facts.py`).
  */
 export function Card({ compendium, mechanics, author, version, headingLevel = 2 }: CardProps) {

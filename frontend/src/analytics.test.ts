@@ -28,7 +28,7 @@ describe("pageTemplate()", () => {
     expect(pageTemplate(path)).toBe(template);
   });
 
-  it.each(["/library", "/new", "/print", "/e/hb-abcdefghij/edit", "/api/v1/me", "/kb/spells/fireball", "/e", "/e/"])(
+  it.each(["/library", "/new", "/e/hb-abcdefghij/edit", "/api/v1/me", "/kb/spells/fireball", "/e", "/e/"])(
     "%s is not a page view",
     (path) => {
       expect(pageTemplate(path)).toBeNull();
@@ -54,7 +54,7 @@ describe("trackPageView()", () => {
     expect(sent(umami).url).toBe("/");
   });
 
-  it.each(["/library", "/new", "/print", "/e/hb-abcdefghij/edit", "/nope"])("sends nothing for %s", (path) => {
+  it.each(["/library", "/new", "/e/hb-abcdefghij/edit", "/nope"])("sends nothing for %s", (path) => {
     const umami = install();
     trackPageView(path);
     expect(umami.track).not.toHaveBeenCalled();
@@ -142,7 +142,7 @@ describe("beforeSend() (the safety net on whatever Umami is about to send)", () 
     expect(out.referrer).toBe("https://t.me/somechat");
   });
 
-  it.each(["/e/hb-abcdefghij/foo?x=1", "/kb/spells/fireball", "/e/hb-abcdefghij/edit/x", "/api/v1/me"])(
+  it.each(["/e/hb-abcdefghij/foo?x=1", "/kb/spells/fireball", "/e/hb-abcdefghij/edit/x", "/api/v1/me", "/print"])(
     "drops an event whose url is not a known screen: %s",
     (url) => {
       expect(beforeSend("event", { url: `https://homebrew.voronin.app${url}`, name: "library-add" })).toBeUndefined();
