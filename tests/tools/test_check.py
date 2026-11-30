@@ -804,7 +804,11 @@ CONTENT = REPO / "content" / "open5e"
 
 def committed_translations() -> list[Path]:
     """Every committed `*.uk.json` the import would take (not under a `_` directory such as `_excluded`)."""
-    return sorted(path for path in CONTENT.glob("*/*.uk.json") if not path.parent.name.startswith("_"))
+    return sorted(
+        path
+        for path in CONTENT.rglob("*.uk.json")
+        if not any(part.startswith("_") for part in path.relative_to(CONTENT).parts)
+    )
 
 
 def read_waivers() -> list[dict[str, str]]:
