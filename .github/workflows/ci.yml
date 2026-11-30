@@ -54,6 +54,9 @@ jobs:
       - name: Frontend build
         working-directory: frontend
         run: npm run build
+      - name: The build ships the brand's consent.js unchanged
+        working-directory: frontend
+        run: cmp dist/assets/brand/consent.js node_modules/voronin.app.brand/components/consent.js
       - name: The build has no Google Fonts and ships the self-hosted woff2
         working-directory: frontend
         run: |
