@@ -1,0 +1,148 @@
+import { useId, useState } from "react";
+
+import type { Draft } from "../../api/client";
+import { Button, Field } from "../../brand";
+import { BoolField, BoundedIntField } from "./fields";
+import { RULES } from "./rules";
+
+/** One feature of a class, subclass or species, as the server's `Feature`: `uses` is per short or long rest. */
+export interface Feature {
+  name: string;
+  level: number;
+  text_uk: string;
+  uses: { count: number; per: "short" | "long" } | null;
+}
+
+const NEW_NAME = "Нове вміння";
+const REST_OPTIONS = [
+  { value: "short", label: "Короткого відпочинку" },
+  { value: "long", label: "Тривалого відпочинку" },
+];
+
+/** The draft's `features` as they are, or an empty list. */
+export function featuresOf(draft: Draft): Feature[] {
+  return Array.isArray(draft.features) ? (draft.features as Feature[]) : [];
+}
+
+/** The name of a feature. The server refuses a feature without one, so a blank name is never given: the field says
+ * so and gets the last name back when it is left. */
+function NameInput({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const [raw, setRaw] = useState(value);
+  const [seen, setSeen] = useState(value);
+  if (value !== seen) {
+    setSeen(value);
+    setRaw(value);
+  }
+  return (
+    <Field
+      label="Назва вміння"
+      value={raw}
+      error={raw.trim() ? undefined : "Вміння без назви не збережеться."}
+      onChange={(event) => {
+        setRaw(event.target.value);
+        if (event.target.value.trim()) {
+          setSeen(event.target.value);
+          onChange(event.target.value);
+        }
+      }}
+      onBlur={() => setRaw(value)}
+    />
+  );
+}
+
+export interface FeatureListProps {
+  value: Feature[];
+  onChange: (value: Feature[]) => void;
+  /** The level a new feature starts at (a subclass's own level); otherwise the last feature's level, or 1. */
+  firstLevel?: number | null;
+  hint?: string;
+}
+
+/** The leveled features: name, level, text and, if the feature is limited, how many uses per short or long rest.
+ * The sheet tracks the uses (`data.homebrew.features` of the published record). */
+export function FeatureList({ value, onChange, firstLevel, hint }: FeatureListProps) {
+  const change = (index: number, patch: Partial<Feature>) =>
+    onChange(value.map((feature, at) => (at === index ? { ...feature, ...patch } : feature)));
+  const titleId = useId();
+  const nextLevel = value.length > 0 ? value[value.length - 1].level : (firstLevel ?? 1);
+
+  return (
+    <section className="vo-stack app-features" aria-labelledby={titleId}>
+      <h2 className="vo-h3 app-form-section" id={titleId}>
+        Вміння
+      </h2>
+      {hint ? <p className="vo-hint">{hint}</p> : null}
+      {value.map((feature, index) => (
+        <fieldset key={index} className="vo-fieldset app-feature">
+          <legend className="vo-label">Вміння {index + 1}</legend>
+          <div className="app-feature-head">
+            <NameInput value={feature.name} onChange={(name) => change(index, { name })} />
+            <BoundedIntField
+              label="Рівень"
+              bound="Рівень уміння"
+              min={1}
+              max={RULES.levels}
+              nullable={false}
+              value={feature.level}
+              onChange={(level) => level !== null && change(index, { level })}
+            />
+          </div>
+          <Field
+            as="textarea"
+            rows={4}
+            label="Опис"
+            value={feature.text_uk}
+            onChange={(event) => change(index, { text_uk: event.target.value })}
+          />
+          <BoolField
+            label="Обмежена кількість використань"
+            value={feature.uses !== null}
+            onChange={(on) => change(index, { uses: on ? { count: 1, per: "long" } : null })}
+          />
+          {feature.uses ? (
+            <div className="app-feature-uses">
+              <BoundedIntField
+                label="Скільки разів"
+                bound="Кількість використань"
+                min={1}
+                max={99}
+                nullable={false}
+                value={feature.uses.count}
+                onChange={(count) => count !== null && change(index, { uses: { ...feature.uses!, count } })}
+              />
+              <Field
+                as="select"
+                label="До відпочинку"
+                options={REST_OPTIONS}
+                value={feature.uses.per}
+                onChange={(event) =>
+                  change(index, { uses: { ...feature.uses!, per: event.target.value === "short" ? "short" : "long" } })
+                }
+              />
+            </div>
+          ) : null}
+          <div className="vo-actions">
+            <Button
+              type="button"
+              variant="ghost"
+              className="vo-btn-sm"
+              aria-label={`Прибрати вміння «${feature.name}»`}
+              onClick={() => onChange(value.filter((_, at) => at !== index))}
+            >
+              Прибрати
+            </Button>
+          </div>
+        </fieldset>
+      ))}
+      <div className="vo-actions">
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={() => onChange([...value, { name: NEW_NAME, level: nextLevel, text_uk: "", uses: null }])}
+        >
+          Додати вміння
+        </Button>
+      </div>
+    </section>
+  );
+}

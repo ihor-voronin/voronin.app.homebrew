@@ -30,12 +30,12 @@ function entry(category: string, over: object = {}) {
   };
 }
 
-function renderCard() {
+function renderCard(path = `/e/${ID}`) {
   renderAt(
     <Routes>
       <Route path="/e/:id" element={<CardPage />} />
     </Routes>,
-    `/e/${ID}`,
+    path,
   );
 }
 
@@ -64,6 +64,25 @@ describe("CardPage", () => {
     );
     expect(screen.getByRole("button", { name: "Зберегти" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Редагувати" })).not.toBeInTheDocument();
+  });
+
+  it("builds its links from the server's id, not from the address (P11.1)", async () => {
+    const typed = ID.toUpperCase();
+    stubApi({
+      "GET /api/v1/me": NOT_SIGNED_IN,
+      [`GET /api/v1/entries/${typed}`]: { status: 200, body: entry("spell") },
+      [`GET /api/v1/entries/${typed}/versions/3`]: { status: 200, body: SPELL },
+    });
+    renderCard(`/e/${typed}`);
+
+    expect(await screen.findByRole("link", { name: "PNG" })).toHaveAttribute(
+      "href",
+      `/api/v1/entries/${ID}/versions/3/card.png`,
+    );
+    expect(screen.getByRole("link", { name: "Додати до персонажа" })).toHaveAttribute(
+      "href",
+      `https://dnd.voronin.app/add?hb=${ID}@3`,
+    );
   });
 
   it("hides «Додати до персонажа» for classes", async () => {

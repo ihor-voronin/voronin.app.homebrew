@@ -72,6 +72,13 @@ export interface Version {
   mechanics: Record<string, unknown> | null;
 }
 
+/** The builder's slot tables (`GET /meta/slot-tables`): `spell_slots` by caster type, 20 rows of 9 (slots of spell
+ * levels 1–9); `pact_slots.pact`, 20 rows of [slots, slot level]. */
+export interface SlotTables {
+  spell_slots: Record<string, number[][]>;
+  pact_slots: Record<string, number[][]>;
+}
+
 /** What the server said went wrong (or `status` 0, `code` `network`: it could not be reached). */
 export class ApiError extends Error {
   readonly status: number;
@@ -207,4 +214,8 @@ export function saveToLibrary(id: string): Promise<void> {
 
 export function unsave(id: string): Promise<void> {
   return request("DELETE", `/library/${enc(id)}`, undefined, { saving: true });
+}
+
+export function getSlotTables(): Promise<SlotTables> {
+  return request("GET", "/meta/slot-tables");
 }

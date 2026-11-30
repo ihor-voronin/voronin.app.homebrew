@@ -144,3 +144,11 @@ def test_key_data_values_are_ukrainian_and_missing_ones_skipped() -> None:
     assert "Тривалість" not in values
     assert subtitle(card(category="spell")) == "Закляття · 2-й рівень"
     assert subtitle(card(category="spell", data={**SPELL, "level": 0})) == "Закляття · Замовляння"
+
+
+def test_subclass_of_an_own_class_names_no_raw_id() -> None:
+    data = {"class": "homebrew/class/hb-k3x9q2m7pa", "level": 3}
+
+    values = {fact.label: fact.value for fact in facts(card(category="subclass", data=data))}
+
+    assert values["Клас"] == "Клас автора (homebrew)"

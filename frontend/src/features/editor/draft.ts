@@ -105,7 +105,72 @@ export function emptyDraft(category: Category, name = ""): Draft {
           starting_equipment: [],
         },
       };
+    case "class":
+      return { ...base, mechanics: emptyClassMechanics() };
+    case "subclass":
+      return { ...base, data: { class: null, level: null } };
+    case "species":
+      return {
+        ...base,
+        data: {
+          ability_increases: {
+            strength: null,
+            dexterity: null,
+            constitution: null,
+            intelligence: null,
+            wisdom: null,
+            charisma: null,
+          },
+          size: null,
+          speed: null,
+          subrace_of: null,
+        },
+        mechanics: {
+          subrace_of: null,
+          size: [],
+          speed: null,
+          ability_fixed: {},
+          ability_choice: null,
+          skill_proficiencies: [],
+          skill_any: 0,
+          weapon_proficiencies: [],
+          tool_proficiencies: [],
+          languages: [],
+          languages_any_standard: 0,
+          darkvision: 0,
+          resistances: [],
+          shared_cantrips: [],
+          cantrip_choice: null,
+          granted_spells: [],
+        },
+      };
     default:
       return base;
   }
+}
+
+/** The mechanics fields of a class the author fills, one per `files.class.required` of the contract (the builder adds
+ * `name_en`, the slot tables and the feature list). `caster_progression` `none` is the builder's word for no table. */
+function emptyClassMechanics(): Record<string, unknown> {
+  return {
+    hit_die: null,
+    saving_throws: [],
+    skill_choices: [],
+    skill_any: 0,
+    armor_training: [],
+    weapon_training: [],
+    tool_training: [],
+    spellcasting_ability: null,
+    caster_progression: "none",
+    prepares_spells: false,
+    cantrips_known: [],
+    spells_known: [],
+    subclass_title: null,
+    subclass_level: null,
+    multiclass_requirements: [],
+    multiclass_gained: { armor: [], weapons: [], tools: [] },
+    optional_features: {},
+    starting_equipment: [],
+    subclass_spells: {},
+  };
 }

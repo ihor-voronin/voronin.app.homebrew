@@ -35,15 +35,12 @@ describe("skills", () => {
 });
 
 describe("forms", () => {
-  it.each(["spell", "item", "feat", "optionalfeature", "background"] as const)("%s has a form", (category) => {
-    expect(FORMS[category]).toBeDefined();
-  });
-
-  it("class, subclass and species wait for the next task", () => {
-    expect(FORMS.class).toBeUndefined();
-    expect(FORMS.subclass).toBeUndefined();
-    expect(FORMS.species).toBeUndefined();
-  });
+  it.each(["spell", "item", "feat", "optionalfeature", "background", "class", "subclass", "species"] as const)(
+    "%s has a form",
+    (category) => {
+      expect(FORMS[category]).toBeDefined();
+    },
+  );
 
   it("the spell form edits data in the contract's types", async () => {
     let last: Draft = emptyDraft("spell");
@@ -132,5 +129,20 @@ describe("draftToPreview", () => {
     expect(background.compendium).toMatchObject({ category: "background", name_uk: "Перевізник", text_uk: "Текст." });
     expect(background.mechanics).not.toBeNull();
     expect(draftToPreview("spell", emptyDraft("spell")).mechanics).toBeNull();
+  });
+
+  it("puts the features after the text as the builder does, by level", () => {
+    const draft = {
+      ...emptyDraft("class", "Вартовий бурі"),
+      text_uk: "Опис.",
+      features: [
+        { name: "Удар блискавки", level: 2, text_uk: "Шкода блискавкою.", uses: null },
+        { name: "Подих грози", level: 1, text_uk: "", uses: { count: 2, per: "short" } },
+      ],
+    };
+
+    expect(draftToPreview("class", draft).compendium.text_uk).toBe(
+      "Опис.\n\n### Подих грози (1-й рівень)\n\n### Удар блискавки (2-й рівень)\n\nШкода блискавкою.",
+    );
   });
 });

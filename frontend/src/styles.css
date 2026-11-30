@@ -240,3 +240,82 @@
 .app-card-page > * {
   min-width: 0;
 }
+
+/* Class, subclass and species forms: sections, nested groups, features, the table by level. */
+.app-form-section {
+  margin: var(--space-4) 0 0;
+}
+
+.app-subform {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.app-feature {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.app-feature-head,
+.app-feature-uses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.app-feature-uses {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.app-requirement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px auto;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.app-level-caption {
+  caption-side: top;
+  text-align: left;
+  color: var(--ink-muted);
+  font-size: 14px;
+  padding-bottom: var(--space-2);
+}
+
+.app-level-table td:nth-child(2) {
+  min-width: 140px;
+}
+
+.app-level-input.vo-input {
+  width: 64px;
+  min-height: 0;
+  height: 32px;
+  padding: 0 6px;
+  text-align: right;
+}
+
+.app-later .vo-tag {
+  margin-right: var(--space-1);
+}
+
+@media (max-width: 520px) {
+  .app-requirement {
+    grid-template-columns: minmax(0, 1fr) 80px;
+  }
+
+  .app-requirement > .vo-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+.app-subform > legend {
+  margin-bottom: var(--space-2);
+}

@@ -14,12 +14,7 @@ export function BackgroundForm(props: FormProps) {
   function setFeature(value: string | null) {
     onChange(withMechanics(withData(draft, "feature", value), "feature", value));
   }
-  // The sheet wants lists, never `null`, in the mechanics.
-  const list = (key: string) => ({
-    value: (mech.list(key) as string[]).length > 0 ? (mech.list(key) as string[]) : null,
-    onChange: (value: string[] | null) => mech.set(key)(value ?? []),
-    error: mech.err(key),
-  });
+  const list = mech.lower;
   return (
     <>
       <NameFields {...props} />

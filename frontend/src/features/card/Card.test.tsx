@@ -27,6 +27,18 @@ describe("facts", () => {
     expect(subtitle(input)).toBe("Предмет · Дуже рідкісний");
     expect(facts(input).map((f) => f.value)).toEqual(["Дивовижний предмет", "Дуже рідкісний", "Так"]);
   });
+
+  it("a subclass of the author's own class names no raw id", () => {
+    const input = { category: "subclass", data: { class: "homebrew/class/hb-k3x9q2m7pa", level: 3 }, mechanics: null };
+
+    expect(facts(input)[0]).toEqual({ label: "Клас", value: "Клас автора (homebrew)" });
+  });
+
+  it("a class draft: the hit die, the saves and «Не заклинач» for none", () => {
+    const input = { category: "class", data: {}, mechanics: { hit_die: 10, saving_throws: ["con", "wis"], caster_progression: "none" } };
+
+    expect(facts(input).map((f) => f.value)).toEqual(["к10", "Тіл, Мдр", "Немає"]);
+  });
 });
 
 describe("Card", () => {

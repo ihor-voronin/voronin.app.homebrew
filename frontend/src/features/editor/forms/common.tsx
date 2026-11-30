@@ -81,6 +81,17 @@ export function mechanicsBinding({ draft, onChange, errors }: FormProps) {
       error: err(key),
     }),
     list: (key: string) => (Array.isArray(mechanics[key]) ? (mechanics[key] as unknown[]) : []),
+    /** A `LowerField` over a mechanics list: the sheet wants a list, never `null` (an empty one is `[]`). */
+    lower: (key: string) => {
+      const words = Array.isArray(mechanics[key]) ? (mechanics[key] as string[]) : [];
+      return {
+        value: words.length > 0 ? words : null,
+        onChange: (value: string[] | null) => set(key)(value ?? []),
+        error: err(key),
+      };
+    },
+    /** Several mechanics fields at once. */
+    patch: (fields: Record<string, unknown>) => onChange({ ...draft, mechanics: { ...mechanics, ...fields } }),
     set,
     err,
   };
