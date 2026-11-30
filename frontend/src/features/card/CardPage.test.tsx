@@ -1,6 +1,7 @@
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { Route, Routes } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { ME, NOT_SIGNED_IN, stubApi } from "../../test/api";
 import { ID, PROBLEM, libraryItem, problemBody } from "../../test/fixtures";
@@ -53,36 +54,112 @@ describe("CardPage", () => {
 
     expect(await screen.findByRole("heading", { level: 1, name: "Іскристий ланцюг" })).toBeInTheDocument();
     expect(screen.getAllByText(/Ігор/).length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: "PNG" })).toHaveAttribute(
-      "href",
-      `/api/v1/entries/${ID}/versions/3/card.png`,
-    );
+    expect(screen.getByRole("button", { name: "PNG" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Друк" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Додати до персонажа" })).toHaveAttribute(
-      "href",
-      `https://dnd.voronin.app/add?hb=${ID}@3`,
-    );
+    expect(screen.getByRole("button", { name: "Додати до персонажа" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Зберегти" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Редагувати" })).not.toBeInTheDocument();
   });
 
-  it("builds its links from the server's id, not from the address (P11.1)", async () => {
-    const typed = ID.toUpperCase();
+  it("carries no link to the PNG or to dnd.voronin.app/add: GA4 would record their addresses (the id is in them)", async () => {
+    open({
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+    });
+    await screen.findByRole("button", { name: "PNG" });
+
+    expect(document.querySelector("a[href*='card.png']")).toBeNull();
+    expect(document.querySelector("a[href*='dnd.voronin.app']")).toBeNull();
+    expect(document.querySelector("[href*='hb-'], [download]")).toBeNull();
+  });
+
+  it("«PNG» downloads card.png from a detached link with a blob: address, never a tracked <a href> to the API", async () => {
     stubApi({
       "GET /api/v1/me": NOT_SIGNED_IN,
-      [`GET /api/v1/entries/${typed}`]: { status: 200, body: entry("spell") },
-      [`GET /api/v1/entries/${typed}/versions/3`]: { status: 200, body: SPELL },
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+      [`GET /api/v1/entries/${ID}/versions/3/card.png`]: { status: 200, body: "PNGDATA", contentType: "image/png" },
     });
-    renderCard(`/e/${typed}`);
+    const create = vi.fn(() => "blob:http://localhost/abc");
+    const revoke = vi.fn();
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke }));
+    const timers = vi.spyOn(globalThis, "setTimeout");
+    const clicked: { download: string; href: string; connected: boolean }[] = [];
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      clicked.push({ download: this.download, href: this.getAttribute("href") ?? "", connected: this.isConnected });
+    });
+    renderCard();
 
-    expect(await screen.findByRole("link", { name: "PNG" })).toHaveAttribute(
-      "href",
-      `/api/v1/entries/${ID}/versions/3/card.png`,
+    await userEvent.click(await screen.findByRole("button", { name: "PNG" }));
+
+    await waitFor(() => expect(clicked).toHaveLength(1));
+    expect(clicked[0]).toEqual({ download: "card.png", href: "blob:http://localhost/abc", connected: false });
+    expect(create).toHaveBeenCalledTimes(1);
+    // by shape: on Node 22 `Response.blob()` is undici's Blob, not jsdom's global one
+    expect((create.mock.calls[0] as unknown as [Blob])[0]).toMatchObject({ size: 7, type: "image/png" });
+    // the blob address lives 30 s (a slow save dialog), then is revoked
+    expect(revoke).not.toHaveBeenCalled();
+    expect(timers.mock.calls.some(([, delay]) => delay === 30_000)).toBe(true);
+    expect(document.querySelector("a[download]")).toBeNull();
+  });
+
+  it("«PNG» is busy and disabled while the file is fetched: no second download", async () => {
+    let release: (value: Response) => void = () => {};
+    const slow = new Promise<Response>((resolve) => (release = resolve));
+    stubApi({
+      "GET /api/v1/me": NOT_SIGNED_IN,
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+    });
+    const base = globalThis.fetch;
+    vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input).endsWith("card.png") ? slow : base(input, init),
     );
-    expect(screen.getByRole("link", { name: "Додати до персонажа" })).toHaveAttribute(
-      "href",
-      `https://dnd.voronin.app/add?hb=${ID}@3`,
-    );
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: () => "blob:x", revokeObjectURL: () => {} }));
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    renderCard();
+
+    const button = await screen.findByRole("button", { name: "PNG" });
+    await userEvent.click(button);
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute("aria-busy", "true");
+
+    release(new Response("PNG"));
+    await waitFor(() => expect(button).toBeEnabled());
+  });
+
+  it("a failed «PNG» download says so and leaves the page working", async () => {
+    stubApi({
+      "GET /api/v1/me": NOT_SIGNED_IN,
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+    });
+    renderCard();
+
+    await userEvent.click(await screen.findByRole("button", { name: "PNG" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Не вдалося завантажити PNG");
+  });
+
+  it("«Додати до персонажа» navigates to dnd with the server's id and the latest version (P11.1: not the typed address)", async () => {
+    const typed = ID.toUpperCase();
+    const assign = vi.fn();
+    const real = window.location;
+    Object.defineProperty(window, "location", { configurable: true, value: { ...real, assign, origin: real.origin } });
+    try {
+      stubApi({
+        "GET /api/v1/me": NOT_SIGNED_IN,
+        [`GET /api/v1/entries/${typed}`]: { status: 200, body: entry("spell") },
+        [`GET /api/v1/entries/${typed}/versions/3`]: { status: 200, body: SPELL },
+      });
+      renderCard(`/e/${typed}`);
+
+      await userEvent.click(await screen.findByRole("button", { name: "Додати до персонажа" }));
+
+      expect(assign).toHaveBeenCalledWith(`https://dnd.voronin.app/add?hb=${ID}@3`);
+    } finally {
+      Object.defineProperty(window, "location", { configurable: true, value: real });
+    }
   });
 
   it("hides «Додати до персонажа» for classes", async () => {
@@ -95,7 +172,7 @@ describe("CardPage", () => {
     });
 
     await screen.findByRole("heading", { level: 1, name: "Іскристий ланцюг" });
-    expect(screen.queryByRole("link", { name: "Додати до персонажа" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Додати до персонажа" })).not.toBeInTheDocument();
   });
 
   it("offers «Редагувати» to the author and no «Зберегти»", async () => {

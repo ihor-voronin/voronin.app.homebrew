@@ -49,6 +49,30 @@ describe("EditorPage", () => {
     vi.useRealTimers();
   });
 
+  it("its form has the technical id and name GA4 records, never the entry's id or name", async () => {
+    stubApi(routes());
+    renderEditor();
+    await nameField();
+
+    const forms = [...document.querySelectorAll("form")];
+    expect(forms.map((form) => [form.id, form.getAttribute("name")])).toEqual([
+      ["entry-editor", "entry-editor"],
+      ["entry-publish", "entry-publish"],
+    ]);
+  });
+
+  it("Enter in a text field submits nothing and opens no publish dialog", async () => {
+    const fetchMock = stubApi(routes());
+    renderEditor();
+
+    const field = await nameField();
+    fireEvent.submit(field.closest("form")!);
+    fireEvent.keyDown(field, { key: "Enter" });
+
+    expect(document.querySelector("dialog[open]")).toBeNull();
+    expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith("/publish"))).toBe(false);
+  });
+
   it("autosaves one second after the last change with draft_rev", async () => {
     const fetchMock = stubApi(routes());
     renderEditor();

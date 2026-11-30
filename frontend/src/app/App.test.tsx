@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { initAnalytics } from "../analytics";
 import { NOT_SIGNED_IN, stubApi } from "../test/api";
-import { grantConsent, gtagEvents, queue } from "../test/gtag";
+import { grantConsent, gtagEvents, pageConfigs, queue } from "../test/gtag";
 import { renderAt } from "../test/render";
 import { App } from "./App";
 
@@ -50,10 +50,8 @@ describe("App routes", () => {
 });
 
 describe("page views (GA4, manual, only after consent)", () => {
-  const views = () =>
-    gtagEvents()
-      .filter(([name]) => name === "page_view")
-      .map(([, params]) => [params?.page_location, params?.page_title]);
+  // each VoConsent.page() is a `config` with the template and title, then a bare page_view
+  const views = () => pageConfigs();
   const origin = () => window.location.origin;
 
   it("the first render and each client-side move send one page view with the template and title", async () => {

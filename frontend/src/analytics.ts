@@ -2,17 +2,22 @@
 //
 // The brand's consent.js owns the consent: the banner, the cookie `vo_consent`, loading gtag.js (nothing is requested
 // from Google before «Дозволити аналітику»). The server puts it on the page only when `HOMEBREW_GA_ID` is set, with
-// `data-pageview="manual"`: consent.js sends no page view. This file never loads Google and never forks that logic: it
-// reads `window.VoConsent` and calls consent.js's own `window.gtag`. The app never defines `window.gtag` itself:
+// `data-pageview="manual"`: consent.js sends no page view. This file never loads Google, never forks that logic and
+// never calls `gtag` itself: it calls the helpers `window.VoConsent.page(template, title)` and
+// `window.VoConsent.event(name, params)`, which do nothing before consent. The app never defines `window.gtag`:
 // consent.js treats its presence as "Google is loaded" and would queue a consent update on a stale refusal, which
 // Consent Mode would then let win over a later grant.
 //
 // What reaches Google, and why no private path or real entry id can:
 //  - A page view is sent by hand on every route (the first render and each client-side move) and again right after the
-//    visitor agrees (`vo:consent`), for the current route. Its `page_location` is origin + a path template (`/e/:id`),
-//    never the real path, query or hash; its `page_title` is a generic name of the screen, never a card's title.
-//    (The stream's «Page changes based on browser history events» must be off in GA4, else gtag.js reports them.)
+//    visitor agrees (`vo:consent`), for the current route. `VoConsent.page` makes its `page_location` origin + a path
+//    template (`/e/:id`) and its `page_title` a generic name of the screen, and keeps both (with an empty referrer) as
+//    the defaults every later event inherits, scroll, form and click auto-events included. Never the real path, query,
+//    hash or a card's title. (The stream's «Page changes based on browser history events» must be off in GA4.)
 //  - Events carry short property values from a list, never names, texts or ids.
+//  - Enhanced measurement sees the DOM: forms have technical ids (`entry-editor`, `entry-publish`, `entry-new`), the
+//    PNG is downloaded through JS (`features/card/downloadCard.ts`) and «Додати до персонажа» is a button, so no file name or outbound
+//    link carries an entry id. There is no site search in stage 1.
 //
 // Event names are snake_case (GA4); a new event is a row of the brand's table in the same change as the code.
 
@@ -25,8 +30,13 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    /** The brand's consent.js: `get()` is the visitor's choice, `null` while they have not chosen. */
-    VoConsent?: { get: () => "granted" | "denied" | null };
+    /** The brand's consent.js: `get()` is the visitor's choice, `null` while they have not chosen; `page` and `event`
+     * send to GA4 and do nothing before consent. */
+    VoConsent?: {
+      get: () => "granted" | "denied" | null;
+      page: (path: string, title?: string) => void;
+      event: (name: string, params?: EventProps) => void;
+    };
   }
 }
 
@@ -62,40 +72,20 @@ export function screenOf(pathname: string): Screen {
   return Object.hasOwn(SCREENS, bare) ? SCREENS[bare] : GENERIC;
 }
 
-/** Calls consent.js's own `window.gtag`, which exists only once the visitor agreed. */
-function gtag(...args: unknown[]): void {
-  if (typeof window.gtag === "function") window.gtag(...args);
-}
-
 function granted(): boolean {
   return window.VoConsent?.get() === "granted";
 }
 
-/** The route the visitor is on, the templated address of the one before it, and the route already reported
- * (StrictMode runs effects twice; a grant for a route that was already reported must not repeat it). */
+/** The route the visitor is on, and the route already reported (StrictMode runs effects twice; a grant for a route
+ * that was already reported must not repeat it). */
 let current: string = window.location.pathname;
-let before = "";
 let sent: string | null = null;
-
-function locationOf(pathname: string): string {
-  return `${window.location.origin}${screenOf(pathname).template}`;
-}
-
-/** What every call to gtag carries about the page. consent.js's `config` sets `page_location` to the REAL path at
- * load, and gtag.js adds the document title (a card's title is its name) and `document.referrer`: each is overridden
- * here with the template, the generic title and the previous route's template, so no real id or name can leave. */
-function pageParams(pathname: string): Record<string, string> {
-  return {
-    page_location: locationOf(pathname),
-    page_title: screenOf(pathname).title,
-    page_referrer: before,
-  };
-}
 
 function send(pathname: string): void {
   sent = pathname;
   try {
-    gtag("event", "page_view", pageParams(pathname));
+    const { template, title } = screenOf(pathname);
+    window.VoConsent?.page(template, title);
   } catch {
     // Analytics must never break the page.
   }
@@ -113,7 +103,6 @@ function onConsent(): void {
  * router's (`pageView` on the first render), or the grant's if the visitor has not agreed yet. */
 export function initAnalytics(): void {
   current = window.location.pathname;
-  before = "";
   sent = null;
   document.removeEventListener("vo:consent", onConsent);
   document.addEventListener("vo:consent", onConsent);
@@ -121,7 +110,6 @@ export function initAnalytics(): void {
 
 /** The visitor is on `pathname` (the first render and every client-side move): one page view, if they agreed. */
 export function pageView(pathname: string): void {
-  if (pathname !== current) before = locationOf(current);
   current = pathname;
   if (!granted() || pathname === sent) return;
   send(pathname);
@@ -135,7 +123,7 @@ export function consentAvailable(): boolean {
 export function track(event: AnalyticsEvent, props?: EventProps): void {
   if (!granted()) return;
   try {
-    gtag("event", event, { ...props, ...pageParams(current) });
+    window.VoConsent?.event(event, props);
   } catch {
     // Analytics must never break the page.
   }

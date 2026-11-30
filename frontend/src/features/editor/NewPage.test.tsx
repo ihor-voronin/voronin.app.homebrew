@@ -20,6 +20,14 @@ function renderNew(path = "/new") {
 }
 
 describe("NewPage", () => {
+  it("its form has the technical id and name GA4 records (form_start, form_submit)", () => {
+    stubApi({});
+    renderNew();
+    const form = document.querySelector("form")!;
+    expect(form).toHaveAttribute("id", "entry-new");
+    expect(form).toHaveAttribute("name", "entry-new");
+  });
+
   it("creates the draft of the chosen kind, tracks entry_create and opens the editor", async () => {
     grantConsent();
     const fetchMock = stubApi({ "POST /api/v1/entries": { status: 201, body: { id: ID, draft_rev: 1 } } });

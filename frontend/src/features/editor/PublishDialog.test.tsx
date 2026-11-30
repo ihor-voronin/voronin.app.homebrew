@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -31,6 +31,15 @@ function setup(routes: Parameters<typeof stubApi>[0] = {}) {
 }
 
 describe("PublishDialog", () => {
+  it("wraps its fields in a form with the technical id and name GA4 records (no entry id or name)", () => {
+    setup();
+    const forms = document.querySelectorAll("dialog form");
+    expect(forms).toHaveLength(1);
+    expect(forms[0]).toHaveAttribute("id", "entry-publish");
+    expect(forms[0]).toHaveAttribute("name", "entry-publish");
+    expect(forms[0].contains(screen.getByRole("radio", { name: /Приватний/ }))).toBe(true);
+  });
+
   it("sends visibility and show_author", async () => {
     const { fetchMock, onPublished } = setup();
 
@@ -48,6 +57,19 @@ describe("PublishDialog", () => {
     ]);
     expect(calls[1][0]).toBe(`/api/v1/entries/${ID}/publish`);
     expect(calls[1][1]).toBe("POST");
+  });
+
+  it("the confirm button submits the entry-publish form (GA4 records form_submit), and a submit publishes once", async () => {
+    const { fetchMock, onPublished } = setup();
+
+    const confirm = screen.getByRole("button", { name: "Опублікувати" });
+    expect(confirm).toHaveAttribute("type", "submit");
+    expect(confirm).toHaveAttribute("form", "entry-publish");
+
+    fireEvent.submit(document.querySelector("form#entry-publish")!);
+
+    await waitFor(() => expect(onPublished).toHaveBeenCalledWith(1));
+    expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith("/publish"))).toHaveLength(1);
   });
 
   it("tracks entry_publish with kind", async () => {
