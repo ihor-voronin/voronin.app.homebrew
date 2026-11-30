@@ -14,7 +14,8 @@ from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry, Visibil
 from homebrew.authoring.domain.errors import StaleDraft, VersionConflict
 
 ENTRY_COLUMNS = (
-    "id, author_sub, category, visibility, show_author, draft, draft_rev, latest_version, forked_from, archived_at"
+    "id, author_sub, category, visibility, show_author, draft, draft_rev, latest_version, forked_from, archived_at, "
+    "created_at"
 )
 VERSION_COLUMNS = "entry_id, n, compendium, mechanics, hash, published_at"
 
@@ -26,7 +27,8 @@ class PostgresEntryStore:
     def create(self, entry: HomebrewEntry) -> None:
         with self._connection() as conn:
             conn.execute(
-                f"INSERT INTO entries ({ENTRY_COLUMNS}) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                f"INSERT INTO entries ({ENTRY_COLUMNS}) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, COALESCE(%s, now()))",
                 (
                     entry.id,
                     entry.author_sub,
@@ -38,6 +40,7 @@ class PostgresEntryStore:
                     entry.latest_version,
                     entry.forked_from,
                     entry.archived_at,
+                    entry.created_at,
                 ),
             )
 
@@ -118,6 +121,12 @@ class PostgresEntryStore:
                 "SELECT count(*) FROM entries WHERE author_sub = %s AND archived_at IS NULL", (sub,)
             ).fetchone()[0]
 
+    def created_since(self, sub: str, since: datetime) -> int:
+        with self._connection() as conn:
+            return conn.execute(
+                "SELECT count(*) FROM entries WHERE author_sub = %s AND created_at >= %s", (sub, since)
+            ).fetchone()[0]
+
     def published_since(self, sub: str, since: datetime) -> int:
         with self._connection() as conn:
             return conn.execute(
@@ -143,7 +152,19 @@ class PostgresEntryStore:
 
 
 def _entry(row: tuple) -> HomebrewEntry:
-    id_, author_sub, category, visibility, show_author, draft, draft_rev, latest_version, forked_from, archived = row
+    (
+        id_,
+        author_sub,
+        category,
+        visibility,
+        show_author,
+        draft,
+        draft_rev,
+        latest_version,
+        forked_from,
+        archived,
+        created,
+    ) = row
     return HomebrewEntry(
         id=id_,
         author_sub=author_sub,
@@ -155,4 +176,5 @@ def _entry(row: tuple) -> HomebrewEntry:
         latest_version=latest_version,
         forked_from=forked_from,
         archived_at=archived,
+        created_at=created,
     )

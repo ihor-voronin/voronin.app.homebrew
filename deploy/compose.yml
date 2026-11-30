@@ -10,8 +10,9 @@ services:
     # .env: prod.env (HOMEBREW_ID_CLIENT_ID, HOMEBREW_LOGIN_KEY, …); database.env: HOMEBREW_DATABASE_URL, the app role.
     # HOMEBREW_SPA_DIST, HOMEBREW_CONTRACT_DIR and HOMEBREW_RELEASE come from the image (Dockerfile).
     env_file: [.env, database.env]
-    # Measured 2026-11-30 on the runtime image: 62 MiB idle, at most 76 MiB while publishing cards (README, Deploy).
-    mem_limit: 192m
+    # vps-infra's budget: 128 MB. Measured 2026-11-30 on the runtime image: 62 MiB idle, at most 76 MiB while
+    # publishing cards (README, Deploy).
+    mem_limit: 128m
     logging: # json-file, rotated: at most 3 × 10 MB, the oldest is dropped
       driver: json-file
       options: { max-size: "10m", max-file: "3" }

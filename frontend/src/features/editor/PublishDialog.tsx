@@ -3,6 +3,7 @@ import { useState } from "react";
 import { track } from "../../analytics";
 import { ApiError, type Category, type FieldProblem, publish, setSharing, type Visibility } from "../../api/client";
 import { Button, Checkbox, Dialog, Notice, Radio } from "../../brand";
+import { FORM_ACTION } from "./formAction";
 
 export interface Sharing {
   visibility: Visibility;
@@ -74,7 +75,11 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, onClose,
         </>
       }
     >
-      <form id="entry-publish" name="entry-publish" className="vo-stack" 
+      <form
+        id="entry-publish"
+        name="entry-publish"
+        action={FORM_ACTION}
+        className="vo-stack"
         onSubmit={(event) => {
           event.preventDefault();
           void confirm();

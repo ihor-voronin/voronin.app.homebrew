@@ -61,6 +61,26 @@ describe("EditorPage", () => {
     ]);
   });
 
+  it("its forms' action is the route template, so GA4's form_destination carries no entry id", async () => {
+    // At the real address: without an `action` attribute, `form.action` would be document.URL, id included.
+    const before = window.location.href;
+    window.history.replaceState(null, "", `/e/${ID}/edit`);
+    try {
+      stubApi(routes());
+      renderEditor();
+      await nameField();
+
+      const forms = [...document.querySelectorAll("form")];
+      expect(forms).toHaveLength(2);
+      for (const form of forms) {
+        expect(form.getAttribute("action")).toBe("/e/:id/edit");
+        expect(form.action).not.toMatch(/hb-/);
+      }
+    } finally {
+      window.history.replaceState(null, "", before);
+    }
+  });
+
   it("Enter in a text field submits nothing and opens no publish dialog", async () => {
     const fetchMock = stubApi(routes());
     renderEditor();
@@ -190,5 +210,54 @@ describe("EditorPage", () => {
     expect(screen.getByRole("tab", { name: "Редагувати" })).toHaveAttribute("aria-selected", "true");
     await userEvent.click(screen.getByRole("tab", { name: "Перегляд" }));
     expect(screen.getByRole("heading", { level: 2, name: SPELL_DRAFT.name_uk })).toBeInTheDocument();
+  });
+
+  it("after publishing drops the cached card and refreshes the lists", async () => {
+    stubApi(
+      routes({
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: { status: 200, body: { n: 2, changed: true, problems: [] } },
+      }),
+    );
+    const { client } = renderEditor();
+    client.setQueryData(["entry", ID], { id: ID, latest_version: 1 });
+    client.setQueryData(["mine"], { entries: [] });
+    client.setQueryData(["library"], { items: [] });
+
+    await nameField();
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+
+    await waitFor(() => expect(client.getQueryData(["entry", ID])).toBeUndefined());
+    expect(client.getQueryState(["mine"])?.isInvalidated).toBe(true);
+    expect(client.getQueryState(["library"])?.isInvalidated).toBe(true);
+  });
+
+  it("moves between its tabs with the arrow keys, Home and End (roving tabindex)", async () => {
+    stubApi(routes());
+    renderEditor();
+    await nameField();
+
+    const edit = screen.getByRole("tab", { name: "Редагувати" });
+    const preview = screen.getByRole("tab", { name: "Перегляд" });
+    expect(edit).toHaveAttribute("aria-controls", "editor-panes");
+    expect([edit.tabIndex, preview.tabIndex]).toEqual([0, -1]);
+
+    edit.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(preview).toHaveAttribute("aria-selected", "true");
+    expect(preview).toHaveFocus();
+    expect([edit.tabIndex, preview.tabIndex]).toEqual([-1, 0]);
+    expect(document.getElementById("editor-panes")).toHaveAttribute("data-pane", "preview");
+
+    await userEvent.keyboard("{ArrowRight}"); // wraps round
+    expect(edit).toHaveAttribute("aria-selected", "true");
+    expect(edit).toHaveFocus();
+    await userEvent.keyboard("{End}");
+    expect(preview).toHaveFocus();
+    await userEvent.keyboard("{Home}");
+    expect(edit).toHaveFocus();
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(preview).toHaveAttribute("aria-selected", "true");
   });
 });

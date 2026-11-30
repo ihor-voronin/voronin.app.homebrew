@@ -1,5 +1,7 @@
+from dataclasses import replace
 from pathlib import Path
 
+import psycopg_pool
 import pytest
 from fastapi.testclient import TestClient
 from identity.identity_fakes import LOGIN_KEY, fake_deps, make_settings
@@ -19,6 +21,32 @@ def test_healthz_ok():
     response = client.get("/healthz")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_healthz_checks_the_database():
+    pings: list[int] = []
+    deps = replace(fake_deps(), db_ping=lambda: pings.append(1))
+
+    response = TestClient(create_app(make_settings(), deps=deps)).get("/healthz")
+
+    assert response.status_code == 200
+    assert pings == [1]
+
+
+def test_healthz_503_when_the_database_fails(caplog: pytest.LogCaptureFixture):
+    def failing() -> None:
+        raise psycopg_pool.PoolTimeout("couldn't get a connection after 1.50 sec")
+
+    deps = replace(fake_deps(), db_ping=failing)
+
+    response = TestClient(create_app(make_settings(), deps=deps)).get("/healthz")
+
+    assert response.status_code == 503
+    assert response.headers["content-type"].startswith("application/problem+json")
+    assert response.headers["cache-control"] == "no-store"
+    body = response.json()
+    assert (body["status"], body["code"], body["instance"]) == (503, "unavailable", "/healthz")
+    assert "PoolTimeout" in caplog.text
 
 
 def test_settings_from_env_defaults():

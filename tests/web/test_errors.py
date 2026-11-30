@@ -99,7 +99,12 @@ def test_initialised_with_the_agreed_options(transport: CollectingTransport) -> 
     assert options["release"] == "abc1234"
     assert options["traces_sample_rate"] == 0
     assert options["profiles_sample_rate"] == 0
-    assert options["send_default_pii"] is False
+    # Not set: deprecated in sentry-sdk 2.77; unset it resolves to "no PII" and keeps the SDK's EventScrubber.
+    # `data_collection` is not passed either: providing it switches the EventScrubber off.
+    assert options.get("send_default_pii") in (None, False)
+    collection = options.get("data_collection") or {}
+    assert collection.get("provided_by_user", False) is False
+    assert collection.get("user_info", False) is False
     assert options["max_request_body_size"] == "never"
     assert options["include_local_variables"] is False
 

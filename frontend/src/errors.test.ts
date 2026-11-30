@@ -68,6 +68,15 @@ describe("initErrors()", () => {
     expect(before({ category: "ui.click", message: "button" })).not.toBeNull();
   });
 
+  it("blanks names in click breadcrumbs when they are recorded", () => {
+    inject(CONFIG);
+    initErrors();
+    const before = vi.mocked(Sentry.init).mock.calls[0][0]!.beforeBreadcrumb!;
+
+    const crumb = before({ category: "ui.click", message: 'main.vo-page > article.hb-card[aria-label="Вогняна куля"] > h1' });
+    expect(crumb?.message).toBe("main.vo-page > article.hb-card[aria-label] > h1");
+  });
+
   it("reports only after it started", async () => {
     vi.resetModules(); // `started` is the module's own state
     const fresh = await import("./errors");
@@ -103,7 +112,7 @@ describe("scrubEvent()", () => {
       breadcrumbs: [
         { category: "ui.input", message: "input#name", timestamp: 1 },
         { category: "console", message: "draft: Вогняна куля", level: "log", timestamp: 2 },
-        { category: "ui.click", message: "button.vo-btn", timestamp: 3 },
+        { category: "ui.click", message: 'article.hb-card[aria-label="Вогняна куля"] > p', timestamp: 3 },
         { category: "navigation", data: { from: `/e/${ID}/edit`, to: "/library" }, timestamp: 4 },
         { category: "fetch", type: "http", data: { url: `/api/v1/entries/${ID}/draft?x=1`, method: "PUT", status_code: 200 } },
         { category: "xhr", type: "http", data: { url: "https://homebrew.voronin.app/some/private/page", method: "GET" } },
@@ -157,6 +166,24 @@ describe("scrubEvent()", () => {
   it("leaves no id and no personal text anywhere", () => {
     const text = JSON.stringify(scrubEvent(dirty() as never));
     for (const secret of [ID, "olena", "sub-1", "Вогняна", "secret", "token=abc"]) expect(text).not.toContain(secret);
+  });
+
+  it.each([
+    ['article.hb-card[aria-label="Вогняна куля"] > h1.hb-card-title', "article.hb-card[aria-label] > h1.hb-card-title"],
+    ['li > button.vo-btn[type="button"][aria-label="Прибрати вміння «Лють»"]', 'li > button.vo-btn[type="button"][aria-label]'],
+    ['span.vo-avatar[aria-label="Олена Іваненко"]', "span.vo-avatar[aria-label]"],
+    ['img[alt="Вогняна куля"][title="Вогняна куля"]', "img[alt][title]"],
+    ['input#q[name="Вогняна куля"][placeholder="Вогняна куля"][value="Вогняна куля"]', "input#q[name][placeholder][value]"],
+    ['button[aria-label="Сказав "так" Вогняна"] > span', "button[aria-label] > span"],
+    ['button[aria-label="незакрите "Вогняна', "button[aria-label]"],
+  ])("blanks the text attributes of a ui breadcrumb: %s", (message, expected) => {
+    const event = scrubEvent({ breadcrumbs: [{ category: "ui.click", message, timestamp: 1 }] } as never)!;
+    expect(event.breadcrumbs![0].message).toBe(expected);
+  });
+
+  it("leaves other breadcrumbs' messages to the id templating", () => {
+    const event = scrubEvent({ breadcrumbs: [{ category: "navigation", message: '[title="x"]', timestamp: 1 }] } as never)!;
+    expect(event.breadcrumbs![0].message).toBe('[title="x"]');
   });
 
   it("cuts an exception message to 200 characters", () => {

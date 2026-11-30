@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import shutil
+import time
 from pathlib import Path
 
 import psycopg
 import pytest
 from conftest import Postgres
 from psycopg import errors
+from psycopg_pool import PoolTimeout
 
 from homebrew.db import migrate as migrations
+from homebrew.db.postgres import PING_TIMEOUT_S, make_pool, ping
 
 pytestmark = pytest.mark.integration
 
@@ -67,3 +70,27 @@ def test_category_check(pg: Postgres) -> None:
         connection.execute(insert, ("hb-aaaaaaaaaa", "spell"))
         with pytest.raises(errors.CheckViolation):
             connection.execute(insert, ("hb-bbbbbbbbbb", "monster"))
+
+
+def test_ping_answers_through_the_pool(pg: Postgres) -> None:
+    pool = make_pool(pg.app_url)
+    pool.open()
+    try:
+        ping(pool)
+    finally:
+        pool.close()
+
+
+def test_ping_fails_fast_with_a_wrong_password(pg: Postgres) -> None:
+    """A wrong `database.env`: `/healthz` must fail (503) within the image's health-check timeout."""
+    wrong = pg.app_url.replace("://homebrew_app:", "://homebrew_app:wrong-", 1)
+    assert wrong != pg.app_url
+    pool = make_pool(wrong)
+    pool.open()
+    try:
+        started = time.monotonic()
+        with pytest.raises(PoolTimeout):
+            ping(pool)
+        assert time.monotonic() - started < PING_TIMEOUT_S + 1
+    finally:
+        pool.close()

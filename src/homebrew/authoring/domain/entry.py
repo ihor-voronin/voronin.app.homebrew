@@ -37,6 +37,7 @@ class HomebrewEntry:
     latest_version: int = 0
     forked_from: str | None = None
     archived_at: datetime | None = None
+    created_at: datetime | None = None  # set by the service from its clock; counts towards the daily creation cap
 
     def __post_init__(self) -> None:
         EntryId(self.id)

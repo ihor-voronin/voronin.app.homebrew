@@ -9,7 +9,8 @@
 //  - of the request only the url, reduced to templates (`/`, `/library`, `/new`, `/e/[id]`,
 //    `/e/[id]/edit`; `/api/...` with ids replaced; anything else `/[other]`): no headers, cookies, body, query;
 //  - breadcrumbs: typed input (`ui.input`) and console output are dropped (they can hold the draft); the rest keep
-//    their type and category, and of their `data` only urls (templated), the method and the status;
+//    their type and category, and of their `data` only urls (templated), the method and the status; in `ui.*`
+//    messages the values of aria-label, title, alt, name, placeholder and value are blanked (names live there);
 //  - entry ids (`hb-` and ten letters) are `[id]` in every string.
 // The app never attaches state, drafts, names or the signed-in person (no `setUser`, `setContext`, `setExtra`).
 
@@ -43,6 +44,11 @@ const KEPT_CRUMB_DATA = ["url", "method", "status_code", "reason", "from", "to"]
 const MAX_TEXT = 200;
 const URL_KEYS = new Set(["url", "from", "to"]);
 const KEPT_CONTEXTS = new Set(["browser", "os", "device", "trace"]);
+/** In a `ui.*` breadcrumb's message (the SDK's `htmlTreeAsString` of the clicked element and its ancestors), the
+ * attributes that carry page text: entry and feature names (`aria-label`), the signed-in person's name (the avatar),
+ * what a field holds. Their values are blanked, `[aria-label="Вогняна куля"]` becomes `[aria-label]`; an
+ * unterminated value (a `"` inside it) is cut to the end of the message. */
+const TEXT_ATTRS = /\[(aria-label|title|alt|name|placeholder|value)="[\s\S]*?(?:"\](?=\[| > |$)|$)/g;
 
 let started = false;
 
@@ -87,7 +93,14 @@ function walk<T>(value: T): T {
   return value;
 }
 
-function scrubCrumb(crumb: Crumb): Crumb {
+/** A `ui.*` breadcrumb with the text attributes of its message blanked; any other breadcrumb as it is. */
+function blankUiText(crumb: Crumb): Crumb {
+  if (!crumb.category?.startsWith("ui.") || typeof crumb.message !== "string") return crumb;
+  return { ...crumb, message: crumb.message.replace(TEXT_ATTRS, "[$1]") };
+}
+
+function scrubCrumb(raw: Crumb): Crumb {
+  const crumb = blankUiText(raw);
   if (typeof crumb.data !== "object" || crumb.data === null) return crumb;
   const kept: Record<string, unknown> = {};
   for (const key of KEPT_CRUMB_DATA) {
@@ -133,7 +146,7 @@ export function initErrors(): boolean {
     tracesSampleRate: 0,
     // No Replay and no tracing integration: the browser SDK's defaults hold neither.
     beforeSend: scrubEvent,
-    beforeBreadcrumb: (crumb) => (DROPPED_CRUMBS.has(crumb.category ?? "") ? null : crumb),
+    beforeBreadcrumb: (crumb) => (DROPPED_CRUMBS.has(crumb.category ?? "") ? null : blankUiText(crumb)),
   });
   started = true;
   return true;

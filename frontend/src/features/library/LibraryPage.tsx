@@ -5,7 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ApiError, type Category, getLibrary, getMine, type LibraryItem, type MineEntry } from "../../api/client";
 import { loginUrl } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
-import { EmptyState, Notice, Row, Rows, Spinner, Tag } from "../../brand";
+import { EmptyState, Notice, Row, Rows, Spinner, Tabs, Tag } from "../../brand";
 import dndMark from "voronin.app.brand/assets/projects/dnd/favicon-32.svg";
 import { KINDS, kindOf } from "../kinds";
 
@@ -130,6 +130,25 @@ export function LibraryPage() {
     const selected = KINDS.find((entry) => entry.id === kind) ?? KINDS[0];
     const here = visible.filter((item) => item.category === selected.id);
     const creating = selected.editable ? selected : KINDS[0];
+    const panel =
+      here.length > 0 ? (
+        <Rows label={selected.plural}>
+          {here.map((item) => (
+            <ItemRow key={item.id} item={item} selected />
+          ))}
+        </Rows>
+      ) : (
+        <EmptyState
+          title="Ще нічого не створено"
+          text="Опишіть запис у редакторі: його картку можна буде опублікувати й передати за посиланням."
+          action={
+            <Link className="vo-btn vo-btn-primary" to={`/new?kind=${creating.id}`}>
+              {creating.create}
+            </Link>
+          }
+        />
+      );
+    // The brand's Tabs: roving focus with the arrow keys, Home and End, and the tab/panel ids (WAI-ARIA tabs).
     body = (
       <div className="vo-stack">
         <div className="vo-cluster" role="group" aria-label="Показати">
@@ -140,43 +159,18 @@ export function LibraryPage() {
             Збережені
           </button>
         </div>
-        <div>
-          <div className="vo-tabs" role="tablist" aria-label="Тип запису">
-            {KINDS.map((entry) => (
-              <button
-                key={entry.id}
-                type="button"
-                role="tab"
-                className="vo-tab"
-                aria-selected={entry.id === selected.id}
-                tabIndex={entry.id === selected.id ? 0 : -1}
-                onClick={() => setKind(entry.id)}
-              >
-                {entry.plural}
-                <span className="vo-tab-count">{visible.filter((item) => item.category === entry.id).length}</span>
-              </button>
-            ))}
-          </div>
-          <div className="vo-tabpanel app-library-panel" role="tabpanel" tabIndex={0}>
-            {here.length > 0 ? (
-              <Rows label={selected.plural}>
-                {here.map((item) => (
-                  <ItemRow key={item.id} item={item} selected />
-                ))}
-              </Rows>
-            ) : (
-              <EmptyState
-                title="Ще нічого не створено"
-                text="Опишіть запис у редакторі: його картку можна буде опублікувати й передати за посиланням."
-                action={
-                  <Link className="vo-btn vo-btn-primary" to={`/new?kind=${creating.id}`}>
-                    {creating.create}
-                  </Link>
-                }
-              />
-            )}
-          </div>
-        </div>
+        <Tabs
+          className="app-library-tabs"
+          label="Тип запису"
+          value={selected.id}
+          onChange={(id) => setKind(id as Category)}
+          tabs={KINDS.map((entry) => ({
+            id: entry.id,
+            label: entry.plural,
+            count: visible.filter((item) => item.category === entry.id).length,
+            content: entry.id === selected.id ? panel : null,
+          }))}
+        />
       </div>
     );
   }

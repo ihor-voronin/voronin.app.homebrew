@@ -25,6 +25,7 @@ from homebrew.shared.events import (
 from homebrew.shared.ids import new_entry_id
 
 MAX_ENTRIES_PER_AUTHOR = 200
+MAX_ENTRIES_CREATED_PER_DAY = 50  # archived entries count too: create-then-delete cannot grow the database unbounded
 MAX_PUBLISHES_PER_DAY = 50
 MAX_DRAFT_BYTES = 256 * 1024
 
@@ -66,8 +67,8 @@ class AuthoringService:
         if category not in CATEGORIES:
             raise ValueError(f"Категорія {category!r} не підтримується: лише {', '.join(CATEGORIES)}")
         _check_size(draft)
-        self._check_entry_quota(sub)
-        entry = HomebrewEntry(id=new_entry_id(), author_sub=sub, category=category, draft=draft)
+        now = self._check_entry_quota(sub)
+        entry = HomebrewEntry(id=new_entry_id(), author_sub=sub, category=category, draft=draft, created_at=now)
         self._store.create(entry)
         self._bus.publish(EntryCreated(entry_id=entry.id, author_sub=sub, category=category))
         return entry
@@ -116,7 +117,7 @@ class AuthoringService:
         """A copy of the author's own entry, from its current draft (a version keeps only the built records, not
         the draft, so the draft is what there is to copy). Sharing settings are copied too."""
         source = self._own(sub, entry_id)
-        self._check_entry_quota(sub)
+        now = self._check_entry_quota(sub)
         fork = HomebrewEntry(
             id=new_entry_id(),
             author_sub=sub,
@@ -125,6 +126,7 @@ class AuthoringService:
             visibility=source.visibility,
             show_author=source.show_author,
             forked_from=source.id,
+            created_at=now,
         )
         self._store.create(fork)
         self._bus.publish(EntryForked(from_id=source.id, to_id=fork.id))
@@ -238,9 +240,15 @@ class AuthoringService:
             raise ArchivedEntry(entry_id)
         return entry
 
-    def _check_entry_quota(self, sub: str) -> None:
+    def _check_entry_quota(self, sub: str) -> datetime:
+        """Both caps on new entries (create and fork): the total of live ones and the new ones of this UTC day.
+        Returns the moment to stamp the new entry with."""
         if self._store.count_by_author(sub) >= MAX_ENTRIES_PER_AUTHOR:
             raise LimitReached(f"Не більше {MAX_ENTRIES_PER_AUTHOR} записів на автора")
+        now = self._clock.now()
+        if self._store.created_since(sub, _utc_midnight(now)) >= MAX_ENTRIES_CREATED_PER_DAY:
+            raise LimitReached(f"Не більше {MAX_ENTRIES_CREATED_PER_DAY} нових записів на добу")
+        return now
 
 
 def _check_size(draft: Draft) -> None:

@@ -20,3 +20,15 @@ def make_pool(url: str, *, max_size: int = 5) -> ConnectionPool:
         check=ConnectionPool.check_connection,
         kwargs={"application_name": "homebrew"},
     )
+
+
+#: Well under the image's HEALTHCHECK (urlopen timeout 2 s, check timeout 3 s).
+PING_TIMEOUT_S = 1.5
+
+
+def ping(pool: ConnectionPool, *, timeout: float = PING_TIMEOUT_S) -> None:
+    """`SELECT 1` through the pool, for `/healthz`: raises when no connection comes within `timeout` (a wrong
+    `database.env`, the role's connection limit, PostgreSQL down) or the query outlives it."""
+    with pool.connection(timeout=timeout) as conn:
+        conn.execute(f"SET LOCAL statement_timeout = {int(timeout * 1000)}")
+        conn.execute("SELECT 1")

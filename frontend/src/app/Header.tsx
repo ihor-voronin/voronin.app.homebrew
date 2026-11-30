@@ -34,7 +34,9 @@ export function Header() {
   if (me.data) {
     end = (
       <div className="vo-cluster">
-        <Avatar name={me.data.name} src={me.data.picture ?? undefined} size="sm" />
+        {/* Initials only, never `me.data.picture`: it is a third-party URL (Google, Telegram…) that the CSP's
+            img-src refuses, and loading it would contact that party before any consent. */}
+        <Avatar name={me.data.name} size="sm" />
         <span className="app-user-name">{me.data.name}</span>
         <Button variant="ghost" className="vo-btn-sm" onClick={signOut}>
           {failed ? "Не вдалося вийти. Ще раз" : "Вийти"}

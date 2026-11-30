@@ -10,3 +10,5 @@ deploy/secrets/local/
 local/
 # Plan workspaces of the subagent-driven process (ledger, briefs, reports).
 .superpowers/
+# Temp dirs pytest makes in the cwd when the system temp dir is not writable (sandboxed runs).
+pytest-of-*/

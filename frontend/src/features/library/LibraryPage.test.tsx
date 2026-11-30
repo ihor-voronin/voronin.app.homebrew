@@ -63,6 +63,32 @@ describe("LibraryPage", () => {
     expect(within(row as HTMLElement).queryByRole("link")).not.toBeInTheDocument();
   });
 
+  it("moves between the kind tabs with the arrow keys, Home and End, and links tabs and panel", async () => {
+    signedIn();
+    renderAt(<LibraryPage />, "/library");
+
+    const spells = await screen.findByRole("tab", { name: /Закляття/ });
+    const items = screen.getByRole("tab", { name: /Предмети/ });
+    const panel = screen.getByRole("tabpanel");
+    expect(spells).toHaveAttribute("aria-controls", panel.id);
+    expect(panel).toHaveAttribute("aria-labelledby", spells.id);
+    expect([spells.tabIndex, items.tabIndex]).toEqual([0, -1]);
+
+    spells.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(items).toHaveAttribute("aria-selected", "true");
+    expect(items).toHaveFocus();
+    expect([spells.tabIndex, items.tabIndex]).toEqual([-1, 0]);
+    expect(within(screen.getByRole("tabpanel")).getByRole("link", { name: /Компас блукальця/ })).toBeInTheDocument();
+
+    await userEvent.keyboard("{End}");
+    expect(screen.getByRole("tab", { name: /Види/ })).toHaveFocus();
+    await userEvent.keyboard("{Home}");
+    expect(spells).toHaveFocus();
+    await userEvent.keyboard("{ArrowLeft}"); // wraps round to the last
+    expect(screen.getByRole("tab", { name: /Види/ })).toHaveAttribute("aria-selected", "true");
+  });
+
   it("shows «Ще нічого не створено» with «Створити закляття» when the library is empty", async () => {
     signedIn([], []);
     renderAt(<LibraryPage />, "/library");

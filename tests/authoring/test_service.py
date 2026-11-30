@@ -1,5 +1,6 @@
 import json
 from dataclasses import replace
+from datetime import timedelta
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,7 @@ from authoring.fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
 
 from homebrew.authoring.application.service import (
     MAX_DRAFT_BYTES,
+    MAX_ENTRIES_CREATED_PER_DAY,
     MAX_ENTRIES_PER_AUTHOR,
     MAX_PUBLISHES_PER_DAY,
     AuthoringService,
@@ -169,22 +171,71 @@ def test_unknown_entry_is_not_found(service):
         service.publish(ALICE, "hb-aaaaaaaaaa")
 
 
-def test_entry_limit_200(service):
-    for _ in range(MAX_ENTRIES_PER_AUTHOR):
-        service.create(ALICE, "spell", spell())
+def create_over_days(service, clock, count: int, sub: str = ALICE) -> list:
+    """`count` new entries, moving the clock a day on whenever today's creation cap is used up."""
+    entries = []
+    for i in range(count):
+        if i and i % MAX_ENTRIES_CREATED_PER_DAY == 0:
+            clock.current += timedelta(days=1)
+        entries.append(service.create(sub, "spell", spell()))
+    clock.current += timedelta(days=1)
+    return entries
+
+
+def test_entry_limit_200(service, clock):
+    create_over_days(service, clock, MAX_ENTRIES_PER_AUTHOR)
 
     with pytest.raises(LimitReached):
         service.create(ALICE, "spell", spell())
     assert service.create(BOB, "spell", spell()).author_sub == BOB
 
 
-def test_fork_counts_towards_entry_limit(service):
-    entry = service.create(ALICE, "spell", spell())
-    for _ in range(MAX_ENTRIES_PER_AUTHOR - 1):
-        service.create(ALICE, "spell", spell())
+def test_fork_counts_towards_entry_limit(service, clock):
+    entry = create_over_days(service, clock, MAX_ENTRIES_PER_AUTHOR)[0]
 
     with pytest.raises(LimitReached):
         service.fork(ALICE, entry.id)
+
+
+def test_create_limit_50_per_day(service, clock):
+    clock.current = at(2026, 11, 30, 23, 59)
+    for _ in range(MAX_ENTRIES_CREATED_PER_DAY):
+        service.create(ALICE, "spell", spell())
+
+    with pytest.raises(LimitReached, match=str(MAX_ENTRIES_CREATED_PER_DAY)):
+        service.create(ALICE, "spell", spell())
+    assert service.create(BOB, "spell", spell()).author_sub == BOB  # the cap is per author
+
+    clock.current = at(2026, 12, 1, 0, 1)
+    assert service.create(ALICE, "spell", spell()).author_sub == ALICE
+
+
+def test_archived_entries_still_count_towards_the_day_cap(service, store):
+    """Create-then-delete must not grow the database without bound: archiving keeps the row, so it keeps counting."""
+    for _ in range(MAX_ENTRIES_CREATED_PER_DAY):
+        entry = service.create(ALICE, "spell", spell())
+        service.archive(ALICE, entry.id)
+
+    with pytest.raises(LimitReached):
+        service.create(ALICE, "spell", spell())
+    assert len(store.entries) == MAX_ENTRIES_CREATED_PER_DAY  # archive is still a soft delete
+
+
+def test_fork_counts_towards_the_day_cap(service):
+    entry = service.create(ALICE, "spell", spell())
+    for _ in range(MAX_ENTRIES_CREATED_PER_DAY - 1):
+        service.fork(ALICE, entry.id)
+
+    with pytest.raises(LimitReached):
+        service.fork(ALICE, entry.id)
+
+
+def test_new_entries_are_stamped_with_the_clock(service, clock):
+    entry = service.create(ALICE, "spell", spell())
+    clock.current = at(2026, 12, 2)
+
+    assert entry.created_at == at(2026, 11, 30)
+    assert service.fork(ALICE, entry.id).created_at == at(2026, 12, 2)
 
 
 def test_publish_limit_50_per_day(service, clock):
@@ -326,10 +377,8 @@ def test_archiving_someone_elses_entry_is_refused_even_when_archived(service):
         service.archive(BOB, entry.id)
 
 
-def test_archived_entries_free_room_under_the_limit(service):
-    first = service.create(ALICE, "spell", spell())
-    for _ in range(MAX_ENTRIES_PER_AUTHOR - 1):
-        service.create(ALICE, "spell", spell())
+def test_archived_entries_free_room_under_the_limit(service, clock):
+    first = create_over_days(service, clock, MAX_ENTRIES_PER_AUTHOR)[0]
     with pytest.raises(LimitReached):
         service.create(ALICE, "spell", spell())
 

@@ -42,6 +42,7 @@ def store(pg: Postgres) -> PostgresEntryStore:
 
 
 def new_entry(entry_id: str, sub: str = ALICE, **changes) -> HomebrewEntry:
+    changes.setdefault("created_at", datetime(2026, 11, 30, 8, tzinfo=UTC))
     return HomebrewEntry(id=entry_id, author_sub=sub, category="spell", draft=fixture("spell"), **changes)
 
 
@@ -132,6 +133,25 @@ def test_counts_and_by_author(store: PostgresEntryStore) -> None:
     assert store.published_since(ALICE, midnight) == 2  # published versions count even when archived
     assert store.published_since(BOB, midnight) == 1
     assert store.published_since(ALICE, datetime(2026, 12, 1, tzinfo=UTC)) == 0
+
+
+def test_created_since_counts_archived_entries(store: PostgresEntryStore) -> None:
+    midnight = datetime(2026, 11, 30, tzinfo=UTC)
+    store.create(new_entry("hb-aaaaaaaaaa", created_at=datetime(2026, 11, 29, 23, 59, tzinfo=UTC)))
+    store.create(new_entry("hb-bbbbbbbbbb", created_at=datetime(2026, 11, 30, 0, 1, tzinfo=UTC)))
+    store.create(new_entry("hb-cccccccccc"))
+    store.create(new_entry("hb-dddddddddd", sub=BOB))
+    store.archive("hb-cccccccccc", midnight)
+
+    assert store.created_since(ALICE, midnight) == 2  # archived entries count: deleting does not undo a creation
+    assert store.created_since(BOB, midnight) == 1
+    assert store.created_since(ALICE, datetime(2026, 12, 1, tzinfo=UTC)) == 0
+
+
+def test_created_at_defaults_to_now(store: PostgresEntryStore) -> None:
+    store.create(new_entry("hb-aaaaaaaaaa", created_at=None))
+
+    assert store.get("hb-aaaaaaaaaa").created_at is not None
 
 
 def test_reassign(store: PostgresEntryStore) -> None:

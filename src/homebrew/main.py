@@ -4,13 +4,15 @@
 `Settings.from_env(os.environ)`, built on first access, so importing this module (tests do) needs no environment.
 """
 
+import logging
 import os
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from typing import Any
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse, Response
 from psycopg_pool import ConnectionPool
 
 from homebrew.authoring.api.errors import install_authoring_errors
@@ -44,8 +46,10 @@ from homebrew.shared.errors import AppError
 from homebrew.shared.events import AccountsMerged, EventBus
 from homebrew.web.cross_site import install_cross_site_guard
 from homebrew.web.errors import init_error_reporting
-from homebrew.web.problem import install_problem_handlers
+from homebrew.web.problem import install_problem_handlers, problem
 from homebrew.web.spa import install_spa
+
+logger = logging.getLogger("homebrew.main")
 
 #: Failures that are expected, answered as 4xx problems and never reported to Sentry: the one list that decides it
 #: (every context's own error family, the shared `AppError`, and sign-in / dnd-sheet token failures).
@@ -76,6 +80,9 @@ class Deps:
     card_renderer: CardRenderer | None = None
     #: The database pool behind the stores, opened and closed with the app (none in tests).
     pool: ConnectionPool | None = None
+    #: `/healthz`'s database check (`SELECT 1` through the pool, short timeout); raises when the database is not
+    #: reachable. `None` skips it (tests without a database).
+    db_ping: Callable[[], None] | None = None
 
 
 def build_deps(settings: Settings) -> Deps:
@@ -83,7 +90,7 @@ def build_deps(settings: Settings) -> Deps:
     from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir  # noqa: PLC0415
     from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore  # noqa: PLC0415
     from homebrew.cards.infrastructure.postgres_cards import PostgresCardStore  # noqa: PLC0415
-    from homebrew.db.postgres import make_pool  # noqa: PLC0415
+    from homebrew.db.postgres import make_pool, ping  # noqa: PLC0415
     from homebrew.identity.infrastructure.id_oidc import IdClient  # noqa: PLC0415
     from homebrew.identity.infrastructure.postgres_identity import (  # noqa: PLC0415
         PostgresSessionStore,
@@ -103,6 +110,7 @@ def build_deps(settings: Settings) -> Deps:
         cards=PostgresCardStore(pool.connection),
         dnd_verifier=DndJwtVerifier(settings.dnd_jwks_url) if settings.dnd_jwks_url else None,
         pool=pool,
+        db_ping=lambda: ping(pool),
     )
 
 
@@ -157,14 +165,29 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     app.include_router(publishing_router)
     app.include_router(cards_router)
 
-    @app.get("/healthz")
-    def healthz() -> dict[str, str]:
-        return {"status": "ok"}
+    _install_healthz(app, deps)
 
     # Last: the SPA's pages, assets, robots.txt and sitemap.xml (never under /api).
     install_spa(app, settings, entry_pages(authoring, auth))
 
     return app
+
+
+def _install_healthz(app: FastAPI, deps: Deps) -> None:
+    @app.get("/healthz")
+    def healthz(request: Request) -> Response:
+        """Unauthenticated and cheap: up, and the database answers (so a wrong `database.env` fails the deploy's
+        health wait and rolls back instead of going live with every API call a 500)."""
+        if deps.db_ping is not None:
+            try:
+                deps.db_ping()
+            except Exception as error:  # any failure means "not healthy"; its type is enough to log
+                logger.warning("healthz: the database check failed (%s)", type(error).__name__)
+                title, detail = "Сервіс недоступний", "База даних не відповідає. Спробуйте за хвилину."
+                response = problem(503, title, detail, "unavailable", request)
+                response.headers["Cache-Control"] = "no-store"
+                return response
+        return JSONResponse({"status": "ok"})
 
 
 def __getattr__(name: str) -> Any:

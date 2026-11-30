@@ -56,6 +56,8 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
-    sourcemap: true,
+    // No public source maps: nothing uploads them to Sentry (no sentry-cli or Sentry Vite plugin), so they would only
+    // serve the readable source under /assets/ with a year of cache.
+    sourcemap: false,
   },
 });
