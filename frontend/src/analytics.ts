@@ -1,17 +1,16 @@
 // Google Analytics 4, only after the visitor agrees (brand docs/guide/analytics.md, docs/components/Consent.md).
 //
 // The brand's consent.js owns the consent: the banner, the cookie `vo_consent`, loading gtag.js (nothing is requested
-// from Google before «Дозволити аналітику»). The server puts it on the page only when `HOMEBREW_GA_ID` is set. This
-// file never loads Google and never forks that logic: it reads `window.VoConsent` and talks to the `gtag` queue.
+// from Google before «Дозволити аналітику»). The server puts it on the page only when `HOMEBREW_GA_ID` is set, with
+// `data-pageview="manual"`: consent.js sends no page view. This file never loads Google and never forks that logic: it
+// reads `window.VoConsent` and calls consent.js's own `window.gtag`. The app never defines `window.gtag` itself:
+// consent.js treats its presence as "Google is loaded" and would queue a consent update on a stale refusal, which
+// Consent Mode would then let win over a later grant.
 //
 // What reaches Google, and why no private path or real entry id can:
-//  - consent.js runs `gtag('config', id)`, and gtag.js then reports a page view of the page's own address. So before
-//    that can happen the app records, with a `set` pushed to `dataLayer` (no request; `window.gtag` is not defined by the app), where the visitor is, as a
-//    template: `page_location` / `page_path` have ids as `[id]` and no query, `page_title` is «homebrew» (a card's
-//    title is its name), `page_referrer` is templated too. `set` is gtag's default for every later call, so the
-//    events carry the same location. The app's script runs before consent.js (spa.py puts consent.js last), so this
-//    holds for a visitor who agreed earlier as well as for one who agrees now.
-//  - Later client-side moves update the same `set` and, only if the visitor agreed, send `page_view` by hand.
+//  - A page view is sent by hand on every route (the first render and each client-side move) and again right after the
+//    visitor agrees (`vo:consent`), for the current route. Its `page_location` is origin + a path template (`/e/:id`),
+//    never the real path, query or hash; its `page_title` is a generic name of the screen, never a card's title.
 //    (The stream's «Page changes based on browser history events» must be off in GA4, else gtag.js reports them.)
 //  - Events carry short property values from a list, never names, texts or ids.
 //
@@ -31,32 +30,36 @@ declare global {
   }
 }
 
-/** The screens of the app, as they are reported. */
-const KNOWN = new Set(["/", "/library", "/new", "/e/[id]", "/e/[id]/edit"]);
-const OTHER = "/[other]";
-const TITLE = "homebrew";
-const ENTRY_PATH = /^\/e\/[^/]+(\/edit)?\/?$/;
-
-/** The path as it may be reported: ids are `[id]`. Anything else is the path itself. */
-export function template(pathname: string): string {
-  const found = ENTRY_PATH.exec(pathname);
-  if (!found) return pathname;
-  return found[1] ? "/e/[id]/edit" : "/e/[id]";
+export interface Screen {
+  template: string;
+  title: string;
 }
 
-/** What a screen is reported as: its template without a query, or `/[other]` for a path that is not a screen. */
-export function reportable(pathname: string): string {
-  const path = template(pathname.split(/[?#]/)[0]);
-  return KNOWN.has(path) ? path : OTHER;
+const GENERIC: Screen = { template: "/:other", title: "homebrew" };
+const SCREENS: Record<string, Screen> = {
+  "/": { template: "/", title: "homebrew" },
+  "/library": { template: "/library", title: "Бібліотека" },
+  "/new": { template: "/new", title: "Новий запис" },
+};
+const CARD: Screen = { template: "/e/:id", title: "Картка" };
+const EDITOR: Screen = { template: "/e/:id/edit", title: "Редактор" };
+const ENTRY_PATH = /^\/e\/([^/]+)(\/edit)?\/?$/;
+
+/** A card (`/e/:id`) or editor (`/e/:id/edit`) route, with its real id; null for any other path. The one place the
+ * shape of an entry route is known (page views report `:id`, Sentry `[id]`). */
+export function entryRoute(pathname: string): { kind: "card" | "edit"; id: string } | null {
+  const found = ENTRY_PATH.exec(pathname.split(/[?#]/)[0]);
+  return found ? { kind: found[2] ? "edit" : "card", id: found[1] } : null;
 }
 
-/** Queues a command for gtag.js (it reads `arguments` objects from `dataLayer`, not arrays). The app never defines
- * `window.gtag`: consent.js treats its presence as "Google is loaded" and would queue a consent update on a stale
- * refusal, which Consent Mode would then let win over a later grant. */
-function queue(..._command: unknown[]): void {
-  window.dataLayer = window.dataLayer ?? [];
-  // eslint-disable-next-line prefer-rest-params
-  window.dataLayer.push(arguments);
+/** What a route is reported as: its template and generic title. Query and hash are dropped, a real id never survives,
+ * and a path that is not one of the app's screens is `/:other`. */
+export function screenOf(pathname: string): Screen {
+  const path = pathname.split(/[?#]/)[0];
+  const entry = entryRoute(path);
+  if (entry) return entry.kind === "edit" ? EDITOR : CARD;
+  const bare = path.length > 1 ? path.replace(/\/$/, "") : path;
+  return Object.hasOwn(SCREENS, bare) ? SCREENS[bare] : GENERIC;
 }
 
 /** Calls consent.js's own `window.gtag`, which exists only once the visitor agreed. */
@@ -68,56 +71,60 @@ function granted(): boolean {
   return window.VoConsent?.get() === "granted";
 }
 
-/** `document.referrer` as it may be reported: this site's address as a template, another site's without its query. */
-function referrerNow(): string {
-  if (!document.referrer) return "";
-  try {
-    const url = new URL(document.referrer);
-    const own = url.origin === window.location.origin;
-    return `${url.origin}${own ? reportable(url.pathname) : url.pathname}`;
-  } catch {
-    return "";
-  }
+/** The route the visitor is on, the templated address of the one before it, and the route already reported
+ * (StrictMode runs effects twice; a grant for a route that was already reported must not repeat it). */
+let current: string = window.location.pathname;
+let before = "";
+let sent: string | null = null;
+
+function locationOf(pathname: string): string {
+  return `${window.location.origin}${screenOf(pathname).template}`;
 }
 
-let shown: string | null = null;
-let previous = "";
-
-/** Records the screen as gtag's page defaults. Returns the params of a page view of it. */
-function enter(pathname: string, referrer: string): Record<string, string> {
-  const path = reportable(pathname);
-  const params = {
-    page_location: `${window.location.origin}${path}`,
-    page_path: path,
-    page_title: TITLE,
-    page_referrer: referrer,
+/** What every call to gtag carries about the page. consent.js's `config` sets `page_location` to the REAL path at
+ * load, and gtag.js adds the document title (a card's title is its name) and `document.referrer`: each is overridden
+ * here with the template, the generic title and the previous route's template, so no real id or name can leave. */
+function pageParams(pathname: string): Record<string, string> {
+  return {
+    page_location: locationOf(pathname),
+    page_title: screenOf(pathname).title,
+    page_referrer: before,
   };
-  shown = pathname;
-  previous = params.page_location;
+}
+
+function send(pathname: string): void {
+  sent = pathname;
   try {
-    queue("set", params);
+    gtag("event", "page_view", pageParams(pathname));
   } catch {
     // Analytics must never break the page.
   }
-  return params;
 }
 
-/** Called once, before the app renders: the screen the visitor opened. The page view of it is consent.js's own
- * (`gtag('config')`), reported with the location recorded here. */
+function onConsent(): void {
+  if (!granted()) {
+    sent = null; // a later grant reports the route again
+    return;
+  }
+  if (current !== sent) send(current);
+}
+
+/** Called once, before the app renders: starts listening for the visitor's choice. The first page view is the
+ * router's (`pageView` on the first render), or the grant's if the visitor has not agreed yet. */
 export function initAnalytics(): void {
-  enter(window.location.pathname, referrerNow());
+  current = window.location.pathname;
+  before = "";
+  sent = null;
+  document.removeEventListener("vo:consent", onConsent);
+  document.addEventListener("vo:consent", onConsent);
 }
 
-/** A client-side move to `pathname`: the new defaults, and a page view if the visitor agreed. */
+/** The visitor is on `pathname` (the first render and every client-side move): one page view, if they agreed. */
 export function pageView(pathname: string): void {
-  if (pathname === shown) return; // StrictMode runs effects twice in development; the first screen is `initAnalytics`
-  const params = enter(pathname, previous);
-  if (!granted()) return;
-  try {
-    gtag("event", "page_view", params);
-  } catch {
-    // Analytics must never break the page.
-  }
+  if (pathname !== current) before = locationOf(current);
+  current = pathname;
+  if (!granted() || pathname === sent) return;
+  send(pathname);
 }
 
 /** True when the page carries consent.js (the server adds it only with `HOMEBREW_GA_ID`). */
@@ -128,7 +135,7 @@ export function consentAvailable(): boolean {
 export function track(event: AnalyticsEvent, props?: EventProps): void {
   if (!granted()) return;
   try {
-    gtag("event", event, props);
+    gtag("event", event, { ...props, ...pageParams(current) });
   } catch {
     // Analytics must never break the page.
   }

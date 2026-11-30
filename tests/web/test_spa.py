@@ -238,23 +238,24 @@ def test_consent_script_only_with_a_ga_id(dist: Path) -> None:
     (tag,) = consent_tags(configured.anon.get("/").text)
     assert tag == (
         '<script defer src="/assets/brand/consent.js" data-ga="G-TEST123"'
-        ' data-privacy="https://id.voronin.app/privacy"></script>'
+        ' data-privacy="https://id.voronin.app/privacy" data-pageview="manual"></script>'
     )
     # The id is the config's, never hard-coded; a blank one is no id.
     assert not consent_tags(World(dist, HOMEBREW_GA_ID="  ").anon.get("/").text)
 
 
-def test_consent_script_is_on_every_app_screen_after_the_apps_own_script(dist: Path) -> None:
-    """The app seeds the templated page location (a `gtag('set')`) before consent.js can send the first page view,
-    so its script comes first in document order (both are deferred: they run in that order)."""
+def test_consent_script_is_on_every_app_screen_in_manual_page_view_mode(dist: Path) -> None:
+    """The SPA sends every page_view itself (templated, after consent): no automatic one, no `data-path`, and no real
+    entry id in the tag. Card pages are the same SPA, so they are manual too."""
     world = World(dist, HOMEBREW_GA_ID="G-TEST123")
     entry_id = world.created()
     for path in ("/", "/library", "/new", f"/e/{entry_id}", f"/e/{entry_id}/edit"):
         response = (world.anon if path == "/" else world.alice).get(path)
         assert response.status_code == 200, path
         (tag,) = consent_tags(response.text)
-        assert response.text.index("/assets/app-abc123.js") < response.text.index(tag), path
-        assert entry_id not in tag
+        assert 'data-pageview="manual"' in tag, path
+        assert "data-path" not in tag, path
+        assert entry_id not in tag, path
 
 
 def test_consent_js_is_served_from_the_same_origin(dist: Path) -> None:

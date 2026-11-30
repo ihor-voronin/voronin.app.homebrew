@@ -1,6 +1,8 @@
-// Stands in for the brand's consent.js and gtag.js in tests, with the same observable behaviour: `window.VoConsent`
-// answers with the visitor's choice; `window.gtag` and the `consent` / `js` / `config` commands appear only when
-// the visitor agrees (`loadGa`), and a refusal queues `consent update denied` only if gtag exists (`apply`).
+// Stands in for the brand's consent.js (brand ba9340a, `data-pageview="manual"`) and gtag.js in tests, with the same
+// observable behaviour: `window.VoConsent` answers with the visitor's choice; `window.gtag` and the `consent` / `js` /
+// `config` commands appear only when the visitor agrees (`loadGa`); `config` has `send_page_view: false` (manual
+// mode: consent.js sends no page view, the app does); a refusal queues `consent update denied` only if gtag exists
+// (`apply`); `vo:consent` is dispatched after every choice.
 
 /** Returns `choose(value)`, which acts like a click on the banner. */
 export function grantConsent(initial: "granted" | "denied" | null = "granted") {
@@ -16,7 +18,7 @@ export function grantConsent(initial: "granted" | "denied" | null = "granted") {
     const gtag = w.gtag as (...args: unknown[]) => void;
     gtag("consent", "default", { analytics_storage: "granted" });
     gtag("js", new Date());
-    gtag("config", "G-TEST123");
+    gtag("config", "G-TEST123", { send_page_view: false });
   }
   function choose(next: "granted" | "denied") {
     value = next;

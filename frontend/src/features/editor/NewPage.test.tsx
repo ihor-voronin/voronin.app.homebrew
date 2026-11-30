@@ -36,7 +36,7 @@ describe("NewPage", () => {
     expect(body.category).toBe("item");
     expect(body.draft.name_uk).toBe("Компас");
     expect(body.draft.data).toMatchObject({ magical: false, rarity: null });
-    expect(gtagEvents()).toEqual([["entry_create", { kind: "item" }]]);
+    expect(gtagEvents()).toEqual([["entry_create", expect.objectContaining({ kind: "item" })]]);
   });
 
   it("preselects ?kind= and offers every kind, classes, subclasses and species too", async () => {

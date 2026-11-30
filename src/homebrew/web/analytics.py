@@ -4,9 +4,9 @@ served from the same origin (`/assets/brand/consent.js`, copied from the pinned 
 visitor chooses «Дозволити аналітику» it loads nothing from Google. It is on every screen of the app (so that the
 events work) but never on a status page.
 
-The tag goes at the end of `<body>`, after the app's own deferred module script: deferred scripts run in document
-order, and the app must seed the templated page location (`frontend/src/analytics.ts`) before consent.js, for a
-visitor who already agreed, sends the first page view."""
+`data-pageview="manual"`: consent.js sends no page view. The app does, on every route and only after consent, with a
+path template (`/e/:id`) and a generic title (`frontend/src/analytics.ts`). Card pages are the same SPA, so they are
+manual too and carry no `data-path`: a real entry id never appears in the tag."""
 
 from html import escape
 
@@ -22,5 +22,5 @@ def consent_tag(settings: Settings) -> str:
     privacy = f"{settings.id_issuer.rstrip('/')}/privacy"
     return (
         f'<script defer src="{CONSENT_SRC}" data-ga="{escape(settings.ga_id)}"'
-        f' data-privacy="{escape(privacy)}"></script>'
+        f' data-privacy="{escape(privacy)}" data-pageview="manual"></script>'
     )

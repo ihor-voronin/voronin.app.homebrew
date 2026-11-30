@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
@@ -49,49 +49,56 @@ describe("App routes", () => {
   });
 });
 
-describe("page views (GA4, only after consent)", () => {
-  const views = () => gtagEvents().map(([name, params]) => [name, params?.page_location]);
+describe("page views (GA4, manual, only after consent)", () => {
+  const views = () =>
+    gtagEvents()
+      .filter(([name]) => name === "page_view")
+      .map(([, params]) => [params?.page_location, params?.page_title]);
   const origin = () => window.location.origin;
 
-  it("a client-side move sends a page view with the templated location, once the visitor agreed", async () => {
+  it("the first render and each client-side move send one page view with the template and title", async () => {
     grantConsent();
     initAnalytics();
     stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
     renderAt(<App />, "/");
     await screen.findByRole("heading", { level: 1, name: "Власне homebrew для D&D 5e" });
-    expect(views()).toEqual([]); // the first page view is consent.js's own
+    expect(views()).toEqual([[`${origin()}/`, "homebrew"]]);
 
     await userEvent.click(screen.getAllByRole("link", { name: "Моє homebrew" })[0]);
 
     await screen.findByRole("heading", { level: 1, name: "Моє homebrew" });
-    expect(views()).toEqual([["page_view", `${origin()}/library`]]);
+    expect(views()).toEqual([
+      [`${origin()}/`, "homebrew"],
+      [`${origin()}/library`, "Бібліотека"],
+    ]);
   });
 
   it.each([
-    ["/e/hb-abcdefghij/edit", "/e/[id]/edit"],
-    ["/e/hb-abcdefghij", "/e/[id]"],
-    ["/nope", "/[other]"],
-  ])("%s is reported as %s, never with the real id", async (path, expected) => {
+    ["/e/hb-abcdefghij/edit", "/e/:id/edit", "Редактор"],
+    ["/e/hb-abcdefghij", "/e/:id", "Картка"],
+    ["/nope", "/:other", "homebrew"],
+  ])("%s is reported as %s, never with the real id", async (path, expected, title) => {
     grantConsent();
+    initAnalytics();
     stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
     renderAt(<App />, path);
     await screen.findByRole("link", { name: "Увійти" });
 
-    expect(views()).toEqual([["page_view", `${origin()}${expected}`]]);
+    expect(views()).toEqual([[`${origin()}${expected}`, title]]);
     expect(JSON.stringify(queue())).not.toMatch(/hb-[a-z2-7]{10}/);
   });
 
-  it("sends nothing before consent, but keeps the location current for consent.js", async () => {
-    grantConsent(null);
+  it("sends nothing before consent, then the current route once the visitor agrees", async () => {
+    const choose = grantConsent(null);
+    initAnalytics();
     stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
     renderAt(<App />, "/library");
     await screen.findByRole("link", { name: "Увійти" });
-
     expect(gtagEvents()).toEqual([]);
-    expect(queue().at(-1)).toEqual([
-      "set",
-      expect.objectContaining({ page_location: `${origin()}/library`, page_path: "/library" }),
-    ]);
+
+    act(() => choose("granted"));
+
+    expect(views()).toEqual([[`${origin()}/library`, "Бібліотека"]]);
   });
 });
 
