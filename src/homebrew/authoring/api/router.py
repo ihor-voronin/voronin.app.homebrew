@@ -11,14 +11,18 @@ from fastapi.responses import JSONResponse
 
 from homebrew.authoring.api.schemas import CreateEntry, SaveDraft, Sharing
 from homebrew.authoring.application.service import AuthoringService
+from homebrew.authoring.domain.build import CATEGORIES
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import HomebrewEntry, Visibility
-from homebrew.identity.application.auth import SESSION_COOKIE, AuthService
-from homebrew.identity.domain.user import User
+from homebrew.authoring.domain.errors import NotFound
+from homebrew.identity.application.auth import SESSION_COOKIE, AuthService, CurrentUser
 from homebrew.web.problem import problem
 
 router = APIRouter(prefix="/api/v1", tags=["authoring"])
 
+#: Version numbers are consecutive from 1; anything outside this is as missing as an unpublished one (and must not
+#: reach the database, where a huge number is an integer overflow).
+MAX_VERSION = 1_000_000
 NO_STORE = {"Cache-Control": "no-store"}
 IMMUTABLE = {"Cache-Control": "public, max-age=31536000, immutable"}
 PRIVATE = {"Cache-Control": "private, no-store"}
@@ -32,7 +36,7 @@ def _auth(request: Request) -> AuthService:
     return request.app.state.auth
 
 
-def current_user(request: Request) -> User:
+def current_user(request: Request) -> CurrentUser:
     return _auth(request).require(request.cookies.get(SESSION_COOKIE))
 
 
@@ -61,16 +65,15 @@ def create_entry(
     body: CreateEntry,
     request: Request,
     response: Response,
-    user: User = Depends(current_user),  # noqa: B008
+    user: CurrentUser = Depends(current_user),  # noqa: B008
 ) -> Any:
+    if body.category not in CATEGORIES:
+        return _invalid(request, "category", f"Категорія має бути однією з: {', '.join(CATEGORIES)}")
     try:
         draft = Draft.from_json(body.draft)
     except ValueError as error:
         return _invalid(request, "draft", str(error))
-    try:
-        entry = _service(request).create(user.sub, body.category, draft)
-    except ValueError as error:  # the draft is valid, so what is left is an unknown category
-        return _invalid(request, "category", str(error))
+    entry = _service(request).create(user.sub, body.category, draft)
     response.headers.update(NO_STORE)
     return {"id": entry.id, "draft_rev": entry.draft_rev}
 
@@ -80,7 +83,7 @@ def get_draft(
     entry_id: str,
     request: Request,
     response: Response,
-    user: User = Depends(current_user),  # noqa: B008
+    user: CurrentUser = Depends(current_user),  # noqa: B008
 ) -> dict:
     entry = _service(request).draft_of(user.sub, entry_id)
     response.headers.update(NO_STORE)
@@ -100,7 +103,7 @@ def save_draft(
     body: SaveDraft,
     request: Request,
     response: Response,
-    user: User = Depends(current_user),  # noqa: B008
+    user: CurrentUser = Depends(current_user),  # noqa: B008
 ) -> Any:
     try:
         draft = Draft.from_json(body.draft)
@@ -116,7 +119,7 @@ def publish(
     entry_id: str,
     request: Request,
     response: Response,
-    user: User = Depends(current_user),  # noqa: B008
+    user: CurrentUser = Depends(current_user),  # noqa: B008
 ) -> Any:
     result = _service(request).publish(user.sub, entry_id)
     if result.problems:
@@ -138,7 +141,7 @@ def set_sharing(
     body: Sharing,
     request: Request,
     response: Response,
-    user: User = Depends(current_user),  # noqa: B008
+    user: CurrentUser = Depends(current_user),  # noqa: B008
 ) -> dict:
     _service(request).set_sharing(user.sub, entry_id, Visibility(body.visibility), body.show_author)
     response.headers.update(NO_STORE)
@@ -150,7 +153,7 @@ def fork(
     entry_id: str,
     request: Request,
     response: Response,
-    user: User = Depends(current_user),  # noqa: B008
+    user: CurrentUser = Depends(current_user),  # noqa: B008
 ) -> dict:
     entry = _service(request).fork(user.sub, entry_id)
     response.headers.update(NO_STORE)
@@ -161,7 +164,7 @@ def fork(
 def archive(
     entry_id: str,
     request: Request,
-    user: User = Depends(current_user),  # noqa: B008
+    user: CurrentUser = Depends(current_user),  # noqa: B008
 ) -> Response:
     _service(request).archive(user.sub, entry_id)
     return Response(status_code=204, headers=NO_STORE)
@@ -207,13 +210,15 @@ def get_version(
     response: Response,
     sub: str | None = Depends(viewer_sub),
 ) -> dict:
+    if not 1 <= n <= MAX_VERSION:
+        raise NotFound(f"{entry_id}@{n}")
     entry, version = _service(request).published_version(sub, entry_id, n)
     response.headers.update(IMMUTABLE if entry.visibility is Visibility.LINK else PRIVATE)
     return {"compendium": version.compendium, "mechanics": version.mechanics}
 
 
 @router.get("/mine")
-def mine(request: Request, response: Response, user: User = Depends(current_user)) -> dict:  # noqa: B008
+def mine(request: Request, response: Response, user: CurrentUser = Depends(current_user)) -> dict:  # noqa: B008
     response.headers.update(NO_STORE)
     return {
         "entries": [

@@ -261,13 +261,44 @@ def test_mine_state_returns_to_published_when_the_draft_returns_to_the_version(w
 # --- errors -------------------------------------------------------------------------
 
 
-def test_requires_sign_in(w: World) -> None:
-    for method, path in (
-        ("post", "/api/v1/entries"),
-        ("get", "/api/v1/mine"),
-        ("get", "/api/v1/entries/hb-aaaaaaaaaa/draft"),
-    ):
-        assert_problem(getattr(w.anon, method)(path), 401, "unauthorized")
+WRITE_ROUTES = [
+    ("post", "/api/v1/entries"),
+    ("put", "/api/v1/entries/hb-aaaaaaaaaa/draft"),
+    ("post", "/api/v1/entries/hb-aaaaaaaaaa/publish"),
+    ("put", "/api/v1/entries/hb-aaaaaaaaaa/sharing"),
+    ("post", "/api/v1/entries/hb-aaaaaaaaaa/fork"),
+    ("delete", "/api/v1/entries/hb-aaaaaaaaaa"),
+]
+READ_ROUTES = [("get", "/api/v1/mine"), ("get", "/api/v1/entries/hb-aaaaaaaaaa/draft")]
+
+
+@pytest.mark.parametrize(("method", "path"), WRITE_ROUTES + READ_ROUTES)
+def test_requires_sign_in(w: World, method: str, path: str) -> None:
+    assert_problem(getattr(w.anon, method)(path), 401, "unauthorized")
+
+
+def test_cross_site_write_403(w: World) -> None:
+    response = w.alice.post(
+        "/api/v1/entries",
+        json={"category": "spell", "draft": draft_of()},
+        headers={"Sec-Fetch-Site": "cross-site"},
+    )
+
+    assert_problem(response, 403, "cross_site")
+
+
+@pytest.mark.parametrize("n", [0, -1, 2, 10**12])
+def test_version_number_out_of_range_404(w: World, n: int) -> None:
+    entry_id = w.create()
+    w.publish(entry_id)
+
+    assert_problem(w.anon.get(f"/api/v1/entries/{entry_id}/versions/{n}"), 404, "not_found")
+
+
+def test_category_checked_before_the_draft(w: World) -> None:
+    response = w.alice.post("/api/v1/entries", json={"category": "rule", "draft": {"bad": 1}})
+
+    assert [p["path"] for p in assert_problem(response, 422, "invalid")["problems"]] == ["category"]
 
 
 def test_stale_draft_409(w: World) -> None:

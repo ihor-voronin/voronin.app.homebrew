@@ -16,6 +16,9 @@ from homebrew.shared.clock import Clock
 from homebrew.shared.errors import Unauthorized
 from homebrew.shared.events import AccountsMerged, EventBus
 
+#: The signed-in user as other contexts' api layers type it (what `AuthService.require` returns).
+CurrentUser = User
+
 #: The session cookie (HttpOnly, SameSite=Lax, Path=/, host-only).
 SESSION_COOKIE = "homebrew_session"
 
