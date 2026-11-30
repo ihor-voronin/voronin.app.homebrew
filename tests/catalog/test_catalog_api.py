@@ -1,0 +1,286 @@
+"""`GET /api/v1/catalog`: the anonymous first page, sign in for more, validation, names joined at query time, and the
+catalog's rebuild at startup."""
+
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+
+import pytest
+from authoring.fakes import FixedClock, at
+from fastapi.testclient import TestClient
+from identity.identity_fakes import fake_deps, make_settings
+
+from homebrew.catalog.application.service import PAGE_SIZE
+from homebrew.catalog.domain.catalog import CatalogEntry
+from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
+from homebrew.identity.domain.user import IdProfile
+from homebrew.main import create_app
+
+ALICE = "sub-alice"
+
+
+def entry(n: int, **changes: object) -> CatalogEntry:
+    base = CatalogEntry(
+        entry_id=f"hb-{n:010d}".translate(str.maketrans("01", "ab")),
+        category="spell",
+        name_uk=f"Закляття {n}",
+        name_en=f"Spell {n}",
+        facets={"level": 1, "school": "evocation"},
+        author_sub=ALICE,
+        show_author=True,
+        latest_version=2,
+        published_at=datetime(2026, 11, 1, tzinfo=UTC) + timedelta(minutes=n),
+    )
+    return replace(base, **changes)
+
+
+class Site:
+    def __init__(self, count: int = 1) -> None:
+        deps = fake_deps(FixedClock(at(2026, 11, 30)))
+        self.store = InMemoryCatalogStore()
+        deps.catalog_store = self.store
+        self.app = create_app(make_settings(), deps=deps)
+        self.auth = self.app.state.auth
+        self.client = TestClient(self.app, base_url="https://testserver")
+        self.sign_in(ALICE, "Аліса")  # the author exists; `client` itself stays anonymous until `login`
+        for n in range(count):
+            self.store.upsert(entry(n))
+
+    def sign_in(self, sub: str, name: str) -> str:
+        return self.auth.sign_in(IdProfile(sub, name, None, f"sid-{sub}"), "id-token")
+
+    def login(self, sub: str = "sub-viewer", name: str = "Глядач") -> None:
+        self.client.cookies.set("homebrew_session", self.sign_in(sub, name))
+
+    def get(self, **params: object):
+        return self.client.get("/api/v1/catalog", params={k: v for k, v in params.items() if v is not None})
+
+
+def test_anonymous_first_page_has_items_total_and_pages() -> None:
+    site = Site(count=PAGE_SIZE + 1)
+
+    response = site.get()
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "private, no-store"
+    body = response.json()
+    assert (body["page"], body["pages"], body["total"], len(body["items"])) == (1, 2, PAGE_SIZE + 1, PAGE_SIZE)
+    first = body["items"][0]
+    assert set(first) == {"id", "kind", "name_uk", "name_en", "line", "author", "version"}
+    assert (first["kind"], first["version"], first["author"]) == ("spell", 2, "Аліса")
+
+
+def test_anonymous_page_two_is_sign_in_required() -> None:
+    site = Site(count=PAGE_SIZE + 1)
+
+    response = site.get(page=2)
+
+    assert response.status_code == 401
+    assert response.headers["content-type"].startswith("application/problem+json")
+    assert response.headers["cache-control"] == "private, no-store"
+    body = response.json()
+    assert (body["code"], body["title"]) == ("sign_in_required", "Потрібно увійти")
+    assert body["detail"] == "Увійдіть, щоб переглянути всі записи каталогу."
+    assert body["instance"] == "/api/v1/catalog"
+
+
+def test_signed_in_page_two_is_ok() -> None:
+    site = Site(count=PAGE_SIZE + 1)
+    site.login()
+
+    response = site.get(page=2)
+
+    assert response.status_code == 200
+    assert (response.json()["page"], len(response.json()["items"])) == (2, 1)
+
+
+@pytest.mark.parametrize("page", ["0", "-1", "abc", "1001", ""])
+def test_bad_page_is_a_422_problem(page: str) -> None:
+    site = Site()
+    site.login()
+
+    response = site.client.get("/api/v1/catalog", params={"page": page})
+
+    assert response.status_code == 422
+    assert response.headers["content-type"].startswith("application/problem+json")
+    assert response.json()["code"] == "invalid"
+
+
+def test_bad_page_is_422_for_anonymous_too() -> None:
+    assert Site().get(page=1001).status_code == 422
+
+
+@pytest.mark.parametrize("q", ["x" * 101, "a\x00b", "a\x07b", "a\x7fb"])
+def test_bad_q_is_a_422_problem(q: str) -> None:
+    response = Site().get(q=q)
+
+    assert response.status_code == 422
+    assert response.json()["code"] == "invalid"
+
+
+def test_q_of_exactly_100_chars_and_padded_q_are_fine() -> None:
+    site = Site()
+    assert site.get(q="x" * 100).status_code == 200
+    assert site.get(q=" " + "x" * 100 + " ").status_code == 200
+
+
+def test_blank_q_is_no_query() -> None:
+    site = Site(count=3)
+
+    assert site.get(q="   ").json() == site.get().json()
+    assert site.get(q="").json()["total"] == 3
+    assert site.get(q="\t \n").json()["total"] == 3
+
+
+def test_q_filters_by_name() -> None:
+    site = Site(count=3)
+    assert [item["name_uk"] for item in site.get(q="  Закляття 1 ").json()["items"]] == ["Закляття 1"]
+
+
+def test_unknown_kind_is_422_and_known_kinds_filter() -> None:
+    site = Site(count=2)
+    site.store.upsert(entry(5, category="item", facets={"rarity": "rare"}, entry_id="hb-itemaaaaaa"))
+
+    assert site.get(kind="monster").status_code == 422
+    assert site.get(kind="rule").status_code == 422
+    assert site.get(kind="item").json()["total"] == 1
+    assert site.get(kind="spell").json()["total"] == 2
+
+
+def test_level_only_with_spells_and_rarity_only_with_items() -> None:
+    site = Site()
+
+    assert site.get(level=1).status_code == 422  # no kind
+    assert site.get(kind="item", level=1).status_code == 422
+    assert site.get(kind="spell", rarity="rare").status_code == 422
+    assert site.get(kind="spell", level=10).status_code == 422
+    assert site.get(kind="spell", level=-1).status_code == 422
+    assert site.get(kind="spell", level=1).json()["total"] == 1
+    assert site.get(kind="spell", level=2).json()["total"] == 0
+    assert site.get(kind="item", rarity="rare").json()["total"] == 0
+
+
+def test_hidden_author_is_null() -> None:
+    site = Site()
+    site.store.upsert(entry(0, show_author=False))
+
+    assert site.get().json()["items"][0]["author"] is None
+
+
+def test_unknown_author_is_null() -> None:
+    site = Site()
+    site.store.upsert(entry(0, author_sub="sub-gone"))
+
+    assert site.get().json()["items"][0]["author"] is None
+
+
+def test_renamed_author_shows_the_new_name_without_a_catalog_refresh() -> None:
+    site = Site()
+    assert site.get().json()["items"][0]["author"] == "Аліса"
+
+    site.sign_in(ALICE, "Аліса Нова")  # identity's user row is renamed; the catalog row is untouched
+
+    assert site.get().json()["items"][0]["author"] == "Аліса Нова"
+
+
+def test_names_are_asked_once_for_the_page() -> None:
+    site = Site(count=5)
+    site.store.upsert(entry(9, author_sub="sub-b"))
+    asked: list[list[str]] = []
+    original = site.app.state.catalog_names
+    site.app.state.catalog_names = lambda subs: asked.append(sorted(subs)) or original(subs)
+
+    site.get()
+
+    assert asked == [[ALICE, "sub-b"]]
+
+
+def test_no_names_are_asked_when_the_page_is_empty() -> None:
+    site = Site(count=0)
+    site.app.state.catalog_names = lambda subs: pytest.fail("asked")
+
+    assert site.get().json()["items"] == []
+
+
+def test_lines_follow_the_card_header() -> None:
+    site = Site(count=0)
+    site.store.upsert(entry(1, facets={"level": 1, "school": "evocation"}))
+    site.store.upsert(entry(2, facets={"level": 0, "school": "illusion"}))
+    site.store.upsert(entry(3, category="item", facets={"rarity": "very rare", "type": "ring"}))
+    site.store.upsert(entry(4, category="species", facets={}))
+    site.store.upsert(entry(5, category="item", facets={}))
+    site.store.upsert(entry(6, facets={"level": 3}))
+
+    lines = {item["name_uk"]: item["line"] for item in site.get().json()["items"]}
+
+    assert lines == {
+        "Закляття 1": "Закляття, 1-й рівень, втілення",
+        "Закляття 2": "Закляття, замовляння, ілюзія",
+        "Закляття 3": "Предмет, дуже рідкісний",
+        "Закляття 4": "Вид",
+        "Закляття 5": "Предмет",
+        "Закляття 6": "Закляття, 3-й рівень",
+    }
+
+
+def test_line_words_are_the_cards_words() -> None:
+    from homebrew.cards.domain import facts
+    from homebrew.catalog.api import lines
+
+    assert lines.KIND_UK == facts.CATEGORY_UK
+    assert lines.SCHOOLS == facts.SCHOOLS
+    assert lines.RARITIES == facts.RARITIES
+
+
+def test_without_a_store_the_catalog_is_unavailable() -> None:
+    app = create_app(make_settings(), deps=fake_deps())
+
+    response = TestClient(app, base_url="https://testserver").get("/api/v1/catalog")
+
+    assert response.status_code == 503
+    assert response.json()["code"] == "unavailable"
+
+
+# --- the startup rebuild ---------------------------------------------------------------------------------------------
+
+
+def reconciling(*, reconcile: bool = True):
+    deps = fake_deps(FixedClock(at(2026, 11, 30)))
+    deps.catalog_store = InMemoryCatalogStore()
+    deps.reconcile_catalog = reconcile
+    return create_app(make_settings(), deps=deps), deps.catalog_store
+
+
+def test_startup_reconciles_the_catalog() -> None:
+    app, store = reconciling()
+    store.upsert(entry(1))  # not public in authoring: removed by the reconcile
+
+    with TestClient(app):
+        assert store.is_empty()
+
+
+def test_startup_does_not_reconcile_unless_asked() -> None:
+    app, store = reconciling(reconcile=False)
+    store.upsert(entry(1))
+
+    with TestClient(app):
+        pass
+
+    assert not store.is_empty()
+
+
+def test_a_failing_reconcile_does_not_stop_the_app(monkeypatch: pytest.MonkeyPatch, caplog) -> None:
+    app, _ = reconciling()
+    reported: list[BaseException] = []
+    monkeypatch.setattr("homebrew.main.report_unhandled", reported.append)
+
+    def broken() -> int:
+        raise RuntimeError("database down")
+
+    monkeypatch.setattr(app.state.catalog, "reconcile", broken)
+
+    with TestClient(app) as client:
+        assert client.get("/healthz").status_code == 200
+        assert client.get("/api/v1/catalog").status_code == 200
+
+    assert [str(error) for error in reported] == ["database down"]
+    assert "catalog reconcile failed" in caplog.text

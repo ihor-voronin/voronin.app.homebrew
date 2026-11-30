@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response
 from psycopg_pool import ConnectionPool
 
@@ -25,6 +26,8 @@ from homebrew.cards.api.router import router as cards_router
 from homebrew.cards.application.on_version_published import subscribe as subscribe_cards
 from homebrew.cards.application.service import CardService
 from homebrew.cards.domain.ports import CardRenderer, CardStore
+from homebrew.catalog.api.errors import install_catalog_errors
+from homebrew.catalog.api.router import router as catalog_router
 from homebrew.catalog.application.service import CatalogService
 from homebrew.catalog.application.service import subscribe as subscribe_catalog
 from homebrew.catalog.domain.ports import CatalogStore
@@ -84,6 +87,8 @@ class Deps:
     #: The catalog's read model (production: PostgreSQL with the app's Ukrainian lemmas). `None` leaves the catalog
     #: unwired: no subscribers, `app.state.catalog` is None (tests that do not need it).
     catalog_store: CatalogStore | None = None
+    #: Reconcile the catalog with authoring at startup (production: true; a failure is logged, never fatal).
+    reconcile_catalog: bool = False
     #: The database pool behind the stores, opened and closed with the app (none in tests).
     pool: ConnectionPool | None = None
     #: `/healthz`'s database check (`SELECT 1` through the pool, short timeout); raises when the database is not
@@ -118,6 +123,7 @@ def build_deps(settings: Settings) -> Deps:
         library=PostgresLibraryStore(pool.connection),
         cards=PostgresCardStore(pool.connection),
         catalog_store=PostgresCatalogStore(pool.connection, lemmas.lemmas),
+        reconcile_catalog=True,
         dnd_verifier=DndJwtVerifier(settings.dnd_jwks_url) if settings.dnd_jwks_url else None,
         pool=pool,
         db_ping=lambda: ping(pool),
@@ -130,10 +136,11 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     deps = deps if deps is not None else build_deps(settings)
 
     @asynccontextmanager
-    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         if deps.pool is not None:
             deps.pool.open()
         try:
+            await _reconcile_catalog(app, deps)
             yield
         finally:
             if deps.pool is not None:
@@ -161,6 +168,7 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     app.state.catalog = _wire_catalog(deps, authoring, bus)
     app.state.authoring = authoring
     app.state.auth = auth
+    app.state.catalog_names = auth.names
     app.state.library = library
     app.state.cards = cards
     app.state.publishing = PublishingService(library, authoring, deps.dnd_verifier)
@@ -170,11 +178,13 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     install_authoring_errors(app)
     install_library_errors(app)
     install_publishing_errors(app)
+    install_catalog_errors(app)
     app.include_router(identity_router)
     app.include_router(authoring_router)
     app.include_router(library_router)
     app.include_router(publishing_router)
     app.include_router(cards_router)
+    app.include_router(catalog_router)
 
     _install_healthz(app, deps)
 
@@ -194,6 +204,20 @@ def _wire_catalog(deps: Deps, authoring: AuthoringService, bus: EventBus) -> Cat
     catalog = CatalogService(deps.catalog_store, AuthoringCatalogSource(authoring), report_unhandled)
     subscribe_catalog(bus, catalog)
     return catalog
+
+
+async def _reconcile_catalog(app: FastAPI, deps: Deps) -> None:
+    """Makes the catalog equal to authoring's public entries (repairs any stale row on every start). It must never
+    keep the app from starting: a failure is logged and reported, and the event handlers carry on."""
+    catalog: CatalogService | None = app.state.catalog
+    if catalog is None or not deps.reconcile_catalog:
+        return
+    try:
+        rows = await run_in_threadpool(catalog.reconcile)
+        logger.info("catalog reconciled: %d public entries", rows)
+    except Exception as error:
+        logger.exception("catalog reconcile failed; the app starts anyway")
+        report_unhandled(error)
 
 
 def _install_healthz(app: FastAPI, deps: Deps) -> None:
