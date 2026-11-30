@@ -6,7 +6,7 @@
 //
 // What leaves the browser, whatever the SDK attaches (`scrubEvent`, the SDK's `beforeSend`):
 //  - no user, no `extra`; of `contexts` only the SDK's own browser, os, device and trace;
-//  - of the request only the url, reduced to the analytics templates (`/`, `/library`, `/new`, `/e/[id]`,
+//  - of the request only the url, reduced to templates (`/`, `/library`, `/new`, `/e/[id]`,
 //    `/e/[id]/edit`; `/api/...` with ids replaced; anything else `/[other]`): no headers, cookies, body, query;
 //  - breadcrumbs: typed input (`ui.input`) and console output are dropped (they can hold the draft); the rest keep
 //    their type and category, and of their `data` only urls (templated), the method and the status;
@@ -14,8 +14,6 @@
 // The app never attaches state, drafts, names or the signed-in person (no `setUser`, `setContext`, `setExtra`).
 
 import * as Sentry from "@sentry/react";
-
-import { template } from "./analytics";
 
 interface InjectedConfig {
   dsn: string;
@@ -25,6 +23,15 @@ interface InjectedConfig {
 
 type Crumb = Sentry.Breadcrumb;
 type SentryEvent = Sentry.ErrorEvent;
+
+const ENTRY_PATH = /^\/e\/[^/]+(\/edit)?\/?$/;
+
+/** An entry path with its id as `[id]`; any other path as it is (Sentry reports `[id]`, page views `:id`). */
+function template(pathname: string): string {
+  const found = ENTRY_PATH.exec(pathname);
+  if (!found) return pathname;
+  return found[1] ? "/e/[id]/edit" : "/e/[id]";
+}
 
 const KNOWN = new Set(["/", "/library", "/new", "/e/[id]", "/e/[id]/edit"]);
 const ENTRY_ID = /hb-[a-z2-7]{10}/g;

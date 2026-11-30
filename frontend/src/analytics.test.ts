@@ -1,198 +1,228 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
-import { initAnalytics, pageView, reportable, template, track } from "./analytics";
+import { initAnalytics, pageView, screenOf, track } from "./analytics";
 import { grantConsent as consent, queue } from "./test/gtag";
 
-
 const events = () => queue().filter((command) => command[0] === "event");
-const sets = () => queue().filter((command) => command[0] === "set");
-
-function at(path: string): void {
-  window.history.replaceState(null, "", path);
-}
+const custom = () => events().filter((command) => command[1] !== "page_view");
+const views = () => events().filter((command) => command[1] === "page_view");
+const origin = () => window.location.origin;
 
 beforeEach(() => {
-  at("/");
   initAnalytics();
 });
 
-describe("template() and reportable()", () => {
-  it.each([
-    ["/", "/"],
-    ["/library", "/library"],
-    ["/new", "/new"],
-    ["/e/hb-abcdefghij", "/e/[id]"],
-    ["/e/hb-abcdefghij/", "/e/[id]"],
-    ["/e/hb-abcdefghij/edit", "/e/[id]/edit"],
-  ])("%s is reported as %s", (path, expected) => {
-    expect(template(path)).toBe(expected);
-    expect(reportable(path)).toBe(expected);
-  });
+/** The visitor had agreed before the page opened: consent.js's grant came before the app started. */
+function agreed() {
+  const choose = consent("granted");
+  window.dataLayer = []; // the beforeEach listener already saw that grant: this is a fresh page
+  initAnalytics();
+  return choose;
+}
 
-  it.each(["/nope", "/kb/spells/fireball", "/api/v1/me", "/e", "/e/hb-abcdefghij/edit/x"])(
-    "%s is not one of the app's screens: it is reported as /[other]",
-    (path) => {
-      expect(reportable(path)).toBe("/[other]");
-    },
-  );
+describe("screenOf(): the template and the generic title of a route", () => {
+  it.each([
+    ["/", "/", "homebrew"],
+    ["/library", "/library", "Бібліотека"],
+    ["/library/", "/library", "Бібліотека"],
+    ["/new", "/new", "Новий запис"],
+    ["/e/hb-abcdefghij", "/e/:id", "Картка"],
+    ["/e/hb-abcdefghij/", "/e/:id", "Картка"],
+    ["/e/hb-abcdefghij/edit", "/e/:id/edit", "Редактор"],
+    ["/nope", "/:other", "homebrew"],
+    ["/kb/spells/fireball", "/:other", "homebrew"],
+    ["/api/v1/me", "/:other", "homebrew"],
+    ["/e", "/:other", "homebrew"],
+    ["/e/hb-abcdefghij/edit/x", "/:other", "homebrew"],
+    ["/library?q=Спис#x", "/library", "Бібліотека"],
+  ])("%s is reported as %s «%s»", (path, template, title) => {
+    expect(screenOf(path)).toEqual({ template, title });
+  });
 });
 
 describe("before consent", () => {
-  it("sends nothing: no event, no config, no page view, no script", () => {
+  it("sends nothing: no event, no page view, no config, no script", () => {
     consent(null);
 
-    track("entry_create", { kind: "spell" });
     pageView("/library");
+    track("entry_create", { kind: "spell" });
 
     expect(events()).toEqual([]);
     expect(queue().some((command) => command[0] === "config" || command[0] === "js")).toBe(false);
     expect(document.querySelector("script[src*='googletagmanager']")).toBeNull();
   });
 
-  it("never defines window.gtag itself (consent.js reads it as «Google is loaded»)", () => {
+  it("never touches the dataLayer and never defines window.gtag (consent.js reads it as «Google is loaded»)", () => {
     consent(null);
     pageView("/library");
+    pageView("/e/hb-abcdefghij");
     expect(window.gtag).toBeUndefined();
-  });
-
-  it("a stale refusal then a grant: no consent update is queued before consent.js's own default", () => {
-    // The cookie says denied: consent.js has no gtag yet, so it queues no update. Reopening the banner and agreeing
-    // must leave `consent default granted` first, as Consent Mode lets the earliest command win.
-    const choose = consent("denied");
-    initAnalytics();
-    pageView("/library");
-    choose("granted");
-
-    const commands = queue().map((command) => command[0] === "consent" ? `consent:${String(command[1])}` : command[0]);
-    expect(commands).not.toContain("consent:update");
-    expect(commands.indexOf("consent:default")).toBeGreaterThan(-1);
+    expect(window.dataLayer).toBeUndefined();
   });
 
   it("sends nothing when consent was refused, and nothing without consent.js at all", () => {
     consent("denied");
+    pageView("/library");
     track("library_add");
     expect(events()).toEqual([]);
 
     delete (window as { VoConsent?: unknown }).VoConsent;
+    expect(() => pageView("/new")).not.toThrow();
     expect(() => track("library_add")).not.toThrow();
     expect(events()).toEqual([]);
   });
-
-  it("only records, in the queue, where the visitor is, as a template, for the first page view consent.js sends", () => {
-    at("/e/hb-abcdefghij");
-    initAnalytics();
-
-    expect(sets().at(-1)).toEqual([
-      "set",
-      {
-        page_location: `${window.location.origin}/e/[id]`,
-        page_path: "/e/[id]",
-        page_title: "homebrew",
-        page_referrer: "",
-      },
-    ]);
-  });
-
-  it("templates a referrer that is this site's, keeps an external one without its query", () => {
-    vi.spyOn(document, "referrer", "get").mockReturnValue(`${window.location.origin}/e/hb-abcdefghij/edit?x=1`);
-    initAnalytics();
-    expect(sets().at(-1)![1]).toMatchObject({ page_referrer: `${window.location.origin}/e/[id]/edit` });
-
-    vi.spyOn(document, "referrer", "get").mockReturnValue("https://t.me/somechat?start=secret");
-    initAnalytics();
-    expect(sets().at(-1)![1]).toMatchObject({ page_referrer: "https://t.me/somechat" });
-  });
 });
 
-describe("after the visitor agrees (vo:consent granted)", () => {
-  it("sends the events in snake_case with their properties, and nothing else", () => {
-    const choose = consent(null);
-    choose("granted");
+describe("page views after the visitor agrees", () => {
+  it("one page_view per route change, with exactly the template and the generic title", () => {
+    agreed();
 
-    track("entry_create", { kind: "spell" });
-    track("entry_publish", { kind: "item" });
-    track("library_add");
-
-    expect(events()).toEqual([
-      ["event", "entry_create", { kind: "spell" }],
-      ["event", "entry_publish", { kind: "item" }],
-      ["event", "library_add", undefined],
-    ]);
-  });
-
-  it("stops again when the visitor takes it back", () => {
-    const choose = consent("granted");
-    choose("denied");
-    track("library_add");
-    expect(events()).toEqual([]);
-  });
-
-  it("sends a page view for each client-side move, with a templated location, no query, no id", () => {
-    consent("granted");
-
-    pageView("/library");
-    pageView("/e/hb-abcdefghij");
-    pageView("/e/hb-zzzzzzzzzz/edit");
-    pageView("/nope");
-
-    const origin = window.location.origin;
-    expect(events().map((command) => (command[2] as { page_location: string }).page_location)).toEqual([
-      `${origin}/library`,
-      `${origin}/e/[id]`,
-      `${origin}/e/[id]/edit`,
-      `${origin}/[other]`,
-    ]);
-    expect(events().every((command) => command[1] === "page_view")).toBe(true);
-    // The location of the next event is the template as well (`set` is gtag's default for every later call).
-    expect(sets().at(-1)![1]).toMatchObject({ page_path: "/[other]", page_title: "homebrew" });
-  });
-
-  it("names the previous screen as the referrer, templated", () => {
-    consent("granted");
-    pageView("/e/hb-abcdefghij");
-    pageView("/library");
-    expect(events()[1][2]).toMatchObject({ page_referrer: `${window.location.origin}/e/[id]` });
-  });
-
-  it("does not repeat a page view for the screen it is already on (the first one is consent.js's own)", () => {
-    consent("granted");
     pageView("/");
     pageView("/library");
+    pageView("/new");
+    pageView("/e/hb-abcdefghij");
+    pageView("/e/hb-abcdefghij/edit");
+    pageView("/nope");
+
+    expect(views()).toEqual([
+      ["event", "page_view", { page_location: `${origin()}/`, page_title: "homebrew" }],
+      ["event", "page_view", { page_location: `${origin()}/library`, page_title: "Бібліотека" }],
+      ["event", "page_view", { page_location: `${origin()}/new`, page_title: "Новий запис" }],
+      ["event", "page_view", { page_location: `${origin()}/e/:id`, page_title: "Картка" }],
+      ["event", "page_view", { page_location: `${origin()}/e/:id/edit`, page_title: "Редактор" }],
+      ["event", "page_view", { page_location: `${origin()}/:other`, page_title: "homebrew" }],
+    ]);
+  });
+
+  it("does not repeat a page view for the route it is already on (StrictMode runs effects twice)", () => {
+    agreed();
     pageView("/library");
-    expect(events()).toHaveLength(1);
+    pageView("/library");
+    pageView("/new");
+    expect(views()).toHaveLength(2);
   });
 
   it("moving between two cards is two page views", () => {
-    consent("granted");
+    agreed();
     pageView("/e/hb-aaaaaaaaaa");
     pageView("/e/hb-bbbbbbbbbb");
-    expect(events()).toHaveLength(2);
+    expect(views()).toHaveLength(2);
   });
 
-  it("never lets a real entry id, a title or a query reach the queue", () => {
-    consent("granted");
-    at("/e/hb-abcdefghij?name=secret");
+  it("never lets a real id, a query, a hash or a title reach the queue", () => {
+    agreed();
     document.title = "Мій Вогняний Спис — homebrew закляття для D&D 5e";
-    initAnalytics();
 
     pageView("/library?q=Спис");
+    pageView("/e/hb-abcdefghij?name=secret#frag");
     pageView("/e/hb-abcdefghij/edit");
+    pageView("/secret-page");
     track("entry_publish", { kind: "spell" });
 
     const text = JSON.stringify(queue());
     expect(text).not.toMatch(/hb-[a-z2-7]{10}/);
     expect(text).not.toContain("Спис");
     expect(text).not.toContain("secret");
+    expect(text).not.toContain("frag");
     expect(text).not.toContain("?");
   });
 
+  it("sets no page defaults and sends no page_path or page_referrer", () => {
+    agreed();
+    pageView("/library");
+    expect(queue().some((command) => command[0] === "set")).toBe(false);
+    expect(JSON.stringify(views())).not.toMatch(/page_path|page_referrer/);
+  });
+
+  it("the grant itself sends no automatic page view (manual mode)", () => {
+    agreed();
+    expect(views()).toEqual([]);
+  });
+
+  it("stops again when the visitor takes it back", () => {
+    const choose = agreed();
+    choose("denied");
+    pageView("/library");
+    track("library_add");
+    expect(events()).toEqual([]);
+  });
+
   it("never lets a failing gtag break the page", () => {
-    consent("granted");
+    agreed();
     (window as { gtag?: unknown }).gtag = () => {
       throw new Error("blocked");
     };
     expect(() => track("library_add")).not.toThrow();
     expect(() => pageView("/library")).not.toThrow();
+  });
+});
+
+describe("the visitor agrees while on a route (vo:consent)", () => {
+  it("sends the page_view of the current route, once, right after the grant", () => {
+    const choose = consent(null);
+    pageView("/e/hb-abcdefghij");
+    expect(views()).toEqual([]);
+
+    choose("granted");
+
+    expect(views()).toEqual([["event", "page_view", { page_location: `${origin()}/e/:id`, page_title: "Картка" }]]);
+  });
+
+  it("then sends one per route change", () => {
+    const choose = consent(null);
+    pageView("/library");
+    choose("granted");
+    pageView("/new");
+    expect(views().map((command) => (command[2] as { page_location: string }).page_location)).toEqual([
+      `${origin()}/library`,
+      `${origin()}/new`,
+    ]);
+  });
+
+  it("a refusal sends nothing; a later grant sends the current route", () => {
+    const choose = consent(null);
+    pageView("/library");
+    choose("denied");
+    expect(events()).toEqual([]);
+    choose("granted");
+    expect(views()).toHaveLength(1);
+  });
+
+  it("a grant when the route was already reported does not report it twice", () => {
+    const choose = agreed();
+    pageView("/library");
+    choose("granted");
+    expect(views()).toHaveLength(1);
+  });
+
+  it("a stale refusal then a grant: no consent update is queued before consent.js's own default", () => {
+    const choose = consent("denied");
+    pageView("/library");
+    choose("granted");
+
+    const commands = queue().map((command) => (command[0] === "consent" ? `consent:${String(command[1])}` : command[0]));
+    expect(commands).not.toContain("consent:update");
+    expect(commands.indexOf("consent:default")).toBeGreaterThan(-1);
+  });
+});
+
+describe("events", () => {
+  it("are sent in snake_case with their properties, after consent only", () => {
+    const choose = consent(null);
+    track("entry_create", { kind: "spell" });
+    expect(events()).toEqual([]);
+
+    choose("granted");
+    expect(custom()).toEqual([]);
+    track("entry_create", { kind: "spell" });
+    track("entry_publish", { kind: "item" });
+    track("library_add");
+
+    expect(custom()).toEqual([
+      ["event", "entry_create", { kind: "spell" }],
+      ["event", "entry_publish", { kind: "item" }],
+      ["event", "library_add", undefined],
+    ]);
   });
 });
 
