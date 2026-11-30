@@ -286,7 +286,10 @@ class AuthoringService:
             self._store.set_sharing(entry_id, Visibility.PUBLIC, True)
             self._bus.publish(SharingChanged(entry_id=entry_id, visibility=Visibility.PUBLIC.value, show_author=True))
         # The provenance (and `imported_at`, the last import that changed the entry) before the version: the card
-        # drawn for a new version credits the new source, and older cards are dropped when it changed.
+        # drawn for a new version credits the new source, and older cards are dropped when it changed. The event
+        # follows the write, so a card drawn on a request in between is dropped too. Accepted gap: a run killed
+        # between the two leaves the old cards of a provenance-only change (a re-run sees no change); `cards.forget`
+        # of the entry, or its next version, redraws them.
         self._store.save_source(entry_id, source, now)
         if source_changed:
             self._bus.publish(EntrySourceChanged(entry_id=entry_id))

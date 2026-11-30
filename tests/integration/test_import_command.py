@@ -12,7 +12,7 @@ from conftest import Postgres
 
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.db import migrate as migrations
-from homebrew.imports.open5e import EXIT_BUSY, EXIT_OK, EXIT_REJECTED, LOCK_KEY, main
+from homebrew.imports.open5e import EXIT_ABORTED, EXIT_BUSY, EXIT_OK, EXIT_REJECTED, LOCK_KEY, main
 from homebrew.shared.system_authors import OPEN_MATERIALS_SUB
 
 pytestmark = pytest.mark.integration
@@ -63,7 +63,9 @@ def test_apply_writes_entries_sources_catalog_rows_and_cards(
 
     assert main(["apply", str(tmp_path)], env) == EXIT_OK
 
-    assert f"{batch}: created 3, updated 0, unchanged 0, rejected 0" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert f"{batch}: created 3, updated 0, unchanged 0, rejected 0" in out
+    assert "catalog reconciled: 3 rows" in out
     ids = sorted(source_entry_id(key) for key in KEYS.values())
     assert rows(pg, "SELECT entry_id, author_sub FROM catalog_entries ORDER BY 1") == [
         (entry_id, OPEN_MATERIALS_SUB) for entry_id in ids
@@ -123,3 +125,32 @@ def test_a_second_run_stops_while_the_lock_is_held(
         assert rows(pg, "SELECT count(*) FROM entries") == [(0,)]
     # The holder is gone (its session ended): the next run takes the lock.
     assert main(["apply", str(batch)], env) == EXIT_OK
+
+
+def test_a_dropped_catalog_row_is_back_after_the_run(
+    env: dict[str, str], pg: Postgres, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The case the app's startup used to be the only repair for: a row is missing although its entry is public and
+    unchanged. A re-run writes no entry (all `unchanged`) but reconciles the catalog."""
+    batch = write(tmp_path / "a.json", [record("spell"), record("feat")])
+    assert main(["apply", str(batch)], env) == EXIT_OK
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        connection.execute("DELETE FROM catalog_entries WHERE entry_id = %s", (source_entry_id(KEYS["spell"]),))
+
+    assert main(["apply", str(batch)], env) == EXIT_OK
+
+    out = capsys.readouterr().out
+    assert "total: created 0, updated 0, unchanged 2, rejected 0" in out
+    assert rows(pg, "SELECT count(*) FROM catalog_entries") == [(2,)]
+
+
+def test_an_unreachable_database_is_an_abort(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    env = {
+        "HOMEBREW_DATABASE_URL": "postgresql://nobody:wrong@127.0.0.1:1/none?connect_timeout=1",
+        "HOMEBREW_ID_CLIENT_ID": "cid",
+        "HOMEBREW_LOGIN_KEY": "a1" * 32,
+    }
+
+    assert main(["apply", str(write(tmp_path / "a.json", [record("spell")]))], env) == EXIT_ABORTED
+
+    assert "aborted: " in capsys.readouterr().err

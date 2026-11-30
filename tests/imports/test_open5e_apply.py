@@ -11,7 +11,20 @@ from identity.identity_fakes import fake_deps
 
 from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.entry import EntrySource, source_entry_id
-from homebrew.imports.open5e import EXIT_BUSY, EXIT_OK, EXIT_REJECTED, EXIT_USAGE, Streams, batch_files, run
+from homebrew.authoring.domain.errors import VersionConflict
+from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
+from homebrew.imports.open5e import (
+    EXIT_ABORTED,
+    EXIT_BUSY,
+    EXIT_OK,
+    EXIT_REJECTED,
+    EXIT_USAGE,
+    Streams,
+    Target,
+    batch_files,
+    main,
+    run,
+)
 from homebrew.main import wire
 
 DRAFTS = Path(__file__).resolve().parents[1] / "authoring" / "fixtures"
@@ -55,11 +68,26 @@ class RecordingRenderer:
         return b"PNG"
 
 
+class FlakyCatalogStore(InMemoryCatalogStore):
+    """Fails the upserts of the entries in `failing` (each once), as a database hiccup would."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.failing: set[str] = set()
+
+    def upsert(self, entry) -> None:
+        if entry.entry_id in self.failing:
+            self.failing.discard(entry.entry_id)
+            raise RuntimeError("the catalog write failed")
+        super().upsert(entry)
+
+
 class World:
     def __init__(self) -> None:
         self.clock = FixedClock(at(2026, 12, 1))
         self.deps = fake_deps(self.clock)
         self.renderer = self.deps.card_renderer = RecordingRenderer()
+        self.catalog = self.deps.catalog_store = FlakyCatalogStore()
         self.services = wire(self.deps)
         self.authoring: AuthoringService = self.services.authoring
         self.locks: list[bool] = []
@@ -71,7 +99,8 @@ class World:
             yield free
 
         out, err = io.StringIO(), io.StringIO()
-        code = run(self.authoring, list(paths), dry_run=dry_run, lock=lock, streams=Streams(out, err))
+        target = Target(self.authoring, lock, self.services.catalog.reconcile)
+        code = run(target, list(paths), dry_run=dry_run, streams=Streams(out, err))
         return code, out.getvalue(), err.getvalue()
 
 
@@ -146,6 +175,8 @@ def test_a_record_failing_the_contract_is_rejected_with_its_key_and_the_rest_app
         (record("k6", source={**SOURCE, "source_key": "other"}), "k6", "source_key"),
         (record("k7", draft="text"), "k7", "Чернетка"),
         (record("k8", draft=draft(text_uk="x" * 300_000)), "k8", "завелика"),
+        (record("k9", licence="CC-BY-4.0"), "k9", "невідомі поля licence"),
+        (record("k10", source={**SOURCE, "titel": "x"}), "k10", "невідомі поля titel"),
     ],
 )
 def test_malformed_records_are_rejected_with_a_reason(
@@ -257,3 +288,89 @@ def test_batch_files_expands_directories_and_patterns(tmp_path: Path) -> None:
         tmp_path / "a.json",
     ]
     assert batch_files([str(tmp_path / "missing.json")]) == [tmp_path / "missing.json"]  # reported when read
+
+
+def test_a_batch_file_with_a_bom_is_read(w: World, tmp_path: Path) -> None:
+    batch = tmp_path / "a.json"
+    batch.write_text(json.dumps({"records": [record("spells/deepm/a")]}, ensure_ascii=False), encoding="utf-8-sig")
+
+    code, out, _ = w.run(batch)
+
+    assert (code, f"{batch}: created 1" in out) == (EXIT_OK, True)
+
+
+def test_any_domain_error_of_a_record_is_a_rejection(w: World, tmp_path: Path, monkeypatch) -> None:
+    racing = source_entry_id("spells/deepm/race")
+    add_version = w.deps.entries.add_version
+
+    def conflicting(version):
+        if version.entry_id == racing:
+            raise VersionConflict(version.entry_id, version.n)
+        add_version(version)
+
+    monkeypatch.setattr(w.deps.entries, "add_version", conflicting)
+
+    code, out, _ = w.run(write(tmp_path / "a.json", [record("spells/deepm/race"), record("spells/deepm/b")]))
+
+    assert code == EXIT_REJECTED
+    assert "  rejected spells/deepm/race: " in out
+    assert "created 1" in out
+
+
+def test_an_unexpected_failure_aborts_after_printing_what_was_done(w: World, tmp_path: Path, monkeypatch) -> None:
+    create = w.deps.entries.create_imported
+    calls = []
+
+    def failing(*args):
+        calls.append(args)
+        if len(calls) == 2:
+            raise RuntimeError("the database went away")
+        create(*args)
+
+    monkeypatch.setattr(w.deps.entries, "create_imported", failing)
+    batch = write(tmp_path / "a.json", [record("spells/deepm/a"), record("spells/deepm/b"), record("spells/deepm/c")])
+
+    code, out, err = w.run(batch)
+
+    assert code == EXIT_ABORTED
+    assert f"{batch}: created 1, updated 0, unchanged 0, rejected 0" in out
+    assert "total so far: created 1" in out
+    assert "aborted: RuntimeError: the database went away" in err
+    assert "catalog reconciled" not in out
+
+
+def test_a_writing_run_reconciles_the_catalog(w: World, tmp_path: Path) -> None:
+    """A catalog row the subscriber had to drop (it failed) is back after the run, which a re-run alone (all
+    `unchanged`, no events) would never do."""
+    w.catalog.failing = {source_entry_id("spells/deepm/a")}
+
+    code, out, _ = w.run(write(tmp_path / "a.json", [record("spells/deepm/a"), record("spells/deepm/b")]))
+
+    assert code == EXIT_OK
+    assert "catalog reconciled: 2 rows" in out
+    assert w.catalog.ids() == {source_entry_id("spells/deepm/a"), source_entry_id("spells/deepm/b")}
+
+
+def test_a_dry_run_does_not_reconcile(w: World, tmp_path: Path) -> None:
+    code, out, _ = w.run(write(tmp_path / "a.json", [record("spells/deepm/a")]), dry_run=True)
+
+    assert (code, "catalog reconciled" in out) == (EXIT_OK, False)
+
+
+def test_a_failed_reconcile_aborts(w: World, tmp_path: Path, monkeypatch) -> None:
+    def broken() -> int:
+        raise RuntimeError("catalog down")
+
+    monkeypatch.setattr(w.services.catalog, "reconcile", broken)
+
+    code, out, err = w.run(write(tmp_path / "a.json", [record("spells/deepm/a")]))
+
+    assert code == EXIT_ABORTED
+    assert "total: created 1" in out
+    assert "aborted: the catalog reconcile failed: RuntimeError: catalog down" in err
+
+
+def test_main_reports_a_setup_failure_as_aborted(capsys) -> None:
+    assert main(["apply", "batch.json"], env={}) == EXIT_ABORTED  # no HOMEBREW_DATABASE_URL
+
+    assert "aborted: KeyError: 'HOMEBREW_DATABASE_URL'" in capsys.readouterr().err

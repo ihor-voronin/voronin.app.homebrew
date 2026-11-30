@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 
 import psycopg
 from psycopg_pool import ConnectionPool
@@ -42,11 +42,14 @@ def ping(pool: ConnectionPool, *, timeout: float = PING_TIMEOUT_S) -> None:
 def advisory_lock(url: str, key: int, *, name: str = "homebrew-import") -> Iterator[bool]:
     """Tries PostgreSQL's session advisory lock `key` on a connection of its own and holds it until the block ends;
     yields whether it was taken (held by another session: `False` at once, no waiting). The lock also ends with the
-    connection, so a killed holder never leaves it behind."""
-    with psycopg.connect(url, autocommit=True, application_name=name) as conn:
+    connection, so a killed holder never leaves it behind; TCP keepalives keep the idle connection (and so the
+    lock) alive through a long run. Releasing it never raises over the block's own error: if the connection is gone,
+    so is the lock."""
+    with psycopg.connect(url, autocommit=True, application_name=name, keepalives=1, keepalives_idle=60) as conn:
         taken = conn.execute("SELECT pg_try_advisory_lock(%s)", (key,)).fetchone()[0]
         try:
             yield taken
         finally:
             if taken:
-                conn.execute("SELECT pg_advisory_unlock(%s)", (key,))
+                with suppress(psycopg.Error):
+                    conn.execute("SELECT pg_advisory_unlock(%s)", (key,))

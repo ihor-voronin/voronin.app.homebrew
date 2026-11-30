@@ -1,7 +1,7 @@
 """`python -m homebrew.imports.open5e apply [--dry-run] PATH...`: puts translated open materials on the site.
 
 Each PATH is a batch file, a directory (its `*.json`, recursively) or a glob pattern (expanded here, since the host
-shell of `docker run` cannot see the container's files). A batch file is
+shell of `docker run` cannot see the container's files). A batch file (UTF-8, a BOM is fine) is
 
     {"records": [{"source_key": "...", "kind": "spell", "draft": {...}, "source": {...}}, ...]}
 
@@ -9,17 +9,21 @@ shell of `docker run` cannot see the container's files). A batch file is
 - `draft`: the editor's draft JSON, in Ukrainian.
 - `source`: the provenance without the key (`document_key`, `document_title`, `publisher`, `authors`, `game_system`,
   `license`, `url`; see `EntrySource`).
+A record or a `source` with any other key is rejected (a misspelt field is never silently dropped).
 
 Every record goes through `AuthoringService.import_entry` on the services the app itself runs (`homebrew.main.wire`),
-so the catalog rows and the PNG cards are written by the same subscribers as a publish in the app.
+so the catalog rows and the PNG cards are written by the same subscribers as a publish in the app. After a writing
+run the catalog is reconciled once (as the app does at every start), so a row its subscriber had to drop is back.
 
 For each file and in total it prints created / updated / unchanged / rejected, with every rejected record's key and
-reason. A rejected record never stops the rest of its file.
+reason. A rejected record never stops the rest of its file. `updated` includes a provenance-only change (no new
+version then).
 
 Exit codes: 0 when all is applied, 1 when anything was rejected, 2 for a usage error, 3 when another import holds
-the lock. A run that writes holds a PostgreSQL advisory lock for its whole length, so two runs never race on a new
-`source_key`; a second run stops at once instead of waiting. `--dry-run` checks everything against the database
-and reports what would happen, writing nothing and taking no lock.
+the lock, 4 when the run was aborted (the database failed, the catalog reconcile failed, ...: what was printed
+before is done). A run that writes holds a PostgreSQL advisory lock for its whole length, so two runs never race on
+a new `source_key`; a second run stops at once instead of waiting. `--dry-run` checks everything against the
+database and reports what would happen, writing nothing and taking no lock.
 """
 
 import argparse
@@ -38,18 +42,20 @@ from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.build import CATEGORIES
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import EntrySource
-from homebrew.authoring.domain.errors import ArchivedEntry, DraftTooLarge, ImportRejected
+from homebrew.authoring.domain.errors import AuthoringError, ImportRejected
 from homebrew.db.postgres import advisory_lock
 from homebrew.main import build_deps, wire
 from homebrew.settings import Settings
 
-EXIT_OK, EXIT_REJECTED, EXIT_USAGE, EXIT_BUSY = 0, 1, 2, 3
+EXIT_OK, EXIT_REJECTED, EXIT_USAGE, EXIT_BUSY, EXIT_ABORTED = 0, 1, 2, 3, 4
 #: The advisory lock of a writing run: the bytes of "hbimport" (the migrations use "homebrew").
 LOCK_KEY = int.from_bytes(b"hbimport", "big") & 0x7FFF_FFFF_FFFF_FFFF
-#: The provenance fields a record's `source` carries (its key is the record's `source_key`).
+#: The keys of a record, and of its `source` (whose key is the record's `source_key`; repeating it is allowed).
+RECORD_FIELDS = frozenset({"source_key", "kind", "draft", "source"})
 SOURCE_FIELDS = ("document_key", "document_title", "publisher", "authors", "game_system", "license", "url")
-#: What `import_entry` refuses for one record; anything else (the database is down, ...) stops the run.
-REJECTED = (ImportRejected, ValueError, DraftTooLarge, ArchivedEntry)
+#: What one record can fail with: a malformed record (`ValueError`) or anything the authoring domain refuses (the
+#: contract, the size, an archived entry, ...). Anything else (the database is down, ...) aborts the run.
+REJECTED = (AuthoringError, ValueError)
 
 Lock = Callable[[], AbstractContextManager[bool]]
 
@@ -81,6 +87,24 @@ class Record:
     draft: Draft
 
 
+@dataclass(frozen=True)
+class Target:
+    """What a run writes through: the app's authoring service, the run's lock, and the catalog's `reconcile` (rows
+    written; `None` when the catalog is not wired)."""
+
+    authoring: AuthoringService
+    lock: Lock
+    reconcile: Callable[[], int] | None = None
+
+
+@dataclass(frozen=True)
+class Streams:
+    """Where the report goes (`out`) and where usage, lock and abort messages go (`err`)."""
+
+    out: TextIO = field(default_factory=lambda: sys.stdout)
+    err: TextIO = field(default_factory=lambda: sys.stderr)
+
+
 def batch_files(paths: Sequence[str]) -> list[Path]:
     """The files to apply, in order: a directory gives its `*.json` (recursively, sorted), a pattern its matches
     (sorted), anything else itself (a missing file is reported when it is read)."""
@@ -100,6 +124,7 @@ def parse_record(raw: object) -> Record:
     """One record of a batch, checked; `ValueError` says what is wrong."""
     if not isinstance(raw, dict):
         raise ValueError("запис має бути обʼєктом")
+    _known(raw, RECORD_FIELDS, "запис")
     key = raw.get("source_key")
     if not isinstance(key, str) or not key.strip():
         raise ValueError("source_key: має бути непорожнім рядком")
@@ -109,6 +134,7 @@ def parse_record(raw: object) -> Record:
     source = raw.get("source")
     if not isinstance(source, dict):
         raise ValueError("source: має бути обʼєктом з даними джерела")
+    _known(source, {"source_key", *SOURCE_FIELDS}, "source")
     if source.get("source_key", key) != key:
         raise ValueError(f"source.source_key {source['source_key']!r} не збігається з source_key запису")
     provenance = EntrySource(source_key=key, **{name: source.get(name) for name in SOURCE_FIELDS})
@@ -124,7 +150,7 @@ def record_key(raw: object, index: int) -> str:
 def read_batch(path: Path) -> list:
     """The records of a batch file; `ValueError` when it is not one."""
     try:
-        batch = json.loads(path.read_text(encoding="utf-8"))
+        batch = json.loads(path.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
         raise ValueError(str(error)) from None
     records = batch.get("records") if isinstance(batch, dict) else None
@@ -133,10 +159,18 @@ def read_batch(path: Path) -> list:
     return records
 
 
-def apply_file(authoring: AuthoringService, path: Path, seen: dict[str, Path], *, dry_run: bool) -> Tally:
-    """Applies one batch file; `seen`: the keys applied so far in this run, with their files."""
-    tally = Tally()
-    for index, raw in enumerate(read_batch(path)):
+@dataclass(frozen=True)
+class Batch:
+    path: Path
+    records: list
+
+
+def apply_file(
+    authoring: AuthoringService, batch: Batch, tally: Tally, seen: dict[str, Path], *, dry_run: bool
+) -> None:
+    """Applies the records of one file into `tally`, record by record (so it is current if the run aborts);
+    `seen`: the keys applied so far in this run, with their files."""
+    for index, raw in enumerate(batch.records):
         key = record_key(raw, index)
         if key in seen:
             tally.rejected.append((key, f"повторюється (уже в {seen[key]})"))
@@ -147,53 +181,65 @@ def apply_file(authoring: AuthoringService, path: Path, seen: dict[str, Path], *
         except REJECTED as error:
             tally.rejected.append((key, _reason(error)))
             continue
-        seen[key] = path
+        seen[key] = batch.path
         setattr(tally, result.status, getattr(tally, result.status) + 1)
-    return tally
 
 
-@dataclass(frozen=True)
-class Streams:
-    """Where the report goes (`out`) and where usage and lock errors go (`err`)."""
-
-    out: TextIO = field(default_factory=lambda: sys.stdout)
-    err: TextIO = field(default_factory=lambda: sys.stderr)
-
-
-def run(
-    authoring: AuthoringService, paths: Sequence[Path], *, dry_run: bool, lock: Lock, streams: Streams | None = None
-) -> int:
-    """Applies the files in order and prints the tallies; the exit code."""
+def run(target: Target, paths: Sequence[Path], *, dry_run: bool, streams: Streams | None = None) -> int:
+    """Applies the files in order, prints the tallies and, after a writing run, reconciles the catalog; the exit
+    code. A failure other than a record's own (`REJECTED`) aborts: what was done so far is printed first."""
     streams = streams if streams is not None else Streams()
-    out, err = streams.out, streams.err
     if not paths:
-        print("no batch files given", file=err)
+        print("no batch files given", file=streams.err)
         return EXIT_USAGE
-    with nullcontext(True) if dry_run else lock() as held:
+    with nullcontext(True) if dry_run else target.lock() as held:
         if not held:
-            print("another import is running (its advisory lock is held): try again when it ends", file=err)
+            print("another import is running (its advisory lock is held): try again when it ends", file=streams.err)
             return EXIT_BUSY
-        total, seen = Tally(), {}
-        for path in paths:
+        total = Tally()
+        try:
+            _apply_all(target.authoring, paths, total, streams.out, dry_run=dry_run)
+        except Exception as error:
+            print(f"total so far: {total.line()}", file=streams.out)
+            print(f"aborted: {type(error).__name__}: {error}", file=streams.err)
+            return EXIT_ABORTED
+        print(f"total: {total.line()}", file=streams.out)
+        if dry_run:
+            print("dry run: nothing was written", file=streams.out)
+        elif target.reconcile is not None:
             try:
-                tally = apply_file(authoring, path, seen, dry_run=dry_run)
-            except ValueError as error:
-                print(f"{path}: not a batch file: {error}", file=out)
-                total.rejected.append((str(path), "not a batch file"))
-                continue
+                rows = target.reconcile()
+            except Exception as error:
+                print(f"aborted: the catalog reconcile failed: {type(error).__name__}: {error}", file=streams.err)
+                return EXIT_ABORTED
+            print(f"catalog reconciled: {rows} rows", file=streams.out)
+        return EXIT_REJECTED if total.rejected else EXIT_OK
+
+
+def _apply_all(
+    authoring: AuthoringService, paths: Sequence[Path], total: Tally, out: TextIO, *, dry_run: bool
+) -> None:
+    seen: dict[str, Path] = {}
+    for path in paths:
+        try:
+            records = read_batch(path)
+        except ValueError as error:
+            print(f"{path}: not a batch file: {error}", file=out)
+            total.rejected.append((str(path), "not a batch file"))
+            continue
+        tally = Tally()
+        try:
+            apply_file(authoring, Batch(path, records), tally, seen, dry_run=dry_run)
+        finally:  # an abort still shows what this file got to
             print(f"{path}: {tally.line()}", file=out)
             for key, reason in tally.rejected:
                 print(f"  rejected {key}: {reason}", file=out)
             total.add(tally)
-        print(f"total: {total.line()}", file=out)
-        if dry_run:
-            print("dry run: nothing was written", file=out)
-        return EXIT_REJECTED if total.rejected else EXIT_OK
 
 
 def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None) -> int:
     """The command: the app's settings from the environment (`.env` and `database.env`, as the app's compose file
-    gives them), its dependencies and services, then `run`."""
+    gives them), its dependencies and services, then `run`. Any failure is `aborted: …` and exit code 4."""
     parser = argparse.ArgumentParser(prog="python -m homebrew.imports.open5e", description=__doc__.split("\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
     apply = commands.add_parser("apply", help="create, update and publish the open materials of the batch files")
@@ -202,21 +248,31 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
 
-    settings = Settings.from_env(os.environ if env is None else env)
-    deps = build_deps(settings)
-    services = wire(deps)
-    if deps.pool is not None:
-        deps.pool.open()
     try:
-        return run(
-            services.authoring,
-            batch_files(args.paths),
-            dry_run=args.dry_run,
-            lock=lambda: advisory_lock(settings.database_url, LOCK_KEY),
-        )
-    finally:
+        settings = Settings.from_env(os.environ if env is None else env)
+        deps = build_deps(settings)
+        services = wire(deps)
         if deps.pool is not None:
-            deps.pool.close()
+            deps.pool.open()
+        try:
+            target = Target(
+                authoring=services.authoring,
+                lock=lambda: advisory_lock(settings.database_url, LOCK_KEY),
+                reconcile=None if services.catalog is None else services.catalog.reconcile,
+            )
+            return run(target, batch_files(args.paths), dry_run=args.dry_run)
+        finally:
+            if deps.pool is not None:
+                deps.pool.close()
+    except Exception as error:
+        sys.stderr.write(f"aborted: {type(error).__name__}: {error}\n")
+        return EXIT_ABORTED
+
+
+def _known(obj: dict, allowed: set[str] | frozenset[str], where: str) -> None:
+    unknown = sorted(str(key) for key in obj if key not in allowed)
+    if unknown:
+        raise ValueError(f"{where}: невідомі поля {', '.join(unknown)}")
 
 
 def _reason(error: Exception) -> str:

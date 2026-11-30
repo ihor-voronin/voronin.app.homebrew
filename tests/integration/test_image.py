@@ -216,13 +216,14 @@ def test_import_command_in_a_one_off_container(stack: Stack, tmp_path: Path) -> 
         "HOMEBREW_LOGIN_KEY": secrets.token_hex(32),
     }
 
-    first = run_image(stack, "--rm", "--memory", IMPORT_MEMORY, "--memory-swap", IMPORT_MEMORY,
+    first = run_image(stack, "--rm", "--no-healthcheck", "--memory", IMPORT_MEMORY, "--memory-swap", IMPORT_MEMORY,
                       "-v", f"{tmp_path}:/import:ro", IMAGE, "sh", "-c", command, env=env)  # fmt: skip
-    again = run_image(stack, "--rm", "--memory", IMPORT_MEMORY, "--memory-swap", IMPORT_MEMORY,
+    again = run_image(stack, "--rm", "--no-healthcheck", "--memory", IMPORT_MEMORY, "--memory-swap", IMPORT_MEMORY,
                       "-v", f"{tmp_path}:/import:ro", IMAGE, "sh", "-c", command, env=env)  # fmt: skip
 
     assert first.returncode == 0, first.stdout + first.stderr
     assert f"total: created {BATCH_SIZE}, updated 0, unchanged 0, rejected 0" in first.stdout
+    assert f"catalog reconciled: {BATCH_SIZE} rows" in first.stdout
     assert again.returncode == 0, again.stdout + again.stderr
     assert f"total: created 0, updated 0, unchanged {BATCH_SIZE}, rejected 0" in again.stdout
     peak_mib = int(first.stdout.strip().splitlines()[-1]) / 2**20

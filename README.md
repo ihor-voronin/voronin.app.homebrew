@@ -148,23 +148,29 @@ A re-run with the same files changes nothing.
 1. **Batch files to the server**, readable by the image's user (uid 10001):
    `scp -r <batch dir> <server>:/tmp/<wave>`, then on the server
    `sudo mkdir -p /opt/homebrew/import && sudo mv /tmp/<wave> /opt/homebrew/import/ && sudo chmod -R a+rX /opt/homebrew/import`.
-2. **The running image**: `IMAGE=$(docker inspect -f '{{.Config.Image}}' homebrew-app)`. The import must match the
-   code that serves the site: the same contract, build key and card renderer.
+2. **The running image**: `IMAGE=$(docker inspect -f '{{.Image}}' homebrew-app)`, the image id of the running
+   container. A tag such as `homebrew:local` may already point at a newer build. The import must match the code
+   that serves the site: the same contract, build key and card renderer.
 3. **Check first** (writes nothing, takes no lock; reports what would be created, updated or unchanged and every
    rejected record):
 
    ```
-   docker run --rm --network pg --memory 256m --memory-swap 256m \
+   docker run --rm --no-healthcheck --network pg --memory 256m --memory-swap 256m \
      --env-file /opt/homebrew/.env --env-file /opt/homebrew/database.env \
      -v /opt/homebrew/import/<wave>:/import:ro "$IMAGE" \
      python -m homebrew.imports.open5e apply --dry-run /import
    ```
 
-4. **Apply**: the same command without `--dry-run`.
+4. **Apply**: the same command without `--dry-run`. After the records, the catalog is reconciled once (as the app
+   does at every start; `catalog reconciled: N rows`), so a row its subscriber had to drop is back.
 5. **Read the report.** It has one line per file: `created N, updated N, unchanged N, rejected N`. Under each file
    is every `rejected <source_key>: <reason>`, then a `total:` line.
    - Exit codes: `0` when all is applied, `1` when anything was rejected (the rest of its file is still applied), `2`
-     for a usage error, `3` when another import is running.
+     for a usage error, `3` when another import is running, `4` when the run was aborted.
+   - An abort prints `aborted: <error>` on stderr after the tallies so far. A failure outside a record is an abort:
+     the database or the catalog reconcile failing, missing settings. What was printed is done. Fix the cause and
+     apply the same files again.
+   - `updated` includes a provenance-only change (no new version then; the entry's cards are redrawn).
    - Fix the rejected records and apply the same files again: what is already there reports `unchanged`.
 6. **Clean up**: `sudo rm -r /opt/homebrew/import/<wave>`.
 
@@ -182,6 +188,9 @@ Notes:
   - `source`: `document_key`, `document_title`, `publisher`, `authors`, `game_system`, `license` (`CC-BY-4.0` |
     `OGL-1.0a` | `ORC`), `url` (http(s)).
   - A `source_key` that appears twice in one run is rejected the second time.
+  - A record or `source` with any other key is rejected, so a misspelt field is never dropped silently. A UTF-8
+    BOM is fine.
+  - Any refusal of the authoring domain (contract, size, archived entry, …) rejects only its record.
 - **Rights.** The app role's DML is enough: `entries`, `entry_versions`, `entry_sources`, `catalog_entries`. The system
   author's `users` row comes from migration 0005, so the release that adds the command must be deployed (migrated)
   first.
