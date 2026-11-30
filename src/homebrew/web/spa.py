@@ -83,7 +83,6 @@ LANDING_DESCRIPTION = (
 PRIVATE_PAGES = {
     "/library": ("Моє homebrew", "Ваші записи й збережене з homebrew: закляття, предмети, класи для D&D 5e."),
     "/new": ("Новий запис", "Створіть власне homebrew для D&D 5e: закляття, предмет, клас, вид чи іншу річ."),
-    "/print": ("Друк карток", "Картки homebrew для друку на аркуші A4."),
 }
 EDIT_PAGE = ("Редактор", "Редактор запису homebrew для D&D 5e з живим переглядом картки.")
 
@@ -270,7 +269,6 @@ def install_spa(app: FastAPI, settings: Settings, entry_pages: EntryPages) -> No
                 "Disallow: /api/",
                 "Disallow: /library",
                 "Disallow: /new",
-                "Disallow: /print",
                 "Disallow: /e/*/edit",
                 "",
                 f"Sitemap: {public}/sitemap.xml",

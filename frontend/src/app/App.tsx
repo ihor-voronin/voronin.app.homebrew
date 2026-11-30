@@ -8,7 +8,6 @@ import { NewPage } from "../features/editor/NewPage";
 import { LandingPage } from "../features/landing/LandingPage";
 import { LibraryPage } from "../features/library/LibraryPage";
 import { NotFoundPage } from "../features/placeholder/NotFoundPage";
-import { Placeholder } from "../features/placeholder/Placeholder";
 import { Header } from "./Header";
 import { LoginNotice } from "./LoginNotice";
 import { usePageViews } from "./usePageViews";
@@ -50,10 +49,6 @@ export function App() {
           <Route path="/new" element={<NewPage />} />
           <Route path="/e/:id" element={<CardPage />} />
           <Route path="/e/:id/edit" element={<EditorPage />} />
-          <Route
-            path="/print"
-            element={<Placeholder title="Друк карток" lead="Тут будуть картки для друку на аркуші A4." />}
-          />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>

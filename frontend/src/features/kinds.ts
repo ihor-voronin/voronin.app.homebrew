@@ -8,7 +8,7 @@ export interface Kind {
   plural: string;
   /** «Створити закляття». */
   create: string;
-  /** The editor has a form for it (classes, subclasses and species come with the next task). */
+  /** The editor has a form for it. */
   editable: boolean;
   /** A line under the kind in the picker. */
   hint: string;
@@ -21,9 +21,9 @@ export const KINDS: readonly Kind[] = [
   { id: "feat", singular: "Риса", plural: "Риси", create: "Створити рису", editable: true, hint: "Назва, передумова й текст." },
   { id: "optionalfeature", singular: "Додаткова риса", plural: "Додаткові риси", create: "Створити додаткову рису", editable: true, hint: "Прийом, виклик, стиль бою: те, що клас дає на вибір." },
   { id: "background", singular: "Передісторія", plural: "Передісторії", create: "Створити передісторію", editable: true, hint: "Навички, інструменти, мови, особливість і спорядження." },
-  { id: "class", singular: "Клас", plural: "Класи", create: "Створити клас", editable: false, hint: "Кістка здоров'я, вміння за рівнями, заклинання." },
-  { id: "subclass", singular: "Підклас", plural: "Підкласи", create: "Створити підклас", editable: false, hint: "Вміння підкласу за рівнями." },
-  { id: "species", singular: "Вид", plural: "Види", create: "Створити вид", editable: false, hint: "Розмір, швидкість, бонуси характеристик, вміння." },
+  { id: "class", singular: "Клас", plural: "Класи", create: "Створити клас", editable: true, hint: "Кістка здоров'я, вміння за рівнями, заклинання." },
+  { id: "subclass", singular: "Підклас", plural: "Підкласи", create: "Створити підклас", editable: true, hint: "Вміння підкласу за рівнями." },
+  { id: "species", singular: "Вид", plural: "Види", create: "Створити вид", editable: true, hint: "Розмір, швидкість, бонуси характеристик, вміння." },
 ];
 
 export function kindOf(category: string): Kind | undefined {

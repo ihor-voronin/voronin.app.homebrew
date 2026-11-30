@@ -54,7 +54,10 @@ def test_readme_names_the_source_commit():
 
 
 def test_fixture_per_category():
-    assert sorted(path.stem for path in FIXTURES.glob("*.json")) == sorted(CATEGORIES)
+    # `<category>-from-editor.json` are the SPA forms' output, checked in test_editor_drafts.py.
+    stems = [path.stem for path in FIXTURES.glob("*.json") if not path.stem.endswith("-from-editor")]
+
+    assert sorted(stems) == sorted(CATEGORIES)
 
 
 @pytest.mark.parametrize("category", CATEGORIES)

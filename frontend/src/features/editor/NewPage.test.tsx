@@ -40,13 +40,13 @@ describe("NewPage", () => {
     expect(track.mock.calls[0][0]({ url: "real" })).toMatchObject({ name: "entry-create", data: { kind: "item" } });
   });
 
-  it("preselects ?kind= and keeps classes, subclasses and species for later", async () => {
+  it("preselects ?kind= and offers every kind, classes, subclasses and species too", async () => {
     stubApi({});
-    renderNew("/new?kind=spell");
+    renderNew("/new?kind=species");
 
-    await waitFor(() => expect(screen.getByRole("radio", { name: /Закляття/ })).toBeChecked());
-    expect(screen.getByRole("radio", { name: /Клас/ })).toBeDisabled();
-    expect(screen.getByRole("radio", { name: /Вид/ })).toBeDisabled();
-    expect(screen.getAllByText("Скоро")).toHaveLength(3);
+    await waitFor(() => expect(screen.getByRole("radio", { name: /Вид/ })).toBeChecked());
+    expect(screen.getByRole("radio", { name: /^Клас/ })).toBeEnabled();
+    expect(screen.getByRole("radio", { name: /Підклас/ })).toBeEnabled();
+    expect(screen.queryByText("Скоро")).not.toBeInTheDocument();
   });
 });

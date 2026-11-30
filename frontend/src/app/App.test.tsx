@@ -11,7 +11,6 @@ describe("App routes", () => {
     ["/", "Власне homebrew для D&D 5e"],
     ["/library", "Моє homebrew"],
     ["/new", "Новий запис"],
-    ["/print?ids=hb-aaaaaaaaaa", "Друк карток"],
   ])("%s", async (path, heading) => {
     stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
     renderAt(<App />, path);
@@ -19,9 +18,9 @@ describe("App routes", () => {
     expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
   });
 
-  it("an unknown path is the 404 inside the app", async () => {
+  it.each(["/kb/spells/fireball", "/print?ids=hb-aaaaaaaaaa"])("%s is the 404 inside the app", async (path) => {
     stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
-    renderAt(<App />, "/kb/spells/fireball");
+    renderAt(<App />, path);
 
     expect(await screen.findByRole("heading", { level: 1, name: "Такої сторінки немає" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "На головну" })).toHaveAttribute("href", "/");

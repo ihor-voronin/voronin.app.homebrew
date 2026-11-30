@@ -154,7 +154,7 @@ export function facts({ category, data, mechanics }: FactsInput): Fact[] {
       break;
     case "subclass":
       rows = [
-        ["Клас", mapped(data.class, CLASSES)],
+        ["Клас", ownClass(data.class) ?? mapped(data.class, CLASSES)],
         ["Рівень", levelText(data.level)],
       ];
       break;
@@ -163,6 +163,12 @@ export function facts({ category, data, mechanics }: FactsInput): Fact[] {
   }
   return rows.filter((row): row is [string, string] => Boolean(row[1])).map(([label, value]) => ({ label, value }));
 }
+
+/** A subclass of the author's own class names it by its compendium id; the card says whose class it is instead. */
+function ownClass(value: unknown): string | null {
+  return typeof value === "string" && value.startsWith("homebrew/class/") ? OWN_CLASS : null;
+}
+export const OWN_CLASS = "Клас автора (homebrew)";
 
 function text(value: unknown): string | null {
   if (value === null || value === undefined || value === "") return null;

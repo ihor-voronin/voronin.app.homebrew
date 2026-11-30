@@ -84,7 +84,7 @@ export function CardPage() {
         </Notice>
         {own ? (
           <div className="vo-actions app-after-notice">
-            <Link className="vo-btn vo-btn-primary" to={`/e/${id}/edit`}>
+            <Link className="vo-btn vo-btn-primary" to={`/e/${encodeURIComponent(entry.data.id)}/edit`}>
               Редагувати
             </Link>
           </div>
@@ -94,6 +94,8 @@ export function CardPage() {
   }
 
   const info = entry.data;
+  // The links are built from the server's id (P11.1): the address may carry anything the reader typed.
+  const entryId = encodeURIComponent(info.id);
   return (
     <main className="vo-page app-card-page">
       <p>
@@ -121,7 +123,7 @@ export function CardPage() {
       ) : null}
       <div className="vo-actions app-card-actions">
         {own ? (
-          <Link className="vo-btn vo-btn-primary" to={`/e/${id}/edit`}>
+          <Link className="vo-btn vo-btn-primary" to={`/e/${entryId}/edit`}>
             Редагувати
           </Link>
         ) : (
@@ -130,16 +132,13 @@ export function CardPage() {
           </Button>
         )}
         {ADDABLE.has(info.category) ? (
-          <a className="vo-btn vo-btn-secondary" href={`${ADD_URL}?hb=${id}@${latest}`}>
+          <a className="vo-btn vo-btn-secondary" href={`${ADD_URL}?hb=${entryId}@${latest}`}>
             Додати до персонажа
           </a>
         ) : null}
-        <a className="vo-btn vo-btn-secondary" href={`/api/v1/entries/${id}/versions/${latest}/card.png`}>
+        <a className="vo-btn vo-btn-secondary" href={`/api/v1/entries/${entryId}/versions/${latest}/card.png`}>
           PNG
         </a>
-        <Link className="vo-btn vo-btn-secondary" to={`/print?ids=${id}`}>
-          Друк
-        </Link>
       </div>
     </main>
   );

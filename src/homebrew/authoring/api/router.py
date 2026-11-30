@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 
 from homebrew.authoring.api.schemas import CreateEntry, SaveDraft, Sharing
 from homebrew.authoring.application.service import AuthoringService
-from homebrew.authoring.domain.build import CATEGORIES
+from homebrew.authoring.domain.build import CATEGORIES, slot_tables
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import HomebrewEntry, Visibility
 from homebrew.authoring.domain.errors import NotFound
@@ -26,6 +26,8 @@ MAX_VERSION = 1_000_000
 NO_STORE = {"Cache-Control": "no-store"}
 IMMUTABLE = {"Cache-Control": "public, max-age=31536000, immutable"}
 PRIVATE = {"Cache-Control": "private, no-store"}
+#: The slot tables change only with a deploy.
+HOURLY = {"Cache-Control": "public, max-age=3600"}
 
 
 def _service(request: Request) -> AuthoringService:
@@ -235,3 +237,14 @@ def mine(request: Request, response: Response, user: CurrentUser = Depends(curre
             for row in _service(request).mine(user.sub)
         ]
     }
+
+
+# --- reference data ------------------------------------------------------------------
+
+
+@router.get("/meta/slot-tables")
+def get_slot_tables(response: Response) -> dict:
+    """The slot tables the builder puts into a class record (`slot_tables.json`), so the editor shows the same
+    numbers: `spell_slots` by `full`/`1/2`/`1/3` (20 rows of 9), `pact_slots` by `pact` (20 rows of [slots, level])."""
+    response.headers.update(HOURLY)
+    return slot_tables()

@@ -143,7 +143,8 @@ def facts(card: CardContent) -> list[Fact]:
         case "feat" | "optionalfeature":
             rows = [("Передумова", _text(data.get("prerequisite")))]
         case "subclass":
-            rows = [("Клас", _mapped(data.get("class"), CLASSES)), ("Рівень", _level(data.get("level")))]
+            rows = [("Клас", _own_class(data.get("class")) or _mapped(data.get("class"), CLASSES))]
+            rows.append(("Рівень", _level(data.get("level"))))
         case _:
             rows = []
     return [Fact(label, value) for label, value in rows if value]
@@ -152,6 +153,15 @@ def facts(card: CardContent) -> list[Fact]:
 def footer(card: CardContent) -> str:
     parts = [SITE, *([card.author] if card.author else []), f"v{card.n}"]
     return " · ".join(parts)
+
+
+#: A subclass of the author's own class names it by its compendium id (`homebrew/class/hb-…`); the card says whose
+#: class it is instead of printing the id.
+OWN_CLASS = "Клас автора (homebrew)"
+
+
+def _own_class(value: object) -> str | None:
+    return OWN_CLASS if isinstance(value, str) and value.startswith("homebrew/class/") else None
 
 
 def _text(value: object) -> str | None:

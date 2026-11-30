@@ -4,7 +4,7 @@
 // What reaches stats.voronin.app, and why no private path or real entry id can:
 //  - The tag has `data-auto-track="false"`: Umami sends no page view by itself, neither on load nor on navigation.
 //  - The app sends page views for `/` and `/e/[id]` only (`usePageViews`, `trackPageView`), with the url already
-//    rewritten. `/library`, `/new`, `/print`, the editor and unknown paths send nothing.
+//    rewritten. `/library`, `/new`, the editor and unknown paths send nothing.
 //  - Events (`track`) carry the screen's path with ids replaced by `[id]`.
 //  - `beforeSend` (the tag's `data-before-send`) is the safety net: it rewrites ids in `url` and `referrer`, drops
 //    page views of anything but the public pages and everything that is not an event.
@@ -23,7 +23,7 @@ interface Umami {
 }
 
 /** The only urls that may be reported (events included); anything else is dropped. */
-const KNOWN = new Set(["/", "/library", "/new", "/print", "/e/[id]", "/e/[id]/edit"]);
+const KNOWN = new Set(["/", "/library", "/new", "/e/[id]", "/e/[id]/edit"]);
 const LANDING_TITLE = "homebrew.voronin.app — конструктор homebrew для D&D 5e";
 
 /** The title that is reported: the landing's own, «homebrew» for everything else (a card's title is its name). */

@@ -68,8 +68,8 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
   if (!Form || !kind) {
     return (
       <main className="vo-page">
-        <Notice tone="info" title="Редактор цього типу з'явиться скоро">
-          Класи, підкласи й види поки що не редагуються. Закляття, предмети, риси й передісторії вже можна створювати.
+        <Notice tone="info" title="Такого типу запису немає">
+          Відкрийте запис зі своєї бібліотеки.
         </Notice>
         <div className="vo-actions app-after-notice">
           <Link className="vo-btn vo-btn-secondary" to="/library">

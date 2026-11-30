@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
 from homebrew.authoring.application.service import MAX_ENTRIES_PER_AUTHOR, MAX_PUBLISHES_PER_DAY
+from homebrew.authoring.domain.build import slot_tables
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import HomebrewEntry
 from homebrew.identity.domain.user import IdProfile
@@ -201,6 +202,15 @@ def test_get_version_public_and_immutable_for_link(w: World) -> None:
     assert set(body) == {"compendium", "mechanics"}
     assert body["compendium"]["id"] == f"homebrew/spell/{entry_id}"
     assert body["mechanics"] is None
+
+
+def test_slot_tables_are_the_builders_own(w: World) -> None:
+    response = w.anon.get("/api/v1/meta/slot-tables")
+
+    assert response.status_code == 200
+    assert response.json() == slot_tables()
+    assert response.json()["spell_slots"]["1/2"][1] == [2, 0, 0, 0, 0, 0, 0, 0, 0]
+    assert response.headers["cache-control"] == "public, max-age=3600"
 
 
 def test_version_of_private_entry_for_author_is_not_cacheable(w: World) -> None:

@@ -196,7 +196,7 @@ def test_landing_is_indexable(w: World) -> None:
     assert w.anon.get("/assets/brand/og.png").content == b"\x89PNG fake"
 
 
-@pytest.mark.parametrize("path", ["/library", "/new", "/print", "/print?ids=hb-aaaaaaaaaa", "/e/hb-aaaaaaaaaa/edit"])
+@pytest.mark.parametrize("path", ["/library", "/new", "/e/hb-aaaaaaaaaa/edit"])
 def test_library_noindex(w: World, path: str) -> None:
     response = w.anon.get(path)
 
@@ -215,7 +215,7 @@ def test_robots_and_sitemap(w: World) -> None:
     assert robots.headers["content-type"].startswith("text/plain")
     lines = robots.text.splitlines()
     assert "User-agent: *" in lines
-    for private in ("/api/", "/library", "/new", "/print", "/e/*/edit"):
+    for private in ("/api/", "/library", "/new", "/e/*/edit"):
         assert f"Disallow: {private}" in lines
     assert f"Sitemap: {PUBLIC}/sitemap.xml" in lines
     assert sitemap.status_code == 200
@@ -251,7 +251,7 @@ def test_umami_never_reports_a_page_view_on_its_own(dist: Path) -> None:
     `before-send` hook rewrites ids. So no private path or real id reaches stats."""
     world = World(dist, HOMEBREW_UMAMI_WEBSITE_ID="site-123")
     entry_id = world.created()
-    pages = ["/", "/library", "/new", f"/e/{entry_id}", f"/e/{entry_id}/edit", "/print"]
+    pages = ["/", "/library", "/new", f"/e/{entry_id}", f"/e/{entry_id}/edit"]
     for path in pages:
         client = world.alice if path != "/" else world.anon
         response = client.get(path)
@@ -284,6 +284,15 @@ def test_unknown_path_is_branded_404(w: World) -> None:
     assert "vo-status-page" in response.text
     assert "noindex" in response.headers["x-robots-tag"]
     assert "no-store" not in response.headers.get("cache-control", "")
+
+
+def test_print_is_gone_a_branded_404(w: World) -> None:
+    # There is no print page: cards are shared as a link or a PNG.
+    response = w.anon.get("/print?ids=hb-aaaaaaaaaa")
+
+    assert response.status_code == 404
+    assert "vo-status-page" in response.text
+    assert "Disallow: /print" not in w.anon.get("/robots.txt").text
 
 
 def test_wrong_method_outside_api_is_a_branded_page_with_its_status(w: World) -> None:
