@@ -30,7 +30,6 @@ def test_settings_from_env_defaults():
     assert settings.secure_cookies is True
     assert settings.spa_dist is None
     assert settings.login_key == bytes.fromhex(LOGIN_KEY)
-    assert LOGIN_KEY not in repr(settings) and "login_key" not in repr(settings)
 
 
 def test_settings_from_env_overrides():
@@ -61,3 +60,12 @@ def test_settings_required(name: str):
 def test_login_key_is_32_bytes_of_hex(key: str):
     with pytest.raises(ValueError, match="HOMEBREW_LOGIN_KEY"):
         Settings.from_env({**REQUIRED, "HOMEBREW_LOGIN_KEY": key})
+
+
+def test_secrets_are_not_in_repr():
+    settings = Settings.from_env({**REQUIRED, "HOMEBREW_DATABASE_URL": "postgresql://app:s3cret-pw@db/homebrew"})
+    text = repr(settings)
+    assert "s3cret-pw" not in text
+    assert "postgresql://" not in text
+    assert LOGIN_KEY not in text
+    assert repr(settings.login_key) not in text

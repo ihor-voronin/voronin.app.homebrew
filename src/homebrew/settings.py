@@ -10,7 +10,9 @@ MIN_LOGIN_KEY_BYTES = 32
 
 @dataclass(frozen=True)
 class Settings:
-    database_url: str
+    """Secrets (`database_url` carries the password, `login_key`) never appear in `repr` or logs."""
+
+    database_url: str = field(repr=False)
     id_client_id: str
     #: Signs the sign-in flow cookie `homebrew_login`; never printed.
     login_key: bytes = field(repr=False)

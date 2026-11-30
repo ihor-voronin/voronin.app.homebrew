@@ -278,6 +278,31 @@ def test_cross_site_post_refused(app: App) -> None:
         assert app.new_client().post("/api/v1/auth/logout", headers={"Sec-Fetch-Site": site}).status_code == 200
 
 
+@pytest.mark.parametrize("site", ["same-site", "Same-Site", "something-new"])
+def test_same_site_post_refused(app: App, site: str) -> None:
+    """Every *.voronin.app subdomain is same-site: another (compromised) one must not post for a player."""
+    app.sign_in()
+
+    response = app.client.post("/api/v1/auth/logout", headers={"Sec-Fetch-Site": site})
+
+    assert response.status_code == 403
+    assert response.headers["content-type"] == PROBLEM
+    assert response.json()["code"] == "cross_site"
+    assert app.client.get("/api/v1/me").status_code == 200
+
+
+def test_backchannel_logout_from_ids_server_is_not_a_cross_site_request(app: App) -> None:
+    app.id.logout_tokens["signed-by-id"] = LogoutClaims(sid="sid-1", sub="sub-1")
+    app.sign_in()
+    response = app.new_client().post(
+        "/api/v1/auth/backchannel-logout",
+        content="logout_token=signed-by-id",
+        headers={"Content-Type": "application/x-www-form-urlencoded", "Sec-Fetch-Site": "cross-site"},
+    )
+    assert response.status_code == 200
+    assert app.client.get("/api/v1/me").status_code == 401
+
+
 def test_merged_subs_through_the_app(app: App) -> None:
     """The app wires authoring to `AccountsMerged`: entries of a merged account move with it."""
     app.id.profile = IdProfile(sub="old-1", name="Старий", picture=None, sid="sid-old", merged_subs=())
