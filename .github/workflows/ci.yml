@@ -1,6 +1,6 @@
 # CI: every PR into main and every push to main.
 #
-#   checks  ruff, the unit tests, every file in deploy/secrets/ is encrypted in git (git-crypt)
+#   checks  ruff, the unit tests, the import contracts (DDD layers), every file in deploy/secrets/ is encrypted in git (git-crypt)
 #           and the rulesets parse. An `integration` job comes with the image.
 name: CI
 
@@ -33,6 +33,8 @@ jobs:
         run: uv run ruff check . && uv run ruff format --check .
       - name: Unit tests
         run: uv run pytest
+      - name: Import contracts
+        run: uv run lint-imports
       - name: Secrets are encrypted
         run: python scripts/check_secrets_encrypted.py
       - name: Rulesets parse

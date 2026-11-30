@@ -24,6 +24,7 @@ dev = [
     # starlette.testclient: httpx2 (plain httpx is deprecated there).
     "httpx2>=2.16",
     "ruff>=0.8",
+    "import-linter>=2.1",
 ]
 
 [tool.setuptools.packages.find]
@@ -33,3 +34,179 @@ where = ["src"]
 pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-ra -p no:cacheprovider"
+
+[tool.importlinter]
+root_package = "homebrew"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "The domain does not depend on other layers or frameworks"
+type = "forbidden"
+source_modules = [
+    "homebrew.identity.domain",
+    "homebrew.authoring.domain",
+    "homebrew.library.domain",
+    "homebrew.cards.domain",
+    "homebrew.publishing.domain",
+    "homebrew.shared",
+]
+forbidden_modules = [
+    "homebrew.identity.application",
+    "homebrew.identity.infrastructure",
+    "homebrew.identity.api",
+    "homebrew.authoring.application",
+    "homebrew.authoring.infrastructure",
+    "homebrew.authoring.api",
+    "homebrew.library.application",
+    "homebrew.library.infrastructure",
+    "homebrew.library.api",
+    "homebrew.cards.application",
+    "homebrew.cards.infrastructure",
+    "homebrew.cards.api",
+    "homebrew.publishing.application",
+    "homebrew.publishing.infrastructure",
+    "homebrew.publishing.api",
+    "homebrew.db",
+    "fastapi",
+    "starlette",
+    "psycopg",
+    "psycopg_pool",
+    "jwt",
+    "jsonschema",
+    "PIL",
+]
+
+[[tool.importlinter.contracts]]
+name = "identity: api -> application -> domain"
+type = "layers"
+layers = [
+    "homebrew.identity.api",
+    "homebrew.identity.application",
+    "homebrew.identity.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "authoring: api -> application -> domain"
+type = "layers"
+layers = [
+    "homebrew.authoring.api",
+    "homebrew.authoring.application",
+    "homebrew.authoring.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "library: api -> application -> domain"
+type = "layers"
+layers = [
+    "homebrew.library.api",
+    "homebrew.library.application",
+    "homebrew.library.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "cards: api -> application -> domain"
+type = "layers"
+layers = [
+    "homebrew.cards.api",
+    "homebrew.cards.application",
+    "homebrew.cards.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "publishing: api -> application -> domain"
+type = "layers"
+layers = [
+    "homebrew.publishing.api",
+    "homebrew.publishing.application",
+    "homebrew.publishing.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "identity: no other context's infrastructure or api"
+type = "forbidden"
+source_modules = [
+    "homebrew.identity.domain",
+    "homebrew.identity.application",
+]
+forbidden_modules = [
+    "homebrew.authoring.infrastructure",
+    "homebrew.authoring.api",
+    "homebrew.library.infrastructure",
+    "homebrew.library.api",
+    "homebrew.cards.infrastructure",
+    "homebrew.cards.api",
+    "homebrew.publishing.infrastructure",
+    "homebrew.publishing.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "authoring: no other context's infrastructure or api"
+type = "forbidden"
+source_modules = [
+    "homebrew.authoring.domain",
+    "homebrew.authoring.application",
+]
+forbidden_modules = [
+    "homebrew.identity.infrastructure",
+    "homebrew.identity.api",
+    "homebrew.library.infrastructure",
+    "homebrew.library.api",
+    "homebrew.cards.infrastructure",
+    "homebrew.cards.api",
+    "homebrew.publishing.infrastructure",
+    "homebrew.publishing.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "library: no other context's infrastructure or api"
+type = "forbidden"
+source_modules = [
+    "homebrew.library.domain",
+    "homebrew.library.application",
+]
+forbidden_modules = [
+    "homebrew.identity.infrastructure",
+    "homebrew.identity.api",
+    "homebrew.authoring.infrastructure",
+    "homebrew.authoring.api",
+    "homebrew.cards.infrastructure",
+    "homebrew.cards.api",
+    "homebrew.publishing.infrastructure",
+    "homebrew.publishing.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "cards: no other context's infrastructure or api"
+type = "forbidden"
+source_modules = [
+    "homebrew.cards.domain",
+    "homebrew.cards.application",
+]
+forbidden_modules = [
+    "homebrew.identity.infrastructure",
+    "homebrew.identity.api",
+    "homebrew.authoring.infrastructure",
+    "homebrew.authoring.api",
+    "homebrew.library.infrastructure",
+    "homebrew.library.api",
+    "homebrew.publishing.infrastructure",
+    "homebrew.publishing.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "publishing: no other context's infrastructure or api"
+type = "forbidden"
+source_modules = [
+    "homebrew.publishing.domain",
+    "homebrew.publishing.application",
+]
+forbidden_modules = [
+    "homebrew.identity.infrastructure",
+    "homebrew.identity.api",
+    "homebrew.authoring.infrastructure",
+    "homebrew.authoring.api",
+    "homebrew.library.infrastructure",
+    "homebrew.library.api",
+    "homebrew.cards.infrastructure",
+    "homebrew.cards.api",
+]
