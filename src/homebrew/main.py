@@ -12,6 +12,10 @@ from homebrew.authoring.api.router import router as authoring_router
 from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.contract import FormatContract
 from homebrew.authoring.domain.ports import EntryStore
+from homebrew.cards.api.router import router as cards_router
+from homebrew.cards.application.on_version_published import subscribe as subscribe_cards
+from homebrew.cards.application.service import CardService
+from homebrew.cards.domain.ports import CardRenderer, CardStore
 from homebrew.identity.api.router import router as identity_router
 from homebrew.identity.application.auth import AuthService
 from homebrew.identity.domain.ports import IdProvider, SessionStore, UserStore
@@ -40,9 +44,12 @@ class Deps:
     entries: EntryStore
     contract: FormatContract
     library: LibraryStore
+    cards: CardStore
     clock: Clock = field(default_factory=SystemClock)
     #: dnd-sheet's token check; `None` while `HOMEBREW_DND_JWKS_URL` is not set (its routes answer 503).
     dnd_verifier: DndTokenVerifier | None = None
+    #: Draws the PNG cards; `None` is the Pillow renderer.
+    card_renderer: CardRenderer | None = None
     #: The database pool behind the stores, opened and closed with the app (none in tests).
     pool: ConnectionPool | None = None
 
@@ -51,6 +58,7 @@ def build_deps(settings: Settings) -> Deps:
     """The real dependencies: PostgreSQL stores on one pool, id.voronin.app, the contract files."""
     from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir  # noqa: PLC0415
     from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore  # noqa: PLC0415
+    from homebrew.cards.infrastructure.postgres_cards import PostgresCardStore  # noqa: PLC0415
     from homebrew.db.postgres import make_pool  # noqa: PLC0415
     from homebrew.identity.infrastructure.id_oidc import IdClient  # noqa: PLC0415
     from homebrew.identity.infrastructure.postgres_identity import (  # noqa: PLC0415
@@ -68,6 +76,7 @@ def build_deps(settings: Settings) -> Deps:
         entries=PostgresEntryStore(pool.connection),
         contract=JsonFormatContract.load(repo_contract_dir()),
         library=PostgresLibraryStore(pool.connection),
+        cards=PostgresCardStore(pool.connection),
         dnd_verifier=DndJwtVerifier(settings.dnd_jwks_url) if settings.dnd_jwks_url else None,
         pool=pool,
     )
@@ -94,6 +103,7 @@ def create_app(settings: Settings, *, deps: Deps | None = None) -> FastAPI:
     bus = EventBus()
     authoring = AuthoringService(deps.entries, deps.contract, deps.clock, bus)
     auth = AuthService(deps.users, deps.sessions, deps.id_provider, deps.clock, bus)
+    from homebrew.cards.infrastructure.pillow_renderer import PillowCardRenderer  # noqa: PLC0415
     from homebrew.library.infrastructure.authoring_catalog import AuthoringCatalog  # noqa: PLC0415
 
     catalog = AuthoringCatalog(authoring, lambda sub: u.name if (u := auth.user(sub)) else None)
@@ -101,10 +111,13 @@ def create_app(settings: Settings, *, deps: Deps | None = None) -> FastAPI:
     # Accounts id merged: each context moves its own rows, before identity deletes the old user.
     bus.subscribe(AccountsMerged, lambda event: authoring.reassign(event.from_sub, event.to_sub))
     bus.subscribe(AccountsMerged, library.on_accounts_merged)
+    cards = CardService(authoring, auth, deps.card_renderer or PillowCardRenderer(), deps.cards)
+    subscribe_cards(bus, cards)
     app.state.bus = bus
     app.state.authoring = authoring
     app.state.auth = auth
     app.state.library = library
+    app.state.cards = cards
     app.state.publishing = PublishingService(library, authoring, deps.dnd_verifier)
 
     install_problem_handlers(app)
@@ -116,6 +129,7 @@ def create_app(settings: Settings, *, deps: Deps | None = None) -> FastAPI:
     app.include_router(authoring_router)
     app.include_router(library_router)
     app.include_router(publishing_router)
+    app.include_router(cards_router)
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:

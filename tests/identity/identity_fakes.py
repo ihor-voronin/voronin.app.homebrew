@@ -8,6 +8,7 @@ from functools import cache
 from urllib.parse import urlencode
 
 from authoring.fakes import FixedClock, InMemoryEntryStore
+from cards.fakes import InMemoryCardStore
 from library.fakes import InMemoryLibraryStore
 
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
@@ -143,5 +144,6 @@ def fake_deps(clock: FixedClock | None = None) -> Deps:
         entries=InMemoryEntryStore(),
         contract=contract(),
         library=InMemoryLibraryStore(),
+        cards=InMemoryCardStore(),
         clock=clock or FixedClock(datetime.fromisoformat("2026-11-30T12:00:00+00:00")),
     )
