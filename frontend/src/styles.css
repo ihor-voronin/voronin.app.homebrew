@@ -1,0 +1,50 @@
+/* The voronin.app brand kit: fonts and tokens, the `vo-*` components, then homebrew's accent (brass) and display face. */
+@import "voronin.app.brand/fonts.css";
+@import "voronin.app.brand/tokens.css";
+@import "voronin.app.brand/components.css";
+@import "voronin.app.brand/projects/homebrew-fonts.css";
+@import "voronin.app.brand/projects/homebrew.css";
+
+/* The app's own few rules. Everything else is the kit. */
+
+/* The footer stays at the bottom of a short page. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-content {
+  flex: 1;
+}
+
+/* The sign-in error sits between the header and the page, in the page's own column. */
+.app-notice {
+  padding-bottom: 0;
+}
+
+/* Landing: the hero fills the first screen's top, the sections follow without a second top gap. */
+.app-hero {
+  padding-top: var(--space-8);
+}
+
+.app-below {
+  padding-top: 0;
+}
+
+.app-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app-steps .vo-lead {
+  margin-top: var(--space-1);
+}
+
+/* On a phone the avatar alone says who is signed in. */
+@media (max-width: 520px) {
+  .app-user-name {
+    display: none;
+  }
+}

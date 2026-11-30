@@ -2,19 +2,19 @@
 
 Body: `type` (`about:blank`), `status`, `title` (short, Ukrainian), `detail` (what to do, Ukrainian), `instance`
 (the request path) and `code` (machine-readable); extensions (such as `problems` of a validation error) are added
-as top-level members. Paths outside `/api` keep FastAPI's own answers.
+as top-level members. Paths outside `/api` answer with the brand's status pages (`homebrew.web.status_pages`).
 """
 
 import logging
 from typing import Any
 
 from fastapi import FastAPI, Request
-from fastapi.exception_handlers import http_exception_handler, request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from homebrew.shared.errors import AppError
+from homebrew.web.status_pages import status_page
 
 logger = logging.getLogger("homebrew.web")
 
@@ -57,18 +57,22 @@ def is_api(request: Request) -> bool:
 
 def install_problem_handlers(app: FastAPI) -> None:
     """Under `/api`: `AppError`, FastAPI's HTTP and validation errors and every unhandled exception (a 500, logged
-    here with its traceback; the body says nothing about it). Elsewhere FastAPI's own handling stays."""
+    here with its traceback; the body says nothing about it). Elsewhere the same errors are the brand's status
+    page with the real status (a browser navigation never gets JSON)."""
 
     @app.exception_handler(AppError)
     async def app_error(request: Request, exc: AppError) -> Response:
         if not is_api(request):
-            raise exc  # normal handling (a 500); the brand's error pages outside /api come with the SPA
+            return status_page(request, exc.status)
         return problem(exc.status, exc.title, exc.detail, exc.code, request)
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, exc: StarletteHTTPException) -> Response:
         if not is_api(request):
-            return await http_exception_handler(request, exc)
+            page = status_page(request, exc.status_code)
+            for name, value in (exc.headers or {}).items():
+                page.headers[name] = value
+            return page
         title, detail, code = _HTTP.get(exc.status_code, ("Помилка", "Спробуйте ще раз.", f"http_{exc.status_code}"))
         response = problem(exc.status_code, title, detail, code, request)
         for name, value in (exc.headers or {}).items():
@@ -78,7 +82,7 @@ def install_problem_handlers(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def invalid(request: Request, exc: RequestValidationError) -> Response:
         if not is_api(request):
-            return await request_validation_exception_handler(request, exc)
+            return status_page(request, 422)
         return problem(422, "Некоректні дані", "Перевірте дані запиту й спробуйте ще раз.", "invalid", request)
 
     @app.middleware("http")
@@ -86,7 +90,7 @@ def install_problem_handlers(app: FastAPI) -> None:
         try:
             return await call_next(request)
         except Exception:
-            if not is_api(request):
-                raise
             logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+            if not is_api(request):
+                return status_page(request, 500)
             return problem(500, "Щось зламалося з нашого боку", "Спробуйте ще раз за хвилину.", "internal", request)

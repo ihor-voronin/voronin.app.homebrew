@@ -69,3 +69,16 @@ def test_secrets_are_not_in_repr():
     assert "postgresql://" not in text
     assert LOGIN_KEY not in text
     assert repr(settings.login_key) not in text
+
+
+def test_umami_settings():
+    default = make_settings()
+    assert default.umami_website_id is None
+    assert default.umami_script_url == "https://stats.voronin.app/script.js"
+
+    configured = make_settings(
+        HOMEBREW_UMAMI_WEBSITE_ID=" site-1 ", HOMEBREW_UMAMI_SCRIPT_URL="https://u.example/s.js"
+    )
+    assert configured.umami_website_id == "site-1"
+    assert configured.umami_script_url == "https://u.example/s.js"
+    assert make_settings(HOMEBREW_UMAMI_WEBSITE_ID="  ").umami_website_id is None

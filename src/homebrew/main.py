@@ -16,6 +16,7 @@ from homebrew.cards.api.router import router as cards_router
 from homebrew.cards.application.on_version_published import subscribe as subscribe_cards
 from homebrew.cards.application.service import CardService
 from homebrew.cards.domain.ports import CardRenderer, CardStore
+from homebrew.entry_pages import entry_pages
 from homebrew.identity.api.router import router as identity_router
 from homebrew.identity.application.auth import AuthService
 from homebrew.identity.domain.ports import IdProvider, SessionStore, UserStore
@@ -32,6 +33,7 @@ from homebrew.shared.clock import Clock, SystemClock
 from homebrew.shared.events import AccountsMerged, EventBus
 from homebrew.web.cross_site import install_cross_site_guard
 from homebrew.web.problem import install_problem_handlers
+from homebrew.web.spa import install_spa
 
 
 @dataclass
@@ -134,5 +136,8 @@ def create_app(settings: Settings, *, deps: Deps | None = None) -> FastAPI:
     @app.get("/healthz")
     def healthz() -> dict[str, str]:
         return {"status": "ok"}
+
+    # Last: the SPA's pages, assets, robots.txt and sitemap.xml (never under /api).
+    install_spa(app, settings, entry_pages(authoring, auth))
 
     return app
