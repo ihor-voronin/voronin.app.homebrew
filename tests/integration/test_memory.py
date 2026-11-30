@@ -206,17 +206,39 @@ def size_of(url: str, headers: dict[str, str]) -> tuple[int, int, bytes]:
         return response.status, size, tail
 
 
+#: dnd-sheet's `/.well-known/jwks.json` for the app, run in the image itself on the test network. The JWKS comes in
+#: through the environment, not a mounted file: a pytest temp dir is 0700 and owned by the runner's user, which the
+#: image's uid 10001 cannot read on Linux (Docker Desktop's mounts hide that).
+JWKS_SERVER = """
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+body = os.environ["JWKS"].encode()
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        found = self.path == "/.well-known/jwks.json"
+        self.send_response(200 if found else 404)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body) if found else 0))
+        self.end_headers()
+        if found:
+            self.wfile.write(body)
+    def log_message(self, *args):
+        pass
+ThreadingHTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+"""
+JWKS_URL = "http://dndsheet-app:8000/.well-known/jwks.json"
+#: Run inside the app container: can it fetch the JWKS (exit 0) or not.
+JWKS_PROBE = f"import urllib.request; urllib.request.urlopen({JWKS_URL!r}, timeout=2).read()"
+
+
 @pytest.fixture(scope="module")
-def app(tmp_path_factory: pytest.TempPathFactory) -> Iterator[App]:
+def app() -> Iterator[App]:
     assert docker("image", "inspect", IMAGE, check=False).returncode == 0, (
         f"no image {IMAGE}: docker build --target runtime -t {IMAGE} ."
     )
     name = f"homebrewmem-{uuid.uuid4().hex[:8]}"
     passwords = {key: secrets.token_urlsafe(16) for key in ("superuser", "owner", "app")}
     net, pg = f"{name}-net", f"{name}-pg"
-    jwks = tmp_path_factory.mktemp("jwks")
-    (jwks / ".well-known").mkdir()
-    (jwks / ".well-known" / "jwks.json").write_text(json.dumps({"keys": [KEY.jwk()]}), encoding="utf-8")
     docker("network", "create", net)
     try:
         docker(
@@ -246,9 +268,10 @@ def app(tmp_path_factory: pytest.TempPathFactory) -> Iterator[App]:
         ids = seed(owner_url, token, ENTRIES)
 
         # dnd-sheet's JWKS, served on the network under the name the app is told.
+        dnd = f"{name}-dnd"
         docker(
-            "run", "-d", "--name", f"{name}-dnd", "--network", net, "--network-alias", "dndsheet-app",
-            "-v", f"{jwks}:/srv:ro", IMAGE, "python", "-m", "http.server", "8000", "--directory", "/srv",
+            "run", "-d", "--name", dnd, "--network", net, "--network-alias", "dndsheet-app",
+            "-e", f"JWKS={json.dumps({'keys': [KEY.jwk()]})}", IMAGE, "python", "-c", JWKS_SERVER,
         )  # fmt: skip
 
         app = f"{name}-app"
@@ -258,7 +281,7 @@ def app(tmp_path_factory: pytest.TempPathFactory) -> Iterator[App]:
             "-e", f"HOMEBREW_DATABASE_URL=postgresql://{PROJECT}_app:{passwords['app']}@pg:5432/{PROJECT}",
             "-e", "HOMEBREW_ID_CLIENT_ID=401868853128265733",
             "-e", f"HOMEBREW_LOGIN_KEY={secrets.token_hex(32)}",
-            "-e", "HOMEBREW_DND_JWKS_URL=http://dndsheet-app:8000/.well-known/jwks.json",
+            "-e", f"HOMEBREW_DND_JWKS_URL={JWKS_URL}",
             IMAGE,
         )  # fmt: skip
 
@@ -268,8 +291,26 @@ def app(tmp_path_factory: pytest.TempPathFactory) -> Iterator[App]:
             return state == "healthy"
 
         assert wait(healthy, 90), docker("logs", app, check=False).stderr[-4000:]
+
+        # Before any dnd call: a failed JWKS fetch is remembered for a minute, so the app must reach it first time.
+        def jwks_reachable() -> bool:
+            return docker("exec", app, "python", "-c", JWKS_PROBE, check=False).returncode == 0
+
+        assert wait(jwks_reachable, 30), (
+            f"the app container cannot fetch the test JWKS at {JWKS_URL}: "
+            + docker("exec", app, "python", "-c", JWKS_PROBE, check=False).stderr[-1000:]
+            + "\nJWKS server: "
+            + str(docker("logs", dnd, check=False).stderr[-2000:])
+        )
         app_port = docker("port", app, "8000/tcp").stdout.split()[0].rsplit(":", 1)[1]
-        yield App(app, f"http://127.0.0.1:{app_port}", owner_url, token, ids)
+        url = f"http://127.0.0.1:{app_port}"
+        bearer = {"Authorization": f"Bearer {KEY.sign(datetime.now(UTC), sub=SUB)}"}
+        status, _, body = get(f"{url}/api/v1/versions/latest?ids=", bearer)
+        assert status == 200, (
+            f"a dnd call fails before the load ({status}): {body[:500]!r}; "
+            + docker("logs", app, check=False).stderr[-2000:]
+        )
+        yield App(app, url, owner_url, token, ids)
     finally:
         names = docker("ps", "-aq", "--filter", f"name={name}", check=False).stdout.split()
         if names:
