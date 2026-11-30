@@ -169,6 +169,7 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
         kind={state.category}
         name={name}
         initial={{ visibility: state.visibility, showAuthor: state.show_author }}
+        latestVersion={state.latest_version}
         prepare={autosave.flush}
         onClose={() => setPublishing(false)}
         onPublished={() => {

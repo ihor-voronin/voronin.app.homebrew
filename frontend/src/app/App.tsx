@@ -4,6 +4,7 @@ import { Route, Routes, useNavigate } from "react-router-dom";
 import { consentAvailable } from "../analytics";
 import { SiteFooter } from "../brand";
 import { CardPage } from "../features/card/CardPage";
+import { CatalogPage } from "../features/catalog/CatalogPage";
 import { EditorPage } from "../features/editor/EditorPage";
 import { NewPage } from "../features/editor/NewPage";
 import { LandingPage } from "../features/landing/LandingPage";
@@ -46,6 +47,7 @@ export function App() {
       <div className="app-content">
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/catalog" element={<CatalogPage />} />
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/new" element={<NewPage />} />
           <Route path="/e/:id" element={<CardPage />} />

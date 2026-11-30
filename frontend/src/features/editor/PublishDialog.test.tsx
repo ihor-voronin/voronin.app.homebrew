@@ -8,7 +8,7 @@ import { gtagEvents, grantConsent } from "../../test/gtag";
 import { renderAt } from "../../test/render";
 import { PublishDialog } from "./PublishDialog";
 
-function setup(routes: Parameters<typeof stubApi>[0] = {}) {
+function setup(routes: Parameters<typeof stubApi>[0] = {}, latestVersion = 1, visibility: "private" | "link" | "public" = "link") {
   const fetchMock = stubApi({
     [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "private", show_author: false } },
     [`POST /api/v1/entries/${ID}/publish`]: { status: 200, body: { n: 1, changed: true } },
@@ -21,7 +21,8 @@ function setup(routes: Parameters<typeof stubApi>[0] = {}) {
       open
       id={ID}
       kind="spell"
-      initial={{ visibility: "link", showAuthor: true }}
+      initial={{ visibility, showAuthor: true }}
+      latestVersion={latestVersion}
       onClose={() => {}}
       onPublished={onPublished}
       onProblems={onProblems}
@@ -57,6 +58,32 @@ describe("PublishDialog", () => {
     ]);
     expect(calls[1][0]).toBe(`/api/v1/entries/${ID}/publish`);
     expect(calls[1][1]).toBe("POST");
+  });
+
+  it("offers three options, «Публічний (у каталозі)» first", () => {
+    setup();
+    const labels = screen.getAllByRole("radio").map((radio) => radio.closest("label")?.textContent ?? "");
+    expect(labels).toHaveLength(3);
+    expect(labels[0]).toContain("Публічний (у каталозі)");
+    expect(labels[1]).toContain("За посиланням");
+    expect(labels[2]).toContain("Приватний");
+  });
+
+  it("a first publish (latest_version 0) preselects «Публічний (у каталозі)» and sends public", async () => {
+    const { fetchMock, onPublished } = setup({}, 0, "link");
+    expect(screen.getByRole("radio", { name: /Публічний \(у каталозі\)/ })).toBeChecked();
+
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await waitFor(() => expect(onPublished).toHaveBeenCalled());
+    expect(fetchMock.mock.calls[0][1]?.body).toBe(JSON.stringify({ visibility: "public", show_author: true }));
+  });
+
+  it.each([["private"], ["link"], ["public"]] as const)("a republish keeps the current visibility (%s)", (visibility) => {
+    setup({}, 2, visibility);
+    const checked = screen.getAllByRole("radio").filter((radio) => (radio as HTMLInputElement).checked);
+    expect(checked).toHaveLength(1);
+    const names = { private: /Приватний/, link: /За посиланням/, public: /Публічний/ };
+    expect(checked[0].closest("label")?.textContent).toMatch(names[visibility]);
   });
 
   it("the confirm button submits the entry-publish form (GA4 records form_submit), and a submit publishes once", async () => {

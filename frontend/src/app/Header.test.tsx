@@ -51,6 +51,15 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "Моє homebrew" })).not.toHaveAttribute("aria-current");
   });
 
+  it("has «Каталог» in the nav, current on /catalog", async () => {
+    stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
+    renderAt(<Header />, "/catalog?q=вогонь");
+
+    const link = await screen.findByRole("link", { name: "Каталог" });
+    expect(link).toHaveAttribute("href", "/catalog");
+    expect(link).toHaveAttribute("aria-current", "page");
+  });
+
   it("«Вийти» ends the session and goes where id.voronin.app says", async () => {
     const goto = vi.spyOn(nav, "goto").mockImplementation(() => undefined);
     const fetchMock = stubApi({

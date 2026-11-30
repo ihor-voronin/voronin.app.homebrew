@@ -13,6 +13,7 @@ describe("App routes", () => {
     ["/", "Власне homebrew для D&D 5e"],
     ["/library", "Моє homebrew"],
     ["/new", "Новий запис"],
+    ["/catalog", "Каталог"],
   ])("%s", async (path, heading) => {
     stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
     renderAt(<App />, path);
@@ -75,6 +76,8 @@ describe("page views (GA4, manual, only after consent)", () => {
     ["/e/hb-abcdefghij/edit", "/e/:id/edit", "Редактор"],
     ["/e/hb-abcdefghij", "/e/:id", "Картка"],
     ["/nope", "/:other", "homebrew"],
+    ["/catalog", "/catalog", "Каталог"],
+    ["/catalog?q=секрет&kind=spell&level=2&page=2", "/catalog", "Каталог"],
   ])("%s is reported as %s, never with the real id", async (path, expected, title) => {
     grantConsent();
     initAnalytics();
@@ -83,6 +86,7 @@ describe("page views (GA4, manual, only after consent)", () => {
     await screen.findByRole("link", { name: "Увійти" });
 
     expect(views()).toEqual([[`${origin()}${expected}`, title]]);
+    expect(JSON.stringify(queue())).not.toContain("секрет");
     expect(JSON.stringify(queue())).not.toMatch(/hb-[a-z2-7]{10}/);
   });
 

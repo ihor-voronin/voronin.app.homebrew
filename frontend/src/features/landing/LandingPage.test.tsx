@@ -1,4 +1,6 @@
 import { screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useLocation } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
 import { ME, NOT_SIGNED_IN, stubApi } from "../../test/api";
@@ -32,5 +34,27 @@ describe("LandingPage", () => {
     renderAt(<LandingPage />);
 
     await waitFor(() => expect(screen.getByRole("link", { name: "Створити запис" })).toHaveAttribute("href", "/new"));
+  });
+
+  it("has a search box that opens the catalog with ?q=, and nothing but the template in the form's action", async () => {
+    stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
+    function Where() {
+      const { pathname, search } = useLocation();
+      return <output data-testid="where">{pathname + search}</output>;
+    }
+    renderAt(
+      <>
+        <LandingPage />
+        <Where />
+      </>,
+    );
+
+    const field = screen.getByRole("searchbox", { name: "Пошук у каталозі" });
+    const form = field.closest("form");
+    expect(form).toHaveAttribute("id", "landing-search");
+    expect(form).toHaveAttribute("name", "landing-search");
+    expect(form).toHaveAttribute("action", "/catalog");
+    await userEvent.type(field, "вогняна куля{Enter}");
+    expect(screen.getByTestId("where")).toHaveTextContent(`/catalog?q=${encodeURIComponent("вогняна куля")}`);
   });
 });

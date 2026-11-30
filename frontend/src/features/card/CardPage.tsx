@@ -1,15 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 
 import { track } from "../../analytics";
 import { ApiError, getEntry, getLibrary, getVersion, saveToLibrary, unsave } from "../../api/client";
+import { loginUrl, nav } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
 import { Button, Notice, Spinner, Tag } from "../../brand";
 import { useMe } from "../../session";
+import { visibilityLabel } from "../editor/SharingChoice";
 import { kindOf } from "../kinds";
 import { Card } from "./Card";
 import { downloadCard } from "./downloadCard";
+import { SharingSettings } from "./SharingSettings";
 
 /** Where a spell or an item is added to a character: dnd's wizard takes `hb=<id>@<n>`. */
 const ADD_URL = "https://dnd.voronin.app/add";
@@ -41,6 +44,7 @@ function Failure({ error }: { error: unknown }) {
 /** The latest published version of an entry: the card, who made it, and what can be done with it. */
 export function CardPage() {
   const { id = "" } = useParams();
+  const { pathname, search } = useLocation();
   const me = useMe();
   const client = useQueryClient();
   const entry = useQuery({ queryKey: ["entry", id], queryFn: () => getEntry(id), retry: false });
@@ -119,6 +123,7 @@ export function CardPage() {
         {kind ? <Tag tone="accent">{kind.singular}</Tag> : null}
         <span className="app-muted">Версія {latest}</span>
         {info.author ? <span className="app-muted">Автор: {info.author.name}</span> : null}
+        {info.visibility === "public" ? <Tag tone="ok">{visibilityLabel("public")}</Tag> : null}
         {info.visibility === "private" ? <Tag tone="quiet">Приватний</Tag> : null}
       </div>
       {pngFailed ? (
@@ -137,8 +142,14 @@ export function CardPage() {
             Редагувати
           </Link>
         ) : (
-          <Button variant="primary" onClick={() => toggle.mutate()} aria-busy={toggle.isPending || undefined}>
-            {saved ? "Прибрати зі збереженого" : "Зберегти"}
+          // A button even for a guest: an <a href> with the entry's address in `return_to` is what GA4 would record.
+          <Button
+            variant="primary"
+            onClick={() => (me.data ? toggle.mutate() : nav.goto(loginUrl(pathname + search)))}
+            disabled={me.isPending}
+            aria-busy={toggle.isPending || undefined}
+          >
+            {saved ? "Прибрати зі збереженого" : "Зберегти в бібліотеку"}
           </Button>
         )}
         {ADDABLE.has(info.category) ? (
@@ -162,6 +173,7 @@ export function CardPage() {
           PNG
         </Button>
       </div>
+      {own ? <SharingSettings id={info.id} visibility={info.visibility} showAuthor={info.show_author ?? true} /> : null}
     </main>
   );
 }

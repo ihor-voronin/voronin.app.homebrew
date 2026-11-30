@@ -7,6 +7,7 @@ import { useMe } from "../session";
 import { loginUrl, nav } from "./navigation";
 
 const SECTIONS = [
+  { label: "Каталог", href: "/catalog" },
   { label: "Моє homebrew", href: "/library" },
   { label: "Новий запис", href: "/new" },
 ];

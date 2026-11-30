@@ -26,6 +26,8 @@ describe("screenOf(): the template and the generic title of a route", () => {
     ["/library", "/library", "Бібліотека"],
     ["/library/", "/library", "Бібліотека"],
     ["/new", "/new", "Новий запис"],
+    ["/catalog", "/catalog", "Каталог"],
+    ["/catalog?q=вогонь&kind=spell&page=2", "/catalog", "Каталог"],
     ["/e/hb-abcdefghij", "/e/:id", "Картка"],
     ["/e/hb-abcdefghij/", "/e/:id", "Картка"],
     ["/e/hb-abcdefghij/edit", "/e/:id/edit", "Редактор"],

@@ -17,12 +17,14 @@
 //  - Events carry short property values from a list, never names, texts or ids.
 //  - Enhanced measurement sees the DOM: forms have technical ids (`entry-editor`, `entry-publish`, `entry-new`), the
 //    PNG is downloaded through JS (`features/card/downloadCard.ts`) and «Додати до персонажа» is a button, so no file name or outbound
-//    link carries an entry id. There is no site search in stage 1.
+//    link carries an entry id. GA4's site search stays off: the catalog's search box is the form `catalog-search` whose
+//    `action` is the template `/catalog`, and the page is always reported as `/catalog` without its `?q=`; the
+//    event `catalog_search` carries at most `{kind}`, never the text, the other filters or an id.
 //
 // Event names are snake_case (GA4); a new event is a row of the brand's table in the same change as the code.
 
 /** What is measured, and the question each answers: what is created, and does it get published. */
-export type AnalyticsEvent = "entry_create" | "entry_publish" | "library_add";
+export type AnalyticsEvent = "entry_create" | "entry_publish" | "library_add" | "catalog_search";
 
 type EventProps = Record<string, string | number | boolean>;
 
@@ -50,6 +52,7 @@ const SCREENS: Record<string, Screen> = {
   "/": { template: "/", title: "homebrew" },
   "/library": { template: "/library", title: "Бібліотека" },
   "/new": { template: "/new", title: "Новий запис" },
+  "/catalog": { template: "/catalog", title: "Каталог" },
 };
 const CARD: Screen = { template: "/e/:id", title: "Картка" };
 const EDITOR: Screen = { template: "/e/:id/edit", title: "Редактор" };
