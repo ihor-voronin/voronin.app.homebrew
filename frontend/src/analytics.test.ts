@@ -63,7 +63,7 @@ describe("trackPageView()", () => {
   it("does not show the card's name as the page title", () => {
     const umami = install();
     trackPageView("/e/hb-abcdefghij");
-    expect(sent(umami).title).not.toContain("x");
+    expect(sent(umami).title).toBe("homebrew");
   });
 
   it("is a no-op without Umami", () => {
@@ -87,6 +87,13 @@ describe("track()", () => {
     expect(sent(umami, 0)).toMatchObject({ name: "entry-publish", data: { kind: "item" }, url: "/e/[id]" });
     expect(sent(umami, 1)).toMatchObject({ name: "library-add", url: "/e/[id]" });
     expect(JSON.stringify([sent(umami, 0), sent(umami, 1)])).not.toContain("hb-abcdefghij");
+  });
+
+  it("an event's title is «homebrew» off the landing", () => {
+    const umami = install();
+    setCurrentPath("/library");
+    track("library-add");
+    expect(sent(umami).title).toBe("homebrew");
   });
 
   it("an event from a private screen carries only the screen's fixed path, templated", () => {
@@ -133,6 +140,23 @@ describe("beforeSend() (the safety net on whatever Umami is about to send)", () 
   it("keeps an external referrer", () => {
     const out = beforeSend("event", { url: "/", referrer: "https://t.me/somechat" }) as Sent;
     expect(out.referrer).toBe("https://t.me/somechat");
+  });
+
+  it.each(["/e/hb-abcdefghij/foo?x=1", "/kb/spells/fireball", "/e/hb-abcdefghij/edit/x", "/api/v1/me"])(
+    "drops an event whose url is not a known screen: %s",
+    (url) => {
+      expect(beforeSend("event", { url: `https://homebrew.voronin.app${url}`, name: "library-add" })).toBeUndefined();
+    },
+  );
+
+  it.each([
+    ["/", "homebrew.voronin.app — конструктор homebrew для D&D 5e"],
+    ["/e/hb-abcdefghij?x=1", "homebrew"],
+    ["/new", "homebrew"],
+  ])("overwrites the title of an event on %s", (url, expected) => {
+    const out = beforeSend("event", { url, name: "entry-create", title: "Мій Вогняний Спис — homebrew" }) as Sent;
+    expect(out.title).toBe(expected);
+    expect(String(out.url)).not.toContain("?");
   });
 
   it("drops anything that is not an event (errors, performance)", () => {

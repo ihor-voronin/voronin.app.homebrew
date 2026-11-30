@@ -22,6 +22,15 @@ interface Umami {
   track: (event: string | ((props: Payload) => Payload), props?: EventProps) => void;
 }
 
+/** The only urls that may be reported (events included); anything else is dropped. */
+const KNOWN = new Set(["/", "/library", "/new", "/print", "/e/[id]", "/e/[id]/edit"]);
+const LANDING_TITLE = "homebrew.voronin.app — конструктор homebrew для D&D 5e";
+
+/** The title that is reported: the landing's own, «homebrew» for everything else (a card's title is its name). */
+function titleFor(url: string): string {
+  return url === "/" ? LANDING_TITLE : "homebrew";
+}
+
 const ENTRY_PATH = /^\/e\/[^/]+(\/edit)?\/?$/;
 
 /** The path as it may be reported: ids are `[id]`. Anything else is the path itself (they are fixed screen names). */
@@ -56,7 +65,7 @@ export function trackPageView(pathname: string): void {
   if (url === null || !tracker) return;
   try {
     // `title` is the card's name on a card page: not reported.
-    tracker.track((props) => ({ ...props, url, title: url === "/" ? props.title : "Картка" }));
+    tracker.track((props) => ({ ...props, url, title: titleFor(url) }));
   } catch {
     // Analytics must never break the page.
   }
@@ -67,7 +76,7 @@ export function track(event: AnalyticsEvent, props?: EventProps): void {
   if (!tracker) return;
   const url = template(currentPath);
   try {
-    tracker.track((base) => ({ ...base, url, name: event, data: props, title: url === "/" ? base.title : "Картка" }));
+    tracker.track((base) => ({ ...base, url, name: event, data: props, title: titleFor(url) }));
   } catch {
     // Analytics must never break the page.
   }
@@ -101,10 +110,11 @@ function clean(url: unknown, external = false): unknown {
 export function beforeSend(type: string, payload: Payload): Payload | undefined {
   if (type !== "event") return undefined;
   const url = clean(payload.url);
-  const named = typeof payload.name === "string" && payload.name !== "";
   const path = typeof url === "string" ? (pathOf(url) ?? "") : "";
+  if (!KNOWN.has(path)) return undefined;
+  const named = typeof payload.name === "string" && payload.name !== "";
   if (!named && pageTemplate(path) === null) return undefined;
-  return { ...payload, url, referrer: clean(payload.referrer, true) };
+  return { ...payload, url: path, title: titleFor(path), referrer: clean(payload.referrer, true) };
 }
 
 declare global {
