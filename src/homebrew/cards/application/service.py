@@ -15,7 +15,8 @@ logger = logging.getLogger("homebrew.cards")
 @dataclass(frozen=True)
 class CardImage:
     png: bytes
-    #: The entry is shared by link (its card is public, cached for an hour: R18); else it is its author's private one.
+    #: The entry is shared (`link` or `public`; its card is public, cached for an hour: R18); else it is its
+    #: author's private one.
     shared: bool
 
 

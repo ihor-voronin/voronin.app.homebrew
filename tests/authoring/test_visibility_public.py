@@ -46,7 +46,9 @@ def test_public_is_shared_everywhere() -> None:
     body = {"visibility": "public", "show_author": True}
     assert w.alice.put(f"/api/v1/entries/{entry_id}/sharing", json=body).status_code == 200
 
-    assert w.anon.get(f"/api/v1/entries/{entry_id}/versions/1").status_code == 200
+    version = w.anon.get(f"/api/v1/entries/{entry_id}/versions/1")
+    assert version.status_code == 200
+    assert version.headers["cache-control"] == "public, max-age=31536000, immutable"
     png = w.anon.get(f"/api/v1/entries/{entry_id}/versions/1/card.png")
     assert png.status_code == 200
     assert png.headers["cache-control"] == "public, max-age=3600"
@@ -54,6 +56,30 @@ def test_public_is_shared_everywhere() -> None:
     [item] = w.bob.get("/api/v1/library/me").json()["items"]
     assert (item["id"], item["available"]) == (entry_id, True)
     assert w.deps.entries.get(entry_id).visibility.shared is True
+
+
+def test_writes_on_someone_elses_public_entry_403() -> None:
+    w = World()
+    entry_id = w.alice.post("/api/v1/entries", json={"category": "spell", "draft": SPELL}).json()["id"]
+    body = {"visibility": "public", "show_author": True}
+    assert w.alice.put(f"/api/v1/entries/{entry_id}/sharing", json=body).status_code == 200
+
+    response = w.bob.put(f"/api/v1/entries/{entry_id}/sharing", json={**body, "visibility": "private"})
+
+    assert response.status_code == 403
+    assert response.json()["code"] == "forbidden"
+    assert w.deps.entries.get(entry_id).visibility is Visibility.PUBLIC
+
+
+def test_public_entry_keeps_the_published_name_while_the_draft_changes() -> None:
+    service, _, _ = make_service()
+    entry = service.create(ALICE, "spell", Draft.from_json(SPELL))
+    service.publish(ALICE, entry.id)
+    service.set_sharing(ALICE, entry.id, Visibility.PUBLIC, True)
+
+    service.edit(ALICE, entry.id, Draft.from_json({**SPELL, "name_uk": "Чернетка"}), 1)
+
+    assert service.public_entry(entry.id).name_uk == SPELL["name_uk"]
 
 
 def test_shared_is_everything_but_private() -> None:

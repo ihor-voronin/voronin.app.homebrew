@@ -16,7 +16,7 @@ class EntryView:
     name_uk: str
     author_name: str | None
     latest_version: int
-    shared: bool  # visibility `link`
+    shared: bool  # visibility `link` or `public`
     archived: bool
 
     @property

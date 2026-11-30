@@ -86,6 +86,10 @@ shared Caddy, `deploy/site.caddy`) and `pg` (the shared PostgreSQL). A green CI 
 for its health and `https://homebrew.voronin.app/healthz`, and rolls back on failure. Actions → Rollback swaps the
 running release with the previous one.
 
+**Rollback**: once any entry is `public`, rolling back to a release before the one that added that visibility breaks
+reads of it (the old code does not know `public`: its entry, its author's list and the libraries of everyone who saved
+it answer 500). Roll forward instead.
+
 The edge (`deploy/site.caddy`): HSTS, `nosniff`, no frames, a Content-Security-Policy (the app's own scripts, gtag
 after consent, the brand status pages' one inline script by its sha256: `python scripts/csp_hashes.py`; a test fails
 when a status page's script changes and the CSP did not), request bodies up to 512 KB, a year of cache for the

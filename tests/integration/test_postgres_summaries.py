@@ -98,8 +98,9 @@ def test_0002_applies_on_a_live_0001_database(pg: Postgres, tmp_path: Path) -> N
         )
         connection.execute("UPDATE entries SET latest_version = 1")
 
-        assert migrations.pending(connection)[0] == "0002_entries_draft_hash"
-        assert migrations.migrate(connection)[0] == "0002_entries_draft_hash"
+        later = [m.label for m in migrations.load()[1:]]
+        assert migrations.pending(connection) == later
+        assert migrations.migrate(connection) == later
         assert migrations.migrate(connection) == []
         columns = connection.execute(
             "SELECT column_name, data_type, is_nullable, column_default FROM information_schema.columns "
