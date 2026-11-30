@@ -2,6 +2,12 @@ version = 1
 revision = 3
 requires-python = ">=3.12"
 
+[manifest]
+overrides = [
+    { name = "pymorphy3-dicts-ru", marker = "sys_platform == 'never'" },
+    { name = "setuptools", marker = "sys_platform == 'never'" },
+]
+
 [[package]]
 name = "annotated-doc"
 version = "0.0.7"
@@ -852,8 +858,8 @@ version = "2.0.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dawg2-python" },
-    { name = "pymorphy3-dicts-ru" },
-    { name = "setuptools" },
+    { name = "pymorphy3-dicts-ru", marker = "sys_platform == 'never'" },
+    { name = "setuptools", marker = "sys_platform == 'never'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/17/63/3a1eabd3a7e6e060b69a87fe9c28fe89f75f4d49e55f0caf2e29c943c003/pymorphy3-2.0.6.tar.gz", hash = "sha256:1603df3bc9e116967c990607f5b97d42fb1c572d6839b851af3501e51d7f5493", size = 97681, upload-time = "2025-10-09T16:06:18.718Z" }
 wheels = [

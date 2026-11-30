@@ -53,7 +53,7 @@ shop window: a visitor who is not signed in sees that there is real content and 
 
 ## Constraints
 
-- Production runs with `mem_limit: 128m`; PostgreSQL is shared (512 MB, `max_connections` 40, app role limit 10).
+- Production runs with `mem_limit: 160m` (128m until vps-infra raised it for the analyzer, 2026-11-30); PostgreSQL is shared (512 MB, `max_connections` 40, app role limit 10).
 - Migrations are forward-only, run as the owner role. `pg_trgm` is a trusted extension: the database owner can
   `CREATE EXTENSION pg_trgm` without the superuser. (Verify on Postgres 18.7-alpine in the integration test.)
 - DDD import contracts (`lint-imports`) stay kept; the catalog is its own bounded context

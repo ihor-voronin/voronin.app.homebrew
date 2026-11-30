@@ -4,10 +4,10 @@ published (each version ~0.5 MB: the text is both `text_uk` and `text_en`), writ
 (a stored draft hash under another build key; on an image from before N1, no hash at all), so the first `/mine`
 recomputes every hash, as it does after any release that changes the build.
 
-The image runs with `--memory 128m --memory-swap 128m` (no swap to hide in), with the Ukrainian analyzer of the
-catalog loaded at startup (pymorphy3, ~25 MB), and is called from outside the container: every entry made public
-through `PUT /api/v1/entries/{id}/sharing` (the app writes 200 catalog rows, lemmatizing each name), `/api/v1/mine`
-(cold, then warm), `/api/v1/library/me`, dnd-sheet's `/api/v1/library` (the whole ~100 MB
+The image runs with `--memory 160m --memory-swap 160m` (production's `mem_limit`; no swap to hide in), with the
+Ukrainian analyzer of the catalog loaded at startup (pymorphy3, ~18 MiB), and is called from outside the container:
+every entry made public through `PUT /api/v1/entries/{id}/sharing` (the app writes 200 catalog rows, lemmatizing each
+name), `/api/v1/mine` (cold, then warm), `/api/v1/library/me`, dnd-sheet's `/api/v1/library` (the whole ~100 MB
 body, then 304, then three bodies at once) and `/api/v1/versions/latest` for every id. The container must not be
 OOM-killed; the cgroup's memory is sampled during each call and logged (`-o log_cli=true --log-cli-level=INFO`, or
 written to the file `HOMEBREW_MEMORY_REPORT` names). `HOMEBREW_MEMORY_IMAGE` runs the same load against another
@@ -56,6 +56,9 @@ ENTRIES = int(os.environ.get("HOMEBREW_MEMORY_ENTRIES", "200"))
 CALLS = os.environ.get("HOMEBREW_MEMORY_CALLS", "catalog,mine,library_me,dnd_library,latest").split(",")
 SPELL = Path(__file__).resolve().parents[1] / "authoring" / "fixtures" / "spell.json"
 SUB = "sub-memory"
+#: Production's `mem_limit` (deploy/compose.yml) and the peak this load must stay under.
+LIMIT = "160m"
+CEILING_MIB = 140
 MIB = 1024 * 1024
 KEY = DndKey("k-memory")
 
@@ -305,7 +308,7 @@ def app() -> Iterator[App]:
 
         app = f"{name}-app"
         docker(
-            "run", "-d", "--name", app, "--network", net, "--memory", "128m", "--memory-swap", "128m",
+            "run", "-d", "--name", app, "--network", net, "--memory", LIMIT, "--memory-swap", LIMIT,
             "-p", "127.0.0.1::8000",
             "-e", f"HOMEBREW_DATABASE_URL=postgresql://{PROJECT}_app:{passwords['app']}@pg:5432/{PROJECT}",
             "-e", "HOMEBREW_ID_CLIENT_ID=401868853128265733",
@@ -347,7 +350,7 @@ def app() -> Iterator[App]:
         docker("network", "rm", net, check=False)
 
 
-def test_list_paths_fit_in_128_mib(app: App) -> None:
+def test_list_paths_fit_in_the_memory_limit(app: App) -> None:
     cookie = {"Cookie": f"homebrew_session={app.token}"}
 
     def dnd() -> dict[str, str]:
@@ -426,6 +429,7 @@ def test_list_paths_fit_in_128_mib(app: App) -> None:
             builds = conn.execute("SELECT DISTINCT draft_hash_build FROM entries").fetchall()
         assert builds != [("an-older-release",)] and len(builds) == 1, builds
     # Headroom, not just survival: every call stays well under the limit, by the samples and by the kernel's
-    # high-water mark (which also catches what the samples miss between them).
-    assert max(s.sampled_max for s in samples) < 112, report
-    assert all(s.peak is None or s.peak < 112 for s in samples), report
+    # high-water mark (which also catches what the samples miss between them). vps-infra wants to hear before
+    # production passes ~140 MiB of its 160 MB.
+    assert max(s.sampled_max for s in samples) < CEILING_MIB, report
+    assert all(s.peak is None or s.peak < CEILING_MIB for s in samples), report

@@ -20,7 +20,7 @@ import-linter; React 18 + TypeScript + react-query on the voronin.app.brand kit 
 
 - Everything in stage 1's Global Constraints still holds (Ukrainian UI addressing «ви», problem+json with
   Ukrainian title/detail and a machine `code`, DDD import contracts, no attribution in commits, brand `vo-*` only).
-- Production `mem_limit: 128m`: no catalog path loads drafts or version bodies; one query per catalog page
+- Production `mem_limit: 160m` (raised from 128m by vps-infra on 2026-11-30 for the analyzer): no catalog path loads drafts or version bodies; one query per catalog page
   (+ one capped count); names and facets are extracted in SQL when rows are (re)built.
 - Visibility values: `private`, `link`, `public`. Labels: «Приватний», «За посиланням», «Публічний (у каталозі)».
   PUBLIC grants everything LINK grants (card, PNG `public, max-age=3600`, save to library, dnd library).

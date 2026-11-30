@@ -7,6 +7,7 @@ shared by every thread: parsing only reads its dictionaries. A Latin word is kep
 
 import re
 import threading
+import unicodedata
 
 import pymorphy3
 
@@ -21,8 +22,9 @@ _loading = threading.Lock()
 
 
 def normalize(text: str) -> str:
-    """Lowercased, apostrophes unified: how names are stored for trigram search and how queries are compared."""
-    return text.translate(_APOSTROPHES).lower()
+    """Composed (NFC: a decomposed «й»/«ї» is one letter again), apostrophes unified, lowercased: how names are stored
+    for trigram search and how queries are compared."""
+    return unicodedata.normalize("NFC", text).translate(_APOSTROPHES).lower()
 
 
 def load() -> pymorphy3.MorphAnalyzer:

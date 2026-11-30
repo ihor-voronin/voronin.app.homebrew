@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import unicodedata
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import replace
@@ -199,6 +200,17 @@ def test_upsert_never_goes_back_to_an_older_version(pg: Postgres, store: Postgre
     assert (item.name_uk, item.latest_version) == ("Вогняна іскра II", 2)
 
 
+def test_author_and_show_author_come_from_the_entry_not_the_caller(pg: Postgres, store: PostgresCatalogStore) -> None:
+    """A stale read (another process, e.g. a rebuild) cannot bring back a hidden name or a merged-away author."""
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    entries.set_sharing(SPARK, Visibility.PUBLIC, False)  # the author hid their name
+
+    store.upsert(replace(ROWS[0], author_sub=BOB, show_author=True, category="feat"))
+
+    [item] = store.search(CatalogQuery(q="іскра"), PAGE_SIZE).items
+    assert (item.author_sub, item.show_author, item.category) == (ALICE, False, "spell")
+
+
 def test_reassign_moves_rows_to_the_merged_account(store: PostgresCatalogStore) -> None:
     store.reassign(ALICE, BOB)
 
@@ -236,7 +248,7 @@ def test_word_forms_find_the_entry_first(store: PostgresCatalogStore, q: str) ->
 )
 def test_the_lemma_match_alone(pg: Postgres, store: PostgresCatalogStore, q: str, found: set[str]) -> None:
     """Word forms match by lemmas, not only by trigram luck: the tsvector condition on its own."""
-    _, params = search_sql(CatalogQuery(q=q), PAGE_SIZE, lemmas)
+    _, _, params = search_sql(CatalogQuery(q=q), PAGE_SIZE, lemmas)
     with psycopg.connect(pg.app_url) as connection:
         rows = connection.execute(
             "SELECT entry_id FROM catalog_entries WHERE search_lemmas @@ to_tsquery('simple', %s)",
@@ -271,6 +283,17 @@ def test_a_name_with_a_wildcard_is_found_literally(pg: Postgres, store: Postgres
 
     assert names(store, q="100%") == ["Знижка 100% на_зілля"]
     assert names(store, q="на_з") == ["Знижка 100% на_зілля"]
+
+
+def test_decomposed_letters_in_names_and_queries(pg: Postgres, store: PostgresCatalogStore) -> None:
+    """«й»/«ї» typed or pasted decomposed (NFD) find and are found like the composed letters."""
+    nfd = unicodedata.normalize("NFD", "Їжачий хвіст")
+    public_entry(PostgresEntryStore(lambda: psycopg.connect(pg.app_url)), "hb-dddddddddd")
+    store.upsert(row("hb-dddddddddd", nfd, day=4))
+
+    assert names(store, q="їжачий") == [nfd]
+    assert names(store, q=unicodedata.normalize("NFD", "Крижаний"))[0] == "Крижаний вʼязень"
+    assert names(store, q=unicodedata.normalize("NFD", "крижаного"))[0] == "Крижаний вʼязень"
 
 
 def test_prefix_of_the_last_word_while_typing(store: PostgresCatalogStore) -> None:
@@ -333,7 +356,7 @@ def test_two_queries_per_search_under_a_statement_timeout(pg: Postgres, store: P
 
 
 def test_text_search_uses_the_gin_indexes(pg: Postgres, store: PostgresCatalogStore) -> None:
-    sql, params = search_sql(CatalogQuery(q="іскрою"), PAGE_SIZE, lemmas)
+    sql, _, params = search_sql(CatalogQuery(q="іскрою"), PAGE_SIZE, lemmas)
     with psycopg.connect(pg.app_url) as connection:
         connection.execute("SET LOCAL enable_seqscan = off")  # 3 rows: force the plan a big table would get
         plan = "\n".join(r[0] for r in connection.execute("EXPLAIN " + sql, params).fetchall())

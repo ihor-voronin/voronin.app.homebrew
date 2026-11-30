@@ -39,11 +39,14 @@ COLUMNS = "entry_id, category, name_uk, name_en, facets, author_sub, show_author
 
 #: Guarded: the row is written only while the entry is public, published at exactly this version and not archived
 #: (a stale read never lists a non-public entry, nor rolls a row back to an older version); while it is not public,
-#: any row it still has is deleted in the same statement.
+#: any row it still has is deleted in the same statement. The entry's row is locked (FOR SHARE) for the statement, so
+#: a visibility change committing alongside waits or is seen, even from another process; the author, the author's
+#: choice to show their name and the kind come from it too, never from the caller's possibly older read.
 UPSERT = """
 WITH live AS (
-    SELECT e.latest_version FROM entries e
+    SELECT e.latest_version, e.author_sub, e.show_author, e.category FROM entries e
     WHERE e.id = %(id)s AND e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL
+    FOR SHARE
 ), gone AS (
     DELETE FROM catalog_entries WHERE entry_id = %(id)s AND NOT EXISTS (SELECT FROM live)
 )
@@ -51,7 +54,7 @@ INSERT INTO catalog_entries (
     entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at,
     search_text, search_lemmas, updated_at
 )
-SELECT %(id)s, %(category)s, %(name_uk)s, %(name_en)s, %(facets)s, %(author_sub)s, %(show_author)s,
+SELECT %(id)s, live.category, %(name_uk)s, %(name_en)s, %(facets)s, live.author_sub, live.show_author,
        %(latest_version)s, %(published_at)s, %(search_text)s,
        setweight(to_tsvector('simple', %(lemmas)s), 'A') || setweight(to_tsvector('english', %(english)s), 'B'),
        now()
@@ -77,12 +80,9 @@ class PostgresCatalogStore:
             names.append(entry.name_en)
         params = {
             "id": entry.entry_id,
-            "category": entry.category,
             "name_uk": entry.name_uk,
             "name_en": entry.name_en,
             "facets": Jsonb(entry.facets),
-            "author_sub": entry.author_sub,
-            "show_author": entry.show_author,
             "latest_version": entry.latest_version,
             "published_at": entry.published_at,
             "search_text": " ".join(normalize(" ".join(names)).split()),
@@ -112,12 +112,11 @@ class PostgresCatalogStore:
             return conn.execute("SELECT NOT EXISTS (SELECT FROM catalog_entries)").fetchone()[0]
 
     def search(self, query: CatalogQuery, page_size: int) -> CatalogPage:
-        sql, params = search_sql(query, page_size, self._lemmas)
-        count, count_params = count_sql(query, page_size, self._lemmas)
+        sql, count, params = search_sql(query, page_size, self._lemmas)
         with self._connection() as conn:
             conn.execute(SEARCH_SETTINGS)
             rows = conn.execute(sql, params).fetchall()
-            total = conn.execute(count, count_params).fetchone()[0]
+            total = conn.execute(count, params).fetchone()[0]
         return CatalogPage(
             items=[_entry(row) for row in rows],
             page=query.page,
@@ -138,21 +137,17 @@ class PostgresCatalogStore:
             ]
 
 
-def search_sql(query: CatalogQuery, page_size: int, lemmas: Lemmas) -> tuple[str, dict[str, Any]]:
-    """The page's statement and its parameters (public for the `EXPLAIN` test)."""
+def search_sql(query: CatalogQuery, page_size: int, lemmas: Lemmas) -> tuple[str, str, dict[str, Any]]:
+    """The page's statement, the count's (matches counted up to `MAX_PAGE` pages: no page past that can be asked
+    for) and their shared parameters; the query is lemmatized once. Public for the `EXPLAIN` test."""
     where, rank, params = _match(query, lemmas)
-    sql = (
+    page = (
         f"SELECT {COLUMNS} FROM catalog_entries WHERE {where} "
         f"ORDER BY {rank}published_at DESC, entry_id DESC LIMIT %(limit)s OFFSET %(offset)s"
     )
-    return sql, {**params, "limit": page_size, "offset": (query.page - 1) * page_size}
-
-
-def count_sql(query: CatalogQuery, page_size: int, lemmas: Lemmas) -> tuple[str, dict[str, Any]]:
-    """How many rows match, counted up to `MAX_PAGE` pages (no page past that can be asked for)."""
-    where, _, params = _match(query, lemmas)
-    sql = f"SELECT count(*) FROM (SELECT FROM catalog_entries WHERE {where} LIMIT %(cap)s) AS hits"
-    return sql, {**params, "cap": MAX_PAGE * page_size}
+    count = f"SELECT count(*) FROM (SELECT FROM catalog_entries WHERE {where} LIMIT %(cap)s) AS hits"
+    params |= {"limit": page_size, "offset": (query.page - 1) * page_size, "cap": MAX_PAGE * page_size}
+    return page, count, params
 
 
 def _match(query: CatalogQuery, lemmas: Lemmas) -> tuple[str, str, dict[str, Any]]:

@@ -30,6 +30,14 @@ dev = [
     "import-linter>=2.1",
 ]
 
+[tool.uv]
+# pymorphy3 requires these but never uses them here: the Russian dictionary is never opened (lang="uk") and
+# pymorphy3 2.x finds dictionaries through importlib.metadata, not setuptools. Kept out of the image (~20 MB).
+override-dependencies = [
+    "pymorphy3-dicts-ru; sys_platform == 'never'",
+    "setuptools; sys_platform == 'never'",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

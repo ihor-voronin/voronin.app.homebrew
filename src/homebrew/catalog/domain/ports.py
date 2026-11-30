@@ -31,9 +31,9 @@ class CatalogStore(Protocol):
 
     def search(self, query: CatalogQuery, page_size: int) -> CatalogPage:
         """Order: `published_at` DESC, then `entry_id` DESC; with `q`, relevance may come first (Postgres: word-form
-        hits, then word similarity). `kind`, `level`, `rarity` match exactly. `total` counts
-        every match, `pages` = max(1, ceil(total / page_size)); a page past the last has empty `items` and the real
-        `total`. `page` is already validated (1..MAX_PAGE) by the service."""
+        hits, then word similarity). `kind`, `level`, `rarity` match exactly. `total` counts every match (a store may
+        stop counting at `MAX_PAGE` pages: Postgres does), `pages` = max(1, ceil(total / page_size)); a page past the
+        last has empty `items` and the real `total`. `page` is already validated (1..MAX_PAGE) by the service."""
         ...
 
     def sitemap(self, offset: int, limit: int) -> list[tuple[str, datetime]]:

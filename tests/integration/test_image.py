@@ -119,7 +119,7 @@ def test_image_migrates_as_owner_and_runs_as_the_app_role(stack: Stack) -> None:
     assert "schema is up to date" in again.stdout, again.stdout + again.stderr
 
     app = f"{stack.name}-app"
-    started = run_image(stack, "-d", "--name", app, "--memory", "128m", IMAGE, env={
+    started = run_image(stack, "-d", "--name", app, "--memory", "160m", IMAGE, env={
         "HOMEBREW_DATABASE_URL": stack.app_url,
         "HOMEBREW_ID_CLIENT_ID": "401868853128265733",
         "HOMEBREW_LOGIN_KEY": secrets.token_hex(32),
