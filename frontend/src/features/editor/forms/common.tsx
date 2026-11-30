@@ -1,0 +1,86 @@
+import { Field } from "../../../brand";
+import { dataOf, errorAt, type FormProps, mechanicsOf, withData, withMechanics, withTop } from "../draft";
+import { BoolField, IntField, LowerField, StrLowerField, TextField } from "../fields";
+
+export { BoolField, IntField, LowerField, StrLowerField, TextField };
+
+const str = (value: unknown): string => (typeof value === "string" ? value : "");
+
+/** The name in Ukrainian and, if the author wants, in English (the sheet searches by it). */
+export function NameFields({ draft, onChange, errors }: FormProps) {
+  return (
+    <>
+      <Field
+        label="Назва українською"
+        value={str(draft.name_uk)}
+        error={errorAt(errors, "name_uk")}
+        onChange={(event) => onChange(withTop(draft, "name_uk", event.target.value))}
+      />
+      <TextField
+        label="Назва англійською"
+        note="необов'язково"
+        hint="Якщо порожньо, на картці й у листі буде українська назва."
+        value={typeof draft.name_en === "string" ? draft.name_en : null}
+        error={errorAt(errors, "name_en")}
+        onChange={(value) => onChange(withTop(draft, "name_en", value))}
+      />
+    </>
+  );
+}
+
+/** The text of the entry: what the card prints under the facts. */
+export function TextBody({ draft, onChange, errors, label = "Текст", hint }: FormProps & { label?: string; hint?: string }) {
+  return (
+    <Field
+      as="textarea"
+      rows={8}
+      label={label}
+      hint={hint}
+      value={str(draft.text_uk)}
+      error={errorAt(errors, "text_uk")}
+      onChange={(event) => onChange(withTop(draft, "text_uk", event.target.value))}
+    />
+  );
+}
+
+/** Bindings of the `data` of a draft to the fields: `useData(props).text("range")` and so on. */
+export function dataBinding({ draft, onChange, errors }: FormProps) {
+  const data = dataOf(draft);
+  const set = (key: string) => (value: unknown) => onChange(withData(draft, key, value));
+  const err = (key: string) => errorAt(errors, `data.${key}`);
+  return {
+    text: (key: string) => ({
+      value: typeof data[key] === "string" ? (data[key] as string) : null,
+      onChange: set(key),
+      error: err(key),
+    }),
+    int: (key: string) => ({
+      value: typeof data[key] === "number" ? (data[key] as number) : null,
+      onChange: set(key),
+      error: err(key),
+    }),
+    bool: (key: string) => ({ value: data[key] === true, onChange: set(key), error: err(key) }),
+    list: (key: string) => ({
+      value: Array.isArray(data[key]) ? (data[key] as string[]) : null,
+      onChange: set(key),
+      error: err(key),
+    }),
+  };
+}
+
+/** The same for the `mechanics` of a draft. */
+export function mechanicsBinding({ draft, onChange, errors }: FormProps) {
+  const mechanics = mechanicsOf(draft);
+  const set = (key: string) => (value: unknown) => onChange(withMechanics(draft, key, value));
+  const err = (key: string) => errorAt(errors, `mechanics.${key}`);
+  return {
+    int: (key: string) => ({
+      value: typeof mechanics[key] === "number" ? (mechanics[key] as number) : null,
+      onChange: set(key),
+      error: err(key),
+    }),
+    list: (key: string) => (Array.isArray(mechanics[key]) ? (mechanics[key] as unknown[]) : []),
+    set,
+    err,
+  };
+}

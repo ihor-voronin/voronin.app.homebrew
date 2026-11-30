@@ -2,7 +2,11 @@ import { useEffect } from "react";
 import { Route, Routes, useNavigate } from "react-router-dom";
 
 import { SiteFooter } from "../brand";
+import { CardPage } from "../features/card/CardPage";
+import { EditorPage } from "../features/editor/EditorPage";
+import { NewPage } from "../features/editor/NewPage";
 import { LandingPage } from "../features/landing/LandingPage";
+import { LibraryPage } from "../features/library/LibraryPage";
 import { NotFoundPage } from "../features/placeholder/NotFoundPage";
 import { Placeholder } from "../features/placeholder/Placeholder";
 import { Header } from "./Header";
@@ -40,22 +44,10 @@ export function App() {
       <div className="app-content">
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route
-            path="/library"
-            element={<Placeholder title="Моє homebrew" lead="Тут будуть ваші записи й збережене з homebrew." />}
-          />
-          <Route
-            path="/new"
-            element={<Placeholder title="Новий запис" lead="Тут буде редактор нового запису." />}
-          />
-          <Route
-            path="/e/:id"
-            element={<Placeholder title="Картка запису" lead="Тут буде картка опублікованого запису." />}
-          />
-          <Route
-            path="/e/:id/edit"
-            element={<Placeholder title="Редактор запису" lead="Тут буде редактор запису з живим переглядом картки." />}
-          />
+          <Route path="/library" element={<LibraryPage />} />
+          <Route path="/new" element={<NewPage />} />
+          <Route path="/e/:id" element={<CardPage />} />
+          <Route path="/e/:id/edit" element={<EditorPage />} />
           <Route
             path="/print"
             element={<Placeholder title="Друк карток" lead="Тут будуть картки для друку на аркуші A4." />}

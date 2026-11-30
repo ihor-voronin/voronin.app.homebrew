@@ -1,0 +1,170 @@
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Route, Routes } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { nav } from "../../app/navigation";
+import { ME, stubApi } from "../../test/api";
+import { ID, PROBLEM, SPELL_DRAFT, draftState, problemBody } from "../../test/fixtures";
+import { renderAt } from "../../test/render";
+import { EditorPage } from "./EditorPage";
+
+const DRAFT = `/api/v1/entries/${ID}/draft`;
+const KEY = `homebrew:draft:${ID}`;
+
+function routes(extra: Parameters<typeof stubApi>[0] = {}) {
+  return {
+    "GET /api/v1/me": { status: 200, body: ME },
+    [`GET ${DRAFT}`]: { status: 200, body: draftState() },
+    [`PUT ${DRAFT}`]: { status: 200, body: { draft_rev: 2 } },
+    ...extra,
+  };
+}
+
+function renderEditor() {
+  return renderAt(
+    <Routes>
+      <Route path="/e/:id/edit" element={<EditorPage />} />
+    </Routes>,
+    `/e/${ID}/edit`,
+  );
+}
+
+async function nameField() {
+  return (await screen.findByLabelText("Назва українською")) as HTMLInputElement;
+}
+
+async function typeName(value: string) {
+  fireEvent.change(await nameField(), { target: { value } });
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(1100);
+  });
+}
+
+describe("EditorPage", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("autosaves one second after the last change with draft_rev", async () => {
+    const fetchMock = stubApi(routes());
+    renderEditor();
+
+    fireEvent.change(await nameField(), { target: { value: "Нова назва" } });
+    expect(fetchMock.mock.calls.filter(([, init]) => init?.method === "PUT")).toHaveLength(0);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1100);
+    });
+
+    const put = fetchMock.mock.calls.find(([, init]) => init?.method === "PUT");
+    expect(put).toBeDefined();
+    const body = JSON.parse(String(put?.[1]?.body));
+    expect(body.draft_rev).toBe(1);
+    expect(body.draft.name_uk).toBe("Нова назва");
+    await waitFor(() => expect(screen.getByText("Збережено")).toBeInTheDocument());
+    expect(localStorage.getItem(KEY)).toBeNull();
+  });
+
+  it("shows problems next to fields after a 422", async () => {
+    stubApi(
+      routes({
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 422,
+          contentType: PROBLEM,
+          body: problemBody(422, "invalid", "Запис ще не можна опублікувати", {
+            problems: [
+              { path: "data.casting_time", message: "Немає поля; невідоме значення пишіть як null" },
+              { path: "id", message: "Id має бути homebrew/spell/hb-…" },
+            ],
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    await nameField();
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+
+    const field = await screen.findByLabelText("Час накладання");
+    await waitFor(() => expect(field).toHaveAccessibleDescription(/Немає поля/));
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    // The summary says how many and carries what no field shows.
+    expect(screen.getByText("Запис ще не можна опублікувати")).toBeInTheDocument();
+    expect(screen.getByText(/Id має бути/)).toBeInTheDocument();
+  });
+
+  it("on 409 offers reload and keeps the local text", async () => {
+    stubApi(
+      routes({
+        [`PUT ${DRAFT}`]: {
+          status: 409,
+          contentType: PROBLEM,
+          body: problemBody(409, "stale_draft", "Запис змінено в іншій вкладці"),
+        },
+      }),
+    );
+    const reload = vi.spyOn(nav, "reload").mockImplementation(() => {});
+    renderEditor();
+
+    await typeName("Моя правка");
+
+    expect(await screen.findByText("Запис змінено в іншій вкладці")).toBeInTheDocument();
+    expect((await nameField()).value).toBe("Моя правка");
+    expect(localStorage.getItem(KEY)).toContain("Моя правка");
+    await userEvent.click(screen.getByRole("button", { name: "Перезавантажити" }));
+    expect(reload).toHaveBeenCalled();
+  });
+
+  it("restores an unsaved draft from localStorage after a failed save", async () => {
+    const failing = {
+      [`PUT ${DRAFT}`]: {
+        status: 500,
+        contentType: PROBLEM,
+        body: problemBody(500, "internal", "Сервіс тимчасово недоступний"),
+      },
+    };
+    stubApi(routes(failing));
+    const first = renderEditor();
+
+    await typeName("Несхоронена назва");
+    await screen.findByText("Не вдалося зберегти");
+    expect(localStorage.getItem(KEY)).toContain("Несхоронена назва");
+    first.unmount();
+
+    // A reload: the server still has the old draft (and still fails), the browser has the newer one.
+    stubApi(routes(failing));
+    renderEditor();
+
+    expect((await nameField()).value).toBe(SPELL_DRAFT.name_uk);
+    expect(await screen.findByText("Є незбережені зміни з цього браузера")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Відновити" }));
+    expect((await nameField()).value).toBe("Несхоронена назва");
+    expect(screen.queryByText("Є незбережені зміни з цього браузера")).not.toBeInTheDocument();
+  });
+
+  it("drops the local copy on «Відкинути»", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ draft: { ...SPELL_DRAFT, name_uk: "Старе" }, rev: 1 }));
+    stubApi(routes());
+    renderEditor();
+
+    await userEvent.click(await screen.findByRole("button", { name: "Відкинути" }));
+
+    expect(localStorage.getItem(KEY)).toBeNull();
+    expect((await nameField()).value).toBe(SPELL_DRAFT.name_uk);
+  });
+
+  it("has «Редагувати» and «Перегляд» tabs for a phone, the preview being the card", async () => {
+    stubApi(routes());
+    renderEditor();
+
+    await nameField();
+    expect(screen.getByRole("tab", { name: "Редагувати" })).toHaveAttribute("aria-selected", "true");
+    await userEvent.click(screen.getByRole("tab", { name: "Перегляд" }));
+    expect(screen.getByRole("heading", { level: 2, name: SPELL_DRAFT.name_uk })).toBeInTheDocument();
+  });
+});

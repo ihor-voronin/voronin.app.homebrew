@@ -1,0 +1,146 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link, useParams } from "react-router-dom";
+
+import { track } from "../../analytics";
+import { ApiError, getEntry, getLibrary, getVersion, saveToLibrary, unsave } from "../../api/client";
+import { useTitle } from "../../app/useTitle";
+import { Button, Notice, Spinner, Tag } from "../../brand";
+import { useMe } from "../../session";
+import { kindOf } from "../kinds";
+import { Card } from "./Card";
+
+/** Where a spell or an item is added to a character: dnd's wizard takes `hb=<id>@<n>`. */
+const ADD_URL = "https://dnd.voronin.app/add";
+const ADDABLE = new Set(["spell", "item"]);
+
+function Failure({ error }: { error: unknown }) {
+  const known = error instanceof ApiError && (error.status === 404 || error.status === 410);
+  const title = error instanceof ApiError ? error.title : "Не вдалося завантажити запис";
+  const detail =
+    error instanceof ApiError && error.detail
+      ? error.detail
+      : known
+        ? "Такого запису немає або він недоступний. Перевірте посилання."
+        : "Спробуйте оновити сторінку за хвилину.";
+  return (
+    <main className="vo-page">
+      <Notice tone="error" title={title}>
+        {detail}
+      </Notice>
+      <div className="vo-actions app-after-notice">
+        <Link className="vo-btn vo-btn-secondary" to="/library">
+          До бібліотеки
+        </Link>
+      </div>
+    </main>
+  );
+}
+
+/** The latest published version of an entry: the card, who made it, and what can be done with it. */
+export function CardPage() {
+  const { id = "" } = useParams();
+  const me = useMe();
+  const client = useQueryClient();
+  const entry = useQuery({ queryKey: ["entry", id], queryFn: () => getEntry(id), retry: false });
+  const latest = entry.data?.latest_version ?? 0;
+  const version = useQuery({
+    queryKey: ["version", id, latest],
+    queryFn: () => getVersion(id, latest),
+    enabled: latest > 0,
+    retry: false,
+  });
+  const library = useQuery({ queryKey: ["library"], queryFn: getLibrary, enabled: Boolean(me.data), retry: false });
+  const saved = library.data?.some((item) => item.id === id) ?? false;
+  const toggle = useMutation({
+    mutationFn: () => (saved ? unsave(id) : saveToLibrary(id)),
+    onSuccess: () => {
+      if (!saved) track("library-add");
+      void client.invalidateQueries({ queryKey: ["library"] });
+    },
+  });
+
+  const name = String(version.data?.compendium.name_uk ?? "");
+  const kind = kindOf(entry.data?.category ?? "");
+  useTitle(name && kind ? `${name} — homebrew ${kind.singular.toLowerCase()} для D&D 5e` : "Картка запису");
+
+  if (entry.isError) return <Failure error={entry.error} />;
+  if (version.isError) return <Failure error={version.error} />;
+  if (entry.isPending || (latest > 0 && version.isPending)) {
+    return (
+      <main className="vo-page">
+        <Spinner label="Завантажуємо картку" />
+      </main>
+    );
+  }
+
+  // `show_author` is in the answer only for the author, so it also says whose entry this is.
+  const own = entry.data.show_author !== undefined;
+
+  if (latest === 0 || !version.data) {
+    return (
+      <main className="vo-page">
+        <Notice tone="info" title="Запис ще не опубліковано">
+          Картка з&apos;явиться, коли ви опублікуєте запис у редакторі.
+        </Notice>
+        {own ? (
+          <div className="vo-actions app-after-notice">
+            <Link className="vo-btn vo-btn-primary" to={`/e/${id}/edit`}>
+              Редагувати
+            </Link>
+          </div>
+        ) : null}
+      </main>
+    );
+  }
+
+  const info = entry.data;
+  return (
+    <main className="vo-page app-card-page">
+      <p>
+        <Link className="vo-link" to="/library">
+          Моє homebrew
+        </Link>
+      </p>
+      <Card
+        compendium={version.data.compendium}
+        mechanics={version.data.mechanics}
+        author={info.author?.name ?? null}
+        version={latest}
+        headingLevel={1}
+      />
+      <div className="app-card-meta vo-cluster">
+        {kind ? <Tag tone="accent">{kind.singular}</Tag> : null}
+        <span className="app-muted">Версія {latest}</span>
+        {info.author ? <span className="app-muted">Автор: {info.author.name}</span> : null}
+        {info.visibility === "private" ? <Tag tone="quiet">Приватний</Tag> : null}
+      </div>
+      {toggle.isError ? (
+        <Notice tone="error" title="Не вдалося зберегти">
+          Спробуйте ще раз за хвилину.
+        </Notice>
+      ) : null}
+      <div className="vo-actions app-card-actions">
+        {own ? (
+          <Link className="vo-btn vo-btn-primary" to={`/e/${id}/edit`}>
+            Редагувати
+          </Link>
+        ) : (
+          <Button variant="primary" onClick={() => toggle.mutate()} aria-busy={toggle.isPending || undefined}>
+            {saved ? "Прибрати зі збереженого" : "Зберегти"}
+          </Button>
+        )}
+        {ADDABLE.has(info.category) ? (
+          <a className="vo-btn vo-btn-secondary" href={`${ADD_URL}?hb=${id}@${latest}`}>
+            Додати до персонажа
+          </a>
+        ) : null}
+        <a className="vo-btn vo-btn-secondary" href={`/api/v1/entries/${id}/versions/${latest}/card.png`}>
+          PNG
+        </a>
+        <Link className="vo-btn vo-btn-secondary" to={`/print?ids=${id}`}>
+          Друк
+        </Link>
+      </div>
+    </main>
+  );
+}
