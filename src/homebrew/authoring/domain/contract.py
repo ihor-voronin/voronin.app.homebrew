@@ -13,6 +13,10 @@ class Problem:
 
 
 class FormatContract(Protocol):
+    def data_keys(self, category: str) -> tuple[str, ...]:
+        """The category's compendium `data` keys in the contract's order."""
+        ...
+
     def problems(self, category: str, compendium: dict, mechanics: dict | None) -> list[Problem]:
         """Everything the compendium and mechanics records break; empty means dnd-sheet can read them."""
         ...

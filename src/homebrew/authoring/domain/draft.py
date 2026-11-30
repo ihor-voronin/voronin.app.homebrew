@@ -16,7 +16,7 @@ class Uses:
     per: Literal["short", "long"]
 
     def __post_init__(self) -> None:
-        if not _is_int(self.count) or self.count < 1:
+        if not is_int(self.count) or self.count < 1:
             raise ValueError(f"uses.count: кількість використань має бути від 1, а не {self.count!r}")
         if self.per not in RESTS:
             raise ValueError(f"uses.per: відпочинок має бути short або long, а не {self.per!r}")
@@ -43,7 +43,7 @@ class Feature:
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name.strip():
             raise ValueError("features.name: вміння без назви")
-        if not _is_int(self.level) or not 1 <= self.level <= MAX_LEVEL:
+        if not is_int(self.level) or not 1 <= self.level <= MAX_LEVEL:
             raise ValueError(f"features.level: рівень уміння має бути від 1 до {MAX_LEVEL}")
         if not isinstance(self.text_uk, str):
             raise ValueError("features.text_uk: текст уміння має бути рядком")
@@ -122,5 +122,6 @@ class Draft:
         }
 
 
-def _is_int(value: Any) -> bool:
+def is_int(value: Any) -> bool:
+    """An int that is not a bool (JSON `true` is not a number)."""
     return isinstance(value, int) and not isinstance(value, bool)

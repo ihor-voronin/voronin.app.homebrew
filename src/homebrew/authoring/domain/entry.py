@@ -1,0 +1,76 @@
+"""The aggregate: `HomebrewEntry` (root) with its published `EntryVersion`s, and its value objects."""
+
+import hashlib
+import json
+from dataclasses import dataclass
+from datetime import datetime
+from enum import StrEnum
+
+from homebrew.authoring.domain.build import ENTRY_ID
+from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.errors import CategoryLocked, NotAuthor
+
+
+class Visibility(StrEnum):
+    PRIVATE = "private"
+    LINK = "link"
+
+
+class EntryId(str):
+    """An entry id: `hb-` and 10 characters of `[a-z2-7]`."""
+
+    def __new__(cls, value: str) -> "EntryId":
+        if not isinstance(value, str) or not ENTRY_ID.fullmatch(value):
+            raise ValueError(f"Неправильний id запису {value!r}: очікується hb- і 10 символів [a-z2-7]")
+        return super().__new__(cls, value)
+
+
+@dataclass
+class HomebrewEntry:
+    id: str
+    author_sub: str
+    category: str
+    draft: Draft
+    visibility: Visibility = Visibility.LINK
+    show_author: bool = True
+    draft_rev: int = 1
+    latest_version: int = 0
+    forked_from: str | None = None
+    archived_at: datetime | None = None
+
+    def __post_init__(self) -> None:
+        EntryId(self.id)
+        self.visibility = Visibility(self.visibility)
+
+    def __setattr__(self, name: str, value: object) -> None:
+        # The category is the entry's kind (dnd-sheet reads a class and a spell differently): fixed once published.
+        if name == "category" and getattr(self, "latest_version", 0) >= 1 and value != self.__dict__.get("category"):
+            raise CategoryLocked(self.id)
+        super().__setattr__(name, value)
+
+    def ensure_author(self, sub: str) -> None:
+        if self.author_sub != sub:
+            raise NotAuthor(self.id)
+
+
+@dataclass(frozen=True)
+class EntryVersion:
+    """One published version `<entry id>@<n>`: both records as they were published, and their hash."""
+
+    entry_id: str
+    n: int
+    compendium: dict
+    mechanics: dict | None
+    hash: str
+    published_at: datetime
+
+
+def content_hash(compendium: dict, mechanics: dict | None) -> str:
+    """SHA-256 of the canonical JSON of both records: the same content always gives the same hash."""
+    canonical = json.dumps(
+        {"compendium": compendium, "mechanics": mechanics},
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()

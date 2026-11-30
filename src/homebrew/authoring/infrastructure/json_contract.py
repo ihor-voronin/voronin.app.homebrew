@@ -11,8 +11,9 @@ from typing import Any
 
 from jsonschema import Draft7Validator, ValidationError
 
-from homebrew.authoring.domain.build import CATEGORIES, SOURCE_ID
+from homebrew.authoring.domain.build import CATEGORIES, ENTRY_ID_PATTERN, MECHANICS_CONSTANTS, SOURCE_ID
 from homebrew.authoring.domain.contract import Problem
+from homebrew.authoring.domain.draft import is_int
 
 SCHEMA_FILE = "compendium-entry.schema.json"
 FORMAT_FILE = "compendium-format.json"
@@ -20,8 +21,7 @@ MECHANICS_FILE = "mechanics-format.json"
 OVERLAY_FILE = "homebrew-overlay.json"
 
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
-MECHANICS_CONSTANTS = {"source_id": SOURCE_ID, "edition": "classic", "srd": False, "basic_rules": False}
-_ENTRY_ID = re.compile(r"homebrew/(?P<category>[a-z]+)/hb-[a-z2-7]{10}")
+_ENTRY_ID = re.compile(rf"{SOURCE_ID}/(?P<category>[a-z]+)/{ENTRY_ID_PATTERN}")
 _TYPE_NAMES = {
     "string": "рядок",
     "integer": "ціле число",
@@ -65,6 +65,9 @@ class JsonFormatContract:
 
         schema = apply_overlay(read(SCHEMA_FILE), read(OVERLAY_FILE))
         return cls(schema, read(FORMAT_FILE), read(MECHANICS_FILE))
+
+    def data_keys(self, category: str) -> tuple[str, ...]:
+        return tuple(self._data_kinds[category])
 
     def problems(self, category: str, compendium: dict, mechanics: dict | None) -> list[Problem]:
         if category not in CATEGORIES:
@@ -112,7 +115,7 @@ class JsonFormatContract:
             ("subclass", "level"): (1, rules["levels"], "Рівень підкласу"),
             ("species", "speed"): (rules["speed"]["min"], rules["speed"]["max"], "Швидкість"),
         }
-        if (category, key) in bounds and _is_int(value):
+        if (category, key) in bounds and is_int(value):
             low, high, label = bounds[category, key]
             return None if low <= value <= high else f"{label} має бути від {low} до {high}"
         if (category, key) == ("species", "size") and value is not None and value not in rules["sizes"]:
@@ -213,7 +216,7 @@ def _join(path: str, key: str) -> str:
 
 
 def _check_int(value: Any) -> str | None:
-    return None if value is None or _is_int(value) else "Має бути цілим числом або null"
+    return None if value is None or is_int(value) else "Має бути цілим числом або null"
 
 
 def _check_str(value: Any) -> str | None:
@@ -250,7 +253,7 @@ def _check_lower(value: Any) -> str | None:
 def _check_ability_increases(value: Any) -> str | None:
     if not isinstance(value, dict) or list(value) != list(LONG_ABILITIES):
         return "Має мати шість ключів по порядку: " + ", ".join(LONG_ABILITIES)
-    if not all(score is None or _is_int(score) for score in value.values()):
+    if not all(score is None or is_int(score) for score in value.values()):
         return "Значення — ціле число або null"
     return None
 
@@ -277,7 +280,7 @@ def _mechanics_checks(rules: dict) -> dict[str, Check]:
 
     def bounded(label: str, low: int, high: int, *, nullable: bool = False) -> Check:
         def check(path: str, value: Any) -> list[Problem]:
-            if (nullable and value is None) or (_is_int(value) and low <= value <= high):
+            if (nullable and value is None) or (is_int(value) and low <= value <= high):
                 return []
             return [Problem(path, f"{label} має бути від {low} до {high}")]
 
@@ -301,7 +304,7 @@ def _mechanics_checks(rules: dict) -> dict[str, Check]:
 
     def requirement(item: Any) -> bool:
         return isinstance(item, dict) and all(
-            key in abilities and _is_int(score) and low_score <= score <= high_score for key, score in item.items()
+            key in abilities and is_int(score) and low_score <= score <= high_score for key, score in item.items()
         )
 
     def features(path: str, value: Any) -> list[Problem]:
@@ -356,7 +359,7 @@ def _mechanics_checks(rules: dict) -> dict[str, Check]:
             f"Розмір — непорожній список із: {', '.join(sizes)}",
         ),
         "ability_fixed": rule(
-            lambda value: isinstance(value, dict) and all(k in abilities and _is_int(v) for k, v in value.items()),
+            lambda value: isinstance(value, dict) and all(k in abilities and is_int(v) for k, v in value.items()),
             f"Фіксовані бонуси — обʼєкт {{характеристика: число}}, характеристики з: {ability_list}",
         ),
         "ability_choice": rule(
@@ -366,16 +369,12 @@ def _mechanics_checks(rules: dict) -> dict[str, Check]:
     }
 
 
-def _is_int(value: Any) -> bool:
-    return isinstance(value, int) and not isinstance(value, bool)
-
-
 def _non_negative(value: Any) -> bool:
-    return _is_int(value) and value >= 0
+    return is_int(value) and value >= 0
 
 
 def _pair(value: Any) -> bool:
-    return isinstance(value, list) and len(value) == 2 and all(map(_is_int, value))
+    return isinstance(value, list) and len(value) == 2 and all(map(is_int, value))
 
 
 def _subset(value: Any, allowed: list[str]) -> bool:

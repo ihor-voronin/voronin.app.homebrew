@@ -16,7 +16,11 @@ CASTER_PROGRESSIONS = ("none", "full", "1/2", "1/3", "pact")
 
 SOURCE_ID = "homebrew"
 SITE = "https://homebrew.voronin.app"
-_ENTRY_ID = re.compile(r"hb-[a-z2-7]{10}")
+#: An entry id: `hb-` and 10 characters of the base32 alphabet (50 bits).
+ENTRY_ID_PATTERN = r"hb-[a-z2-7]{10}"
+ENTRY_ID = re.compile(ENTRY_ID_PATTERN)
+#: The constant fields of every mechanics record we build.
+MECHANICS_CONSTANTS = {"source_id": SOURCE_ID, "edition": "classic", "srd": False, "basic_rules": False}
 
 
 def build_compendium(entry_id: str, category: str, draft: Draft) -> dict:
@@ -53,18 +57,21 @@ def build_mechanics(entry_id: str, category: str, draft: Draft) -> dict | None:
     _check(entry_id, category)
     if category not in MECHANICS_CATEGORIES:
         return None
-    record: dict = {
-        "name_en": _name_en(draft),
-        "source_id": SOURCE_ID,
-        "edition": "classic",
-        "srd": False,
-        "basic_rules": False,
-    }
+    record: dict = {"name_en": _name_en(draft), **MECHANICS_CONSTANTS}
     for key, value in (draft.mechanics or {}).items():
         record.setdefault(key, copy.deepcopy(value))
     if category == "class":
         record.update(_class_fields(record.get("caster_progression"), _features(category, draft)))
     return record
+
+
+def normalize_data(data: dict, key_order: tuple[str, ...] | list[str]) -> dict:
+    """`data` with its keys in the category's order (`compendium-format.json`), then any others, `homebrew` last,
+    so the same content always serializes (and is stored) the same way."""
+    known = [key for key in key_order if key in data]
+    other = [key for key in data if key not in key_order and key != "homebrew"]
+    last = ["homebrew"] if "homebrew" in data else []
+    return {key: copy.deepcopy(data[key]) for key in (*known, *other, *last)}
 
 
 def slot_tables() -> dict:
@@ -96,7 +103,7 @@ def _class_fields(progression: object, features: tuple[Feature, ...]) -> dict:
 def _check(entry_id: str, category: str) -> None:
     if category not in CATEGORIES:
         raise ValueError(f"Категорія {category!r} не підтримується: лише {', '.join(CATEGORIES)}")
-    if not isinstance(entry_id, str) or not _ENTRY_ID.fullmatch(entry_id):
+    if not isinstance(entry_id, str) or not ENTRY_ID.fullmatch(entry_id):
         raise ValueError(f"Неправильний id запису {entry_id!r}: очікується hb- і 10 символів [a-z2-7]")
 
 
@@ -120,12 +127,12 @@ def _text(author_text: str, features: tuple[Feature, ...]) -> str:
 
 def _data(data: dict, features: tuple[Feature, ...]) -> dict:
     result = copy.deepcopy(data)
+    result.pop("homebrew", None)  # the builder owns data.homebrew: it is rebuilt from the features alone
     uses = [
         {"name": feature.name, "level": feature.level, "uses": feature.uses.to_json()}
         for feature in features
         if feature.uses is not None
     ]
-    homebrew = result.get("homebrew")
-    if uses and (homebrew is None or isinstance(homebrew, dict)):
-        result["homebrew"] = {**(homebrew or {}), "features": uses}
+    if uses:
+        result["homebrew"] = {"features": uses}
     return result
