@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 from fastapi import FastAPI
 from psycopg_pool import ConnectionPool
 
+from homebrew.authoring.api.errors import install_authoring_errors
+from homebrew.authoring.api.router import router as authoring_router
 from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.contract import FormatContract
 from homebrew.authoring.domain.ports import EntryStore
@@ -85,7 +87,9 @@ def create_app(settings: Settings, *, deps: Deps | None = None) -> FastAPI:
 
     install_problem_handlers(app)
     install_cross_site_guard(app)
+    install_authoring_errors(app)
     app.include_router(identity_router)
+    app.include_router(authoring_router)
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:

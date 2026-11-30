@@ -79,6 +79,10 @@ class AuthService:
         session = self._sessions.find(token_hash(token), self._clock.now())
         return None if session is None else self._users.get(session.sub)
 
+    def user(self, sub: str) -> User | None:
+        """Who a `sub` is (for other contexts that show an author's name and picture)."""
+        return self._users.get(sub)
+
     def require(self, token: str | None) -> User:
         user = self.current(token)
         if user is None:
