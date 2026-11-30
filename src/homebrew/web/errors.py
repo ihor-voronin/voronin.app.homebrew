@@ -170,7 +170,6 @@ def init_error_reporting(
         environment=ENVIRONMENT,
         traces_sample_rate=0,
         profiles_sample_rate=0,
-        send_default_pii=False,
         max_request_body_size="never",
         include_local_variables=False,
         ignore_errors=list(expected),
