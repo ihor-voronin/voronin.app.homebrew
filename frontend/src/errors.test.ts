@@ -10,7 +10,11 @@ const CONFIG = { dsn: "https://webkey@sentry.invalid/2", release: "abc1234", env
 const ID = "hb-abcdefghij";
 
 function inject(config: unknown): void {
-  (window as { __HOMEBREW_SENTRY__?: unknown }).__HOMEBREW_SENTRY__ = config;
+  const block = document.createElement("script");
+  block.type = "application/json";
+  block.id = "homebrew-errors";
+  block.textContent = typeof config === "string" && config.startsWith("{") ? config : JSON.stringify(config);
+  document.head.append(block);
 }
 
 beforeEach(() => {
@@ -19,7 +23,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  delete (window as { __HOMEBREW_SENTRY__?: unknown }).__HOMEBREW_SENTRY__;
+  document.getElementById("homebrew-errors")?.remove();
 });
 
 describe("initErrors()", () => {

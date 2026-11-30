@@ -1,7 +1,7 @@
 // Error reporting to the shared GlitchTip (stats.voronin.app, Sentry-compatible; stats guide docs/errors.md).
 // The browser SDK only: no Replay (a recording shows the text on the page), no tracing.
 //
-// The SDK starts only when the server put `window.__HOMEBREW_SENTRY__` in the page (it does when
+// The SDK starts only when the server put a JSON block `<script type="application/json" id="homebrew-errors">` in the page (it does when
 // HOMEBREW_SENTRY_WEB_DSN is set; never on a status page). The DSN is a public send-only key, not in the repository.
 //
 // What leaves the browser, whatever the SDK attaches (`scrubEvent`, the SDK's `beforeSend`):
@@ -38,7 +38,12 @@ const KEPT_CONTEXTS = new Set(["browser", "os", "device", "trace"]);
 let started = false;
 
 function injected(): InjectedConfig | null {
-  const config = (window as { __HOMEBREW_SENTRY__?: unknown }).__HOMEBREW_SENTRY__;
+  let config: unknown;
+  try {
+    config = JSON.parse(document.getElementById("homebrew-errors")?.textContent ?? "");
+  } catch {
+    return null;
+  }
   if (typeof config !== "object" || config === null) return null;
   const { dsn, release, environment } = config as Record<string, unknown>;
   if (typeof dsn !== "string" || dsn === "") return null;

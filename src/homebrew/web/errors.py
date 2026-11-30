@@ -15,7 +15,8 @@ What leaves the process, whatever an integration attaches (`scrub_event`, the SD
 Names of entries, display names, emails and `sub` are never attached by this code; GlitchTip filters emails and
 the usual keys on its side as well (stats guide `docs/errors.md`).
 
-The browser's half is `window.__HOMEBREW_SENTRY__`, written into the page head by `sentry_script` for the SPA's
+The browser's half is a JSON data block (`<script type="application/json" id="homebrew-errors">`, not executable, so a
+CSP needs no `unsafe-inline` or nonce for it), written into the page head by `sentry_script` for the SPA's
 pages only (never a status page); `frontend/src/errors.ts` reads it.
 """
 
@@ -27,7 +28,7 @@ from urllib.parse import urlsplit, urlunsplit
 from homebrew.settings import Settings
 
 ENVIRONMENT = "production"
-GLOBAL = "__HOMEBREW_SENTRY__"
+DATA_ID = "homebrew-errors"
 
 #: An entry id, wherever it appears.
 ENTRY_ID = re.compile(r"hb-[a-z2-7]{10}")
@@ -173,11 +174,11 @@ def report_unhandled(exc: BaseException) -> None:
 
 
 def sentry_script(settings: Settings) -> str:
-    """The `<script>` that gives the browser its DSN, or an empty string while `HOMEBREW_SENTRY_WEB_DSN` is not set.
+    """The JSON data block with the browser DSN, or an empty string while `HOMEBREW_SENTRY_WEB_DSN` is not set.
     The DSN is a public, send-only key; `<`, `>` and `&` are escaped so that the JSON cannot close the tag."""
     if not settings.sentry_web_dsn:
         return ""
     config = {"dsn": settings.sentry_web_dsn, "release": settings.release, "environment": ENVIRONMENT}
     text = json.dumps(config, ensure_ascii=False, separators=(",", ":"))
     text = text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    return f"<script>window.{GLOBAL}={text};</script>"
+    return f'<script type="application/json" id="{DATA_ID}">{text}</script>'

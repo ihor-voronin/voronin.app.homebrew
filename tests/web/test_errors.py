@@ -318,7 +318,7 @@ def test_script_only_with_a_web_dsn() -> None:
 def test_script_carries_dsn_release_and_environment() -> None:
     web = "https://webkey@sentry.invalid/2"
     tag = sentry_script(make_settings(HOMEBREW_SENTRY_WEB_DSN=web, HOMEBREW_RELEASE="abc1234"))
-    payload = re.fullmatch(r"<script>window\.__HOMEBREW_SENTRY__=(.*);</script>", tag)
+    payload = re.fullmatch(r'<script type="application/json" id="homebrew-errors">(.*)</script>', tag)
     assert payload
     assert json.loads(payload.group(1)) == {"dsn": web, "release": "abc1234", "environment": "production"}
 
@@ -343,11 +343,11 @@ def test_spa_pages_carry_the_script_and_status_pages_do_not(tmp_path: Path) -> N
     c = client(create_app(settings, deps=fake_deps()))
 
     for path in ("/", "/library", "/new", f"/e/{ENTRY}/edit"):
-        assert "__HOMEBREW_SENTRY__" in c.get(path).text, path
+        assert "homebrew-errors" in c.get(path).text, path
     missing = c.get("/nope")
     assert missing.status_code == 404
-    assert "__HOMEBREW_SENTRY__" not in missing.text
+    assert "homebrew-errors" not in missing.text
     assert "webkey" not in missing.text
 
     plain = client(create_app(make_settings(HOMEBREW_SPA_DIST=str(tmp_path)), deps=fake_deps()))
-    assert "__HOMEBREW_SENTRY__" not in plain.get("/").text
+    assert "homebrew-errors" not in plain.get("/").text
