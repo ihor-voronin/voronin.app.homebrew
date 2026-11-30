@@ -8,3 +8,5 @@ dist/
 # The owner's local copy of the git-crypt key (never committed, not even encrypted).
 deploy/secrets/local/
 local/
+# Plan workspaces of the subagent-driven process (ledger, briefs, reports).
+.superpowers/
