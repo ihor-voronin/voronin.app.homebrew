@@ -2,7 +2,7 @@
 
 import json
 from dataclasses import dataclass, field
-from datetime import datetime, time
+from datetime import UTC, datetime, time
 
 from homebrew.authoring.domain.build import CATEGORIES, build_compendium, build_mechanics, normalize_data
 from homebrew.authoring.domain.contract import FormatContract, Problem
@@ -25,6 +25,15 @@ from homebrew.shared.ids import new_entry_id
 MAX_ENTRIES_PER_AUTHOR = 200
 MAX_PUBLISHES_PER_DAY = 50
 MAX_DRAFT_BYTES = 256 * 1024
+
+
+@dataclass(frozen=True)
+class MineRow:
+    """One of the author's entries for the list: `state` is `unpublished` (no version), `published` (the draft builds
+    exactly the latest version) or `changed` (it differs from it, or no longer builds)."""
+
+    entry: HomebrewEntry
+    state: str
 
 
 @dataclass(frozen=True)
@@ -62,15 +71,10 @@ class AuthoringService:
 
     def publish(self, sub: str, entry_id: str) -> PublishResult:
         entry = self._own(sub, entry_id)
-        try:
-            compendium = build_compendium(entry.id, entry.category, entry.draft)
-            mechanics = build_mechanics(entry.id, entry.category, entry.draft)
-        except ValueError as error:
-            return PublishResult(entry.latest_version, False, [Problem("draft", str(error))])
-        compendium["data"] = normalize_data(compendium["data"], self._contract.data_keys(entry.category))
-        problems = self._contract.problems(entry.category, compendium, mechanics)
-        if problems:
-            return PublishResult(entry.latest_version, False, problems)
+        built = self._build(entry)
+        if isinstance(built, list):
+            return PublishResult(entry.latest_version, False, built)
+        compendium, mechanics = built
 
         digest = content_hash(compendium, mechanics)
         latest = self._store.latest(entry.id)
@@ -116,9 +120,69 @@ class AuthoringService:
         self._bus.publish(EntryForked(from_id=source.id, to_id=fork.id))
         return fork
 
+    def draft_of(self, sub: str, entry_id: str) -> HomebrewEntry:
+        """The author's own entry with its draft (`NotAuthor` for anyone else; `ArchivedEntry` once archived)."""
+        return self._own(sub, entry_id)
+
+    def readable(self, sub: str | None, entry_id: str) -> HomebrewEntry:
+        """The entry for someone who opens its page: a `link` entry (anyone) or one's own. A private entry of
+        another is `NotFound`, the same as an unknown id; an archived one is `ArchivedEntry`."""
+        entry = self._visible(sub, entry_id)
+        if entry.archived_at is not None:
+            raise ArchivedEntry(entry_id)
+        return entry
+
+    def published_version(self, sub: str | None, entry_id: str, n: int) -> tuple[HomebrewEntry, EntryVersion]:
+        """Version `n`: of a `link` entry for anyone, archived ones included (a character may have taken it),
+        of a private one for its author only; else `NotFound`."""
+        entry = self._visible(sub, entry_id)
+        version = self._store.version(entry_id, n)
+        if version is None:
+            raise NotFound(f"{entry_id}@{n}")
+        return entry, version
+
+    def mine(self, sub: str) -> list[MineRow]:
+        return [
+            MineRow(entry, self._state(entry)) for entry in self._store.by_author(sub) if entry.archived_at is None
+        ]
+
+    def is_link(self, entry_id: str) -> bool:
+        """Whether the entry exists and is shared by link (so its existence is no secret)."""
+        entry = self._store.get(entry_id)
+        return entry is not None and entry.visibility is Visibility.LINK
+
     def reassign(self, from_sub: str, to_sub: str) -> None:
         """Gives the entries of `from_sub` to `to_sub` (an account merged into another)."""
         self._store.reassign(from_sub, to_sub)
+
+    def _visible(self, sub: str | None, entry_id: str) -> HomebrewEntry:
+        entry = self._store.get(entry_id)
+        if entry is None or (entry.visibility is Visibility.PRIVATE and entry.author_sub != sub):
+            raise NotFound(entry_id)
+        return entry
+
+    def _build(self, entry: HomebrewEntry) -> tuple[dict, dict | None] | list[Problem]:
+        """Both records of the draft, or what stops them."""
+        try:
+            compendium = build_compendium(entry.id, entry.category, entry.draft)
+            mechanics = build_mechanics(entry.id, entry.category, entry.draft)
+        except ValueError as error:
+            return [Problem("draft", str(error))]
+        compendium["data"] = normalize_data(compendium["data"], self._contract.data_keys(entry.category))
+        problems = self._contract.problems(entry.category, compendium, mechanics)
+        return problems if problems else (compendium, mechanics)
+
+    def _state(self, entry: HomebrewEntry) -> str:
+        """Compared by content hash: the published hash is stored with the version, and the draft's is the hash of
+        what publishing it now would build, so no flag has to be kept in step with every edit (and an edit that
+        is undone reads `published` again)."""
+        latest = self._store.latest(entry.id) if entry.latest_version else None
+        if latest is None:
+            return "unpublished"
+        built = self._build(entry)
+        if isinstance(built, list):
+            return "changed"
+        return "published" if content_hash(*built) == latest.hash else "changed"
 
     def _own(self, sub: str, entry_id: str, *, writable: bool = True) -> HomebrewEntry:
         entry = self._store.get(entry_id)
@@ -141,4 +205,5 @@ def _check_size(draft: Draft) -> None:
 
 
 def _utc_midnight(moment: datetime) -> datetime:
-    return datetime.combine(moment.date(), time.min, tzinfo=moment.tzinfo)
+    moment = moment.astimezone(UTC)
+    return datetime.combine(moment.date(), time.min, tzinfo=UTC)
