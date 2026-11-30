@@ -53,7 +53,7 @@ copy in `deploy/secrets/local/` (ignored, never committed). On a new machine: `g
 
 | File | What | Written by |
 | --- | --- | --- |
-| `prod.env` | the app's settings: id.voronin.app client id, keys | stage 1 |
+| `prod.env` | the app's settings: `HOMEBREW_ID_CLIENT_ID` (id.voronin.app client), `HOMEBREW_LOGIN_KEY` (signs the sign-in flow cookie: hex of 32+ random bytes, `python -c "import secrets; print(secrets.token_hex(32))"`), other keys | stage 1 |
 
 ## Rules for main (only the owner merges)
 

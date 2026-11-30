@@ -1,26 +1,91 @@
-"""The FastAPI application factory."""
+"""The FastAPI application factory and the wiring of ports, services and event subscriptions."""
 
-from dataclasses import dataclass
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from dataclasses import dataclass, field
 
 from fastapi import FastAPI
+from psycopg_pool import ConnectionPool
 
+from homebrew.authoring.application.service import AuthoringService
+from homebrew.authoring.domain.contract import FormatContract
+from homebrew.authoring.domain.ports import EntryStore
+from homebrew.identity.api.router import router as identity_router
+from homebrew.identity.application.auth import AuthService
+from homebrew.identity.domain.ports import IdProvider, SessionStore, UserStore
 from homebrew.settings import Settings
+from homebrew.shared.clock import Clock, SystemClock
+from homebrew.shared.events import AccountsMerged, EventBus
+from homebrew.web.cross_site import install_cross_site_guard
+from homebrew.web.problem import install_problem_handlers
 
 
 @dataclass
 class Deps:
     """Everything the app talks to (stores, clients); tests pass fakes through it."""
 
+    users: UserStore
+    sessions: SessionStore
+    id_provider: IdProvider
+    entries: EntryStore
+    contract: FormatContract
+    clock: Clock = field(default_factory=SystemClock)
+    #: The database pool behind the stores, opened and closed with the app (none in tests).
+    pool: ConnectionPool | None = None
+
 
 def build_deps(settings: Settings) -> Deps:
-    """The real dependencies (nothing yet)."""
-    return Deps()
+    """The real dependencies: PostgreSQL stores on one pool, id.voronin.app, the contract files."""
+    from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir  # noqa: PLC0415
+    from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore  # noqa: PLC0415
+    from homebrew.db.postgres import make_pool  # noqa: PLC0415
+    from homebrew.identity.infrastructure.id_oidc import IdClient  # noqa: PLC0415
+    from homebrew.identity.infrastructure.postgres_identity import (  # noqa: PLC0415
+        PostgresSessionStore,
+        PostgresUserStore,
+    )
+
+    pool = make_pool(settings.database_url)
+    return Deps(
+        users=PostgresUserStore(pool.connection),
+        sessions=PostgresSessionStore(pool.connection),
+        id_provider=IdClient(issuer=settings.id_issuer, client_id=settings.id_client_id),
+        entries=PostgresEntryStore(pool.connection),
+        contract=JsonFormatContract.load(repo_contract_dir()),
+        pool=pool,
+    )
 
 
 def create_app(settings: Settings, *, deps: Deps | None = None) -> FastAPI:
-    app = FastAPI(title="homebrew.voronin.app")
+    deps = deps if deps is not None else build_deps(settings)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        if deps.pool is not None:
+            deps.pool.open()
+        try:
+            yield
+        finally:
+            if deps.pool is not None:
+                deps.pool.close()
+
+    app = FastAPI(title="homebrew.voronin.app", lifespan=lifespan)
     app.state.settings = settings
-    app.state.deps = deps if deps is not None else build_deps(settings)
+    app.state.deps = deps
+    app.state.clock = deps.clock
+
+    bus = EventBus()
+    authoring = AuthoringService(deps.entries, deps.contract, deps.clock, bus)
+    auth = AuthService(deps.users, deps.sessions, deps.id_provider, deps.clock, bus)
+    # Accounts id merged: each context moves its own rows, before identity deletes the old user.
+    bus.subscribe(AccountsMerged, lambda event: authoring.reassign(event.from_sub, event.to_sub))
+    app.state.bus = bus
+    app.state.authoring = authoring
+    app.state.auth = auth
+
+    install_problem_handlers(app)
+    install_cross_site_guard(app)
+    app.include_router(identity_router)
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:

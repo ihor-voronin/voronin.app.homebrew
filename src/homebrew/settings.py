@@ -1,14 +1,19 @@
 """Process settings, read once from the environment."""
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
+
+#: The flow cookie key is at least this many bytes (HMAC-SHA256).
+MIN_LOGIN_KEY_BYTES = 32
 
 
 @dataclass(frozen=True)
 class Settings:
     database_url: str
     id_client_id: str
+    #: Signs the sign-in flow cookie `homebrew_login`; never printed.
+    login_key: bytes = field(repr=False)
     dnd_jwks_url: str = ""
     public_url: str = "https://homebrew.voronin.app"
     id_issuer: str = "https://id.voronin.app"
@@ -17,11 +22,14 @@ class Settings:
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> "Settings":
-        """Build settings from `HOMEBREW_*` variables; the database URL and the client id are required."""
+        """Build settings from `HOMEBREW_*` variables; the database URL, the client id and the login key are
+        required. `HOMEBREW_LOGIN_KEY` is hex of at least 32 random bytes: `python -c "import secrets;
+        print(secrets.token_hex(32))"`."""
         spa_dist = env.get("HOMEBREW_SPA_DIST")
         return cls(
             database_url=env["HOMEBREW_DATABASE_URL"],
             id_client_id=env["HOMEBREW_ID_CLIENT_ID"],
+            login_key=_login_key(env["HOMEBREW_LOGIN_KEY"]),
             dnd_jwks_url=env.get("HOMEBREW_DND_JWKS_URL", ""),
             public_url=env.get("HOMEBREW_PUBLIC_URL", cls.public_url),
             id_issuer=env.get("HOMEBREW_ID_ISSUER", cls.id_issuer),
@@ -29,3 +37,15 @@ class Settings:
             secure_cookies=env.get("HOMEBREW_SECURE_COOKIES", "true").strip().lower()
             not in {"0", "false", "no", "off"},
         )
+
+
+def _login_key(value: str) -> bytes:
+    try:
+        key = bytes.fromhex(value.strip())
+    except ValueError:
+        raise ValueError("HOMEBREW_LOGIN_KEY must be hex (secrets.token_hex(32))") from None
+    if len(key) < MIN_LOGIN_KEY_BYTES:
+        raise ValueError(
+            f"HOMEBREW_LOGIN_KEY must be at least {MIN_LOGIN_KEY_BYTES} bytes ({MIN_LOGIN_KEY_BYTES * 2} hex)"
+        )
+    return key

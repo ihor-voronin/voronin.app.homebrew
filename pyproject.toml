@@ -35,7 +35,7 @@ where = ["src"]
 "homebrew.authoring.domain" = ["*.json"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "tests"]
 testpaths = ["tests"]
 addopts = "-ra -p no:cacheprovider -m 'not integration'"
 markers = ["integration: needs Docker (pytest -m integration)"]
@@ -72,6 +72,7 @@ forbidden_modules = [
     "homebrew.publishing.infrastructure",
     "homebrew.publishing.api",
     "homebrew.db",
+    "homebrew.web",
     "fastapi",
     "starlette",
     "psycopg",
@@ -224,6 +225,19 @@ forbidden_modules = [
     "homebrew.library.api",
     "homebrew.cards.infrastructure",
     "homebrew.cards.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "homebrew.web (API helpers shared by the contexts) imports no context"
+type = "forbidden"
+source_modules = ["homebrew.web"]
+forbidden_modules = [
+    "homebrew.identity",
+    "homebrew.authoring",
+    "homebrew.library",
+    "homebrew.cards",
+    "homebrew.publishing",
+    "homebrew.db",
 ]
 
 [[tool.importlinter.contracts]]

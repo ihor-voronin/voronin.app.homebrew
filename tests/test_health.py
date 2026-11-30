@@ -2,17 +2,16 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from identity.identity_fakes import LOGIN_KEY, fake_deps, make_settings
 
-from homebrew.main import Deps, create_app
+from homebrew.main import create_app
 from homebrew.settings import Settings
 
-
-def fake_deps() -> Deps:
-    return Deps()
-
-
-def make_settings() -> Settings:
-    return Settings.from_env({"HOMEBREW_DATABASE_URL": "postgresql://x/y", "HOMEBREW_ID_CLIENT_ID": "cid"})
+REQUIRED = {
+    "HOMEBREW_DATABASE_URL": "postgresql://x/y",
+    "HOMEBREW_ID_CLIENT_ID": "cid",
+    "HOMEBREW_LOGIN_KEY": LOGIN_KEY,
+}
 
 
 def test_healthz_ok():
@@ -30,13 +29,14 @@ def test_settings_from_env_defaults():
     assert settings.id_issuer == "https://id.voronin.app"
     assert settings.secure_cookies is True
     assert settings.spa_dist is None
+    assert settings.login_key == bytes.fromhex(LOGIN_KEY)
+    assert LOGIN_KEY not in repr(settings) and "login_key" not in repr(settings)
 
 
 def test_settings_from_env_overrides():
     settings = Settings.from_env(
         {
-            "HOMEBREW_DATABASE_URL": "postgresql://x/y",
-            "HOMEBREW_ID_CLIENT_ID": "cid",
+            **REQUIRED,
             "HOMEBREW_PUBLIC_URL": "http://localhost:8000",
             "HOMEBREW_ID_ISSUER": "http://id.local",
             "HOMEBREW_DND_JWKS_URL": "http://dnd.local/jwks",
@@ -51,6 +51,13 @@ def test_settings_from_env_overrides():
     assert settings.secure_cookies is False
 
 
-def test_settings_missing_database_url():
+@pytest.mark.parametrize("name", sorted(REQUIRED))
+def test_settings_required(name: str):
     with pytest.raises(KeyError):
-        Settings.from_env({"HOMEBREW_ID_CLIENT_ID": "cid"})
+        Settings.from_env({key: value for key, value in REQUIRED.items() if key != name})
+
+
+@pytest.mark.parametrize("key", ["ab" * 31, "not hex at all", "zz" * 32, ""])
+def test_login_key_is_32_bytes_of_hex(key: str):
+    with pytest.raises(ValueError, match="HOMEBREW_LOGIN_KEY"):
+        Settings.from_env({**REQUIRED, "HOMEBREW_LOGIN_KEY": key})
