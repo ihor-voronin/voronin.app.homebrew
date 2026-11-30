@@ -5,6 +5,9 @@ export const nav = {
   goto(url: string): void {
     window.location.assign(url);
   },
+  reload(): void {
+    window.location.reload();
+  },
 };
 
 /** The server starts sign-in here and brings the browser back to `returnTo` (a path of this site). */

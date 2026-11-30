@@ -1,0 +1,215 @@
+import { useQuery } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+
+import { ApiError, type Draft, type DraftState, type FieldProblem, getDraft } from "../../api/client";
+import { loginUrl, nav } from "../../app/navigation";
+import { useTitle } from "../../app/useTitle";
+import { Button, EmptyState, Notice, Spinner, Tag } from "../../brand";
+import { Card } from "../card/Card";
+import { kindOf } from "../kinds";
+import { dataOf, errorsOf, mechanicsOf } from "./draft";
+import { EditorNotices, STATUS_TEXT } from "./EditorNotices";
+import { FORMS } from "./forms";
+import { clearMirror, readMirror, sameDraft } from "./mirror";
+import { draftToPreview } from "./preview";
+import { PublishDialog } from "./PublishDialog";
+import { useAutosave } from "./useAutosave";
+
+/** The paths a form's fields show a problem under (the rest go into the summary). */
+function shownBy(draft: Draft): (path: string) => boolean {
+  return (path) => {
+    if (path === "name_uk" || path === "name_en" || path === "text_uk") return true;
+    const [root, key] = path.split(".");
+    if (root === "data") return key in dataOf(draft);
+    if (root === "mechanics") return key in mechanicsOf(draft);
+    return false;
+  };
+}
+
+function Editor({ id, state }: { id: string; state: DraftState }) {
+  const navigate = useNavigate();
+  const kind = kindOf(state.category);
+  const Form = FORMS[state.category];
+  const [draft, setDraft] = useState<Draft>(state.draft);
+  const [problems, setProblems] = useState<FieldProblem[]>([]);
+  const [pane, setPane] = useState<"edit" | "preview">("edit");
+  const [publishing, setPublishing] = useState(false);
+  // A copy in this browser that the server does not have (a failed save, a closed tab): offered, never applied silently.
+  const [restorable, setRestorable] = useState(() => {
+    const mirror = readMirror(id);
+    if (mirror && sameDraft(mirror.draft, state.draft)) {
+      clearMirror(id);
+      return null;
+    }
+    return mirror;
+  });
+  const autosave = useAutosave(id, state.draft_rev);
+  const errors = useMemo(() => errorsOf(problems), [problems]);
+  const name = typeof draft.name_uk === "string" ? draft.name_uk.trim() : "";
+  useTitle(name ? `Редактор: ${name}` : "Редактор запису");
+
+  function edit(next: Draft) {
+    setDraft(next);
+    setRestorable(null);
+    autosave.edit(next);
+  }
+  function restore() {
+    if (!restorable) return;
+    setDraft(restorable.draft);
+    autosave.edit(restorable.draft);
+    setRestorable(null);
+  }
+  function discard() {
+    clearMirror(id);
+    setRestorable(null);
+  }
+
+  if (!Form || !kind) {
+    return (
+      <main className="vo-page">
+        <Notice tone="info" title="Редактор цього типу з'явиться скоро">
+          Класи, підкласи й види поки що не редагуються. Закляття, предмети, риси й передісторії вже можна створювати.
+        </Notice>
+        <div className="vo-actions app-after-notice">
+          <Link className="vo-btn vo-btn-secondary" to="/library">
+            До бібліотеки
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  const preview = draftToPreview(state.category, draft);
+  const status = STATUS_TEXT[autosave.status];
+  return (
+    <main className="vo-page app-editor-page">
+      <div className="vo-page-head">
+        <div className="vo-cluster">
+          <Tag tone="accent">{kind.singular}</Tag>
+          <span className="app-save-status" role="status">
+            {status}
+          </span>
+        </div>
+        <h1 className="vo-h1">{name || "Новий запис"}</h1>
+        <div className="vo-actions">
+          <Button variant="primary" type="button" onClick={() => setPublishing(true)}>
+            Опублікувати
+          </Button>
+          {state.latest_version > 0 ? (
+            <Link className="vo-btn vo-btn-secondary" to={`/e/${id}`}>
+              Відкрити картку
+            </Link>
+          ) : null}
+        </div>
+      </div>
+      <EditorNotices
+        status={autosave.status}
+        restorable={restorable !== null}
+        problems={problems}
+        shownPaths={shownBy(draft)}
+        onRestore={restore}
+        onDiscard={discard}
+        onRetry={() => void autosave.flush()}
+        onReload={() => nav.reload()}
+      />
+      <div className="vo-tabs app-editor-tabs" role="tablist" aria-label="Редактор">
+        {(
+          [
+            ["edit", "Редагувати"],
+            ["preview", "Перегляд"],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            className="vo-tab"
+            aria-selected={pane === value}
+            tabIndex={pane === value ? 0 : -1}
+            onClick={() => setPane(value)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="app-editor" data-pane={pane}>
+        <form className="vo-form app-editor-form" onSubmit={(event) => event.preventDefault()} noValidate>
+          <Form draft={draft} onChange={edit} errors={errors} />
+        </form>
+        <aside className="app-editor-preview" aria-label="Перегляд картки">
+          <Card compendium={preview.compendium} mechanics={preview.mechanics} author={null} version={null} />
+        </aside>
+      </div>
+      <PublishDialog
+        open={publishing}
+        id={id}
+        kind={state.category}
+        name={name}
+        initial={{ visibility: state.visibility, showAuthor: state.show_author }}
+        prepare={autosave.flush}
+        onClose={() => setPublishing(false)}
+        onPublished={() => {
+          clearMirror(id);
+          navigate(`/e/${id}`);
+        }}
+        onProblems={setProblems}
+      />
+    </main>
+  );
+}
+
+/** `/e/:id/edit`: the author's draft in a form with the card beside it. */
+export function EditorPage() {
+  const { id = "" } = useParams();
+  const { pathname, search } = useLocation();
+  const draft = useQuery({
+    queryKey: ["draft", id],
+    queryFn: () => getDraft(id),
+    retry: false,
+    staleTime: Infinity,
+    gcTime: 0,
+    refetchOnWindowFocus: false,
+  });
+
+  if (draft.isPending) {
+    return (
+      <main className="vo-page">
+        <Spinner label="Завантажуємо чернетку" />
+      </main>
+    );
+  }
+  if (draft.isError) {
+    const error = draft.error;
+    if (error instanceof ApiError && error.status === 401) {
+      return (
+        <main className="vo-page">
+          <EmptyState
+            title="Увійдіть, щоб редагувати"
+            text="Чернетки бачить лише їхній автор."
+            action={
+              <a className="vo-btn vo-btn-primary" href={loginUrl(pathname + search)}>
+                Увійти
+              </a>
+            }
+          />
+        </main>
+      );
+    }
+    const title = error instanceof ApiError ? error.title : "Не вдалося завантажити чернетку";
+    const detail = error instanceof ApiError && error.detail ? error.detail : "Спробуйте оновити сторінку за хвилину.";
+    return (
+      <main className="vo-page">
+        <Notice tone="error" title={title}>
+          {detail}
+        </Notice>
+        <div className="vo-actions app-after-notice">
+          <Link className="vo-btn vo-btn-secondary" to="/library">
+            До бібліотеки
+          </Link>
+        </div>
+      </main>
+    );
+  }
+  return <Editor key={id} id={id} state={draft.data} />;
+}

@@ -1,0 +1,97 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useState } from "react";
+import { describe, expect, it } from "vitest";
+
+import type { Category, Draft } from "../../../api/client";
+import { emptyDraft } from "../draft";
+import { draftToPreview } from "../preview";
+import { SKILLS } from "../skills";
+import { FORMS } from ".";
+
+/** A form with its own state, the way the editor drives it. */
+function Harness({ category, onDraft }: { category: Category; onDraft: (draft: Draft) => void }) {
+  const [draft, setDraft] = useState<Draft>(emptyDraft(category));
+  const Form = FORMS[category]!;
+  return (
+    <Form
+      draft={draft}
+      errors={{}}
+      onChange={(next) => {
+        setDraft(next);
+        onDraft(next);
+      }}
+    />
+  );
+}
+
+describe("skills", () => {
+  it("are dnd-sheet's 18 keys, each with a label", () => {
+    expect(SKILLS).toHaveLength(18);
+    expect(new Set(SKILLS.map((s) => s.key)).size).toBe(18);
+    expect(SKILLS.map((s) => s.key)).toContain("sleight_of_hand");
+    expect(SKILLS.map((s) => s.key)).toContain("animal_handling");
+  });
+});
+
+describe("forms", () => {
+  it.each(["spell", "item", "feat", "optionalfeature", "background"] as const)("%s has a form", (category) => {
+    expect(FORMS[category]).toBeDefined();
+  });
+
+  it("class, subclass and species wait for the next task", () => {
+    expect(FORMS.class).toBeUndefined();
+    expect(FORMS.subclass).toBeUndefined();
+    expect(FORMS.species).toBeUndefined();
+  });
+
+  it("the spell form edits data in the contract's types", async () => {
+    let last: Draft = emptyDraft("spell");
+    render(<Harness category="spell" onDraft={(d) => (last = d)} />);
+
+    await userEvent.selectOptions(screen.getByLabelText("Школа"), "evocation");
+    await userEvent.type(screen.getByLabelText("Час накладання"), "1 дія");
+    await userEvent.click(screen.getByRole("checkbox", { name: "Ритуал" }));
+    await userEvent.click(screen.getByRole("button", { name: "Маг" }));
+
+    expect(last.data).toMatchObject({
+      level: 1,
+      school: "evocation",
+      casting_time: "1 дія",
+      ritual: true,
+      concentration: false,
+      classes: ["wizard"],
+      range: null,
+    });
+  });
+
+  it("the background form keeps data.feature and mechanics.feature the same and lists skills as the sheet's keys", async () => {
+    let last: Draft = emptyDraft("background");
+    render(<Harness category="background" onDraft={(d) => (last = d)} />);
+
+    await userEvent.type(screen.getByLabelText("Особливість"), "Тиха переправа");
+    await userEvent.click(screen.getByRole("button", { name: "Непомітність" }));
+    await userEvent.click(screen.getByRole("button", { name: "Проникливість" }));
+    await userEvent.click(screen.getByRole("button", { name: "Додати предмет" }));
+    await userEvent.type(screen.getByLabelText("Предмет 1"), "pouch");
+
+    expect((last.data as Record<string, unknown>).feature).toBe("Тиха переправа");
+    expect(last.mechanics).toMatchObject({
+      feature: "Тиха переправа",
+      skill_proficiencies: ["insight", "stealth"],
+      languages: [],
+      starting_equipment: [{ _: [{ item: "pouch", quantity: 1 }] }],
+    });
+  });
+});
+
+describe("draftToPreview", () => {
+  it("takes the name, the data and the text; mechanics only where the category has them", () => {
+    const draft = { ...emptyDraft("background", "Перевізник"), text_uk: "Текст." };
+
+    const background = draftToPreview("background", draft);
+    expect(background.compendium).toMatchObject({ category: "background", name_uk: "Перевізник", text_uk: "Текст." });
+    expect(background.mechanics).not.toBeNull();
+    expect(draftToPreview("spell", emptyDraft("spell")).mechanics).toBeNull();
+  });
+});

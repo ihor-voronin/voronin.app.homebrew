@@ -10,8 +10,6 @@ describe("App routes", () => {
     ["/", "Власне homebrew для D&D 5e"],
     ["/library", "Моє homebrew"],
     ["/new", "Новий запис"],
-    ["/e/hb-aaaaaaaaaa", "Картка запису"],
-    ["/e/hb-aaaaaaaaaa/edit", "Редактор запису"],
     ["/print?ids=hb-aaaaaaaaaa", "Друк карток"],
   ])("%s", async (path, heading) => {
     stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });

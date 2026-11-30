@@ -1,0 +1,62 @@
+/* The card: a surface with a brass frame and brass corner marks, the title in the display face (Alegreya), the facts
+   as lines, the text. The same rules serve the screen, the editor's preview and the print sheet. */
+
+.hb-card {
+  --hb-corner: 18px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.hb-card-corner {
+  position: absolute;
+  width: var(--hb-corner);
+  height: var(--hb-corner);
+  border: 0 solid var(--accent);
+  pointer-events: none;
+}
+.hb-card-corner-tl { top: 5px; left: 5px; border-top-width: 3px; border-left-width: 3px; }
+.hb-card-corner-tr { top: 5px; right: 5px; border-top-width: 3px; border-right-width: 3px; }
+.hb-card-corner-bl { bottom: 5px; left: 5px; border-bottom-width: 3px; border-left-width: 3px; }
+.hb-card-corner-br { bottom: 5px; right: 5px; border-bottom-width: 3px; border-right-width: 3px; }
+
+.hb-card-head { display: grid; gap: var(--space-1); }
+.hb-card-kind { margin: 0; color: var(--accent-text); font-size: 13px; line-height: 18px; letter-spacing: 0.04em; text-transform: uppercase; }
+.hb-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: var(--display-tracking);
+  overflow-wrap: anywhere;
+}
+.hb-card-title-empty { color: var(--ink-muted); }
+.hb-card-sub { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 20px; font-style: italic; }
+
+.hb-card-facts { display: grid; gap: 0; margin: 0; padding: var(--space-2) 0; border-block: 1px solid var(--line); }
+.hb-card-fact { display: flex; gap: var(--space-3); padding: 3px 0; font-size: 14px; line-height: 20px; }
+.hb-card-fact dt { flex: 0 0 9.5em; margin: 0; color: var(--ink-muted); }
+.hb-card-fact dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.hb-card-text { display: grid; gap: var(--space-3); font-size: 15px; line-height: 22px; white-space: pre-line; }
+.hb-card-text p { margin: 0; overflow-wrap: anywhere; }
+.hb-card-h3 {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.hb-card-foot { color: var(--ink-muted); font-size: 12px; line-height: 16px; padding-top: var(--space-2); border-top: 1px solid var(--line); }
