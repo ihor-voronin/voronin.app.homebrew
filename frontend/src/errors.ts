@@ -15,6 +15,8 @@
 
 import * as Sentry from "@sentry/react";
 
+import { entryRoute } from "./analytics";
+
 interface InjectedConfig {
   dsn: string;
   release?: string | null;
@@ -24,13 +26,11 @@ interface InjectedConfig {
 type Crumb = Sentry.Breadcrumb;
 type SentryEvent = Sentry.ErrorEvent;
 
-const ENTRY_PATH = /^\/e\/[^/]+(\/edit)?\/?$/;
-
-/** An entry path with its id as `[id]`; any other path as it is (Sentry reports `[id]`, page views `:id`). */
+/** An entry path with its id as `[id]`; any other path as it is (page views report `:id`, Sentry `[id]`). */
 function template(pathname: string): string {
-  const found = ENTRY_PATH.exec(pathname);
-  if (!found) return pathname;
-  return found[1] ? "/e/[id]/edit" : "/e/[id]";
+  const entry = entryRoute(pathname);
+  if (!entry) return pathname;
+  return entry.kind === "edit" ? "/e/[id]/edit" : "/e/[id]";
 }
 
 const KNOWN = new Set(["/", "/library", "/new", "/e/[id]", "/e/[id]/edit"]);

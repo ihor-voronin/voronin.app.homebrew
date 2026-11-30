@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { initAnalytics, pageView, screenOf, track } from "./analytics";
+import { entryRoute, initAnalytics, pageView, screenOf, track } from "./analytics";
 import { grantConsent as consent, queue } from "./test/gtag";
 
 const events = () => queue().filter((command) => command[0] === "event");
@@ -85,12 +85,12 @@ describe("page views after the visitor agrees", () => {
     pageView("/nope");
 
     expect(views()).toEqual([
-      ["event", "page_view", { page_location: `${origin()}/`, page_title: "homebrew" }],
-      ["event", "page_view", { page_location: `${origin()}/library`, page_title: "Бібліотека" }],
-      ["event", "page_view", { page_location: `${origin()}/new`, page_title: "Новий запис" }],
-      ["event", "page_view", { page_location: `${origin()}/e/:id`, page_title: "Картка" }],
-      ["event", "page_view", { page_location: `${origin()}/e/:id/edit`, page_title: "Редактор" }],
-      ["event", "page_view", { page_location: `${origin()}/:other`, page_title: "homebrew" }],
+      ["event", "page_view", { page_location: `${origin()}/`, page_title: "homebrew", page_referrer: "" }],
+      ["event", "page_view", { page_location: `${origin()}/library`, page_title: "Бібліотека", page_referrer: `${origin()}/` }],
+      ["event", "page_view", { page_location: `${origin()}/new`, page_title: "Новий запис", page_referrer: `${origin()}/library` }],
+      ["event", "page_view", { page_location: `${origin()}/e/:id`, page_title: "Картка", page_referrer: `${origin()}/new` }],
+      ["event", "page_view", { page_location: `${origin()}/e/:id/edit`, page_title: "Редактор", page_referrer: `${origin()}/e/:id` }],
+      ["event", "page_view", { page_location: `${origin()}/:other`, page_title: "homebrew", page_referrer: `${origin()}/e/:id/edit` }],
     ]);
   });
 
@@ -127,11 +127,11 @@ describe("page views after the visitor agrees", () => {
     expect(text).not.toContain("?");
   });
 
-  it("sets no page defaults and sends no page_path or page_referrer", () => {
+  it("sets no page defaults and sends no page_path", () => {
     agreed();
     pageView("/library");
     expect(queue().some((command) => command[0] === "set")).toBe(false);
-    expect(JSON.stringify(views())).not.toMatch(/page_path|page_referrer/);
+    expect(JSON.stringify(views())).not.toMatch(/page_path/);
   });
 
   it("the grant itself sends no automatic page view (manual mode)", () => {
@@ -165,7 +165,7 @@ describe("the visitor agrees while on a route (vo:consent)", () => {
 
     choose("granted");
 
-    expect(views()).toEqual([["event", "page_view", { page_location: `${origin()}/e/:id`, page_title: "Картка" }]]);
+    expect(views()).toEqual([["event", "page_view", { page_location: `${origin()}/e/:id`, page_title: "Картка", page_referrer: `${origin()}/` }]]);
   });
 
   it("then sends one per route change", () => {
@@ -206,6 +206,46 @@ describe("the visitor agrees while on a route (vo:consent)", () => {
   });
 });
 
+describe("entryRoute()", () => {
+  it("names the kind and the id of a card or editor route, nothing else", () => {
+    expect(entryRoute("/e/hb-abcdefghij")).toEqual({ kind: "card", id: "hb-abcdefghij" });
+    expect(entryRoute("/e/hb-abcdefghij/edit?x=1")).toEqual({ kind: "edit", id: "hb-abcdefghij" });
+    expect(entryRoute("/library")).toBeNull();
+    expect(entryRoute("/e/hb-abcdefghij/edit/x")).toBeNull();
+  });
+});
+
+describe("the page an event carries (consent.js's config holds the real path at load)", () => {
+  it("an event after loading on a card sends the template and the generic title, never the id or the name", () => {
+    window.history.replaceState(null, "", "/e/hb-abcdefghij");
+    document.title = "Мій Вогняний Спис — homebrew закляття для D&D 5e";
+    const choose = consent(null);
+    initAnalytics();
+    pageView("/e/hb-abcdefghij");
+    choose("granted");
+
+    track("entry_publish", { kind: "spell" });
+    track("library_add");
+
+    const found = events().filter((command) => command[1] !== "page_view");
+    expect(found).toEqual([
+      ["event", "entry_publish", { kind: "spell", page_location: `${origin()}/e/:id`, page_title: "Картка", page_referrer: "" }],
+      ["event", "library_add", { page_location: `${origin()}/e/:id`, page_title: "Картка", page_referrer: "" }],
+    ]);
+    expect(JSON.stringify(queue())).not.toMatch(/hb-[a-z2-7]{10}|Спис/);
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("names the previous route as the templated referrer, in page views and events", () => {
+    agreed();
+    pageView("/e/hb-abcdefghij");
+    pageView("/library");
+    track("library_add");
+    expect(views().at(-1)![2]).toMatchObject({ page_referrer: `${origin()}/e/:id` });
+    expect(events().at(-1)![2]).toMatchObject({ page_referrer: `${origin()}/e/:id`, page_location: `${origin()}/library` });
+  });
+});
+
 describe("events", () => {
   it("are sent in snake_case with their properties, after consent only", () => {
     const choose = consent(null);
@@ -218,10 +258,11 @@ describe("events", () => {
     track("entry_publish", { kind: "item" });
     track("library_add");
 
+    const page = { page_location: `${origin()}/`, page_title: "homebrew", page_referrer: "" };
     expect(custom()).toEqual([
-      ["event", "entry_create", { kind: "spell" }],
-      ["event", "entry_publish", { kind: "item" }],
-      ["event", "library_add", undefined],
+      ["event", "entry_create", { kind: "spell", ...page }],
+      ["event", "entry_publish", { kind: "item", ...page }],
+      ["event", "library_add", page],
     ]);
   });
 });

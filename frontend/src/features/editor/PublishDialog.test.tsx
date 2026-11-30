@@ -57,7 +57,7 @@ describe("PublishDialog", () => {
     await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
 
     await waitFor(() => expect(onPublished).toHaveBeenCalled());
-    expect(gtagEvents()).toEqual([["entry_publish", { kind: "spell" }]]);
+    expect(gtagEvents()).toEqual([["entry_publish", expect.objectContaining({ kind: "spell" })]]);
   });
 
   it("hands the 422 problems to the editor and does not track", async () => {

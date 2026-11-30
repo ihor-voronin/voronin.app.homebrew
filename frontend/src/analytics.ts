@@ -43,14 +43,21 @@ const SCREENS: Record<string, Screen> = {
 };
 const CARD: Screen = { template: "/e/:id", title: "Картка" };
 const EDITOR: Screen = { template: "/e/:id/edit", title: "Редактор" };
-const ENTRY_PATH = /^\/e\/[^/]+(\/edit)?\/?$/;
+const ENTRY_PATH = /^\/e\/([^/]+)(\/edit)?\/?$/;
+
+/** A card (`/e/:id`) or editor (`/e/:id/edit`) route, with its real id; null for any other path. The one place the
+ * shape of an entry route is known (page views report `:id`, Sentry `[id]`). */
+export function entryRoute(pathname: string): { kind: "card" | "edit"; id: string } | null {
+  const found = ENTRY_PATH.exec(pathname.split(/[?#]/)[0]);
+  return found ? { kind: found[2] ? "edit" : "card", id: found[1] } : null;
+}
 
 /** What a route is reported as: its template and generic title. Query and hash are dropped, a real id never survives,
  * and a path that is not one of the app's screens is `/:other`. */
 export function screenOf(pathname: string): Screen {
   const path = pathname.split(/[?#]/)[0];
-  const entry = ENTRY_PATH.exec(path);
-  if (entry) return entry[1] ? EDITOR : CARD;
+  const entry = entryRoute(path);
+  if (entry) return entry.kind === "edit" ? EDITOR : CARD;
   const bare = path.length > 1 ? path.replace(/\/$/, "") : path;
   return Object.hasOwn(SCREENS, bare) ? SCREENS[bare] : GENERIC;
 }
@@ -64,16 +71,31 @@ function granted(): boolean {
   return window.VoConsent?.get() === "granted";
 }
 
-/** The route the visitor is on, and the one already reported (StrictMode runs effects twice; a grant for a route that
- * was already reported must not repeat it). */
+/** The route the visitor is on, the templated address of the one before it, and the route already reported
+ * (StrictMode runs effects twice; a grant for a route that was already reported must not repeat it). */
 let current: string = window.location.pathname;
+let before = "";
 let sent: string | null = null;
+
+function locationOf(pathname: string): string {
+  return `${window.location.origin}${screenOf(pathname).template}`;
+}
+
+/** What every call to gtag carries about the page. consent.js's `config` sets `page_location` to the REAL path at
+ * load, and gtag.js adds the document title (a card's title is its name) and `document.referrer`: each is overridden
+ * here with the template, the generic title and the previous route's template, so no real id or name can leave. */
+function pageParams(pathname: string): Record<string, string> {
+  return {
+    page_location: locationOf(pathname),
+    page_title: screenOf(pathname).title,
+    page_referrer: before,
+  };
+}
 
 function send(pathname: string): void {
   sent = pathname;
-  const { template, title } = screenOf(pathname);
   try {
-    gtag("event", "page_view", { page_location: `${window.location.origin}${template}`, page_title: title });
+    gtag("event", "page_view", pageParams(pathname));
   } catch {
     // Analytics must never break the page.
   }
@@ -91,6 +113,7 @@ function onConsent(): void {
  * router's (`pageView` on the first render), or the grant's if the visitor has not agreed yet. */
 export function initAnalytics(): void {
   current = window.location.pathname;
+  before = "";
   sent = null;
   document.removeEventListener("vo:consent", onConsent);
   document.addEventListener("vo:consent", onConsent);
@@ -98,6 +121,7 @@ export function initAnalytics(): void {
 
 /** The visitor is on `pathname` (the first render and every client-side move): one page view, if they agreed. */
 export function pageView(pathname: string): void {
+  if (pathname !== current) before = locationOf(current);
   current = pathname;
   if (!granted() || pathname === sent) return;
   send(pathname);
@@ -111,7 +135,7 @@ export function consentAvailable(): boolean {
 export function track(event: AnalyticsEvent, props?: EventProps): void {
   if (!granted()) return;
   try {
-    gtag("event", event, props);
+    gtag("event", event, { ...props, ...pageParams(current) });
   } catch {
     // Analytics must never break the page.
   }
