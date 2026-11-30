@@ -357,6 +357,78 @@ def test_a_number_repeated_less_often_is_reported():
     assert problems(batch(en), batch(uk)) == ["deepm_abhorrent-apparition: draft.text_uk: загублено число 10"]
 
 
+@pytest.mark.parametrize(
+    ("english", "ukrainian"),
+    [
+        ("V, S, M (silver powder worth at least 100gp)", "В, С, М (срібний порошок вартістю щонайменше 100 зм)"),
+        ("V, M (a lead-based ink worth at least 10gp)", "В, М (свинцеве чорнило вартістю щонайменше 10 зм)"),
+        ("V, S, M (a ruby worth 1,500gp and 5sp)", "В, С, М (рубін вартістю 1 500 зм і 5 ср)"),
+    ],
+)
+def test_numbers_glued_to_units_in_english_count(english, ukrainian):
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["data"]["components"] = english
+    uk["draft"]["data"]["components"] = ukrainian
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_feet_glued_to_the_number_count_too():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["data"]["range"] = "60 ft"
+    uk["draft"]["data"]["range"] = "60 футів"
+    en["draft"]["text_uk"] = TEXT + " Its speed is 5ft. and it can't fly."
+    uk["draft"]["text_uk"] = TEXT_UK + " Його швидкість 5 футів, і літати воно не може."
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_a_number_glued_to_a_unit_is_still_compared():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["data"]["components"] = "M (a gourd worth 100gp)"
+    uk["draft"]["data"]["components"] = "М (гарбуз вартістю 200 зм)"
+    assert problems(batch(en), batch(uk)) == [
+        "deepm_abhorrent-apparition: draft.data.components: загублено число 100",
+        "deepm_abhorrent-apparition: draft.data.components: зайве число 200",
+    ]
+
+
+def table(header: str, rows: int = 2) -> str:
+    return f"\n\n| {header} | Effect |\n|---|---|\n" + "\n".join(f"| {n} | — |" for n in range(1, rows + 1))
+
+
+@pytest.mark.parametrize(
+    ("english", "ukrainian"),
+    [("D6", "К6"), ("D20", "к20"), ("D4", "d4"), ("d10", "К10"), ("D%", "К%")],
+)
+def test_capital_table_dice_count_as_dice_and_match_ukrainian_k_dice(english, ukrainian):
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + table(english, 6)
+    uk["draft"]["text_uk"] = TEXT_UK + table(ukrainian, 6).replace("Effect", "Ефект")
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_a_changed_table_die_is_reported():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + table("D6")
+    uk["draft"]["text_uk"] = TEXT_UK + table("К8").replace("Effect", "Ефект")
+    assert problems(batch(en), batch(uk)) == [
+        "deepm_abhorrent-apparition: draft.text_uk: загублено кістку d6",
+        "deepm_abhorrent-apparition: draft.text_uk: зайва кістка d8",
+    ]
+
+
+def test_a_ukrainian_k_die_outside_a_table_is_still_lost():
+    found = one_uk(text(TEXT_UK.replace("6d8", "к8")))
+    assert "deepm_abhorrent-apparition: draft.text_uk: загублено кістку 6d8" in found
+
+
+@pytest.mark.parametrize(("english", "ukrainian"), [("takes a5d8 damage", "отримує 5d8 урону"), ("take1d10", "1d10")])
+def test_a_die_glued_to_a_word_in_the_english_counts(english, ukrainian):
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + f" It {english} more."
+    uk["draft"]["text_uk"] = TEXT_UK + f" Вона {ukrainian} ще."
+    assert problems(batch(en), batch(uk)) == []
+
+
 def test_markdown_links_keep_their_target():
     en, uk = spell_en(), spell_uk()
     en["draft"]["text_uk"] = TEXT + " As [dispel magic](https://api.open5e.com/spells/dispel-magic)."
@@ -641,6 +713,27 @@ def test_the_length_rule_is_per_paragraph():
     assert found[0].startswith("deepm_abhorrent-apparition: draft.text_uk: абзац 2: довжина ")
 
 
+MORE = " The details are here and there, in another book."
+
+
+@pytest.mark.parametrize("abbreviation", ["див.", "Див.", "напр.", "т. д.", "т.д.", "т. ін.", "с.", "хв.", "год."])
+def test_common_ukrainian_abbreviations_never_end_a_sentence(abbreviation):
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + MORE
+    uk["draft"]["text_uk"] = TEXT_UK + f" Подробиці {abbreviation} Тут і {abbreviation} Там, в іншій книжці."
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_a_word_that_only_looks_like_an_abbreviation_still_ends_a_sentence():
+    en, uk = spell_en(), spell_uk()
+    en["draft"]["text_uk"] = TEXT + MORE
+    uk["draft"]["text_uk"] = TEXT_UK + " Подробиці ліс. Тут і дім. Там, в іншій книжці."
+    assert problems(batch(en), batch(uk)) == [
+        "deepm_abhorrent-apparition: draft.text_uk: речень більше, ніж в англійському: 3 → 5 "
+        "(пропущено чи додано речення?)"
+    ]
+
+
 def test_short_fields_have_no_length_rule():
     assert one_uk(lambda r: r["draft"]["data"].update(duration="Миттєва дія закляття, що триває одну мить")) == []
 
@@ -707,7 +800,7 @@ def test_source_names_the_commit_and_every_pinned_file():
         for path in TRANSLATION.rglob("*")
         if path.is_file() and path.parent != TRANSLATION / "licenses"
     )
-    ours = {"SOURCE", "avoid-homebrew.yml", "names-override.yml", "BRIEF.md"}
+    ours = {"SOURCE", "avoid-homebrew.yml", "names-override.yml", "BRIEF.md", "terms-homebrew.yml"}
     assert sorted(files) == [path for path in pinned if path not in ours]
     assert {"translation-rules.md", "glossary.uk.yml", "names/spells.json"} <= set(files)
 
