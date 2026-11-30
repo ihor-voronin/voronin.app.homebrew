@@ -77,7 +77,7 @@ copy in `deploy/secrets/local/` (ignored, never committed). On a new machine: `g
 ## Deploy
 
 Production runs on the shared VPS of [vps-infra](https://github.com/ihor-voronin/vps-infra): one container
-`homebrew-app` (`deploy/compose.yml`, `mem_limit: 192m`, logs rotated 3 × 10 MB) on the networks `edge` (the
+`homebrew-app` (`deploy/compose.yml`, `mem_limit: 128m`, logs rotated 3 × 10 MB) on the networks `edge` (the
 shared Caddy, `deploy/site.caddy`) and `pg` (the shared PostgreSQL). A green CI on main runs
 `.github/workflows/deploy.yml`, which calls vps-infra's `deploy-app.yml@v1`: it builds the `runtime` image
 (`Dockerfile`: the SPA, the Python environment from `uv.lock`, dnd-sheet's `contract/`; uid 10001; `HEALTHCHECK` on
@@ -91,9 +91,9 @@ after consent, the brand status pages' one inline script by its sha256: `python 
 when a status page's script changes and the CSP did not), request bodies up to 512 KB, a year of cache for the
 hashed `/assets/*`, and vps-infra's 502/503/504 and «оновлюється» pages through `import status homebrew`.
 
-**Memory** (measured 2026-11-30 on the runtime image with 192 MB, Sentry SDK loaded, `docker stats --no-stream`):
-62 MiB right after start, 66–68 MiB once warm, at most 76 MiB in samples while publishing ~50 entries with their
-PNG cards (cgroup `memory.peak`, page cache included: 87 MiB).
+**Memory**: the budget is 128 MB (`mem_limit: 128m`, set by vps-infra). Measured 2026-11-30 on the runtime image
+(Sentry SDK loaded, `docker stats --no-stream`): 62 MiB right after start, 66–68 MiB once warm, at most 76 MiB in
+samples while publishing ~50 entries with their PNG cards (cgroup `memory.peak`, page cache included: 87 MiB).
 
 ### First deploy (owner runbook)
 
@@ -103,8 +103,8 @@ PNG cards (cgroup `memory.peak`, page cache included: 87 MiB).
 2. **vps-infra.** `projects/homebrew.toml` (slug `homebrew`, domain `homebrew.voronin.app`, `database = true`,
    the deploy key's public half), then
    `python scripts/new_project_secrets.py homebrew --app-repo ../voronin.app.homebrew --url-env HOMEBREW_DATABASE_URL`
-   (writes `deploy/secrets/database.env` and `migrate.env` here: commit them). vps-infra confirms the 192 MB
-   memory budget (measured: idle ~62–68 MiB, peak ~76 MiB). Merge, `terraform apply` (DNS `homebrew`), then the
+   (writes `deploy/secrets/database.env` and `migrate.env` here: commit them). vps-infra set the memory
+   budget to 128 MB (measured: idle ~62–68 MiB, peak ~76 MiB, cgroup peak 87 MiB). Merge, `terraform apply` (DNS `homebrew`), then the
    platform deploy (database, roles, the edge status pages).
 3. **Deploy.** Set the repository variable `DEPLOY_ENABLED` to `true` (Settings → Secrets and variables → Actions →
    Variables); until then deploy.yml does nothing. Then press Deploy or push to main.

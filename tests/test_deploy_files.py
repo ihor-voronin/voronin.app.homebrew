@@ -66,7 +66,7 @@ def test_compose_app_service():
     assert "image: ${DEPLOY_IMAGE:-homebrew:local}" in compose
     assert "container_name: homebrew-app" in compose
     assert "env_file: [.env, database.env]" in compose
-    assert "mem_limit: 192m" in compose
+    assert "mem_limit: 128m" in compose
     assert "driver: json-file" in compose
     assert 'options: { max-size: "10m", max-file: "3" }' in compose
     assert "networks: [edge, pg]" in compose

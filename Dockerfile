@@ -51,7 +51,7 @@ RUN uv sync --frozen --no-dev --no-editable
 # ---------------------------------------------------------------------------
 FROM python:3.12-slim AS runtime
 
-# MALLOC_ARENA_MAX: fewer glibc malloc arenas for the threadpool, less fragmentation in a 192 MB container.
+# MALLOC_ARENA_MAX: fewer glibc malloc arenas for the threadpool, less fragmentation in a 128 MB container.
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PATH=/opt/venv/bin:$PATH \

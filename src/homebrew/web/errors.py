@@ -1,7 +1,7 @@
 """Error reporting to Sentry (EU), with privacy scrubbing.
 
 Server side: `init_error_reporting` starts the Sentry SDK only when `HOMEBREW_SENTRY_DSN` is set (the SDK is not even
-imported otherwise: it costs memory in a 192 MB container). `report_unhandled` is what the 500 handler calls
+imported otherwise: it costs memory in a 128 MB container). `report_unhandled` is what the 500 handler calls
 (`homebrew.web.problem`). Which exceptions are expected failures (answered as 4xx problems, never reported) is a
 single list, `EXPECTED_ERRORS` in `homebrew.main`, handed to `init_error_reporting`: the web layer imports no context.
 
