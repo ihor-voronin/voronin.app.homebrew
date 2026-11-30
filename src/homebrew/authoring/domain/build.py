@@ -7,6 +7,8 @@ import json
 import re
 from importlib import resources
 
+from homebrew.authoring.domain.completeness import completeness_problems
+from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.draft import Draft, Feature
 
 CATEGORIES = ("class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item")
@@ -21,6 +23,25 @@ ENTRY_ID_PATTERN = r"hb-[a-z2-7]{10}"
 ENTRY_ID = re.compile(ENTRY_ID_PATTERN)
 #: The constant fields of every mechanics record we build.
 MECHANICS_CONSTANTS = {"source_id": SOURCE_ID, "edition": "classic", "srd": False, "basic_rules": False}
+
+
+def build_records(
+    entry_id: str, category: str, draft: Draft, contract: FormatContract
+) -> tuple[dict, dict | None] | list[Problem]:
+    """Both records of the draft, exactly as publishing makes them (the compendium's `data` in the contract's key
+    order), or everything that stops them: the builder's error, what is incomplete, and what the contract refuses
+    (a path already named as incomplete is not repeated). Its code is part of the build key, with this module."""
+    try:
+        compendium = build_compendium(entry_id, category, draft)
+        mechanics = build_mechanics(entry_id, category, draft)
+    except ValueError as error:
+        return [Problem("draft", str(error))]
+    compendium["data"] = normalize_data(compendium["data"], contract.data_keys(category))
+    problems = completeness_problems(category, draft)
+    named = {problem.path for problem in problems}  # the contract would only say the same again
+    refused = contract.problems(category, compendium, mechanics)
+    problems += [problem for problem in refused if problem.path not in named]
+    return problems if problems else (compendium, mechanics)
 
 
 def build_compendium(entry_id: str, category: str, draft: Draft) -> dict:

@@ -7,8 +7,7 @@ from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, time
 
 from homebrew.authoring.application.build_key import build_key
-from homebrew.authoring.domain.build import CATEGORIES, ENTRY_ID, build_compendium, build_mechanics, normalize_data
-from homebrew.authoring.domain.completeness import completeness_problems
+from homebrew.authoring.domain.build import CATEGORIES, ENTRY_ID, build_records
 from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import (
@@ -254,21 +253,8 @@ class AuthoringService:
         return entry
 
     def _build(self, entry: HomebrewEntry) -> tuple[dict, dict | None] | list[Problem]:
-        """Both records of the draft, or what stops them."""
-        try:
-            compendium = build_compendium(entry.id, entry.category, entry.draft)
-            mechanics = build_mechanics(entry.id, entry.category, entry.draft)
-        except ValueError as error:
-            return [Problem("draft", str(error))]
-        compendium["data"] = normalize_data(compendium["data"], self._contract.data_keys(entry.category))
-        problems = completeness_problems(entry.category, entry.draft)
-        named = {problem.path for problem in problems}  # the contract would only say the same again
-        problems += [
-            problem
-            for problem in self._contract.problems(entry.category, compendium, mechanics)
-            if problem.path not in named
-        ]
-        return problems if problems else (compendium, mechanics)
+        """Both records of the draft, or what stops them (`build_records`, covered by the build key)."""
+        return build_records(entry.id, entry.category, entry.draft, self._contract)
 
     def _draft_hash(self, entry: HomebrewEntry) -> DraftHash | None:
         """What `publish` would hash now (`content_hash` of both built records), or `NO_BUILD` when the draft does not

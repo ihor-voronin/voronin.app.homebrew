@@ -6,17 +6,19 @@ import json
 import logging
 from dataclasses import replace
 from datetime import timedelta
+from importlib import resources
 from pathlib import Path
 
 import pytest
 from authoring.fakes import Counting, FixedClock, InMemoryEntryStore, RecordingBus, at
 
 from homebrew.authoring.application import service as authoring_service
-from homebrew.authoring.application.build_key import build_key
+from homebrew.authoring.application.build_key import BUILDER_FILES, build_key, key_of
 from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.build import build_compendium, build_mechanics, normalize_data
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import NO_BUILD, DraftHash, EntryVersion, HomebrewEntry, Visibility, content_hash
+from homebrew.authoring.infrastructure import json_contract
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -262,7 +264,7 @@ def test_a_builder_failure_never_blocks_saving(w: World, monkeypatch, caplog) ->
     def broken(*args, **kwargs):
         raise KeyError("a builder bug")
 
-    monkeypatch.setattr(authoring_service, "build_compendium", broken)
+    monkeypatch.setattr(authoring_service, "build_records", broken)
     with caplog.at_level(logging.ERROR, logger="homebrew.authoring"):
         entry = w.service.create(ALICE, "spell", spell())
 
@@ -284,6 +286,28 @@ def test_the_build_key_follows_the_contract_and_ignores_line_endings(contract) -
     # The same content however the files are formatted: canonical JSON.
     assert JsonFormatContract(schema, format_spec, json.loads(json.dumps(other, indent=4))).fingerprint == (
         changed.fingerprint
+    )
+
+
+def test_the_build_key_reads_crlf_files_as_lf(contract) -> None:
+    """A checkout with CRLF line endings (Windows) and the image (LF) get the same key."""
+    domain = resources.files("homebrew.authoring.domain")
+    lf = [(name, domain.joinpath(name).read_bytes().replace(b"\r\n", b"\n")) for name in BUILDER_FILES]
+    crlf = [(name, content.replace(b"\n", b"\r\n")) for name, content in lf]
+    assert any(b"\r\n" in content for _, content in crlf)
+
+    assert key_of(contract.fingerprint, crlf) == key_of(contract.fingerprint, lf) == build_key(contract)
+    assert key_of(contract.fingerprint, [*lf[:-1], (lf[-1][0], lf[-1][1] + b"# edited\n")]) != build_key(contract)
+
+    source = Path(json_contract.__file__).read_bytes().replace(b"\r\n", b"\n")
+    specs = tuple(
+        json.loads((repo_contract_dir() / name).read_text(encoding="utf-8"))
+        for name in (json_contract.SCHEMA_FILE, json_contract.FORMAT_FILE, json_contract.MECHANICS_FILE)
+    )
+    assert (
+        json_contract.fingerprint(specs, source.replace(b"\n", b"\r\n"))
+        == json_contract.fingerprint(specs, source)
+        == contract.fingerprint
     )
 
 
