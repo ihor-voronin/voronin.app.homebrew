@@ -58,6 +58,19 @@ export interface DraftState {
   visibility: Visibility;
   show_author: boolean;
 }
+/** Where an open material comes from (`source` of the material itself, `based_on` of a copy of one). */
+export interface SourceInfo {
+  /** Anchors the book on `/licenses`. */
+  document_key: string;
+  document_title: string;
+  publisher: string;
+  authors: string;
+  /** Open5e's game system: `5e-2014`, `5e-2024`, `a5e`. */
+  game_system: string;
+  /** `CC-BY-4.0`, `OGL-1.0a` or `ORC`. */
+  license: string;
+  url: string;
+}
 export interface EntryInfo {
   id: string;
   category: Category;
@@ -66,6 +79,8 @@ export interface EntryInfo {
   latest_version: number;
   versions: number[];
   show_author?: boolean;
+  source?: SourceInfo | null;
+  based_on?: SourceInfo | null;
 }
 export interface Version {
   compendium: Record<string, unknown>;
@@ -202,6 +217,11 @@ export function setSharing(
 
 export function getEntry(id: string): Promise<EntryInfo> {
   return request("GET", `/entries/${enc(id)}`);
+}
+
+/** Makes the reader's own private copy of an entry (an open material); returns the copy's id. */
+export function forkEntry(id: string): Promise<{ id: string; draft_rev: number }> {
+  return request("POST", `/entries/${enc(id)}/fork`, undefined, { saving: true });
 }
 
 export function getVersion(id: string, n: number): Promise<Version> {

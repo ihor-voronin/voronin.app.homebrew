@@ -1,5 +1,6 @@
 import "./card.css";
 
+import { blocks } from "./blocks";
 import { facts, subtitle } from "./facts";
 
 export interface CardProps {
@@ -14,18 +15,6 @@ export interface CardProps {
 }
 
 const str = (value: unknown): string => (typeof value === "string" ? value : "");
-
-/** The author's text as blocks: a blank line separates paragraphs, `#`-lines are headings (features of a class). */
-function blocks(source: string): { heading: boolean; text: string }[] {
-  return source
-    .split(/\n\s*\n/)
-    .map((part) => part.trim())
-    .filter(Boolean)
-    .map((part) => {
-      const heading = /^#{1,6}\s+/.test(part);
-      return { heading, text: heading ? part.replace(/^#{1,6}\s+/, "") : part };
-    });
-}
 
 /**
  * The card's own content: a frame with brass corner marks, the title in Alegreya, the facts as lines, the text.

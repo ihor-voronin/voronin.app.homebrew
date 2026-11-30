@@ -12,6 +12,8 @@ export interface CatalogItem {
   line: string;
   author: string | null;
   version: number;
+  /** Open5e's game system of an open material (`5e-2014`, `a5e`, `5e-2024`); `null` for a user's entry. */
+  game_system?: string | null;
 }
 
 export interface CatalogPage {

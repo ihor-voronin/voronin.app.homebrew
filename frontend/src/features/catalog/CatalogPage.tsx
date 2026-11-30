@@ -7,9 +7,10 @@ import { catalogQuery, type CatalogParams, SIGN_IN_REQUIRED, searchCatalog } fro
 import { ApiError } from "../../api/client";
 import { loginUrl } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
-import { Button, EmptyState, Field, Notice, Row, Rows, Spinner } from "../../brand";
+import { Button, EmptyState, Field, Notice, Row, Rows, Spinner, Tag } from "../../brand";
 import { useMe } from "../../session";
 import { isCategory, KINDS } from "../kinds";
+import { systemMarker } from "../systems";
 import "./catalog.css";
 
 const DEBOUNCE_MS = 300;
@@ -177,6 +178,7 @@ export function CatalogPage() {
               text={item.author ? `${item.line} · ${item.author}` : item.line}
               detail={item.name_en ?? undefined}
               href={`/e/${encodeURIComponent(item.id)}`}
+              end={systemMarker(item.game_system) ? <Tag tone="warn">{systemMarker(item.game_system)}</Tag> : undefined}
             />
           ))}
         </Rows>
