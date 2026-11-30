@@ -12,15 +12,22 @@ import psycopg
 import pytest
 from conftest import Postgres
 
-from homebrew.authoring.application.service import AuthoringService
+from homebrew.authoring.application.service import AuthoringService, ImportResult
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import (
+    EntrySource,
+    EntryVersion,
+    HomebrewEntry,
+    Visibility,
+    source_entry_id,
+)
 from homebrew.authoring.domain.errors import StaleDraft, VersionConflict
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore
 from homebrew.db import migrate as migrations
 from homebrew.shared.clock import SystemClock
 from homebrew.shared.events import EventBus
+from homebrew.shared.system_authors import OPEN_MATERIALS_SUB
 
 pytestmark = pytest.mark.integration
 
@@ -203,3 +210,109 @@ def test_service_on_postgres(store: PostgresEntryStore) -> None:
     assert latest.mechanics["hit_die"] == fixture("class").mechanics["hit_die"]
     assert store.get(fork.id).forked_from == entry.id
     assert store.published_since(ALICE, datetime(2000, 1, 1, tzinfo=UTC)) == 2
+
+
+# --- open materials (0005) -----------------------------------------------------------------------------------------
+
+SOURCE = EntrySource(
+    source_key="spells/deepm/abhorrent-apparition",
+    document_key="deepm",
+    document_title="Deep Magic for 5th Edition",
+    publisher="Kobold Press",
+    authors="Dan Dillon, Chris Harris",
+    game_system="5e-2014",
+    license="OGL-1.0a",
+    url="https://open5e.com/spells/deepm_abhorrent-apparition",
+)
+IMPORTED_AT = datetime(2026, 11, 30, 9, tzinfo=UTC)
+
+
+def imported_entry(entry_id: str = "hb-aaaaaaaaaa") -> HomebrewEntry:
+    return new_entry(entry_id, sub=OPEN_MATERIALS_SUB, visibility=Visibility.PUBLIC)
+
+
+def test_imported_entry_and_its_source_round_trip(store: PostgresEntryStore) -> None:
+    store.create_imported(imported_entry(), None, SOURCE, IMPORTED_AT)
+
+    assert store.entry_for_source(SOURCE.source_key) == "hb-aaaaaaaaaa"
+    assert store.entry_for_source("spells/deepm/nothing") is None
+    assert store.source("hb-aaaaaaaaaa") == SOURCE
+    assert store.get("hb-aaaaaaaaaa").author_sub == OPEN_MATERIALS_SUB
+
+    moved = replace(SOURCE, license="CC-BY-4.0", url="https://open5e.com/v2/spells/x")
+    store.save_source("hb-aaaaaaaaaa", moved, datetime(2026, 12, 1, tzinfo=UTC))
+
+    assert store.source("hb-aaaaaaaaaa") == moved
+
+
+def test_a_user_entry_has_no_source(store: PostgresEntryStore) -> None:
+    store.create(new_entry("hb-aaaaaaaaaa"))
+
+    assert store.source("hb-aaaaaaaaaa") is None
+    assert store.source("hb-zzzzzzzzzz") is None
+
+
+def test_create_imported_is_one_transaction(store: PostgresEntryStore) -> None:
+    """A source_key already imported: neither the entry nor its source row is written."""
+    store.create_imported(imported_entry(), None, SOURCE, IMPORTED_AT)
+
+    with pytest.raises(psycopg.errors.UniqueViolation):
+        store.create_imported(imported_entry("hb-bbbbbbbbbb"), None, SOURCE, IMPORTED_AT)
+
+    assert store.get("hb-bbbbbbbbbb") is None
+
+
+@pytest.mark.parametrize(
+    ("column", "value"),
+    [("license", "MIT"), ("url", "javascript:alert(1)"), ("source_key", ""), ("game_system", "")],
+)
+def test_entry_sources_checks(store: PostgresEntryStore, pg: Postgres, column: str, value: str) -> None:
+    store.create(imported_entry())
+    row = {
+        "source_key": "k",
+        "document_key": "d",
+        "document_title": "t",
+        "publisher": "",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "ORC",
+        "url": "https://example.com/x",
+        column: value,
+    }
+    with psycopg.connect(pg.app_url) as connection, pytest.raises(psycopg.errors.CheckViolation):
+        connection.execute(
+            "INSERT INTO entry_sources (entry_id, source_key, document_key, document_title, publisher, authors, "
+            "game_system, license, url, imported_at) VALUES ('hb-aaaaaaaaaa', %(source_key)s, %(document_key)s, "
+            "%(document_title)s, %(publisher)s, %(authors)s, %(game_system)s, %(license)s, %(url)s, now())",
+            row,
+        )
+
+
+def test_import_entry_on_postgres(store: PostgresEntryStore) -> None:
+    """The import path as the app role, with the system author's row from 0005 (entries reference users)."""
+    service = AuthoringService(store, JsonFormatContract.load(repo_contract_dir()), SystemClock(), EventBus())
+    entry_id = source_entry_id(SOURCE.source_key)
+
+    first = service.import_entry(SOURCE, "spell", fixture("spell"))
+    again = service.import_entry(SOURCE, "spell", fixture("spell"))
+    changed = service.import_entry(SOURCE, "spell", replace(fixture("spell"), name_uk="Огидна поява"))
+
+    assert (first, again, changed) == (
+        ImportResult("created", entry_id, 1),
+        ImportResult("unchanged", entry_id, 1),
+        ImportResult("updated", entry_id, 2),
+    )
+    entry = store.get(entry_id)
+    assert (entry.author_sub, entry.visibility, entry.draft_rev, entry.latest_version) == (
+        OPEN_MATERIALS_SUB,
+        Visibility.PUBLIC,
+        2,
+        2,
+    )
+    assert service.source_of(entry_id) == SOURCE
+    assert [p.id for p in service.public_entries()] == [entry_id]
+    assert [row.state for row in service.mine(OPEN_MATERIALS_SUB)] == ["published"]
+
+    fork = service.fork(ALICE, entry_id)
+
+    assert (store.get(fork.id).author_sub, store.get(fork.id).visibility) == (ALICE, Visibility.PRIVATE)

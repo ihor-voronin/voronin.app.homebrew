@@ -6,6 +6,7 @@ from typing import Protocol
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import (
     DraftHash,
+    EntrySource,
     EntrySummary,
     EntryVersion,
     HomebrewEntry,
@@ -17,6 +18,25 @@ from homebrew.authoring.domain.entry import (
 class EntryStore(Protocol):
     def create(self, entry: HomebrewEntry, draft_hash: DraftHash | None = None) -> None:
         """`draft_hash`: the draft's hash and build key, kept for `entry.draft_rev`; `None` when not known."""
+        ...
+
+    def create_imported(
+        self, entry: HomebrewEntry, draft_hash: DraftHash | None, source: EntrySource, imported_at: datetime
+    ) -> None:
+        """Stores a new imported entry and its provenance together (one transaction), so an import interrupted
+        after this finds the entry by `source.source_key` on the next run and never makes a second one."""
+        ...
+
+    def entry_for_source(self, source_key: str) -> str | None:
+        """The id of the entry imported from `source_key`, or `None`."""
+        ...
+
+    def source(self, entry_id: str) -> EntrySource | None:
+        """The provenance of an imported entry; `None` for a user's entry or an unknown id."""
+        ...
+
+    def save_source(self, entry_id: str, source: EntrySource, imported_at: datetime) -> None:
+        """Replaces the provenance of an imported entry (its `source_key` stays the same)."""
         ...
 
     def get(self, entry_id: str) -> HomebrewEntry | None: ...

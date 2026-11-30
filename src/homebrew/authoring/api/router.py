@@ -13,7 +13,7 @@ from homebrew.authoring.api.schemas import CreateEntry, SaveDraft, Sharing
 from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.build import CATEGORIES, slot_tables
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import EntrySource, HomebrewEntry, Visibility
 from homebrew.authoring.domain.errors import NotFound
 from homebrew.identity.application.auth import SESSION_COOKIE, AuthService, CurrentUser
 from homebrew.web.problem import problem
@@ -182,7 +182,8 @@ def get_entry(
     response: Response,
     sub: str | None = Depends(viewer_sub),
 ) -> dict:
-    entry = _service(request).readable(sub, entry_id)
+    service = _service(request)
+    entry = service.readable(sub, entry_id)
     response.headers.update(NO_STORE)
     body: dict[str, Any] = {
         "id": entry.id,
@@ -191,6 +192,7 @@ def get_entry(
         "visibility": entry.visibility.value,
         "latest_version": entry.latest_version,
         "versions": list(range(1, entry.latest_version + 1)),
+        "source": _source(service.source_of(entry.id)),
     }
     if sub == entry.author_sub:
         body["show_author"] = entry.show_author
@@ -202,6 +204,21 @@ def _author(request: Request, entry: HomebrewEntry) -> dict | None:
         return None
     author = _auth(request).user(entry.author_sub)
     return None if author is None else {"name": author.name, "picture": author.picture}
+
+
+def _source(source: EntrySource | None) -> dict | None:
+    """An open material's provenance as the card shows it (`null` for a user's entry). The `source_key` and the
+    document key stay internal."""
+    if source is None:
+        return None
+    return {
+        "document_title": source.document_title,
+        "publisher": source.publisher,
+        "authors": source.authors,
+        "game_system": source.game_system,
+        "license": source.license,
+        "url": source.url,
+    }
 
 
 @router.get("/entries/{entry_id}/versions/{n}")

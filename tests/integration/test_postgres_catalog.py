@@ -142,10 +142,11 @@ def test_0004_on_a_live_0003_database(pg: Postgres, tmp_path: Path) -> None:
         ]
         connection.execute("INSERT INTO users (sub, name) VALUES (%s, %s)", (ALICE, ALICE))
     public_entry(PostgresEntryStore(lambda: psycopg.connect(pg.app_url)), SPARK)
+    shutil.copy(migrations.default_directory() / "0004_catalog.sql", tmp_path)  # the release that brought 0004
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
-        assert migrations.pending(connection) == ["0004_catalog"]
-        assert migrations.migrate(connection) == ["0004_catalog"]
-        assert migrations.pending(connection) == []
+        assert migrations.pending(connection, tmp_path) == ["0004_catalog"]
+        assert migrations.migrate(connection, tmp_path) == ["0004_catalog"]
+        assert migrations.pending(connection, tmp_path) == []
 
 
 # --- the store as the app role ---------------------------------------------------------------

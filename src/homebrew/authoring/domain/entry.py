@@ -1,7 +1,9 @@
 """The aggregate: `HomebrewEntry` (root) with its published `EntryVersion`s, and its value objects."""
 
+import base64
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
@@ -127,6 +129,50 @@ class PublicEntry:
     name_uk: str
     name_en: str | None
     facets: dict[str, str | int]
+
+
+#: The licenses an open material may be under (the card names it; `/licenses` has the texts).
+LICENSES = ("CC-BY-4.0", "OGL-1.0a", "ORC")
+#: A link to the original: http(s), no spaces (the card renders it as a link, so no `javascript:` and the like).
+SOURCE_URL = re.compile(r"https?://[^\s/?#]+[^\s]*")
+
+
+@dataclass(frozen=True)
+class EntrySource:
+    """Where an imported entry comes from (its provenance): the record `source_key` in an open-licensed document,
+    the document's title, publisher and authors, its game system (Open5e's key: `5e-2014`, `5e-2024`, `a5e`...),
+    the license the card states and a link to the original. User entries have none."""
+
+    source_key: str
+    document_key: str
+    document_title: str
+    publisher: str
+    authors: str
+    game_system: str
+    license: str
+    url: str
+
+    def __post_init__(self) -> None:
+        for name in ("source_key", "document_key", "document_title", "game_system"):
+            value = getattr(self, name)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"source.{name}: має бути непорожнім рядком")
+        for name in ("publisher", "authors"):
+            if not isinstance(getattr(self, name), str):
+                raise ValueError(f"source.{name}: має бути рядком")
+        if self.license not in LICENSES:
+            raise ValueError(f"source.license: одна з {', '.join(LICENSES)}, а не {self.license!r}")
+        if not isinstance(self.url, str) or not SOURCE_URL.fullmatch(self.url):
+            raise ValueError(f"source.url: посилання http(s) на оригінал, а не {self.url!r}")
+
+
+def source_entry_id(source_key: str, attempt: int = 0) -> str:
+    """The id of an imported entry, the same on every run: `hb-` and the first 10 characters of the base32 SHA-256
+    of `open5e:<source_key>`, lowercased (base32's alphabet is the id's `[a-z2-7]`). `attempt` n >= 1 hashes
+    `open5e:<source_key>#n` instead: the next candidate when the id is already another entry's."""
+    seed = f"open5e:{source_key}" + (f"#{attempt}" if attempt else "")
+    digest = base64.b32encode(hashlib.sha256(seed.encode("utf-8")).digest()).decode("ascii")
+    return "hb-" + digest[:10].lower()
 
 
 def content_hash(compendium: dict, mechanics: dict | None) -> str:

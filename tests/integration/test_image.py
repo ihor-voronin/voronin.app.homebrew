@@ -114,6 +114,7 @@ def test_image_migrates_as_owner_and_runs_as_the_app_role(stack: Stack) -> None:
         "HOMEBREW_DATABASE_URL": stack.owner_url})  # fmt: skip
     assert migrate.returncode == 0, migrate.stdout + migrate.stderr
     assert "applied 0001_initial" in migrate.stdout
+    assert "applied 0005_entry_sources" in migrate.stdout  # the migrations ship in the image
     again = run_image(stack, "--rm", IMAGE, "python", "-m", "homebrew.db", "migrate", env={
         "HOMEBREW_DATABASE_URL": stack.owner_url})  # fmt: skip
     assert "schema is up to date" in again.stdout, again.stdout + again.stderr

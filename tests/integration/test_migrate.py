@@ -17,8 +17,19 @@ from homebrew.db.postgres import PING_TIMEOUT_S, make_pool, ping
 
 pytestmark = pytest.mark.integration
 
-ALL = ["0001_initial", "0002_entries_draft_hash", "0003_visibility_public", "0004_catalog"]
-TABLES = ["catalog_entries", "entries", "entry_versions", "library_saves", "sessions", "users"]
+ALL = [
+    "0001_initial",
+    "0002_entries_draft_hash",
+    "0003_visibility_public",
+    "0004_catalog",
+    "0005_entry_sources",
+]
+TABLES = ["catalog_entries", "entries", "entry_sources", "entry_versions", "library_saves", "sessions", "users"]
+SOURCE_ROW = (
+    "INSERT INTO entry_sources (entry_id, source_key, document_key, document_title, publisher, authors, "
+    "game_system, license, url, imported_at) "
+    "VALUES (%s, 'k', 'd', 't', 'p', 'a', 'a5e', 'OGL-1.0a', 'https://example.com/', now())"
+)
 
 
 def test_migrate_applies_then_noop(pg: Postgres) -> None:
@@ -72,11 +83,18 @@ def test_app_role_cannot_ddl(pg: Postgres) -> None:
             app.execute("CREATE TABLE x()")
         with pytest.raises(errors.InsufficientPrivilege):
             app.execute("DROP TABLE users")
-        # Data rights on all five tables.
+        # Data rights on every table.
         app.execute("INSERT INTO users (sub, name) VALUES ('s1', 'Ann')")
         app.execute("UPDATE users SET name = 'Anna' WHERE sub = 's1'")
         for table in TABLES:
             app.execute(f"SELECT 1 FROM {table}")
+        app.execute(
+            "INSERT INTO entries (id, author_sub, category, draft) VALUES ('hb-aaaaaaaaaa', 's1', 'spell', '{}')"
+        )
+        app.execute(SOURCE_ROW, ("hb-aaaaaaaaaa",))
+        app.execute("UPDATE entry_sources SET license = 'CC-BY-4.0' WHERE entry_id = 'hb-aaaaaaaaaa'")
+        app.execute("DELETE FROM entry_sources WHERE entry_id = 'hb-aaaaaaaaaa'")
+        app.execute("DELETE FROM entries WHERE id = 'hb-aaaaaaaaaa'")
         app.execute("DELETE FROM users WHERE sub = 's1'")
 
 
@@ -112,3 +130,32 @@ def test_ping_fails_fast_with_a_wrong_password(pg: Postgres) -> None:
         assert time.monotonic() - started < PING_TIMEOUT_S + 1
     finally:
         pool.close()
+
+
+def test_0005_on_a_live_0004_database(pg: Postgres, tmp_path: Path) -> None:
+    """The release migrates a database that already has users and entries (0001..0004 applied): the provenance table
+    appears empty, and the system author's row is there for imported entries to reference."""
+    for file in sorted(migrations.default_directory().glob("000[1234]_*.sql")):
+        shutil.copy(file, tmp_path / file.name)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        assert migrations.migrate(connection, tmp_path) == ALL[:4]
+        connection.execute("INSERT INTO users (sub, name) VALUES ('s1', 'Ann')")
+        connection.execute(
+            "INSERT INTO entries (id, author_sub, category, draft, visibility) "
+            "VALUES ('hb-aaaaaaaaaa', 's1', 'spell', '{}', 'public')"
+        )
+        assert migrations.pending(connection) == ["0005_entry_sources"]
+        assert migrations.migrate(connection) == ["0005_entry_sources"]
+        assert migrations.pending(connection) == []
+        assert connection.execute("SELECT count(*) FROM entry_sources").fetchone() == (0,)
+        assert connection.execute("SELECT count(*) FROM entries").fetchone() == (1,)
+        system = connection.execute("SELECT name FROM users WHERE sub = 'system:open-materials'").fetchone()
+        assert system == ("Відкриті матеріали",)
+    with psycopg.connect(pg.app_url, autocommit=True) as app:  # the app role writes an imported entry
+        app.execute(
+            "INSERT INTO entries (id, author_sub, category, draft, visibility) "
+            "VALUES ('hb-bbbbbbbbbb', 'system:open-materials', 'spell', '{}', 'public')"
+        )
+        app.execute(SOURCE_ROW, ("hb-bbbbbbbbbb",))
+        with pytest.raises(errors.UniqueViolation):  # one entry per source_key
+            app.execute(SOURCE_ROW, ("hb-aaaaaaaaaa",))

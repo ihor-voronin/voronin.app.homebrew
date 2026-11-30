@@ -12,6 +12,7 @@ from psycopg.types.json import Jsonb
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import (
     DraftHash,
+    EntrySource,
     EntrySummary,
     EntryVersion,
     HomebrewEntry,
@@ -25,6 +26,8 @@ ENTRY_COLUMNS = (
     "created_at"
 )
 VERSION_COLUMNS = "entry_id, n, compendium, mechanics, hash, published_at"
+#: `EntrySource` in its field order (`entry_sources`, with `entry_id` and `imported_at` besides).
+SOURCE_COLUMNS = "source_key, document_key, document_title, publisher, authors, game_system, license, url"
 #: `EntrySummary` in its field order: names are picked out of the jsonb in SQL, so no draft or version body leaves
 #: the database. The latest version is the row `n = latest_version` (`add_version` moves both together). The stored
 #: draft hash counts only for the current draft revision and the running build (the first parameter); else NULL.
@@ -58,23 +61,41 @@ class PostgresEntryStore:
 
     def create(self, entry: HomebrewEntry, draft_hash: DraftHash | None = None) -> None:
         with self._connection() as conn:
+            _insert_entry(conn, entry, draft_hash)
+
+    def create_imported(
+        self, entry: HomebrewEntry, draft_hash: DraftHash | None, source: EntrySource, imported_at: datetime
+    ) -> None:
+        with self._connection() as conn:  # one transaction: the entry never exists without its provenance
+            _insert_entry(conn, entry, draft_hash)
             conn.execute(
-                f"INSERT INTO entries ({ENTRY_COLUMNS}, draft_hash, draft_hash_rev, draft_hash_build) "
-                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, COALESCE(%s, now()), %s, %s, %s)",
-                (
-                    entry.id,
-                    entry.author_sub,
-                    entry.category,
-                    entry.visibility.value,
-                    entry.show_author,
-                    Jsonb(entry.draft.to_json()),
-                    entry.draft_rev,
-                    entry.latest_version,
-                    entry.forked_from,
-                    entry.archived_at,
-                    entry.created_at,
-                    *_hash_columns(draft_hash, entry.draft_rev),
-                ),
+                f"INSERT INTO entry_sources (entry_id, {SOURCE_COLUMNS}, imported_at) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                (entry.id, *_source_values(source), imported_at),
+            )
+
+    def entry_for_source(self, source_key: str) -> str | None:
+        with self._connection() as conn:
+            row = conn.execute("SELECT entry_id FROM entry_sources WHERE source_key = %s", (source_key,)).fetchone()
+        return row[0] if row else None
+
+    def source(self, entry_id: str) -> EntrySource | None:
+        with self._connection() as conn:
+            row = conn.execute(
+                f"SELECT {SOURCE_COLUMNS} FROM entry_sources WHERE entry_id = %s", (str(entry_id),)
+            ).fetchone()
+        return EntrySource(*row) if row else None
+
+    def save_source(self, entry_id: str, source: EntrySource, imported_at: datetime) -> None:
+        with self._connection() as conn:
+            conn.execute(
+                f"INSERT INTO entry_sources (entry_id, {SOURCE_COLUMNS}, imported_at) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
+                "ON CONFLICT (entry_id) DO UPDATE SET source_key = EXCLUDED.source_key, "
+                "document_key = EXCLUDED.document_key, document_title = EXCLUDED.document_title, "
+                "publisher = EXCLUDED.publisher, authors = EXCLUDED.authors, game_system = EXCLUDED.game_system, "
+                "license = EXCLUDED.license, url = EXCLUDED.url, imported_at = EXCLUDED.imported_at",
+                (str(entry_id), *_source_values(source), imported_at),
             )
 
     def get(self, entry_id: str) -> HomebrewEntry | None:
@@ -214,6 +235,40 @@ class PostgresEntryStore:
             conn.execute(
                 "UPDATE entries SET author_sub = %s, updated_at = now() WHERE author_sub = %s", (to_sub, from_sub)
             )
+
+
+def _insert_entry(conn: psycopg.Connection, entry: HomebrewEntry, draft_hash: DraftHash | None) -> None:
+    conn.execute(
+        f"INSERT INTO entries ({ENTRY_COLUMNS}, draft_hash, draft_hash_rev, draft_hash_build) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, COALESCE(%s, now()), %s, %s, %s)",
+        (
+            entry.id,
+            entry.author_sub,
+            entry.category,
+            entry.visibility.value,
+            entry.show_author,
+            Jsonb(entry.draft.to_json()),
+            entry.draft_rev,
+            entry.latest_version,
+            entry.forked_from,
+            entry.archived_at,
+            entry.created_at,
+            *_hash_columns(draft_hash, entry.draft_rev),
+        ),
+    )
+
+
+def _source_values(source: EntrySource) -> tuple[str, ...]:
+    return (
+        source.source_key,
+        source.document_key,
+        source.document_title,
+        source.publisher,
+        source.authors,
+        source.game_system,
+        source.license,
+        source.url,
+    )
 
 
 def _hash_columns(draft_hash: DraftHash | None, draft_rev: int) -> tuple[str | None, int | None, str | None]:

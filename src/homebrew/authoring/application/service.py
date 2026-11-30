@@ -1,4 +1,4 @@
-"""The authoring use cases: create, edit, publish, share, archive, fork."""
+"""The authoring use cases: create, edit, publish, share, archive, fork, and the import of open materials."""
 
 import json
 import logging
@@ -13,14 +13,23 @@ from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import (
     NO_BUILD,
     DraftHash,
+    EntrySource,
     EntrySummary,
     EntryVersion,
     HomebrewEntry,
     PublicEntry,
     Visibility,
     content_hash,
+    source_entry_id,
 )
-from homebrew.authoring.domain.errors import ArchivedEntry, DraftTooLarge, LimitReached, NotFound
+from homebrew.authoring.domain.errors import (
+    ArchivedEntry,
+    DraftTooLarge,
+    ImportRejected,
+    LimitReached,
+    NotAuthor,
+    NotFound,
+)
 from homebrew.authoring.domain.ports import EntryStore
 from homebrew.shared.clock import Clock
 from homebrew.shared.events import (
@@ -33,6 +42,7 @@ from homebrew.shared.events import (
     VersionPublished,
 )
 from homebrew.shared.ids import new_entry_id
+from homebrew.shared.system_authors import OPEN_MATERIALS_SUB, is_system
 
 logger = logging.getLogger("homebrew.authoring")
 
@@ -43,6 +53,9 @@ MAX_DRAFT_BYTES = 256 * 1024
 #: Version bodies one query of `published_versions` loads: each can be ~0.5 MB (a 256 KB draft's text is both
 #: `text_uk` and `text_en`), so a whole library is never in memory at once, and a few streams at a time still fit.
 VERSIONS_PER_QUERY = 4
+#: Candidate ids an import tries for a new entry (`source_entry_id` with attempts 0, 1, ...) before giving up: with
+#: 50-bit ids even the second is all but never needed.
+MAX_ID_ATTEMPTS = 16
 
 
 @dataclass(frozen=True)
@@ -61,6 +74,16 @@ class PublishResult:
     n: int
     changed: bool
     problems: list[Problem] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class ImportResult:
+    """What an import did to one open material: `created`, `updated` (its draft, a new version, its sharing or its
+    provenance changed) or `unchanged`; `n` is the entry's latest version after it."""
+
+    status: str
+    entry_id: str
+    n: int
 
 
 @dataclass(frozen=True)
@@ -134,22 +157,135 @@ class AuthoringService:
 
     def fork(self, sub: str, entry_id: str) -> HomebrewEntry:
         """A copy of the author's own entry, from its current draft (a version keeps only the built records, not
-        the draft, so the draft is what there is to copy). Sharing settings are copied too."""
-        source = self._own(sub, entry_id)
+        the draft, so the draft is what there is to copy). Sharing settings are copied too.
+
+        An open material (a shared entry of a system author) can be forked by anyone: its draft is always what it
+        published (`import_entry` never stores a draft that does not build, and publishes every one it stores), so
+        the copy reveals nothing unpublished. That copy is the user's own and private. Other users' entries stay
+        unforkable: their drafts may hold unpublished changes."""
+        source = self._forkable(sub, entry_id)
+        own = source.author_sub == sub
         now = self._check_entry_quota(sub)
         fork = HomebrewEntry(
             id=new_entry_id(),
             author_sub=sub,
             category=source.category,
             draft=source.draft,
-            visibility=source.visibility,
-            show_author=source.show_author,
+            visibility=source.visibility if own else Visibility.PRIVATE,
+            show_author=source.show_author if own else True,
             forked_from=source.id,
             created_at=now,
         )
         self._store.create(fork, self._draft_hash(fork))  # the fork's own id is in what it builds
         self._bus.publish(EntryForked(from_id=source.id, to_id=fork.id))
         return fork
+
+    def import_entry(
+        self, source: EntrySource, category: str, draft: Draft, *, now: datetime | None = None
+    ) -> ImportResult:
+        """Creates or updates the open material `source.source_key` (the import command only; no HTTP route calls
+        it). The entry's id is `source_entry_id` (the next attempt while the id is another entry's), its author the
+        system author `OPEN_MATERIALS_SUB`, and it is public with the author shown. The draft is saved when it
+        differs, and published when what it builds differs from the latest version; the provenance is stored with
+        it. No quota applies. The usual events go out, so the catalog and the cards follow.
+
+        A draft that does not build, or a category other than the stored entry's, is `ImportRejected` with nothing
+        written; a re-run with the same input writes nothing and is `unchanged`. `now` stamps what is written
+        (default: the clock)."""
+        if category not in CATEGORIES:
+            raise ValueError(f"Категорія {category!r} не підтримується: лише {', '.join(CATEGORIES)}")
+        _check_size(draft)
+        now = now if now is not None else self._clock.now()
+        entry_id = self._store.entry_for_source(source.source_key)
+        if entry_id is None:
+            return self._import_new(source, category, draft, now)
+        return self._import_existing(entry_id, source, category, draft, now)
+
+    def source_of(self, entry_id: str) -> EntrySource | None:
+        """The provenance of an imported entry; `None` for a user's entry or an unknown id. For the entry page: the
+        caller has already decided the entry may be read."""
+        if not ENTRY_ID.fullmatch(entry_id):
+            return None
+        return self._store.source(entry_id)
+
+    def _import_new(self, source: EntrySource, category: str, draft: Draft, now: datetime) -> ImportResult:
+        entry = HomebrewEntry(
+            id=self._free_source_id(source.source_key),
+            author_sub=OPEN_MATERIALS_SUB,
+            category=category,
+            draft=draft,
+            visibility=Visibility.PUBLIC,
+            show_author=True,
+            created_at=now,
+        )
+        compendium, mechanics = self._build_import(source, entry)
+        digest = content_hash(compendium, mechanics)
+        self._store.create_imported(entry, DraftHash(digest, self._build_key), source, now)
+        self._bus.publish(EntryCreated(entry_id=entry.id, author_sub=entry.author_sub, category=category))
+        self._store.add_version(EntryVersion(entry.id, 1, compendium, mechanics, digest, now))
+        self._bus.publish(VersionPublished(entry_id=entry.id, n=1, author_sub=entry.author_sub))
+        return ImportResult("created", entry.id, 1)
+
+    def _import_existing(
+        self, entry_id: str, source: EntrySource, category: str, draft: Draft, now: datetime
+    ) -> ImportResult:
+        entry = self._store.get(entry_id)
+        if entry is None:  # the provenance references the entry: only a broken database gets here
+            raise NotFound(entry_id)
+        if not is_system(entry.author_sub):
+            raise NotAuthor(entry_id)  # never: no route gives a system entry away, identity never merges one
+        if entry.archived_at is not None:
+            raise ArchivedEntry(entry_id)
+        if entry.category != category:
+            message = f"Запис {entry_id} має категорію {entry.category}, а не {category}"
+            raise ImportRejected(source.source_key, [Problem("category", message)])
+        compendium, mechanics = self._build_import(source, replace(entry, draft=draft))
+        digest = content_hash(compendium, mechanics)
+        changed = False
+
+        if entry.draft.to_json() != draft.to_json():
+            rev = self._store.save_draft(entry_id, draft, entry.draft_rev, DraftHash(digest, self._build_key))
+            self._bus.publish(DraftEdited(entry_id=entry_id, draft_rev=rev))
+            changed = True
+        if entry.visibility is not Visibility.PUBLIC or not entry.show_author:
+            self._store.set_sharing(entry_id, Visibility.PUBLIC, True)
+            self._bus.publish(SharingChanged(entry_id=entry_id, visibility=Visibility.PUBLIC.value, show_author=True))
+            changed = True
+        latest = self._store.latest(entry_id)
+        n = latest.n if latest is not None else 0
+        if latest is None or latest.hash != digest:
+            n += 1
+            self._store.add_version(EntryVersion(entry_id, n, compendium, mechanics, digest, now))
+            self._bus.publish(VersionPublished(entry_id=entry_id, n=n, author_sub=entry.author_sub))
+            changed = True
+        if self._store.source(entry_id) != source:
+            self._store.save_source(entry_id, source, now)
+            changed = True
+        return ImportResult("updated" if changed else "unchanged", entry_id, n)
+
+    def _build_import(self, source: EntrySource, entry: HomebrewEntry) -> tuple[dict, dict | None]:
+        built = self._build(entry)
+        if isinstance(built, list):
+            raise ImportRejected(source.source_key, built)
+        return built
+
+    def _free_source_id(self, source_key: str) -> str:
+        """The first `source_entry_id` attempt no entry has. Only for a source never imported: an imported one is
+        found by its `source_key`, so its id never moves."""
+        for attempt in range(MAX_ID_ATTEMPTS):
+            candidate = source_entry_id(source_key, attempt)
+            if self._store.get(candidate) is None:
+                return candidate
+        raise RuntimeError(f"No free id for {source_key} after {MAX_ID_ATTEMPTS} attempts")
+
+    def _forkable(self, sub: str, entry_id: str) -> HomebrewEntry:
+        """The entry `fork` copies: one's own (as `_own`), or an open material anyone may read."""
+        entry = self._store.get(entry_id)
+        if entry is not None and is_system(entry.author_sub) and entry.visibility.shared:
+            if entry.archived_at is not None:
+                raise ArchivedEntry(entry_id)
+            return entry
+        return self._own(sub, entry_id)
 
     def draft_of(self, sub: str, entry_id: str) -> HomebrewEntry:
         """The author's own entry with its draft (`NotAuthor` for anyone else; `ArchivedEntry` once archived)."""
