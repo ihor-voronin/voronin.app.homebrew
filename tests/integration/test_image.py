@@ -238,11 +238,7 @@ def test_import_command_in_a_one_off_container(stack: Stack, tmp_path: Path) -> 
                     "SELECT (SELECT count(*) FROM catalog_entries WHERE author_sub = 'system:open-materials'), "
                     "(SELECT count(*) FROM entry_versions v JOIN entry_sources s USING (entry_id) "
                     "WHERE v.card_png IS NOT NULL)").stdout.strip()  # fmt: skip
-    assert counts == f"{BATCH_SIZE}|{BATCH_SIZE}"
-    png_bytes = int(docker("exec", stack.pg, "psql", "-U", "postgres", "-d", PROJECT, "-tA", "-c",
-                           "SELECT avg(length(card_png))::int FROM entry_versions v JOIN entry_sources s "
-                           "USING (entry_id)").stdout.strip())  # fmt: skip
-    print(f"a stored import card: {png_bytes / 1024:.0f} KiB on average")  # noqa: T201
+    assert counts == f"{BATCH_SIZE}|0"  # cards are drawn when someone opens them, not by the import
 
     # A record of a document left out (no license text in the image): rejected by a dry run, before any write.
     left_out = import_batch()["records"][:1]

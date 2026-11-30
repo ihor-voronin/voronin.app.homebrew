@@ -111,6 +111,22 @@ class PostgresEntryStore:
             row = conn.execute(ORIGIN_SOURCE, {"id": str(entry_id), "max_hops": max_hops}).fetchone()
         return EntrySource(*row) if row else None
 
+    def credits(self, ids: list[str], max_hops: int) -> dict[str, tuple[EntrySource | None, EntrySource | None]]:
+        if not ids:
+            return {}
+        wanted = [str(entry_id) for entry_id in ids]
+        with self._connection() as conn:
+            sources = conn.execute(
+                f"SELECT entry_id, {SOURCE_COLUMNS} FROM entry_sources WHERE entry_id = ANY(%s)", (wanted,)
+            ).fetchall()
+            origins = conn.execute(ORIGIN_SOURCES, {"ids": wanted, "max_hops": max_hops}).fetchall()
+        found: dict[str, tuple[EntrySource | None, EntrySource | None]] = {
+            row[0]: (EntrySource(*row[1:]), None) for row in sources
+        }
+        for row in origins:
+            found[row[0]] = (found.get(row[0], (None, None))[0], EntrySource(*row[1:]))
+        return found
+
     def get(self, entry_id: str) -> HomebrewEntry | None:
         with self._connection() as conn:
             row = conn.execute(f"SELECT {ENTRY_COLUMNS} FROM entries WHERE id = %s", (str(entry_id),)).fetchone()
@@ -262,6 +278,20 @@ ORIGIN_SOURCE = (
     f"SELECT {', '.join(f's.{column}' for column in SOURCE_COLUMNS.split(', '))} "
     "FROM chain c JOIN entry_sources s ON s.entry_id = c.id "
     "WHERE NOT c.id = ANY(c.path) ORDER BY c.hops LIMIT 1"
+)
+
+#: `ORIGIN_SOURCE` for many entries at once: one walk per starting entry (`start`), the nearest source of each.
+ORIGIN_SOURCES = (
+    "WITH RECURSIVE chain (start, id, hops, path) AS ("
+    " SELECT e.id, e.forked_from, 1, ARRAY[e.id] FROM entries e"
+    " WHERE e.id = ANY(%(ids)s) AND e.forked_from IS NOT NULL"
+    " UNION ALL"
+    " SELECT c.start, e.forked_from, c.hops + 1, c.path || e.id FROM chain c JOIN entries e ON e.id = c.id"
+    " WHERE e.forked_from IS NOT NULL AND c.hops < %(max_hops)s AND NOT e.id = ANY(c.path)"
+    ") "
+    f"SELECT DISTINCT ON (c.start) c.start, {', '.join(f's.{column}' for column in SOURCE_COLUMNS.split(', '))} "
+    "FROM chain c JOIN entry_sources s ON s.entry_id = c.id "
+    "WHERE NOT c.id = ANY(c.path) ORDER BY c.start, c.hops"
 )
 
 

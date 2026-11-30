@@ -12,6 +12,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
+from homebrew.authoring.domain.entry import source_json
 from homebrew.publishing.application.service import DndEntry, PublishingService
 from homebrew.publishing.domain.errors import InvalidDndToken
 from homebrew.web.errors import report_unhandled
@@ -70,6 +71,11 @@ def _library_body(entries: Iterable[DndEntry]) -> Iterator[bytes]:
                 "compendium": entry.compendium,
                 "mechanics": entry.mechanics,
             }
+            # The credit, only where there is one: a user's own entry is byte for byte what it was.
+            if entry.source is not None:
+                item["source"] = source_json(entry.source)
+            if entry.based_on is not None:
+                item["based_on"] = source_json(entry.based_on)
             yield (b"," if index else b"") + _json(item)
     except Exception as exc:
         logger.exception("The library body failed while streaming")

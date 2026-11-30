@@ -333,7 +333,7 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
     try:
         settings = Settings.from_env(os.environ if env is None else env)
         deps = build_deps(settings, pool_size=POOL_SIZE)
-        services = wire(deps)
+        services = wire(deps, draw_cards=False)  # cards are drawn when someone opens them
         if deps.pool is not None:
             deps.pool.open()
         try:

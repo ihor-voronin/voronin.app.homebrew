@@ -70,9 +70,7 @@ def test_apply_writes_entries_sources_catalog_rows_and_cards(
     assert rows(pg, "SELECT entry_id, author_sub FROM catalog_entries ORDER BY 1") == [
         (entry_id, OPEN_MATERIALS_SUB) for entry_id in ids
     ]
-    assert rows(pg, "SELECT entry_id FROM entry_versions WHERE card_png IS NOT NULL ORDER BY 1") == [
-        (entry_id,) for entry_id in ids
-    ]
+    assert rows(pg, "SELECT count(*) FROM entry_versions WHERE card_png IS NOT NULL") == [(0,)]  # drawn when opened
     assert rows(pg, "SELECT count(*) FROM entry_sources") == [(3,)]
     assert rows(pg, "SELECT DISTINCT visibility FROM entries") == [("public",)]
 

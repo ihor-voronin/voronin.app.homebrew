@@ -13,7 +13,7 @@ from homebrew.authoring.api.schemas import CreateEntry, SaveDraft, Sharing
 from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.build import CATEGORIES, slot_tables
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import EntrySource, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import EntrySource, HomebrewEntry, Visibility, source_json
 from homebrew.authoring.domain.errors import NotFound
 from homebrew.identity.application.auth import SESSION_COOKIE, AuthService, CurrentUser
 from homebrew.web.problem import problem
@@ -210,17 +210,7 @@ def _author(request: Request, entry: HomebrewEntry) -> dict | None:
 def _source(source: EntrySource | None) -> dict | None:
     """Provenance as the card shows it: `source` of an open material, `based_on` of a fork of one (`null` when
     there is none). The `document_key` anchors `/licenses`; the `source_key` stays internal."""
-    if source is None:
-        return None
-    return {
-        "document_key": source.document_key,
-        "document_title": source.document_title,
-        "publisher": source.publisher,
-        "authors": source.authors,
-        "game_system": source.game_system,
-        "license": source.license,
-        "url": source.url,
-    }
+    return None if source is None else source_json(source)
 
 
 @router.get("/entries/{entry_id}/versions/{n}")

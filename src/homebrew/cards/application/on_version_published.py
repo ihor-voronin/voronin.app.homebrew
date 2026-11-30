@@ -14,8 +14,12 @@ from homebrew.shared.events import (
 logger = logging.getLogger("homebrew.cards")
 
 
-def subscribe(bus: EventBus, cards: CardService) -> None:
-    bus.subscribe(VersionPublished, lambda event: on_version_published(cards, event))
+def subscribe(bus: EventBus, cards: CardService, *, draw: bool = True) -> None:
+    """`draw`: draw each new version's card at once (the app). Without it (the import command, thousands of
+    versions no one may look at) a card is drawn on its first request; stored cards are still dropped when what they
+    show changes."""
+    if draw:
+        bus.subscribe(VersionPublished, lambda event: on_version_published(cards, event))
     bus.subscribe(SharingChanged, lambda event: on_sharing_changed(cards, event))
     bus.subscribe(EntrySourceChanged, lambda event: on_source_changed(cards, event))
     bus.subscribe(EntryArchived, lambda event: on_archived(cards, event))

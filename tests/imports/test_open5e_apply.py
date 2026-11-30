@@ -94,7 +94,7 @@ class World:
         self.deps = fake_deps(self.clock)
         self.renderer = self.deps.card_renderer = RecordingRenderer()
         self.catalog = self.deps.catalog_store = FlakyCatalogStore()
-        self.services = wire(self.deps)
+        self.services = wire(self.deps, draw_cards=False)  # as the command wires it
         self.authoring: AuthoringService = self.services.authoring
         self.locks: list[bool] = []
 
@@ -143,10 +143,14 @@ def test_apply_creates_then_a_second_run_is_all_unchanged(w: World, tmp_path: Pa
     assert "total: created 0, updated 0, unchanged 2, rejected 0" in out
 
 
-def test_cards_are_drawn_on_apply(w: World, tmp_path: Path) -> None:
+def test_cards_are_drawn_on_their_first_request_not_on_apply(w: World, tmp_path: Path) -> None:
     w.run(write(tmp_path / "a.json", [record("spells/deepm/a")]))
 
     entry_id = source_entry_id("spells/deepm/a")
+    assert (w.deps.cards.pngs, w.renderer.drawn) == ({}, [])  # thousands of versions: only what people open
+
+    w.services.cards.card(None, entry_id, 1)  # what GET …/versions/1/card.png does
+
     assert (entry_id, 1) in w.deps.cards.pngs
     assert [card.credit for card in w.renderer.drawn] == [
         "OGL-1.0a · Джерело: Deep Magic for 5th Edition, Kobold Press"
@@ -272,6 +276,8 @@ def test_another_run_holding_the_lock_stops_this_one(w: World, tmp_path: Path) -
 def test_a_changed_source_only_redraws_the_cards(w: World, tmp_path: Path) -> None:
     w.run(write(tmp_path / "a.json", [record("spells/deepm/a")]))
     entry_id = source_entry_id("spells/deepm/a")
+    w.services.cards.card(None, entry_id, 1)  # someone opened it: stored
+    assert (entry_id, 1) in w.deps.cards.pngs
     renamed = record("spells/deepm/a", source={**SOURCE, "document_title": "Deep Magic"})
 
     code, out, _ = w.run(write(tmp_path / "a.json", [renamed]))

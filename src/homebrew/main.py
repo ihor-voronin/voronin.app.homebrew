@@ -151,10 +151,11 @@ class Services:
     publishing: PublishingService
 
 
-def wire(deps: Deps) -> Services:
+def wire(deps: Deps, *, draw_cards: bool = True) -> Services:
     """The services on `deps` and their event subscriptions (catalog rows, cards, account merges). The app serves
     them (`create_app`); the import command writes through them (`homebrew.imports`), so an import produces the same
-    catalog rows and cards a publish in the app does."""
+    catalog rows a publish in the app does. `draw_cards=False` (the import) leaves new cards to be drawn on their
+    first request (the card route draws a missing one) instead of at once."""
     bus = EventBus()
     authoring = AuthoringService(deps.entries, deps.contract, deps.clock, bus)
     auth = AuthService(deps.users, deps.sessions, deps.id_provider, deps.clock, bus)
@@ -167,7 +168,7 @@ def wire(deps: Deps) -> Services:
     bus.subscribe(AccountsMerged, lambda event: authoring.reassign(event.from_sub, event.to_sub))
     bus.subscribe(AccountsMerged, library.on_accounts_merged)
     cards = CardService(authoring, auth, deps.card_renderer or PillowCardRenderer(), deps.cards)
-    subscribe_cards(bus, cards)
+    subscribe_cards(bus, cards, draw=draw_cards)
     return Services(
         bus=bus,
         authoring=authoring,

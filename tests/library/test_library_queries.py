@@ -122,4 +122,5 @@ def test_dnd_library_state_makes_the_same_calls_whatever_the_size(own: int, save
     state = w.publishing.library_state(BOB)
 
     assert len(state.items) == own + saved
-    assert dict(w.entries.calls) == {"summaries_by_author": 1, "summaries": 1}  # then 304 or the bodies
+    # then 304 or the bodies; `credits`: the open materials' credit (sources and the fork walk), one connection
+    assert dict(w.entries.calls) == {"summaries_by_author": 1, "summaries": 1, "credits": 1}

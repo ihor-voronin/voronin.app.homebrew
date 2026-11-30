@@ -49,6 +49,11 @@ class EntryStore(Protocol):
         `forked_from` (never made by the app) ends the walk instead of looping."""
         ...
 
+    def credits(self, ids: list[str], max_hops: int) -> dict[str, tuple[EntrySource | None, EntrySource | None]]:
+        """`(source, based_on)` of the entries among `ids` that have either (`source`, `origin_source`), in one
+        connection; entries with neither are left out."""
+        ...
+
     def get(self, entry_id: str) -> HomebrewEntry | None: ...
 
     def save_draft(self, entry_id: str, draft: Draft, expected_rev: int, draft_hash: DraftHash | None = None) -> int:

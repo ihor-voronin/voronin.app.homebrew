@@ -91,6 +91,14 @@ class ImportResult:
 
 
 @dataclass(frozen=True)
+class Credit:
+    """What an entry must credit: `source` of an open material, `based_on` of a fork of one."""
+
+    source: EntrySource | None
+    based_on: EntrySource | None
+
+
+@dataclass(frozen=True)
 class _ImportRequest:
     """One `import_entry` call's input, as its steps share it."""
 
@@ -257,6 +265,18 @@ class AuthoringService:
         if not ENTRY_ID.fullmatch(entry_id):
             return None
         return self._store.origin_source(entry_id, MAX_FORK_HOPS)
+
+    def credits(self, ids: Iterable[str]) -> dict[str, Credit]:
+        """`source_of` and `based_on` of many entries in one go (one connection), for the entries that have either;
+        the others (users' own entries) are left out. For other contexts' read models: the caller decides what to
+        reveal."""
+        wanted = [entry_id for entry_id in dict.fromkeys(ids) if ENTRY_ID.fullmatch(entry_id)]
+        if not wanted:
+            return {}
+        return {
+            entry_id: Credit(source, based_on)
+            for entry_id, (source, based_on) in self._store.credits(wanted, MAX_FORK_HOPS).items()
+        }
 
     def _import_new(self, request: _ImportRequest) -> ImportResult:
         source, category, draft, now = request.source, request.category, request.draft, request.now

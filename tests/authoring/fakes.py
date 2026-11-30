@@ -126,6 +126,14 @@ class InMemoryEntryStore:
             current = None if parent is None else parent.forked_from
         return None
 
+    def credits(self, ids: list[str], max_hops: int) -> dict[str, tuple[EntrySource | None, EntrySource | None]]:
+        found = {}
+        for entry_id in dict.fromkeys(ids):
+            credit = (self.source(entry_id), self.origin_source(entry_id, max_hops))
+            if credit != (None, None):
+                found[entry_id] = credit
+        return found
+
     def get(self, entry_id: str) -> HomebrewEntry | None:
         entry = self.entries.get(entry_id)
         return copy.deepcopy(entry) if entry else None

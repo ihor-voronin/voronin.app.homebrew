@@ -142,14 +142,17 @@ Translated open-licensed entries (Open5e documents under CC-BY-4.0, OGL 1.0a or 
 go on the site through `python -m homebrew.imports.open5e apply`. It never runs inside the app container: it runs in
 a one-off container of the **image the app is running**, on the `pg` network, as the app role (`database.env`), with
 the app's settings (`.env`). It uses the app's own services and event subscribers (`homebrew.main.wire`), so the
-catalog rows and the PNG cards are written as a publish in the app writes them.
+catalog rows are written as a publish in the app writes them. PNG cards are not drawn by the import: the card route
+draws a missing card on its first request and stores it.
 
 For each record it does the following:
 
 - Creates or updates the entry by its `source_key`. The id is deterministic, the author is «Відкриті матеріали»,
   the entry is public, and no quota applies.
 - Publishes a new version only when the translation changed.
-- Stores the provenance. A changed provenance drops the entry's stored cards, so their credit line is redrawn.
+- Stores the provenance. A changed provenance drops the entry's stored cards, so their credit line is redrawn. The
+  provenance also goes to dnd-sheet: in `GET /api/v1/library`, an open material has `source` and a fork of one has
+  `based_on` (the same object as on the entry page). Other entries are unchanged, and so is their ETag.
 
 A re-run with the same files changes nothing.
 
@@ -203,8 +206,25 @@ Each entry is archived with its events: its catalog row and stored cards go, its
 drops it. The output is one line per key (`withdrawn`, `unchanged` for already withdrawn, `unknown` for never
 imported, exit 1), then a `total:` line and the catalog reconcile. A later `apply` of the same records is rejected
 («в архіві»), so a withdrawal sticks; take the records out of the batches as well. The provenance stays, so the forks
-users made keep their credit. A version a character already took stays readable for that character, as for any
-deleted entry.
+users made keep their credit.
+
+What `withdraw` leaves: a version's URLs are immutable (`/api/v1/entries/<id>/versions/<n>` and its `card.png`, the
+card drawn again on request). They still answer, as for any deleted entry, so a character that took the entry keeps
+working. dnd-sheet's characters keep their own saved snapshots, which homebrew cannot reach. Ask the dnd-sheet owner
+if those must go too. A full purge of the versions is a manual step on the database, as the owner role (`migrate.env`),
+after the `withdraw`:
+
+```
+BEGIN;
+DELETE FROM library_saves WHERE entry_id IN (SELECT entry_id FROM entry_sources WHERE document_key = '<key>');
+UPDATE entry_versions SET compendium = '{}', mechanics = NULL, card_png = NULL
+  WHERE entry_id IN (SELECT entry_id FROM entry_sources WHERE document_key = '<key>');
+COMMIT;
+```
+
+The rows stay, because forks, the provenance and the version numbers point at them. Their content is emptied, so a
+version URL answers an empty record. Forks are the users' own entries: they keep their text and their credit. A fork
+of a withdrawn book is the user's to delete, or a separate ruling.
 
 Notes:
 
@@ -230,13 +250,14 @@ Notes:
   first.
 - **Connections.** The app role may hold 10 connections (vps-infra's `create-project.sql`). The app's pool takes up to
   5, and the command takes up to 3: a pool of 2 and the lock's own connection.
-- **Storage.** Every imported version stores its PNG card in `entry_versions.card_png`, about 140 KiB each (measured
-  2026-12-01 on cards with ~2 KB of text). Wave 1 (~1 900 records) adds about 270 MB to the database, and each new
-  translated version adds another card. Check the server's disk with vps-infra before a wave.
+- **Storage.** The import stores no PNG card. A card is drawn and stored in `entry_versions.card_png` when someone
+  opens it, about 140 KiB each (measured 2026-12-01 on cards with ~2 KB of text). So the database grows only by what
+  people view: at most ~270 MB if all of wave 1 (~1 900 records) were opened, plus the records themselves (a few KB
+  each). A new version or a changed provenance drops the stored cards, which are drawn again on request.
 - **Memory.** Measured 2026-11-30 on the runtime image: a 40-record file (spells, magic items, feats with ~2 KB of
-  text each) peaks at 77 MiB (cgroup `memory.peak`, page cache included). The run includes the Ukrainian analyzer and
-  draws 40 PNG cards. `--memory 256m` leaves room for longer texts; the app's own 160 MB is not touched
-  (`tests/integration/test_image.py::test_import_command_in_a_one_off_container`).
+  text each) peaks at 77 MiB (cgroup `memory.peak`, page cache included), with the Ukrainian analyzer and, then, 40
+  PNG cards drawn; the import draws none now. `--memory 256m` leaves room for longer texts; the app's own 160 MB is
+  not touched (`tests/integration/test_image.py::test_import_command_in_a_one_off_container`).
 
 ### First deploy (owner runbook)
 

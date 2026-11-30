@@ -168,6 +168,20 @@ class EntrySource:
             raise ValueError(f"source.url: посилання http(s) на оригінал, а не {self.url!r}")
 
 
+def source_json(source: EntrySource) -> dict[str, str]:
+    """A provenance as the APIs give it (the entry page's `source` / `based_on`, dnd-sheet's library): the
+    `document_key` anchors `/licenses`; the `source_key` stays internal."""
+    return {
+        "document_key": source.document_key,
+        "document_title": source.document_title,
+        "publisher": source.publisher,
+        "authors": source.authors,
+        "game_system": source.game_system,
+        "license": source.license,
+        "url": source.url,
+    }
+
+
 def source_entry_id(source_key: str, attempt: int = 0) -> str:
     """The id of an imported entry, the same on every run: `hb-` and the first 10 characters of the base32 SHA-256
     of `open5e:<source_key>`, lowercased (base32's alphabet is the id's `[a-z2-7]`). `attempt` n >= 1 hashes

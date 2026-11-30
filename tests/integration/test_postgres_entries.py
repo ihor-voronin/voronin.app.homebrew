@@ -347,3 +347,24 @@ def test_origin_source_stops_at_a_cycle_on_postgres(store: PostgresEntryStore, p
 
     assert store.origin_source("hb-bbbbbbbbbb", 20) is None
     assert store.origin_source("hb-aaaaaaaaaa", 20) is None  # never its own ancestor
+
+
+def test_credits_of_many_entries_in_one_go_on_postgres(store: PostgresEntryStore) -> None:
+    store.create_imported(imported_entry(), None, SOURCE, IMPORTED_AT)
+    store.create(new_entry("hb-bbbbbbbbbb", forked_from="hb-aaaaaaaaaa"))
+    store.create(new_entry("hb-cccccccccc", forked_from="hb-bbbbbbbbbb"))
+    store.create(new_entry("hb-dddddddddd"))
+    store.create(new_entry("hb-eeeeeeeeee", forked_from="hb-ffffffffff"))
+    store.create(new_entry("hb-ffffffffff", forked_from="hb-eeeeeeeeee"))  # a cycle, never made by the app
+
+    found = store.credits(
+        ["hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-cccccccccc", "hb-dddddddddd", "hb-eeeeeeeeee", "hb-zzzzzzzzzz"], 20
+    )
+
+    assert found == {
+        "hb-aaaaaaaaaa": (SOURCE, None),
+        "hb-bbbbbbbbbb": (None, SOURCE),
+        "hb-cccccccccc": (None, SOURCE),
+    }
+    assert store.credits(["hb-cccccccccc"], 1) == {}  # out of reach
+    assert store.credits([], 20) == {}
