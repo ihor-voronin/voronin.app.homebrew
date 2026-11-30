@@ -25,6 +25,21 @@ uv run pytest -m integration             # migrations and schema on PostgreSQL 1
 uv run lint-imports                      # DDD layer contracts
 ```
 
+The SPA lives in `frontend/` (React, TypeScript, Vite, on the [voronin.app.brand](https://github.com/ihor-voronin/voronin.app.brand)
+UI kit pinned in `package.json`). Node 22:
+
+```
+cd frontend
+npm ci
+npm run typecheck && npm run lint && npx vitest run
+npm run build                            # frontend/dist; the server serves it from HOMEBREW_SPA_DIST
+npm run dev                              # Vite on :5173, /api proxied to :8000 (VITE_API_TARGET)
+```
+
+The server (`src/homebrew/web/spa.py`) serves `dist/` and writes each route's `<head>` (title, robots, Open Graph,
+JSON-LD, the Umami script when `HOMEBREW_UMAMI_WEBSITE_ID` is set) into `index.html`; errors outside `/api` are the
+brand's status pages (`src/homebrew/web/status_pages/`, copied from the brand at the pinned commit).
+
 The schema is plain SQL in `src/homebrew/db/migrations/` (forward only, checksummed). Apply it as the
 schema owner role with `python -m homebrew.db migrate` (`--url` or `HOMEBREW_DATABASE_URL`);
 `python -m homebrew.db pending` lists what is missing. The app role has no DDL rights, so the app

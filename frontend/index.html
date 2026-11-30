@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c111b" />
+    <link rel="icon" href="/assets/brand/favicon-32.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+    <!--
+      The server (src/homebrew/web/spa.py) replaces everything between the two markers per route: title, description,
+      robots, canonical, Open Graph, JSON-LD and the analytics script. What stays here is for `npm run dev`.
+    -->
+    <!--app-head-->
+    <title>homebrew.voronin.app</title>
+    <!--/app-head-->
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>homebrew.voronin.app</h1>
+      <p>
+        Власні класи, види, закляття й предмети для D&amp;D 5e у форматі довідника
+        <a href="https://dnd.voronin.app">dnd.voronin.app</a>. Для роботи конструктора потрібен JavaScript.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

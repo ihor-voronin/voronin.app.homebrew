@@ -1,7 +1,7 @@
 # CI: every PR into main and every push to main.
 #
-#   checks       ruff, the unit tests, the import contracts (DDD layers), every file in deploy/secrets/ is
-#                encrypted in git (git-crypt) and the rulesets parse;
+#   checks       ruff, the unit tests, the import contracts (DDD layers), the frontend (typecheck, lint, vitest,
+#                build), every file in deploy/secrets/ is encrypted in git (git-crypt) and the rulesets parse;
 #   integration  the migrations and the schema against PostgreSQL 18 set up like vps-infra does it
 #                (tests/integration: pytest starts the container through Docker itself).
 name: CI
@@ -37,6 +37,23 @@ jobs:
         run: uv run pytest
       - name: Import contracts
         run: uv run lint-imports
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Frontend install
+        working-directory: frontend
+        run: npm ci
+      - name: Frontend typecheck and lint
+        working-directory: frontend
+        run: npm run typecheck && npm run lint
+      - name: Frontend tests
+        working-directory: frontend
+        run: npx vitest run
+      - name: Frontend build
+        working-directory: frontend
+        run: npm run build
       - name: Secrets are encrypted
         run: python scripts/check_secrets_encrypted.py
       - name: Rulesets parse

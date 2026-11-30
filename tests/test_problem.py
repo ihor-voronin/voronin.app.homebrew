@@ -84,12 +84,10 @@ def test_http_exception_and_validation_are_problems(app: FastAPI) -> None:
     assert invalid.json()["code"] == "invalid"
 
 
-def test_outside_api_errors_are_left_alone(app: FastAPI) -> None:
+def test_outside_api_errors_are_the_brand_pages_not_problems(app: FastAPI) -> None:
     client = TestClient(app, raise_server_exceptions=False)
-    assert client.get("/nothing-here").headers["content-type"] != PROBLEM
-    assert client.get("/not-api/boom").status_code == 500
-    assert client.get("/not-api/boom").headers.get("content-type") != PROBLEM
-    # AppError too: the brand's error pages outside /api come with the SPA (Task 10).
-    outside = client.get("/not-api/needs-sign-in")
-    assert outside.status_code == 500
-    assert outside.headers.get("content-type") != PROBLEM
+    for path, status in (("/nothing-here", 404), ("/not-api/boom", 500), ("/not-api/needs-sign-in", 401)):
+        response = client.get(path)
+        assert response.status_code == status
+        assert response.headers["content-type"].startswith("text/html")
+        assert "vo-status-page" in response.text
