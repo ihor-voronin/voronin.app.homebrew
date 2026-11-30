@@ -1,5 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { type KeyboardEvent, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { ApiError, type Draft, type DraftState, type FieldProblem, getDraft } from "../../api/client";
@@ -10,11 +10,18 @@ import { Card } from "../card/Card";
 import { kindOf } from "../kinds";
 import { dataOf, errorsOf, mechanicsOf } from "./draft";
 import { EditorNotices, STATUS_TEXT } from "./EditorNotices";
+import { FORM_ACTION } from "./formAction";
 import { FORMS } from "./forms";
 import { clearMirror, readMirror, sameDraft } from "./mirror";
 import { draftToPreview } from "./preview";
 import { PublishDialog } from "./PublishDialog";
 import { useAutosave } from "./useAutosave";
+
+/** The phone layout's two tabs (on a wide screen both panes show side by side and the tabs are hidden). */
+const PANES = [
+  ["edit", "Редагувати"],
+  ["preview", "Перегляд"],
+] as const;
 
 /** The paths a form's fields show a problem under (the rest go into the summary). */
 function shownBy(draft: Draft): (path: string) => boolean {
@@ -29,6 +36,7 @@ function shownBy(draft: Draft): (path: string) => boolean {
 
 function Editor({ id, state }: { id: string; state: DraftState }) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const kind = kindOf(state.category);
   const Form = FORMS[state.category];
   const [draft, setDraft] = useState<Draft>(state.draft);
@@ -63,6 +71,16 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
   function discard() {
     clearMirror(id);
     setRestorable(null);
+  }
+  /** WAI-ARIA tabs: the arrow keys, Home and End move the selection and the focus (roving tabindex). */
+  function onTabKey(event: KeyboardEvent<HTMLDivElement>) {
+    const at = PANES.findIndex(([value]) => value === pane);
+    const keys: Record<string, number> = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: PANES.length - 1 };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    const [next] = PANES[(keys[event.key] + PANES.length) % PANES.length];
+    setPane(next);
+    document.getElementById(`editor-tab-${next}`)?.focus();
   }
 
   if (!Form || !kind) {
@@ -113,19 +131,16 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
         onRetry={() => void autosave.flush()}
         onReload={() => nav.reload()}
       />
-      <div className="vo-tabs app-editor-tabs" role="tablist" aria-label="Редактор">
-        {(
-          [
-            ["edit", "Редагувати"],
-            ["preview", "Перегляд"],
-          ] as const
-        ).map(([value, label]) => (
+      <div className="vo-tabs app-editor-tabs" role="tablist" aria-label="Редактор" onKeyDown={onTabKey}>
+        {PANES.map(([value, label]) => (
           <button
             key={value}
+            id={`editor-tab-${value}`}
             type="button"
             role="tab"
             className="vo-tab"
             aria-selected={pane === value}
+            aria-controls="editor-panes"
             tabIndex={pane === value ? 0 : -1}
             onClick={() => setPane(value)}
           >
@@ -133,10 +148,11 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
           </button>
         ))}
       </div>
-      <div className="app-editor" data-pane={pane}>
+      <div id="editor-panes" className="app-editor" data-pane={pane}>
         <form
           id="entry-editor"
           name="entry-editor"
+          action={FORM_ACTION}
           className="vo-form app-editor-form"
           onSubmit={(event) => event.preventDefault()}
           noValidate
@@ -157,6 +173,11 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
         onClose={() => setPublishing(false)}
         onPublished={() => {
           clearMirror(id);
+          // The card must not show the previous version from the cache: drop it (refetched on the card page);
+          // the lists' states («Опубліковано», «Є зміни») are stale too.
+          void queryClient.resetQueries({ queryKey: ["entry", id], exact: true });
+          void queryClient.invalidateQueries({ queryKey: ["mine"] });
+          void queryClient.invalidateQueries({ queryKey: ["library"] });
           navigate(`/e/${id}`);
         }}
         onProblems={setProblems}
