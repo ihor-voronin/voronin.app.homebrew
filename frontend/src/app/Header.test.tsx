@@ -26,6 +26,18 @@ describe("Header", () => {
     expect(screen.queryByRole("link", { name: "Увійти" })).not.toBeInTheDocument();
   });
 
+  it("draws the avatar from initials, never the account's third-party picture", async () => {
+    stubApi({
+      "GET /api/v1/me": { status: 200, body: { ...ME, picture: "https://lh3.googleusercontent.com/a/photo" } },
+    });
+    const { container } = renderAt(<Header />);
+
+    const avatar = await screen.findByRole("img", { name: "Ігор" });
+    expect(avatar).toHaveTextContent("І");
+    expect(avatar.querySelector("img")).toBeNull();
+    expect(container.innerHTML).not.toContain("googleusercontent");
+  });
+
   it("has the homebrew mark and the sections «Моє homebrew» and «Новий запис»", async () => {
     stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
     renderAt(<Header />, "/new");
