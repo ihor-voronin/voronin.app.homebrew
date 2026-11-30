@@ -158,12 +158,12 @@ class AuthoringService:
         for entry_id in dict.fromkeys(ids):
             if not ENTRY_ID.fullmatch(entry_id):
                 continue
-            entry = self._store.get(entry_id)
-            if entry is None or entry.latest_version < 1:
+            try:
+                entry = self._visible(sub, entry_id)  # the same access rule as `published_version`
+            except NotFound:
                 continue
-            if entry.visibility is Visibility.PRIVATE and entry.author_sub != sub:
-                continue
-            numbers[entry_id] = entry.latest_version
+            if entry.latest_version >= 1:
+                numbers[entry_id] = entry.latest_version
         return numbers
 
     def mine(self, sub: str) -> list[MineRow]:

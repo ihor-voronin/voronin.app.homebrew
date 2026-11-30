@@ -5,14 +5,15 @@ import json
 from datetime import timedelta
 from pathlib import Path
 
+import pytest
 from authoring.fakes import FixedClock, at
-from dnd_keys import JWKS_URL, DndKey, FakeJwks, hs256_with, unsigned
+from dnd_keys import DROP, JWKS_URL, DndKey, FakeJwks, LocalJwks, follows, foreign_alg, hs256_with, unsigned
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
 from homebrew.identity.domain.user import IdProfile
 from homebrew.main import create_app
-from homebrew.publishing.infrastructure.dnd_jwt import DndJwtVerifier
+from homebrew.publishing.infrastructure.dnd_jwt import MAX_BYTES, DndJwtVerifier, UrllibJwksFetcher
 
 BASE = "https://testserver"
 PROBLEM = "application/problem+json"
@@ -22,12 +23,17 @@ NOW = at(2026, 11, 30, 12, 0)
 
 
 class World:
-    def __init__(self, *, configured: bool = True) -> None:
+    def __init__(self, *, configured: bool = True, fetcher: object | None = None, jwks_url: str = JWKS_URL) -> None:
         self.clock = FixedClock(NOW)
         self.deps = fake_deps(self.clock)
         self.jwks = FakeJwks(KEY)
         if configured:
-            self.deps.dnd_verifier = DndJwtVerifier(JWKS_URL, http=self.jwks, clock=self.clock)
+            self.deps.dnd_verifier = DndJwtVerifier(
+                jwks_url,
+                http=fetcher or self.jwks,
+                clock=self.clock,
+                monotonic=follows(self.clock),
+            )
         self.app = create_app(make_settings(), deps=self.deps)
         self.alice = self.client("sub-alice", "Аліса")
         self.bob = self.client("sub-bob", "Богдан")
@@ -222,6 +228,56 @@ def test_alg_none_401() -> None:
     assert_unauthorized(w.library(unsigned(NOW, "k1")))
 
 
+@pytest.mark.parametrize("alg", ["RS256", "ES256"])
+def test_other_asymmetric_alg_401_without_fetching(alg: str) -> None:
+    w = World()
+
+    assert_unauthorized(w.library(foreign_alg(alg, NOW, "k1")))
+    assert w.jwks.calls == []
+
+
+def test_huge_times_401_not_500() -> None:
+    w = World()
+
+    assert_unauthorized(w.library(w.token(exp=10**400)))
+    assert_unauthorized(w.library(w.token(iat=10**400, exp=10**400 + 30)))
+
+
+def test_every_401_is_the_same_answer() -> None:
+    """Which check failed is never told: the whole problem body is the same, `instance` aside."""
+    w = World()
+    t = int(NOW.timestamp())
+    bad_tokens = [
+        w.token(iat=t - 200, exp=t - 140),
+        w.token(aud="https://dnd.voronin.app"),
+        w.token(iss="https://evil.example"),
+        w.token(exp=t + 61),
+        w.token(scope="openid"),
+        w.token(sub=""),
+        w.token(kid="unknown-kid"),
+        w.token(exp=10**400),
+        KEY.sign(NOW, kid=DROP),
+        unsigned(NOW, "k1"),
+        hs256_with(KEY.public_pem(), NOW, "k1"),
+        foreign_alg("ES256", NOW, "k1"),
+        DndKey("k1").sign(NOW),
+        "garbage",
+    ]
+    answers = [w.library(token) for token in bad_tokens]
+    answers += [
+        w.dnd.get("/api/v1/library"),
+        w.dnd.get("/api/v1/library", headers={"Authorization": "Basic abc"}),
+        w.dnd.get("/api/v1/versions/latest?ids=", headers={"Authorization": "Bearer x.y.z"}),
+    ]
+
+    for response in answers:
+        assert_unauthorized(response)
+    bodies = [{key: value for key, value in r.json().items() if key != "instance"} for r in answers]
+    assert all(body == bodies[0] for body in bodies)
+    headers = [{name: r.headers[name] for name in ("www-authenticate", "cache-control")} for r in answers]
+    assert all(header == headers[0] for header in headers)
+
+
 def test_hs256_with_public_key_401() -> None:
     w = World()
 
@@ -282,6 +338,36 @@ def test_not_configured_503() -> None:
     assert w.latest([]).status_code == 503
 
 
+@pytest.mark.parametrize(
+    "body",
+    [
+        pytest.param(b'{"keys": []}' + b" " * MAX_BYTES, id="over-64KB"),
+        pytest.param(b'[{"keys": []}]', id="not-an-object"),
+    ],
+)
+def test_bad_jwks_from_the_network_503(body: bytes) -> None:
+    with LocalJwks(body) as server:
+        w = World(fetcher=UrllibJwksFetcher(timeout=2.0), jwks_url=server.url)
+
+        response = w.library()
+
+    assert response.status_code == 503
+    assert response.json()["code"] == "unavailable"
+
+
+def test_failed_refetch_then_unknown_kid_503_not_401() -> None:
+    w = World()
+    assert w.library().status_code == 200
+    w.jwks.down = True
+    w.clock.current = NOW + timedelta(minutes=5)
+
+    assert w.library(w.token(kid="k2")).status_code == 503
+    w.clock.current += timedelta(seconds=10)
+    assert w.library(w.token(kid="k3")).status_code == 503  # throttled, still unavailable
+    assert w.library().status_code == 200  # the known key keeps working
+    assert len(w.jwks.calls) == 2
+
+
 # --- latest versions -----------------------------------------------------------------
 
 
@@ -311,6 +397,18 @@ def test_latest_versions_empty() -> None:
     w = World()
 
     assert w.latest([]).json() == {}
+    assert w.latest([",", " "]).json() == {}
+    missing = w.dnd.get("/api/v1/versions/latest", headers={"Authorization": f"Bearer {w.token()}"})
+    assert (missing.status_code, missing.json()) == (200, {})
+
+
+def test_own_archived_entries_left_out_of_library() -> None:
+    w = World()
+    kept = w.published(w.bob, name="Лишиться")
+    gone = w.published(w.bob, name="Видалю")
+    assert w.bob.delete(f"/api/v1/entries/{gone}").status_code == 204
+
+    assert [entry["id"] for entry in w.library().json()["entries"]] == [kept]
 
 
 def test_latest_versions_over_200_is_422() -> None:
