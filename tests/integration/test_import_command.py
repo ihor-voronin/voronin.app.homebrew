@@ -1,0 +1,125 @@
+"""`python -m homebrew.imports.open5e apply` against a real PostgreSQL 18 (`pytest -m integration`): the command
+as the app role, with the app's own dependencies and subscribers, so catalog rows and PNG cards are written."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import psycopg
+import pytest
+from conftest import Postgres
+
+from homebrew.authoring.domain.entry import source_entry_id
+from homebrew.db import migrate as migrations
+from homebrew.imports.open5e import EXIT_BUSY, EXIT_OK, EXIT_REJECTED, LOCK_KEY, main
+from homebrew.shared.system_authors import OPEN_MATERIALS_SUB
+
+pytestmark = pytest.mark.integration
+
+DRAFTS = Path(__file__).resolve().parents[1] / "authoring" / "fixtures"
+SOURCE = {
+    "document_key": "deepm",
+    "document_title": "Deep Magic for 5th Edition",
+    "publisher": "Kobold Press",
+    "authors": "Dan Dillon, Chris Harris",
+    "game_system": "5e-2014",
+    "license": "OGL-1.0a",
+    "url": "https://open5e.com/spells/deepm",
+}
+KEYS = {"spell": "spells/deepm/a", "item": "magicitems/deepm/b", "feat": "feats/deepm/c"}
+
+
+def record(kind: str, **draft_changes) -> dict:
+    draft = json.loads((DRAFTS / f"{kind}.json").read_text(encoding="utf-8"))
+    return {"source_key": KEYS[kind], "kind": kind, "draft": {**draft, **draft_changes}, "source": SOURCE}
+
+
+def write(path: Path, records: list) -> Path:
+    path.write_text(json.dumps({"records": records}, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+@pytest.fixture
+def env(pg: Postgres) -> dict[str, str]:
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        migrations.migrate(connection)
+    return {
+        "HOMEBREW_DATABASE_URL": pg.app_url,  # the app role, as on the server (database.env)
+        "HOMEBREW_ID_CLIENT_ID": "cid",
+        "HOMEBREW_LOGIN_KEY": "a1" * 32,
+    }
+
+
+def rows(pg: Postgres, sql: str) -> list[tuple]:
+    with psycopg.connect(pg.owner_url) as connection:
+        return connection.execute(sql).fetchall()
+
+
+def test_apply_writes_entries_sources_catalog_rows_and_cards(
+    env: dict[str, str], pg: Postgres, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    batch = write(tmp_path / "deepm-001.uk.json", [record("spell"), record("item"), record("feat")])
+
+    assert main(["apply", str(tmp_path)], env) == EXIT_OK
+
+    assert f"{batch}: created 3, updated 0, unchanged 0, rejected 0" in capsys.readouterr().out
+    ids = sorted(source_entry_id(key) for key in KEYS.values())
+    assert rows(pg, "SELECT entry_id, author_sub FROM catalog_entries ORDER BY 1") == [
+        (entry_id, OPEN_MATERIALS_SUB) for entry_id in ids
+    ]
+    assert rows(pg, "SELECT entry_id FROM entry_versions WHERE card_png IS NOT NULL ORDER BY 1") == [
+        (entry_id,) for entry_id in ids
+    ]
+    assert rows(pg, "SELECT count(*) FROM entry_sources") == [(3,)]
+    assert rows(pg, "SELECT DISTINCT visibility FROM entries") == [("public",)]
+
+    # Again: nothing changes. With one translation edited: exactly one new version.
+    assert main(["apply", str(batch)], env) == EXIT_OK
+    assert "total: created 0, updated 0, unchanged 3, rejected 0" in capsys.readouterr().out
+    write(batch, [record("spell", name_uk="Виправлена назва"), record("item"), record("feat")])
+    assert main(["apply", str(batch)], env) == EXIT_OK
+    assert "total: created 0, updated 1, unchanged 2, rejected 0" in capsys.readouterr().out
+    assert rows(pg, "SELECT entry_id, max(n) FROM entry_versions GROUP BY 1 HAVING max(n) > 1") == [
+        (source_entry_id(KEYS["spell"]), 2)
+    ]
+    assert rows(pg, f"SELECT name_uk FROM catalog_entries WHERE entry_id = '{source_entry_id(KEYS['spell'])}'") == [
+        ("Виправлена назва",)
+    ]
+
+
+def test_a_rejected_record_leaves_the_rest_applied(
+    env: dict[str, str], pg: Postgres, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    batch = write(tmp_path / "a.json", [record("spell", name_uk=""), record("feat")])
+
+    assert main(["apply", str(batch)], env) == EXIT_REJECTED
+
+    assert f"  rejected {KEYS['spell']}: " in capsys.readouterr().out
+    assert rows(pg, "SELECT entry_id FROM catalog_entries") == [(source_entry_id(KEYS["feat"]),)]
+
+
+def test_dry_run_writes_nothing(
+    env: dict[str, str], pg: Postgres, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    batch = write(tmp_path / "a.json", [record("spell"), record("feat")])
+
+    assert main(["apply", "--dry-run", str(batch)], env) == EXIT_OK
+
+    assert "total: created 2, updated 0, unchanged 0, rejected 0" in capsys.readouterr().out
+    assert rows(pg, "SELECT count(*) FROM entries") == [(0,)]
+
+
+def test_a_second_run_stops_while_the_lock_is_held(
+    env: dict[str, str], pg: Postgres, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    batch = write(tmp_path / "a.json", [record("spell")])
+    with psycopg.connect(pg.app_url, autocommit=True) as other:  # another run, as the same role
+        other.execute("SELECT pg_advisory_lock(%s)", (LOCK_KEY,))
+
+        assert main(["apply", str(batch)], env) == EXIT_BUSY
+
+        assert "another import is running" in capsys.readouterr().err
+        assert rows(pg, "SELECT count(*) FROM entries") == [(0,)]
+    # The holder is gone (its session ended): the next run takes the lock.
+    assert main(["apply", str(batch)], env) == EXIT_OK

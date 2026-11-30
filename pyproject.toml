@@ -305,3 +305,46 @@ modules = [
     "homebrew.publishing.domain",
     "homebrew.catalog.domain",
 ]
+
+[[tool.importlinter.contracts]]
+name = "homebrew.imports writes through homebrew.main's wiring: no context's infrastructure or api, no driver"
+type = "forbidden"
+source_modules = ["homebrew.imports"]
+forbidden_modules = [
+    "homebrew.identity.infrastructure",
+    "homebrew.identity.api",
+    "homebrew.authoring.infrastructure",
+    "homebrew.authoring.api",
+    "homebrew.library.infrastructure",
+    "homebrew.library.api",
+    "homebrew.cards.infrastructure",
+    "homebrew.cards.api",
+    "homebrew.publishing.infrastructure",
+    "homebrew.publishing.api",
+    "homebrew.catalog.infrastructure",
+    "homebrew.catalog.api",
+    "homebrew.web",
+    "fastapi",
+    "starlette",
+    "psycopg",
+    "psycopg_pool",
+]
+# homebrew.main imports all of these itself: only what homebrew.imports imports directly is checked.
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Nothing imports the commands in homebrew.imports"
+type = "forbidden"
+source_modules = [
+    "homebrew.main",
+    "homebrew.identity",
+    "homebrew.authoring",
+    "homebrew.library",
+    "homebrew.cards",
+    "homebrew.publishing",
+    "homebrew.catalog",
+    "homebrew.shared",
+    "homebrew.db",
+    "homebrew.web",
+]
+forbidden_modules = ["homebrew.imports"]

@@ -3,7 +3,7 @@
 import logging
 
 from homebrew.cards.application.service import CardService
-from homebrew.shared.events import EventBus, SharingChanged, VersionPublished
+from homebrew.shared.events import EntrySourceChanged, EventBus, SharingChanged, VersionPublished
 
 logger = logging.getLogger("homebrew.cards")
 
@@ -11,6 +11,7 @@ logger = logging.getLogger("homebrew.cards")
 def subscribe(bus: EventBus, cards: CardService) -> None:
     bus.subscribe(VersionPublished, lambda event: on_version_published(cards, event))
     bus.subscribe(SharingChanged, lambda event: on_sharing_changed(cards, event))
+    bus.subscribe(EntrySourceChanged, lambda event: on_source_changed(cards, event))
 
 
 def on_version_published(cards: CardService, event: VersionPublished) -> None:
@@ -24,6 +25,14 @@ def on_version_published(cards: CardService, event: VersionPublished) -> None:
 
 def on_sharing_changed(cards: CardService, event: SharingChanged) -> None:
     """Sharing settings include whether the author is named: cards drawn with the old setting are dropped."""
+    try:
+        cards.forget(event.entry_id)
+    except Exception:
+        logger.exception("cards of %s were not dropped", event.entry_id)
+
+
+def on_source_changed(cards: CardService, event: EntrySourceChanged) -> None:
+    """The credit line of an open material's cards names its source: cards drawn with the old one are dropped."""
     try:
         cards.forget(event.entry_id)
     except Exception:

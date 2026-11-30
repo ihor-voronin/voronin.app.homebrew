@@ -128,6 +128,68 @@ loaded at startup) adds ~18 MiB: measured 2026-11-30 with the same 200 entries a
 before), cgroup peak 104–107 MiB with three library bodies at once (84 before), all at 128m. The memory test now
 runs under `--memory 160m --memory-swap 160m` and fails above 140 MiB.
 
+### Open materials: the import command (owner runbook)
+
+Translated open-licensed entries (Open5e documents under CC-BY-4.0, OGL 1.0a or ORC; `docs/superpowers/specs/2026-11-30-open5e-import-design.md`)
+go on the site through `python -m homebrew.imports.open5e apply`. It never runs inside the app container: it runs in
+a one-off container of the **image the app is running**, on the `pg` network, as the app role (`database.env`), with
+the app's settings (`.env`). It uses the app's own services and event subscribers (`homebrew.main.wire`), so the
+catalog rows and the PNG cards are written as a publish in the app writes them.
+
+For each record it does the following:
+
+- Creates or updates the entry by its `source_key`. The id is deterministic, the author is «Відкриті матеріали»,
+  the entry is public, and no quota applies.
+- Publishes a new version only when the translation changed.
+- Stores the provenance. A changed provenance drops the entry's stored cards, so their credit line is redrawn.
+
+A re-run with the same files changes nothing.
+
+1. **Batch files to the server**, readable by the image's user (uid 10001):
+   `scp -r <batch dir> <server>:/tmp/<wave>`, then on the server
+   `sudo mkdir -p /opt/homebrew/import && sudo mv /tmp/<wave> /opt/homebrew/import/ && sudo chmod -R a+rX /opt/homebrew/import`.
+2. **The running image**: `IMAGE=$(docker inspect -f '{{.Config.Image}}' homebrew-app)`. The import must match the
+   code that serves the site: the same contract, build key and card renderer.
+3. **Check first** (writes nothing, takes no lock; reports what would be created, updated or unchanged and every
+   rejected record):
+
+   ```
+   docker run --rm --network pg --memory 256m --memory-swap 256m \
+     --env-file /opt/homebrew/.env --env-file /opt/homebrew/database.env \
+     -v /opt/homebrew/import/<wave>:/import:ro "$IMAGE" \
+     python -m homebrew.imports.open5e apply --dry-run /import
+   ```
+
+4. **Apply**: the same command without `--dry-run`.
+5. **Read the report.** It has one line per file: `created N, updated N, unchanged N, rejected N`. Under each file
+   is every `rejected <source_key>: <reason>`, then a `total:` line.
+   - Exit codes: `0` when all is applied, `1` when anything was rejected (the rest of its file is still applied), `2`
+     for a usage error, `3` when another import is running.
+   - Fix the rejected records and apply the same files again: what is already there reports `unchanged`.
+6. **Clean up**: `sudo rm -r /opt/homebrew/import/<wave>`.
+
+Notes:
+
+- **Paths.** Give the directory (`/import`; its `*.json` are read recursively, in name order), files, or a *quoted*
+  pattern (`'/import/*.json'`). An unquoted `/import/*.json` is expanded by the server's shell, which cannot see the
+  container's `/import`, so the pattern reaches the command unexpanded. The command expands patterns itself.
+- **One run at a time.** A writing run holds a PostgreSQL advisory lock (the bytes of `hbimport`) for its whole
+  length. A second run exits at once with code 3 («another import is running»). The lock ends with the run's
+  connection, so a killed run never leaves it behind.
+- **Batch format.** `{"records": [{"source_key", "kind", "draft", "source"}]}`:
+  - `kind`: the category as the editor names it (`spell`, `item`, `feat`, …).
+  - `draft`: the editor's draft JSON, in Ukrainian.
+  - `source`: `document_key`, `document_title`, `publisher`, `authors`, `game_system`, `license` (`CC-BY-4.0` |
+    `OGL-1.0a` | `ORC`), `url` (http(s)).
+  - A `source_key` that appears twice in one run is rejected the second time.
+- **Rights.** The app role's DML is enough: `entries`, `entry_versions`, `entry_sources`, `catalog_entries`. The system
+  author's `users` row comes from migration 0005, so the release that adds the command must be deployed (migrated)
+  first.
+- **Memory.** Measured 2026-11-30 on the runtime image: a 40-record file (spells, magic items, feats with ~2 KB of
+  text each) peaks at 77 MiB (cgroup `memory.peak`, page cache included). The run includes the Ukrainian analyzer and
+  draws 40 PNG cards. `--memory 256m` leaves room for longer texts; the app's own 160 MB is not touched
+  (`tests/integration/test_image.py::test_import_command_in_a_one_off_container`).
+
 ### First deploy (owner runbook)
 
 1. **Repository.** Add the git-crypt key as the Actions secret `GIT_CRYPT_KEY` (`git-crypt export-key` → base64,

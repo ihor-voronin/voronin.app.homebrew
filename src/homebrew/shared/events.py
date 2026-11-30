@@ -50,6 +50,13 @@ class EntryForked(DomainEvent):
 
 
 @dataclass(frozen=True)
+class EntrySourceChanged(DomainEvent):
+    """An open material's provenance changed (a re-import): what its cards credit may differ."""
+
+    entry_id: str
+
+
+@dataclass(frozen=True)
 class EntryArchived(DomainEvent):
     entry_id: str
 

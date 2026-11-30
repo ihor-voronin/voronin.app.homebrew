@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+
+import psycopg
 from psycopg_pool import ConnectionPool
 
 
@@ -32,3 +36,17 @@ def ping(pool: ConnectionPool, *, timeout: float = PING_TIMEOUT_S) -> None:
     with pool.connection(timeout=timeout) as conn:
         conn.execute(f"SET LOCAL statement_timeout = {int(timeout * 1000)}")
         conn.execute("SELECT 1")
+
+
+@contextmanager
+def advisory_lock(url: str, key: int, *, name: str = "homebrew-import") -> Iterator[bool]:
+    """Tries PostgreSQL's session advisory lock `key` on a connection of its own and holds it until the block ends;
+    yields whether it was taken (held by another session: `False` at once, no waiting). The lock also ends with the
+    connection, so a killed holder never leaves it behind."""
+    with psycopg.connect(url, autocommit=True, application_name=name) as conn:
+        taken = conn.execute("SELECT pg_try_advisory_lock(%s)", (key,)).fetchone()[0]
+        try:
+            yield taken
+        finally:
+            if taken:
+                conn.execute("SELECT pg_advisory_unlock(%s)", (key,))

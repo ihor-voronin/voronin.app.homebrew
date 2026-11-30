@@ -168,3 +168,68 @@ def test_image_migrates_as_owner_and_runs_as_the_app_role(stack: Stack) -> None:
     output = (logs.stdout + logs.stderr).lower()
     assert "permission denied" not in output
     assert "traceback" not in output
+
+
+# --- the import command in a one-off container (README, «Open materials») -------------------------------------------
+
+#: A batch of 40 records like wave 1's: spells, magic items and feats with a few paragraphs of text each.
+BATCH_SIZE = 40
+#: The one-off container's limit in the runbook (the app keeps its own 160 MB).
+IMPORT_MEMORY = "256m"
+PARAGRAPH = (
+    "Ви простягаєте руку, і з кінчиків пальців зривається тремтливе світло. Кожна істота на ваш вибір у межах "
+    "9 метрів має зробити рятівний кидок Мудрості; у разі провалу вона отримує 3к8 шкоди психікою і до кінця "
+    "свого наступного ходу не може здійснювати реакції. "
+)
+
+
+def import_batch() -> dict:
+    records = []
+    for i in range(BATCH_SIZE):
+        kind = ("spell", "item", "feat")[i % 3]
+        draft = json.loads((DRAFTS / f"{kind}.json").read_text(encoding="utf-8"))
+        draft.update(name_uk=f"Відкритий запис {i}", name_en=f"Open record {i}", text_uk=f"{PARAGRAPH}\n\n" * 8)
+        records.append({
+            "source_key": f"{kind}s/test/record-{i}",
+            "kind": kind,
+            "draft": draft,
+            "source": {
+                "document_key": "test", "document_title": "Test Book", "publisher": "Test Press",
+                "authors": "A. Author", "game_system": "5e-2014", "license": "CC-BY-4.0",
+                "url": f"https://open5e.com/test/{i}",
+            },
+        })  # fmt: skip
+    return {"records": records}
+
+
+def test_import_command_in_a_one_off_container(stack: Stack, tmp_path: Path) -> None:
+    """As the runbook runs it: the deployed image, the app role, the batch directory mounted read-only. Its peak
+    memory is measured from the container's cgroup (`memory.peak`, page cache included)."""
+    migrate = run_image(stack, "--rm", IMAGE, "python", "-m", "homebrew.db", "migrate", env={
+        "HOMEBREW_DATABASE_URL": stack.owner_url})  # fmt: skip
+    assert migrate.returncode == 0, migrate.stdout + migrate.stderr
+    (tmp_path / "batch-001.uk.json").write_text(json.dumps(import_batch(), ensure_ascii=False), encoding="utf-8")
+    command = "python -m homebrew.imports.open5e apply /import; code=$?; cat /sys/fs/cgroup/memory.peak; exit $code"
+    env = {
+        "HOMEBREW_DATABASE_URL": stack.app_url,
+        "HOMEBREW_ID_CLIENT_ID": "401868853128265733",
+        "HOMEBREW_LOGIN_KEY": secrets.token_hex(32),
+    }
+
+    first = run_image(stack, "--rm", "--memory", IMPORT_MEMORY, "--memory-swap", IMPORT_MEMORY,
+                      "-v", f"{tmp_path}:/import:ro", IMAGE, "sh", "-c", command, env=env)  # fmt: skip
+    again = run_image(stack, "--rm", "--memory", IMPORT_MEMORY, "--memory-swap", IMPORT_MEMORY,
+                      "-v", f"{tmp_path}:/import:ro", IMAGE, "sh", "-c", command, env=env)  # fmt: skip
+
+    assert first.returncode == 0, first.stdout + first.stderr
+    assert f"total: created {BATCH_SIZE}, updated 0, unchanged 0, rejected 0" in first.stdout
+    assert again.returncode == 0, again.stdout + again.stderr
+    assert f"total: created 0, updated 0, unchanged {BATCH_SIZE}, rejected 0" in again.stdout
+    peak_mib = int(first.stdout.strip().splitlines()[-1]) / 2**20
+    print(f"import of {BATCH_SIZE} records: cgroup memory.peak {peak_mib:.0f} MiB")  # noqa: T201
+    assert peak_mib < 200, peak_mib
+    counts = docker("exec", stack.pg, "psql", "-U", "postgres", "-d", PROJECT, "-tA", "-c",
+                    "SELECT (SELECT count(*) FROM catalog_entries WHERE author_sub = 'system:open-materials'), "
+                    "(SELECT count(*) FROM entry_versions v JOIN entry_sources s USING (entry_id) "
+                    "WHERE v.card_png IS NOT NULL)").stdout.strip()  # fmt: skip
+    assert counts == f"{BATCH_SIZE}|{BATCH_SIZE}"

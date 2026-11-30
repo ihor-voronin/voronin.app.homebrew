@@ -37,6 +37,7 @@ from homebrew.shared.events import (
     EntryArchived,
     EntryCreated,
     EntryForked,
+    EntrySourceChanged,
     EventBus,
     SharingChanged,
     VersionPublished,
@@ -87,6 +88,17 @@ class ImportResult:
     status: str
     entry_id: str
     n: int
+
+
+@dataclass(frozen=True)
+class _ImportRequest:
+    """One `import_entry` call's input, as its steps share it."""
+
+    source: EntrySource
+    category: str
+    draft: Draft
+    now: datetime
+    dry_run: bool
 
 
 @dataclass(frozen=True)
@@ -185,7 +197,7 @@ class AuthoringService:
         return fork
 
     def import_entry(
-        self, source: EntrySource, category: str, draft: Draft, *, now: datetime | None = None
+        self, source: EntrySource, category: str, draft: Draft, *, now: datetime | None = None, dry_run: bool = False
     ) -> ImportResult:
         """Creates or updates the open material `source.source_key` (the import command only; no HTTP route calls
         it). The entry's id is `source_entry_id` (the next attempt while the id is another entry's), its author the
@@ -195,15 +207,16 @@ class AuthoringService:
 
         A draft that does not build, or a category other than the stored entry's, is `ImportRejected` with nothing
         written; a re-run with the same input writes nothing and is `unchanged`. `now` stamps what is written
-        (default: the clock)."""
+        (default: the clock). `dry_run` checks the same and answers what would happen, writing nothing."""
         if category not in CATEGORIES:
             raise ValueError(f"Категорія {category!r} не підтримується: лише {', '.join(CATEGORIES)}")
         _check_size(draft)
         now = now if now is not None else self._clock.now()
         entry_id = self._store.entry_for_source(source.source_key)
+        request = _ImportRequest(source, category, draft, now, dry_run)
         if entry_id is None:
-            return self._import_new(source, category, draft, now)
-        return self._import_existing(entry_id, source, category, draft, now)
+            return self._import_new(request)
+        return self._import_existing(entry_id, request)
 
     def source_of(self, entry_id: str) -> EntrySource | None:
         """The provenance of an imported entry; `None` for a user's entry or an unknown id. For the entry page: the
@@ -220,7 +233,8 @@ class AuthoringService:
             return None
         return self._store.origin_source(entry_id, MAX_FORK_HOPS)
 
-    def _import_new(self, source: EntrySource, category: str, draft: Draft, now: datetime) -> ImportResult:
+    def _import_new(self, request: _ImportRequest) -> ImportResult:
+        source, category, draft, now = request.source, request.category, request.draft, request.now
         entry = HomebrewEntry(
             id=self._free_source_id(source.source_key),
             author_sub=OPEN_MATERIALS_SUB,
@@ -231,6 +245,8 @@ class AuthoringService:
             created_at=now,
         )
         compendium, mechanics = self._build_import(source, entry)
+        if request.dry_run:
+            return ImportResult("created", entry.id, 1)
         digest = content_hash(compendium, mechanics)
         self._store.create_imported(entry, DraftHash(digest, self._build_key), source, now)
         self._bus.publish(EntryCreated(entry_id=entry.id, author_sub=entry.author_sub, category=category))
@@ -238,9 +254,8 @@ class AuthoringService:
         self._bus.publish(VersionPublished(entry_id=entry.id, n=1, author_sub=entry.author_sub))
         return ImportResult("created", entry.id, 1)
 
-    def _import_existing(
-        self, entry_id: str, source: EntrySource, category: str, draft: Draft, now: datetime
-    ) -> ImportResult:
+    def _import_existing(self, entry_id: str, request: _ImportRequest) -> ImportResult:
+        source, category, draft, now = request.source, request.category, request.draft, request.now
         entry = self._store.get(entry_id)
         if entry is None:  # the provenance references the entry: only a broken database gets here
             raise NotFound(entry_id)
@@ -253,27 +268,33 @@ class AuthoringService:
             raise ImportRejected(source.source_key, [Problem("category", message)])
         compendium, mechanics = self._build_import(source, replace(entry, draft=draft))
         digest = content_hash(compendium, mechanics)
-        changed = False
-
-        if entry.draft.to_json() != draft.to_json():
-            rev = self._store.save_draft(entry_id, draft, entry.draft_rev, DraftHash(digest, self._build_key))
-            self._bus.publish(DraftEdited(entry_id=entry_id, draft_rev=rev))
-            changed = True
-        if entry.visibility is not Visibility.PUBLIC or not entry.show_author:
-            self._store.set_sharing(entry_id, Visibility.PUBLIC, True)
-            self._bus.publish(SharingChanged(entry_id=entry_id, visibility=Visibility.PUBLIC.value, show_author=True))
-            changed = True
         latest = self._store.latest(entry_id)
         n = latest.n if latest is not None else 0
-        if latest is None or latest.hash != digest:
+        draft_changed = entry.draft.to_json() != draft.to_json()
+        sharing_changed = entry.visibility is not Visibility.PUBLIC or not entry.show_author
+        source_changed = self._store.source(entry_id) != source
+        publish = latest is None or latest.hash != digest
+        if not (draft_changed or sharing_changed or source_changed or publish):
+            return ImportResult("unchanged", entry_id, n)
+        if request.dry_run:
+            return ImportResult("updated", entry_id, n + 1 if publish else n)
+
+        if draft_changed:
+            rev = self._store.save_draft(entry_id, draft, entry.draft_rev, DraftHash(digest, self._build_key))
+            self._bus.publish(DraftEdited(entry_id=entry_id, draft_rev=rev))
+        if sharing_changed:
+            self._store.set_sharing(entry_id, Visibility.PUBLIC, True)
+            self._bus.publish(SharingChanged(entry_id=entry_id, visibility=Visibility.PUBLIC.value, show_author=True))
+        # The provenance (and `imported_at`, the last import that changed the entry) before the version: the card
+        # drawn for a new version credits the new source, and older cards are dropped when it changed.
+        self._store.save_source(entry_id, source, now)
+        if source_changed:
+            self._bus.publish(EntrySourceChanged(entry_id=entry_id))
+        if publish:
             n += 1
             self._store.add_version(EntryVersion(entry_id, n, compendium, mechanics, digest, now))
             self._bus.publish(VersionPublished(entry_id=entry_id, n=n, author_sub=entry.author_sub))
-            changed = True
-        if changed or self._store.source(entry_id) != source:  # `imported_at`: the last import that changed it
-            self._store.save_source(entry_id, source, now)
-            changed = True
-        return ImportResult("updated" if changed else "unchanged", entry_id, n)
+        return ImportResult("updated", entry_id, n)
 
     def _build_import(self, source: EntrySource, entry: HomebrewEntry) -> tuple[dict, dict | None]:
         built = self._build(entry)

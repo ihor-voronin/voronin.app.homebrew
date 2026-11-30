@@ -29,6 +29,7 @@ from homebrew.shared.events import (
     DraftEdited,
     EntryCreated,
     EntryForked,
+    EntrySourceChanged,
     SharingChanged,
     VersionPublished,
 )
@@ -168,6 +169,48 @@ def test_imported_at_follows_every_change(service, store):
 
     service.import_entry(SOURCE, "spell", spell(name_uk="Огидна поява"), now=at(2026, 12, 2))  # a new version only
     assert store.sources[first.entry_id] == (SOURCE, at(2026, 12, 2))
+
+
+def test_a_changed_source_is_announced_and_saved_before_the_new_version(service, store, bus):
+    first = service.import_entry(SOURCE, "spell", spell())
+    renamed = replace(SOURCE, document_title="Deep Magic")
+    seen: list = []
+    bus.subscribe(VersionPublished, lambda event: seen.append(service.source_of(event.entry_id)))
+
+    service.import_entry(renamed, "spell", spell())  # provenance only
+    service.import_entry(renamed, "spell", spell(name_uk="Інша"))  # a new version only
+    service.import_entry(SOURCE, "spell", spell(name_uk="Ще інша"))  # both
+
+    assert [e.entry_id for e in bus.of(EntrySourceChanged)] == [first.entry_id, first.entry_id]
+    assert seen == [renamed, SOURCE]  # a card drawn for a new version already sees its provenance
+
+
+def test_dry_run_reports_what_would_happen_and_writes_nothing(service, store, bus):
+    assert service.import_entry(SOURCE, "spell", spell(), dry_run=True) == ImportResult(
+        "created", source_entry_id(KEY), 1
+    )
+    assert (store.entries, store.sources, bus.events) == ({}, {}, [])
+
+    first = service.import_entry(SOURCE, "spell", spell())
+    events = len(bus.events)
+
+    assert service.import_entry(SOURCE, "spell", spell(), dry_run=True) == ImportResult("unchanged", first.entry_id, 1)
+    assert service.import_entry(SOURCE, "spell", spell(name_uk="Інша"), dry_run=True) == ImportResult(
+        "updated", first.entry_id, 2
+    )
+    moved = replace(SOURCE, license="CC-BY-4.0")
+    assert service.import_entry(moved, "spell", spell(), dry_run=True) == ImportResult("updated", first.entry_id, 1)
+    assert len(bus.events) == events
+    entry = store.get(first.entry_id)
+    assert (entry.draft_rev, entry.latest_version, service.source_of(entry.id)) == (1, 1, SOURCE)
+
+
+def test_dry_run_still_rejects(service):
+    with pytest.raises(ImportRejected):
+        service.import_entry(SOURCE, "spell", spell(name_uk=""), dry_run=True)
+    service.import_entry(SOURCE, "spell", spell())
+    with pytest.raises(ImportRejected):
+        service.import_entry(SOURCE, "feat", fixture("feat"), dry_run=True)
 
 
 def test_import_restores_public_sharing(service, store, bus):
@@ -521,6 +564,16 @@ def test_a_published_fork_credits_what_it_is_based_on(w: World) -> None:
     assert {(card.author, card.credit) for card in fork_cards} == {
         ("Богдан", "На основі: Deep Magic for 5th Edition, Kobold Press · OGL-1.0a")
     }
+
+
+def test_a_changed_source_redraws_the_cards_with_the_new_credit(w: World) -> None:
+    entry_id = w.imported()
+    w.anon.get(f"/api/v1/entries/{entry_id}/versions/1/card.png")
+
+    w.authoring.import_entry(replace(SOURCE, document_title="Deep Magic"), "spell", spell())  # no new version
+    w.anon.get(f"/api/v1/entries/{entry_id}/versions/1/card.png")
+
+    assert [card.credit for card in w.renderer.drawn][-1] == "Джерело: Deep Magic, Kobold Press · OGL-1.0a"
 
 
 def test_a_user_entry_card_has_no_credit(w: World) -> None:

@@ -135,17 +135,24 @@ def build_deps(settings: Settings) -> Deps:
     )
 
 
-def create_app(settings: Settings, *, deps: Deps | None = None, error_transport: Any | None = None) -> FastAPI:
-    """`error_transport` replaces the SDK's HTTP transport (tests only; Sentry is off without a DSN anyway)."""
-    init_error_reporting(settings, EXPECTED_ERRORS, transport=error_transport)
-    install_access_log_filter()
-    deps = deps if deps is not None else build_deps(settings)
+@dataclass(frozen=True)
+class Services:
+    """The application services on one event bus, with every subscription between the contexts."""
 
-    app = FastAPI(title="homebrew.voronin.app", lifespan=_lifespan(deps))
-    app.state.settings = settings
-    app.state.deps = deps
-    app.state.clock = deps.clock
+    bus: EventBus
+    authoring: AuthoringService
+    auth: AuthService
+    library: LibraryService
+    cards: CardService
+    #: `None` without `deps.catalog_store`.
+    catalog: CatalogService | None
+    publishing: PublishingService
 
+
+def wire(deps: Deps) -> Services:
+    """The services on `deps` and their event subscriptions (catalog rows, cards, account merges). The app serves
+    them (`create_app`); the import command writes through them (`homebrew.imports`), so an import produces the same
+    catalog rows and cards a publish in the app does."""
     bus = EventBus()
     authoring = AuthoringService(deps.entries, deps.contract, deps.clock, bus)
     auth = AuthService(deps.users, deps.sessions, deps.id_provider, deps.clock, bus)
@@ -159,14 +166,38 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     bus.subscribe(AccountsMerged, library.on_accounts_merged)
     cards = CardService(authoring, auth, deps.card_renderer or PillowCardRenderer(), deps.cards)
     subscribe_cards(bus, cards)
-    app.state.bus = bus
-    app.state.catalog = _wire_catalog(deps, authoring, bus)
+    return Services(
+        bus=bus,
+        authoring=authoring,
+        auth=auth,
+        library=library,
+        cards=cards,
+        catalog=_wire_catalog(deps, authoring, bus),
+        publishing=PublishingService(library, authoring, deps.dnd_verifier),
+    )
+
+
+def create_app(settings: Settings, *, deps: Deps | None = None, error_transport: Any | None = None) -> FastAPI:
+    """`error_transport` replaces the SDK's HTTP transport (tests only; Sentry is off without a DSN anyway)."""
+    init_error_reporting(settings, EXPECTED_ERRORS, transport=error_transport)
+    install_access_log_filter()
+    deps = deps if deps is not None else build_deps(settings)
+
+    app = FastAPI(title="homebrew.voronin.app", lifespan=_lifespan(deps))
+    app.state.settings = settings
+    app.state.deps = deps
+    app.state.clock = deps.clock
+
+    services = wire(deps)
+    authoring, auth = services.authoring, services.auth
+    app.state.bus = services.bus
+    app.state.catalog = services.catalog
     app.state.authoring = authoring
     app.state.auth = auth
     app.state.catalog_names = auth.names
-    app.state.library = library
-    app.state.cards = cards
-    app.state.publishing = PublishingService(library, authoring, deps.dnd_verifier)
+    app.state.library = services.library
+    app.state.cards = services.cards
+    app.state.publishing = services.publishing
 
     install_problem_handlers(app)
     install_cross_site_guard(app)
