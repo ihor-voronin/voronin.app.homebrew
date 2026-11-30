@@ -36,7 +36,8 @@ describe("NewPage", () => {
     expect(body.category).toBe("item");
     expect(body.draft.name_uk).toBe("Компас");
     expect(body.draft.data).toMatchObject({ magical: false, rarity: null });
-    expect(track).toHaveBeenCalledWith("entry-create", { kind: "item" });
+    expect(track).toHaveBeenCalledTimes(1);
+    expect(track.mock.calls[0][0]({ url: "real" })).toMatchObject({ name: "entry-create", data: { kind: "item" } });
   });
 
   it("preselects ?kind= and keeps classes, subclasses and species for later", async () => {

@@ -11,6 +11,7 @@ import { NotFoundPage } from "../features/placeholder/NotFoundPage";
 import { Placeholder } from "../features/placeholder/Placeholder";
 import { Header } from "./Header";
 import { LoginNotice } from "./LoginNotice";
+import { usePageViews } from "./usePageViews";
 
 /** Addresses that are the server's, not a screen of the app: a click on them is a real navigation. */
 const SERVER_PATHS = /^\/(api|assets)\/|^\/(robots\.txt|sitemap\.xml)$/;
@@ -37,6 +38,7 @@ function useSpaLinks(): void {
 
 export function App() {
   useSpaLinks();
+  usePageViews();
   return (
     <>
       <Header />
