@@ -132,3 +132,9 @@ def write_json(path: Path, value: object) -> None:
 
 def read_json(path: Path) -> object:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def compact_name(name: str) -> str:
+    """`normalise_name` without its spaces too: the second key of the name checks, so a name split or joined
+    differently is the same name (`Eye bite` = `Eyebite`)."""
+    return normalise_name(name).replace(" ", "")

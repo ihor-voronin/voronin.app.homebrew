@@ -41,12 +41,16 @@ Every fetched record gets exactly one outcome, counted per document and kind in 
   would refuse for its shape. An English draft over half the import's size limit is refused too (Ukrainian takes two
   bytes a letter).
 - **skipped (dnd-sheet)** — dnd-sheet's compendium has an entry of the same kind with the same normalised English
-  name (accents, case, apostrophes and punctuation ignored). The names are pinned in `dnd_names/names.json` with the
-  dnd-sheet commit (`python -m tools.open5e.dnd`), so the tools work without the sibling repo. A spell under its SRD
-  name (`Arcane Hand`) counts as the handbook's (`Bigby's Hand`): `SRD_SPELL_NAMES` in `common.py`.
-- **skipped (duplicate)** — another taken document has a mapped record with the same name; the document listed first
-  in `INCLUDED` keeps it (`kp`, the Kobold Press compilation, is last). The reason says how alike the texts are and
-  when level/school (type/rarity, prerequisite) differ — then it is likely a different entry, not a reprint.
+  name (accents, case, apostrophes and punctuation ignored; also with the spaces removed, so `Eye bite` is
+  `Eyebite`). The names are pinned in `dnd_names/names.json` with the dnd-sheet commit (`python -m tools.open5e.dnd`),
+  so the tools work without the sibling repo. A spell under its SRD name (`Arcane Hand`) counts as the handbook's
+  (`Bigby's Hand`): `SRD_SPELL_NAMES` in `common.py`. Exceptions: `SAME_NAME_AS_DND` in `map.py` lists records that
+  share a dnd-sheet name but are other things (vom's Feather Token and Spider Staff); they are imported and the
+  report lists them, so the translation keeps their own name instead of dnd-sheet's.
+- **skipped (duplicate)** — a reprint: another taken document has a mapped record with the same name (same keys as
+  above), a text at least 80% alike (`REPRINT_RATIO`, `difflib`) and the same key facts (level and school, type and
+  rarity, or prerequisite). The document listed first in `INCLUDED` keeps it (`kp`, the Kobold Press compilation, is
+  last). Same-name records that differ are all imported and listed in the report as «same name, different content».
 - **unmappable** — the mapper cannot say it in homebrew's format (an unknown school, item category or rarity, no
   level, an unknown casting time, HTML it cannot convert, a draft the contract refuses): listed with the reason.
 
@@ -59,17 +63,18 @@ has started can move records between batches (a new record shifts the rest of it
 
 ### Fields
 
-Text is Open5e's Markdown (CRLF → LF, trailing spaces trimmed); the HTML some records carry (Spells That Don't Suck:
-tables, headings, lists, bold/italic, quotes) becomes Markdown, any other tag makes the record unmappable.
+Text is Open5e's Markdown (CRLF → LF, trailing spaces trimmed); the HTML some records carry (9 Spells That Don't Suck
+spells: 3 in the description, 6 in the higher-levels text; tables, headings, lists, bold/italic, quotes) becomes
+Markdown, any other tag makes the record unmappable.
 
 Spells → `level`, `school` (the eight schools; anything else is unmappable), `ritual`, `concentration`,
 `casting_time` (`1 action`, `1 bonus action`, `1 reaction, which you take when …` with the reaction's trigger,
 `10 minutes`, …), `range` (`range_text`), `components` (`V, S, M (material)`; a material text is kept even where
-Open5e's `material` flag is off), `duration` (`Concentration, up to 1 minute` for concentration spells), `classes`
+Open5e's `material` flag is off; Open5e's `material_cost` and `material_consumed` are added in the book's words,
+`worth at least 50 gp`, `which the spell consumes`, where the material text does not say them already), `duration` (`Concentration, up to 1 minute` for concentration spells), `classes`
 (`srd_wizard` → `wizard`; other class keys dropped; none → null), `at_higher_levels` (`higher_level`; when a book
 gives none, Open5e's per-level option texts as a list). Not copied: `target_type`, `target_count`, `range` (number),
-`shape_*`, `saving_throw_ability`, `attack_roll`, `damage_roll`, `damage_types`, `material_cost`,
-`material_consumed` and the options' numbers — Open5e's machine-readable restatement of the description, which is
+`shape_*`, `saving_throw_ability`, `attack_roll`, `damage_roll`, `damage_types` and the options' numbers — Open5e's machine-readable restatement of the description, which is
 kept whole.
 
 Magic items → `item_type` (Open5e category), `rarity`, `magical: true`, `attunement`, and from the base weapon or
@@ -78,8 +83,8 @@ armor: `base_item`, `group` (`martial weapon`, `heavy armor`, …), `damage` (`1
 `cost`/`weight` when not zero. An attunement condition (`by a wizard`) is appended to the text. Not copied: `size`
 (Open5e gives every magic item `tiny`) and the weapon/armor property descriptions (the rules' glossary).
 
-Feats → `prerequisite` (whole-italic `*…*` unwrapped, `N/A`/empty → null) and text = description + each benefit as a
-list item. Open5e's `type` is `GENERAL` for all of them.
+Feats → `prerequisite` (whole-italic `*…*` unwrapped, `N/A`/empty → null) and text = description + the benefits as one
+list (an item per benefit). Open5e's `type` is `GENERAL` for all of them.
 
 ## Tests
 

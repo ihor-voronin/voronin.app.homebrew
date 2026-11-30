@@ -43,6 +43,7 @@ from tools.open5e.common import (
     RAW_DIR,
     SRD_SPELL_NAMES,
     Kind,
+    compact_name,
     entry_license,
     normalise_name,
     read_json,
@@ -63,6 +64,17 @@ AUTHOR_FIXES = {
 }
 
 STATUSES = ("mapped", "skipped-dnd", "skipped-dup", "unmappable")
+
+#: Records whose name dnd-sheet also has, but which are other things: imported all the same (the report lists
+#: them; the translation keeps their own name instead of dnd-sheet's).
+SAME_NAME_AS_DND = {
+    "vom_feather-token": "new kinds of feather token (Cloud, ...), not the DMG's Feather Token",
+    "vom_spider-staff": "a staff of spider-web carving with charges, not Princes of the Apocalypse's Spider Staff",
+}
+#: Two same-name records of different documents are one reprint (the later one skipped) when their texts are at
+#: least this alike (`difflib` ratio) and their key facts (level and school, type and rarity, prerequisite) agree;
+#: otherwise both are imported.
+REPRINT_RATIO = 0.8
 
 
 class Unmappable(Exception):
@@ -147,12 +159,31 @@ def _range(record: dict) -> str | None:
 
 def _components(record: dict) -> str | None:
     parts = [letter for letter, flag in (("V", "verbal"), ("S", "somatic")) if record.get(flag)]
-    material = (record.get("material_specified") or "").strip()
+    material = _material(record)
     if material:
         parts.append(f"M ({material})")
     elif record.get("material"):
         parts.append("M")
     return ", ".join(parts) or None
+
+
+#: A material text that already states a price, or what happens to the material.
+_PRICED = re.compile(r"\d\s*(gp|sp|cp|pp|gold|silver|copper|platinum)\b|\bworth\b", re.IGNORECASE)
+_CONSUMED = re.compile(r"consum", re.IGNORECASE)
+
+
+def _material(record: dict) -> str:
+    """The material text, with Open5e's cost and consumed flags added in the book's words where the text does not
+    say them already (`a ruby` + 50 gp, consumed: `a ruby worth at least 50 gp, which the spell consumes`)."""
+    text = (record.get("material_specified") or "").strip()
+    if not text:
+        return ""
+    cost = _decimal(record.get("material_cost"))
+    if cost and not _PRICED.search(text):
+        text += f" worth at least {_number(cost)} gp"
+    if record.get("material_consumed") and not _CONSUMED.search(text):
+        text += ", which the spell consumes"
+    return text
 
 
 def _duration(raw: object, concentration: bool) -> str | None:
@@ -312,11 +343,9 @@ NO_PREREQUISITE = {"", "n/a", "none", "-", "—"}
 
 def map_feat(record: dict) -> dict:
     name = _name(record)
-    paragraphs = [_text(record.get("desc"))]
-    paragraphs += [
-        f"- {_text(benefit.get('desc'))}" for benefit in record.get("benefits") or [] if _text(benefit.get("desc"))
-    ]
-    text = "\n\n".join(p for p in paragraphs if p)
+    benefits = [_text(benefit.get("desc")) for benefit in record.get("benefits") or []]
+    items = "\n".join(f"- {benefit}" for benefit in benefits if benefit)  # one list, not a paragraph each
+    text = "\n\n".join(part for part in (_text(record.get("desc")), items) if part)
     return _draft(name, text, {"prerequisite": normalise_prerequisite(record.get("prerequisite"))})
 
 
@@ -531,6 +560,7 @@ class Outcome:
     record: dict | None = field(default=None, repr=False)  # the batch record (mapped only)
     facts: str = ""  # what a duplicate's reason compares: level and school, type and rarity, prerequisite
     text: str = ""
+    note: str = ""  # a mapped record sharing its name with another one: why it is imported all the same
 
 
 def check_record(record: dict, contract: FormatContract) -> list[str]:
@@ -581,8 +611,10 @@ def _map_one(
     name = (record.get("name") or "").strip()
     outcome = Outcome(category, document.key, record["key"], name)
     if reason := _dnd_has(category, name, dnd_names.get(category, {})):
-        outcome.status, outcome.reason = "skipped-dnd", reason
-        return outcome
+        if record["key"] not in SAME_NAME_AS_DND:
+            outcome.status, outcome.reason = "skipped-dnd", reason
+            return outcome
+        outcome.note = f"{reason}, but this is another one: {SAME_NAME_AS_DND[record['key']]}"
     if document.license is None:
         outcome.status, outcome.reason = (
             "unmappable",
@@ -614,10 +646,11 @@ _SRD_BOOK_NAMES = {normalise_name(srd): book for srd, book in SRD_SPELL_NAMES.it
 
 
 def _dnd_has(category: str, name: str, dnd_names: dict[str, str]) -> str | None:
-    """Why dnd-sheet already has this name (under it, or a spell under its handbook name), or None."""
+    """Why dnd-sheet already has this name (as it is, written split or joined differently, or a spell under its
+    handbook name), or None. `dnd_names`: by `normalise_name` and by `compact_name`."""
     if not name:
         return None
-    if found := dnd_names.get(normalise_name(name)):
+    if found := dnd_names.get(normalise_name(name)) or dnd_names.get(compact_name(name)):
         return f"dnd-sheet has a {category} named '{found}'"
     book_name = _SRD_BOOK_NAMES.get(normalise_name(name)) if category == "spell" else None
     if book_name and (found := dnd_names.get(normalise_name(book_name))):
@@ -634,23 +667,45 @@ def _facts(category: str, data: dict) -> str:
 
 
 def _skip_duplicates(outcomes: list[Outcome]) -> None:
-    """Of the mapped records with the same kind and normalised name, the first document in `INCLUDED` (then the
-    smaller key) keeps it; the others are skipped, saying whether they even look like the same thing."""
+    """Of the mapped records with the same kind and name (`compact_name`), a reprint is imported once: a record
+    whose text is at least `REPRINT_RATIO` alike to a kept one's and whose key facts agree is skipped. The kept one
+    is the first document in `INCLUDED` (then the smaller key). Records that only share the name are all imported,
+    each noted for the report."""
     groups: dict[tuple[str, str], list[Outcome]] = defaultdict(list)
     for outcome in outcomes:
         if outcome.status == "mapped":
-            groups[outcome.category, normalise_name(outcome.name)].append(outcome)
+            groups[outcome.category, compact_name(outcome.name)].append(outcome)
     for group in groups.values():
         if len(group) < 2:
             continue
         group.sort(key=lambda o: (INCLUDED.index(o.document), o.key))
-        kept = group[0]
-        for other in group[1:]:
-            alike = round(100 * difflib.SequenceMatcher(None, kept.text, other.text, autojunk=False).ratio())
-            reason = f"same name as `{kept.key}` ({kept.document}), kept there; texts {alike}% alike"
-            if other.facts != kept.facts:
-                reason += f"; {kept.facts} vs {other.facts}: likely a different one, not a reprint"
-            other.status, other.reason, other.record = "skipped-dup", reason, None
+        kept: list[Outcome] = []
+        for other in group:
+            original = next((o for o in kept if _reprint(o, other)), None)
+            if original is None:
+                kept.append(other)
+                continue
+            other.status, other.record = "skipped-dup", None
+            other.reason = (
+                f"a reprint of `{original.key}` ({original.document}), kept there: "
+                f"texts {_alike(original, other)}% alike, {other.facts}"
+            )
+        if len(kept) > 1:
+            for outcome in kept:
+                outcome.note = "same name, different content: " + "; ".join(
+                    f"`{o.key}` ({o.document}, {o.facts}; texts {_alike(outcome, o)}% alike)"
+                    for o in kept
+                    if o is not outcome
+                )
+
+
+def _reprint(original: Outcome, other: Outcome) -> bool:
+    return other.facts == original.facts and _alike(original, other) >= round(100 * REPRINT_RATIO)
+
+
+def _alike(one: Outcome, other: Outcome) -> int:
+    """How alike two texts are, in whole percent (`difflib`'s ratio)."""
+    return round(100 * difflib.SequenceMatcher(None, one.text, other.text, autojunk=False).ratio())
 
 
 def load_raw(raw_dir: Path) -> dict[tuple[str, str], list[dict]]:
@@ -666,8 +721,8 @@ def load_raw(raw_dir: Path) -> dict[tuple[str, str], list[dict]]:
 
 
 def load_dnd_names(path: Path) -> tuple[dict[str, dict[str, str]], str]:
-    """dnd-sheet's names per kind (normalised → as dnd-sheet spells it; the first in sorted order when several
-    spellings normalise alike) and the dnd-sheet commit they were taken at."""
+    """dnd-sheet's names per kind (by `normalise_name` and by `compact_name` → as dnd-sheet spells it; the first in
+    sorted order when several spellings normalise alike) and the dnd-sheet commit they were taken at."""
     content = read_json(path)
     assert isinstance(content, dict)
     names: dict[str, dict[str, str]] = {}
@@ -675,6 +730,7 @@ def load_dnd_names(path: Path) -> tuple[dict[str, dict[str, str]], str]:
         names[kind.category] = {}
         for name in sorted(content.get(kind.category, [])):
             names[kind.category].setdefault(normalise_name(name), name)
+            names[kind.category].setdefault(compact_name(name), name)
     return names, str(content.get("dnd_sheet_commit", "?"))
 
 
@@ -698,7 +754,12 @@ def write_batches(out_dir: Path, outcomes: Iterable[Outcome]) -> list[Path]:
     return written
 
 
-def report(outcomes: Sequence[Outcome], dnd_commit: str, batches: Sequence[Path]) -> str:
+def report(
+    outcomes: Sequence[Outcome],
+    dnd_commit: str,
+    batches: Sequence[Path],
+    documents: dict[str, Document] | None = None,
+) -> str:
     counts: dict[tuple[str, str], Counter] = defaultdict(Counter)
     for outcome in outcomes:
         counts[outcome.document, outcome.category][outcome.status] += 1
@@ -733,18 +794,48 @@ def report(outcomes: Sequence[Outcome], dnd_commit: str, batches: Sequence[Path]
     )
     for status, title in sections:
         found = [outcome for outcome in outcomes if outcome.status == status]
-        lines += ["", f"## {title} ({len(found)})", ""]
-        if not found:
-            lines.append("None.")
-        for kind in KINDS:
-            of_kind = [outcome for outcome in found if outcome.category == kind.category]
-            if of_kind:
-                lines += [f"### {kind.category} ({len(of_kind)})", ""]
-                lines += [f"- `{o.key}` {o.name}: {o.reason}" for o in sorted(of_kind, key=lambda o: o.key)]
-                lines.append("")
-        if lines[-1] == "":
-            lines.pop()
+        _list_section(lines, title, found, lambda o: o.reason)
+    noted = [outcome for outcome in outcomes if outcome.status == "mapped" and outcome.note]
+    _list_section(lines, "Imported although the name is shared (each keeps its own name)", noted, lambda o: o.note)
+    _left_for_task_4(lines, outcomes, documents or {})
     return "\n".join(lines) + "\n"
+
+
+def _left_for_task_4(lines: list[str], outcomes: Sequence[Outcome], documents: dict[str, Document]) -> None:
+    """What the mapper leaves as Open5e has it: the authors of the documents in the batches (to be set from each
+    book's Section 15 before the cards go live) and the source text, kept verbatim."""
+    used = sorted({o.document for o in outcomes if o.status == "mapped"}, key=INCLUDED.index)
+    lines += [
+        "",
+        "## Left for Task 4 (licenses and translation)",
+        "",
+        "Authors as the cards would show them (Open5e's, typos fixed in `AUTHOR_FIXES`); set them from each book's",
+        "Section 15, placeholders such as «Not sure.» or «Various» especially:",
+        "",
+    ]
+    for key in used:
+        if (document := documents.get(key)) is not None:
+            fixed = " (fixed)" if key in AUTHOR_FIXES else ""
+            lines.append(f"- {key}: {document.authors or '(none)'}{fixed}")
+    lines += [
+        "",
+        "Source text is kept verbatim, its typos and stray characters included (e.g. «modifications:g» in",
+        "`spells-that-dont-suck_reanimation`): the translation leaves such slips out rather than translating them.",
+    ]
+
+
+def _list_section(lines: list[str], title: str, found: list[Outcome], why: Callable[[Outcome], str]) -> None:
+    lines += ["", f"## {title} ({len(found)})", ""]
+    if not found:
+        lines.append("None.")
+    for kind in KINDS:
+        of_kind = [outcome for outcome in found if outcome.category == kind.category]
+        if of_kind:
+            lines += [f"### {kind.category} ({len(of_kind)})", ""]
+            lines += [f"- `{o.key}` {o.name}: {why(o)}" for o in sorted(of_kind, key=lambda o: o.key)]
+            lines.append("")
+    if lines[-1] == "":
+        lines.pop()
 
 
 def _count_row(document: str, kind: str, row: Counter, *, bold: bool = False) -> str:
@@ -757,10 +848,11 @@ def run_map(raw_dir: Path, out_dir: Path, dnd_names_path: Path = DND_NAMES) -> l
     """Maps everything fetched under `raw_dir`, writes the batches and `report.md` under `out_dir`."""
     contract = JsonFormatContract.load(repo_contract_dir())
     dnd_names, dnd_commit = load_dnd_names(dnd_names_path)
-    outcomes = map_records(load_raw(raw_dir), load_documents(raw_dir), dnd_names, contract)
+    documents = load_documents(raw_dir)
+    outcomes = map_records(load_raw(raw_dir), documents, dnd_names, contract)
     batches = write_batches(out_dir, outcomes)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "report.md").write_bytes(report(outcomes, dnd_commit, batches).encode("utf-8"))
+    (out_dir / "report.md").write_bytes(report(outcomes, dnd_commit, batches, documents).encode("utf-8"))
     return outcomes
 
 

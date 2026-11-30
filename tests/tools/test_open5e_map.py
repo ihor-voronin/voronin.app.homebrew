@@ -123,6 +123,21 @@ def test_spell_material_text_without_the_material_flag_is_kept():
     )
 
 
+@pytest.mark.parametrize(
+    ("material", "cost", "consumed", "components"),
+    [
+        ("a ruby", "50.00", True, "M (a ruby worth at least 50 gp, which the spell consumes)"),
+        ("a ruby", None, True, "M (a ruby, which the spell consumes)"),
+        ("a ruby worth 50 gp", "50.00", False, "M (a ruby worth 50 gp)"),  # the book says it already
+        ("treasure, which is not consumed", None, True, "M (treasure, which is not consumed)"),
+        ("a pinch of dust", "0.00", False, "M (a pinch of dust)"),
+    ],
+)
+def test_material_cost_and_consumption_go_into_the_components(material, cost, consumed, components):
+    record = spell("kp_ambush", material_specified=material, material_cost=cost, material_consumed=consumed)
+    assert map_spell(record)["data"]["components"] == "S, " + components
+
+
 def test_spell_material_without_text_and_any_range():
     data = map_spell(SPELLS["kp_ambush"])["data"]
     assert data["components"] == "S, M"
@@ -242,15 +257,16 @@ def test_item_that_cannot_be_mapped_says_why(changes: dict, reason: str):
 def test_feat_maps_prerequisite_and_text_with_benefits():
     draft = map_feat(FEATS["toh_boundless-reserves"])
     assert draft["data"] == {"prerequisite": "Wisdom 13 or higher and the Ki class feature"}
-    paragraphs = draft["text_uk"].split("\n\n")
-    assert paragraphs[0].startswith("You have learned to harness your inner vitality")
-    assert paragraphs[1] == "- Increase your Wisdom score by 1, to a maximum of 20."
-    assert paragraphs[2].startswith("- When you start your turn and have no ki points remaining")
+    description, benefits = draft["text_uk"].split("\n\n")  # the benefits are one tight list
+    assert description.startswith("You have learned to harness your inner vitality")
+    first, second = benefits.split("\n")
+    assert first == "- Increase your Wisdom score by 1, to a maximum of 20."
+    assert second.startswith("- When you start your turn and have no ki points remaining")
 
 
 def test_feat_without_description_is_its_benefits():
     text = map_feat(FEATS["a5e-ag_crossbow-expertise"])["text_uk"]
-    assert text.startswith("- ") and text.count("\n\n- ") == 2
+    assert text.startswith("- ") and text.count("\n- ") == 2 and "\n\n" not in text
 
 
 @pytest.mark.parametrize(
@@ -315,23 +331,62 @@ def test_name_dnd_sheet_has_is_skipped_and_reported(tmp_path: Path):
     assert not (out / "spell" / "a5e-ag-001.en.json").exists()
 
 
-def test_same_name_across_documents_keeps_the_original_book(tmp_path: Path):
+def test_reprint_in_another_document_is_imported_once_from_the_original_book(tmp_path: Path):
     reprint = variant(FEATS["toh_harrier"], "kp_harrier", "kp")
-    outcomes, out = run(
-        tmp_path,
-        spells=[SPELLS["spells-that-dont-suck_benediction"], SPELLS["deepm_benediction"]],
-        feats=[reprint, FEATS["toh_harrier"]],
-    )
+    outcomes, out = run(tmp_path, feats=[reprint, FEATS["toh_harrier"]])
     by_key = {outcome.key: outcome for outcome in outcomes}
-    assert by_key["deepm_benediction"].status == "mapped"
-    assert by_key["spells-that-dont-suck_benediction"].status == "skipped-dup"
-    assert "deepm_benediction" in by_key["spells-that-dont-suck_benediction"].reason
-    # A different level or school says the two are likely different spells, not a reprint.
-    assert "level 0 abjuration vs level 0 divination" in by_key["spells-that-dont-suck_benediction"].reason
     assert by_key["toh_harrier"].status == "mapped"  # `kp` (the compilation) is last, though its key sorts first
     assert by_key["kp_harrier"].status == "skipped-dup"
+    assert by_key["kp_harrier"].reason.startswith("a reprint of `toh_harrier` (toh), kept there: texts 100% alike")
+    assert "`kp_harrier`" in (out / "report.md").read_text(encoding="utf-8")
+
+
+def test_same_name_with_different_content_imports_both(tmp_path: Path):
+    """Benediction in Deep Magic and in Spells That Don't Suck are two different cantrips."""
+    outcomes, out = run(tmp_path, spells=[SPELLS["spells-that-dont-suck_benediction"], SPELLS["deepm_benediction"]])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert by_key["deepm_benediction"].status == by_key["spells-that-dont-suck_benediction"].status == "mapped"
+    assert by_key["spells-that-dont-suck_benediction"].note.startswith(
+        "same name, different content: `deepm_benediction` (deepm, level 0 abjuration; texts "
+    )
     report = (out / "report.md").read_text(encoding="utf-8")
-    assert "`kp_harrier`" in report and "`spells-that-dont-suck_benediction`" in report
+    assert "## Imported although the name is shared (each keeps its own name) (2)" in report
+    assert "- `spells-that-dont-suck_benediction` Benediction: same name, different content" in report
+
+
+def test_alike_text_with_other_facts_is_no_reprint(tmp_path: Path):
+    """A copy of the text at another level is a different spell (the facts check the ratio)."""
+    revised = variant(SPELLS["deepm_benediction"], "kp_benediction", "kp", level=1)
+    outcomes, _ = run(tmp_path, spells=[SPELLS["deepm_benediction"], revised])
+    assert [outcome.status for outcome in outcomes] == ["mapped", "mapped"]
+    assert "level 1 abjuration; texts 100% alike" in outcomes[0].note
+
+
+def test_names_split_or_joined_differently_are_the_same(tmp_path: Path):
+    """Open5e's «Eye bite» is the SRD's Eyebite; the same holds between taken documents."""
+    eye_bite = variant(SPELLS["kp_ambush"], "kp_eye-bite", "kp", name="Eye bite")
+    outcomes, _ = run(tmp_path, spells=[eye_bite])
+    assert outcomes[0].status == "skipped-dnd"
+    assert outcomes[0].reason == "dnd-sheet has a spell named 'Eyebite'"
+    joined = variant(SPELLS["deepm_benediction"], "kp_bene-diction", "kp", name="Bene Diction")
+    outcomes, _ = run(tmp_path / "2", spells=[SPELLS["deepm_benediction"], joined])
+    assert [outcome.status for outcome in outcomes] == ["mapped", "skipped-dup"]
+
+
+def test_listed_same_name_items_are_imported_and_reported(tmp_path: Path):
+    """vom's Feather Token and Spider Staff are other items than dnd-sheet's of the same name."""
+    token = variant(ITEMS["vom_accursed-idol"], "vom_feather-token", "vom", name="Feather Token")
+    other = variant(ITEMS["vom_accursed-idol"], "vom_bag", "vom", name="Bag of Holding")
+    outcomes, out = run(tmp_path, items=[token, other])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert by_key["vom_feather-token"].status == "mapped"
+    assert by_key["vom_bag"].status == "skipped-dnd"
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert (
+        "- `vom_feather-token` Feather Token: dnd-sheet has a item named 'Feather Token', but this is another"
+        in report
+    )
+    assert [record["source_key"] for record in batch(out, "item/vom-001.en.json")] == ["vom_feather-token"]
 
 
 def test_unmappable_records_go_to_the_report_never_to_a_batch(tmp_path: Path):
@@ -465,3 +520,11 @@ def test_unknown_html_is_unmappable():
     record = spell("kp_ambush", desc="Look: <iframe src='x'></iframe>")
     with pytest.raises(Unmappable, match="unsupported HTML <iframe>"):
         map_spell(record)
+
+
+def test_report_leaves_authors_and_source_quirks_for_task_4(tmp_path: Path):
+    _, out = run(tmp_path, spells=[SPELLS["kp_ambush"]], feats=[FEATS["toh_harrier"]])
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "## Left for Task 4" in report
+    assert "- toh: Kelly Pawlik, Ben McFarland, and Brian Suskind (fixed)" in report
+    assert "- kp: Various" in report
