@@ -1,0 +1,715 @@
+{
+  "records": [
+    {
+      "source_key": "spells-that-dont-suck_synaptic-shockwave",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Synaptic Shockwave",
+        "name_en": "Synaptic Shockwave",
+        "text_uk": "You send a roiling wave of psionic energy outward in a 60-foot cone of psionic power, creating psychic storms in the brains of affected creatures. All creatures in the area must make an Intelligence saving throw. On a failure, a creature takes 10d8 psychic damage and is stunned. On a success, it suffers half as much damage and no other effects.\n\nAt the end of each of a stunned creature’s turns, it rolls 1d6. Its Intelligence score is reduced by an amount equal to the roll. The creature then repeats the saving throw using its original intelligence score, gaining a bonus to the roll equal to the total amount its Intelligence score has been reduced. On a success, it is no longer stunned. If a creature’s Intelligence is reduced to 0, it dies.\n\nA creature regains 1 point of lost Intelligence after finishing a long rest. The _heal_, _mass heal_, _regenerate_, and _wish_ spells can instantly restore all lost Intelligence. _Greater restoration_ can restore 1d6 points of lost Intelligence.",
+        "data": {
+          "level": 9,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 ft",
+          "components": "S",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_synaptic-shockwave"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_synaptic-spear",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Synaptic Spear",
+        "name_en": "Synaptic Spear",
+        "text_uk": "You send a spear of psychic energy at a creature within range. The target must make an Intelligence saving throw. On a failure, it takes 6d8 psychic damage and is blinded and deafened until the end of your next turn. On a success, it takes half as much damage and suffers no other effects.",
+        "data": {
+          "level": 4,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "120 ft",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot level above 4th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_synaptic-spear"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_tempest",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Tempest",
+        "name_en": "Tempest",
+        "text_uk": "You create a swirling storm cloud, centered on a point you can see and covering a cylinder with a 60-foot radius and a height up to 2,000 feet. Each creature starting its turn below the cloud must succeed on a Constitution saving throw or take 4d8 thunder damage and be deafened until the start of its next turn.\n\nAs long as you maintain concentration on the spell, you can use your action to intensify the storm. You can add one of the following effects to the storm, which lasts for the duration. Adding an effect does not remove prior effects, though most effects can be added only once.\n\n -  **Lightning.** Lightning strikes rain down. As a bonus action, you can designate two points below the cloud to be struck by lightning. All creatures within a 10-foot radius of either point must make a Dexterity saving throw, taking 4d12 lightning damage on a failure or half as much on a success.\n\n -  **Downpour.** Torrential rain falls. The storm’s entire area becomes difficult terrain, and heavily obscured to every creature except you.\n\n -  **Hurricane.** Gusting winds whip with brutal ferocity. Ranged weapon attacks in the area automatically miss. Every Huge or smaller creature starting its turn below the cloud must succeed on a Strength saving throw or be thrown 30 feet in a random direction and knocked prone.\n\n -  **Hailstorm.** Icy stones rain down. Each creature starting its turn below the cloud takes 2d10 bludgeoning damage. Any creature below the cloud has disadvantage on saving throws it makes to maintain concentration.\n\n -  **Expansion.** You can move the storm 120 feet or increase its radius by 60 feet. You can add this effect any number of times.",
+        "data": {
+          "level": 9,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "360 ft",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_tempest"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_thought-wisp",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Thought Wisp",
+        "name_en": "Thought Wisp",
+        "text_uk": "You touch your head, transferring a thought into a cloud-like wisp, which appears in your hand as a Tiny, weightless, semisolid object. The color of the thought-wisp depends on the thought: ideas are yellow, memories are silver, and messages are blue.\n\nWhen you cast the spell, you can limit who can receive the contents to specific creatures or creature types. A specified creature can use its action to receive whatever the thought-wisp contains, ending the spell. If no limit is specified, any creature can do so.\n\nAny creature who can cast this spell or is concentrating on a spell that allows thought reading (such as detect thoughts or modify memory) can use its action to receive what a thought-wisp contains, ending the spell. A creature concentrating in this manner can also cast this spell to transform thoughts it reads into a thought-wisp. Additionally, modify memory can affect thought-wisps.\n\nA creature can touch a thought-wisp and use its action to disperse it, ending the spell.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "S",
+          "duration": "24 hours",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_thought-wisp"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_thunder-burst",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Thunder Burst",
+        "name_en": "Thunder Burst",
+        "text_uk": "You create a concussive pulse, producing a boom audible out to 300 feet. All other creatures within 5 feet of you must succeed on a Constitution saving throw or take 1d8 thunder damage and be deafened until the end of its next turn.\n\nThe spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "S",
+          "duration": "Instantaneous",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_thunder-burst"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_touch-of-filth",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Touch of Filth",
+        "name_en": "Touch of Filth",
+        "text_uk": "You envelop your hand in a vile miasma. Make a melee spell attack against a creature within your reach. On a hit, the target takes 1d6 poison damage and is poisoned. At the end of each of its turns, it can make a Constitution saving throw, ending the poison on a success. Until the spell ends, you can make this attack again on each of your turns as an action.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M (a piece of rotting food)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_touch-of-filth"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_twister",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Twister",
+        "name_en": "Twister",
+        "text_uk": "You call down a huge tornado at a point you can see on the ground within range. The twister occupies a 30-foot radius, 100-foot high cylinder centered on that point. As an action, you can move the twister up to 30 feet along the ground.\n\nWhen a creature enters the twister on its turn or starts its turn there, it must make a Strength saving throw. On a failure, it takes 10d6 bludgeoning damage, and a Large or smaller creature is sucked up into the twister and restrained. Restrained creatures move with the twister when it moves and are carried vertically 25 feet each round toward the twister’s center. At the end of each of its turns, a restrained creature can repeat the saving throw. On a success, it is hurled 60 feet horizontally out of the twister in a random direction.\n\nThe twister’s area is lightly obscured, and ranged attacks that pass through the twister automatically miss.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "300 ft",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_twister"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_unbridled-fury",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Unbridled Fury",
+        "name_en": "Unbridled Fury",
+        "text_uk": "You plant an unquenchable rage in the mind of one humanoid you can see within range. The target must succeed on a Wisdom saving throw or become charmed by you, its eyes glowing with a fiery light. When you cast the spell and as an action on subsequent turns, you can activate this rage.\n\nIf you activate a target’s rage, it must move up to its speed at the start of its turn towards the nearest creature and use its action to make one melee attack against that creature. If you don’t activate its rage or it can’t reach another creature with its movement, the target takes its turn as normal. The target can repeat the saving throw at the end of each of its turns, ending the spell on a success.",
+        "data": {
+          "level": 2,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 ft",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the target makes two melee attacks if it has an ability that would normally allow it to make more than one attack on its turn."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_unbridled-fury"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_unearth-legend",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Unearth Legend",
+        "name_en": "Unearth Legend",
+        "text_uk": "You contact an otherworldly entity, offering it the gems used in the spell’s casting in exchange for the history of a person, place, or object. The entity tells you everything it knows about the subject (typically well-known lore or widely-told stories).\n\nAfter it is contacted, the entity researches the subject for up to seven days. Its discoveries appear as writing in the jeweled notebook. It might learn obscure myths, forgotten legends, or even lost secrets. The more information you possess when you cast the spell, the faster and more detailed the results will be. The entity may not understand the information it finds, and so might impart unsolved riddles, confusing poems, or other puzzling communications. Once the entity has conveyed everything it can discover, the spell ends.",
+        "data": {
+          "level": 5,
+          "school": "divination",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "Self",
+          "components": "V, S, M (rare gems worth at least 250 gp, which the spell consumes, and a jeweled notebook worth at least 200 gp)",
+          "duration": "7 days",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_unearth-legend"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_unerring-sentry",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Unerring Sentry",
+        "name_en": "Unerring Sentry",
+        "text_uk": "You conjure an arcane sentry in an unoccupied space that you can see within range. It can take any form you wish, but is obviously magical in nature, and is always Small or Medium. It lasts for the duration, until you dismiss it, until you move 100 feet from it, or until you cast the spell again.\n\nWhen you cast the spell, designate any number of creatures you can see as the sentry’s allies. The sentry is invisible to everyone except its allies, and if any other creature of challenge rating 1/4 or higher comes within 60 feet of it, it calls out an alarm. It can see invisible creatures, see into the Ethereal Plane, and cannot be deceived by illusions.\n\nAs an action on your turn, you may direct the sentry to attack a target you can see within 100 feet of its original location. It can move up to 30 feet, and attack a creature within 5 feet of it. Make a melee spell attack. On a hit, it deals 4d8 force damage. If you are incapacitated, unconscious, or otherwise unable to direct the sentry, then at the end of your turn it attacks the nearest creature of challenge rating 1/4 or higher that is not its ally.",
+        "data": {
+          "level": 4,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "30 ft",
+          "components": "V, S, M (a dog collar)",
+          "duration": "8 hours",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_unerring-sentry"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_wall-of-dust",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Wall of Dust",
+        "name_en": "Wall of Dust",
+        "text_uk": "You construct a wall of blowing dirt and grit at a point you can see within range. The wall can be up to 30 feet long, 10 feet high, and 10 feet thick. The wall blocks line of sight, and a creature is blinded and deafened while within the wall. When a creature enters the wall or starts its turn there, it must make a Strength saving throw. On a failure, each foot that the creature moves through the wall costs 6 feet of movement. On a success, each foot that the creature moves through the wall only costs 3 feet of movement.\n\nThe wall disappears when the spell ends.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "90 ft",
+          "components": "V, S, M (a handful of dirt or sand)",
+          "duration": "10 minutes",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_wall-of-dust"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_warding-sigil",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Warding Sigil",
+        "name_en": "Warding Sigil",
+        "text_uk": "You make a magical sign, creating a protective ward around yourself. The ward has 4 hit points and is resistant to bludgeoning, piercing, and slashing damage. For the duration, whenever you take damage, the ward takes the damage instead. If this damage reduces the ward to 0 hit points, you take any remaining damage and the spell ends.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 bonus action",
+          "range": "Self",
+          "components": "S",
+          "duration": "1 minute",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, the ward’s hit points increase by 2d4 for each slot level above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_warding-sigil"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_water-wall",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Water Wall",
+        "name_en": "Water Wall",
+        "text_uk": "You summon a wall of swirling water at a point you can see on the ground within range. The wall can be up to 30 feet long, 10 feet high, and 5 feet thick, or shaped as a ring up to 15 feet in diameter, 20 feet high, and 5 feet thick. Each foot moved through the wall costs 3 feet of movement. The wall’s water disappears when the spell ends.\n\nA creature that starts its turn in the wall or enters it on its turn must make a Strength saving throw, suffering 2d6 bludgeoning damage on a failure or half as much on a success. Ranged attacks passing through the wall have disadvantage and deal half damage. Fire effects passing through are instantly extinguished. Cold effects passing through apply to any creature within 5 feet of the point they touch the wall. Lightning effects apply half their damage to any creature in contact with the wall when they pass through.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "60 ft",
+          "components": "V, S, M (a vial of pure water)",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_water-wall"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_wayfinding",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Wayfinding",
+        "name_en": "Wayfinding",
+        "text_uk": "You name a specific location on the same plane of existence, receiving supernatural knowledge regarding the way between you and the destination. If the destination moves to another plane, the spell fails.\n\nWhen you cast the spell, choose one of the following options, the effects of which last for the duration of the spell. While the spell lasts, you can end one option as an action to gain the benefits of a different one:\n\n -  **Dowsing.** The pendulum tugs in a direction with increasing urgency as you near your destination, informing you of its distance and direction.\n\n -  **Ascertainment.** Whenever you are presented with a choice of paths along the way to the destination, the pendulum points towards the shortest and most direct route (ignoring safety).\n\n -  **Forecast.** The mirror displays images of the next 30 miles on the path to the destination, granting a general awareness of natural hazards or obstacles, such as decaying bridges or cliffs.",
+        "data": {
+          "level": 5,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "Self",
+          "components": "V, S, M (two divinatory tools to indicate direction or display an image, such as a pendulum and a mirror, worth 100 gp)",
+          "duration": "24 hours",
+          "classes": [
+            "bard",
+            "cleric",
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_wayfinding"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_wellspring",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Wellspring",
+        "name_en": "Wellspring",
+        "text_uk": "You pour out a stream of pure water and create a 10-foot radius magical healing pool at a point on the ground you can see within range. At any time (no action required by you) you can choose to restore 2d4 hit points to any creature in the pool, depleting the pool’s magic. The pool’s magic is restored at the start of each of your turns.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 ft",
+          "components": "V, S, M (a tiny silver watering can)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid",
+            "ranger"
+          ],
+          "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the healing increases by 1d4 and the radius of the pool increases by 5 feet for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_wellspring"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_whirling-blades",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Whirling Blades",
+        "name_en": "Whirling Blades",
+        "text_uk": "You produce a storm of metal shards that occupy a 5-foot diameter sphere in a space you can see within range. A creature takes 4d4 slashing damage when it enters the spell’s area for the first time on a turn or starts its turn there.\n\nAs an action, you can cause the blades to point and shoot at a creature within 30 feet of the sphere. Make a ranged spell attack. On a hit, targets take 4d4 piercing damage, or half as much damage on a miss. Hit or miss, the spell then ends.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "60 ft",
+          "components": "V, S, M (a handful of metal shavings)",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 2d4 for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_whirling-blades"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_whirling-water",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Whirling Water",
+        "name_en": "Whirling Water",
+        "text_uk": "You create a swirling ball of water in a 10-foot radius at a point on the ground or in water you can see within range. Any creature that enters the sphere on its turn or starts its turn in it must succeed on a Strength saving throw or be restrained and trapped within the water. At the start of each of its turns, a restrained target can repeat the saving throw, ending the effect on a success. A Huge or smaller creature partially within the sphere makes its saving throw with advantage, while a Gargantuan creature automatically succeeds.\n\nAs an action, you can cause the sphere to roll up to 30 feet, carrying all restrained creatures with it and dousing all nonmagical flame it passes through. If this causes a creature in the sphere to collide with a creature outside it, both creatures take 4d6 bludgeoning damage. Restrained creatures are not affected by any terrain the sphere passes over.\n\nAs a bonus action, you can hurl a restrained creature out of the sphere. It is thrown 20 feet in a direction of your choice and takes 4d6 bludgeoning damage. If it collides with another creature, that creature must succeed on a Dexterity saving throw or take 4d6 bludgeoning damage.\n\nWhen the spell ends, creatures restrained by it fall prone, and all fires within 20 feet are extinguished. The water disappears afterward.",
+        "data": {
+          "level": 4,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "90 ft",
+          "components": "V, S, M (a droplet of water)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_whirling-water"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_whirlpool",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Whirlpool",
+        "name_en": "Whirlpool",
+        "text_uk": "You conjure a 30-foot radius circle of churning water centered on a point on the ground or in a body of water which you can see within range. The whirlpool’s area is difficult terrain, but it is not deep enough to require swimming. Any creature that starts its turn there or enters on its turn must make a Strength saving throw. On a failure, it takes 5d8 bludgeoning damage and is pulled 10 feet towards the center. If the spell targets an existing body of water, the damage increases by 1d8.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 ft",
+          "components": "V, S, M (a spoon)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": "When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_whirlpool"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_withering-field",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Withering Field",
+        "name_en": "Withering Field",
+        "text_uk": "You shrivel and decay every living thing within a 30-foot cube you can see within range, sucking the life away until the targets crumble to dust. Each creature in the area must make a Constitution saving throw. On a failure, the target takes 12d8 necrotic damage, has its speed halved and has disadvantage on all of its attack rolls and ability checks until the end of its next turn. On a success, it takes half as much damage and suffers no other effects.\n\nConstructs and undead automatically succeed on this saving throw, while plants have disadvantage. Anything reduced to 0 hit points while under the spell’s effect crumbles to dust.",
+        "data": {
+          "level": 8,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "120 ft",
+          "components": "V, S, M (a fistful of fine sand and a drop of blood)",
+          "duration": "1 round",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_withering-field"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_wound",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Wound",
+        "name_en": "Wound",
+        "text_uk": "You send a surge of negative energy into a creature that you can see within range. The target must make a Constitution saving throw. On a failure, it takes 14d6 necrotic damage, or half as much damage on a success. The target’s hit point maximum is reduced for 1 hour by an amount equal to the necrotic damage it took.",
+        "data": {
+          "level": 6,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 ft",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_wound"
+      }
+    }
+  ]
+}

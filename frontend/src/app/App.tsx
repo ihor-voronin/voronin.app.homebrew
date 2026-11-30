@@ -9,10 +9,18 @@ import { EditorPage } from "../features/editor/EditorPage";
 import { NewPage } from "../features/editor/NewPage";
 import { LandingPage } from "../features/landing/LandingPage";
 import { LibraryPage } from "../features/library/LibraryPage";
+import { LicensesPage } from "../features/licenses/LicensesPage";
 import { NotFoundPage } from "../features/placeholder/NotFoundPage";
 import { Header } from "./Header";
 import { LoginNotice } from "./LoginNotice";
 import { usePageViews } from "./usePageViews";
+
+/** The brand footer's own links (its defaults) and ours: where the open materials' licenses are. */
+const FOOTER_LINKS = [
+  { label: "Акаунт", href: "https://id.voronin.app/account" },
+  { label: "Конфіденційність", href: "https://id.voronin.app/privacy" },
+  { label: "Ліцензії", href: "/licenses" },
+];
 
 /** Addresses that are the server's, not a screen of the app: a click on them is a real navigation. */
 const SERVER_PATHS = /^\/(api|assets)\/|^\/(robots\.txt|sitemap\.xml)$/;
@@ -48,6 +56,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/catalog" element={<CatalogPage />} />
+          <Route path="/licenses" element={<LicensesPage />} />
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/new" element={<NewPage />} />
           <Route path="/e/:id" element={<CardPage />} />
@@ -55,7 +64,7 @@ export function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
-      <SiteFooter consent={consentAvailable()} />
+      <SiteFooter consent={consentAvailable()} links={FOOTER_LINKS} />
     </>
   );
 }

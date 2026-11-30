@@ -1,0 +1,845 @@
+{
+  "records": [
+    {
+      "source_key": "deepmx_mass-repair-metal",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mass Repair Metal",
+        "name_en": "Mass Repair Metal",
+        "text_uk": "Deep Magic: clockwork As repair metal, but you can affect all metal within range. You repair 1d8 + 5 damage to a metal object or construct by sealing up rents and bending metal back into place.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": "Casting mass repair metal as a 6th-level spell repairs 2d8 + 10 damage."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_mass-repair-metal"
+      }
+    },
+    {
+      "source_key": "deepmx_mechanical-union",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mechanical Union",
+        "name_en": "Mechanical Union",
+        "text_uk": "Deep Magic: clockwork You can take control of a construct by voice or mental commands. The construct makes a Wisdom saving throw to resist the spell, and it gets advantage on the saving throw if its CR equals or exceeds your level in the class used to cast this spell. Once a command is given, the construct does everything it can to complete the command. Giving a new command takes an action. Constructs will risk harm, even go into combat, on your orders but will not self-destruct; giving such an order ends the spell.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S, M",
+          "duration": "1 hour",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_mechanical-union"
+      }
+    },
+    {
+      "source_key": "deepmx_molechs-blessing",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Molech's Blessing",
+        "name_en": "Molech's Blessing",
+        "text_uk": "Deep Magic: clockwork ritual You call upon the dark blessings of the furnace god Molech. In an hour-long ritual begun at midnight, you dedicate a living being to Molech by branding the deity's symbol onto the victim's forehead. If the ritual is completed and the victim fails to make a successful Wisdom saving throw (or the victim chooses not to make one), the being is transformed into an avatar of Molech under your control. The avatar is 8 feet tall and appears to be made of black iron wreathed in flames. Its eyes, mouth, and a portion of its torso are cut away to show the churning fire inside that crackles with wailing voices. The avatar has all the statistics and abilities of an earth elemental, with the following differences: Alignment is Neutral Evil; Speed is 50 feet and it cannot burrow or use earth glide; it gains the fire form ability of a fire elemental, but it cannot squeeze through small spaces; its Slam does an additional 1d10 fire damage. This transformation lasts for 24 hours. At the end of that time, the subject returns to its normal state and takes 77 (14d10) fire damage, or half damage with a successful DC 15 Constitution saving throw.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 hour",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "Instantaneous",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_molechs-blessing"
+      }
+    },
+    {
+      "source_key": "deepmx_move-the-cosmic-wheel",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Move the Cosmic Wheel",
+        "name_en": "Move the Cosmic Wheel",
+        "text_uk": "Deep Magic: clockwork You wind your music box and call forth a piece of another plane of existence with which you are familiar, either through personal experience or intense study. The magic creates a bubble of space with a 30-foot radius within range of you and at a spot you designate. The portion of your plane that's inside the bubble swaps places with a corresponding portion of the plane your music box is attuned with. There is a 10% chance that the portion of the plane you summon arrives with native creatures on it. Inanimate objects and non-ambulatory life (like trees) are cut off at the edge of the bubble, while living creatures that don't fit inside the bubble are shunted outside of it before the swap occurs. Otherwise, creatures from both planes that are caught inside the bubble are sent along with their chunk of reality to the other plane for the duration of the spell unless they make a successful Charisma saving throw when the spell is cast; with a successful save, a creature can choose whether to shift planes with the bubble or leap outside of it a moment before the shift occurs. Any natural reaction between the two planes occurs normally (fire spreads, water flows, etc.) while energy (such as necrotic energy) leaks slowly across the edge of the sphere (no more than a foot or two per hour). Otherwise, creatures and effects can move freely across the boundary of the sphere; for the duration of the spell, it becomes a part of its new location to the fullest extent possible, given the natures of the two planes. The two displaced bubbles shift back to their original places automatically after 24 hours. Note that the amount of preparation involved (acquiring and attuning the music box) precludes this spell from being cast on the spur of the moment. Because of its unpredictable and potentially wide-ranging effect, it's also advisable to discuss your interest in this spell with your GM before adding it to your character's repertoire.",
+        "data": {
+          "level": 8,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M",
+          "duration": "24 hours",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_move-the-cosmic-wheel"
+      }
+    },
+    {
+      "source_key": "deepmx_overclock",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Overclock",
+        "name_en": "Overclock",
+        "text_uk": "Deep Magic: clockwork You cause a targeted piece of clockwork to speed up past the point of control for the duration of the spell. The targeted clockwork can't cast spells with verbal components or even communicate effectively (all its utterances sound like grinding gears). At the start of each of its turns, the target must make a Wisdom saving throw. If the saving throw fails, the clockwork moves at three times its normal speed in a random direction and its turn ends; it can't perform any other actions. If the saving throw succeeds, then until the end of its turn, the clockwork's speed is doubled and it gains an additional action, which must be Attack (one weapon attack only), Dash, Disengage, Hide, or Use an Object. When the spell ends, the clockwork takes 2d8 force damage. It also must be rewound or refueled and it needs to have its daily maintenance performed immediately, if it relies on any of those things.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "1 minute",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_overclock"
+      }
+    },
+    {
+      "source_key": "deepmx_power-word-restore",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Power Word Restore",
+        "name_en": "Power Word Restore",
+        "text_uk": "Deep Magic: clockwork You speak a word of power, and energy washes over a single construct you touch. The construct regains all of its lost hit points, all negative conditions on the construct end, and it can use a reaction to stand up, if it was prone.",
+        "data": {
+          "level": 8,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V",
+          "duration": "Instantaneous",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_power-word-restore"
+      }
+    },
+    {
+      "source_key": "deepmx_read-memory",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Read Memory",
+        "name_en": "Read Memory",
+        "text_uk": "Deep Magic: clockwork You copy the memories of one memory gear into your own mind. You recall these memories as if you had experienced them but without any emotional attachment or context.",
+        "data": {
+          "level": 4,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "10 minutes",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_read-memory"
+      }
+    },
+    {
+      "source_key": "deepmx_repair-metal",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Repair Metal",
+        "name_en": "Repair Metal",
+        "text_uk": "Deep Magic: clockwork A damaged construct or metal object regains 1d8 + 5 hit points when this spell is cast on it.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": "The spell restores 2d8 + 10 hit points at 4th level, 3d8 + 15 at 6th level, and 4d8 + 20 at 8th level."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_repair-metal"
+      }
+    },
+    {
+      "source_key": "deepmx_risen-road",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Risen Road",
+        "name_en": "Risen Road",
+        "text_uk": "When you cast this spell, you open a glowing portal into the plane of shadow. The portal remains open for 1 minute, until 10 creatures step through it, or until you collapse it (no action required). Stepping through the portal places you on a shadow road leading to a destination within 50 miles, or in a direction specified by you. The road is in ideal condition. You and your companions can travel it safely at a normal pace, but you can't rest on the road; if you stop for more than 10 minutes, the spell expires and dumps you back into the real world at a random spot within 10 miles of your starting point. The spell expires 2d6 hours after being cast. When that happens, travelers on the road are safely deposited near their specified destination or 50 miles from their starting point in the direction that was specified when the spell was cast. Travelers never incur exhaustion no matter how many hours they spent walking or riding on the shadow road. The temporary shadow road ceases to exist; anything left behind is lost in the shadow realm. Each casting of risen road creates a new shadow road. A small chance exists that a temporary shadow road might intersect with an existing shadow road, opening the possibility for meeting other travelers or monsters, or for choosing a different destination mid-journey. The likelihood is entirely up to the GM.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "2-12 hours",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_risen-road"
+      }
+    },
+    {
+      "source_key": "deepmx_robe-of-shards",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Robe of Shards",
+        "name_en": "Robe of Shards",
+        "text_uk": "Deep Magic: clockwork You create a robe of metal shards, gears, and cogs that provides a base AC of 14 + your Dexterity modifier. As a bonus action while protected by a robe of shards, you can command bits of metal from a fallen foe to be absorbed by your robe; each infusion of metal increases your AC by 1, to a maximum of 18 + Dexterity modifier. You can also use a bonus action to dispel the robe, causing it to explode into a shower of flying metal that does 8d6 slashing damage, +1d6 per point of basic (non-Dexterity) AC above 14, to all creatures within 30 feet of you.",
+        "data": {
+          "level": 6,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "1 minute",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_robe-of-shards"
+      }
+    },
+    {
+      "source_key": "deepmx_shadow-realm-gateway",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Shadow Realm Gateway",
+        "name_en": "Shadow Realm Gateway",
+        "text_uk": "By drawing a circle of black chalk up to 15 feet in diameter and chanting for one minute, you open a portal directly into the Shadow Realm. The portal fills the chalk circle and appears as a vortex of inky blackness; nothing can be seen through it. Any object or creature that passes through the portal instantly arrives safely in the Shadow Realm. The portal remains open for one minute or until you lose concentration on it, and it can be used to travel between the Shadow Realm and the chalk circle, in both directions, as many times as desired during the spell's duration. This spell can only be cast as a ritual.",
+        "data": {
+          "level": 5,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "1 minute",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_shadow-realm-gateway"
+      }
+    },
+    {
+      "source_key": "deepmx_shield-of-star-and-shadow",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Shield of Star and Shadow",
+        "name_en": "Shield of Star and Shadow",
+        "text_uk": "You wrap yourself in a protective shroud of the night sky made from swirling shadows punctuated with twinkling motes of light. The shroud grants you resistance against either radiant or necrotic damage (choose when the spell is cast). You also shed dim light in a 10-foot radius. You can end the spell early by using an action to dismiss it.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "10 minutes",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_shield-of-star-and-shadow"
+      }
+    },
+    {
+      "source_key": "deepmx_snowblind-stare",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Snowblind Stare",
+        "name_en": "Snowblind Stare",
+        "text_uk": "Your eyes burn with a bright, cold light that inflicts snow blindness on a creature you target within 30 feet of you. If the target fails a Constitution saving throw, it suffers the first stage of snow blindness (see [Conditions](https://api.open5e.com/sections/conditions)), or the second stage of snow blindness if it already has the first stage. The target recovers as described in [Conditions](https://api.open5e.com/sections/conditions).",
+        "data": {
+          "level": 2,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "2 rounds",
+          "classes": [
+            "cleric",
+            "druid",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_snowblind-stare"
+      }
+    },
+    {
+      "source_key": "deepmx_soothsayers-shield",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Soothsayer's Shield",
+        "name_en": "Soothsayer's Shield",
+        "text_uk": "This spell can be cast when you are hit by an enemy's attack. Until the start of your next turn, you have a +4 bonus to AC, including against the triggering attack.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 reaction, when you are hit by an attack",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "ranger"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_soothsayers-shield"
+      }
+    },
+    {
+      "source_key": "deepmx_soul-of-the-machine",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Soul of the Machine",
+        "name_en": "Soul of the Machine",
+        "text_uk": "Deep Magic: clockwork One willing creature you touch becomes immune to mind-altering effects and psychic damage for the spell's duration.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S",
+          "duration": "1 hour",
+          "classes": [
+            "bard",
+            "cleric"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_soul-of-the-machine"
+      }
+    },
+    {
+      "source_key": "deepmx_sphere-of-order",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Sphere of Order",
+        "name_en": "Sphere of Order",
+        "text_uk": "Deep Magic: clockwork You surround yourself with the perfect order of clockwork. Chaotic creatures that start their turn in the area or enter it on their turn take 5d8 psychic damage. The damage is 8d8 for Chaotic aberrations, celestials, elementals, and fiends. A successful Wisdom saving throw halves the damage, but Chaotic creatures (the only ones affected by the spell) make the saving throw with disadvantage.",
+        "data": {
+          "level": 6,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "1 round",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_sphere-of-order"
+      }
+    },
+    {
+      "source_key": "deepmx_spire-of-stone",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Spire of Stone",
+        "name_en": "Spire of Stone",
+        "text_uk": "You cause a spire of rock to burst out of the ground, floor, or another surface beneath your feet. The spire is as wide as your space, and lifting you, it can rise up to 20 feet in height. When the spire appears, a creature within 5 feet of you must succeed on a Dexterity saving throw or fall prone. As a bonus action on your turn, you can cause the spire to rise or descend up to 20 feet to a maximum height of 40 feet. If you move off of the spire, it immediately collapses back into the ground. When the spire disappears, it leaves the surface from which it sprang unharmed. You can create a new spire as a bonus action for the duration of the spell.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "10 minutes",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_spire-of-stone"
+      }
+    },
+    {
+      "source_key": "deepmx_strength-of-the-underworld",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Strength of the Underworld",
+        "name_en": "Strength of the Underworld",
+        "text_uk": "You call on the power of the dark gods of the afterlife to strengthen the target's undead energy. The spell's target has advantage on saving throws against Turn Undead while the spell lasts. If this spell is cast on a corpse that died from darakhul fever, the corpse gains a +5 bonus on its roll to determine whether it rises as a darakhul.",
+        "data": {
+          "level": 3,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_strength-of-the-underworld"
+      }
+    },
+    {
+      "source_key": "deepmx_summon-old-ones-avatar",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Summon Old One's Avatar",
+        "name_en": "Summon Old One's Avatar",
+        "text_uk": "Deep Magic: void magic You summon a worldly incarnation of a Great Old One, which appears in an unoccupied space you can see within range. This avatar manifests as a Void speaker (Creature Codex NPC) augmented by boons from the Void. Choose one of the following options for the type of avatar that appears (other options might be available if the GM allows): Avatar of Cthulhu. The Void speaker is a goat-man with the ability to cast black goat's blessing and unseen strangler at will. Avatar of Yog-Sothoth. The Void speaker is a human with 1d4 + 1 flesh warps and the ability to cast gift of Azathoth and thunderwave at will. When the avatar appears, you must make a Charisma saving throw. If it succeeds, the avatar is friendly to you and your allies. If it fails, the avatar is friendly to no one and attacks the nearest creature to it, pursuing and fighting for as long as possible. Roll initiative for the avatar, which takes its own turn. If friendly to you, it obeys verbal commands you issue to it (no action required by you). If the avatar has no command, it attacks the nearest creature. Each round you maintain concentration on the spell, you must make a successful DC 15 Wisdom saving throw or take 1d6 psychic damage. If the cumulative total of this damage exceeds your Wisdom score, you gain one point of Void taint and you are afflicted with a short-term madness. The same penalty recurs when the damage exceeds twice your Wisdom, three times your Wisdom, etc. The avatar disappears when it drops to 0 hit points or when the spell ends. If you stop concentrating on the spell before an hour has elapsed, the avatar becomes uncontrolled and hostile and doesn't disappear until 1d6 rounds later or it's killed.",
+        "data": {
+          "level": 9,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "10 minutes",
+          "range": "60 feet",
+          "components": "V, S, M",
+          "duration": "1 hour",
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_summon-old-ones-avatar"
+      }
+    },
+    {
+      "source_key": "deepmx_tick-stop",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Tick Stop",
+        "name_en": "Tick Stop",
+        "text_uk": "Deep Magic: clockwork You speak a word and the target construct can take one action or bonus action on its next turn, but not both. The construct is immune to further tick stops from the same caster for 24 hours.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V",
+          "duration": "1 round",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_tick-stop"
+      }
+    },
+    {
+      "source_key": "deepmx_timeless-engine",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Timeless Engine",
+        "name_en": "Timeless Engine",
+        "text_uk": "Deep Magic: clockwork You halt the normal processes of degradation and wear in a nonmagical clockwork device, making normal maintenance unnecessary and slowing fuel consumption to 1/10th of normal. For magical devices and constructs, the spell greatly reduces wear. A magical clockwork device, machine, or creature that normally needs daily maintenance only needs care once a year; if it previously needed monthly maintenance, it now requires attention only once a decade.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S",
+          "duration": "Until dispelled",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_timeless-engine"
+      }
+    },
+    {
+      "source_key": "deepmx_winding-key",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Winding Key",
+        "name_en": "Winding Key",
+        "text_uk": "Deep Magic: clockwork You target a construct, giving it an extra action or move on each of its turns.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, M",
+          "duration": "1 minute",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_winding-key"
+      }
+    },
+    {
+      "source_key": "deepmx_wotans-rede",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Wotan's Rede",
+        "name_en": "Wotan's Rede",
+        "text_uk": "You recite a poem in the Northern tongue, sent to your lips by Wotan himself, to gain supernatural insight or advice. Your next Intelligence or Charisma check within 1 minute is made with advantage, and you can include twice your proficiency bonus. At the GM's discretion, this spell can instead provide a piece of general advice equivalent to an contact other plane.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard",
+            "cleric",
+            "warlock"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_wotans-rede"
+      }
+    },
+    {
+      "source_key": "deepmx_write-memory",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Write Memory",
+        "name_en": "Write Memory",
+        "text_uk": "Deep Magic: clockwork You copy your memories, or those learned from the spell read memory, onto an empty memory gear.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 hour",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "Not sure.",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_write-memory"
+      }
+    }
+  ]
+}

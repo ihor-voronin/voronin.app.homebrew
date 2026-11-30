@@ -1,5 +1,7 @@
 """What the authoring domain refuses. The API turns these into 403, 404, 409, 413 and 429."""
 
+from homebrew.authoring.domain.contract import Problem
+
 
 class AuthoringError(Exception):
     """Base of the authoring domain's errors."""
@@ -58,3 +60,14 @@ class CategoryLocked(AuthoringError):
     def __init__(self, entry_id: str) -> None:
         super().__init__(f"Категорію запису {entry_id} не можна змінити після першої публікації")
         self.entry_id = entry_id
+
+
+class ImportRejected(AuthoringError):
+    """An open material the import command cannot store: its draft does not build, or the record it updates is of
+    another category. Nothing is written. Never raised by an HTTP route (only the import command imports)."""
+
+    def __init__(self, source_key: str, problems: list[Problem]) -> None:
+        reasons = "; ".join(f"{problem.path}: {problem.message_uk}" for problem in problems)
+        super().__init__(f"{source_key}: {reasons}")
+        self.source_key = source_key
+        self.problems = problems

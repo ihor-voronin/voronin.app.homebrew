@@ -1,0 +1,1284 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_accelerando",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Accelerando",
+        "name_en": "Accelerando",
+        "text_uk": "You play a complex and quick up-tempo piece that gradually gets faster and more complex, instilling the targets with its speed. You cannot cast another spell through your spellcasting focus while concentrating on this spell.\n\nUntil the spell ends, targets gain cumulative benefits the longer you maintain concentration on this spell (including the turn you cast it).\n\n* **1 Round:** Double Speed.\n* **2 Rounds:** +2 bonus to AC.\n* **3 Rounds:** Advantage on Dexterity saving throws.\n* **4 Rounds:** An additional action each turn. This action can be used only to take the Attack (one weapon attack only), Dash, Disengage, Hide, or Use an Object action.\n\nWhen the spell ends, a target can't move or take actions until after its next turn as the impact of their frenetic speed catches up to it.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 6 rounds",
+          "classes": null,
+          "at_higher_levels": "You may maintain concentration on this spell for an additional 2 rounds for each slot level above 4th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_accelerando"
+      }
+    },
+    {
+      "source_key": "a5e-ag_air-wave",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Air Wave",
+        "name_en": "Air Wave",
+        "text_uk": "Your deft weapon swing sends a wave of cutting air to assault a creature within range. Make a melee weapon attack against the target. If you are wielding one weapon in each hand, your attack deals an additional 1d6 damage. Regardless of the weapon you are wielding, your attack deals slashing damage.",
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "The spell's range increases by 30 feet for each slot level above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_air-wave"
+      }
+    },
+    {
+      "source_key": "a5e-ag_altered-strike",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Altered Strike",
+        "name_en": "Altered Strike",
+        "text_uk": "You briefly transform your weapon or fist into another material and strike with it, making a melee weapon attack against a target within your reach.\n\nYou use your spellcasting ability for your attack and damage rolls, and your melee weapon attack counts as if it were made with a different material for the purpose of overcoming resistance and immunity to nonmagical attacks and damage: either bone, bronze, cold iron, steel, stone, or wood.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "1 round",
+          "classes": null,
+          "at_higher_levels": "When you reach 5th level, you can choose silver or mithral as the material. When you reach 11th level, if you have the Extra Attack feature you make two melee weapon attacks as part of the casting of this spell instead of one. In addition, you can choose adamantine as the material.\n\nWhen you reach 17th level, your attacks with this spell deal an extra 1d6 damage."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_altered-strike"
+      }
+    },
+    {
+      "source_key": "a5e-ag_angel-paradox",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Angel Paradox",
+        "name_en": "Angel Paradox",
+        "text_uk": "The target is bombarded with a fraction of energy stolen from some slumbering, deific source, immediately taking 40 radiant damage. This spell ignores resistances but does not ignore immunities. A creature killed by this spell does not decay and cannot become undead for the spell's duration. Days spent under the influence of this spell don't count against the time limit of spells such as _raise dead_. This effect ends early if the corpse takes necrotic damage.",
+        "data": {
+          "level": 7,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V",
+          "duration": "7 days",
+          "classes": null,
+          "at_higher_levels": "The damage and duration increase to 45 radiant damage and 1 year when using an 8th-level spell slot, or 50 damage and until dispelled when using a 9th-level spell slot."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_angel-paradox"
+      }
+    },
+    {
+      "source_key": "a5e-ag_arcane-muscles",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Arcane Muscles",
+        "name_en": "Arcane Muscles",
+        "text_uk": "Your muscles swell with arcane power. They're too clumsy to effectively wield weapons but certainly strong enough for a powerful punch. Until the spell ends, you can choose to use your spellcasting ability score for Athletics checks, and for the attack and damage rolls of unarmed strikes. In addition, your unarmed strikes deal 1d6 bludgeoning damage and count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_arcane-muscles"
+      }
+    },
+    {
+      "source_key": "a5e-ag_arcane-riposte",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Arcane Riposte",
+        "name_en": "Arcane Riposte",
+        "text_uk": "You respond to an incoming attack with a magically-infused attack of your own. Make a melee spell attack against the creature that attacked you. If you hit, the creature takes 3d6 acid, cold, fire, lightning, poison, or thunder damage.",
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 reaction, which you take when a creature makes a melee attack against you",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "The spell deals an extra 1d6 damage for each slot level above 1st. When using a 4th-level spell slot, you may choose to deal psychic, radiant, or necrotic damage. When using a 6th-level spell slot, you may choose to deal force damage."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_arcane-riposte"
+      }
+    },
+    {
+      "source_key": "a5e-ag_aspect-of-the-moon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Aspect of the Moon",
+        "name_en": "Aspect of the Moon",
+        "text_uk": "You throw your head back and howl like a beast, embracing your most basic impulses. Until the spell ends your hair grows, your features become more feral, and sharp claws grow on your fingers. You gain a +1 bonus to AC, your Speed increases by 10 feet, you have advantage on Perception checks, and your unarmed strikes deal 1d8 slashing damage. You may use your Strength or Dexterity for attack and damage rolls with unarmed strikes, and treat your unarmed strikes as weapons with the finesse property. You gain an additional action on your turn, which may only be used to make a melee attack with your unarmed strike. If you are hit by a silvered weapon, you have disadvantage on your Constitution saving throw to maintain concentration.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 bonus action",
+          "range": "Self",
+          "components": "V",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_aspect-of-the-moon"
+      }
+    },
+    {
+      "source_key": "a5e-ag_battlecry-ballad",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Battlecry Ballad",
+        "name_en": "Battlecry Ballad",
+        "text_uk": "You fill your allies with a thirst for glory and battle using your triumphant rallying cry. Expend and roll a Bardic Inspiration die to determine the number of rounds you can maintain concentration on this spell (minimum 1 round). Each target gains a bonus to attack and damage rolls equal to the number of rounds you have maintained concentration on this spell (maximum +4).\n\nYou cannot cast another spell through your spellcasting focus while concentrating on this spell.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to special",
+          "classes": null,
+          "at_higher_levels": "You can maintain concentration on this spell for an additional round for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_battlecry-ballad"
+      }
+    },
+    {
+      "source_key": "a5e-ag_blood-writ-bargain",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Blood-Writ Bargain",
+        "name_en": "Blood-Writ Bargain",
+        "text_uk": "This spell creates a pact which is enforced by celestial or fiendish forces. You and another willing creature commit to a mutual agreement, clearly declaring your parts of the agreement during the casting.\n\nUntil the spell ends, if for any reason either participant breaks the agreement or fails to uphold their part of the bargain, beings of celestial or fiendish origin appear within unoccupied spaces as close as possible to the participant who broke the bargain. The beings are hostile to the deal-breaking participant and attempt to kill them, as well as any creatures that defend them. When the dealbreaking participant is killed, or the spell's duration ends, the beings disappear in a flash of smoke.\n\nThe spellcaster chooses whether the beings are celestial or fiendish while casting the spell, and the Narrator chooses the exact creatures summoned (such as a couatl or 5 imps). There may be any number of beings, but their combined Challenge Rating can't exceed 5.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "13 days",
+          "classes": null,
+          "at_higher_levels": "The combined Challenge Rating of summoned beings increases by 2 and the duration increases by 13 days for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_blood-writ-bargain"
+      }
+    },
+    {
+      "source_key": "a5e-ag_calculate",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Calculate",
+        "name_en": "Calculate",
+        "text_uk": "You instantly know the answer to any mathematical equation that you speak aloud. The equation must be a problem that a creature with Intelligence 20 could solve using nonmagical tools with 1 hour of calculation. Additionally, you gain an expertise die on Engineering checks made during the duration of the spell.\n\nNote: Using the _calculate_ cantrip allows a player to make use of a calculator at the table in order to rapidly answer mathematical equations.",
+        "data": {
+          "level": 0,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 hour",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_calculate"
+      }
+    },
+    {
+      "source_key": "a5e-ag_calculated-retribution",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Calculated Retribution",
+        "name_en": "Calculated Retribution",
+        "text_uk": "You surround yourself with a dampening magical field and collect the energy of a foe's attack to use against them. When you take damage from a weapon attack, you can end the spell to halve the attack's damage against you, gaining a retribution charge that lasts until the end of your next turn. By expending the retribution charge when you hit with a melee attack, you deal an additional 2d10 force damage.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": "You may use your reaction to halve the damage of an attack against you up to a number of times equal to the level of the spell slot used, gaining a retribution charge each time that lasts until 1 round after the spell ends.\n\nYou must still make Constitution saving throws to maintain your concentration on this spell, but you do so with advantage, or if you already have advantage, you automatically succeed."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_calculated-retribution"
+      }
+    },
+    {
+      "source_key": "a5e-ag_circular-breathing",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Circular Breathing",
+        "name_en": "Circular Breathing",
+        "text_uk": "You begin carefully regulating your breath so that you can continue playing longer or keep breathing longer in adverse conditions.\n\nUntil the spell ends, you can breathe underwater, and you can utilize bardic performances that would normally require breathable air. In addition, you have advantage on saving throws against gases and environments with adverse breathing conditions.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 bonus action",
+          "range": "Self",
+          "components": "S, M",
+          "duration": "5 minutes",
+          "classes": null,
+          "at_higher_levels": "The duration of this spell increases when you reach 5th level (10 minutes), 11th level (30 minutes), and 17th level (1 hour)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_circular-breathing"
+      }
+    },
+    {
+      "source_key": "a5e-ag_cobras-spit",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Cobra's Spit",
+        "name_en": "Cobra's Spit",
+        "text_uk": "Until the spell ends, you can use an action to spit venom, making a ranged spell attack at a creature or object within 30 feet. On a hit, the venom deals 4d8 poison damage, and if the target is a creature it is poisoned until the end of its next turn.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": "The damage increases by 1d8 for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_cobras-spit"
+      }
+    },
+    {
+      "source_key": "a5e-ag_corpse-explosion",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Corpse Explosion",
+        "name_en": "Corpse Explosion",
+        "text_uk": "A corpse explodes in a poisonous cloud. Each creature in a 10-foot radius of the corpse must make a Constitution saving throw. A creature takes 3d6 thunder damage and is poisoned for 1 minute on a failed save, or it takes half as much damage and is not poisoned on a successful one. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect for itself on a success.",
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "You target an additional corpse for every 2 slot levels above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_corpse-explosion"
+      }
+    },
+    {
+      "source_key": "a5e-ag_crushing-haymaker",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Crushing Haymaker",
+        "name_en": "Crushing Haymaker",
+        "text_uk": "Your fist reverberates with destructive energy, and woe betide whatever it strikes. As part of casting the spell, make a melee spell attack against a creature or object within 5 feet. If you hit, the target of your attack takes 7d6 thunder damage, and must make a Constitution saving throw or be knocked prone and stunned until the end of its next turn. This spell's damage is doubled against objects and structures.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "The spell deals an extra 1d6 of thunder damage for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_crushing-haymaker"
+      }
+    },
+    {
+      "source_key": "a5e-ag_darklight",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Darklight",
+        "name_en": "Darklight",
+        "text_uk": "You create an enchanted flame that surrounds your hand and produces no heat, but sheds bright light in a 20-foot radius around you and dim light for an additional 20 feet. Only you and up to 6 creatures of your choice can see this light.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "8 hours",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_darklight"
+      }
+    },
+    {
+      "source_key": "a5e-ag_deadweight",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Deadweight",
+        "name_en": "Deadweight",
+        "text_uk": "The target object's weight is greatly increased. Any creature holding the object must succeed on a Strength saving throw or drop it. A creature which doesn't drop the object has disadvantage on attack rolls until the start of your next turn as it figures out the object's new balance.\n\nCreatures that attempt to push, drag, or lift the object must succeed on a Strength check against your spell save DC to do so.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_deadweight"
+      }
+    },
+    {
+      "source_key": "a5e-ag_dramatic-sting",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Dramatic Sting",
+        "name_en": "Dramatic Sting",
+        "text_uk": "You frighten the target by echoing its movements with ominous music and terrifying sound effects. It takes 1d4 psychic damage and becomes frightened of you until the spell ends.\n\nAt the end of each of the creature's turns, it can make another Wisdom saving throw, ending the effect on itself on a success. On a failed save, the creature takes 1d4 psychic damage.\n\nYou cannot cast another spell through your spellcasting focus while concentrating on this spell.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 bonus action",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": "The damage increases by 1d4 for each slot level above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_dramatic-sting"
+      }
+    },
+    {
+      "source_key": "a5e-ag_earth-barrier",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Earth Barrier",
+        "name_en": "Earth Barrier",
+        "text_uk": "Choose an unoccupied space between you and the source of the attack which triggers the spell. You call forth a pillar of earth or stone (3 feet diameter, 20 feet tall, AC 10, 20 hit points) in that space that provides you with three-quarters cover (+5 to AC, Dexterity saving throws, and ability checks made to hide).",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 reaction, which you take when you are targeted with a ranged attack",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_earth-barrier"
+      }
+    },
+    {
+      "source_key": "a5e-ag_eldritch-cube",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Eldritch Cube",
+        "name_en": "Eldritch Cube",
+        "text_uk": "A black, nonreflective, incorporeal 10-foot cube appears in an unoccupied space that you can see. Its space can be in midair if you so desire. When a creature starts its turn in the cube or enters the cube for the first time on its turn it must make an Intelligence saving throw, taking 5d6 psychic damage on a failed save, or half damage on a success.\n\nAs a bonus action, you can move the cube up to 10 feet in any direction to a space you can see. The cube cannot be made to pass through other creatures in this way.",
+        "data": {
+          "level": 5,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_eldritch-cube"
+      }
+    },
+    {
+      "source_key": "a5e-ag_enrage-architecture",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Enrage Architecture",
+        "name_en": "Enrage Architecture",
+        "text_uk": "You animate and enrage a target building that lashes out at its inhabitants and surroundings. As a bonus action you may command the target to open, close, lock, or unlock any nonmagical doors or windows, or to thrash about and attempt to crush its inhabitants. While the target is thrashing, any creature inside or within 30 feet of it must make a Dexterity saving throw, taking 2d10+5 bludgeoning damage on a failed save or half as much on a successful one. When the spell ends, the target returns to its previous state, magically repairing any damage it sustained during the spell's duration.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_enrage-architecture"
+      }
+    },
+    {
+      "source_key": "a5e-ag_flex",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Flex",
+        "name_en": "Flex",
+        "text_uk": "You bestow a glamor upon a creature that highlights its physique to show a stunning idealized form. For the spell's duration, the target adds both its Strength modifier and Charisma modifier to any Charisma checks it makes.",
+        "data": {
+          "level": 2,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "S, M",
+          "duration": "1 hour",
+          "classes": null,
+          "at_higher_levels": "Target one additional creature for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_flex"
+      }
+    },
+    {
+      "source_key": "a5e-ag_force-of-will",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Force of Will",
+        "name_en": "Force of Will",
+        "text_uk": "Your iron resolve allows you to withstand an attack. The damage you take from the triggering attack is reduced by 2d10 + your spellcasting ability modifier.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 reaction, which you take in response to being damaged",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "The damage is reduced by an additional 1d10 for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_force-of-will"
+      }
+    },
+    {
+      "source_key": "a5e-ag_force-punch",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Force Punch",
+        "name_en": "Force Punch",
+        "text_uk": "Make a melee spell attack. On a hit, the target takes 3d8 force damage.",
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "The damage increases by 1d8 for each slot level above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_force-punch"
+      }
+    },
+    {
+      "source_key": "a5e-ag_forest-army",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Forest Army",
+        "name_en": "Forest Army",
+        "text_uk": "While casting and concentrating on this spell, you enter a deep trance and awaken an army of trees and plants within range. These plants rise up under your control as a grove swarm and act on your initiative. Although you are in a trance and deaf and blind with regard to your own senses, you see and hear through your grove swarm's senses. You can command your grove swarm telepathically, ordering it to advance, attack, or retreat. If the grove swarm enters your space, you can order it to carry you.\n\nIf you take any action other than continuing to concentrate on this spell, the spell ends and the trees and plants set down roots wherever they are currently located.",
+        "data": {
+          "level": 9,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 hour",
+          "range": "120 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 8 hours",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_forest-army"
+      }
+    },
+    {
+      "source_key": "a5e-ag_grapevine",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Grapevine",
+        "name_en": "Grapevine",
+        "text_uk": "You cause a message in Druidic to appear on a tree or plant within range which you have seen before.\n\nYou can cast the spell again to erase the message.",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "100 miles",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_grapevine"
+      }
+    },
+    {
+      "source_key": "a5e-ag_harmonic-resonance",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Harmonic Resonance",
+        "name_en": "Harmonic Resonance",
+        "text_uk": "You harmonize with the rhythm of those around you until you're perfectly in sync. You may take the Help action as a bonus action. Additionally, when a creature within 30 feet uses a Bardic Inspiration die, you may choose to reroll the die after it is rolled but before the outcome is determined.\n\nYou cannot cast another spell through your spellcasting focus while concentrating on this spell.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_harmonic-resonance"
+      }
+    },
+    {
+      "source_key": "a5e-ag_heart-of-dis",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Heart of Dis",
+        "name_en": "Heart of Dis",
+        "text_uk": "You magically replace your heart with one forged on the second layer of Hell. While the spell lasts, you are immune to fear and can't be poisoned, and you are immune to fire and poison damage. You gain resistance to cold damage, as well as to bludgeoning, piercing, and slashing damage from nonmagical weapons that aren't silvered. You have advantage on saving throws against spells and other magical effects. Finally, while you are conscious, any creature hostile to you that starts its turn within 20 feet of you must make a Wisdom saving throw. On a failed save, the creature is frightened of you until the start of your next turn. On a success, the creature is immune to the effect for 24 hours.\n\nCasting this spell magically transports your mortal heart to the lair of one of the lords of Hell. The heart returns to your body when the spell ends. If you die while under the effects of this spell, you can't be brought back to life until your original heart is retrieved.",
+        "data": {
+          "level": 8,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "10 minutes",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "24 hours",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_heart-of-dis"
+      }
+    },
+    {
+      "source_key": "a5e-ag_inescapable-malady",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Inescapable Malady",
+        "name_en": "Inescapable Malady",
+        "text_uk": "You infect your target with an arcane disease. At any time after you cast this spell, as long as you are on the same plane of existence as the target, you can use an action to deal 7d10 necrotic damage to the target. If this damage would reduce the target to 0 hit points, you can choose to leave it with 1 hit point.\n\nAs part of dealing the damage, you may expend a 7th-level spell slot to sustain the disease. Otherwise, the spell ends. The spell ends when you die.\n\nCasting remove curse, greater restoration, or heal on the target allows the target to make a Constitution saving throw against the disease. Otherwise the disease can only be cured by a wish spell.",
+        "data": {
+          "level": 7,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S, M",
+          "duration": "Special",
+          "classes": null,
+          "at_higher_levels": "The damage increases by 1d10 for each slot level above 7th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_inescapable-malady"
+      }
+    },
+    {
+      "source_key": "a5e-ag_infernal-weapon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Infernal Weapon",
+        "name_en": "Infernal Weapon",
+        "text_uk": "A weapon formed from the essence of Hell appears in your hands. You must use two hands to wield the weapon. If you let go of the weapon, it disappears and the spell ends.\n\nWhen you cast the spell, choose either a flame fork or ice spear. While the spell lasts, you can use an action to make a melee spell attack with the weapon against a creature within 10 feet of you.\n\nOn a hit, you deal 5d8 damage of a type determined by the weapon's form. On a critical hit, you inflict an additional effect.\n\nIn addition, on a hit with the infernal weapon, you can end the spell early to inflict an automatic critical hit.\n\n**Flame Fork.** The weapon deals fire damage.\n\nOn a critical hit, the target catches fire, taking 2d6 ongoing fire damage.\n\n**Ice Spear.** The weapon deals cold damage. On a critical hit, for 1 minute the target is slowed.\n\nAt the end of each of its turns a slowed creature can make a Constitution saving throw, ending the effect on itself on a success.\n\nA creature reduced to 0 hit points by an infernal weapon immediately dies in a gruesome fashion.\n\nFor example, a creature killed by an ice spear might freeze solid, then shatter into a thousand pieces. Each creature of your choice within 60 feet of the creature and who can see it when it dies must make a Wisdom saving throw. On a failure, a creature becomes frightened of you until the end of your next turn.",
+        "data": {
+          "level": 6,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 bonus action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "10 minutes",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_infernal-weapon"
+      }
+    },
+    {
+      "source_key": "a5e-ag_invigorated-strikes",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Invigorated Strikes",
+        "name_en": "Invigorated Strikes",
+        "text_uk": "You allow long-forgotten fighting instincts to boil up to the surface. For the duration of the spell, whenever the target deals damage with an unarmed strike or natural weapon, it deals 1d4 extra damage.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell with a 3rd-level spell slot, the extra damage increases from 1d4 to 1d6\\. When you cast this spell with a 5th-level spell slot, the extra damage increases to 1d8.\n\nWhen you cast this spell with a 7th-level spell slot, the extra damage increases to 1d10."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_invigorated-strikes"
+      }
+    },
+    {
+      "source_key": "a5e-ag_lemure-transformation",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Lemure Transformation",
+        "name_en": "Lemure Transformation",
+        "text_uk": "Your body melts into a humanoid-shaped mass of liquid flesh. Each creature within 5 feet of you that can see the transformation must make a Wisdom saving throw. On a failure, the creature can't take reactions and is frightened of you until the start of its next turn. Until the end of your turn, your Speed becomes 20 feet, you can't speak, and you can move through spaces as narrow as 1 inch wide without squeezing. You revert to your normal form at the end of your turn.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 bonus action",
+          "range": "Self",
+          "components": "V",
+          "duration": "1 turn",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_lemure-transformation"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mental-grip",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mental Grip",
+        "name_en": "Mental Grip",
+        "text_uk": "You conjure extensions of your own mental fortitude to keep your foes at bay. For the spell's duration, you can use an action to attempt to grapple a creature within range by making a concentration check against its maneuver DC.\n\nOn its turn, a target grappled in this way can use an action to attempt to escape the grapple, using your spell save DC instead of your maneuver DC.\n\nSuccessful escape attempts do not break your concentration on the spell.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 bonus action",
+          "range": "60 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_mental-grip"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mindshield",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mindshield",
+        "name_en": "Mindshield",
+        "text_uk": "The target has resistance to psychic damage and advantage on saving throws made to resist being charmed or frightened.",
+        "data": {
+          "level": 4,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 minute",
+          "range": "Touch",
+          "components": "V, S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_mindshield"
+      }
+    },
+    {
+      "source_key": "a5e-ag_pestilence",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Pestilence",
+        "name_en": "Pestilence",
+        "text_uk": "A swarm of insects fills the area. Creatures that begin their turn within the spell's area or who enter the area for the first time on their turn must make a Constitution saving throw or take 1d4 piercing damage. The pests also ravage any unattended organic material within their radius, such as plant, wood, or fabric.",
+        "data": {
+          "level": 0,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": "This spell's damage increases by 1d4 when you reach 5th level (2d4), 10th level (3d4), and 15th level (4d4)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_pestilence"
+      }
+    },
+    {
+      "source_key": "a5e-ag_phantasmal-talons",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Phantasmal Talons",
+        "name_en": "Phantasmal Talons",
+        "text_uk": "You silently clench your hand into a claw and invisible talons of pure will sprout from your fingers.\n\nThe talons do not interact with physical matter, but rip viciously at the psyche of any creature struck by them. For the duration, your unarmed strikes gain the finesse property and deal psychic damage. In addition, if your unarmed strike normally deals less than 1d4 damage, it instead deals 1d4 damage.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_phantasmal-talons"
+      }
+    },
+    {
+      "source_key": "a5e-ag_poison-skin",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Poison Skin",
+        "name_en": "Poison Skin",
+        "text_uk": "The target becomes poisonous to the touch. Until the spell ends, whenever a creature within 5 feet of the target damages the target with a melee weapon attack, the creature makes a Constitution saving throw. On a failed save, the creature becomes poisoned and takes 1d6 ongoing poison damage.\n\nA poisoned creature can make a Constitution saving throw at the end of each of its turns, ending the effect on itself on a success.\n\nThe target of the spell also becomes bright and multicolored like a poisonous dart frog, giving it disadvantage on Dexterity (Stealth) checks.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": null,
+          "at_higher_levels": "The target's skin is also covered in mucus, giving it advantage on saving throws and checks made to resist being grappled or restrained. In addition, the damage increases by 1d6 for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_poison-skin"
+      }
+    },
+    {
+      "source_key": "a5e-ag_rage-of-the-meek",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Rage of the Meek",
+        "name_en": "Rage of the Meek",
+        "text_uk": "You unleash the discipline of your magical training and let arcane power burn from your fists, consuming the material components of the spell. Until the spell ends you have resistance to bludgeoning, piercing, and slashing damage from nonmagical weapons, and on each of your turns you can use an action to make a melee spell attack against a target within 5 feet that deals 4d8 force damage on a successful hit.\n\nFor the duration, you cannot cast other spells or concentrate on other spells. The spell ends early if your turn ends and you haven't attacked a hostile creature since your last turn or taken damage since then. You can also end this spell early on your turn as a bonus action.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 bonus action",
+          "range": "Self",
+          "components": "V, M",
+          "duration": "1 minute",
+          "classes": null,
+          "at_higher_levels": "When using a spell slot of 5th- or 6th-level, the damage increases to 5d8.\n\nWhen using a spell slot of 7th- or 8th-level, the damage increases to 6d8\\. When using a spell slot of 9th-level, the damage increases to 7d8."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_rage-of-the-meek"
+      }
+    },
+    {
+      "source_key": "a5e-ag_raise-hell",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Raise Hell",
+        "name_en": "Raise Hell",
+        "text_uk": "You transform the land around you into a blasted hellscape. When you cast the spell, all nonmagical vegetation in the area immediately dies. In addition, you can create any of the following effects within the area. Fiends are immune to these effects, as are any creatures you specify at the time you cast the spell. A successful dispel magic ends a single effect, not the entire area.\n\nBrimstone Rubble. You can fill any number of unoccupied 5-foot squares in the area with smoldering brimstone. These spaces become difficult terrain. A creature that enters an affected square or starts its turn there takes 2d10 fire damage.\n\nField of Fear. Dread pervades the entire area.\n\nA creature that starts its turn in the area must make a successful Wisdom saving throw or be frightened until the start its next turn. While frightened, a creature must take the Dash action to escape the area by the safest available route on each of its turns. On a successful save, the creature becomes immune to this effect for 24 hours.\n\nSpawning Pits. The ground opens to create up to 6 pits filled with poisonous bile. Each pit fills a 10-foot cube that drops beneath the ground.\n\nWhen this spell is cast, any creature whose space is on a pit may make a Dexterity saving throw, moving to an unoccupied space next to the pit on a success. A creature that enters a pit or starts its turn there takes 15d6 poison damage, or half as much damage on a successful Constitution saving throw. A creature reduced to 0 hit points by this damage immediately dies and rises as a lemure at the start of its next turn. Lemures created this way obey your verbal commands, but they disappear when the spell ends or if they leave the area for any reason.\n\nUnhallowed Spires. Up to four spires of black ice rise from the ground in unoccupied 10-foot squares within the area. Each spire can be up to 66 feet tall and is immune to all damage and magical effects. Whenever a creature within 30 feet of a spire would regain hit points, it does not regain hit points and instead takes 3d6 necrotic damage.\n\nIf you maintain concentration on the spell for the full duration, the effects are permanent until dispelled.",
+        "data": {
+          "level": 9,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 24 hours",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_raise-hell"
+      }
+    },
+    {
+      "source_key": "a5e-ag_searing-equation",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Searing Equation",
+        "name_en": "Searing Equation",
+        "text_uk": "You briefly go into a magical trance and whisper an alien equation which you never fully remember once the spell is complete. Each creature in the area takes 3d4 psychic damage and is deafened for 1 round.\n\nCreatures who are unable to hear the equation, immune to psychic damage, or who have an Intelligence score lower than 4 are immune to this spell.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "Creatures are deafened for 1 additional round for each slot level above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_searing-equation"
+      }
+    }
+  ]
+}

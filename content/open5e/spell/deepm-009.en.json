@@ -1,0 +1,1284 @@
+{
+  "records": [
+    {
+      "source_key": "deepm_malevolent-waves",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Malevolent Waves",
+        "name_en": "Malevolent Waves",
+        "text_uk": "You create an invisible miasma that fills the area within 30 feet of you. All your allies have advantage on Dexterity (Stealth) checks they make within 30 feet of you, and all your enemies are poisoned while within that radius.",
+        "data": {
+          "level": 8,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M (a profane object that has been bathed in blood)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_malevolent-waves"
+      }
+    },
+    {
+      "source_key": "deepm_mammons-due",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mammon’s Due",
+        "name_en": "Mammon’s Due",
+        "text_uk": "You summon a cylindrical sinkhole filled with burning ash and grasping arms made of molten metal at a point on the ground you can see within range. The sinkhole is 20 feet deep and 50 feet in diameter, and is difficult terrain. A creature that’s in the area when the spell is cast, or that begins its turn in the area or enters it during its turn, takes 10d6 fire damage and must make a Strength or Dexterity (creature’s choice) saving throw. On a failed save, the creature is restrained by the molten arms, which try to drag it below the surface of the ash.\n\nA creature that’s restrained by the arms at the start of your turn must make a successful Strength saving throw or be pulled 5 feet farther down into the ash. A creature pulled below the surface is blinded, deafened, and can’t breathe. To escape, a creature must use an action to make a successful Strength or Dexterity check against your spell save DC. On a successful check, the creature is no longer restrained and can move through the difficult terrain of the ash pit. It doesn’t need to make a Strength or Dexterity saving throw this turn to not be grabbed by the arms again, but it must make the saving throw as normal if it’s still in the ash pit at the start of its next turn.\n\nThe diameter of the ash pit increases by 10 feet at the start of each of your turns for the duration of the spell. The ash pit remains after the spell ends, but the grasping arms disappear and restrained creatures are freed automatically. As the ash slowly cools, it deals 1d6 less fire damage for each hour that passes after the spell ends.",
+        "data": {
+          "level": 9,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": true,
+          "casting_time": "1 hour",
+          "range": "500 feet",
+          "components": "V, S, M (11 gilded human skulls worth 150 gp each, which are consumed by the spell)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_mammons-due"
+      }
+    },
+    {
+      "source_key": "deepm_mark-prey",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mark Prey",
+        "name_en": "Mark Prey",
+        "text_uk": "You choose a creature you can see within range as your prey. Until the spell ends, you have advantage on Wisdom (Perception) and Wisdom (Survival) checks to find or track your prey. In addition, the target is outlined in light that only you can see. Any attack roll you make against your prey has advantage if you can see it, and your prey can't benefit from being invisible against you. If the target drops to 0 hit points before this spell ends, you can use a bonus action on a subsequent turn to mark a new target as your prey.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 bonus action",
+          "range": "120 feet",
+          "components": "V",
+          "duration": "Concentration, up to 1 hour",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 4th level, you can maintain your concentration on the spell for up to 8 hours. When you use a spell slot of 5th level or higher, you can maintain your concentration on the spell for up to 24 hours."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_mark-prey"
+      }
+    },
+    {
+      "source_key": "deepm_mass-hobble-mount",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mass Hobble Mount",
+        "name_en": "Mass Hobble Mount",
+        "text_uk": "When you cast **mass hobble mount**, you make separate ranged spell attacks against up to six horses, wolves, or other four-legged or two-legged beasts being ridden as mounts within 60 feet of you. The targets can be different types of beasts and can have different numbers of legs. Each beast hit by your spell is disabled so that it can’t move at its normal speed without incurring injury. An affected creature that moves more than half its base speed in a turn takes 4d6 bludgeoning damage.\n\nThis spell has no effect on a creature that your GM deems to not be a mount.",
+        "data": {
+          "level": 3,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 hour",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d8 for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_mass-hobble-mount"
+      }
+    },
+    {
+      "source_key": "deepm_mass-surge-dampener",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mass Surge Dampener",
+        "name_en": "Mass Surge Dampener",
+        "text_uk": "Using your strength of will, you protect up to three creatures other than yourself from the effect of a chaos magic surge. A protected creature can make a DC 13 Charisma saving throw to negate the effect of a chaos magic surge that does not normally allow a saving throw, or it gains advantage on a saving throw that is normally allowed. Once a protected creature makes a successful saving throw allowed by **mass surge dampener**, the spell’s effect ends for that creature.",
+        "data": {
+          "level": 5,
+          "school": "abjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "1 minute, or until expended",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_mass-surge-dampener"
+      }
+    },
+    {
+      "source_key": "deepm_maw-of-needles",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Maw of Needles",
+        "name_en": "Maw of Needles",
+        "text_uk": "A spiny array of needle-like fangs protrudes from your gums, giving you a spiny bite. For the duration, you can use your action to make a melee spell attack with the bite. On a hit, the target takes 2d6 piercing damage and must succeed on a Dexterity saving throw or some of the spines in your mouth break off, sticking in the target. Until this spell ends, the target must succeed on a Constitution saving throw at the start of each of its turns or take 1d6 piercing damage from the spines. If you hit a target that has your spines stuck in it, your attack deals extra damage equal to your spellcasting ability modifier, and more spines don’t break off in the target. Your spines can stick in only one target at a time. If your spines stick into another target, the spines on the previous target crumble to dust, ending the effect on that target.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 bonus action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "1 minute",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage of the spiny bite and the spines increases by 1d6 for every two slot levels above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_maw-of-needles"
+      }
+    },
+    {
+      "source_key": "deepm_memento-mori",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Memento Mori",
+        "name_en": "Memento Mori",
+        "text_uk": "You transform yourself into a horrifying vision of death, rotted and crawling with maggots, exuding the stench of the grave. Each creature that can see you must succeed on a Charisma saving throw or be stunned until the end of your next turn.\n\nA creature that succeeds on the saving throw is immune to further castings of this spell for 24 hours.",
+        "data": {
+          "level": 0,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "1 round",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_memento-mori"
+      }
+    },
+    {
+      "source_key": "deepm_mephitic-croak",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mephitic Croak",
+        "name_en": "Mephitic Croak",
+        "text_uk": "You release an intensely loud burp of acidic gas in a 15-foot cone. Creatures in the area take 2d6 acid damage plus 2d6 thunder damage, or half as much damage with a successful Dexterity saving throw. A creature whose Dexterity saving throw fails must also make a successful Constitution saving throw or be stunned and poisoned until the start of your next turn.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M (a dead toad and a dram of arsenic worth 10 gp)",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, both acid and thunder damage increase by 1d6 for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_mephitic-croak"
+      }
+    },
+    {
+      "source_key": "deepm_mind-exchange",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mind Exchange",
+        "name_en": "Mind Exchange",
+        "text_uk": "One humanoid of your choice that you can see within range must make a Charisma saving throw. On a failed save, you project your mind into the body of the target. You use the target’s statistics but don’t gain access to its knowledge, class features, or proficiencies, retaining your own instead. Meanwhile, the target’s mind is shunted into your body, where it uses your statistics but likewise retains its own knowledge, class features, and proficiencies.\n\nThe exchange lasts until either of the the two bodies drops to 0 hit points, until you end it as a bonus action, or until you are forced out of the target body by an effect such as a [dispel magic](https://api.open5e.com/spells/dispel-magic) or [dispel evil and good](https://api.open5e.com/spells/dispel-evil-and-good) spell (the latter spell defeats **mind exchange** even though possession by a humanoid isn’t usually affected by that spell). When the effect of this spell ends, both switched minds return to their original bodies. The target of the spell is immune to mind exchange for 24 hours after succeeding on the saving throw or after the exchange ends.\n\nThe effects of the exchange can be made permanent with a [wish](https://api.open5e.com/spells/wish) spell or comparable magic.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": true,
+          "concentration": true,
+          "casting_time": "1 minute",
+          "range": "60 feet",
+          "components": "V, S, M (a prism and silver coin)",
+          "duration": "Concentration, up to 8 hours",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_mind-exchange"
+      }
+    },
+    {
+      "source_key": "deepm_mire",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mire",
+        "name_en": "Mire",
+        "text_uk": "When you cast mire, you create a 10-foot-diameter pit of quicksand, sticky mud, or a similar dangerous natural hazard suited to the region. A creature that’s in the area when the spell is cast or that enters the affected area must make a successful Strength saving throw or sink up to its waist and be restrained by the mire. From that point on, the mire acts as quicksand, but the DC for Strength checks to escape from the quicksand is equal to your spell save DC. A creature outside the mire trying to pull another creature free receives a +5 bonus on its Strength check.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "100 feet",
+          "components": "V, S, M (a vial of sand mixed with water)",
+          "duration": "1 hour",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_mire"
+      }
+    },
+    {
+      "source_key": "deepm_misstep",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Misstep",
+        "name_en": "Misstep",
+        "text_uk": "You gesture to a creature within range that you can see. If the target fails a Wisdom saving throw, it uses its reaction to move 5 feet in a direction you dictate. This movement does not provoke opportunity attacks. The spell automatically fails if you direct the target into a dangerous area such as a pit trap, a bonfire, or off the edge of a cliff, or if the target has already used its reaction.",
+        "data": {
+          "level": 0,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_misstep"
+      }
+    },
+    {
+      "source_key": "deepm_mist-of-wonders",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mist of Wonders",
+        "name_en": "Mist of Wonders",
+        "text_uk": "A colorful mist surrounds you out to a radius of 30 feet. Creatures inside the mist see odd shapes in it and hear random sounds that don’t make sense. The very concepts of order and logic don’t seem to exist inside the mist.\n\nAny 1st-level spell that’s cast in the mist by another caster or that travels through the mist is affected by its strange nature. The caster must make a Constitution saving throw when casting the spell. On a failed save, the spell transforms into another 1st-level spell the caster knows (chosen by the GM from those available), even if that spell is not currently prepared. The altered spell’s slot level or its original target or targeted area can’t be changed. Cantrips are unaffected. If (in the GM’s judgment) none of the caster’s spells known of that level can be transformed, the spell being cast simply fails.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "1 minute",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, it affects any spell cast using a spell slot of any lower level. For instance, using a 6th-level slot enables you to transform a spell of 5th level or lower into another spell of the same level."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_mist-of-wonders"
+      }
+    },
+    {
+      "source_key": "deepm_monstrous-empathy",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Monstrous Empathy",
+        "name_en": "Monstrous Empathy",
+        "text_uk": "This spell lets you forge a connection with a monstrosity. Choose a monstrosity that you can see within range. It must see and hear you. If the monstrosity’s Intelligence is 4 or higher, the spell fails. Otherwise, the monstrosity must succeed on a Wisdom saving throw or be charmed by you for the spell’s duration. If you or one of your companions harms the target, the spell ends.",
+        "data": {
+          "level": 3,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M (a morsel of food)",
+          "duration": "24 hours",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, you can affect one additional monstrosity for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_monstrous-empathy"
+      }
+    },
+    {
+      "source_key": "deepm_moon-trap",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Moon Trap",
+        "name_en": "Moon Trap",
+        "text_uk": "While casting this spell under the light of the moon, you inscribe a glyph that covers a 10-foot-square area on a flat, stationary surface such as a floor or a wall. Once the spell is complete, the glyph is invisible in moonlight but glows with a faint white light in darkness.\n\nAny creature that touches the glyph, except those you designate during the casting of the spell, must make a successful Wisdom saving throw or be drawn into an inescapable maze until the sun rises.\n\nThe glyph lasts until the next sunrise, at which time it flares with bright light, and any creature trapped inside returns to the space it last occupied, unharmed. If that space has become occupied or dangerous, the creature appears in the nearest safe unoccupied space.",
+        "data": {
+          "level": 4,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 hour",
+          "range": "Self",
+          "components": "V, S, M (powdered silver worth 250 gp)",
+          "duration": "Up to 8 hours",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_moon-trap"
+      }
+    },
+    {
+      "source_key": "deepm_mosquito-bane",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mosquito Bane",
+        "name_en": "Mosquito Bane",
+        "text_uk": "This spell kills any insects or swarms of insects within range that have a total of 25 hit points or fewer.",
+        "data": {
+          "level": 1,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "50 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, the number of hit points affected increases by 15 for each slot level above 1st. Thus, a 2nd-level spell kills insects or swarms that have up to 40 hit points, a 3rd-level spell kills those with 55 hit points or fewer, and so forth, up to a maximum of 85 hit points for a slot of 6th level or higher."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_mosquito-bane"
+      }
+    },
+    {
+      "source_key": "deepm_mud-pack",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mud Pack",
+        "name_en": "Mud Pack",
+        "text_uk": "This spell covers you or a willing creature you touch in mud consistent with the surrounding terrain. For the duration, the spell protects the target from extreme cold and heat, allowing the target to automatically succeed on Constitution saving throws against environmental hazards related to temperature. In addition, the target has advantage on Dexterity (Stealth) checks while traveling at a slow pace in the terrain related to the component for this spell.\n\nIf the target is subject to heavy precipitation for 1 minute, the precipitation removes the mud, ending the spell.",
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (a clump of mud)",
+          "duration": "1 hour",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the duration is 8 hours and you can target up to ten willing creatures within 30 feet of you."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_mud-pack"
+      }
+    },
+    {
+      "source_key": "deepm_negative-image",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Negative Image",
+        "name_en": "Negative Image",
+        "text_uk": "You create a shadow-tunnel between your location and one other creature you can see within range. You and that creature instantly swap positions. If the target creature is unwilling to exchange places with you, it can resist the effect by making a Charisma saving throw. On a successful save, the spell has no effect.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M (a piece of reflective obsidian)",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_negative-image"
+      }
+    },
+    {
+      "source_key": "deepm_nether-weapon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Nether Weapon",
+        "name_en": "Nether Weapon",
+        "text_uk": "You whisper in Void Speech and touch a weapon. Until the spell ends, the weapon turns black, becomes magical if it wasn’t before, and deals 2d6 necrotic damage (in addition to its normal damage) on a successful hit. A creature that takes necrotic damage from the enchanted weapon can’t regain hit points until the start of your next turn.",
+        "data": {
+          "level": 4,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (ink, chalk, or some other writing medium)",
+          "duration": "Concentration, up to 1 hour",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d6 for each slot level above 4th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_nether-weapon"
+      }
+    },
+    {
+      "source_key": "deepm_night-terrors",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Night Terrors",
+        "name_en": "Night Terrors",
+        "text_uk": "You amplify the fear that lurks in the heart of all creatures. Select a target point you can see within the spell’s range. Every creature within 20 feet of that point becomes frightened until the start of your next turn and must make a successful Wisdom saving throw or become paralyzed. A paralyzed creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Creatures immune to being frightened are not affected by **night terrors**.",
+        "data": {
+          "level": 4,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M (a crow’s eye)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_night-terrors"
+      }
+    },
+    {
+      "source_key": "deepm_nightfall",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Nightfall",
+        "name_en": "Nightfall",
+        "text_uk": "You call upon night to arrive ahead of schedule. With a sharp word, you create a 30-foot-radius cylinder of night centered on a point on the ground within range. The cylinder extends vertically for 100 feet or until it reaches an obstruction, such as a ceiling. The area inside the cylinder is normal darkness, and thus heavily obscured. Creatures inside the darkened cylinder can see illuminated areas outside the cylinder normally.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": true,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "100 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_nightfall"
+      }
+    },
+    {
+      "source_key": "deepm_nip-at-the-heels",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Nip at the Heels",
+        "name_en": "Nip at the Heels",
+        "text_uk": "You create an illusory pack of wild dogs that bark and nip at one creature you can see within range, which must make a Wisdom saving throw. On a failed save, the target has disadvantage on ability checks and attack rolls for the duration as it is distracted by the dogs. At the end of each of its turns, the target can make a Wisdom saving throw, ending the effect on itself on a successful save. A target that is at least 10 feet off the ground (in a tree, flying, and so forth) has advantage on the saving throw, staying just out of reach of the jumping and barking dogs.",
+        "data": {
+          "level": 2,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M (a dog’s tooth)",
+          "duration": "1 minute",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_nip-at-the-heels"
+      }
+    },
+    {
+      "source_key": "deepm_not-dead-yet",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Not Dead Yet",
+        "name_en": "Not Dead Yet",
+        "text_uk": "You cast this spell while touching the cloth doll against the intact corpse of a Medium or smaller humanoid that died within the last hour. At the end of the casting, the body reanimates as an undead creature under your control. While the spell lasts, your consciousness resides in the animated body. You can use an action to manipulate the body’s limbs in order to make it move, and you can see and hear through the body’s eyes and ears, but your own body becomes unconscious. The animated body can neither attack nor defend itself. This spell doesn’t change the appearance of the corpse, so further measures might be needed if the body is to be used in a way that involves fooling observers into believing it’s still alive. The spell ends instantly, and your consciousness returns to your body, if either your real body or the animated body takes any damage.\n\nYou can’t use any of the target’s abilities except for nonmagical movement and darkvision. You don’t have access to its knowledge, proficiencies, or anything else that was held in its now dead mind, and you can’t make it speak.",
+        "data": {
+          "level": 4,
+          "school": "necromancy",
+          "ritual": true,
+          "concentration": true,
+          "casting_time": "1 minute",
+          "range": "Touch",
+          "components": "V, S, M (a cloth doll filled with herbs and diamond dust worth 100 gp)",
+          "duration": "Concentration, up to 1 hour",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_not-dead-yet"
+      }
+    },
+    {
+      "source_key": "deepm_not-this-day",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Not This Day!",
+        "name_en": "Not This Day!",
+        "text_uk": "The creature you touch gains protection against either a specific damage type (slashing, poison, fire, radiant, and the like) or a category of creature (giant, beast, elemental, monstrosity, and so forth) that you name when the spell is cast. For the next 24 hours, the target has advantage on saving throws involving that type of damage or kind of creature, including death saving throws if the attack that dropped the target to 0 hit points is affected by this spell. A character can be under the effect of only a single **not this day!** spell at one time; a second casting on the same target cancels the preexisting protection.",
+        "data": {
+          "level": 5,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S",
+          "duration": "24 hours",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_not-this-day"
+      }
+    },
+    {
+      "source_key": "deepm_orb-of-light",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Orb of Light",
+        "name_en": "Orb of Light",
+        "text_uk": "An orb of light the size of your hand shoots from your fingertips toward a creature within range, which takes 3d8 radiant damage and is blinded for 1 round. A target that makes a successful Dexterity saving throw takes half the damage and is not blinded.",
+        "data": {
+          "level": 2,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "1 round",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_orb-of-light"
+      }
+    },
+    {
+      "source_key": "deepm_outflanking-boon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Outflanking Boon",
+        "name_en": "Outflanking Boon",
+        "text_uk": "This spell targets one enemy, which must make a Wisdom saving throw. On a failed save, an illusory ally of yours appears in a space from which it threatens to make a melee attack against the target. Your allies gain advantage on melee attacks against the target for the duration because of the distracting effect of the illusion. An affected target repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "data": {
+          "level": 3,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the spell targets one additional enemy for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_outflanking-boon"
+      }
+    },
+    {
+      "source_key": "deepm_paragon-of-chaos",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Paragon of Chaos",
+        "name_en": "Paragon of Chaos",
+        "text_uk": "You become a humanoid-shaped swirling mass of color and sound. You gain resistance to bludgeoning, piercing, and slashing damage, and immunity to poison and psychic damage. You are also immune to the following conditions: exhaustion, paralyzed, petrified, poisoned, and unconscious. Finally, you gain truesight to 30 feet and can teleport 30 feet as a move.\n\nEach round, as a bonus action, you can cause an automatic chaos magic surge, choosing either yourself or another creature you can see within 60 feet as the caster for the purpose of resolving the effect. You must choose the target before rolling percentile dice to determine the nature of the surge. The DC of any required saving throw is calculated as if you were the caster.",
+        "data": {
+          "level": 8,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_paragon-of-chaos"
+      }
+    },
+    {
+      "source_key": "deepm_pendulum",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Pendulum",
+        "name_en": "Pendulum",
+        "text_uk": "You give the touched creature an aspect of regularity in its motions and fortunes. If the target gets a failure on a Wisdom saving throw, then for the duration of the spell it doesn’t make d20 rolls—to determine the results of attack rolls, ability checks, and saving throws it instead follows the sequence 20, 1, 19, 2, 18, 3, 17, 4, and so on.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (a small pendulum or metronome made of brass and rosewood worth 10 gp)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_pendulum"
+      }
+    },
+    {
+      "source_key": "deepm_phantom-dragon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Phantom Dragon",
+        "name_en": "Phantom Dragon",
+        "text_uk": "You tap your dragon magic to make an ally appear as a draconic beast. The target of the spell appears to be a dragon of size Large or smaller. When seeing this illusion, observers make a Wisdom saving throw to see through it.\n\nYou can use an action to make the illusory dragon seem ferocious. Choose one creature within 30 feet of the illusory dragon to make a Wisdom saving throw. If it fails, the creature is frightened. The creature remains frightened until it uses an action to make a successful Wisdom saving throw or the spell’s duration expires.",
+        "data": {
+          "level": 3,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (a piece of dragon egg shell)",
+          "duration": "Concentration, up to 1 hour",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, increase the number of targets the illusion can affect by one for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_phantom-dragon"
+      }
+    },
+    {
+      "source_key": "deepm_pitfall",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Pitfall",
+        "name_en": "Pitfall",
+        "text_uk": "A pit opens under a Huge or smaller creature you can see within range that does not have a flying speed. This pit isn’t a simple hole in the floor or ground, but a passage to an extradimensional space. The target must succeed on a Dexterity saving throw or fall into the pit, which closes over it. At the end of your next turn, a new portal opens 20 feet above where the pit was located, and the creature falls out. It lands prone and takes 6d6 bludgeoning damage.\n\nIf the original target makes a successful saving throw, you can use a bonus action on your turn to reopen the pit in any location within range that you can see. The spell ends when a creature has fallen through the pit and taken damage, or when the duration expires.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_pitfall"
+      }
+    },
+    {
+      "source_key": "deepm_poisoned-volley",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Poisoned Volley",
+        "name_en": "Poisoned Volley",
+        "text_uk": "By drawing back and releasing an imaginary bowstring, you summon forth dozens of glowing green arrows. The arrows dissipate when they hit, but all creatures in a 20-foot square within range take 3d8 poison damage and become poisoned. A creature that makes a successful Constitution saving throw takes half as much damage and is not poisoned.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_poisoned-volley"
+      }
+    },
+    {
+      "source_key": "deepm_potency-of-the-pack",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Potency of the Pack",
+        "name_en": "Potency of the Pack",
+        "text_uk": "You bestow lupine traits on a group of living creatures that you designate within range. Choose one of the following benefits to be gained by all targets for the duration:\n\n* ***Thick Fur.*** Each target sprouts fur over its entire body, giving it a +2 bonus to Armor Class.\n* ***Keen Hearing and Smell.*** Each target has advantage on Wisdom (Perception) checks that rely on hearing or smell.\n* ***Pack Tactics.*** Each affected creature has advantage on an attack roll against a target if at least one of the attacker’s allies (also under the effect of this spell) is within 5 feet of the target of the attack and the ally isn’t incapacitated.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "25 feet",
+          "components": "V, S, M (a few hairs from a wolf)",
+          "duration": "1 minute",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the duration increases by 1 minute for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_potency-of-the-pack"
+      }
+    },
+    {
+      "source_key": "deepm_power-word-kneel",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Power Word Kneel",
+        "name_en": "Power Word Kneel",
+        "text_uk": "When you shout this word of power, creatures within 20 feet of a point you specify are compelled to kneel down facing you. A kneeling creature is treated as prone. Up to 55 hit points of creatures are affected, beginning with those that have the fewest hit points. A kneeling creature makes a Wisdom saving throw at the end of its turn, ending the effect on itself on a successful save. The effect ends immediately on any creature that takes damage while kneeling.",
+        "data": {
+          "level": 2,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S, M (an emerald worth at least 100 gp)",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_power-word-kneel"
+      }
+    },
+    {
+      "source_key": "deepm_primal-infusion",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Primal Infusion",
+        "name_en": "Primal Infusion",
+        "text_uk": "You channel the fury of nature, drawing on its power. Until the spell ends, you gain the following benefits:\n* You gain 30 temporary hit points. If any of these remain when the spell ends, they are lost.\n* You have advantage on attack rolls when one of your allies is within 5 feet of the target and the ally isn’t incapacitated.\n* Your weapon attacks deal an extra 1d10 damage of the same type dealt by the weapon on a hit.\n* You gain a +2 bonus to AC.\n* You have proficiency on Constitution saving throws.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M (a bit of fur from a carnivorous animal)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_primal-infusion"
+      }
+    },
+    {
+      "source_key": "deepm_prismatic-ray",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Prismatic Ray",
+        "name_en": "Prismatic Ray",
+        "text_uk": "A ray of shifting color springs from your hand. Make a ranged spell attack against a single creature you can see within range. The ray’s effect and the saving throw that applies to it depend on which color is dominant when the beam strikes its target, determined by rolling a d8.\n\n| d8 | Color | Effect | Saving Throw |\n|---|---|---|---|\n| 1 | Red | 8d10 fire damage | Dexterity |\n| 2 | Orange | 8d10 acid damage | Dexterity |\n| 3 | Yellow | 8d10 lightning damage | Dexterity |\n| 4 | Green | Target Poisoned | Constitution |\n| 5 | Blue | Target Deafened | Constitution |\n| 6 | Indigo | Target Frightened | Wisdom |\n| 7 | Violet | Target Stunned | Constitution |\n| 8 | Shifting Ray | Target Blinded | Constitution |\n\nA target takes half as much damage on a successful Dexterity saving throw. A successful Constitution or Wisdom saving throw negates the effect of a ray that inflicts a condition on the target; on a failed save, the target is affected for 5 rounds or until the effect is negated. If the result of your attack roll is a critical hit, you can choose the color of the beam that hits the target, but the attack does not deal additional damage.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "100 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_prismatic-ray"
+      }
+    },
+    {
+      "source_key": "deepm_protection-from-the-void",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Protection from the Void",
+        "name_en": "Protection from the Void",
+        "text_uk": "Until the spell ends, one willing creature you touch has resistance to necrotic and psychic damage and has advantage on saving throws against Void spells.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (a small bar of silver worth 15 sp, which the spell consumes)",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_protection-from-the-void"
+      }
+    },
+    {
+      "source_key": "deepm_protective-ice",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Protective Ice",
+        "name_en": "Protective Ice",
+        "text_uk": "When you cast **protective ice**, you encase a willing target in icy, medium armor equivalent to a breastplate (AC 14). A creature without the appropriate armor proficiency has the usual penalties. If the target is already wearing armor, it only uses the better of the two armor classes.\n\nA creature striking a target encased in **protective ice** with a melee attack while within 5 feet of it takes 1d6 cold damage.\n\nIf the armor’s wearer takes fire damage, an equal amount of damage is done to the armor, which has 30 hit points and is damaged only when its wearer takes fire damage. Damaged ice can be repaired by casting a spell that deals cold damage on it, on a point-for-point basis, but the armor can’t have more than 30 points repaired.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (a seed encased in ice or glass)",
+          "duration": "Concentration, up to 1 hour",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a 4th-level spell slot, it creates splint armor (AC 17, 40 hit points). If you cast this spell using a 5th-level spell slot, it creates plate armor (AC 18, 50 hit points). The armor’s hit points increase by 10 for each spell slot above 5th, but the AC remains 18. Additionally, if you cast this spell using a spell slot of 4th level or higher, the armor deals an extra +2 cold damage for each spell slot above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_protective-ice"
+      }
+    },
+    {
+      "source_key": "deepm_puff-of-smoke",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Puff of Smoke",
+        "name_en": "Puff of Smoke",
+        "text_uk": "By harnessing the elemental power of fire, you warp nearby air into obscuring smoke. One creature you can see within range must make a Dexterity saving throw. If it fails, the creature is blinded until the start of your next turn. **Puff of smoke** has no effect on creatures that have tremorsense or blindsight.",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 bonus action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_puff-of-smoke"
+      }
+    },
+    {
+      "source_key": "deepm_pummelstone",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Pummelstone",
+        "name_en": "Pummelstone",
+        "text_uk": "You cause a fist-sized chunk of stone to appear and hurl itself against the spell’s target. Make a ranged spell attack. On a hit, the target takes 1d6 bludgeoning damage and must roll a d4 when it makes an attack roll or ability check during its next turn, subtracting the result of the d4 from the attack or check roll.",
+        "data": {
+          "level": 0,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S, M (a pebble)",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "The spell’s damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_pummelstone"
+      }
+    },
+    {
+      "source_key": "deepm_pyroclasm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Pyroclasm",
+        "name_en": "Pyroclasm",
+        "text_uk": "You point toward an area of ground or a similar surface within range. A geyser of lava erupts from the chosen spot. The geyser is 5 feet in diameter and 40 feet high. Each creature in the cylinder when it erupts or at the start of your turn takes 10d8 fire damage, or half as much damage if it makes a successful Dexterity saving throw.\n\nThe geyser also forms a pool of lava at its base. Initially, the pool is the same size as the geyser, but at the start of each of your turns for the duration, the pool’s radius increases by 5 feet. A creature in the pool of lava (but not in the geyser) at the start of your turn takes 5d8 fire damage.\n\nWhen a creature leaves the pool of lava, its speed is reduced by half and it has disadvantage on Dexterity saving throws, caused by a hardening layer of lava. These penalties last until the creature uses an action to break the hardened stone away from itself.\n\nIf you maintain concentration on **pyroclasm** for a full minute, the lava geyser and pool harden into permanent, nonmagical stone. A creature in either area when the stone hardens is restrained until the stone is broken away.",
+        "data": {
+          "level": 9,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "500 feet",
+          "components": "V, S, M (a shard of obsidian)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_pyroclasm"
+      }
+    },
+    {
+      "source_key": "deepm_quick-time",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Quick Time",
+        "name_en": "Quick Time",
+        "text_uk": "You make one living creature or plant within range move rapidly in time compared to you. The target becomes one year older. For example, you could cast this spell on a seedling, which causes the plant to sprout from the soil, or you could cast this spell on a newly hatched duckling, causing it to become a full-grown duck. If the target is a creature with an Intelligence of 3 or higher, it must succeed on a Constitution saving throw to resist the aging. It can choose to fail the saving throw.",
+        "data": {
+          "level": 4,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M (any seed)",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, you increase the target’s age by one additional year for each slot level above 4th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_quick-time"
+      }
+    }
+  ]
+}

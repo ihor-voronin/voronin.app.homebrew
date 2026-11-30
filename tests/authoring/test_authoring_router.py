@@ -182,6 +182,8 @@ def test_get_entry_shows_author_when_allowed(w: World) -> None:
         "visibility": "link",
         "latest_version": 2,
         "versions": [1, 2],
+        "source": None,  # a user's entry: no provenance
+        "based_on": None,
     }
 
 

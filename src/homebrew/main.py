@@ -56,6 +56,7 @@ from homebrew.shared.events import AccountsMerged, EventBus
 from homebrew.web.access_log import install_access_log_filter
 from homebrew.web.cross_site import install_cross_site_guard
 from homebrew.web.errors import init_error_reporting, report_unhandled
+from homebrew.web.licenses import install_licenses
 from homebrew.web.problem import install_problem_handlers, problem
 from homebrew.web.spa import install_spa, no_sitemap_urls
 
@@ -101,8 +102,9 @@ class Deps:
     db_ping: Callable[[], None] | None = None
 
 
-def build_deps(settings: Settings) -> Deps:
-    """The real dependencies: PostgreSQL stores on one pool, id.voronin.app, the contract files."""
+def build_deps(settings: Settings, *, pool_size: int = 5) -> Deps:
+    """The real dependencies: PostgreSQL stores on one pool (`pool_size` connections at most), id.voronin.app, the
+    contract files."""
     from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir  # noqa: PLC0415
     from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore  # noqa: PLC0415
     from homebrew.cards.infrastructure.postgres_cards import PostgresCardStore  # noqa: PLC0415
@@ -117,7 +119,7 @@ def build_deps(settings: Settings) -> Deps:
     from homebrew.library.infrastructure.postgres_library import PostgresLibraryStore  # noqa: PLC0415
     from homebrew.publishing.infrastructure.dnd_jwt import DndJwtVerifier  # noqa: PLC0415
 
-    pool = make_pool(settings.database_url)
+    pool = make_pool(settings.database_url, max_size=pool_size)
     lemmas.load()  # the Ukrainian analyzer (~25 MB), once per process, before the first request needs it
     return Deps(
         users=PostgresUserStore(pool.connection),
@@ -135,17 +137,25 @@ def build_deps(settings: Settings) -> Deps:
     )
 
 
-def create_app(settings: Settings, *, deps: Deps | None = None, error_transport: Any | None = None) -> FastAPI:
-    """`error_transport` replaces the SDK's HTTP transport (tests only; Sentry is off without a DSN anyway)."""
-    init_error_reporting(settings, EXPECTED_ERRORS, transport=error_transport)
-    install_access_log_filter()
-    deps = deps if deps is not None else build_deps(settings)
+@dataclass(frozen=True)
+class Services:
+    """The application services on one event bus, with every subscription between the contexts."""
 
-    app = FastAPI(title="homebrew.voronin.app", lifespan=_lifespan(deps))
-    app.state.settings = settings
-    app.state.deps = deps
-    app.state.clock = deps.clock
+    bus: EventBus
+    authoring: AuthoringService
+    auth: AuthService
+    library: LibraryService
+    cards: CardService
+    #: `None` without `deps.catalog_store`.
+    catalog: CatalogService | None
+    publishing: PublishingService
 
+
+def wire(deps: Deps, *, draw_cards: bool = True) -> Services:
+    """The services on `deps` and their event subscriptions (catalog rows, cards, account merges). The app serves
+    them (`create_app`); the import command writes through them (`homebrew.imports`), so an import produces the same
+    catalog rows a publish in the app does. `draw_cards=False` (the import) leaves new cards to be drawn on their
+    first request (the card route draws a missing one) instead of at once."""
     bus = EventBus()
     authoring = AuthoringService(deps.entries, deps.contract, deps.clock, bus)
     auth = AuthService(deps.users, deps.sessions, deps.id_provider, deps.clock, bus)
@@ -158,15 +168,39 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     bus.subscribe(AccountsMerged, lambda event: authoring.reassign(event.from_sub, event.to_sub))
     bus.subscribe(AccountsMerged, library.on_accounts_merged)
     cards = CardService(authoring, auth, deps.card_renderer or PillowCardRenderer(), deps.cards)
-    subscribe_cards(bus, cards)
-    app.state.bus = bus
-    app.state.catalog = _wire_catalog(deps, authoring, bus)
+    subscribe_cards(bus, cards, draw=draw_cards)
+    return Services(
+        bus=bus,
+        authoring=authoring,
+        auth=auth,
+        library=library,
+        cards=cards,
+        catalog=_wire_catalog(deps, authoring, bus),
+        publishing=PublishingService(library, authoring, deps.dnd_verifier),
+    )
+
+
+def create_app(settings: Settings, *, deps: Deps | None = None, error_transport: Any | None = None) -> FastAPI:
+    """`error_transport` replaces the SDK's HTTP transport (tests only; Sentry is off without a DSN anyway)."""
+    init_error_reporting(settings, EXPECTED_ERRORS, transport=error_transport)
+    install_access_log_filter()
+    deps = deps if deps is not None else build_deps(settings)
+
+    app = FastAPI(title="homebrew.voronin.app", lifespan=_lifespan(deps))
+    app.state.settings = settings
+    app.state.deps = deps
+    app.state.clock = deps.clock
+
+    services = wire(deps)
+    authoring, auth = services.authoring, services.auth
+    app.state.bus = services.bus
+    app.state.catalog = services.catalog
     app.state.authoring = authoring
     app.state.auth = auth
     app.state.catalog_names = auth.names
-    app.state.library = library
-    app.state.cards = cards
-    app.state.publishing = PublishingService(library, authoring, deps.dnd_verifier)
+    app.state.library = services.library
+    app.state.cards = services.cards
+    app.state.publishing = services.publishing
 
     install_problem_handlers(app)
     install_cross_site_guard(app)
@@ -181,6 +215,7 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     app.include_router(cards_router)
     app.include_router(catalog_router)
 
+    install_licenses(app, settings.licenses_dir)
     _install_healthz(app, deps)
 
     # Last: the SPA's pages, assets, robots.txt and sitemap.xml (never under /api).

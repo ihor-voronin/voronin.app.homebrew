@@ -106,6 +106,14 @@ reads of it (the old code does not know `public`: its entry, its author's list a
 it answer 500). Roll forward instead. To roll back below this release anyway, first switch the public entries to
 `link` (save their ids), then roll back; flip them back after rolling forward.
 
+**Rollback after imports**: once open materials are imported, roll forward instead too. A release before the credit
+line draws cards without it, and those stored PNGs are still served after rolling forward (a stored card is dropped
+only on an event). If you did roll back, after rolling forward drop the stored cards of the open materials and of
+their forks, as the owner role:
+`UPDATE entry_versions SET card_png = NULL WHERE entry_id IN (WITH RECURSIVE t(id) AS (SELECT entry_id FROM
+entry_sources UNION SELECT e.id FROM entries e JOIN t ON e.forked_from = t.id) SELECT id FROM t);` They are drawn
+again, with the credit, on the next request.
+
 **Runbook**: Sentry reports a failed catalog refresh → the row was dropped (fail closed); the next event or a restart
 (the startup reconcile) repairs it.
 
@@ -127,6 +135,131 @@ OOM-killed by each of `/mine`, `/library/me` and dnd's `/library`). The catalog'
 loaded at startup) adds ~18 MiB: measured 2026-11-30 with the same 200 entries all made public, idle 80 MiB (62
 before), cgroup peak 104–107 MiB with three library bodies at once (84 before), all at 128m. The memory test now
 runs under `--memory 160m --memory-swap 160m` and fails above 140 MiB.
+
+### Open materials: the import command (owner runbook)
+
+Translated open-licensed entries (Open5e documents under CC-BY-4.0, OGL 1.0a or ORC; `docs/superpowers/specs/2026-11-30-open5e-import-design.md`)
+go on the site through `python -m homebrew.imports.open5e apply`. It never runs inside the app container: it runs in
+a one-off container of the **image the app is running**, on the `pg` network, as the app role (`database.env`), with
+the app's settings (`.env`). It uses the app's own services and event subscribers (`homebrew.main.wire`), so the
+catalog rows are written as a publish in the app writes them. PNG cards are not drawn by the import: the card route
+draws a missing card on its first request and stores it.
+
+The batch directory you mount must be readable by the image's user (uid 10001): `chmod 755` the directory and `chmod 644` the files, or the command sees no batch files (exit 2).
+
+For each record it does the following:
+
+- Creates or updates the entry by its `source_key`. The id is deterministic, the author is «Відкриті матеріали»,
+  the entry is public, and no quota applies.
+- Publishes a new version only when the translation changed.
+- Stores the provenance. A changed provenance drops the entry's stored cards, so their credit line is redrawn. The
+  provenance also goes to dnd-sheet: in `GET /api/v1/library`, an open material has `source` and a fork of one has
+  `based_on` (the same object as on the entry page). Other entries are unchanged, and so is their ETag.
+
+A re-run with the same files changes nothing.
+
+1. **Batch files to the server**, readable by the image's user (uid 10001). Only translated batches that pass
+   `tools.open5e.check` (`*.uk.json`; the command takes nothing else, but copy only those):
+   `scp -r <batch dir> <server>:/tmp/<wave>`, then on the server (a fresh directory each time: `mv` into a directory
+   left by an earlier run would nest the new copy inside the old one, and both would be read)
+   `sudo rm -rf /opt/homebrew/import/<wave> && sudo mkdir -p /opt/homebrew/import && sudo mv /tmp/<wave> /opt/homebrew/import/ && sudo chmod -R a+rX /opt/homebrew/import`.
+2. **The running image**: `IMAGE=$(docker inspect -f '{{.Image}}' homebrew-app)`, the image id of the running
+   container. A tag such as `homebrew:local` may already point at a newer build. The import must match the code
+   that serves the site: the same contract, build key and card renderer.
+3. **Check first** (writes nothing, takes no lock; reports what would be created, updated or unchanged and every
+   rejected record):
+
+   ```
+   docker run --rm --no-healthcheck --network pg --memory 256m --memory-swap 256m \
+     --env-file /opt/homebrew/.env --env-file /opt/homebrew/database.env \
+     -v /opt/homebrew/import/<wave>:/import:ro "$IMAGE" \
+     python -m homebrew.imports.open5e apply --dry-run /import
+   ```
+
+4. **Apply**: the same command without `--dry-run`. After the records, the catalog is reconciled once (as the app
+   does at every start; `catalog reconciled: N rows`), so a row its subscriber had to drop is back.
+5. **Read the report.** It has one line per file: `created N, updated N, unchanged N, rejected N`. Under each file
+   is every `rejected <source_key>: <reason>`, then a `total:` line.
+   - Exit codes: `0` when all is applied, `1` when anything was rejected (the rest of its file is still applied), `2`
+     for a usage error (a named file that is not a `*.uk.json` translation batch, or one under `_excluded/`), `3`
+     when another import is running, `4` when the run was aborted.
+   - A record whose document has no license text in the image (`<document_key>.md` with its license's heading, and
+     `OGL-1.0a.md` for an OGL record) is rejected: «немає тексту ліцензії …». An image without `OGL-1.0a.md` imports
+     nothing (exit 4).
+   - An abort prints `aborted: <error>` on stderr after the tallies so far. A failure outside a record is an abort:
+     the database or the catalog reconcile failing, missing settings. What was printed is done. Fix the cause and
+     apply the same files again.
+   - `updated` includes a provenance-only change (no new version then; the entry's cards are redrawn).
+   - Fix the rejected records and apply the same files again: what is already there reports `unchanged`.
+6. **Clean up**: `sudo rm -r /opt/homebrew/import/<wave>`.
+
+**Takedown** (a publisher asks for a book or some records to be removed, for example a Product Identity name):
+`python -m homebrew.imports.open5e withdraw`, in the same one-off container as `apply` (the batch mount is not
+needed):
+
+```
+docker run --rm --no-healthcheck --network pg --memory 256m --memory-swap 256m \
+  --env-file /opt/homebrew/.env --env-file /opt/homebrew/database.env "$IMAGE" \
+  python -m homebrew.imports.open5e withdraw --dry-run --document <document key>
+```
+
+Then run the same command without `--dry-run`. Records can be named instead of a document: `withdraw <source_key>...`.
+Each entry is archived with its events: its catalog row and stored cards go, its page answers 410, and the sitemap
+drops it. The output is one line per key (`withdrawn`, `unchanged` for already withdrawn, `unknown` for never
+imported, exit 1), then a `total:` line and the catalog reconcile. A later `apply` of the same records is rejected
+(«в архіві»), so a withdrawal sticks; take the records out of the batches as well. The provenance stays, so the forks
+users made keep their credit.
+
+What `withdraw` leaves: a version's URLs are immutable (`/api/v1/entries/<id>/versions/<n>` and its `card.png`, the
+card drawn again on request). They still answer, as for any deleted entry, so a character that took the entry keeps
+working. dnd-sheet's characters keep their own saved snapshots, which homebrew cannot reach. Ask the dnd-sheet owner
+if those must go too. A full purge of the versions is a manual step on the database, as the owner role (`migrate.env`),
+after the `withdraw`:
+
+```
+BEGIN;
+DELETE FROM library_saves WHERE entry_id IN (SELECT entry_id FROM entry_sources WHERE document_key = '<key>');
+UPDATE entry_versions SET compendium = '{}', mechanics = NULL, card_png = NULL
+  WHERE entry_id IN (SELECT entry_id FROM entry_sources WHERE document_key = '<key>');
+COMMIT;
+```
+
+The rows stay, because forks, the provenance and the version numbers point at them. Their content is emptied, so a
+version URL answers an empty record. Forks are the users' own entries: they keep their text and their credit. A fork
+of a withdrawn book is the user's to delete, or a separate ruling.
+
+Notes:
+
+- **Paths.** Give the directory (`/import`; its `*.uk.json` are read recursively, in name order), `*.uk.json` files,
+  or a *quoted* pattern (`'/import/*.uk.json'`). Whatever the form, only `*.uk.json` outside `_excluded/` is ever
+  taken: a pattern's other matches are skipped, and a named `*.en.json` is a usage error. An unquoted pattern is
+  expanded by the server's shell, which cannot see the container's `/import`, so it reaches the command unexpanded;
+  the command expands patterns itself.
+- **One run at a time.** A writing run holds a PostgreSQL advisory lock (the bytes of `hbimport`) for its whole
+  length. A second run exits at once with code 3 («another import is running»). The lock ends with the run's
+  connection, so a killed run never leaves it behind.
+- **Batch format.** `{"records": [{"source_key", "kind", "draft", "source"}]}`:
+  - `kind`: the category as the editor names it (`spell`, `item`, `feat`, …).
+  - `draft`: the editor's draft JSON, in Ukrainian.
+  - `source`: `document_key`, `document_title`, `publisher`, `authors`, `game_system`, `license` (`CC-BY-4.0` |
+    `OGL-1.0a` | `ORC`), `url` (http(s)).
+  - A `source_key` that appears twice in one run is rejected the second time.
+  - A record or `source` with any other key is rejected, so a misspelt field is never dropped silently. A UTF-8
+    BOM is fine.
+  - Any refusal of the authoring domain (contract, size, archived entry, …) rejects only its record.
+- **Rights.** The app role's DML is enough: `entries`, `entry_versions`, `entry_sources`, `catalog_entries`. The system
+  author's `users` row comes from migration 0005, so the release that adds the command must be deployed (migrated)
+  first.
+- **Connections.** The app role may hold 10 connections (vps-infra's `create-project.sql`). The app's pool takes up to
+  5, and the command takes up to 3: a pool of 2 and the lock's own connection.
+- **Storage.** The import stores no PNG card. A card is drawn and stored in `entry_versions.card_png` when someone
+  opens it, about 140 KiB each (measured 2026-12-01 on cards with ~2 KB of text). So the database grows only by what
+  people view: at most ~270 MB if all of wave 1 (~1 900 records) were opened, plus the records themselves (a few KB
+  each). A new version or a changed provenance drops the stored cards, which are drawn again on request.
+- **Memory.** Measured 2026-11-30 on the runtime image: a 40-record file (spells, magic items, feats with ~2 KB of
+  text each) peaks at 77 MiB (cgroup `memory.peak`, page cache included), with the Ukrainian analyzer and, then, 40
+  PNG cards drawn; the import draws none now. `--memory 256m` leaves room for longer texts; the app's own 160 MB is
+  not touched (`tests/integration/test_image.py::test_import_command_in_a_one_off_container`).
 
 ### First deploy (owner runbook)
 

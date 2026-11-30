@@ -21,6 +21,8 @@ class CatalogEntry:
     show_author: bool
     latest_version: int
     published_at: datetime
+    #: The game system of an open material (Open5e's key: `5e-2014`, `a5e`, `5e-2024`); `None` for a user's entry.
+    game_system: str | None = None
 
 
 @dataclass(frozen=True)

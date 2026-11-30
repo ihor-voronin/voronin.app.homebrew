@@ -62,6 +62,18 @@ describe("CatalogPage", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Каталог" })).toBeInTheDocument();
   });
 
+  it("marks a result of another system or the 2024 rules, and nothing for 5e 2014 or a user's entry", async () => {
+    const a5e = { ...ITEM, id: "hb-cccccccccc", name_uk: "Чари A5E", game_system: "a5e" };
+    const rules = { ...ITEM, id: "hb-dddddddddd", name_uk: "Чари 2024", game_system: "5e-2024" };
+    const classic = { ...ITEM, id: "hb-eeeeeeeeee", name_uk: "Чари класичні", game_system: "5e-2014" };
+    open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page({ items: [a5e, rules, classic, OTHER], total: 4 }) } });
+
+    expect(await screen.findByRole("link", { name: /Чари A5E/ })).toHaveTextContent("Інша система: Advanced 5th Edition");
+    expect(screen.getByRole("link", { name: /Чари 2024/ })).toHaveTextContent("Правила 2024");
+    expect(screen.getByRole("link", { name: /Чари класичні/ })).not.toHaveTextContent(/Інша система|Правила 2024/);
+    expect(screen.getByRole("link", { name: /Жезл бурі/ })).not.toHaveTextContent(/Інша система|Правила 2024/);
+  });
+
   it("reads q, kind, level and page from the address and asks the API for them", async () => {
     const fetchMock = open(
       { ...SIGNED, "GET /api/v1/catalog": { status: 200, body: page({ page: 2, pages: 3, total: 60 }) } },

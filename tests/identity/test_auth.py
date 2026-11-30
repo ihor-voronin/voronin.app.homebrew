@@ -20,6 +20,7 @@ from homebrew.identity.domain.session import SESSION_TTL, Session, token_hash
 from homebrew.identity.domain.user import IdProfile, User
 from homebrew.shared.errors import Unauthorized
 from homebrew.shared.events import AccountsMerged
+from homebrew.shared.system_authors import OPEN_MATERIALS_NAME, OPEN_MATERIALS_SUB
 
 SPELL = Path(__file__).resolve().parent.parent / "authoring" / "fixtures" / "spell.json"
 REDIRECT = "https://homebrew.voronin.app/api/v1/auth/callback"
@@ -202,3 +203,41 @@ def test_merge_into_an_existing_user_keeps_the_newest_profile(world: World) -> N
     assert world.users.get("sub-1").name == "Стало"
     assert {s.sub for s in world.sessions.sessions.values()} == {"sub-1"}
     assert [(e.from_sub, e.to_sub) for e in world.bus.of(AccountsMerged)] == [("old-1", "sub-1")]
+
+
+# --- the system author of open materials ------------------------------------------------------------------------
+
+
+def test_the_open_materials_author_has_a_name_without_an_account(world: World) -> None:
+    world.auth.sign_in(profile("sub-1"), "t")
+
+    assert world.auth.user(OPEN_MATERIALS_SUB) == User(OPEN_MATERIALS_SUB, OPEN_MATERIALS_NAME)
+    assert world.auth.names([OPEN_MATERIALS_SUB, "sub-1", "unknown"]) == {
+        OPEN_MATERIALS_SUB: OPEN_MATERIALS_NAME,
+        "sub-1": "Ігор",
+    }
+
+
+def test_the_name_comes_from_code_even_if_a_users_row_says_otherwise(world: World) -> None:
+    """Production has a `users` row for it (entries reference users): what the site shows is still the code's."""
+    world.users.upsert(User(OPEN_MATERIALS_SUB, "щось інше"))
+
+    assert world.auth.user(OPEN_MATERIALS_SUB).name == OPEN_MATERIALS_NAME
+    assert world.auth.names([OPEN_MATERIALS_SUB]) == {OPEN_MATERIALS_SUB: OPEN_MATERIALS_NAME}
+
+
+def test_a_system_sub_cannot_sign_in(world: World) -> None:
+    with pytest.raises(IdError):
+        world.auth.sign_in(profile(OPEN_MATERIALS_SUB), "t")
+
+    assert world.sessions.sessions == {}
+    assert world.users.get(OPEN_MATERIALS_SUB) is None
+
+
+def test_a_system_sub_is_never_merged_away(world: World) -> None:
+    world.users.upsert(User(OPEN_MATERIALS_SUB, OPEN_MATERIALS_NAME))  # the row the migration inserts
+
+    world.auth.sign_in(profile("sub-1", merged=(OPEN_MATERIALS_SUB,)), "t")
+
+    assert world.bus.of(AccountsMerged) == []
+    assert world.users.get(OPEN_MATERIALS_SUB) is not None

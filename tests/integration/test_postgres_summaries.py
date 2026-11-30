@@ -253,8 +253,9 @@ def test_list_paths_query_counts(pg: Postgres) -> None:
         assert body_queries == 1 + -(-len(items) // VERSIONS_PER_QUERY)  # the access check, then batches of bodies
         counts.append((mine_queries, items_queries, state_queries, latest_queries))
 
-    # /mine: 1; /library/me and dnd's library state: own + names + saves + saved + names; versions/latest: 1.
-    assert counts == [(1, 5, 5, 1), (1, 5, 5, 1)]
+    # /mine: 1; /library/me: own + names + saves + saved + names; dnd's library state: the same + the credits (the
+    # sources and the fork walk on one connection); versions/latest: 1.
+    assert counts == [(1, 5, 6, 1), (1, 5, 6, 1)]
 
 
 # --- a species through jsonb ---------------------------------------------------------

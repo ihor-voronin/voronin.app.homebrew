@@ -1,0 +1,13 @@
+# Reviewed exceptions to tools/open5e/check.py for committed translations (content/open5e/*/*.uk.json).
+#
+# tests/tools/test_check.py::test_every_committed_translation_passes_the_check runs the checker on every committed
+# batch: a merged batch must be clean, so the pull request is the gate. When the checker is wrong about one record
+# (a false positive, such as a number inside a typo of the source), add it here in that pull request, for review:
+#
+#   - source_key: deepm_example          # the record
+#     problem: "draft.text_uk: …"        # the checker's reason, exactly as it prints it after «<source_key>: »
+#     reason: why this is right          # in a sentence, for the reviewer
+#
+# A waiver no batch needs any more fails the test too: remove it with the fix.
+
+waivers: []

@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
@@ -32,10 +32,22 @@ function entry(category: string, over: object = {}) {
   };
 }
 
+const SOURCE = {
+  document_key: "deepm",
+  document_title: "Deep Magic for 5th Edition",
+  publisher: "Kobold Press",
+  authors: "Dan Dillon, Chris Harris",
+  game_system: "5e-2014",
+  license: "OGL-1.0a",
+  url: "https://open5e.com/spells/deepm_abhorrent-apparition",
+};
+const FORK_ID = "hb-bbbbbbbbbb";
+
 function renderCard(path = `/e/${ID}`) {
   renderAt(
     <Routes>
       <Route path="/e/:id" element={<CardPage />} />
+      <Route path="/e/:id/edit" element={<p>Редактор копії</p>} />
     </Routes>,
     path,
   );
@@ -252,5 +264,165 @@ describe("CardPage", () => {
     });
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Запис видалено");
+  });
+});
+
+describe("CardPage: the source of an open material", () => {
+  function importedCard(source: object | null = SOURCE, over: object = {}, signedIn = false) {
+    stubApi({
+      "GET /api/v1/me": signedIn ? { status: 200, body: ME } : NOT_SIGNED_IN,
+      [`GET /api/v1/entries/${ID}`]: {
+        status: 200,
+        body: entry("spell", {
+          visibility: "public",
+          author: { name: "Відкриті матеріали", picture: null },
+          source,
+          based_on: null,
+          ...over,
+        }),
+      },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+      "GET /api/v1/library/me": { status: 200, body: { items: [] } },
+      [`POST /api/v1/entries/${ID}/fork`]: { status: 201, body: { id: FORK_ID, draft_rev: 1 } },
+    });
+    renderCard();
+  }
+
+  it("credits the book, publisher, authors, license and the original, and says it is a translation", async () => {
+    importedCard();
+
+    const block = await screen.findByRole("region", { name: "Джерело" });
+    expect(block).toHaveTextContent(
+      "Джерело: Deep Magic for 5th Edition, Kobold Press · Автори: Dan Dillon, Chris Harris · Ліцензія: OGL-1.0a · Оригінал ↗",
+    );
+    expect(block).toHaveTextContent("Переклад українською: homebrew.voronin.app (перекладено й адаптовано)");
+    expect(within(block).getByRole("link", { name: "OGL-1.0a" })).toHaveAttribute("href", "/licenses#deepm");
+  });
+
+  it("the original opens in a new tab with noopener noreferrer, and no link on the page carries an entry id", async () => {
+    importedCard();
+
+    const original = await screen.findByRole("link", { name: "Оригінал (нове вікно)" }); // not «↗» to a screen reader
+    expect(original).toHaveAttribute("href", SOURCE.url);
+    expect(original).toHaveAttribute("target", "_blank");
+    expect(original).toHaveAttribute("rel", "noopener noreferrer");
+    expect(document.querySelector("a[href*='hb-'], [download]")).toBeNull();
+  });
+
+  it("an address that is not http(s) is never a link", async () => {
+    importedCard({ ...SOURCE, url: "javascript:alert(1)" });
+
+    const block = await screen.findByRole("region", { name: "Джерело" });
+    expect(within(block).queryByRole("link", { name: /Оригінал/ })).not.toBeInTheDocument();
+    expect(document.querySelector("a[href^='javascript']")).toBeNull();
+  });
+
+  it("leaves out an empty publisher or authors instead of printing a gap", async () => {
+    importedCard({ ...SOURCE, publisher: "", authors: "" });
+
+    const block = await screen.findByRole("region", { name: "Джерело" });
+    expect(block).toHaveTextContent("Джерело: Deep Magic for 5th Edition · Ліцензія: OGL-1.0a · Оригінал ↗");
+  });
+
+  it("marks another system", async () => {
+    importedCard({ ...SOURCE, game_system: "a5e" });
+    expect(await screen.findByText("Інша система: Advanced 5th Edition")).toBeInTheDocument();
+  });
+
+  it("marks the 2024 rules", async () => {
+    importedCard({ ...SOURCE, game_system: "5e-2024" });
+    expect(await screen.findByText("Правила 2024")).toBeInTheDocument();
+  });
+
+  it("has no system marker for 5e 2014", async () => {
+    importedCard();
+    await screen.findByRole("region", { name: "Джерело" });
+    expect(screen.queryByText(/Інша система|Правила 2024/)).not.toBeInTheDocument();
+  });
+
+  it("a user's entry shows no source and no copy button", async () => {
+    importedCard(null);
+    await screen.findByRole("heading", { level: 1, name: "Іскристий ланцюг" });
+
+    expect(screen.queryByRole("region", { name: "Джерело" })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Переклад українською/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Створити копію" })).not.toBeInTheDocument();
+  });
+
+  it("a fork says «На основі» with the same fields and has no copy button", async () => {
+    importedCard(null, { based_on: { ...SOURCE, game_system: "a5e" } });
+
+    const block = await screen.findByRole("region", { name: "Джерело" });
+    expect(block).toHaveTextContent(
+      "На основі: Deep Magic for 5th Edition, Kobold Press · Автори: Dan Dillon, Chris Harris · Ліцензія: OGL-1.0a · Оригінал ↗",
+    );
+    expect(block).not.toHaveTextContent("Джерело:");
+    expect(block).toHaveTextContent("Переклад українською: homebrew.voronin.app (перекладено й адаптовано)");
+    expect(screen.getByText("Інша система: Advanced 5th Edition")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Створити копію" })).not.toBeInTheDocument();
+  });
+
+  it("«Створити копію» forks as a signed-in reader and opens the copy in the editor", async () => {
+    importedCard(SOURCE, {}, true);
+
+    await userEvent.click(await screen.findByRole("button", { name: "Створити копію" }));
+
+    expect(await screen.findByText("Редактор копії")).toBeInTheDocument();
+  });
+
+  it("anonymous «Створити копію» goes through sign-in and back to this card (a button: no entry id in an href)", async () => {
+    const goto = vi.spyOn(nav, "goto").mockImplementation(() => undefined);
+    importedCard();
+
+    const button = await screen.findByRole("button", { name: "Створити копію" });
+    await waitFor(() => expect(button).toBeEnabled());
+    await userEvent.click(button);
+
+    expect(goto).toHaveBeenCalledWith(`/api/v1/auth/login?return_to=${encodeURIComponent(`/e/${ID}`)}`);
+  });
+
+  it("the author of a copy does not see the button on their own card", async () => {
+    importedCard(SOURCE, { show_author: true }, true);
+
+    await screen.findByRole("link", { name: "Редагувати" });
+    expect(screen.queryByRole("button", { name: "Створити копію" })).not.toBeInTheDocument();
+  });
+
+  it("a failed copy says so and keeps the card", async () => {
+    stubApi({
+      "GET /api/v1/me": { status: 200, body: ME },
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell", { visibility: "public", source: SOURCE, based_on: null }) },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+      "GET /api/v1/library/me": { status: 200, body: { items: [] } },
+      [`POST /api/v1/entries/${ID}/fork`]: { status: 409, contentType: PROBLEM, body: problemBody(409, "limit", "Забагато записів") },
+    });
+    renderCard();
+
+    await userEvent.click(await screen.findByRole("button", { name: "Створити копію" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Забагато записів"); // the server's reason
+    expect(screen.getByRole("heading", { level: 1, name: "Іскристий ланцюг" })).toBeInTheDocument();
+  });
+
+  it("a copy over the entry limit says which limit, not «try in a minute»", async () => {
+    stubApi({
+      "GET /api/v1/me": { status: 200, body: ME },
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell", { visibility: "public", source: SOURCE, based_on: null }) },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+      "GET /api/v1/library/me": { status: 200, body: { items: [] } },
+      [`POST /api/v1/entries/${ID}/fork`]: {
+        status: 429,
+        contentType: PROBLEM,
+        body: problemBody(429, "limit", "Ліміт вичерпано", { detail: "Не більше 200 записів на автора." }),
+      },
+    });
+    renderCard();
+
+    await userEvent.click(await screen.findByRole("button", { name: "Створити копію" }));
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Ліміт вичерпано");
+    expect(alert).toHaveTextContent("Не більше 200 записів на автора.");
+    expect(alert).not.toHaveTextContent("за хвилину");
   });
 });

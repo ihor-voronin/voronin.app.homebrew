@@ -142,6 +142,8 @@ def test_dockerfile():
         assert stage in dockerfile
     assert "COPY contract/ /app/contract/" in dockerfile  # ruling R9
     assert "HOMEBREW_CONTRACT_DIR=/app/contract" in dockerfile
+    assert "COPY translation/licenses/ /app/licenses/" in dockerfile  # served on /licenses
+    assert "HOMEBREW_LICENSES_DIR=/app/licenses" in dockerfile
     assert "COPY --from=web /web/dist /app/frontend/dist" in dockerfile
     assert "HOMEBREW_SPA_DIST=/app/frontend/dist" in dockerfile
     assert "useradd --create-home --uid 10001 app" in dockerfile

@@ -1,0 +1,441 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_rallying-speaker",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Rallying Speaker",
+        "name_en": "Rallying Speaker",
+        "text_uk": "- When you spend 10 minutes speaking inspirationally, you can choose up to 6 friendly creatures (including yourself) within 30 feet that can hear and understand you. Each creature gains temporary hit points equal to your level + your Charisma modifier. A creature can’t gain temporary hit points from this feat again until it has finished a rest.",
+        "data": {
+          "prerequisite": "Charisma 13 or higher"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_rallying-speaker"
+      }
+    },
+    {
+      "source_key": "a5e-ag_resonant-bond",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Resonant Bond",
+        "name_en": "Resonant Bond",
+        "text_uk": "You’re able to form a greater bond with magic items. During a short rest, you can focus on a non-consumable magic item and create a unique bond with it called resonance. You can have resonance with only one item at a time. Attempting to resonate with another item fails until you end the resonance with your current item. When you resonate with an item, you gain the following benefits.\n\n- If the resonant item requires attunement and you meet the prerequisites to do so, you become attuned to the item. If you don’t meet the prerequisites, both the attunement and resonance with the item fails.\n\nThis attunement doesn’t count toward the maximum number of items you can be attuned to. Unlike other attuned items, your attunement to this item doesn’t end from being more than 100 feet away from it for 24 hours.\n- Once per rest, as a bonus action, you can summon a resonant item, which appears instantly in your hand so long as it is located on the same plane of existence. You must have a free hand to use this feature and be able to hold the item.\n- If the resonant item is sentient, you have advantage on Charisma checks and saving throws made when resolving a conflict with the item.\n- If the resonant item is an artifact, you can ignore the effects of one minor detrimental property.\n- You lose resonance with an item if another creature attunes to it or gains resonance with it. You can also voluntarily end the resonance by focusing on the item during a short rest, or during a long rest if the item is not in your possession.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_resonant-bond"
+      }
+    },
+    {
+      "source_key": "a5e-ag_rite-master",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Rite Master",
+        "name_en": "Rite Master",
+        "text_uk": "- You gain a ritual book containing spells that you can cast as rituals while holding it.\n- Choose one of the following classes: bard, cleric, druid, herald, sorcerer, warlock, or wizard. When you acquire this feat, you create a ritual book holding two 1st-level spells of your choice from that class’ spell list. These spells must have the ritual tag. The class you choose determines your spellcasting ability for these spells: Intelligence for wizard, Wisdom for cleric or druid, Charisma for bard, herald, or sorcerer, or your choice of Intelligence, Wisdom, or Charisma for warlock.\n- If you come across a written spell with the ritual tag (like on a spell scroll or in a wizard’s spellbook), you can add it to your ritual book if the spell is on the spell list for the class you chose and its level is no higher than half your level (rounded up). Copying the spell into your ritual book costs 50 gold and 2 hours per level of the spell.",
+        "data": {
+          "prerequisite": "Intelligence or Wisdom 13 or higher"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_rite-master"
+      }
+    },
+    {
+      "source_key": "a5e-ag_shield-focus",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Shield Focus",
+        "name_en": "Shield Focus",
+        "text_uk": "You gain the following benefits while wielding a shield:\n\n- When you take the Attack action on your turn, as a bonus action you can make a Shove maneuver against a creature within 5 feet of you.\n- When you make a Dexterity saving throw against a spell or harmful effect that only targets you, if you aren’t incapacitated you gain a bonus equal to your shield’s Armor Class bonus.\n- When you succeed on a Dexterity saving throw against an effect that deals half damage on a success, you can use your reaction to take no damage by protecting yourself with your shield.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_shield-focus"
+      }
+    },
+    {
+      "source_key": "a5e-ag_skillful",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Skillful",
+        "name_en": "Skillful",
+        "text_uk": "- Choose three skills, tools, languages, or any combination of these. You gain proficiency with each of your three choices. If you already have proficiency in a chosen skill, you instead gain a skill specialty with that skill.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_skillful"
+      }
+    },
+    {
+      "source_key": "a5e-ag_skirmisher",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Skirmisher",
+        "name_en": "Skirmisher",
+        "text_uk": "- Your Speed increases by 10 feet.\n- You can Dash through difficult terrain without requiring additional movement.\n- Whenever you attack a creature, for the rest of your turn you don’t provoke opportunity attacks from that creature.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_skirmisher"
+      }
+    },
+    {
+      "source_key": "a5e-ag_spellbreaker",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Spellbreaker",
+        "name_en": "Spellbreaker",
+        "text_uk": "- You gain proficiency with the Purge Magic maneuver and do not have to spend exertion to activate it.\n- When a creature concentrating on a spell is damaged by you, it has disadvantage on its concentration check to maintain the spell it is concentrating on.\n- You have advantage on saving throws made against spells cast within 30 feet of you.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_spellbreaker"
+      }
+    },
+    {
+      "source_key": "a5e-ag_stalwart",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Stalwart",
+        "name_en": "Stalwart",
+        "text_uk": "- Your Constitution score increases by 1, to a maximum of 20.\n- You regain an additional number of hit points equal to double your Constitution modifier (minimum 2) whenever you roll a hit die to regain hit points.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_stalwart"
+      }
+    },
+    {
+      "source_key": "a5e-ag_stealth-expert",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Stealth Expert",
+        "name_en": "Stealth Expert",
+        "text_uk": "- You can try to hide from a creature even while you are only lightly obscured from that creature.\n- Your position isn’t revealed when you miss with a ranged weapon attack against a creature you are hidden from.\n- Dim light does not impose disadvantage when you make Perception checks.",
+        "data": {
+          "prerequisite": "Dexterity 13 or higher"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_stealth-expert"
+      }
+    },
+    {
+      "source_key": "a5e-ag_street-fighter",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Street Fighter",
+        "name_en": "Street Fighter",
+        "text_uk": "- Your Strength or Constitution score increases by 1, to a maximum of 20.\n- You can roll 1d4 in place of your normal damage for unarmed strikes.\n- You are proficient with improvised weapons.\n- You can use a bonus action to make a Grapple maneuver against a target you hit with an unarmed strike or improvised weapon on your turn.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_street-fighter"
+      }
+    },
+    {
+      "source_key": "a5e-ag_surgical-combatant",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Surgical Combatant",
+        "name_en": "Surgical Combatant",
+        "text_uk": "- You gain proficiency with the Dangerous Strikes maneuver and do not have to spend exertion to activate it.\n- You gain proficiency in Medicine. If you are already proficient, you instead gain an expertise die.\n- You gain an expertise die on Medicine checks made to diagnose the cause of or treat wounds.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_surgical-combatant"
+      }
+    },
+    {
+      "source_key": "a5e-ag_survivor",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Survivor",
+        "name_en": "Survivor",
+        "text_uk": "- When you are reduced to 0 or fewer hit points, you can use your reaction to move up to your Speed before falling unconscious. Moving in this way doesn’t provoke opportunity attacks.\n- On the first turn that you start with 0 hit points and must make a death saving throw, you make that saving throw with advantage.\n- When you take massive damage that would kill you instantly, you can use your reaction to make a death saving throw. If the saving throw succeeds, you instead fall unconscious and are dying.\n- Medicine checks made to stabilize you have advantage.\n- Once between long rests, when a creature successfully stabilizes you, at the start of your next turn you regain 1 hit point.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_survivor"
+      }
+    },
+    {
+      "source_key": "a5e-ag_swift-combatant",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Swift Combatant",
+        "name_en": "Swift Combatant",
+        "text_uk": "- Your Speed increases by 5 feet.\n- You gain proficiency with the Charge, Rapid Drink, and Swift Stance maneuvers, and do not have to spend exertion to activate them.",
+        "data": {
+          "prerequisite": "8th level or higher"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_swift-combatant"
+      }
+    },
+    {
+      "source_key": "a5e-ag_tactical-support",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Tactical Support",
+        "name_en": "Tactical Support",
+        "text_uk": "- When using the Help action to aid an ally in attacking a creature, the targeted creature can be up to 30 feet away instead of 5 feet.\n- If an ally benefiting from your Help action scores a critical hit on the targeted creature, you can use your reaction to make a single weapon attack against that creature. Your attack scores a critical hit on a roll of 19–20. If you already have a feature that increases the range of your critical hits, your critical hit range for that attack is increased by 1 (maximum 17–20).\n- When a creature is damaged by an attack that was aided by the use of your Help action, you don’t provoke opportunity attacks from that creature until the end of your next turn.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_tactical-support"
+      }
+    },
+    {
+      "source_key": "a5e-ag_tenacious",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Tenacious",
+        "name_en": "Tenacious",
+        "text_uk": "- Choose one ability score. The chosen ability score increases by 1, to a maximum of 20, and you gain proficiency in saving throws using it.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_tenacious"
+      }
+    },
+    {
+      "source_key": "a5e-ag_thespian",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Thespian",
+        "name_en": "Thespian",
+        "text_uk": "- Your Charisma score increases by 1, to a maximum of 20.\n- You have advantage on Deception and Performance checks made when attempting to mimic another creature’s looks, mannerisms, or speech.\n- You have a natural talent for perfectly mimicking the sounds of other creatures you’ve heard make sound for at least 1 minute. A suspicious listener can see through your perfect mimicry by succeeding on a Wisdom (Insight) check opposed by your Charisma (Deception) check.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_thespian"
+      }
+    },
+    {
+      "source_key": "a5e-ag_weapons-specialist",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Weapons Specialist",
+        "name_en": "Weapons Specialist",
+        "text_uk": "- Your Strength or Dexterity score increases by 1, to a maximum of 20.\n- You gain proficiency with four weapons of your choice. Three of these must be a simple or a martial weapon. The fourth choice can be a simple, martial, or rare weapon.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_weapons-specialist"
+      }
+    },
+    {
+      "source_key": "a5e-ag_well-heeled",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Well-Heeled",
+        "name_en": "Well-Heeled",
+        "text_uk": "- You are treated as royalty (or as closely as possible) by most commoners and traders, and as an equal when meeting other authority figures (who make time in their schedule to see you when requested to do so).\n- You have passive investments and income that allow you to maintain a high quality of living. You have a rich lifestyle and do not need to pay for it.\n- You gain a second Prestige Center. This must be an area where you have spent at least a week of time.",
+        "data": {
+          "prerequisite": "Prestige rating of 2 or higher"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_well-heeled"
+      }
+    },
+    {
+      "source_key": "a5e-ag_woodcraft-training",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Woodcraft Training",
+        "name_en": "Woodcraft Training",
+        "text_uk": "- You gain proficiency with the herbalism kit, navigator’s kit, a simple ranged weapon, or a martial ranged weapon.\n- You gain two exploration knacks of your choice from the ranger class.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_woodcraft-training"
+      }
+    }
+  ]
+}

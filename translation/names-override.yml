@@ -1,0 +1,10 @@
+# homebrew's corrections to dnd-sheet's pinned names (translation/names/): the pinned files stay byte copies, and
+# tools/open5e/check.py reads them through this list. Each entry: `file` (under translation/), `id` (the row's id),
+# `dnd` (dnd-sheet's name_uk, checked against the pinned file: a re-pin that changes it fails a test) and `uk`
+# (homebrew's name, used instead: in «a name dnd-sheet has is dnd-sheet's» and in the forbidden-word exemptions).
+#
+# Empty since the re-pin at dnd-sheet 085eb33: dnd-sheet now writes «Паличка …» itself (it wrote «Палочка …», which
+# the eleven entries here corrected). Keep the mechanism for the next name homebrew must write differently; tell the
+# dnd-sheet owner, and drop the entry when dnd-sheet's name changes.
+
+overrides: []

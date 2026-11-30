@@ -3,7 +3,7 @@
 #
 #   web      the SPA (Node 22); node stays in this stage
 #   deps     the Python environment from uv.lock, without the dev group, the package non-editable
-#   runtime  python + the app + the built SPA + dnd-sheet's contract files; what production runs
+#   runtime  python + the app + the built SPA + dnd-sheet's contract files + the license texts; what production runs
 #
 # The same image is the platform's migrate step: `python -m homebrew.db migrate` as the owner role
 # (vps-infra deploy_app.py, step 4). The app itself connects as homebrew_app and never migrates.
@@ -57,12 +57,15 @@ ENV PYTHONUNBUFFERED=1 \
     PATH=/opt/venv/bin:$PATH \
     MALLOC_ARENA_MAX=2 \
     HOMEBREW_SPA_DIST=/app/frontend/dist \
-    HOMEBREW_CONTRACT_DIR=/app/contract
+    HOMEBREW_CONTRACT_DIR=/app/contract \
+    HOMEBREW_LICENSES_DIR=/app/licenses
 
 WORKDIR /app
 
 # dnd-sheet's contract files: the format every draft is checked against (the app refuses to start without them).
 COPY contract/ /app/contract/
+# The license texts of the open materials (`/licenses`, GET /api/v1/licenses): the OGL 1.0a and each book's notice.
+COPY translation/licenses/ /app/licenses/
 COPY --from=deps /opt/venv /opt/venv
 COPY --from=web /web/dist /app/frontend/dist
 

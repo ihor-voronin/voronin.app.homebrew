@@ -16,6 +16,7 @@ from homebrew.identity.domain.user import IdProfile, User
 from homebrew.shared.clock import Clock
 from homebrew.shared.errors import Unauthorized
 from homebrew.shared.events import AccountsMerged, EventBus
+from homebrew.shared.system_authors import SYSTEM_AUTHORS, is_system
 
 #: The signed-in user as other contexts' api layers type it (what `AuthService.require` returns).
 CurrentUser = User
@@ -62,10 +63,15 @@ class AuthService:
         the user of `profile.sub` exists (with the newest profile), `AccountsMerged` goes to the other contexts so
         they move their rows while both users exist (foreign keys), then the old user's sessions move and the old
         user is deleted. Every step is idempotent: an interrupted sign-in is completed by the next one.
+
+        A system author (`homebrew.shared.system_authors`) never signs in and is never merged away: id does not issue
+        such subs, and if one ever came, its entries must not change hands.
         """
+        if is_system(profile.sub):
+            raise IdError("Системний автор не може увійти")
         self._users.upsert(profile.user)
         for old in profile.merged_subs:
-            if old == profile.sub or self._users.get(old) is None:
+            if old == profile.sub or is_system(old) or self._users.get(old) is None:
                 continue
             self._bus.publish(AccountsMerged(from_sub=old, to_sub=profile.sub))
             self._sessions.move(old, profile.sub)
@@ -84,12 +90,19 @@ class AuthService:
         return None if session is None else self._users.get(session.sub)
 
     def user(self, sub: str) -> User | None:
-        """Who a `sub` is (for other contexts that show an author's name and picture)."""
+        """Who a `sub` is (for other contexts that show an author's name and picture). A system author's name is
+        the code's (`SYSTEM_AUTHORS`), whatever its `users` row says: that row exists only for the foreign keys."""
+        if sub in SYSTEM_AUTHORS:
+            return User(sub, SYSTEM_AUTHORS[sub])
         return self._users.get(sub)
 
     def names(self, subs: Iterable[str]) -> dict[str, str]:
         """Display name by `sub`, for many authors in one lookup (unknown subs are left out)."""
-        return self._users.names(list(dict.fromkeys(subs)))
+        wanted = list(dict.fromkeys(subs))
+        accounts = [sub for sub in wanted if sub not in SYSTEM_AUTHORS]
+        names = self._users.names(accounts) if accounts else {}
+        names.update({sub: SYSTEM_AUTHORS[sub] for sub in wanted if sub in SYSTEM_AUTHORS})
+        return names
 
     def require(self, token: str | None) -> User:
         user = self.current(token)

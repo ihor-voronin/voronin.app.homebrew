@@ -1,0 +1,473 @@
+"""`uv run python -m tools.open5e.check FILE.uk.json... [--en FILE.en.json]`: holds a translated batch to the rules.
+
+Compares each translated batch (`content/open5e/<kind>/<document>-NNN.uk.json`) with its English one (the file next to
+it, `.en.json`, or `--en`), record by record by `source_key` (never by position), and prints every problem as
+`<source_key>: <reason>` (`файл: …` for the file itself). Exit 0: no problems; 1: problems (or a file it cannot
+read); 2: usage (checked for every file before any is read). A port of dnd-sheet's `scripts/rules_uk_check.py`,
+stricter, with homebrew's own rules:
+
+- every English record is translated, none added or repeated; every field is there and none is added;
+- what is not text stays as in the English: `kind`, `source`, `draft.name_en`, numbers, flags and keys of `data`
+  (level, school, classes, item type, rarity, …), `mechanics`, `features`;
+- every text (`draft.name_uk`, `draft.text_uk`, the kind's text fields in `data`) is not empty and keeps the
+  English dice (`2d6`, `d20`, `d%`) and numbers, counted both ways (none lost, none added; ordinals compared by their
+  number: `3rd` = `3-го`); keeps its Markdown links (targets, counted) and Markdown shape (paragraphs, list items,
+  table rows and their cells, headings, `**`, `*`); has no Latin-letter word left (dice and links aside; a Roman
+  numeral only where the English field has it, never in `components`); hits no forbidden spelling (the pinned
+  glossary's `avoid`; homebrew's `translation/avoid-homebrew.yml`, any case) except inside a multi-word name
+  dnd-sheet has, in any case form; uses the typographic apostrophe `’`; keeps each paragraph of `MIN_RATIO_LENGTH`
+  characters or more at 60–180% of the English length; and has about as many sentences as the English (`SENTENCES`);
+- `name_uk` has no parentheses (the site adds the English) and, for a name dnd-sheet has, is dnd-sheet's
+  (`translation/names/`, corrected by `translation/names-override.yml`), except the records in `SAME_NAME_AS_DND`.
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from collections.abc import Callable, Iterator, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
+
+from tools.open5e.common import REPO, SAME_NAME_AS_DND, compact_name
+
+#: The translation kit: dnd-sheet's pinned rules, glossary and names (`SOURCE`), homebrew's avoid list and name
+#: overrides, the brief, the licenses.
+TRANSLATION = REPO / "translation"
+
+#: The text fields of `draft.data` per kind (translated); every other field of `data` must stay as in the English.
+TEXT_DATA = {
+    "spell": ("casting_time", "range", "components", "duration", "at_higher_levels"),
+    "item": ("base_item", "group", "cost", "weight", "armor_class", "damage", "properties", "stealth", "strength"),
+    "feat": ("prerequisite",),
+}
+#: The length rule applies to paragraphs at least this long in English (`Instantaneous` → `Миттєва` is fine).
+MIN_RATIO_LENGTH = 80
+RATIO = (0.6, 1.8)
+#: Sentences: the Ukrainian may have this share (at least one) more or fewer than the English (merged, split).
+SENTENCES = 0.15
+#: Roman numerals: kept in Latin where the English field has the same one (`type II`), except in `components`
+#: (`V` there is the verbal component: «В»).
+ROMAN = frozenset({"I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"})
+#: How many Latin-letter words a problem line names (an untranslated text would list them all).
+LATIN_SHOWN = 10
+
+DICE = re.compile(r"(?<!\w)\d*d(?:\d+|%)(?!\w)")
+#: A number, not a piece of a die, a word or a decimal (`1.5`, `1,5`).
+NUMBER = re.compile(r"(?<![\w.,])\d+(?!\w|[.,]\d)")
+#: Ordinals, compared by their number: `3rd`, `5th-level` (English), `3-го`, `5-й` (Ukrainian).
+ORDINAL_EN = re.compile(r"(\d+)(?:st|nd|rd|th)\b")
+ORDINAL_UK = re.compile(r"(\d+)-[а-яіїєґ’]+", re.IGNORECASE)
+#: A thousands separator (`1,000`, `1 000` with a space, a no-break or a narrow no-break space), dropped.
+THOUSANDS = re.compile(r"(?<=\d)[,\u00a0\u202f ](?=\d{3}(?!\d))")
+LINK_TARGET = re.compile(r"\]\(([^)\s]+)\)")
+BARE_URL = re.compile(r"https?://[^\s)\]]+")
+LATIN_WORD = re.compile(r"[A-Za-z]+")
+WRONG_APOSTROPHES = ("'", "ʼ")
+#: A sentence's end: `.`, `!`, `?`, `…` (closing marks after it) before the end of the text or a capital letter
+#: (`3 lb. of oil` is not an end, `3 lb. You` is, in both languages alike).
+SENTENCE_END = re.compile(r"[.!?…]+[*_)»\"”]*(?=\s*$|\s+[«\"“*_(\[]*[A-ZА-ЯІЇЄҐ])")
+PARAGRAPH = re.compile(r"\n\s*\n")
+
+
+def _paragraphs(text: str) -> list[str]:
+    return [block for block in PARAGRAPH.split(text) if block.strip()]
+
+
+def _table_cells(text: str) -> list[int]:
+    return [line.count("|") for line in text.splitlines() if line.lstrip().startswith("|")]
+
+
+def _single_stars(text: str) -> int:
+    return re.sub(r"^\s*\*\s", "", _without_links(text).replace("**", ""), flags=re.M).count("*")
+
+
+#: Markdown shape: what is counted in the English and the Ukrainian (they must agree).
+SHAPE: tuple[tuple[str, Callable[[str], object]], ...] = (
+    ("абзаців", lambda text: len(_paragraphs(text))),
+    ("пунктів списку", lambda text: len(re.findall(r"^\s*(?:[-*+]|\d+[.)])\s", text, re.M))),
+    ("рядків таблиці", lambda text: len(_table_cells(text))),
+    ("комірок у рядках таблиці (позначок |)", _table_cells),
+    ("заголовків", lambda text: len(re.findall(r"^#{1,6}\s", text, re.M))),
+    ("позначок **", lambda text: text.count("**")),
+    ("позначок * (курсив)", _single_stars),
+)
+
+
+@dataclass(frozen=True)
+class Problem:
+    key: str
+    reason: str
+
+    def line(self) -> str:
+        return f"{self.key}: {self.reason}"
+
+
+@dataclass(frozen=True)
+class Forbidden:
+    pattern: re.Pattern[str]
+    #: What to write instead.
+    uk: str
+    #: From dnd-sheet's glossary (else homebrew's own list).
+    glossary: bool
+
+    def reason(self, found: str) -> str:
+        return f"«{found}» — за глосарієм «{self.uk}»" if self.glossary else f"«{found}» — пишіть «{self.uk}»"
+
+
+Hit = tuple[Forbidden, re.Match[str]]
+
+
+def name_pattern(name: str) -> re.Pattern[str]:
+    """A dnd-sheet name in any case form: word by word, each word's stem (its last letters may change) and any
+    ending, whole words only (`Палаюча сфера` matches «палаючої сфери»)."""
+
+    def stem(word: str) -> str:
+        if len(word) <= 3:
+            return re.escape(word)
+        return re.escape(word[: -2 if len(word) >= 6 else -1]) + r"\w*"
+
+    words = re.findall(r"\w+(?:[’']\w+)*", name)
+    return re.compile(r"\b" + r"\W+".join(stem(word) for word in words) + r"\b", re.IGNORECASE)
+
+
+@dataclass(frozen=True)
+class Rules:
+    forbidden: tuple[Forbidden, ...]
+    #: dnd-sheet's Ukrainian names per kind, by `compact_name` of the English (several when its books differ).
+    dnd_names: dict[str, dict[str, frozenset[str]]]
+    #: dnd-sheet's multi-word names (lowercase) that a forbidden pattern matches: a hit inside one of them, in any
+    #: case form, is allowed.
+    exempt_names: tuple[str, ...] = ()
+
+    def forbidden_hits(self, text: str) -> list[Hit]:
+        """Every forbidden spelling in `text`. Where homebrew's list and dnd-sheet's glossary both forbid the same text
+        (both have «ячейка» and «палочка»; homebrew's also in capitals), the glossary's rule alone reports it."""
+        hits: list[Hit] = []
+        for rule in self.forbidden:
+            for found in rule.pattern.finditer(text):
+                if rule.glossary or not any(
+                    kept_rule.glossary and found.start() < kept.end() and kept.start() < found.end()
+                    for kept_rule, kept in hits
+                ):
+                    hits.append((rule, found))
+        return hits
+
+    def exempt(self, text: str, hit: Hit) -> bool:
+        """The hit lies inside a dnd-sheet name written in the text (in any case form)."""
+        found = hit[1]
+        for name in self.exempt_names:
+            for written in _name_pattern(name).finditer(text):
+                if written.start() <= found.start() and found.end() <= written.end():
+                    return True
+        return False
+
+
+_NAME_PATTERNS: dict[str, re.Pattern[str]] = {}
+
+
+def _name_pattern(name: str) -> re.Pattern[str]:
+    if name not in _NAME_PATTERNS:
+        _NAME_PATTERNS[name] = name_pattern(name)
+    return _NAME_PATTERNS[name]
+
+
+def read_source(translation: Path = TRANSLATION) -> tuple[str, dict[str, str]]:
+    """`SOURCE`: the dnd-sheet commit and the pinned files (path under `translation/` → path in dnd-sheet)."""
+    commit, files = "", {}
+    for line in (translation / "SOURCE").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        here, there = line.split()
+        if here == "commit":
+            commit = there
+        else:
+            files[here] = there
+    return commit, files
+
+
+def read_overrides(translation: Path = TRANSLATION) -> list[dict[str, str]]:
+    """`names-override.yml`: homebrew's corrections to dnd-sheet's names (`file`, `id`, `dnd`, `uk`)."""
+    data = yaml.safe_load((translation / "names-override.yml").read_text(encoding="utf-8"))
+    return list(data.get("overrides") or [])
+
+
+def name_rows(translation: Path = TRANSLATION) -> dict[str, list[dict]]:
+    """dnd-sheet's name layers (path under `translation/` → rows), with `names-override.yml` applied. An override
+    whose `dnd` name is no longer the pinned one is an error (re-pinned: check the override)."""
+    names = translation / "names"
+    rows = {}
+    for path in sorted(names.rglob("*.json")):
+        content = json.loads(path.read_text(encoding="utf-8"))
+        rows[path.relative_to(translation).as_posix()] = content["items"] if isinstance(content, dict) else content
+    for override in read_overrides(translation):
+        row = next((row for row in rows[override["file"]] if row["id"] == override["id"]), None)
+        if row is None or row["name_uk"] != override["dnd"]:
+            raise ValueError(f"names-override.yml: {override['file']} {override['id']} is not «{override['dnd']}»")
+        row["name_uk"] = override["uk"]
+    return rows
+
+
+def load_rules(translation: Path = TRANSLATION) -> Rules:
+    forbidden: list[Forbidden] = []
+    for file, glossary in (("glossary.uk.yml", True), ("avoid-homebrew.yml", False)):
+        data = yaml.safe_load((translation / file).read_text(encoding="utf-8"))
+        flags = 0 if glossary else re.IGNORECASE
+        for term in data.get("terms", []):
+            forbidden += [Forbidden(re.compile(raw, flags), term["uk"], glossary) for raw in term.get("avoid") or []]
+    rows = name_rows(translation)
+    dnd_names: dict[str, dict[str, set[str]]] = {"spell": {}, "feat": {}, "item": {}}
+    for kind, file in (("spell", "names/spells.json"), ("feat", "names/feats.json")):
+        for row in rows[file]:
+            dnd_names[kind].setdefault(compact_name(row["en"]), set()).add(row["name_uk"])
+    for file, found in rows.items():
+        if file.startswith("names/items/"):
+            for row in found:
+                slug = row["id"].rsplit("/", 1)[-1]
+                dnd_names["item"].setdefault(compact_name(slug.replace("-", " ")), set()).add(row["name_uk"])
+    rules = Rules(tuple(forbidden), {})
+    all_names = {row["name_uk"].lower() for found in rows.values() for row in found}
+    exempt = sorted(name for name in all_names if len(name.split()) > 1 and rules.forbidden_hits(name))
+    frozen = {kind: {key: frozenset(found) for key, found in by.items()} for kind, by in dnd_names.items()}
+    return Rules(tuple(forbidden), frozen, tuple(exempt))
+
+
+# --- one text -----------------------------------------------------------------
+
+
+def _without_links(text: str) -> str:
+    return BARE_URL.sub(" ", LINK_TARGET.sub("] ", text))
+
+
+def _links(text: str) -> Counter[str]:
+    return Counter(LINK_TARGET.findall(text)) + Counter(BARE_URL.findall(LINK_TARGET.sub("]", text)))
+
+
+def _numbers(text: str) -> Counter[str]:
+    plain = DICE.sub(" ", _without_links(text))
+    plain = ORDINAL_UK.sub(r"\1", ORDINAL_EN.sub(r"\1", plain))
+    return Counter(str(int(number)) for number in NUMBER.findall(THOUSANDS.sub("", plain)))
+
+
+def _counted(what: str, lost: Counter[str], added: Counter[str], key=None) -> Iterator[str]:
+    """`загублено <what> X` / `зайве <what> X` per value, `(×N)` when more than one."""
+    lost_word, added_word = {"кістку": ("загублено кістку", "зайва кістка")}.get(
+        what, (f"загублено {what}", f"зайве {what}")
+    )
+    for word, counts in ((lost_word, lost), (added_word, added)):
+        for value in sorted(counts, key=key):
+            times = f" (×{counts[value]})" if counts[value] > 1 else ""
+            yield f"{word} {value}{times}"
+
+
+def _sentences(text: str) -> int:
+    return len(SENTENCE_END.findall(_without_links(text)))
+
+
+def _ratio(en: str, uk: str) -> str | None:
+    ratio = len(uk) / len(en)
+    if RATIO[0] <= ratio <= RATIO[1]:
+        return None
+    low, high = round(RATIO[0] * 100), round(RATIO[1] * 100)
+    return f"довжина {round(ratio * 100)}% від англійського (норма {low}–{high}%)"
+
+
+def _length(en: str, uk: str) -> Iterator[str]:
+    """The length rule per paragraph (the whole text when the paragraphs do not pair up), and the sentence count."""
+    en_parts, uk_parts = _paragraphs(en), _paragraphs(uk)
+    pairs = list(zip(en_parts, uk_parts, strict=True)) if len(en_parts) == len(uk_parts) else [(en, uk)]
+    for index, (one_en, one_uk) in enumerate(pairs, start=1):
+        if len(one_en) >= MIN_RATIO_LENGTH and (reason := _ratio(one_en, one_uk)):
+            yield reason if len(pairs) == 1 else f"абзац {index}: {reason}"
+    en_count, uk_count = _sentences(en), _sentences(uk)
+    if en_count >= 2 and abs(uk_count - en_count) > max(1, int(en_count * SENTENCES)):
+        side = "менше" if uk_count < en_count else "більше"
+        yield f"речень {side}, ніж в англійському: {en_count} → {uk_count} (пропущено чи додано речення?)"
+
+
+def _check_text(en: str, uk: object, rules: Rules, *, prose: bool, roman: bool = True) -> Iterator[str]:
+    """The problems of one translated text (`prose`: Markdown shape, length and sentences are checked too; `roman`:
+    a Roman numeral the English has may stay in Latin)."""
+    if not isinstance(uk, str) or not uk.strip():
+        yield "порожній текст"
+        return
+    en_plain, uk_plain = _without_links(en), _without_links(uk)
+    en_dice, uk_dice = Counter(DICE.findall(en_plain)), Counter(DICE.findall(uk_plain))
+    yield from _counted("кістку", en_dice - uk_dice, uk_dice - en_dice)
+    en_numbers, uk_numbers = _numbers(en), _numbers(uk)
+    yield from _counted("число", en_numbers - uk_numbers, uk_numbers - en_numbers, key=int)
+    en_links, uk_links = _links(en), _links(uk)
+    yield from _counted("посилання", en_links - uk_links, uk_links - en_links)
+    if prose:
+        for label, count in SHAPE:
+            if count(en) != count(uk):
+                yield f"markdown змінено: {label} {count(en)} → {count(uk)}"
+    allowed = ROMAN & set(LATIN_WORD.findall(DICE.sub(" ", en_plain))) if roman else frozenset()
+    latin = [word for word in LATIN_WORD.findall(DICE.sub(" ", uk_plain)) if word not in allowed]
+    if latin:
+        words = list(dict.fromkeys(latin))
+        more = f" і ще {len(words) - LATIN_SHOWN}" if len(words) > LATIN_SHOWN else ""
+        yield "латиницею " + ", ".join(f"«{word}»" for word in words[:LATIN_SHOWN]) + more
+    reasons = [
+        rule.reason(found.group(0)) for rule, found in rules.forbidden_hits(uk) if not rules.exempt(uk, (rule, found))
+    ]
+    yield from dict.fromkeys(reasons)
+    yield from (f"апостроф {mark} — пишіть ’" for mark in WRONG_APOSTROPHES if mark in uk_plain)
+    if prose:
+        yield from _length(en, uk)
+
+
+# --- one record ---------------------------------------------------------------
+
+
+def _shown(value: object) -> str:
+    return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+
+
+def _compare(path: str, en: object, uk: object, prose: dict[str, bool], texts: list) -> Iterator[str]:
+    """What is not text must equal the English (objects field by field); the text fields (`prose`: path → whether
+    it is prose) are collected in `texts` for `_check_pair`."""
+    if path in prose:
+        texts.append((path, en, uk, prose[path]))
+    elif isinstance(en, dict) and isinstance(uk, dict):
+        prefix = f"{path}." if path else ""
+        yield from (f"немає поля {prefix}{name}" for name in en if name not in uk)
+        yield from (f"зайве поле {prefix}{name}" for name in uk if name not in en)
+        for name, value in en.items():
+            if name in uk:
+                yield from _compare(f"{prefix}{name}", value, uk[name], prose, texts)
+    elif uk != en:
+        yield f"змінено {path} (було «{_shown(en)}»)"
+
+
+def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
+    prose = {"draft.name_uk": False, "draft.text_uk": True}
+    prose |= {f"draft.data.{field}": True for field in TEXT_DATA.get(en["kind"], ())}
+    texts: list[tuple[str, object, object, bool]] = []
+    yield from _compare("", en, uk, prose, texts)
+    for path, english, translated, is_prose in texts:
+        roman = path != "draft.data.components"
+        reasons = _check_pair(english, translated, rules, prose=is_prose, roman=roman)
+        yield from (f"{path}: {reason}" for reason in reasons)
+    draft = uk.get("draft")
+    name_uk = draft.get("name_uk") if isinstance(draft, dict) else None
+    if isinstance(name_uk, str) and name_uk.strip():
+        yield from (f"draft.name_uk: {reason}" for reason in _check_name(en, name_uk, rules))
+
+
+def _check_pair(en: object, uk: object, rules: Rules, *, prose: bool, roman: bool) -> Iterator[str]:
+    if en is None:
+        if uk is not None:
+            yield "в англійському null, у перекладі теж має бути null"
+        return
+    if isinstance(en, list):
+        if not isinstance(uk, list) or len(uk) != len(en):
+            yield f"має бути список із {len(en)} текстів, як в англійському"
+            return
+        for index, (one_en, one_uk) in enumerate(zip(en, uk, strict=True)):
+            reasons = _check_pair(one_en, one_uk, rules, prose=prose, roman=roman)
+            yield from (f"[{index}] {reason}" for reason in reasons)
+        return
+    yield from _check_text(str(en), uk, rules, prose=prose, roman=roman)
+
+
+def _check_name(en: dict, name_uk: str, rules: Rules) -> Iterator[str]:
+    if "(" in name_uk or ")" in name_uk:
+        yield "без дужок — англійську назву сайт додає сам"
+    name_en = en["draft"]["name_en"]
+    known = rules.dnd_names.get(en["kind"], {}).get(compact_name(name_en))
+    if known and name_uk not in known and en["source_key"] not in SAME_NAME_AS_DND:
+        yield (
+            f"dnd-sheet називає «{name_en}» "
+            + " або ".join(f"«{name}»" for name in sorted(known))
+            + " — пишіть так само"
+        )
+
+
+# --- a batch ------------------------------------------------------------------
+
+
+def _records(batch: object) -> list | None:
+    records = batch.get("records") if isinstance(batch, dict) else None
+    return records if isinstance(records, list) else None
+
+
+def check_batch(en: object, uk: object, rules: Rules) -> list[Problem]:
+    """Every problem of the translated batch `uk` against the English batch `en` (both as read from JSON)."""
+    english, translated = _records(en), _records(uk)
+    if english is None:
+        return [Problem("файл", "англійський файл не є пакетом (немає списку records)")]
+    if translated is None:
+        return [Problem("файл", "немає списку records")]
+    problems: list[Problem] = []
+    by_key: dict[str, dict] = {}
+    for index, record in enumerate(translated):
+        key = record.get("source_key") if isinstance(record, dict) else None
+        if not isinstance(key, str) or not key:
+            problems.append(Problem(f"#{index + 1}", "запис без source_key"))
+        elif key in by_key:
+            problems.append(Problem(key, "запис повторюється"))
+        else:
+            by_key[key] = record
+    english_keys = set()
+    for record in english:
+        key = record["source_key"]
+        english_keys.add(key)
+        if key not in by_key:
+            problems.append(Problem(key, "немає запису в перекладі"))
+            continue
+        problems += [Problem(key, reason) for reason in _check_record(record, by_key[key], rules)]
+    problems += [
+        Problem(key, "зайвий запис: в англійському файлі його немає") for key in by_key if key not in english_keys
+    ]
+    return problems
+
+
+def english_path(path: Path) -> Path | None:
+    """The English batch next to a `<document>-NNN.uk.json`."""
+    return path.with_name(path.name[: -len(".uk.json")] + ".en.json") if path.name.endswith(".uk.json") else None
+
+
+def _read(path: Path) -> tuple[object, str | None]:
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig")), None
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        return None, str(exc)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m tools.open5e.check", description=__doc__.split("\n")[0])
+    parser.add_argument("files", nargs="+", type=Path, help="translated batches (<document>-NNN.uk.json)")
+    parser.add_argument("--en", type=Path, help="the English batch (default: the .en.json next to the file)")
+    args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if args.en and len(args.files) > 1:
+        parser.error("--en goes with one file only")
+    pairs = [(path, args.en or english_path(path)) for path in args.files]
+    for path, en_path in pairs:
+        if en_path is None or not en_path.exists():
+            parser.error(f"{path}: no English batch (name it <document>-NNN.uk.json next to the .en.json, or --en)")
+    rules = load_rules()
+    failed = False
+    for path, en_path in pairs:
+        en, en_error = _read(en_path)
+        uk, uk_error = _read(path)
+        if en_error or uk_error:
+            problems = [Problem("файл", f"невалідний JSON — {en_error or uk_error}")]
+        else:
+            problems = check_batch(en, uk, rules)
+        for problem in problems:
+            sys.stdout.write(problem.line() + "\n")
+        count = len(_records(uk) or [])
+        summary = f"зауважень {len(problems)}" if problems else "зауважень немає"
+        sys.stdout.write(f"{path.name}: записів {count}, {summary}\n")
+        failed = failed or bool(problems)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

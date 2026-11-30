@@ -105,6 +105,16 @@ describe("page views (GA4, manual, only after consent)", () => {
 });
 
 describe("the footer", () => {
+  it("links «Ліцензії» next to the brand's own links", async () => {
+    stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
+    renderAt(<App />, "/");
+
+    const footer = (await screen.findByRole("link", { name: "Ліцензії" })).closest("footer");
+    expect(footer).not.toBeNull();
+    expect(screen.getByRole("link", { name: "Ліцензії" })).toHaveAttribute("href", "/licenses");
+    expect(screen.getByRole("link", { name: "Конфіденційність" })).toBeInTheDocument();
+  });
+
   it("has «Налаштування cookies» (data-consent-open) when the consent script is on the page", async () => {
     const script = document.createElement("script");
     script.dataset.ga = "G-TEST123";

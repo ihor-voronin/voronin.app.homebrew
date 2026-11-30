@@ -53,6 +53,7 @@ const SCREENS: Record<string, Screen> = {
   "/library": { template: "/library", title: "Бібліотека" },
   "/new": { template: "/new", title: "Новий запис" },
   "/catalog": { template: "/catalog", title: "Каталог" },
+  "/licenses": { template: "/licenses", title: "Ліцензії" },
 };
 const CARD: Screen = { template: "/e/:id", title: "Картка" };
 const EDITOR: Screen = { template: "/e/:id/edit", title: "Редактор" };

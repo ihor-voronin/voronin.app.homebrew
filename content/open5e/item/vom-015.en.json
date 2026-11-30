@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_leather-armor-of-warding-3",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Leather Armor of Warding (+3)",
+        "name_en": "Leather Armor of Warding (+3)",
+        "text_uk": "Charms and wards made of claws, feathers, scales, or similar objects adorn this armor, which is etched with the likenesses of the creatures that contributed the adornments. The armor provides protection against a specific type of foe, indicated by its adornments. While wearing this armor, you have a bonus to AC against attacks from creatures of the type the armor wards against. The bonus is determined by its rarity. The armor provides protection against one of the following creature types: aberration, beast, celestial, construct, dragon, elemental, fey, fiend, giant, humanoid, monstrosity, ooze, plant, or undead.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_leather-armor-of-warding-3"
+      }
+    },
+    {
+      "source_key": "vom_leonino-wings",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Leonino Wings",
+        "name_en": "Leonino Wings",
+        "text_uk": "This cloak is decorated with the spotted white and brown pattern of a barn owl's wing feathers. While wearing this cloak, you can use an action to speak its command word. This turns the cloak into a pair of a Leoninos (see Creature Codex) owl-like feathered wings until you repeat the command word as an action. The wings give you a flying speed equal to your walking speed, and you have advantage on Dexterity (Stealth) checks made while flying in forests and urban settings. In addition, when you fly out of an enemy's reach, you don't provoke opportunity attacks. You can use the cloak to fly for up to 4 hours, all at once or in several shorter flights, each one using a minimum of 1 minute from the duration. If you are flying when the duration expires, you descend at a rate of 30 feet per round until you land. The cloak regains 2 hours of flying capability for every 12 hours it isn't in use.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_leonino-wings"
+      }
+    },
+    {
+      "source_key": "vom_lesser-scroll-of-conjuring",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lesser Scroll of Conjuring",
+        "name_en": "Lesser Scroll of Conjuring",
+        "text_uk": "By using an action to recite the incantation inscribed on this scroll, you can conjure a creature to assist you, chosen by the GM or determined by rolling a d8 and consulting the appropriate table. Once the creature appears, the scroll crumbles to dust and is destroyed. The creature vanishes after 8 hours or when it is reduced to 0 hit points. The creature is friendly to you and your companions, and it acts on your turn. You can use a bonus action to command how the creature moves and what action it takes on its next turn, or to give it general orders, such as to attack your enemies. In absence of such orders, the creature acts in a fashion appropriate to its nature. Alternately, you can command the creature to perform a single task, which it will do to the best of its ability. A task can be simple (“Remove the debris blocking this passage.”) or complex (“Search the castle, taking care to remain unnoticed. Take a count of the guards and their locations, then return here and draw me a map.”) but must be completable within 8 hours. | d8 | Creature | |\n| --- | -------------------------------------------------------------------------------------------------- | --- |\n| 1 | Dust Mephit\\|Dust/Ice Mephit\\|Ice/Magma Mephit\\|Magma mephit or Lantern Dragonette | ] |\n| 2 | Hippogriff or Clockwork Soldier | |\n| 3 | Imp/Quasit or Aviere | |\n| 4 | Death Dog or Giant Moth - Shockwing | |\n| 5 | Centaur or Roggenwolf | |\n| 6 | Ettercap or Clockwork Hound | |\n| 7 | Ogre of Spider thief | |\n| 8 | Griffon or Dragon - Light - Wyrmling | | | d8 | Creature |\n| --- | ------------------------------------------------------ |\n| 1 | Copper Dragon Wyrmling or Wind Wyrmling Dragon |\n| 2 | Pegasus or Demon - Wind |\n| 3 | Gargoyle or Drake - Hoarfrost |\n| 4 | Grick or Kitsune |\n| 5 | Hell Hound or Kobold - Swolbold |\n| 6 | Winter Wolf or Clockwork Huntsman |\n| 7 | Minotaur or Drake - Peluda |\n| 8 | Doppelganger or Pombero | | d8 | Creature |\n| --- | ------------------------------------------ |\n| 1 | Bearded Devil or Korrigan |\n| 2 | Nightmare or Wyrmling Flame Dragon |\n| 3 | Phase Spider or Bloodsapper |\n| 4 | Chuul or Elemental - Venom |\n| 5 | Ettin or Domovoi |\n| 6 | Succubus or Incubus or Ratatosk |\n| 7 | Salamander or Drake - Moon |\n| 8 | Xorn or Karakura |",
+        "data": {
+          "item_type": "scroll",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_lesser-scroll-of-conjuring"
+      }
+    },
+    {
+      "source_key": "vom_lifeblood-gear",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lifeblood Gear",
+        "name_en": "Lifeblood Gear",
+        "text_uk": "As an action, you can attach this tiny bronze gear to a pile of junk or other small collection of mundane objects and create a Tiny or Small mechanical servant. This servant uses the statistics of a beast with a challenge rating of 1/4 or lower, except it has immunity to poison damage and the poisoned condition, and it can't be charmed or become exhausted. If it participates in combat, the servant lasts for up to 5 rounds or until destroyed. If commanded to perform mundane tasks, such as fetching items, cleaning, or other similar task, it lasts for up to 5 hours or until destroyed. Once affixed to the servant, the gear pulsates like a beating heart. If the gear is removed, you lose control of the servant, which then attacks indiscriminately for up to 5 rounds or until destroyed. Once the duration expires or the servant is destroyed, the gear becomes a nonmagical gear.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_lifeblood-gear"
+      }
+    },
+    {
+      "source_key": "vom_lightning-rod",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lightning Rod",
+        "name_en": "Lightning Rod",
+        "text_uk": "This rod is made from the blackened wood of a lightning-struck tree and topped with a spike of twisted iron. It functions as a magic javelin that grants a +1 bonus to attack and damage rolls made with it. While holding it, you are immune to lightning damage, and each creature within 5 feet of you has resistance to lightning damage. The rod can hold up to 6 charges, but it has 0 charges when you first attune to it. Whenever you are subjected to lightning damage, the rod gains 1 charge. While the rod has 6 charges, you have resistance to lightning damage instead of immunity. The rod loses 1d6 charges daily at dawn.",
+        "data": {
+          "item_type": "rod",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_lightning-rod"
+      }
+    },
+    {
+      "source_key": "vom_linguists-cap",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Linguist's Cap",
+        "name_en": "Linguist's Cap",
+        "text_uk": "While wearing this simple hat, you have the ability to speak and read a single language. Each cap has a specific language associated with it, and the caps often come in styles or boast features unique to the cultures where their associated languages are most prominent. The GM chooses the language or determines it randomly from the lists of standard and exotic languages.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_linguists-cap"
+      }
+    },
+    {
+      "source_key": "vom_liquid-courage",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Liquid Courage",
+        "name_en": "Liquid Courage",
+        "text_uk": "This magical cordial is deep red and smells strongly of fennel. You have advantage on the next saving throw against being frightened. The effect ends after you make such a saving throw or when 1 hour has passed.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_liquid-courage"
+      }
+    },
+    {
+      "source_key": "vom_liquid-shadow",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Liquid Shadow",
+        "name_en": "Liquid Shadow",
+        "text_uk": "The contents of this bottle are inky black and seem to absorb the light. The dark liquid can cover a single Small or Medium creature. Applying the liquid takes 1 minute. For 1 hour, the coated creature has advantage on Dexterity (Stealth) checks. Alternately, you can use an action to hurl the bottle up to 20 feet, shattering it on impact. Magical darkness spreads from the point of impact to fill a 15-foot-radius sphere for 1 minute. This darkness works like the darkness spell.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_liquid-shadow"
+      }
+    },
+    {
+      "source_key": "vom_living-juggernaut",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Living Juggernaut",
+        "name_en": "Living Juggernaut",
+        "text_uk": "This broad, bulky suit of plate is adorned with large, blunt spikes and has curving bull horns affixed to its helm. While wearing this armor, you gain a +1 bonus to AC, and difficult terrain doesn't cost you extra movement.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Plate",
+          "group": "heavy armor",
+          "cost": null,
+          "weight": "65 lb.",
+          "armor_class": "18",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": "Str 15"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_living-juggernaut"
+      }
+    },
+    {
+      "source_key": "vom_living-stake",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Living Stake",
+        "name_en": "Living Stake",
+        "text_uk": "Fashioned from mandrake root, this stake longs to taste the heart's blood of vampires. Make a melee attack against a vampire in range, treating the stake as an improvised weapon. On a hit, the stake attaches to a vampire's chest. At the end of the vampire's next turn, roots force their way into the vampire's heart, negating fast healing and preventing gaseous form. If the vampire is reduced to 0 hit points while the stake is attached to it, it is immobilized as if it had been staked. A creature can take its action to remove the stake by succeeding on a DC 17 Strength (Athletics) check. If it is removed from the vampire's chest, the stake is destroyed. The stake has no effect on targets other than vampires.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_living-stake"
+      }
+    },
+    {
+      "source_key": "vom_lockbreaker",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lockbreaker",
+        "name_en": "Lockbreaker",
+        "text_uk": "You can use this stiletto-bladed dagger to open locks by using an action and making a Strength check. The DC is 5 less than the DC to pick the lock (minimum DC 10). On a success, the lock is broken.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Dagger",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 piercing",
+          "properties": "Finesse, Light, Thrown (range 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_lockbreaker"
+      }
+    },
+    {
+      "source_key": "vom_locket-of-dragon-vitality",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Locket of Dragon Vitality",
+        "name_en": "Locket of Dragon Vitality",
+        "text_uk": "Legends tell of a dragon whose hide was impenetrable and so tenacious that only a blow to the heart would kill it. An unnamed hero finally defeated it and tore its heart into two. The dragon's name was lost, but its legacy remains. This magic amulet is one of two items that were crafted to hold its heart. An intricate engraving of a warrior's sword piercing a dragon's chest is detailed along the front of this untarnished silver locket. Within the locket is a clear crystal vial with a pulsing piece of a dragon's heart. The pulses become more frequent when you are close to death. Attuning to the locket requires you to mix your blood with the blood within the vial. The vial holds 3 charges of dragon blood that are automatically expended when you reach certain health thresholds. The locket regains 1 expended charge for each vial of dragon blood you place in the vial inside the locket up to a maximum of 3 charges. For the purpose of this locket, “dragon” refers to any creature with the dragon type, including drakes and wyverns. While wearing or carrying the locket, you gain the following effects: - When you reach 0 hit points, but do not die outright, the vial breaks and the dragon heart stops pulsing, rendering the item broken and irreparable. You immediately gain temporary hit points equal to your level + your Constitution modifier. If the locket has at least 1 charge of dragon blood, it does not break, but this effect can't be activated again until 3 days have passed. - When you are reduced to half of your maximum hit points, the locket expends 1 charge of dragon blood, and you become immune to any type of blood loss effect, such as the blood loss from a stirge's Blood Drain, for 1d4 + 1 hours. Any existing blood loss effects end immediately when this activates.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_locket-of-dragon-vitality"
+      }
+    },
+    {
+      "source_key": "vom_locket-of-remembrance",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Locket of Remembrance",
+        "name_en": "Locket of Remembrance",
+        "text_uk": "You can place a small keepsake of a creature, such as a miniature portrait, a lock of hair, or similar item, within the locket. The keepsake must be willingly given to you or must be from a creature personally connected to you, such as a relative or lover.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_locket-of-remembrance"
+      }
+    },
+    {
+      "source_key": "vom_locksmiths-oil",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Locksmith's Oil",
+        "name_en": "Locksmith's Oil",
+        "text_uk": "This shimmering oil can be applied to a lock. Applying the oil takes 1 minute. For 1 hour, any creature that makes a Dexterity check to pick the lock using thieves' tools rolls a d4 ( 1d4) and adds the number rolled to the check.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_locksmiths-oil"
+      }
+    },
+    {
+      "source_key": "vom_lodestone-caltrops",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lodestone Caltrops",
+        "name_en": "Lodestone Caltrops",
+        "text_uk": "This small gray pouch appears empty, though it weighs 3 pounds. Reaching inside the bag reveals dozens of small, metal balls. As an action, you can upend the bag and spread the metal balls to cover a square area that is 5 feet on a side. Any creature that enters the area while wearing metal armor or carrying at least one metal item must succeed on a DC 13 Strength saving throw or stop moving this turn. A creature that starts its turn in the area must succeed on a DC 13 Strength saving throw to leave the area. Alternatively, a creature in the area can drop or remove whatever metal items are on it and leave the area without needing to make a saving throw. The metal balls remain for 1 minute. Once the bag's contents have been emptied three times, the bag can't be used again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_lodestone-caltrops"
+      }
+    },
+    {
+      "source_key": "vom_longbow-of-accuracy",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Longbow of Accuracy",
+        "name_en": "Longbow of Accuracy",
+        "text_uk": "The normal range of this bow is doubled, but its long range remains the same.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Longbow",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 piercing",
+          "properties": "Ammunition (range 150/600), Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_longbow-of-accuracy"
+      }
+    },
+    {
+      "source_key": "vom_longsword-of-fallen-saints",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Longsword of Fallen Saints",
+        "name_en": "Longsword of Fallen Saints",
+        "text_uk": "This enchanted blade is infused with the spirits of fallen warriors who carried it in battle long ago. You gain a +1 bonus to attack and damage rolls made with this magic weapon. If you die while attuned to the sword, you gain the effect of the gentle repose spell. This effect lasts until another creature attunes to the sword.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Longsword",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 slashing",
+          "properties": "Versatile (1d10)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_longsword-of-fallen-saints"
+      }
+    },
+    {
+      "source_key": "vom_longsword-of-volsung",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Longsword of Volsung",
+        "name_en": "Longsword of Volsung",
+        "text_uk": "Legends tell of a dragon whose hide was impenetrable and so robust that only a blow to the heart would kill it. An unnamed hero finally defeated it and tore its heart into two. The dragon’s name was lost, but its legacy remains. This sword is one of two items that were crafted to hold its heart. The black blade is adorned with glittering silver runes, and its guard has a shallow opening at the center with grooves connecting it to the first rune. The sword’s pommel is a large, clear crystal held fast by silver scales. You gain a +2 bonus to attack and damage rolls made with this magic weapon. When you hit a dragon with an attack using this sword, that creature takes an extra 1d6 slashing damage. Runes of Courage. You can’t be frightened while holding or carrying this sword. Fragment of Gram Awakened. You can use a bonus action to awaken a fragment of the spirit of the great wyrm that inhabits this blade. For 24 hours, you gain a +3 bonus to attack and damage rolls with this magic sword, and when you hit a dragon with an attack using this sword, that creature takes an extra 3d6 slashing damage. Once used, this property can’t be used again until 3 days have passed. If you have performed the Dragon Heart Ritual, you can use a bonus action to expend 2 of the sword’s charges to activate this property, and you can use this property as often as you want, as long as you have the charges to do so. Dragon Heart Ritual. If you are also attuned to the locket of dragon vitality (see page 152), you can drain 3 charges from the locket into the sword, turning the crystal pommel a deep red and rendering the locket broken and irreparable. Doing this requires a long rest where you also re-attune with the newly charged sword of volsung. Upon completing the Dragon Heart Ritual, the sword contains all remaining charges from the locket, and you gain the locket’s effects while holding or carrying the sword. When you are reduced to 0 hit points and trigger the locket’s temporary hit points, the sword isn’t destroyed, but you can’t trigger that effect again until 24 hours have passed. The sword regains all expended charges after you slay any dragon. For the purpose of this sword, “dragon” refers to any creature with the dragon type, including drakes and wyverns.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Longsword",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 slashing",
+          "properties": "Versatile (1d10)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_longsword-of-volsung"
+      }
+    },
+    {
+      "source_key": "vom_loom-of-fate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Loom of Fate",
+        "name_en": "Loom of Fate",
+        "text_uk": "If you spend 1 hour weaving on this portable loom, roll a 1d20 and record the number rolled. You can replace any attack roll, saving throw, or ability check made by you or a creature that you can see with this roll. You must choose to do so before the roll. The loom can't be used this way again until the next dawn. Once you have used the loom 3 times, the fabric is complete, and the loom is no longer magical. The fabric becomes a shifting tapestry that represents the events where you used the loom's power to alter fate.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_loom-of-fate"
+      }
+    },
+    {
+      "source_key": "vom_lucky-charm-of-the-monkey-king",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lucky Charm of the Monkey King",
+        "name_en": "Lucky Charm of the Monkey King",
+        "text_uk": "This tiny stone statue of a grinning monkey holds a leather loop in its paws, allowing the charm to hang from a belt or pouch. While attuned to this charm, you can use a bonus action to gain a +1 bonus on your next ability check, attack roll, or saving throw. Once used, the charm can't be used again until the next dawn. You can be attuned to only one lucky charm at a time.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_lucky-charm-of-the-monkey-king"
+      }
+    },
+    {
+      "source_key": "vom_lucky-coin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lucky Coin",
+        "name_en": "Lucky Coin",
+        "text_uk": "This worn, clipped copper piece has 6 charges. You can use a reaction to expend 1 charge and gain a +1 bonus on your next ability check. The coin regains 1d6 charges daily at dawn. If you expend the last charge, roll a 1d20. On a 1, the coin runs out of luck and becomes nonmagical.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_lucky-coin"
+      }
+    },
+    {
+      "source_key": "vom_lucky-eyepatch",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lucky Eyepatch",
+        "name_en": "Lucky Eyepatch",
+        "text_uk": "You gain a +1 bonus to saving throws while you wear this simple, black eyepatch. In addition, if you are missing the eye that the eyepatch covers and you roll a 1 on the d20 for a saving throw, you can reroll the die and must use the new roll. The eyepatch can't be used this way again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_lucky-eyepatch"
+      }
+    },
+    {
+      "source_key": "vom_lupine-crown",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lupine Crown",
+        "name_en": "Lupine Crown",
+        "text_uk": "This grisly helm is made from the leather-reinforced skull and antlers of a deer with a fox skull and hide stretched over it. It is secured by a strap made from a magically preserved length of deer entrails. While wearing this helm, you gain a +1 bonus to AC, and you have advantage on Dexterity (Stealth) and Wisdom (Survival) checks.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_lupine-crown"
+      }
+    },
+    {
+      "source_key": "vom_luring-perfume",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Luring Perfume",
+        "name_en": "Luring Perfume",
+        "text_uk": "This pungent perfume has a woodsy and slightly musky scent. As an action, you can splash or spray the contents of this vial on yourself or another creature within 5 feet of you. For 1 minute, the perfumed creature attracts nearby humanoids and beasts. Each humanoid and beast within 60 feet of the perfumed creature and that can smell the perfume must succeed on a DC 15 Wisdom saving throw or be charmed by the perfumed creature until the perfume fades or is washed off with at least 1 gallon of water. While charmed, a creature is incapacitated, and, if the creature is more than 5 feet away from the perfumed creature, it must move on its turn toward the perfumed creature by the most direct route, trying to get within 5 feet. It doesn't avoid opportunity attacks, but before moving into damaging terrain, such as lava or a pit, and whenever it takes damage, the target can repeat the saving throw. A charmed target can also repeat the saving throw at the end of each of its turns. If the saving throw is successful, the effect ends on it.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_luring-perfume"
+      }
+    },
+    {
+      "source_key": "vom_magma-mantle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Magma Mantle",
+        "name_en": "Magma Mantle",
+        "text_uk": "This cracked black leather cloak is warm to the touch and faint ruddy light glows through the cracks. While wearing this cloak, you have resistance to cold damage. As an action, you can touch the brass clasp and speak the command word, which transforms the cloak into a flowing mantle of lava for 1 minute. During this time, you are unharmed by the intense heat, but any hostile creature within 5 feet of you that touches you or hits you with a melee attack takes 3d6 fire damage. In addition, for the duration, you suffer no damage from contact with lava, and you can burrow through lava at half your walking speed. The cloak can't be used this way again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_magma-mantle"
+      }
+    },
+    {
+      "source_key": "vom_maidens-tears",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Maiden's Tears",
+        "name_en": "Maiden's Tears",
+        "text_uk": "This fruity mead is the color of liquid gold and is rumored to be brewed with a tear from the goddess of bearfolk herself. When you drink this mead, you regenerate lost hit points for 1 minute. At the start of your turn, you regain 10 hit points if you have at least 1 hit point.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_maidens-tears"
+      }
+    },
+    {
+      "source_key": "vom_mail-of-the-sword-master",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mail of the Sword Master",
+        "name_en": "Mail of the Sword Master",
+        "text_uk": "While wearing this armor, the maximum Dexterity modifier you can add to determine your Armor Class is 4, instead of 2. While wearing this armor, if you are wielding a sword and no other weapons, you gain a +2 bonus to damage rolls with that sword.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Half plate",
+          "group": "medium armor",
+          "cost": null,
+          "weight": "40 lb.",
+          "armor_class": "15 + Dex modifier (max 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": "Disadvantage",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mail-of-the-sword-master"
+      }
+    },
+    {
+      "source_key": "vom_manticores-tail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Manticore's Tail",
+        "name_en": "Manticore's Tail",
+        "text_uk": "Ten spikes stick out of the head of this magic weapon. While holding the morningstar, you can fire one of the spikes as a ranged attack, using your Strength modifier for the attack and damage rolls. This attack has a normal range of 100 feet and a long range of 200 feet. On a hit, the spike deals 1d8 piercing damage. Once all of the weapon's spikes have been fired, the morningstar deals bludgeoning damage instead of the piercing damage normal for a morningstar until the next dawn, at which time the spikes regrow.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Pike",
+          "group": "martial weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 piercing",
+          "properties": "Reach, Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_manticores-tail"
+      }
+    },
+    {
+      "source_key": "vom_mantle-of-blood-vengeance",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mantle of Blood Vengeance",
+        "name_en": "Mantle of Blood Vengeance",
+        "text_uk": "This red silk cloak has 3 charges and regains 1d3 expended charges daily at dawn. While wearing it, you can visit retribution on any creature that dares spill your blood. When you take piercing, slashing, or necrotic damage from a creature, you can use a reaction to expend 1 charge to turn your blood into a punishing spray. The creature that damaged you must make a DC 13 Dexterity saving throw, taking 2d10 acid damage on a failed save, or half as much damage on a successful one.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mantle-of-blood-vengeance"
+      }
+    },
+    {
+      "source_key": "vom_mantle-of-the-forest-lord",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mantle of the Forest Lord",
+        "name_en": "Mantle of the Forest Lord",
+        "text_uk": "Created by village elders for druidic scouts to better traverse and survey the perimeters of their lands, this cloak resembles thick oak bark but bends and flows like silk. While wearing this cloak, you can use an action to cast the tree stride spell on yourself at will, except trees need not be living in order to pass through them.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mantle-of-the-forest-lord"
+      }
+    },
+    {
+      "source_key": "vom_mantle-of-the-lion",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mantle of the Lion",
+        "name_en": "Mantle of the Lion",
+        "text_uk": "This splendid lion pelt is designed to be worn across the shoulders with the paws clasped at the base of the neck. While wearing this mantle, your speed increases by 10 feet, and the mantle's lion jaws are a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, the mantle's bite deals piercing damage equal to 1d6 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. In addition, if you move at least 20 feet straight toward a creature and then hit it with a melee attack on the same turn, that creature must succeed on a DC 15 Strength saving throw or be knocked prone. If a creature is knocked prone in this way, you can make an attack with the mantle's bite against the prone creature as a bonus action.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mantle-of-the-lion"
+      }
+    },
+    {
+      "source_key": "vom_mantle-of-the-void",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mantle of the Void",
+        "name_en": "Mantle of the Void",
+        "text_uk": "While wearing this midnight-blue mantle covered in writhing runes, you gain a +1 bonus to saving throws, and if you succeed on a saving throw against a spell that allows you to make a saving throw to take only half the damage or suffer partial effects, you instead take no damage and suffer none of the spell's effects.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mantle-of-the-void"
+      }
+    },
+    {
+      "source_key": "vom_manual-of-exercise",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Manual of Exercise",
+        "name_en": "Manual of Exercise",
+        "text_uk": "This book contains exercises and techniques to better perform a specific physical task, and its words are charged with magic. If you spend 24 hours over a period of 3 days or fewer studying the tome and practicing its instructions, you gain proficiency in the Strength or Dexterity-based skill (such as Athletics or Stealth) associated with the book. The manual then loses its magic, but regains it in ten years.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_manual-of-exercise"
+      }
+    },
+    {
+      "source_key": "vom_manual-of-the-lesser-golem",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Manual of the Lesser Golem",
+        "name_en": "Manual of the Lesser Golem",
+        "text_uk": "A manual of the lesser golem can be found in a book, on a scroll, etched into a piece of stone or metal, or scribed on any other medium that holds words, runes, and arcane inscriptions. Each manual of the lesser golem describes the materials needed and the process to be followed to create one type of lesser golem. The GM chooses the type of lesser golem detailed in the manual or determines the golem type randomly. To decipher and use the manual, you must be a spellcaster with at least one 2nd-level spell slot. You must also succeed on a DC 10 Intelligence (Arcana) check at the start of the first day of golem creation. If you fail the check, you must wait at least 24 hours to restart the creation process, and you take 3d6 psychic damage that can be regained only after a long rest. A lesser golem created via a manual of the lesser golem is not immortal. The magic that keeps the lesser golem intact gradually weakens until the golem finally falls apart. A lesser golem lasts exactly twice the number of days it takes to create it (see below) before losing its power. Once the golem is created, the manual is expended, the writing worthless and incapable of creating another. The statistics for each lesser golem can be found in the Creature Codex. | dice: 1d20 | Golem | Time | Cost |\n| ---------- | ---------------------- | ------- | --------- |\n| 1-7 | Lesser Hair Golem | 2 days | 100 gp |\n| 8-13 | Lesser Mud Golem | 5 days | 500 gp |\n| 14-17 | Lesser Glass Golem | 10 days | 2,000 gp |\n| 18-20 | Lesser Wood Golem | 15 days | 20,000 gp |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_manual-of-the-lesser-golem"
+      }
+    },
+    {
+      "source_key": "vom_manual-of-vine-golem",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Manual of Vine Golem",
+        "name_en": "Manual of Vine Golem",
+        "text_uk": "This tome contains information and incantations necessary to make a Vine Golem (see Tome of Beasts 2). To decipher and use the manual, you must be a druid with at least two 3rd-level spell slots. A creature that can't use a manual of vine golems and attempts to read it takes 4d6 psychic damage. To create a vine golem, you must spend 20 days working without interruption with the manual at hand and resting no more than 8 hours per day. You must also use powders made from rare plants and crushed gems worth 30,000 gp to create the vine golem, all of which are consumed in the process. Once you finish creating the vine golem, the book decays into ash. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_manual-of-vine-golem"
+      }
+    },
+    {
+      "source_key": "vom_mapping-ink",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mapping Ink",
+        "name_en": "Mapping Ink",
+        "text_uk": "This viscous ink is typically found in 1d4 pots, and each pot contains 3 doses. You can use an action to pour one dose of the ink onto parchment, vellum, or cloth then fold the material. As long as the ink-stained material is folded and on your person, the ink captures your footsteps and surroundings on the material, mapping out your travels with great precision. You can unfold the material to pause the mapping and refold it to begin mapping again. Deduct the time the ink maps your travels in increments of 1 hour from the total mapping time. Each dose of ink can map your travels for 8 hours.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mapping-ink"
+      }
+    },
+    {
+      "source_key": "vom_marvelous-clockwork-mallard",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Marvelous Clockwork Mallard",
+        "name_en": "Marvelous Clockwork Mallard",
+        "text_uk": "This intricate clockwork recreation of a Tiny duck is fashioned of brass and tin. Its head is painted with green lacquer, the bill is plated in gold, and its eyes are small chips of black onyx. You can use an action to wind the mallard's key, and it springs to life, ready to follow your commands. While active, it has AC 13, 18 hit points, speed 25 ft., fly 40 ft., and swim 30 ft. If reduced to 0 hit points, it becomes nonfunctional and can't be activated again until 24 hours have passed, during which time it magically repairs itself. If damaged but not disabled, it regains any lost hit points at the next dawn. It has the following additional properties, and you choose which property to activate when you wind the mallard's key.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_marvelous-clockwork-mallard"
+      }
+    },
+    {
+      "source_key": "vom_masher-basher",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Masher Basher",
+        "name_en": "Masher Basher",
+        "text_uk": "A favored weapon of hill giants, this greatclub appears to be little more than a thick tree branch. When you hit a giant with this magic weapon, the giant takes an extra 1d8 bludgeoning damage. When you roll a 20 on an attack roll made with this weapon, the target is stunned until the end of its next turn.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Greatclub",
+          "group": "simple weapon",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 bludgeoning",
+          "properties": "Two-Handed",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_masher-basher"
+      }
+    },
+    {
+      "source_key": "vom_mask-of-the-leaping-gazelle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mask of the Leaping Gazelle",
+        "name_en": "Mask of the Leaping Gazelle",
+        "text_uk": "This painted wooden animal mask is adorned with a pair of gazelle horns. While wearing this mask, your walking speed increases by 10 feet, and your long jump is up to 25 feet with a 10-foot running start.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mask-of-the-leaping-gazelle"
+      }
+    },
+    {
+      "source_key": "vom_mask-of-the-war-chief",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mask of the War Chief",
+        "name_en": "Mask of the War Chief",
+        "text_uk": "These fierce yet regal war masks are made by shamans in the cold northern mountains for their chieftains. Carved from the wood of alpine trees, each mask bears the image of a different creature native to those regions. Cave Bear (Uncommon). This mask is carved in the likeness of a roaring cave bear. While wearing it, you have advantage on Charisma (Intimidation) checks. In addition, you can use an action to summon a cave bear (use the statistics of a brown bear) to serve you in battle. The bear is friendly to you and your companions, and it acts on your turn. You can use a bonus action to command how the creature moves and what action it takes on its next turn, or to give it general orders, such as attack your enemies. In the absence of such orders, the bear acts in a fashion appropriate to its nature. It vanishes at the next dawn or when it is reduced to 0 hit points. The mask can’t be used this way again until the next dawn. Behir (Very Rare). Carvings of stylized lightning decorate the closed, pointed snout of this blue, crocodilian mask. While wearing it, you have resistance to lightning damage. In addition, you can use an action to exhale lightning in a 30-foot line that is 5 feet wide Each creature in the line must make a DC 17 Dexterity saving throw, taking 3d10 lightning damage on a failed save, or half as much damage on a successful one. This mask can’t be used this way again until the next dawn. Mammoth (Uncommon). This mask is carved in the likeness of a mammoth’s head with a short trunk curling up between the eyes. While wearing it, you count as one size larger when determining your carrying capacity and the weight you can lift, drag, or push. In addition, you can use an action to trumpet like a mammoth. Choose up to six creatures within 30 feet of you and that can hear the trumpet. For 1 minute, each target is under the effect of the bane (if a hostile creature; save DC 13) or bless (if a friendly creature) spell (no concentration required). This mask can’t be used this way again until the next dawn. Winter Wolf (Rare). Carved in the likeness of a winter wolf, this white mask is cool to the touch. While wearing it, you have resistance to cold damage. In addition, you can use an action to exhale freezing air in a 15-foot cone. Each creature in the area must make a DC 15 Dexterity saving throw, taking 3d8 cold damage on a failed save, or half as much damage on a successful one. This mask can’t be used this way again until the next dawn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_mask-of-the-war-chief"
+      }
+    }
+  ]
+}

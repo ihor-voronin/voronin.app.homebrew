@@ -1,7 +1,8 @@
 """`CardRenderer` with Pillow: a 750 x 1050 PNG, drawn in the brand's homebrew colours.
 
 Layout, top to bottom: the category line, the title (Alegreya Bold), a rule, the key data as lines, a rule, the
-author's text as plain wrapped lines (cut with «…» when it does not fit) and, under a rule, the footer. The frame
+author's text as plain wrapped lines (cut with «…» when it does not fit), the credit line of an open-licensed
+source (when there is one) and, under a rule, the footer. The frame
 has brass corner marks (brand `docs/projects/homebrew.md`, «Картка»). No headless browser, no network, no runtime
 font conversion: the fonts are the `.ttf` files in `fonts/`.
 """
@@ -37,6 +38,9 @@ FACT_LINE, FACT_MAX_LINES = 34, 2
 TEXT_LINE, PARAGRAPH_GAP = 36, 14
 FOOTER_RULE_Y, FOOTER_Y = 962, 982
 TEXT_LIMIT = FOOTER_RULE_Y - 18
+#: The credit line sits over the footer rule; the text stops above it.
+CREDIT_Y = FOOTER_RULE_Y - 36
+CREDIT_TEXT_LIMIT = CREDIT_Y - 10
 MAX_TEXT_CHARS = 20_000  # what could ever fit is a few hundred; the rest is never measured
 ELLIPSIS = "…"
 
@@ -76,6 +80,7 @@ class Layout:
     text_width: int
     text_limit: int
     footer: str
+    credit: str | None = None
 
 
 @lru_cache(maxsize=16)
@@ -109,8 +114,10 @@ class PillowCardRenderer:
                 font=load_font("sans", line.bold, 26),
                 fill=ACCENT if line.heading else INK,
             )
-        draw.line((LEFT, FOOTER_RULE_Y, RIGHT, FOOTER_RULE_Y), fill=ACCENT, width=2)
         footer_font = load_font("sans", False, 22)
+        if layout.credit is not None:
+            draw.text((LEFT, CREDIT_Y), layout.credit, font=footer_font, fill=MUTED)
+        draw.line((LEFT, FOOTER_RULE_Y, RIGHT, FOOTER_RULE_Y), fill=ACCENT, width=2)
         draw.text((LEFT, FOOTER_Y), _cut(layout.footer, footer_font, TEXT_WIDTH), font=footer_font, fill=MUTED)
         out = io.BytesIO()
         image.save(out, "PNG")
@@ -150,7 +157,9 @@ class PillowCardRenderer:
         if rows:
             y += 2
             rule_ys.append(y)
-        text_lines = _text_lines(card.text, y + 22)
+        text_limit = TEXT_LIMIT if card.credit is None else CREDIT_TEXT_LIMIT
+        text_lines = _text_lines(card.text, y + 22, text_limit)
+        credit = None if card.credit is None else _cut(_clean(card.credit), load_font("sans", False, 22), TEXT_WIDTH)
         return Layout(
             subtitle=subtitle(card),
             title_lines=title_lines,
@@ -160,8 +169,9 @@ class PillowCardRenderer:
             fact_x=int(fact_x),
             text_lines=text_lines,
             text_width=TEXT_WIDTH,
-            text_limit=TEXT_LIMIT,
+            text_limit=text_limit,
             footer=footer(card),
+            credit=credit,
         )
 
 
@@ -228,15 +238,15 @@ def _blocks(markdown: str) -> list[tuple[str, bool, bool]]:
     return [block for block in blocks if block[0]]
 
 
-def _text_lines(markdown: str, top: int) -> list[Line]:
-    """The text as wrapped lines from `top` down to `TEXT_LIMIT`; when more is left, the last line ends with «…»."""
+def _text_lines(markdown: str, top: int, limit: int = TEXT_LIMIT) -> list[Line]:
+    """The text as wrapped lines from `top` down to `limit`; when more is left, the last line ends with «…»."""
     lines: list[Line] = []
     y = top
     for text, heading, gap in _blocks(markdown):
         font = load_font("sans", heading, 26)
         y += PARAGRAPH_GAP if gap and lines else 0
         for piece in _wrap(text, font, TEXT_WIDTH):
-            if y + TEXT_LINE > TEXT_LIMIT:
+            if y + TEXT_LINE > limit:
                 if lines:
                     last = lines[-1]
                     lines[-1] = Line(

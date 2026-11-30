@@ -6,6 +6,7 @@ from typing import Protocol
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import (
     DraftHash,
+    EntrySource,
     EntrySummary,
     EntryVersion,
     HomebrewEntry,
@@ -17,6 +18,40 @@ from homebrew.authoring.domain.entry import (
 class EntryStore(Protocol):
     def create(self, entry: HomebrewEntry, draft_hash: DraftHash | None = None) -> None:
         """`draft_hash`: the draft's hash and build key, kept for `entry.draft_rev`; `None` when not known."""
+        ...
+
+    def create_imported(
+        self, entry: HomebrewEntry, draft_hash: DraftHash | None, source: EntrySource, imported_at: datetime
+    ) -> None:
+        """Stores a new imported entry and its provenance together (one transaction), so an import interrupted
+        after this finds the entry by `source.source_key` on the next run and never makes a second one."""
+        ...
+
+    def entry_for_source(self, source_key: str) -> str | None:
+        """The id of the entry imported from `source_key`, or `None`."""
+        ...
+
+    def source_keys_of(self, document_key: str) -> list[str]:
+        """The `source_key`s imported from the document, sorted."""
+        ...
+
+    def source(self, entry_id: str) -> EntrySource | None:
+        """The provenance of an imported entry; `None` for a user's entry or an unknown id."""
+        ...
+
+    def save_source(self, entry_id: str, source: EntrySource, imported_at: datetime) -> None:
+        """Replaces the provenance of an imported entry (its `source_key` stays the same)."""
+        ...
+
+    def origin_source(self, entry_id: str, max_hops: int) -> EntrySource | None:
+        """The provenance of the nearest imported ancestor of the entry, following `forked_from` (the entry itself
+        not included) at most `max_hops` steps, in one query; `None` when there is none in reach. A cycle in
+        `forked_from` (never made by the app) ends the walk instead of looping."""
+        ...
+
+    def credits(self, ids: list[str], max_hops: int) -> dict[str, tuple[EntrySource | None, EntrySource | None]]:
+        """`(source, based_on)` of the entries among `ids` that have either (`source`, `origin_source`), in one
+        connection; entries with neither are left out."""
         ...
 
     def get(self, entry_id: str) -> HomebrewEntry | None: ...

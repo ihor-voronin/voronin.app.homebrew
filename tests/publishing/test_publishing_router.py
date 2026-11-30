@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
 
@@ -13,6 +14,8 @@ from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
 from homebrew.authoring.application.service import VERSIONS_PER_QUERY
+from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.entry import EntrySource
 from homebrew.identity.domain.user import IdProfile
 from homebrew.main import create_app
 from homebrew.publishing.infrastructure.dnd_jwt import MAX_BYTES, DndJwtVerifier, UrllibJwksFetcher
@@ -505,3 +508,68 @@ def test_a_failure_mid_stream_is_reported_and_never_a_valid_short_list(monkeypat
     with pytest.raises(json.JSONDecodeError):
         json.loads(response.content)
     assert [type(error) for error in reported] == [RuntimeError]
+
+
+# --- the credit of open materials ----------------------------------------------------
+
+
+OPEN_SOURCE = EntrySource(
+    source_key="spells/deepm/a",
+    document_key="deepm",
+    document_title="Deep Magic for 5th Edition",
+    publisher="Kobold Press",
+    authors="Dan Dillon, Chris Harris",
+    game_system="5e-2014",
+    license="OGL-1.0a",
+    url="https://open5e.com/spells/deepm_a",
+)
+CREDIT = {
+    "document_key": "deepm",
+    "document_title": "Deep Magic for 5th Edition",
+    "publisher": "Kobold Press",
+    "authors": "Dan Dillon, Chris Harris",
+    "game_system": "5e-2014",
+    "license": "OGL-1.0a",
+    "url": "https://open5e.com/spells/deepm_a",
+}
+
+
+def imported(w: World, source: EntrySource = OPEN_SOURCE) -> str:
+    return w.app.state.authoring.import_entry(source, "spell", Draft.from_json(SPELL)).entry_id
+
+
+def test_the_library_credits_open_materials_and_forks_of_them_only() -> None:
+    w = World()
+    material = imported(w)
+    assert w.bob.post(f"/api/v1/library/{material}").status_code == 204
+    fork = w.bob.post(f"/api/v1/entries/{material}/fork").json()["id"]
+    assert w.bob.post(f"/api/v1/entries/{fork}/publish").status_code == 200
+    own = w.published(w.bob, name="Своє")
+
+    entries = {entry["id"]: entry for entry in w.library().json()["entries"]}
+
+    assert entries[material]["source"] == CREDIT
+    assert "based_on" not in entries[material]
+    assert entries[fork]["based_on"] == CREDIT
+    assert "source" not in entries[fork]
+    assert set(entries[own]) == {"id", "category", "version", "compendium", "mechanics"}  # byte for byte as before
+
+
+def test_the_etag_changes_with_a_credit_and_stays_without_one() -> None:
+    w = World()
+    own = w.published(w.bob)
+    plain = w.library().headers["etag"]
+    assert plain == f'"{hashlib.sha256(f"{own}@1".encode()).hexdigest()}"'  # no credit: the tag as it always was
+
+    material = imported(w)
+    assert w.bob.post(f"/api/v1/library/{material}").status_code == 204
+    with_material = w.library().headers["etag"]
+    # A provenance correction, no new version: dnd-sheet must not keep the old credit from its cache.
+    imported(w, replace(OPEN_SOURCE, document_title="Deep Magic"))
+    corrected = w.library(**{"If-None-Match": with_material})
+
+    assert corrected.status_code == 200
+    assert corrected.headers["etag"] != with_material
+    material_entry = next(entry for entry in corrected.json()["entries"] if entry["id"] == material)
+    assert material_entry["source"]["document_title"] == "Deep Magic"
+    assert material_entry["version"] == 1

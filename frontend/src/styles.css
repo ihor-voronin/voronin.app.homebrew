@@ -111,10 +111,56 @@
 
 .app-card-page > .hb-card,
 .app-card-meta,
+.app-source,
 .app-card-actions {
   justify-self: center;
   width: 100%;
   max-width: 420px;
+}
+
+/* The credit under an open material's card (SourceBlock) */
+.app-source {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.app-source-line {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* «Ліцензії»: one section per document, the OGL text last */
+.app-licenses-doc {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 72ch;
+  margin-top: var(--space-6);
+  scroll-margin-top: var(--space-6);
+}
+
+.app-licenses-doc > * {
+  margin: 0;
+}
+
+.app-licenses-text {
+  display: grid;
+  gap: var(--space-3);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.app-licenses-text p,
+.app-licenses-text ul {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.app-licenses-text ul {
+  padding-left: var(--space-5);
 }
 
 .app-muted {

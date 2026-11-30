@@ -12,6 +12,7 @@ from psycopg.types.json import Jsonb
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import (
     DraftHash,
+    EntrySource,
     EntrySummary,
     EntryVersion,
     HomebrewEntry,
@@ -25,6 +26,8 @@ ENTRY_COLUMNS = (
     "created_at"
 )
 VERSION_COLUMNS = "entry_id, n, compendium, mechanics, hash, published_at"
+#: `EntrySource` in its field order (`entry_sources`, with `entry_id` and `imported_at` besides).
+SOURCE_COLUMNS = "source_key, document_key, document_title, publisher, authors, game_system, license, url"
 #: `EntrySummary` in its field order: names are picked out of the jsonb in SQL, so no draft or version body leaves
 #: the database. The latest version is the row `n = latest_version` (`add_version` moves both together). The stored
 #: draft hash counts only for the current draft revision and the running build (the first parameter); else NULL.
@@ -41,8 +44,9 @@ PUBLIC = (
     "SELECT e.id, e.author_sub, e.category, e.show_author, e.latest_version, v.published_at, "
     "v.compendium->>'name_uk', v.compendium->>'name_en', "
     "v.compendium->'data'->>'level', v.compendium->'data'->>'school', "
-    "v.compendium->'data'->>'rarity', v.compendium->'data'->>'item_type' "
+    "v.compendium->'data'->>'rarity', v.compendium->'data'->>'item_type', s.game_system "
     "FROM entries e JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
+    "LEFT JOIN entry_sources s ON s.entry_id = e.id "
     "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
 )
 #: The facet keys each category has: facet name -> key in the record's `data`.
@@ -58,24 +62,70 @@ class PostgresEntryStore:
 
     def create(self, entry: HomebrewEntry, draft_hash: DraftHash | None = None) -> None:
         with self._connection() as conn:
+            _insert_entry(conn, entry, draft_hash)
+
+    def create_imported(
+        self, entry: HomebrewEntry, draft_hash: DraftHash | None, source: EntrySource, imported_at: datetime
+    ) -> None:
+        with self._connection() as conn:  # one transaction: the entry never exists without its provenance
+            _insert_entry(conn, entry, draft_hash)
             conn.execute(
-                f"INSERT INTO entries ({ENTRY_COLUMNS}, draft_hash, draft_hash_rev, draft_hash_build) "
-                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, COALESCE(%s, now()), %s, %s, %s)",
-                (
-                    entry.id,
-                    entry.author_sub,
-                    entry.category,
-                    entry.visibility.value,
-                    entry.show_author,
-                    Jsonb(entry.draft.to_json()),
-                    entry.draft_rev,
-                    entry.latest_version,
-                    entry.forked_from,
-                    entry.archived_at,
-                    entry.created_at,
-                    *_hash_columns(draft_hash, entry.draft_rev),
-                ),
+                f"INSERT INTO entry_sources (entry_id, {SOURCE_COLUMNS}, imported_at) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                (entry.id, *_source_values(source), imported_at),
             )
+
+    def entry_for_source(self, source_key: str) -> str | None:
+        with self._connection() as conn:
+            row = conn.execute("SELECT entry_id FROM entry_sources WHERE source_key = %s", (source_key,)).fetchone()
+        return row[0] if row else None
+
+    def source_keys_of(self, document_key: str) -> list[str]:
+        with self._connection() as conn:
+            rows = conn.execute(
+                "SELECT source_key FROM entry_sources WHERE document_key = %s ORDER BY source_key", (document_key,)
+            ).fetchall()
+        return [row[0] for row in rows]
+
+    def source(self, entry_id: str) -> EntrySource | None:
+        with self._connection() as conn:
+            row = conn.execute(
+                f"SELECT {SOURCE_COLUMNS} FROM entry_sources WHERE entry_id = %s", (str(entry_id),)
+            ).fetchone()
+        return EntrySource(*row) if row else None
+
+    def save_source(self, entry_id: str, source: EntrySource, imported_at: datetime) -> None:
+        with self._connection() as conn:
+            conn.execute(
+                f"INSERT INTO entry_sources (entry_id, {SOURCE_COLUMNS}, imported_at) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
+                "ON CONFLICT (entry_id) DO UPDATE SET source_key = EXCLUDED.source_key, "
+                "document_key = EXCLUDED.document_key, document_title = EXCLUDED.document_title, "
+                "publisher = EXCLUDED.publisher, authors = EXCLUDED.authors, game_system = EXCLUDED.game_system, "
+                "license = EXCLUDED.license, url = EXCLUDED.url, imported_at = EXCLUDED.imported_at",
+                (str(entry_id), *_source_values(source), imported_at),
+            )
+
+    def origin_source(self, entry_id: str, max_hops: int) -> EntrySource | None:
+        with self._connection() as conn:
+            row = conn.execute(ORIGIN_SOURCE, {"id": str(entry_id), "max_hops": max_hops}).fetchone()
+        return EntrySource(*row) if row else None
+
+    def credits(self, ids: list[str], max_hops: int) -> dict[str, tuple[EntrySource | None, EntrySource | None]]:
+        if not ids:
+            return {}
+        wanted = [str(entry_id) for entry_id in ids]
+        with self._connection() as conn:
+            sources = conn.execute(
+                f"SELECT entry_id, {SOURCE_COLUMNS} FROM entry_sources WHERE entry_id = ANY(%s)", (wanted,)
+            ).fetchall()
+            origins = conn.execute(ORIGIN_SOURCES, {"ids": wanted, "max_hops": max_hops}).fetchall()
+        found: dict[str, tuple[EntrySource | None, EntrySource | None]] = {
+            row[0]: (EntrySource(*row[1:]), None) for row in sources
+        }
+        for row in origins:
+            found[row[0]] = (found.get(row[0], (None, None))[0], EntrySource(*row[1:]))
+        return found
 
     def get(self, entry_id: str) -> HomebrewEntry | None:
         with self._connection() as conn:
@@ -216,6 +266,69 @@ class PostgresEntryStore:
             )
 
 
+#: The nearest imported ancestor's provenance: walk `forked_from` from the entry's parent, at most `max_hops` steps,
+#: never revisiting an entry (`path`), and take the closest one that has an `entry_sources` row.
+ORIGIN_SOURCE = (
+    "WITH RECURSIVE chain (id, hops, path) AS ("
+    " SELECT e.forked_from, 1, ARRAY[e.id] FROM entries e WHERE e.id = %(id)s AND e.forked_from IS NOT NULL"
+    " UNION ALL"
+    " SELECT e.forked_from, c.hops + 1, c.path || e.id FROM chain c JOIN entries e ON e.id = c.id"
+    " WHERE e.forked_from IS NOT NULL AND c.hops < %(max_hops)s AND NOT e.id = ANY(c.path)"
+    ") "
+    f"SELECT {', '.join(f's.{column}' for column in SOURCE_COLUMNS.split(', '))} "
+    "FROM chain c JOIN entry_sources s ON s.entry_id = c.id "
+    "WHERE NOT c.id = ANY(c.path) ORDER BY c.hops LIMIT 1"
+)
+
+#: `ORIGIN_SOURCE` for many entries at once: one walk per starting entry (`start`), the nearest source of each.
+ORIGIN_SOURCES = (
+    "WITH RECURSIVE chain (start, id, hops, path) AS ("
+    " SELECT e.id, e.forked_from, 1, ARRAY[e.id] FROM entries e"
+    " WHERE e.id = ANY(%(ids)s) AND e.forked_from IS NOT NULL"
+    " UNION ALL"
+    " SELECT c.start, e.forked_from, c.hops + 1, c.path || e.id FROM chain c JOIN entries e ON e.id = c.id"
+    " WHERE e.forked_from IS NOT NULL AND c.hops < %(max_hops)s AND NOT e.id = ANY(c.path)"
+    ") "
+    f"SELECT DISTINCT ON (c.start) c.start, {', '.join(f's.{column}' for column in SOURCE_COLUMNS.split(', '))} "
+    "FROM chain c JOIN entry_sources s ON s.entry_id = c.id "
+    "WHERE NOT c.id = ANY(c.path) ORDER BY c.start, c.hops"
+)
+
+
+def _insert_entry(conn: psycopg.Connection, entry: HomebrewEntry, draft_hash: DraftHash | None) -> None:
+    conn.execute(
+        f"INSERT INTO entries ({ENTRY_COLUMNS}, draft_hash, draft_hash_rev, draft_hash_build) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, COALESCE(%s, now()), %s, %s, %s)",
+        (
+            entry.id,
+            entry.author_sub,
+            entry.category,
+            entry.visibility.value,
+            entry.show_author,
+            Jsonb(entry.draft.to_json()),
+            entry.draft_rev,
+            entry.latest_version,
+            entry.forked_from,
+            entry.archived_at,
+            entry.created_at,
+            *_hash_columns(draft_hash, entry.draft_rev),
+        ),
+    )
+
+
+def _source_values(source: EntrySource) -> tuple[str, ...]:
+    return (
+        source.source_key,
+        source.document_key,
+        source.document_title,
+        source.publisher,
+        source.authors,
+        source.game_system,
+        source.license,
+        source.url,
+    )
+
+
 def _hash_columns(draft_hash: DraftHash | None, draft_rev: int) -> tuple[str | None, int | None, str | None]:
     """`draft_hash`, `draft_hash_rev`, `draft_hash_build` for a draft written at `draft_rev`."""
     if draft_hash is None:
@@ -224,14 +337,17 @@ def _hash_columns(draft_hash: DraftHash | None, draft_rev: int) -> tuple[str | N
 
 
 def _public(row: tuple) -> PublicEntry:
-    id_, author_sub, category, show_author, latest, published, name_uk, name_en, level, school, rarity, item_type = row
+    id_, author_sub, category, show_author, latest, published, name_uk, name_en = row[:8]
+    level, school, rarity, item_type, game_system = row[8:]
     found = {"level": level, "school": school, "rarity": rarity, "type": item_type}
     facets: dict[str, str | int] = {}
     for facet in FACET_KEYS.get(category, {}):
         value = found[facet]
         if value is not None:
             facets[facet] = int(value) if facet == "level" else value
-    return PublicEntry(id_, author_sub, category, show_author, latest, published, name_uk, name_en, facets)
+    return PublicEntry(
+        id_, author_sub, category, show_author, latest, published, name_uk, name_en, facets, game_system
+    )
 
 
 def _entry(row: tuple) -> HomebrewEntry:

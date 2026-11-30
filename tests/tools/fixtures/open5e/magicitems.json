@@ -1,0 +1,240 @@
+[
+  {
+    "key": "vom_anchor-of-striking",
+    "name": "Anchor of Striking",
+    "desc": "This small rusty iron anchor feels sturdy in spite of its appearance. You gain a +1 bonus to attack and damage rolls made with this magic war pick. When you roll a 20 on an attack roll made with this weapon, the target is wrapped in ethereal golden chains that extend from the bottom of the anchor. As an action, the chained target can make a DC 15 Strength or Dexterity check, freeing itself from the chains on a success. Alternatively, you can use a bonus action to command the chains to disappear, freeing the target. The chains are constructed of magical force and can't be damaged, though they can be destroyed with a disintegrate spell. While the target is wrapped in these chains, you and the target can't move further than 50 feet from each other.",
+    "category": {
+      "name": "Weapon",
+      "key": "weapon"
+    },
+    "rarity": {
+      "name": "Rare",
+      "key": "rare",
+      "rank": 3
+    },
+    "weapon": {
+      "name": "War Pick",
+      "key": "srd_war-pick",
+      "damage_type": {
+        "name": "Piercing",
+        "key": "piercing"
+      },
+      "damage_dice": "1d8",
+      "properties": [],
+      "is_simple": false,
+      "is_martial": true,
+      "is_improvised": false,
+      "distance_unit": "feet"
+    },
+    "armor": null,
+    "size": {
+      "name": "Tiny",
+      "key": "tiny"
+    },
+    "weight": "0.000",
+    "weight_unit": "lb",
+    "cost": "0.00",
+    "requires_attunement": true,
+    "attunement_detail": null,
+    "document": {
+      "name": "Vault of Magic",
+      "key": "vom",
+      "type": "SOURCE",
+      "display_name": "Vault of Magic",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+    },
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "vom_animated-chain-mail",
+    "name": "Animated Chain Mail",
+    "desc": "While wearing this armor, you gain a +1 bonus to AC, and you can use an action to cause parts of the armor to unravel into long, animated chains. While the chains are active, you have a climbing speed equal to your walking speed, and your AC is reduced by 2. You can use a bonus action to deactivate the chains, returning the armor to normal.",
+    "category": {
+      "name": "Armor",
+      "key": "armor"
+    },
+    "rarity": {
+      "name": "Rare",
+      "key": "rare",
+      "rank": 3
+    },
+    "weapon": null,
+    "armor": {
+      "name": "Chain mail",
+      "key": "srd_chain-mail",
+      "category": "heavy",
+      "ac_base": 16,
+      "ac_display": "16",
+      "ac_add_dexmod": false,
+      "ac_cap_dexmod": null,
+      "grants_stealth_disadvantage": true,
+      "strength_score_required": 13
+    },
+    "size": {
+      "name": "Tiny",
+      "key": "tiny"
+    },
+    "weight": "55.000",
+    "weight_unit": "lb",
+    "cost": "0.00",
+    "requires_attunement": false,
+    "attunement_detail": null,
+    "document": {
+      "name": "Vault of Magic",
+      "key": "vom",
+      "type": "SOURCE",
+      "display_name": "Vault of Magic",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+    },
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "vom_ash-of-the-ebon-birch",
+    "name": "Ash of the Ebon Birch",
+    "desc": "This salve is created by burning bark from a rare ebon birch tree then mixing that ash with oil and animal blood to create a cerise pigment used to paint yourself or another creature with profane protections. Painting the pigment on a creature takes 1 minute, and you can choose to paint a specific sigil or smear the pigment on a specific part of the creature's body.",
+    "category": {
+      "name": "Potion",
+      "key": "potion"
+    },
+    "rarity": {
+      "name": "Uncommon",
+      "key": "uncommon",
+      "rank": 2
+    },
+    "weapon": null,
+    "armor": null,
+    "size": {
+      "name": "Tiny",
+      "key": "tiny"
+    },
+    "weight": "0.000",
+    "weight_unit": "lb",
+    "cost": "0.00",
+    "requires_attunement": false,
+    "attunement_detail": null,
+    "document": {
+      "name": "Vault of Magic",
+      "key": "vom",
+      "type": "SOURCE",
+      "display_name": "Vault of Magic",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+    },
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "vom_adamantine-spearbiter",
+    "name": "Adamantine Spearbiter",
+    "desc": "The front of this shield is fashioned in the shape of a snarling wolf ’s head. Spearbiter (Uncommon). When a creature you can see within 5 feet of you makes a melee weapon attack against you, you can use a reaction to attack the attacker’s weapon, the wolf ’s head animating and snapping its jaws at the weapon. Make a melee weapon attack with the shield. You have proficiency with this attack if you are proficient with shields. If the result is higher than the attacker’s attack roll against you, the attacker’s attack misses you. You can’t use this property of the shield again until the next dawn. Adamantine Spearbiter (Rare). A more powerful version of this shield exists. Its wolf ’s head is fitted with adamantine fangs and appears larger and more menacing. When you use your reaction and animate the wolf ’s head to snap at the attacker’s weapon, you have advantage on the attack roll. In addition, there is no longer a limit to the number of times you can use this property of the shield.",
+    "category": {
+      "name": "Shield",
+      "key": "shield"
+    },
+    "rarity": {
+      "name": "Rare",
+      "key": "rare",
+      "rank": 3
+    },
+    "weapon": null,
+    "armor": null,
+    "size": {
+      "name": "Tiny",
+      "key": "tiny"
+    },
+    "weight": "0.000",
+    "weight_unit": "lb",
+    "cost": "0.00",
+    "requires_attunement": false,
+    "attunement_detail": null,
+    "document": {
+      "name": "Vault of Magic",
+      "key": "vom",
+      "type": "SOURCE",
+      "display_name": "Vault of Magic",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+    },
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "vom_accursed-idol",
+    "name": "Accursed Idol",
+    "desc": "Carved from a curious black stone of unknown origin, this small totem is fashioned in the macabre likeness of a Great Old One. While attuned to the idol and holding it, you gain the following benefits:\n- You can speak, read, and write Deep Speech.\n- You can use an action to speak the idol's command word and send otherworldly spirits to whisper in the minds of up to three creatures you can see within 30 feet of you. Each target must make a DC 13 Charisma saving throw. On a failed save, a creature takes 2d6 psychic damage and is frightened of you for 1 minute. On a successful save, a creature takes half as much damage and isn't frightened. If a target dies from this damage or while frightened, the otherworldly spirits within the idol are temporarily sated, and you don't suffer the effects of the idol's Otherworldly Whispers property at the next dusk. Once used, this property of the idol can't be used again until the next dusk.\n- You can use an action to cast the augury spell from the idol. The idol can't be used this way again until the next dusk.",
+    "category": {
+      "name": "Wondrous Item",
+      "key": "wondrous-item"
+    },
+    "rarity": {
+      "name": "Uncommon",
+      "key": "uncommon",
+      "rank": 2
+    },
+    "weapon": null,
+    "armor": null,
+    "size": {
+      "name": "Tiny",
+      "key": "tiny"
+    },
+    "weight": "0.000",
+    "weight_unit": "lb",
+    "cost": "0.00",
+    "requires_attunement": true,
+    "attunement_detail": null,
+    "document": {
+      "name": "Vault of Magic",
+      "key": "vom",
+      "type": "SOURCE",
+      "display_name": "Vault of Magic",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/vault-of-magic-for-5th-edition/"
+    },
+    "crossreferences": {
+      "to": []
+    }
+  }
+]

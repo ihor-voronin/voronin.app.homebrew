@@ -43,9 +43,12 @@ published, _, _ = call("POST", "/api/v1/entries/" + entry + "/publish")
 card, card_type, png = call("GET", "/api/v1/entries/" + entry + "/versions/1/card.png")
 page, page_type, html = call("GET", "/e/" + entry)
 landing, _, index = call("GET", "/")
+_, _, licenses = call("GET", "/api/v1/licenses")
+licenses = json.loads(licenses)
 print(json.dumps({
     "created": status, "published": published, "card": card, "card_type": card_type, "png": png[:8].hex(),
     "page": page, "page_type": page_type, "landing": landing, "spa": b'id="root"' in index,
+    "licenses": len(licenses["documents"]), "ogl": "COPYRIGHT NOTICE" in (licenses["ogl"] or {}).get("markdown", ""),
 }))
 """
 
@@ -114,6 +117,7 @@ def test_image_migrates_as_owner_and_runs_as_the_app_role(stack: Stack) -> None:
         "HOMEBREW_DATABASE_URL": stack.owner_url})  # fmt: skip
     assert migrate.returncode == 0, migrate.stdout + migrate.stderr
     assert "applied 0001_initial" in migrate.stdout
+    assert "applied 0005_entry_sources" in migrate.stdout  # the migrations ship in the image
     again = run_image(stack, "--rm", IMAGE, "python", "-m", "homebrew.db", "migrate", env={
         "HOMEBREW_DATABASE_URL": stack.owner_url})  # fmt: skip
     assert "schema is up to date" in again.stdout, again.stdout + again.stderr
@@ -161,9 +165,99 @@ def test_image_migrates_as_owner_and_runs_as_the_app_role(stack: Stack) -> None:
         "page_type": "text/html; charset=utf-8",
         "landing": 200,
         "spa": True,
+        "licenses": 9,  # the image carries translation/licenses (the files but OGL-1.0a.md), and the OGL's text
+        "ogl": True,
     }
 
     logs = docker("logs", app, check=False)
     output = (logs.stdout + logs.stderr).lower()
     assert "permission denied" not in output
     assert "traceback" not in output
+
+
+# --- the import command in a one-off container (README, «Open materials») -------------------------------------------
+
+#: A batch of 40 records like wave 1's: spells, magic items and feats with a few paragraphs of text each.
+BATCH_SIZE = 40
+#: The one-off container's limit in the runbook (the app keeps its own 160 MB).
+IMPORT_MEMORY = "256m"
+PARAGRAPH = (
+    "Ви простягаєте руку, і з кінчиків пальців зривається тремтливе світло. Кожна істота на ваш вибір у межах "
+    "9 метрів має зробити рятівний кидок Мудрості; у разі провалу вона отримує 3к8 шкоди психікою і до кінця "
+    "свого наступного ходу не може здійснювати реакції. "
+)
+
+
+def import_batch() -> dict:
+    records = []
+    for i in range(BATCH_SIZE):
+        kind = ("spell", "item", "feat")[i % 3]
+        draft = json.loads((DRAFTS / f"{kind}.json").read_text(encoding="utf-8"))
+        draft.update(name_uk=f"Відкритий запис {i}", name_en=f"Open record {i}", text_uk=f"{PARAGRAPH}\n\n" * 8)
+        records.append({
+            "source_key": f"{kind}s/test/record-{i}",
+            "kind": kind,
+            "draft": draft,
+            "source": {
+                "document_key": "a5e-ag", "document_title": "Adventurer’s Guide", "publisher": "EN Publishing",
+                "authors": "A. Author", "game_system": "a5e", "license": "CC-BY-4.0",
+                "url": f"https://open5e.com/test/{i}",
+            },
+        })  # fmt: skip
+    return {"records": records}
+
+
+def test_import_command_in_a_one_off_container(stack: Stack, tmp_path: Path) -> None:
+    """As the runbook runs it: the deployed image, the app role, the batch directory mounted read-only. Its peak
+    memory is measured from the container's cgroup (`memory.peak`, page cache included)."""
+    migrate = run_image(stack, "--rm", IMAGE, "python", "-m", "homebrew.db", "migrate", env={
+        "HOMEBREW_DATABASE_URL": stack.owner_url})  # fmt: skip
+    assert migrate.returncode == 0, migrate.stdout + migrate.stderr
+    (tmp_path / "batch-001.uk.json").write_text(json.dumps(import_batch(), ensure_ascii=False), encoding="utf-8")
+    # The image runs as uid 10001: on Linux pytest's tmp dir is 0700 to the runner, so make the batch readable (as the
+    # runbook asks for the server's batch directory).
+    tmp_path.chmod(0o755)
+    (tmp_path / "batch-001.uk.json").chmod(0o644)
+    command = "python -m homebrew.imports.open5e apply /import; code=$?; cat /sys/fs/cgroup/memory.peak; exit $code"
+    env = {
+        "HOMEBREW_DATABASE_URL": stack.app_url,
+        "HOMEBREW_ID_CLIENT_ID": "401868853128265733",
+        "HOMEBREW_LOGIN_KEY": secrets.token_hex(32),
+    }
+
+    first = run_image(stack, "--rm", "--no-healthcheck", "--memory", IMPORT_MEMORY, "--memory-swap", IMPORT_MEMORY,
+                      "-v", f"{tmp_path}:/import:ro", IMAGE, "sh", "-c", command, env=env)  # fmt: skip
+    again = run_image(stack, "--rm", "--no-healthcheck", "--memory", IMPORT_MEMORY, "--memory-swap", IMPORT_MEMORY,
+                      "-v", f"{tmp_path}:/import:ro", IMAGE, "sh", "-c", command, env=env)  # fmt: skip
+
+    assert first.returncode == 0, first.stdout + first.stderr
+    assert f"total: created {BATCH_SIZE}, updated 0, unchanged 0, rejected 0" in first.stdout
+    assert f"catalog reconciled: {BATCH_SIZE} rows" in first.stdout
+    assert again.returncode == 0, again.stdout + again.stderr
+    assert f"total: created 0, updated 0, unchanged {BATCH_SIZE}, rejected 0" in again.stdout
+    peak_mib = int(first.stdout.strip().splitlines()[-1]) / 2**20
+    print(f"import of {BATCH_SIZE} records: cgroup memory.peak {peak_mib:.0f} MiB")  # noqa: T201
+    assert peak_mib < 200, peak_mib
+    counts = docker("exec", stack.pg, "psql", "-U", "postgres", "-d", PROJECT, "-tA", "-c",
+                    "SELECT (SELECT count(*) FROM catalog_entries WHERE author_sub = 'system:open-materials'), "
+                    "(SELECT count(*) FROM entry_versions v JOIN entry_sources s USING (entry_id) "
+                    "WHERE v.card_png IS NOT NULL)").stdout.strip()  # fmt: skip
+    assert counts == f"{BATCH_SIZE}|0"  # cards are drawn when someone opens them, not by the import
+
+    # A record of a document left out (no license text in the image): rejected by a dry run, before any write.
+    left_out = import_batch()["records"][:1]
+    left_out[0].update(source_key="spells/kp/record-0")
+    left_out[0]["source"].update(document_key="kp", license="OGL-1.0a")
+    (tmp_path / "kp" / "spell").mkdir(parents=True)
+    (tmp_path / "kp" / "spell" / "kp-001.uk.json").write_text(json.dumps({"records": left_out}), encoding="utf-8")
+    checked = run_image(stack, "--rm", "--no-healthcheck", "-v", f"{tmp_path / 'kp'}:/import:ro", IMAGE,
+                        "python", "-m", "homebrew.imports.open5e", "apply", "--dry-run", "/import",
+                        env=env)  # fmt: skip
+    assert checked.returncode == 1, checked.stdout + checked.stderr
+    assert "rejected spells/kp/record-0: немає тексту ліцензії OGL-1.0a документа kp" in checked.stdout
+
+    # A takedown in the same container form: the entry leaves the catalog, its cards go.
+    withdrawn = run_image(stack, "--rm", "--no-healthcheck", IMAGE, "python", "-m", "homebrew.imports.open5e",
+                          "withdraw", "spells/test/record-0", env=env)  # fmt: skip
+    assert withdrawn.returncode == 0, withdrawn.stdout + withdrawn.stderr
+    assert f"catalog reconciled: {BATCH_SIZE - 1} rows" in withdrawn.stdout

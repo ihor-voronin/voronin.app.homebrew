@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { track } from "../../analytics";
-import { ApiError, getEntry, getLibrary, getVersion, saveToLibrary, unsave } from "../../api/client";
+import { ApiError, forkEntry, getEntry, getLibrary, getVersion, saveToLibrary, unsave } from "../../api/client";
 import { loginUrl, nav } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
 import { Button, Notice, Spinner, Tag } from "../../brand";
@@ -13,6 +13,7 @@ import { kindOf } from "../kinds";
 import { Card } from "./Card";
 import { downloadCard } from "./downloadCard";
 import { SharingSettings } from "./SharingSettings";
+import { SourceBlock } from "./SourceBlock";
 
 /** Where a spell or an item is added to a character: dnd's wizard takes `hb=<id>@<n>`. */
 const ADD_URL = "https://dnd.voronin.app/add";
@@ -65,6 +66,15 @@ export function CardPage() {
     },
   });
 
+  const navigate = useNavigate();
+  const fork = useMutation({
+    mutationFn: () => forkEntry(id),
+    onSuccess: (copy) => {
+      void client.invalidateQueries({ queryKey: ["mine"] });
+      navigate(`/e/${encodeURIComponent(copy.id)}/edit`);
+    },
+  });
+
   const [pngFailed, setPngFailed] = useState(false);
   const [pngBusy, setPngBusy] = useState(false);
 
@@ -103,6 +113,7 @@ export function CardPage() {
   }
 
   const info = entry.data;
+  const credit = info.source ?? info.based_on ?? null;
   // The links are built from the server's id (P11.1): the address may carry anything the reader typed.
   const entryId = encodeURIComponent(info.id);
   return (
@@ -126,9 +137,19 @@ export function CardPage() {
         {info.visibility === "public" ? <Tag tone="ok">{visibilityLabel("public")}</Tag> : null}
         {info.visibility === "private" ? <Tag tone="quiet">Приватний</Tag> : null}
       </div>
+      {credit ? <SourceBlock source={credit} kind={info.source ? "source" : "based_on"} /> : null}
       {pngFailed ? (
         <Notice tone="error" title="Не вдалося завантажити PNG">
           Спробуйте ще раз за хвилину.
+        </Notice>
+      ) : null}
+      {fork.isError ? (
+        // The server says why (a 429 for the entry limit names the limit), as `Failure` shows a load error.
+        <Notice
+          tone="error"
+          title={fork.error instanceof ApiError ? fork.error.title : "Не вдалося створити копію"}
+        >
+          {fork.error instanceof ApiError && fork.error.detail ? fork.error.detail : "Спробуйте ще раз за хвилину."}
         </Notice>
       ) : null}
       {toggle.isError ? (
@@ -152,6 +173,17 @@ export function CardPage() {
             {saved ? "Прибрати зі збереженого" : "Зберегти в бібліотеку"}
           </Button>
         )}
+        {info.source && !own ? (
+          // A button for the same reason as «Зберегти»: no <a href> with the entry's address (and no tracked link).
+          <Button
+            variant="secondary"
+            onClick={() => (me.data ? fork.mutate() : nav.goto(loginUrl(pathname + search)))}
+            disabled={me.isPending || fork.isPending}
+            aria-busy={fork.isPending || undefined}
+          >
+            Створити копію
+          </Button>
+        ) : null}
         {ADDABLE.has(info.category) ? (
           // A button, not an <a href>: GA4 records clicks on links to other sites with their address, which has the id.
           <Button variant="secondary" onClick={() => window.location.assign(`${ADD_URL}?hb=${entryId}@${latest}`)}>

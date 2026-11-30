@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import (
     DraftHash,
+    EntrySource,
     EntrySummary,
     EntryVersion,
     HomebrewEntry,
@@ -74,6 +75,8 @@ class InMemoryEntryStore:
         self.versions: dict[str, list[EntryVersion]] = {}
         #: As the table keeps it: (`draft_hash`, `draft_hash_rev`, `draft_hash_build`).
         self.hashes: dict[str, tuple[str | None, int | None, str | None]] = {}
+        #: `entry_sources`: provenance and `imported_at` by entry id.
+        self.sources: dict[str, tuple[EntrySource, datetime]] = {}
 
     def hash_of(self, entry_id: str) -> str | None:
         """The stored `draft_hash`, current or not."""
@@ -87,6 +90,49 @@ class InMemoryEntryStore:
         self.entries[entry.id] = copy.deepcopy(entry)
         self.versions[entry.id] = []
         self._keep(entry.id, draft_hash, entry.draft_rev)
+
+    def create_imported(
+        self, entry: HomebrewEntry, draft_hash: DraftHash | None, source: EntrySource, imported_at: datetime
+    ) -> None:
+        if entry.id in self.entries or self.entry_for_source(source.source_key) is not None:
+            raise ValueError("duplicate key")  # what the primary key and the UNIQUE source_key refuse
+        self.create(entry, draft_hash)
+        self.sources[entry.id] = (source, imported_at)
+
+    def entry_for_source(self, source_key: str) -> str | None:
+        return next((i for i, (s, _) in self.sources.items() if s.source_key == source_key), None)
+
+    def source_keys_of(self, document_key: str) -> list[str]:
+        return sorted(s.source_key for s, _ in self.sources.values() if s.document_key == document_key)
+
+    def source(self, entry_id: str) -> EntrySource | None:
+        found = self.sources.get(entry_id)
+        return None if found is None else found[0]
+
+    def save_source(self, entry_id: str, source: EntrySource, imported_at: datetime) -> None:
+        self.sources[entry_id] = (source, imported_at)
+
+    def origin_source(self, entry_id: str, max_hops: int) -> EntrySource | None:
+        entry = self.entries.get(entry_id)
+        seen = {entry_id}
+        current = None if entry is None else entry.forked_from
+        for _ in range(max_hops):
+            if current is None or current in seen:
+                return None
+            if current in self.sources:
+                return self.sources[current][0]
+            seen.add(current)
+            parent = self.entries.get(current)
+            current = None if parent is None else parent.forked_from
+        return None
+
+    def credits(self, ids: list[str], max_hops: int) -> dict[str, tuple[EntrySource | None, EntrySource | None]]:
+        found = {}
+        for entry_id in dict.fromkeys(ids):
+            credit = (self.source(entry_id), self.origin_source(entry_id, max_hops))
+            if credit != (None, None):
+                found[entry_id] = credit
+        return found
 
     def get(self, entry_id: str) -> HomebrewEntry | None:
         entry = self.entries.get(entry_id)
@@ -140,6 +186,7 @@ class InMemoryEntryStore:
                     latest.compendium["name_uk"],
                     latest.compendium.get("name_en"),
                     facets,
+                    source.game_system if (source := self.source(entry.id)) else None,
                 )
             )
         return sorted(found, key=lambda p: (-p.published_at.timestamp(), p.id))
