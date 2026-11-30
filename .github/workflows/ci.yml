@@ -1,8 +1,7 @@
 # CI: every PR into main and every push to main.
 #
-#   checks  every file in deploy/secrets/ is encrypted in git (git-crypt) and the rulesets parse.
-#           Ruff, the unit tests and the deploy files join it with the first code (stage 1);
-#           an `integration` job comes with the image.
+#   checks  ruff, the unit tests, every file in deploy/secrets/ is encrypted in git (git-crypt)
+#           and the rulesets parse. An `integration` job comes with the image.
 name: CI
 
 on:
@@ -28,6 +27,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Tools
+        run: pip install uv && uv sync --frozen
+      - name: Ruff
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Unit tests
+        run: uv run pytest
       - name: Secrets are encrypted
         run: python scripts/check_secrets_encrypted.py
       - name: Rulesets parse
