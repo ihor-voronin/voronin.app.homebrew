@@ -10,7 +10,7 @@ interface Props {
 }
 
 /** A render error shows this instead of a blank page. The editor keeps its draft in `localStorage` until the server
- * saved it, so a reload loses nothing. The error goes to GlitchTip (when it is on) without the component stack. */
+ * saved it, so a reload loses nothing. The error goes to Sentry (when it is on) without the component stack. */
 export class ErrorBoundary extends Component<Props, { failed: boolean }> {
   state = { failed: false };
 

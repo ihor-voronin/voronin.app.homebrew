@@ -158,4 +158,11 @@ describe("scrubEvent()", () => {
     const text = JSON.stringify(scrubEvent(dirty() as never));
     for (const secret of [ID, "olena", "sub-1", "Вогняна", "secret", "token=abc"]) expect(text).not.toContain(secret);
   });
+
+  it("cuts an exception message to 200 characters", () => {
+    const event = scrubEvent({ exception: { values: [{ type: "Error", value: `x/e/${ID} ${"y".repeat(500)}` }] } } as never);
+    const value = event.exception!.values![0].value!;
+    expect(value).toHaveLength(200);
+    expect(value).toMatch(/^x\/e\/\[id\] y+$/);
+  });
 });

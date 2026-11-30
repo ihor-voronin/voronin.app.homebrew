@@ -1,4 +1,4 @@
-"""Error reporting to GlitchTip: initialised only with a DSN, scrubbed before it leaves, only unexpected errors.
+"""Error reporting to Sentry: initialised only with a DSN, scrubbed before it leaves, only unexpected errors.
 
 No real DSN and no network: a fake transport collects the envelopes and `scrub_event` is also called directly."""
 
@@ -231,6 +231,7 @@ def dirty_event() -> dict[str, Any]:
             "values": [
                 {
                     "type": "RuntimeError",
+                    "module": "homebrew.x",
                     "value": f"no row for /e/{ENTRY}",
                     "stacktrace": {"frames": [{"function": "f", "vars": {"name": "Вогняна куля"}}]},
                 }
@@ -304,7 +305,7 @@ def test_the_full_path_scrubs_what_the_transport_receives(transport: CollectingT
     for secret in (ENTRY, EMAIL, SUB, DRAFT_NAME, SESSION, QUERY, HEADER):
         assert secret not in text, secret
     assert "user" not in event
-    assert "/e/[id]" in text
+    assert "[id]" in text
 
 
 # --- what the page tells the browser ------------------------------------------------------------------------------
@@ -351,3 +352,59 @@ def test_spa_pages_carry_the_script_and_status_pages_do_not(tmp_path: Path) -> N
 
     plain = client(create_app(make_settings(HOMEBREW_SPA_DIST=str(tmp_path)), deps=fake_deps()))
     assert "homebrew-errors" not in plain.get("/").text
+
+
+# --- free text of exceptions ---------------------------------------------------------------------------------------
+
+SECRET_SUB = "".join(["secret", "-sub"])
+
+
+def test_a_foreign_exception_is_reduced_to_its_type_name() -> None:
+    event = {
+        "exception": {
+            "values": [
+                {
+                    "type": "UniqueViolation",
+                    "module": "psycopg.errors",
+                    "value": f"duplicate key\nDETAIL:  Key (sub)=({SECRET_SUB}) already exists.",
+                }
+            ]
+        }
+    }
+    scrubbed = scrub_event(event, {})
+    assert scrubbed is not None
+    assert scrubbed["exception"]["values"][0]["value"] == "UniqueViolation"
+    assert SECRET_SUB not in json.dumps(scrubbed)
+
+
+def test_a_homebrew_exception_keeps_its_text_templated_and_cut() -> None:
+    event = {
+        "exception": {
+            "values": [{"type": "Oops", "module": "homebrew.web.x", "value": f"bad /e/{ENTRY} " + "z" * 500}]
+        },
+        "message": "m" * 300,
+        "logentry": {"message": "l" * 300, "params": [SECRET_SUB]},
+    }
+    scrubbed = scrub_event(event, {})
+    assert scrubbed is not None
+    value = scrubbed["exception"]["values"][0]["value"]
+    assert value.startswith("bad /e/[id] z") and len(value) == 200
+    assert len(scrubbed["message"]) == 200
+    assert len(scrubbed["logentry"]["message"]) == 200
+    assert "params" not in scrubbed["logentry"]
+
+
+def test_a_psycopg_error_reaches_the_transport_without_its_detail(transport: CollectingTransport) -> None:
+    from psycopg.errors import UniqueViolation
+
+    app = app_with_dsn(transport)
+
+    @app.get("/api/v1/test/dup")
+    def dup() -> None:
+        raise UniqueViolation(f"duplicate key\nDETAIL:  Key (sub)=({SECRET_SUB}) already exists.")
+
+    assert client(app).get("/api/v1/test/dup").status_code == 500
+    sentry_sdk.flush()
+    (event,) = transport.events
+    assert SECRET_SUB not in json.dumps(event, ensure_ascii=False)
+    assert event["exception"]["values"][0]["value"] == "UniqueViolation"

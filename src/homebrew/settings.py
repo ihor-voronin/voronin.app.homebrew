@@ -24,7 +24,7 @@ class Settings:
     #: Umami (self-hosted analytics); the script loads only when the site id is set.
     umami_website_id: str | None = None
     umami_script_url: str = "https://stats.voronin.app/script.js"
-    #: GlitchTip (Sentry-compatible, stats.voronin.app): the API's and the browser's DSNs; off without them.
+    #: Sentry (EU): the API's and the browser's DSNs; off without them.
     sentry_dsn: str | None = field(default=None, repr=False)
     sentry_web_dsn: str | None = field(default=None, repr=False)
     #: The git sha of the build (`HOMEBREW_RELEASE`), which groups errors by release.

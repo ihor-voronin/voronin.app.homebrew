@@ -1,4 +1,4 @@
-"""Error reporting to GlitchTip (stats.voronin.app, Sentry-compatible), with privacy scrubbing.
+"""Error reporting to Sentry (EU), with privacy scrubbing.
 
 Server side: `init_error_reporting` starts the Sentry SDK only when `HOMEBREW_SENTRY_DSN` is set (the SDK is not even
 imported otherwise: it costs memory in a 192 MB container). `report_unhandled` is what the 500 handler calls
@@ -12,7 +12,7 @@ What leaves the process, whatever an integration attaches (`scrub_event`, the SD
  - no stack-frame variables (they would hold drafts, names, subs);
  - every entry id (`hb-` and ten letters of `[a-z2-7]`) in any string is `[id]`, so `/e/hb-abcdefghij/edit` is
    `/e/[id]/edit`. A `link` entry's id is a capability (anyone with it can read the card), so it stays home too.
-Names of entries, display names, emails and `sub` are never attached by this code; GlitchTip filters emails and
+Names of entries, display names, emails and `sub` are never attached by this code; Sentry filters emails and
 the usual keys on its side as well (stats guide `docs/errors.md`).
 
 The browser's half is a JSON data block (`<script type="application/json" id="homebrew-errors">`, not executable, so a
@@ -28,6 +28,8 @@ from urllib.parse import urlsplit, urlunsplit
 from homebrew.settings import Settings
 
 ENVIRONMENT = "production"
+#: Longest free text (an exception message) that is sent.
+MAX_TEXT = 200
 DATA_ID = "homebrew-errors"
 
 #: An entry id, wherever it appears.
@@ -82,6 +84,26 @@ def _crumb(crumb: dict[str, Any]) -> dict[str, Any]:
     return crumb
 
 
+def _scrub_texts(event: Event) -> None:
+    """Free text can carry data (a psycopg message has `DETAIL: Key (sub)=(...)`, a validation message echoes input).
+    An exception that is not homebrew's own is reduced to its type name; homebrew's own keep their text, cut."""
+    for item in (event.get("exception") or {}).get("values") or []:
+        module = str(item.get("module") or "")
+        if module == "homebrew" or module.startswith("homebrew."):
+            if isinstance(item.get("value"), str):
+                item["value"] = _template(item["value"])[:MAX_TEXT]
+        else:
+            item["value"] = item.get("type") or "Exception"
+    if isinstance(event.get("message"), str):
+        event["message"] = _template(event["message"])[:MAX_TEXT]
+    logentry = event.get("logentry")
+    if isinstance(logentry, dict):
+        logentry.pop("params", None)
+        for key in ("message", "formatted"):
+            if isinstance(logentry.get(key), str):
+                logentry[key] = _template(logentry[key])[:MAX_TEXT]
+
+
 def _scrub_request(request: Any) -> None:
     if not isinstance(request, dict):
         return
@@ -120,6 +142,7 @@ def scrub_event(event: Event, hint: Hint, expected: tuple[type[BaseException], .
         for item in (event.get(section) or {}).get("values") or []:
             for frame in (item.get("stacktrace") or {}).get("frames") or []:
                 frame.pop("vars", None)
+    _scrub_texts(event)
     result = _walk(event)
     assert isinstance(result, dict)
     return result

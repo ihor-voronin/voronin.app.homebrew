@@ -42,7 +42,7 @@ from homebrew.web.errors import init_error_reporting
 from homebrew.web.problem import install_problem_handlers
 from homebrew.web.spa import install_spa
 
-#: Failures that are expected, answered as 4xx problems and never reported to GlitchTip: the one list that decides it
+#: Failures that are expected, answered as 4xx problems and never reported to Sentry: the one list that decides it
 #: (every context's own error family, the shared `AppError`, and sign-in / dnd-sheet token failures).
 EXPECTED_ERRORS: tuple[type[BaseException], ...] = (
     AppError,
@@ -102,7 +102,7 @@ def build_deps(settings: Settings) -> Deps:
 
 
 def create_app(settings: Settings, *, deps: Deps | None = None, error_transport: Any | None = None) -> FastAPI:
-    """`error_transport` replaces the SDK's HTTP transport (tests only; GlitchTip is off without a DSN anyway)."""
+    """`error_transport` replaces the SDK's HTTP transport (tests only; Sentry is off without a DSN anyway)."""
     init_error_reporting(settings, EXPECTED_ERRORS, transport=error_transport)
     deps = deps if deps is not None else build_deps(settings)
 

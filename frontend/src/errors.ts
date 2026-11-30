@@ -1,4 +1,4 @@
-// Error reporting to the shared GlitchTip (stats.voronin.app, Sentry-compatible; stats guide docs/errors.md).
+// Error reporting to Sentry (EU; the DSNs come from stats).
 // The browser SDK only: no Replay (a recording shows the text on the page), no tracing.
 //
 // The SDK starts only when the server put a JSON block `<script type="application/json" id="homebrew-errors">` in the page (it does when
@@ -32,6 +32,8 @@ const ID = "[id]";
 /** Breadcrumbs that can hold what a person typed. */
 const DROPPED_CRUMBS = new Set(["console", "ui.input"]);
 const KEPT_CRUMB_DATA = ["url", "method", "status_code", "reason", "from", "to"];
+/** Longest exception message that is sent. */
+const MAX_TEXT = 200;
 const URL_KEYS = new Set(["url", "from", "to"]);
 const KEPT_CONTEXTS = new Set(["browser", "os", "device", "trace"]);
 
@@ -104,7 +106,11 @@ export function scrubEvent(event: SentryEvent): SentryEvent {
   if (scrubbed.breadcrumbs) {
     scrubbed.breadcrumbs = scrubbed.breadcrumbs.filter((crumb) => !DROPPED_CRUMBS.has(crumb.category ?? "")).map(scrubCrumb);
   }
-  return walk(scrubbed);
+  const result = walk(scrubbed);
+  for (const value of result.exception?.values ?? []) {
+    if (typeof value.value === "string") value.value = value.value.slice(0, MAX_TEXT);
+  }
+  return result;
 }
 
 /** Starts reporting when the server injected a DSN; returns whether it did. Call once, before the app renders. */
@@ -115,7 +121,7 @@ export function initErrors(): boolean {
     dsn: config.dsn,
     release: config.release ?? undefined,
     environment: config.environment,
-    // @sentry/react 11 replaced `sendDefaultPii` with `dataCollection`: nothing about the person or the request.
+    // @sentry/react 11's types have no `sendDefaultPii` (replaced by `dataCollection`): all of it is off instead.
     dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false, stackFrameVariables: false },
     tracesSampleRate: 0,
     // No Replay and no tracing integration: the browser SDK's defaults hold neither.
