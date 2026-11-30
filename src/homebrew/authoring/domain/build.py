@@ -1,0 +1,131 @@
+"""Builders: a draft becomes the two records dnd-sheet reads, the compendium entry and (for class, species,
+background) the mechanics record. The shape is dnd-sheet's `contract/`; `FormatContract` checks the result."""
+
+import copy
+import functools
+import json
+import re
+from importlib import resources
+
+from homebrew.authoring.domain.draft import Draft, Feature
+
+CATEGORIES = ("class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item")
+MECHANICS_CATEGORIES = ("class", "species", "background")
+FEATURE_CATEGORIES = ("class", "subclass", "species")
+CASTER_PROGRESSIONS = ("none", "full", "1/2", "1/3", "pact")
+
+SOURCE_ID = "homebrew"
+SITE = "https://homebrew.voronin.app"
+_ENTRY_ID = re.compile(r"hb-[a-z2-7]{10}")
+
+
+def build_compendium(entry_id: str, category: str, draft: Draft) -> dict:
+    """The compendium record (`compendium-entry/1`): keys in dnd-sheet's `entry_keys` order."""
+    _check(entry_id, category)
+    features = _features(category, draft)
+    text = _text(draft.text_uk, features)
+    return {
+        "id": f"{SOURCE_ID}/{category}/{entry_id}",
+        "schema": "compendium-entry/1",
+        "source_id": SOURCE_ID,
+        "category": category,
+        "name_en": _name_en(draft),
+        "name_uk": draft.name_uk,
+        "edition": "2014",
+        "license": "homebrew",
+        "url": f"{SITE}/e/{entry_id}",
+        "page": None,
+        "text_en": text,
+        "text_uk": text,
+        "data": _data(draft.data, features),
+        "status": "verified",
+        "fetched_at": None,
+        "notes": [],
+    }
+
+
+def build_mechanics(entry_id: str, category: str, draft: Draft) -> dict | None:
+    """The mechanics record for class, species and background; None for the other categories.
+
+    The author's fields are copied as they are (the contract checks them); the constants are ours, and for a
+    class the slot tables and the feature list are derived from the draft.
+    """
+    _check(entry_id, category)
+    if category not in MECHANICS_CATEGORIES:
+        return None
+    record: dict = {
+        "name_en": _name_en(draft),
+        "source_id": SOURCE_ID,
+        "edition": "classic",
+        "srd": False,
+        "basic_rules": False,
+    }
+    for key, value in (draft.mechanics or {}).items():
+        record.setdefault(key, copy.deepcopy(value))
+    if category == "class":
+        record.update(_class_fields(record.get("caster_progression"), _features(category, draft)))
+    return record
+
+
+def slot_tables() -> dict:
+    """The SRD slot tables (`slot_tables.json`): `spell_slots` by `full`/`1/2`/`1/3`, `pact_slots` by `pact`."""
+    return copy.deepcopy(_slot_tables())
+
+
+@functools.cache
+def _slot_tables() -> dict:
+    text = resources.files(__package__).joinpath("slot_tables.json").read_text(encoding="utf-8")
+    return {kind: tables for kind, tables in json.loads(text).items() if not kind.startswith("$")}
+
+
+def _class_fields(progression: object, features: tuple[Feature, ...]) -> dict:
+    progression = "none" if progression is None else progression
+    if progression not in CASTER_PROGRESSIONS:
+        allowed = ", ".join(CASTER_PROGRESSIONS)
+        raise ValueError(f"caster_progression: невідомий тип заклинателя {progression!r}; можна: {allowed}")
+    tables = slot_tables()
+    # Like dnd-sheet's own fighter, rogue and warlock: a class without a table has `[]`, not rows of zeros.
+    return {
+        "caster_progression": None if progression == "none" else progression,
+        "spell_slots": tables["spell_slots"].get(progression, []),
+        "pact_slots": tables["pact_slots"].get(progression, []),
+        "features": [{"name": feature.name, "level": feature.level} for feature in features],
+    }
+
+
+def _check(entry_id: str, category: str) -> None:
+    if category not in CATEGORIES:
+        raise ValueError(f"Категорія {category!r} не підтримується: лише {', '.join(CATEGORIES)}")
+    if not isinstance(entry_id, str) or not _ENTRY_ID.fullmatch(entry_id):
+        raise ValueError(f"Неправильний id запису {entry_id!r}: очікується hb- і 10 символів [a-z2-7]")
+
+
+def _features(category: str, draft: Draft) -> tuple[Feature, ...]:
+    if draft.features and category not in FEATURE_CATEGORIES:
+        raise ValueError(f"Категорія {category} не має вмінь за рівнями")
+    return tuple(sorted(draft.features, key=lambda feature: feature.level))
+
+
+def _name_en(draft: Draft) -> str:
+    return (draft.name_en or "").strip() or draft.name_uk
+
+
+def _text(author_text: str, features: tuple[Feature, ...]) -> str:
+    parts = [author_text.strip()] if author_text.strip() else []
+    for feature in features:
+        heading = f"### {feature.name} ({feature.level}-й рівень)"
+        parts.append(f"{heading}\n\n{feature.text_uk.strip()}" if feature.text_uk.strip() else heading)
+    return "\n\n".join(parts)
+
+
+def _data(data: dict, features: tuple[Feature, ...]) -> dict:
+    result = copy.deepcopy(data)
+    uses = [
+        {"name": feature.name, "level": feature.level, "uses": feature.uses.to_json()}
+        for feature in features
+        if feature.uses is not None
+    ]
+    homebrew = result.get("homebrew")
+    if uses and (homebrew is None or isinstance(homebrew, dict)):
+        result["homebrew"] = {**(homebrew or {}), "features": uses}
+    return result

@@ -1,0 +1,126 @@
+"""What the author edits: the draft of one homebrew entry, as value objects."""
+
+import copy
+from dataclasses import dataclass, field
+from typing import Any, Literal
+
+MAX_LEVEL = 20
+RESTS = ("short", "long")
+
+
+@dataclass(frozen=True)
+class Uses:
+    """How often a feature can be used: `count` times per short or long rest."""
+
+    count: int
+    per: Literal["short", "long"]
+
+    def __post_init__(self) -> None:
+        if not _is_int(self.count) or self.count < 1:
+            raise ValueError(f"uses.count: кількість використань має бути від 1, а не {self.count!r}")
+        if self.per not in RESTS:
+            raise ValueError(f"uses.per: відпочинок має бути short або long, а не {self.per!r}")
+
+    @classmethod
+    def from_json(cls, obj: Any) -> "Uses":
+        if not isinstance(obj, dict):
+            raise ValueError("uses: має бути обʼєктом {count, per}")
+        return cls(count=obj.get("count"), per=obj.get("per"))
+
+    def to_json(self) -> dict:
+        return {"count": self.count, "per": self.per}
+
+
+@dataclass(frozen=True)
+class Feature:
+    """A class, subclass or species feature that appears at a level."""
+
+    name: str
+    level: int
+    text_uk: str
+    uses: Uses | None = None
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.name, str) or not self.name.strip():
+            raise ValueError("features.name: вміння без назви")
+        if not _is_int(self.level) or not 1 <= self.level <= MAX_LEVEL:
+            raise ValueError(f"features.level: рівень уміння має бути від 1 до {MAX_LEVEL}")
+        if not isinstance(self.text_uk, str):
+            raise ValueError("features.text_uk: текст уміння має бути рядком")
+
+    @classmethod
+    def from_json(cls, obj: Any) -> "Feature":
+        if not isinstance(obj, dict):
+            raise ValueError("features: кожне вміння має бути обʼєктом")
+        uses = obj.get("uses")
+        return cls(
+            name=obj.get("name"),
+            level=obj.get("level"),
+            text_uk=obj.get("text_uk", ""),
+            uses=None if uses is None else Uses.from_json(uses),
+        )
+
+    def to_json(self) -> dict:
+        return {
+            "name": self.name,
+            "level": self.level,
+            "text_uk": self.text_uk,
+            "uses": None if self.uses is None else self.uses.to_json(),
+        }
+
+
+@dataclass(frozen=True)
+class Draft:
+    """The author's draft. `data` holds the category's compendium `data`, `mechanics` the mechanics fields
+    the author fills (class, species, background), `features` the leveled features (class, subclass, species)."""
+
+    name_uk: str
+    name_en: str | None
+    text_uk: str
+    data: dict = field(hash=False)
+    mechanics: dict | None = field(hash=False)
+    features: tuple[Feature, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.name_uk, str):
+            raise ValueError("name_uk: назва має бути рядком")
+        if self.name_en is not None and not isinstance(self.name_en, str):
+            raise ValueError("name_en: англійська назва має бути рядком або null")
+        if not isinstance(self.text_uk, str):
+            raise ValueError("text_uk: текст має бути рядком")
+        if not isinstance(self.data, dict):
+            raise ValueError("data: має бути обʼєктом")
+        if self.mechanics is not None and not isinstance(self.mechanics, dict):
+            raise ValueError("mechanics: має бути обʼєктом або null")
+
+    @classmethod
+    def from_json(cls, obj: Any) -> "Draft":
+        if not isinstance(obj, dict):
+            raise ValueError("Чернетка має бути обʼєктом")
+        if "name_uk" not in obj:
+            raise ValueError("name_uk: чернетка без назви")
+        features = obj.get("features") or []
+        if not isinstance(features, list):
+            raise ValueError("features: має бути списком")
+        return cls(
+            name_uk=obj["name_uk"],
+            name_en=obj.get("name_en"),
+            text_uk=obj.get("text_uk", ""),
+            data=copy.deepcopy(obj.get("data", {})),
+            mechanics=copy.deepcopy(obj.get("mechanics")),
+            features=tuple(Feature.from_json(feature) for feature in features),
+        )
+
+    def to_json(self) -> dict:
+        return {
+            "name_uk": self.name_uk,
+            "name_en": self.name_en,
+            "text_uk": self.text_uk,
+            "data": copy.deepcopy(self.data),
+            "mechanics": copy.deepcopy(self.mechanics),
+            "features": [feature.to_json() for feature in self.features],
+        }
+
+
+def _is_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
