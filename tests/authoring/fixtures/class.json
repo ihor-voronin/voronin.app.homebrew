@@ -1,0 +1,44 @@
+{
+  "name_uk": "Вартовий бурі",
+  "name_en": "Storm Warden",
+  "text_uk": "Вартові бурі слухають грім так, як інші слухають музику. Вони мандрують узбережжями, носять легкі обладунки й кличуть блискавку коротким словом.",
+  "data": {},
+  "mechanics": {
+    "hit_die": 10,
+    "saving_throws": ["con", "wis"],
+    "skill_choices": [{"count": 2, "from": ["athletics", "nature", "perception", "survival"]}],
+    "skill_any": 0,
+    "armor_training": ["light", "medium", "shield"],
+    "weapon_training": ["simple", "martial"],
+    "tool_training": [],
+    "spellcasting_ability": "wis",
+    "caster_progression": "1/2",
+    "prepares_spells": true,
+    "cantrips_known": [],
+    "spells_known": [],
+    "subclass_title": "Клятва бурі",
+    "subclass_level": 3,
+    "multiclass_requirements": [{"con": 13, "wis": 13}],
+    "multiclass_gained": {"armor": ["light", "medium", "shield"], "weapons": ["simple", "martial"], "tools": []},
+    "optional_features": {},
+    "starting_equipment": [
+      {"a": [{"item": "chain mail", "quantity": 1}], "b": [{"item": "leather armor", "quantity": 1}]},
+      {"_": [{"item": "explorer's pack", "quantity": 1}]}
+    ],
+    "subclass_spells": {}
+  },
+  "features": [
+    {
+      "name": "Подих грози",
+      "level": 1,
+      "text_uk": "Бонусною дією ви оточуєте себе вітром: до кінця ходу атаки по вас мають перешкоду.",
+      "uses": {"count": 2, "per": "short"}
+    },
+    {
+      "name": "Удар блискавки",
+      "level": 2,
+      "text_uk": "Коли ви влучаєте атакою зброєю ближнього бою, можете витратити комірку заклять і завдати додатково 2к8 шкоди блискавкою.",
+      "uses": null
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name_uk": "Нічний перевізник",
+  "name_en": "Night Ferryman",
+  "text_uk": "Ви возили людей через річку, коли міст уже був зачинений, і не питали, навіщо їм на той бік.",
+  "data": {"feature": "Тиха переправа"},
+  "mechanics": {
+    "skill_proficiencies": ["stealth", "insight"],
+    "skill_any": 0,
+    "tool_proficiencies": ["vehicles (water)"],
+    "tools_any": 0,
+    "languages": [],
+    "languages_any_standard": 1,
+    "feature": "Тиха переправа",
+    "starting_equipment": [
+      {"_": [{"item": "lantern, hooded", "quantity": 1}, {"item": "common clothes", "quantity": 1}, {"item": "pouch", "quantity": 1}]}
+    ]
+  },
+  "features": []
+}

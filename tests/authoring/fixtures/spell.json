@@ -1,0 +1,19 @@
+{
+  "name_uk": "Іскристий ланцюг",
+  "name_en": "Sparking Chain",
+  "text_uk": "2-й рівень, втілення\n\nЛанцюг іскор перескакує між трьома істотами, яких ви бачите в межах дії. Кожна робить рятівний кидок Спритності й отримує 2к8 шкоди блискавкою при провалі або половину при успіху.",
+  "data": {
+    "level": 2,
+    "school": "evocation",
+    "ritual": false,
+    "concentration": false,
+    "casting_time": "1 дія",
+    "range": "18 метрів",
+    "components": "V, S, M (мідний дріт)",
+    "duration": "Миттєва",
+    "classes": ["sorcerer", "wizard"],
+    "at_higher_levels": "За кожен рівень комірки понад 2-й ланцюг перескакує на одну істоту більше."
+  },
+  "mechanics": null,
+  "features": []
+}

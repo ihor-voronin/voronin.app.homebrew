@@ -1,0 +1,44 @@
+{
+  "name_uk": "Інеєрод",
+  "name_en": "Frostborn",
+  "text_uk": "Інеєроди народжуються у високих перевалах, де сніг не тане навіть улітку. Їхня шкіра холодна на дотик, а подих парує й у теплі.",
+  "data": {
+    "ability_increases": {
+      "strength": null,
+      "dexterity": null,
+      "constitution": 2,
+      "intelligence": null,
+      "wisdom": 1,
+      "charisma": null
+    },
+    "size": "medium",
+    "speed": 30,
+    "subrace_of": null
+  },
+  "mechanics": {
+    "subrace_of": null,
+    "size": ["medium"],
+    "speed": 30,
+    "ability_fixed": {"con": 2, "wis": 1},
+    "ability_choice": null,
+    "skill_proficiencies": ["survival"],
+    "skill_any": 0,
+    "weapon_proficiencies": [],
+    "tool_proficiencies": [],
+    "languages": ["common"],
+    "languages_any_standard": 1,
+    "darkvision": 60,
+    "resistances": ["cold"],
+    "shared_cantrips": [],
+    "cantrip_choice": null,
+    "granted_spells": []
+  },
+  "features": [
+    {
+      "name": "Крижаний подих",
+      "level": 1,
+      "text_uk": "Дією ви видихаєте конус холоду на 4,5 метра: 2к6 шкоди холодом, рятівний кидок Статури наполовину.",
+      "uses": {"count": 1, "per": "short"}
+    }
+  ]
+}
