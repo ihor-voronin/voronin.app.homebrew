@@ -65,14 +65,16 @@ class CardService:
         )
 
     def _credit(self, entry: HomebrewEntry) -> str | None:
-        """«Джерело: <книга>, <видавець> · <ліцензія>» of an open material, «На основі: …» of a fork of one."""
+        """«<ліцензія> · Джерело: <книга>, <видавець>» of an open material, «<ліцензія> · На основі: …» of a fork of
+        one. The license first: a credit too long for the card's line is cut at its end, so the book's name loses
+        letters, never the license."""
         label, source = "Джерело", self._authoring.source_of(entry.id)
         if source is None:
             label, source = "На основі", self._authoring.based_on(entry.id)
         if source is None:
             return None
         book = ", ".join(part for part in (source.document_title, source.publisher) if part.strip())
-        return f"{label}: {book} · {source.license}"
+        return f"{source.license} · {label}: {book}"
 
     def _author(self, entry: HomebrewEntry) -> str | None:
         if not entry.show_author:

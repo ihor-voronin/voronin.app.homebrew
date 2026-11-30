@@ -13,6 +13,7 @@ from tools.open5e.check import (
     TRANSLATION,
     Problem,
     check_batch,
+    english_path,
     load_rules,
     main,
     name_rows,
@@ -794,3 +795,55 @@ def test_the_brief_examples_pass_the_check():
         translated = copy.deepcopy(record)
         translated["draft"].update(ukrainian)
         assert problems(batch(record), batch(translated)) == [], key
+
+
+# --- the gate on committed translations -----------------------------------------------------------------------------
+
+CONTENT = REPO / "content" / "open5e"
+
+
+def committed_translations() -> list[Path]:
+    """Every committed `*.uk.json` the import would take (not under a `_` directory such as `_excluded`)."""
+    return sorted(path for path in CONTENT.glob("*/*.uk.json") if not path.parent.name.startswith("_"))
+
+
+def read_waivers() -> list[dict[str, str]]:
+    return list(yaml.safe_load(read(CONTENT / "check-waivers.yml"))["waivers"] or [])
+
+
+def test_the_waivers_file_is_well_formed():
+    for waiver in read_waivers():
+        assert set(waiver) == {"source_key", "problem", "reason"}, waiver
+        assert all(isinstance(value, str) and value.strip() for value in waiver.values()), waiver
+
+
+def test_every_committed_translation_passes_the_check():
+    """The gate: the import does not run the checker (it is not in the image), so what is merged must be clean, with
+    every exception reviewed in content/open5e/check-waivers.yml. Vacuous until the first translated batch."""
+    waivers = {(waiver["source_key"], waiver["problem"]) for waiver in read_waivers()}
+    used: set[tuple[str, str]] = set()
+    failures: list[str] = []
+    for path in committed_translations():
+        english = english_path(path)
+        if english is None or not english.is_file():
+            failures.append(f"{path.relative_to(REPO)}: no English batch beside it")
+            continue
+        uk = json.loads(read(path))
+        for problem in check_batch(json.loads(read(english)), uk, RULES):
+            if (problem.key, problem.reason) in waivers:
+                used.add((problem.key, problem.reason))
+            else:
+                failures.append(f"{path.relative_to(REPO)}: {problem.line()}")
+        for record in uk.get("records", []):
+            source = record.get("source") or {}
+            key = source.get("document_key")
+            heading = HEADINGS.get(source.get("license"))
+            if key not in INCLUDED or heading is None or heading not in read(LICENSES / f"{key}.md"):
+                failures.append(f"{path.relative_to(REPO)}: {record.get('source_key')}: no license text for {key}")
+    assert failures == []
+    assert sorted(waivers - used) == [], "waivers no batch needs any more"
+
+
+def test_the_gate_takes_translations_only():
+    assert all(path.name.endswith(".uk.json") for path in committed_translations())
+    assert not [path for path in committed_translations() if "_excluded" in path.parts]

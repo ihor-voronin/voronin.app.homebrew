@@ -545,7 +545,7 @@ def test_imported_entry_card_names_open_materials_and_credits_the_source(w: Worl
 
     assert response.status_code == 200
     assert [(card.author, card.credit) for card in w.renderer.drawn] == [
-        (OPEN_MATERIALS_NAME, "Джерело: Deep Magic for 5th Edition, Kobold Press · OGL-1.0a")
+        (OPEN_MATERIALS_NAME, "OGL-1.0a · Джерело: Deep Magic for 5th Edition, Kobold Press")
     ]
 
 
@@ -563,7 +563,7 @@ def test_a_published_fork_credits_what_it_is_based_on(w: World) -> None:
     assert body["author"] == {"name": "Богдан", "picture": None}
     fork_cards = [card for card in w.renderer.drawn if card.entry_id == fork_id]
     assert {(card.author, card.credit) for card in fork_cards} == {
-        ("Богдан", "На основі: Deep Magic for 5th Edition, Kobold Press · OGL-1.0a")
+        ("Богдан", "OGL-1.0a · На основі: Deep Magic for 5th Edition, Kobold Press")
     }
 
 
@@ -574,7 +574,7 @@ def test_a_changed_source_redraws_the_cards_with_the_new_credit(w: World) -> Non
     w.authoring.import_entry(replace(SOURCE, document_title="Deep Magic"), "spell", spell())  # no new version
     w.anon.get(f"/api/v1/entries/{entry_id}/versions/1/card.png")
 
-    assert [card.credit for card in w.renderer.drawn][-1] == "Джерело: Deep Magic, Kobold Press · OGL-1.0a"
+    assert [card.credit for card in w.renderer.drawn][-1] == "OGL-1.0a · Джерело: Deep Magic, Kobold Press"
 
 
 def test_a_user_entry_card_has_no_credit(w: World) -> None:

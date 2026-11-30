@@ -44,6 +44,14 @@ COLUMNS = (
 #: any row it still has is deleted in the same statement. The entry's row is locked (FOR SHARE) for the statement, so
 #: a visibility change committing alongside waits or is seen, even from another process; the author, the author's
 #: choice to show their name and the kind come from it too, never from the caller's possibly older read.
+#: A row goes only while its entry is not public, published and live (checked in the same statement, as the upsert
+#: is): another process's reconcile, working from an older snapshot, never drops a row the app has just listed.
+DELETE = """
+DELETE FROM catalog_entries c WHERE c.entry_id = %s AND NOT EXISTS (
+    SELECT FROM entries e
+    WHERE e.id = c.entry_id AND e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL
+)
+"""
 UPSERT = """
 WITH live AS (
     SELECT e.latest_version, e.author_sub, e.show_author, e.category FROM entries e
@@ -97,7 +105,7 @@ class PostgresCatalogStore:
 
     def delete(self, entry_id: str) -> None:
         with self._connection() as conn:
-            conn.execute("DELETE FROM catalog_entries WHERE entry_id = %s", (entry_id,))
+            conn.execute(DELETE, (entry_id,))
 
     def ids(self) -> set[str]:
         with self._connection() as conn:

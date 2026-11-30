@@ -57,7 +57,8 @@ ENV PYTHONUNBUFFERED=1 \
     PATH=/opt/venv/bin:$PATH \
     MALLOC_ARENA_MAX=2 \
     HOMEBREW_SPA_DIST=/app/frontend/dist \
-    HOMEBREW_CONTRACT_DIR=/app/contract     HOMEBREW_LICENSES_DIR=/app/licenses
+    HOMEBREW_CONTRACT_DIR=/app/contract \
+    HOMEBREW_LICENSES_DIR=/app/licenses
 
 WORKDIR /app
 

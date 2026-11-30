@@ -152,9 +152,11 @@ def test_0004_on_a_live_0003_database(pg: Postgres, tmp_path: Path) -> None:
 # --- the store as the app role ---------------------------------------------------------------
 
 
-def test_app_role_writes_reads_and_deletes(store: PostgresCatalogStore) -> None:
+def test_app_role_writes_reads_and_deletes(store: PostgresCatalogStore, entries: PostgresEntryStore) -> None:
     assert store.ids() == {SPARK, PRISONER, CLOAK}
     assert not store.is_empty()
+    for entry_id in (SPARK, PRISONER, CLOAK):  # a row goes once its entry is no longer public
+        entries.set_sharing(entry_id, Visibility.LINK, True)
 
     store.delete(PRISONER)
     store.delete(PRISONER)  # idempotent
@@ -460,3 +462,25 @@ def test_an_imported_entry_is_listed_with_its_game_system_and_reconcile_backfill
     assert catalog.reconcile() == 2
     systems = {item.name_uk: item.game_system for item in catalog_store.search(CatalogQuery(), PAGE_SIZE).items}
     assert systems == {"Іскра A5E": "a5e", "Моя іскра": None}
+
+
+class Snapshot:
+    """A catalog source read before the app listed anything: what another process's reconcile works from."""
+
+    def all(self) -> list:
+        return []
+
+
+def test_a_reconcile_from_an_older_snapshot_keeps_the_rows_of_public_entries(
+    store: PostgresCatalogStore, entries: PostgresEntryStore
+) -> None:
+    """The import reconciles in its own process: an entry a user made public after its snapshot keeps its row,
+    because the delete itself checks the entry (as the upsert does). A row of an entry that is no longer public
+    still goes."""
+    entries.set_sharing(PRISONER, Visibility.LINK, True)
+
+    CatalogService(store, Snapshot()).reconcile()
+
+    assert store.ids() == {SPARK, CLOAK}
+    store.delete(SPARK)  # a direct delete is guarded too
+    assert store.ids() == {SPARK, CLOAK}

@@ -102,6 +102,9 @@ class InMemoryEntryStore:
     def entry_for_source(self, source_key: str) -> str | None:
         return next((i for i, (s, _) in self.sources.items() if s.source_key == source_key), None)
 
+    def source_keys_of(self, document_key: str) -> list[str]:
+        return sorted(s.source_key for s, _ in self.sources.values() if s.document_key == document_key)
+
     def source(self, entry_id: str) -> EntrySource | None:
         found = self.sources.get(entry_id)
         return None if found is None else found[0]

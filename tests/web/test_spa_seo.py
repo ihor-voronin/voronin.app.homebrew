@@ -125,12 +125,12 @@ def test_sitemap_lists_landing_catalog_and_public_cards_only(w: World) -> None:
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("application/xml")
     assert response.headers["cache-control"] == "public, max-age=3600"
-    assert locs(response) == [f"{PUBLIC}/", f"{PUBLIC}/catalog", f"{PUBLIC}/e/{public_id}"]
+    assert locs(response) == [f"{PUBLIC}/", f"{PUBLIC}/catalog", f"{PUBLIC}/licenses", f"{PUBLIC}/e/{public_id}"]
     assert "<lastmod>2026-11-30</lastmod>" in response.text
 
 
-def test_sitemap_without_cards_has_the_two_pages(w: World) -> None:
-    assert locs(w.anon.get("/sitemap.xml")) == [f"{PUBLIC}/", f"{PUBLIC}/catalog"]
+def test_sitemap_without_cards_has_the_static_pages(w: World) -> None:
+    assert locs(w.anon.get("/sitemap.xml")) == [f"{PUBLIC}/", f"{PUBLIC}/catalog", f"{PUBLIC}/licenses"]
 
 
 class FakeSource:
@@ -163,8 +163,8 @@ def test_over_fifty_thousand_urls_make_a_sitemap_index(tmp_path: Path) -> None:
     assert locs(index) == [f"{PUBLIC}/sitemap-{n}.xml" for n in (1, 2, 3)]
     first, last = client.get("/sitemap-1.xml"), client.get("/sitemap-3.xml")
     assert len(locs(first)) == 50_000
-    assert locs(first)[:2] == [f"{PUBLIC}/", f"{PUBLIC}/catalog"]
-    assert len(locs(last)) == 120_000 - 2 * 49_998
+    assert locs(first)[:3] == [f"{PUBLIC}/", f"{PUBLIC}/catalog", f"{PUBLIC}/licenses"]
+    assert len(locs(last)) == 120_000 - 2 * 49_997
     assert client.get("/sitemap-4.xml").status_code == 404
     assert client.get("/sitemap-0.xml").status_code == 404
     for name in ("99999999999999999999999", "1001", "abc", "-1", "%D9%A1"):  # never a huge offset or a 500
@@ -174,7 +174,7 @@ def test_over_fifty_thousand_urls_make_a_sitemap_index(tmp_path: Path) -> None:
 
 
 def test_exactly_one_full_file_is_not_an_index(tmp_path: Path) -> None:
-    client, _ = big(tmp_path, 49_998)
+    client, _ = big(tmp_path, 49_997)
 
     response = client.get("/sitemap.xml")
 

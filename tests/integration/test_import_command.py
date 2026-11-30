@@ -93,7 +93,7 @@ def test_apply_writes_entries_sources_catalog_rows_and_cards(
 def test_a_rejected_record_leaves_the_rest_applied(
     env: dict[str, str], pg: Postgres, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    batch = write(tmp_path / "a.json", [record("spell", name_uk=""), record("feat")])
+    batch = write(tmp_path / "a.uk.json", [record("spell", name_uk=""), record("feat")])
 
     assert main(["apply", str(batch)], env) == EXIT_REJECTED
 
@@ -104,7 +104,7 @@ def test_a_rejected_record_leaves_the_rest_applied(
 def test_dry_run_writes_nothing(
     env: dict[str, str], pg: Postgres, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    batch = write(tmp_path / "a.json", [record("spell"), record("feat")])
+    batch = write(tmp_path / "a.uk.json", [record("spell"), record("feat")])
 
     assert main(["apply", "--dry-run", str(batch)], env) == EXIT_OK
 
@@ -115,7 +115,7 @@ def test_dry_run_writes_nothing(
 def test_a_second_run_stops_while_the_lock_is_held(
     env: dict[str, str], pg: Postgres, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    batch = write(tmp_path / "a.json", [record("spell")])
+    batch = write(tmp_path / "a.uk.json", [record("spell")])
     with psycopg.connect(pg.app_url, autocommit=True) as other:  # another run, as the same role
         other.execute("SELECT pg_advisory_lock(%s)", (LOCK_KEY,))
 
@@ -132,7 +132,7 @@ def test_a_dropped_catalog_row_is_back_after_the_run(
 ) -> None:
     """The case the app's startup used to be the only repair for: a row is missing although its entry is public and
     unchanged. A re-run writes no entry (all `unchanged`) but reconciles the catalog."""
-    batch = write(tmp_path / "a.json", [record("spell"), record("feat")])
+    batch = write(tmp_path / "a.uk.json", [record("spell"), record("feat")])
     assert main(["apply", str(batch)], env) == EXIT_OK
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
         connection.execute("DELETE FROM catalog_entries WHERE entry_id = %s", (source_entry_id(KEYS["spell"]),))
@@ -151,6 +151,28 @@ def test_an_unreachable_database_is_an_abort(tmp_path: Path, capsys: pytest.Capt
         "HOMEBREW_LOGIN_KEY": "a1" * 32,
     }
 
-    assert main(["apply", str(write(tmp_path / "a.json", [record("spell")]))], env) == EXIT_ABORTED
+    assert main(["apply", str(write(tmp_path / "a.uk.json", [record("spell")]))], env) == EXIT_ABORTED
 
     assert "aborted: " in capsys.readouterr().err
+
+
+def test_withdraw_takes_a_document_off_the_site_and_it_stays_off(
+    env: dict[str, str], pg: Postgres, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    batch = write(tmp_path / "a.uk.json", [record("spell"), record("item"), record("feat")])
+    assert main(["apply", str(batch)], env) == EXIT_OK
+
+    assert main(["withdraw", "--document", "deepm"], env) == EXIT_OK
+
+    out = capsys.readouterr().out
+    assert "total: withdrawn 3, unchanged 0, unknown 0" in out
+    assert "catalog reconciled: 0 rows" in out
+    assert rows(pg, "SELECT count(*) FROM catalog_entries") == [(0,)]
+    assert rows(pg, "SELECT count(*) FROM entries WHERE archived_at IS NULL") == [(0,)]
+    assert rows(pg, "SELECT count(*) FROM entry_versions WHERE card_png IS NOT NULL") == [(0,)]
+    assert rows(pg, "SELECT count(*) FROM entry_sources") == [(3,)]  # forks keep their credit
+    assert main(["withdraw", KEYS["spell"]], env) == EXIT_OK  # idempotent
+    assert f"unchanged {KEYS['spell']}" in capsys.readouterr().out
+    assert main(["apply", str(batch)], env) == EXIT_REJECTED  # an apply does not bring them back
+    assert rows(pg, "SELECT count(*) FROM catalog_entries") == [(0,)]
+    assert main(["withdraw", "--document", "nothing"], env) == EXIT_REJECTED

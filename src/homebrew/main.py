@@ -102,8 +102,9 @@ class Deps:
     db_ping: Callable[[], None] | None = None
 
 
-def build_deps(settings: Settings) -> Deps:
-    """The real dependencies: PostgreSQL stores on one pool, id.voronin.app, the contract files."""
+def build_deps(settings: Settings, *, pool_size: int = 5) -> Deps:
+    """The real dependencies: PostgreSQL stores on one pool (`pool_size` connections at most), id.voronin.app, the
+    contract files."""
     from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir  # noqa: PLC0415
     from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore  # noqa: PLC0415
     from homebrew.cards.infrastructure.postgres_cards import PostgresCardStore  # noqa: PLC0415
@@ -118,7 +119,7 @@ def build_deps(settings: Settings) -> Deps:
     from homebrew.library.infrastructure.postgres_library import PostgresLibraryStore  # noqa: PLC0415
     from homebrew.publishing.infrastructure.dnd_jwt import DndJwtVerifier  # noqa: PLC0415
 
-    pool = make_pool(settings.database_url)
+    pool = make_pool(settings.database_url, max_size=pool_size)
     lemmas.load()  # the Ukrainian analyzer (~25 MB), once per process, before the first request needs it
     return Deps(
         users=PostgresUserStore(pool.connection),

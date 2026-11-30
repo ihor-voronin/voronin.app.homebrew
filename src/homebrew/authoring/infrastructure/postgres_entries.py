@@ -80,6 +80,13 @@ class PostgresEntryStore:
             row = conn.execute("SELECT entry_id FROM entry_sources WHERE source_key = %s", (source_key,)).fetchone()
         return row[0] if row else None
 
+    def source_keys_of(self, document_key: str) -> list[str]:
+        with self._connection() as conn:
+            rows = conn.execute(
+                "SELECT source_key FROM entry_sources WHERE document_key = %s ORDER BY source_key", (document_key,)
+            ).fetchall()
+        return [row[0] for row in rows]
+
     def source(self, entry_id: str) -> EntrySource | None:
         with self._connection() as conn:
             row = conn.execute(

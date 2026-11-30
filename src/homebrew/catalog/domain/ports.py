@@ -15,7 +15,9 @@ class CatalogStore(Protocol):
         ...
 
     def delete(self, entry_id: str) -> None:
-        """Idempotent: no row is fine."""
+        """Idempotent: no row is fine. The Postgres store is guarded like `upsert`: it keeps the row of an entry that
+        is public, published and not archived, so a reconcile in another process (the import command), working from
+        a snapshot taken before a user listed an entry, cannot drop it."""
         ...
 
     def ids(self) -> set[str]:

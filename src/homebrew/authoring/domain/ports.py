@@ -31,6 +31,10 @@ class EntryStore(Protocol):
         """The id of the entry imported from `source_key`, or `None`."""
         ...
 
+    def source_keys_of(self, document_key: str) -> list[str]:
+        """The `source_key`s imported from the document, sorted."""
+        ...
+
     def source(self, entry_id: str) -> EntrySource | None:
         """The provenance of an imported entry; `None` for a user's entry or an unknown id."""
         ...

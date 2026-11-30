@@ -104,7 +104,7 @@ def test_long_title_wraps_and_is_cut() -> None:
 def test_credit_line_sits_over_the_footer_and_shortens_the_text() -> None:
     renderer = PillowCardRenderer()
     long_text = "Слово " * 2000
-    credit = "Джерело: Deep Magic for 5th Edition, Kobold Press · OGL-1.0a"
+    credit = "OGL-1.0a · Джерело: Deep Magic for 5th Edition, Kobold Press"
 
     plain = renderer.layout(card(text=long_text))
     credited = renderer.layout(card(text=long_text, credit=credit))
@@ -121,6 +121,17 @@ def test_a_long_credit_is_cut_to_one_line() -> None:
     layout = PillowCardRenderer().layout(card(credit="На основі: " + "Дуже довга назва книги " * 20 + " · ORC"))
 
     assert layout.credit.endswith("…")
+    assert load_font("sans", False, 22).getlength(layout.credit) <= WIDTH - 160
+
+
+@pytest.mark.parametrize("label", ["Джерело", "На основі"])
+def test_the_longest_included_books_credit_keeps_its_license(label: str) -> None:
+    """Tal’Dorei's credit is wider than the card's line: the book's name is cut, the license (first) stays."""
+    credit = f"OGL-1.0a · {label}: Critical Role: Tal’Dorei Campaign Setting, Green Ronin Publishing"
+
+    layout = PillowCardRenderer().layout(card(credit=credit))
+
+    assert layout.credit.startswith(f"OGL-1.0a · {label}: Critical Role")
     assert load_font("sans", False, 22).getlength(layout.credit) <= WIDTH - 160
 
 

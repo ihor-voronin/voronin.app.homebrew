@@ -4,6 +4,7 @@ import html
 import re
 from pathlib import Path
 
+import pytest
 from authoring.fakes import FixedClock, at
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
@@ -58,8 +59,19 @@ def test_a_directory_of_files_is_read_by_stem_with_the_heading_as_the_title(tmp_
     assert body["ogl"] == {"key": "OGL-1.0a", "title": "The OGL", "markdown": "# The OGL\n\nfull text\n"}
 
 
-def test_a_missing_directory_is_an_empty_answer_not_an_error(tmp_path: Path) -> None:
-    body = client(HOMEBREW_LICENSES_DIR=str(tmp_path / "nope")).get("/api/v1/licenses").json()
+def test_a_set_directory_that_is_missing_or_has_no_ogl_refuses_to_start(tmp_path: Path) -> None:
+    """Production sets HOMEBREW_LICENSES_DIR: an image without the texts must not serve OGL cards."""
+    with pytest.raises(RuntimeError, match=r"OGL-1.0a.md"):
+        client(HOMEBREW_LICENSES_DIR=str(tmp_path / "nope"))
+    (tmp_path / "deepm.md").write_text("# Deep Magic\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match=r"OGL-1.0a.md"):
+        client(HOMEBREW_LICENSES_DIR=str(tmp_path))
+
+
+def test_a_source_checkout_without_the_files_is_an_empty_answer(monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.setattr("homebrew.web.licenses.repo_licenses_dir", lambda: tmp_path / "nope")
+
+    body = client().get("/api/v1/licenses").json()
 
     assert body == {"documents": [], "ogl": None}
 

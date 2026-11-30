@@ -48,11 +48,11 @@ IMMUTABLE = "public, max-age=31536000, immutable"
 BRAND_CACHE = "public, max-age=86400"
 SITE_CACHE = {"Cache-Control": "public, max-age=3600"}
 SUMMARY_LENGTH = 155
-#: The sitemap protocol's cap per file. The first file also carries the landing and `/catalog`.
+#: The sitemap protocol's cap per file. The first file also carries the landing, `/catalog` and `/licenses`.
 SITEMAP_MAX_URLS = 50_000
 #: More files than this is not a sitemap anyone has (50 million URLs); numbers above it are a 404 without a query.
 SITEMAP_MAX_FILES = 1000
-SITEMAP_STATIC_PAGES = ("/", "/catalog")
+SITEMAP_STATIC_PAGES = ("/", "/catalog", "/licenses")
 SITEMAP_CARDS_PER_FILE = SITEMAP_MAX_URLS - len(SITEMAP_STATIC_PAGES)
 NOINDEX_FOLLOW = "noindex, follow"
 NOINDEX_NOFOLLOW = "noindex, nofollow"
@@ -422,7 +422,7 @@ def _install_sitemap(app: FastAPI, public: str, sitemap_urls: SitemapUrls) -> No
 
     def urlset(number: int) -> str:
         """File `number` (from 1): the pages the catalog lists, newest first; the first file starts with the
-        landing and `/catalog` (no `lastmod` for them: no true date)."""
+        landing, `/catalog` and `/licenses` (no `lastmod` for them: no true date)."""
         urls = (
             [f"  <url><loc>{escape(public)}{path}</loc></url>" for path in SITEMAP_STATIC_PAGES] if number == 1 else []
         )

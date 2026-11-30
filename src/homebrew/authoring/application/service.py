@@ -218,6 +218,31 @@ class AuthoringService:
             return self._import_new(request)
         return self._import_existing(entry_id, request)
 
+    def withdraw_imported(self, source_key: str, *, now: datetime | None = None, dry_run: bool = False) -> str:
+        """Takes an open material off the site (a takedown request): archives it, as a user's delete does, and
+        announces it (`EntryArchived`), so its catalog row and stored cards go and its page answers 410. Its
+        provenance stays, so the forks users made keep their credit (`based_on`), and a later import of the same
+        record is refused (`ArchivedEntry`): a withdrawal sticks. The import command only (no HTTP route).
+
+        Returns `withdrawn`, `unchanged` (already withdrawn) or `unknown` (never imported); `dry_run` writes
+        nothing."""
+        entry_id = self._store.entry_for_source(source_key)
+        entry = None if entry_id is None else self._store.get(entry_id)
+        if entry is None:
+            return "unknown"
+        if not is_system(entry.author_sub):
+            raise NotAuthor(entry.id)  # never: an imported entry is always the system author's
+        if entry.archived_at is not None:
+            return "unchanged"
+        if not dry_run:
+            self._store.archive(entry.id, now if now is not None else self._clock.now())
+            self._bus.publish(EntryArchived(entry_id=entry.id))
+        return "withdrawn"
+
+    def imported_from(self, document_key: str) -> list[str]:
+        """The `source_key`s of every record imported from the document (withdrawn ones too), sorted."""
+        return self._store.source_keys_of(document_key)
+
     def source_of(self, entry_id: str) -> EntrySource | None:
         """The provenance of an imported entry; `None` for a user's entry or an unknown id. For the entry page: the
         caller has already decided the entry may be read."""

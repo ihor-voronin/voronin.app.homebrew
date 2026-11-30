@@ -13,16 +13,25 @@ from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.entry import EntrySource, source_entry_id
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
 from homebrew.imports.open5e import (
+    EXIT_ABORTED,
     EXIT_BUSY,
     EXIT_OK,
     EXIT_REJECTED,
     EXIT_USAGE,
     Streams,
     Target,
+    UsageError,
     batch_files,
+    main,
     run,
+    withdraw,
 )
 from homebrew.main import wire
+from homebrew.shared.licenses import license_texts, repo_licenses_dir
+from tools.open5e.common import INCLUDED
+
+#: The repository's license texts, as the image carries them.
+LICENSES = license_texts(repo_licenses_dir())
 
 DRAFTS = Path(__file__).resolve().parents[1] / "authoring" / "fixtures"
 SOURCE = {
@@ -89,15 +98,24 @@ class World:
         self.authoring: AuthoringService = self.services.authoring
         self.locks: list[bool] = []
 
-    def run(self, *paths: Path, dry_run: bool = False, free: bool = True) -> tuple[int, str, str]:
+        self.licenses = dict(LICENSES)
+
+    def target(self, free: bool) -> Target:
         @contextmanager
         def lock():
             self.locks.append(free)
             yield free
 
+        return Target(self.authoring, lock, self.licenses, self.services.catalog.reconcile)
+
+    def run(self, *paths: Path, dry_run: bool = False, free: bool = True) -> tuple[int, str, str]:
         out, err = io.StringIO(), io.StringIO()
-        target = Target(self.authoring, lock, self.services.catalog.reconcile)
-        code = run(target, list(paths), dry_run=dry_run, streams=Streams(out, err))
+        code = run(self.target(free), list(paths), dry_run=dry_run, streams=Streams(out, err))
+        return code, out.getvalue(), err.getvalue()
+
+    def withdraw(self, *keys: str, dry_run: bool = False, free: bool = True) -> tuple[int, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        code = withdraw(self.target(free), list(keys), dry_run=dry_run, streams=Streams(out, err))
         return code, out.getvalue(), err.getvalue()
 
 
@@ -131,7 +149,7 @@ def test_cards_are_drawn_on_apply(w: World, tmp_path: Path) -> None:
     entry_id = source_entry_id("spells/deepm/a")
     assert (entry_id, 1) in w.deps.cards.pngs
     assert [card.credit for card in w.renderer.drawn] == [
-        "Джерело: Deep Magic for 5th Edition, Kobold Press · OGL-1.0a"
+        "OGL-1.0a · Джерело: Deep Magic for 5th Edition, Kobold Press"
     ]
 
 
@@ -262,7 +280,7 @@ def test_a_changed_source_only_redraws_the_cards(w: World, tmp_path: Path) -> No
     assert w.authoring.record(entry_id).entry.latest_version == 1
     assert w.deps.cards.pngs == {}  # dropped: drawn again on the next request, with the new credit
     w.services.cards.card(None, entry_id, 1)
-    assert w.renderer.drawn[-1].credit == "Джерело: Deep Magic, Kobold Press · OGL-1.0a"
+    assert w.renderer.drawn[-1].credit == "OGL-1.0a · Джерело: Deep Magic, Kobold Press"
 
 
 def test_no_files_is_a_usage_error(w: World) -> None:
@@ -289,7 +307,27 @@ def test_batch_files_expands_directories_and_patterns(tmp_path: Path) -> None:
         tmp_path / "b.uk.json",
         tmp_path / "a.uk.json",
     ]
-    assert batch_files([str(tmp_path / "missing.json")]) == [tmp_path / "missing.json"]  # reported when read
+    assert batch_files([str(tmp_path / "missing.uk.json")]) == [tmp_path / "missing.uk.json"]  # reported when read
+
+
+def test_a_pattern_over_a_mixed_directory_takes_only_the_translations(tmp_path: Path) -> None:
+    """The kind directories hold the English sources beside the translations: `*.json` must not apply English."""
+    for name in ("deepm-001.en.json", "deepm-001.uk.json", "deepm-002.en.json", "deepm-002.uk.json"):
+        (tmp_path / name).write_text("{}", encoding="utf-8")
+
+    assert batch_files([str(tmp_path / "*.json")]) == [tmp_path / "deepm-001.uk.json", tmp_path / "deepm-002.uk.json"]
+    assert batch_files([str(tmp_path / "*.en.json")]) == []
+
+
+@pytest.mark.parametrize("name", ["deepm-001.en.json", "plain.json", "_excluded/spell/kp-001.uk.json"])
+def test_a_named_file_that_is_not_a_translation_batch_is_a_usage_error(
+    tmp_path: Path, name: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(UsageError, match="not a translation batch"):
+        batch_files([str(tmp_path / name)])
+
+    assert main(["apply", str(tmp_path / name)], env={}) == EXIT_USAGE  # before any setting or connection
+    assert "not a translation batch" in capsys.readouterr().err
 
 
 def test_a_directory_skips_everything_under_excluded(tmp_path: Path) -> None:
@@ -301,6 +339,95 @@ def test_a_directory_skips_everything_under_excluded(tmp_path: Path) -> None:
     assert batch_files([str(tmp_path)]) == [tmp_path / "spell" / "a.uk.json"]
     # Even when the excluded directory itself is the one given: the import never picks those up by a directory.
     assert batch_files([str(tmp_path / "_excluded")]) == []
-    # A file named outright is the operator's explicit choice.
-    named = tmp_path / "_excluded" / "spell" / "b.uk.json"
-    assert batch_files([str(named)]) == [named]
+    assert batch_files([str(tmp_path / "_excluded" / "*" / "*.uk.json")]) == []
+
+
+# --- license texts --------------------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("source", "reason"),
+    [
+        ({**SOURCE, "document_key": "kp"}, "немає тексту ліцензії OGL-1.0a документа kp"),  # excluded: no Section 15
+        ({**SOURCE, "license": "CC-BY-4.0"}, "немає тексту ліцензії CC-BY-4.0 документа deepm"),  # no such heading
+        ({**SOURCE, "license": "ORC"}, "немає тексту ліцензії ORC документа deepm"),
+    ],
+)
+def test_a_record_whose_document_has_no_license_text_is_rejected(
+    w: World, tmp_path: Path, source: dict, reason: str
+) -> None:
+    code, out, _ = w.run(write(tmp_path / "a.uk.json", [record("x/kp/a", source=source), record("spells/deepm/b")]))
+
+    assert code == EXIT_REJECTED
+    assert f"  rejected x/kp/a: {reason}" in out
+    assert "created 1" in out
+    assert w.authoring.record(source_entry_id("x/kp/a")) is None
+
+
+def test_an_ogl_record_needs_the_ogl_text_too(w: World, tmp_path: Path) -> None:
+    w.licenses = {key: text for key, text in LICENSES.items() if key != "OGL-1.0a"}
+
+    code, _, err = w.run(write(tmp_path / "a.uk.json", [record("spells/deepm/a")]))
+
+    assert code == EXIT_ABORTED
+    assert "no license texts (OGL-1.0a.md is missing)" in err
+    assert w.deps.entries.entries == {}
+
+
+def test_every_included_document_of_the_repo_has_its_text() -> None:
+    assert {"OGL-1.0a", *INCLUDED} <= set(LICENSES)
+
+
+# --- withdraw ------------------------------------------------------------------------------------------------------
+
+
+def test_withdraw_archives_with_events_and_sticks(w: World, tmp_path: Path) -> None:
+    batch = write(tmp_path / "a.uk.json", [record("spells/deepm/a"), record("spells/deepm/b")])
+    w.run(batch)
+    entry_id = source_entry_id("spells/deepm/a")
+    w.services.cards.card(None, entry_id, 1)
+    assert (entry_id, 1) in w.deps.cards.pngs
+
+    code, out, _ = w.withdraw("spells/deepm/a", "spells/deepm/nope")
+
+    assert code == EXIT_REJECTED  # a key that was never imported (a typo?)
+    assert "withdrawn spells/deepm/a" in out
+    assert "unknown spells/deepm/nope" in out
+    assert "total: withdrawn 1, unchanged 0, unknown 1" in out
+    assert "catalog reconciled: 1 rows" in out
+    assert w.authoring.record(entry_id).entry.archived_at is not None
+    assert w.catalog.ids() == {source_entry_id("spells/deepm/b")}
+    assert (entry_id, 1) not in w.deps.cards.pngs
+    assert w.authoring.source_of(entry_id) is not None  # forks keep their credit
+
+    code, out, _ = w.withdraw("spells/deepm/a")
+    assert (code, "unchanged spells/deepm/a" in out) == (EXIT_OK, True)
+    code, out, _ = w.run(batch)  # a later apply of the same file does not bring it back
+    assert code == EXIT_REJECTED
+    assert "  rejected spells/deepm/a: " in out
+    assert w.authoring.record(entry_id).entry.archived_at is not None
+
+
+def test_withdraw_dry_run_writes_nothing_and_takes_no_lock(w: World, tmp_path: Path) -> None:
+    w.run(write(tmp_path / "a.uk.json", [record("spells/deepm/a")]))
+    w.locks.clear()
+
+    code, out, _ = w.withdraw("spells/deepm/a", dry_run=True)
+
+    assert (code, "withdrawn spells/deepm/a" in out, "dry run: nothing was written" in out) == (EXIT_OK, True, True)
+    assert w.authoring.record(source_entry_id("spells/deepm/a")).entry.archived_at is None
+    assert w.locks == []
+
+
+def test_withdraw_waits_for_no_one(w: World) -> None:
+    code, _, err = w.withdraw("spells/deepm/a", free=False)
+
+    assert (code, "another import is running" in err) == (EXIT_BUSY, True)
+
+
+def test_withdraw_of_a_document_names_its_records(w: World, tmp_path: Path) -> None:
+    other = {**SOURCE, "document_key": "vom"}
+    w.run(write(tmp_path / "a.uk.json", [record("a/deepm/1"), record("a/deepm/2"), record("a/vom/3", source=other)]))
+
+    assert w.authoring.imported_from("deepm") == ["a/deepm/1", "a/deepm/2"]
+    assert w.authoring.imported_from("nothing") == []

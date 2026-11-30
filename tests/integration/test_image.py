@@ -199,8 +199,8 @@ def import_batch() -> dict:
             "kind": kind,
             "draft": draft,
             "source": {
-                "document_key": "test", "document_title": "Test Book", "publisher": "Test Press",
-                "authors": "A. Author", "game_system": "5e-2014", "license": "CC-BY-4.0",
+                "document_key": "a5e-ag", "document_title": "Adventurer’s Guide", "publisher": "EN Publishing",
+                "authors": "A. Author", "game_system": "a5e", "license": "CC-BY-4.0",
                 "url": f"https://open5e.com/test/{i}",
             },
         })  # fmt: skip
@@ -239,3 +239,25 @@ def test_import_command_in_a_one_off_container(stack: Stack, tmp_path: Path) -> 
                     "(SELECT count(*) FROM entry_versions v JOIN entry_sources s USING (entry_id) "
                     "WHERE v.card_png IS NOT NULL)").stdout.strip()  # fmt: skip
     assert counts == f"{BATCH_SIZE}|{BATCH_SIZE}"
+    png_bytes = int(docker("exec", stack.pg, "psql", "-U", "postgres", "-d", PROJECT, "-tA", "-c",
+                           "SELECT avg(length(card_png))::int FROM entry_versions v JOIN entry_sources s "
+                           "USING (entry_id)").stdout.strip())  # fmt: skip
+    print(f"a stored import card: {png_bytes / 1024:.0f} KiB on average")  # noqa: T201
+
+    # A record of a document left out (no license text in the image): rejected by a dry run, before any write.
+    left_out = import_batch()["records"][:1]
+    left_out[0].update(source_key="spells/kp/record-0")
+    left_out[0]["source"].update(document_key="kp", license="OGL-1.0a")
+    (tmp_path / "kp" / "spell").mkdir(parents=True)
+    (tmp_path / "kp" / "spell" / "kp-001.uk.json").write_text(json.dumps({"records": left_out}), encoding="utf-8")
+    checked = run_image(stack, "--rm", "--no-healthcheck", "-v", f"{tmp_path / 'kp'}:/import:ro", IMAGE,
+                        "python", "-m", "homebrew.imports.open5e", "apply", "--dry-run", "/import",
+                        env=env)  # fmt: skip
+    assert checked.returncode == 1, checked.stdout + checked.stderr
+    assert "rejected spells/kp/record-0: немає тексту ліцензії OGL-1.0a документа kp" in checked.stdout
+
+    # A takedown in the same container form: the entry leaves the catalog, its cards go.
+    withdrawn = run_image(stack, "--rm", "--no-healthcheck", IMAGE, "python", "-m", "homebrew.imports.open5e",
+                          "withdraw", "spells/test/record-0", env=env)  # fmt: skip
+    assert withdrawn.returncode == 0, withdrawn.stdout + withdrawn.stderr
+    assert f"catalog reconciled: {BATCH_SIZE - 1} rows" in withdrawn.stdout
