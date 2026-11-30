@@ -66,10 +66,19 @@ class EntryVersion:
     published_at: datetime
 
 
-#: `draft_hash` of a draft that does not build (incomplete): never equal to a version's hash. `None` means "not known
-#: yet" (a row written before the column existed), so the two are told apart and a non-building draft is not
-#: rebuilt on every list.
+#: `DraftHash.value` of a draft that does not build (incomplete): never equal to a version's hash. Told apart from
+#: "not known" (`None`), so a draft that does not build is not rebuilt on every list.
 NO_BUILD = ""
+
+
+@dataclass(frozen=True)
+class DraftHash:
+    """What publishing a draft would hash to (`content_hash`, or `NO_BUILD`), and the build key of the code and
+    contract that computed it. The store keeps it with the draft revision it was computed for; it counts only while
+    both the revision and the build key are still current."""
+
+    value: str
+    build: str
 
 
 @dataclass(frozen=True)
@@ -88,7 +97,7 @@ class EntrySummary:
     archived_at: datetime | None
     created_at: datetime | None
     name_uk: str  # the draft's
-    draft_hash: str | None  # see `NO_BUILD`
+    draft_hash: str | None  # the stored hash if it is for this revision and the running build, else None; `NO_BUILD`
     latest_name_uk: str | None
     latest_hash: str | None
 

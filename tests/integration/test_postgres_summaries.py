@@ -18,7 +18,7 @@ from psycopg.types.json import Jsonb
 
 from homebrew.authoring.application.service import VERSIONS_PER_QUERY, AuthoringService
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import NO_BUILD, EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import NO_BUILD, DraftHash, EntryVersion, HomebrewEntry, Visibility
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore
 from homebrew.db import migrate as migrations
@@ -35,6 +35,7 @@ pytestmark = pytest.mark.integration
 FIXTURES = Path(__file__).resolve().parent.parent / "authoring" / "fixtures"
 ALICE, BOB = "sub-alice", "sub-bob"
 T = datetime(2026, 11, 30, 8, tzinfo=UTC)
+B = "build-1"  # a build key
 
 
 def spell(**changes) -> Draft:
@@ -100,54 +101,83 @@ def test_0002_applies_on_a_live_0001_database(pg: Postgres, tmp_path: Path) -> N
         assert migrations.pending(connection) == ["0002_entries_draft_hash"]
         assert migrations.migrate(connection) == ["0002_entries_draft_hash"]
         assert migrations.migrate(connection) == []
-        column = connection.execute(
-            "SELECT data_type, is_nullable, column_default FROM information_schema.columns "
-            "WHERE table_name = 'entries' AND column_name = 'draft_hash'"
-        ).fetchone()
-        assert column == ("text", "YES", None)
+        columns = connection.execute(
+            "SELECT column_name, data_type, is_nullable, column_default FROM information_schema.columns "
+            "WHERE table_name = 'entries' AND column_name LIKE 'draft_hash%' ORDER BY column_name"
+        ).fetchall()
+        assert columns == [
+            ("draft_hash", "text", "YES", None),
+            ("draft_hash_build", "text", "YES", None),
+            ("draft_hash_rev", "integer", "YES", None),
+        ]
 
-    # The existing row is untouched and "not known yet"; the app role reads and writes the new column.
+    # The existing row is untouched and "not known yet"; the app role reads and writes the new columns.
     store = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
-    [summary] = store.summaries(["hb-aaaaaaaaaa"])
+    [summary] = store.summaries(["hb-aaaaaaaaaa"], B)
     assert (summary.draft_hash, summary.latest_hash, summary.latest_name_uk) == (None, "h1", "Опублікована")
     assert store.get("hb-aaaaaaaaaa").draft == spell()
-    store.set_draft_hash("hb-aaaaaaaaaa", 1, "h1")
-    assert store.summaries(["hb-aaaaaaaaaa"])[0].draft_hash == "h1"
+    store.set_draft_hash("hb-aaaaaaaaaa", 1, DraftHash("h1", B))
+    assert store.summaries(["hb-aaaaaaaaaa"], B)[0].draft_hash == "h1"
 
 
 # --- the store -----------------------------------------------------------------------
 
 
+def hashes(store: PostgresEntryStore, *ids: str, build: str = B) -> list[str | None]:
+    return [summary.draft_hash for summary in store.summaries(list(ids), build)]
+
+
 def test_app_role_writes_draft_hash(store: PostgresEntryStore) -> None:
-    store.create(entry("hb-aaaaaaaaaa"), "first")
+    store.create(entry("hb-aaaaaaaaaa"), DraftHash("first", B))
     store.create(entry("hb-bbbbbbbbbb"))  # no hash given: not known yet
 
-    assert [s.draft_hash for s in store.summaries(["hb-aaaaaaaaaa", "hb-bbbbbbbbbb"])] == ["first", None]
-    assert store.save_draft("hb-aaaaaaaaaa", spell(name_uk="Нова"), 1, NO_BUILD) == 2
-    assert store.summaries(["hb-aaaaaaaaaa"])[0].draft_hash == NO_BUILD  # '' is stored, not NULL
+    assert hashes(store, "hb-aaaaaaaaaa", "hb-bbbbbbbbbb") == ["first", None]
+    assert store.save_draft("hb-aaaaaaaaaa", spell(name_uk="Нова"), 1, DraftHash(NO_BUILD, B)) == 2
+    assert hashes(store, "hb-aaaaaaaaaa") == [NO_BUILD]  # '' is stored, not NULL, and it is for revision 2
 
-    store.set_draft_hash("hb-aaaaaaaaaa", 2, "late")  # a hash is stored: kept
-    store.set_draft_hash("hb-bbbbbbbbbb", 7, "stale")  # another revision: ignored
-    assert [s.draft_hash for s in store.summaries(["hb-aaaaaaaaaa", "hb-bbbbbbbbbb"])] == [NO_BUILD, None]
-    store.set_draft_hash("hb-bbbbbbbbbb", 1, "late")
-    assert store.summaries(["hb-bbbbbbbbbb"])[0].draft_hash == "late"
+    store.set_draft_hash("hb-bbbbbbbbbb", 7, DraftHash("stale", B))  # another revision: ignored
+    assert hashes(store, "hb-bbbbbbbbbb") == [None]
+    store.set_draft_hash("hb-bbbbbbbbbb", 1, DraftHash("late", B))
+    assert hashes(store, "hb-bbbbbbbbbb") == ["late"]
+
+
+def test_a_stored_hash_counts_only_for_its_revision_and_build(store: PostgresEntryStore, pg: Postgres) -> None:
+    store.create(entry("hb-aaaaaaaaaa"), DraftHash("h-rev1", B))
+    assert hashes(store, "hb-aaaaaaaaaa") == ["h-rev1"]
+    assert hashes(store, "hb-aaaaaaaaaa", build="build-2") == [None]  # another release: recompute
+    assert [s.draft_hash for s in store.summaries_by_author(ALICE, "build-2")] == [None]
+
+    # The previous release (after a rollback) saves the draft without knowing the hash columns.
+    with psycopg.connect(pg.app_url) as conn:
+        conn.execute(
+            "UPDATE entries SET draft = %s, draft_rev = draft_rev + 1 WHERE id = 'hb-aaaaaaaaaa'",
+            (Jsonb(spell(name_uk="Під час відкату").to_json()),),
+        )
+    assert hashes(store, "hb-aaaaaaaaaa") == [None]  # for revision 1, the draft is at 2: does not count
+
+    store.set_draft_hash("hb-aaaaaaaaaa", 1, DraftHash("too-late", B))  # read before that save: not written
+    assert hashes(store, "hb-aaaaaaaaaa") == [None]
+    store.set_draft_hash("hb-aaaaaaaaaa", 2, DraftHash("h-rev2", B))  # recomputed for the draft as it is
+    assert hashes(store, "hb-aaaaaaaaaa") == ["h-rev2"]
+    store.set_draft_hash("hb-aaaaaaaaaa", 2, DraftHash("h-rev2-build2", "build-2"))  # a new release rewrites it
+    assert hashes(store, "hb-aaaaaaaaaa", build="build-2") == ["h-rev2-build2"]
 
 
 def test_summary_reads_the_latest_version(store: PostgresEntryStore) -> None:
-    store.create(entry("hb-aaaaaaaaaa", forked_from="hb-cccccccccc"), "d")
+    store.create(entry("hb-aaaaaaaaaa", forked_from="hb-cccccccccc"), DraftHash("d", B))
     store.add_version(version("hb-aaaaaaaaaa", 1, "Перша", "h1"))
     store.add_version(version("hb-aaaaaaaaaa", 2, "Друга", "h2"))
-    store.save_draft("hb-aaaaaaaaaa", spell(name_uk="Чернетка"), 1, "d2")
+    store.save_draft("hb-aaaaaaaaaa", spell(name_uk="Чернетка"), 1, DraftHash("d2", B))
     store.create(entry("hb-bbbbbbbbbb", visibility=Visibility.PRIVATE, show_author=False))
 
-    first, second = store.summaries(["hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-zzzzzzzzzz"])
+    first, second = store.summaries(["hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-zzzzzzzzzz"], B)
 
     assert (first.id, first.name_uk, first.draft_hash, first.draft_rev) == ("hb-aaaaaaaaaa", "Чернетка", "d2", 2)
     assert (first.latest_version, first.latest_name_uk, first.latest_hash) == (2, "Друга", "h2")
     assert (first.forked_from, first.created_at, first.archived_at) == ("hb-cccccccccc", T, None)
     assert (second.latest_version, second.latest_name_uk, second.latest_hash) == (0, None, None)
     assert (second.visibility, second.show_author, second.name_uk) == (Visibility.PRIVATE, False, spell().name_uk)
-    assert store.summaries([]) == []
+    assert store.summaries([], B) == []
 
 
 def test_summaries_by_author_leave_out_archived_rows(store: PostgresEntryStore) -> None:
@@ -157,8 +187,8 @@ def test_summaries_by_author_leave_out_archived_rows(store: PostgresEntryStore) 
     store.create(entry("hb-dddddddddd", sub=BOB))
     store.archive("hb-cccccccccc", T)
 
-    assert [s.id for s in store.summaries_by_author(ALICE)] == ["hb-bbbbbbbbbb", "hb-aaaaaaaaaa"]  # oldest first
-    assert [s.id for s in store.summaries(["hb-cccccccccc"])] == ["hb-cccccccccc"]  # by id: archived too
+    assert [s.id for s in store.summaries_by_author(ALICE, B)] == ["hb-bbbbbbbbbb", "hb-aaaaaaaaaa"]  # oldest first
+    assert [s.id for s in store.summaries(["hb-cccccccccc"], B)] == ["hb-cccccccccc"]  # by id: archived too
 
 
 def test_versions_of(store: PostgresEntryStore) -> None:

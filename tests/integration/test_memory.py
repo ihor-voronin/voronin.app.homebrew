@@ -1,14 +1,15 @@
 """The list paths under the production memory limit (N1, `pytest -m integration`): one author with
 `HOMEBREW_MEMORY_ENTRIES` (default 200, the per-author cap) entries whose drafts are near the 256 KB limit, all
-published (each version ~0.5 MB: the text is both `text_uk` and `text_en`), written as rows from before migration
-0002 (`draft_hash` NULL), so the first `/mine` also backfills every hash.
+published (each version ~0.5 MB: the text is both `text_uk` and `text_en`), written as an older release left them
+(a stored draft hash under another build key; on an image from before N1, no hash at all), so the first `/mine`
+recomputes every hash, as it does after any release that changes the build.
 
 The image runs with `--memory 128m --memory-swap 128m` (no swap to hide in) and is called from outside the
-container: `/api/v1/mine` (cold, then warm), `/api/v1/library/me`, dnd-sheet's `/api/v1/library` (the whole
-~100 MB body, then 304) and `/api/v1/versions/latest` for every id. The container must not be OOM-killed; the
-cgroup's memory is sampled during each call and logged (`-o log_cli=true --log-cli-level=INFO`, or written to
-the file `HOMEBREW_MEMORY_REPORT` names). `HOMEBREW_MEMORY_IMAGE` runs the same load
-against another image (e.g. one built from an older commit, to compare); `HOMEBREW_MEMORY_CALLS` picks the calls.
+container: `/api/v1/mine` (cold, then warm), `/api/v1/library/me`, dnd-sheet's `/api/v1/library` (the whole ~100 MB
+body, then 304, then three bodies at once) and `/api/v1/versions/latest` for every id. The container must not be
+OOM-killed; the cgroup's memory is sampled during each call and logged (`-o log_cli=true --log-cli-level=INFO`, or
+written to the file `HOMEBREW_MEMORY_REPORT` names). `HOMEBREW_MEMORY_IMAGE` runs the same load against another
+image (e.g. one built from an older commit, to compare); `HOMEBREW_MEMORY_CALLS` picks the calls.
 """
 
 from __future__ import annotations
@@ -133,7 +134,8 @@ def get(url: str, headers: dict[str, str]) -> tuple[int, dict[str, str], bytes]:
 
 def seed(owner_url: str, token: str, count: int) -> list[str]:
     """`count` published entries of one author, written as the owner role straight into the tables (the API caps
-    creations at 50 a day): drafts near the size limit, each with its built version, `draft_hash` left NULL."""
+    creations at 50 a day): drafts near the size limit, each with its built version, and the right draft hash
+    stored under another release's build key (so it does not count)."""
     contract = JsonFormatContract.load(repo_contract_dir())
     draft = near_max_spell()
     draft_json = Jsonb(draft.to_json())
@@ -161,7 +163,47 @@ def seed(owner_url: str, token: str, count: int) -> list[str]:
                     (entry_id, Jsonb(compendium), None, content_hash(compendium, mechanics)),
                 )
             ids.append(entry_id)
+        has_build = conn.execute(
+            "SELECT 1 FROM information_schema.columns "
+            "WHERE table_name = 'entries' AND column_name = 'draft_hash_build'"
+        ).fetchone()
+        if has_build:
+            conn.execute(
+                "UPDATE entries SET draft_hash = v.hash, draft_hash_rev = draft_rev, "
+                "draft_hash_build = 'an-older-release' FROM entry_versions v WHERE v.entry_id = entries.id"
+            )
     return ids
+
+
+def at_once(count: int, url: str, headers: Callable[[], dict[str, str]]) -> str:
+    """`count` GETs of `url` at the same time: each must be a whole 200 body, all of the same length."""
+    results: list[tuple[int, int, bytes] | BaseException] = []
+
+    def one() -> None:
+        try:
+            results.append(size_of(url, headers()))
+        except Exception as error:  # recorded: checked below
+            results.append(error)
+
+    threads = [threading.Thread(target=one) for _ in range(count)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert all(isinstance(r, tuple) and r[0] == 200 and r[2].endswith(b"]}") for r in results), results
+    assert len({r[1] for r in results}) == 1, results
+    return f"{count} x {results[0][1] / MIB:.1f} MiB"
+
+
+def size_of(url: str, headers: dict[str, str]) -> tuple[int, int, bytes]:
+    """Status, body length and the body's last bytes, without keeping the body."""
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(request, timeout=300) as response:
+        size, tail = 0, b""
+        while chunk := response.read(1 << 20):
+            size += len(chunk)
+            tail = (tail + chunk)[-16:]
+        return response.status, size, tail
 
 
 @pytest.fixture(scope="module")
@@ -270,6 +312,9 @@ def test_list_paths_fit_in_128_mib(app: App) -> None:
         assert (status, body) == (304, b"")
         return "304"
 
+    def dnd_library_three_at_once() -> str:
+        return at_once(3, f"{app.url}/api/v1/library", dnd)
+
     def latest() -> str:
         status, _, body = get(f"{app.url}/api/v1/versions/latest?ids={','.join(app.ids)}", dnd())
         assert status == 200, body[:500]
@@ -278,11 +323,12 @@ def test_list_paths_fit_in_128_mib(app: App) -> None:
 
     idle, idle_peak = mib(cgroup(app.name, "memory.current")), mib(cgroup(app.name, "memory.peak"))
     calls = [
-        ("mine", "/api/v1/mine (cold: backfills every draft_hash)", mine),
+        ("mine", "/api/v1/mine (cold: every stored hash is another build's, all recomputed)", mine),
         ("mine", "/api/v1/mine (warm)", mine),
         ("library_me", "/api/v1/library/me", library_me),
         ("dnd_library", "dnd /api/v1/library", dnd_library),
         ("dnd_library", "dnd /api/v1/library (If-None-Match)", dnd_library_304),
+        ("dnd_library", "dnd /api/v1/library, three at once", dnd_library_three_at_once),
         ("latest", "dnd /api/v1/versions/latest", latest),
     ]
     samples = [measured(app.name, label, call) for key, label, call in calls if key in CALLS]
@@ -304,5 +350,11 @@ def test_list_paths_fit_in_128_mib(app: App) -> None:
     assert (state["Running"], state["OOMKilled"]) == (True, False), report
     assert not [s for s in samples if s.detail.startswith("FAILED")], report
     assert docker("inspect", "-f", "{{.RestartCount}}", app.name).stdout.strip() == "0"
-    # Headroom, not just survival: every call stays well under the limit.
+    if "mine" in CALLS and IMAGE == "homebrew:local":  # the cold /mine stored every hash under this build
+        with psycopg.connect(app.owner_url) as conn:
+            builds = conn.execute("SELECT DISTINCT draft_hash_build FROM entries").fetchall()
+        assert builds != [("an-older-release",)] and len(builds) == 1, builds
+    # Headroom, not just survival: every call stays well under the limit, by the samples and by the kernel's
+    # high-water mark (which also catches what the samples miss between them).
     assert max(s.sampled_max for s in samples) < 112, report
+    assert all(s.peak is None or s.peak < 112 for s in samples), report

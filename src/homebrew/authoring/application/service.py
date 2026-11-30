@@ -1,16 +1,19 @@
 """The authoring use cases: create, edit, publish, share, archive, fork."""
 
 import json
+import logging
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, time
 
+from homebrew.authoring.application.build_key import build_key
 from homebrew.authoring.domain.build import CATEGORIES, ENTRY_ID, build_compendium, build_mechanics, normalize_data
 from homebrew.authoring.domain.completeness import completeness_problems
 from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import (
     NO_BUILD,
+    DraftHash,
     EntrySummary,
     EntryVersion,
     HomebrewEntry,
@@ -31,13 +34,15 @@ from homebrew.shared.events import (
 )
 from homebrew.shared.ids import new_entry_id
 
+logger = logging.getLogger("homebrew.authoring")
+
 MAX_ENTRIES_PER_AUTHOR = 200
 MAX_ENTRIES_CREATED_PER_DAY = 50  # archived entries count too: create-then-delete cannot grow the database unbounded
 MAX_PUBLISHES_PER_DAY = 50
 MAX_DRAFT_BYTES = 256 * 1024
 #: Version bodies one query of `published_versions` loads: each can be ~0.5 MB (a 256 KB draft's text is both
-#: `text_uk` and `text_en`), so a whole library is never in memory at once.
-VERSIONS_PER_QUERY = 8
+#: `text_uk` and `text_en`), so a whole library is never in memory at once, and a few streams at a time still fit.
+VERSIONS_PER_QUERY = 4
 
 
 @dataclass(frozen=True)
@@ -67,11 +72,15 @@ class EntryRecord:
 
 
 class AuthoringService:
-    def __init__(self, store: EntryStore, contract: FormatContract, clock: Clock, bus: EventBus) -> None:
+    def __init__(
+        self, store: EntryStore, contract: FormatContract, clock: Clock, bus: EventBus, *, build: str | None = None
+    ) -> None:
+        """`build`: the build key stored hashes must carry to count (`build_key`); computed once here by default."""
         self._store = store
         self._contract = contract
         self._clock = clock
         self._bus = bus
+        self._build_key = build if build is not None else build_key(contract)
 
     def create(self, sub: str, category: str, draft: Draft) -> HomebrewEntry:
         if category not in CATEGORIES:
@@ -201,13 +210,14 @@ class AuthoringService:
 
     def mine(self, sub: str) -> list[MineRow]:
         """The author's live entries with their states, from summaries: one query, no draft is loaded (except once
-        per entry saved before draft hashes were kept, see `_backfill`)."""
-        return [MineRow(summary, self._state(summary)) for summary in self._store.summaries_by_author(sub)]
+        per published entry whose stored hash does not count, see `_backfill`)."""
+        summaries = self._store.summaries_by_author(sub, self._build_key)
+        return [MineRow(summary, self._state(summary)) for summary in summaries]
 
     def summaries_of(self, sub: str) -> list[EntrySummary]:
         """The author's entries that are not archived, oldest first, without drafts or version bodies (one query).
         For other contexts' read models: the caller decides what to reveal."""
-        return self._store.summaries_by_author(sub)
+        return self._store.summaries_by_author(sub, self._build_key)
 
     def summaries(self, ids: Iterable[str]) -> list[EntrySummary]:
         """The entries with these ids whatever their visibility or archived state, in the order asked, without
@@ -216,7 +226,7 @@ class AuthoringService:
         wanted = [entry_id for entry_id in dict.fromkeys(ids) if ENTRY_ID.fullmatch(entry_id)]
         if not wanted:
             return []
-        found = {summary.id: summary for summary in self._store.summaries(wanted)}
+        found = {summary.id: summary for summary in self._store.summaries(wanted, self._build_key)}
         return [found[entry_id] for entry_id in wanted if entry_id in found]
 
     def record(self, entry_id: str) -> EntryRecord | None:
@@ -260,13 +270,18 @@ class AuthoringService:
         ]
         return problems if problems else (compendium, mechanics)
 
-    def _draft_hash(self, entry: HomebrewEntry) -> str:
+    def _draft_hash(self, entry: HomebrewEntry) -> DraftHash | None:
         """What `publish` would hash now (`content_hash` of both built records), or `NO_BUILD` when the draft does not
-        build. Stored with every draft write, so the lists compare it with the latest version's hash without
-        loading or building any draft. A release that changes what drafts build to resets the stored hashes to NULL
-        with a migration (see `0002_entries_draft_hash.sql`)."""
-        built = self._build(entry)
-        return NO_BUILD if isinstance(built, list) else content_hash(*built)
+        build, with this release's build key. Stored with every draft write, so the lists compare it with the latest
+        version's hash without loading or building any draft; it stops counting once the draft is saved without it
+        or another build runs (see `0002_entries_draft_hash.sql`). `None` (not known) if the builder fails in a way
+        it should not: saving a draft never depends on it."""
+        try:
+            built = self._build(entry)
+        except Exception:
+            logger.exception("Could not hash the draft of %s", entry.id)
+            return None
+        return DraftHash(NO_BUILD if isinstance(built, list) else content_hash(*built), self._build_key)
 
     def _state(self, summary: EntrySummary) -> str:
         """Compared by content hash: the published hash is stored with the version, and the draft's is the hash of
@@ -277,15 +292,18 @@ class AuthoringService:
         draft_hash = summary.draft_hash if summary.draft_hash is not None else self._backfill(summary)
         return "published" if draft_hash == summary.latest_hash else "changed"
 
-    def _backfill(self, summary: EntrySummary) -> str:
-        """The hash of a draft saved before draft hashes were kept (`draft_hash` NULL): computed once from that one
-        draft and stored, so the entry converges to the one-query path."""
+    def _backfill(self, summary: EntrySummary) -> str | None:
+        """The hash of a draft whose stored one does not count (none stored, saved without it, or another build):
+        computed from that one draft and stored for the revision read, so the entry converges to the one-query path.
+        The write is guarded by that revision, so an edit in between is never overwritten with an older hash."""
         entry = self._store.get(summary.id)
         if entry is None:
-            return NO_BUILD
+            return None
         digest = self._draft_hash(entry)
+        if digest is None:
+            return None  # the builder failed (logged): `changed`, and tried again next time
         self._store.set_draft_hash(entry.id, entry.draft_rev, digest)
-        return digest
+        return digest.value
 
     def _own(self, sub: str, entry_id: str, *, writable: bool = True) -> HomebrewEntry:
         entry = self._store.get(entry_id)

@@ -10,7 +10,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import EntrySummary, EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import DraftHash, EntrySummary, EntryVersion, HomebrewEntry, Visibility
 from homebrew.authoring.domain.errors import StaleDraft, VersionConflict
 
 ENTRY_COLUMNS = (
@@ -19,10 +19,13 @@ ENTRY_COLUMNS = (
 )
 VERSION_COLUMNS = "entry_id, n, compendium, mechanics, hash, published_at"
 #: `EntrySummary` in its field order: names are picked out of the jsonb in SQL, so no draft or version body leaves
-#: the database. The latest version is the row `n = latest_version` (`add_version` moves both together).
+#: the database. The latest version is the row `n = latest_version` (`add_version` moves both together). The stored
+#: draft hash counts only for the current draft revision and the running build (the first parameter); else NULL.
 SUMMARY = (
     "SELECT e.id, e.author_sub, e.category, e.visibility, e.show_author, e.draft_rev, e.latest_version, "
-    "e.forked_from, e.archived_at, e.created_at, e.draft->>'name_uk', e.draft_hash, v.compendium->>'name_uk', v.hash "
+    "e.forked_from, e.archived_at, e.created_at, e.draft->>'name_uk', "
+    "CASE WHEN e.draft_hash_rev = e.draft_rev AND e.draft_hash_build = %s THEN e.draft_hash END, "
+    "v.compendium->>'name_uk', v.hash "
     "FROM entries e LEFT JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
 )
 
@@ -31,11 +34,11 @@ class PostgresEntryStore:
     def __init__(self, connection: Callable[[], AbstractContextManager[psycopg.Connection]]) -> None:
         self._connection = connection
 
-    def create(self, entry: HomebrewEntry, draft_hash: str | None = None) -> None:
+    def create(self, entry: HomebrewEntry, draft_hash: DraftHash | None = None) -> None:
         with self._connection() as conn:
             conn.execute(
-                f"INSERT INTO entries ({ENTRY_COLUMNS}, draft_hash) "
-                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, COALESCE(%s, now()), %s)",
+                f"INSERT INTO entries ({ENTRY_COLUMNS}, draft_hash, draft_hash_rev, draft_hash_build) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, COALESCE(%s, now()), %s, %s, %s)",
                 (
                     entry.id,
                     entry.author_sub,
@@ -48,7 +51,7 @@ class PostgresEntryStore:
                     entry.forked_from,
                     entry.archived_at,
                     entry.created_at,
-                    draft_hash,
+                    *_hash_columns(draft_hash, entry.draft_rev),
                 ),
             )
 
@@ -57,36 +60,41 @@ class PostgresEntryStore:
             row = conn.execute(f"SELECT {ENTRY_COLUMNS} FROM entries WHERE id = %s", (str(entry_id),)).fetchone()
         return _entry(row) if row else None
 
-    def save_draft(self, entry_id: str, draft: Draft, expected_rev: int, draft_hash: str | None = None) -> int:
+    def save_draft(self, entry_id: str, draft: Draft, expected_rev: int, draft_hash: DraftHash | None = None) -> int:
+        value, _, build = _hash_columns(draft_hash, 0)
         with self._connection() as conn:
             row = conn.execute(
-                "UPDATE entries SET draft = %s, draft_hash = %s, draft_rev = draft_rev + 1, updated_at = now() "
+                # The right-hand sides read the row as it was: the hash is for the revision this sets.
+                "UPDATE entries SET draft = %s, draft_rev = draft_rev + 1, draft_hash = %s, "
+                "draft_hash_rev = draft_rev + 1, draft_hash_build = %s, updated_at = now() "
                 "WHERE id = %s AND draft_rev = %s RETURNING draft_rev",
-                (Jsonb(draft.to_json()), draft_hash, str(entry_id), expected_rev),
+                (Jsonb(draft.to_json()), value, build, str(entry_id), expected_rev),
             ).fetchone()
         if row is None:
             raise StaleDraft(entry_id, expected_rev)
         return row[0]
 
-    def set_draft_hash(self, entry_id: str, draft_rev: int, draft_hash: str) -> None:
+    def set_draft_hash(self, entry_id: str, draft_rev: int, draft_hash: DraftHash) -> None:
         with self._connection() as conn:
             conn.execute(
-                "UPDATE entries SET draft_hash = %s WHERE id = %s AND draft_rev = %s AND draft_hash IS NULL",
-                (draft_hash, str(entry_id), draft_rev),
+                "UPDATE entries SET draft_hash = %s, draft_hash_rev = draft_rev, draft_hash_build = %s "
+                "WHERE id = %s AND draft_rev = %s",
+                (draft_hash.value, draft_hash.build, str(entry_id), draft_rev),
             )
 
-    def summaries_by_author(self, sub: str) -> list[EntrySummary]:
+    def summaries_by_author(self, sub: str, build: str) -> list[EntrySummary]:
         with self._connection() as conn:
             rows = conn.execute(
-                SUMMARY + "WHERE e.author_sub = %s AND e.archived_at IS NULL ORDER BY e.created_at, e.id", (sub,)
+                SUMMARY + "WHERE e.author_sub = %s AND e.archived_at IS NULL ORDER BY e.created_at, e.id",
+                (build, sub),
             ).fetchall()
         return [EntrySummary(*row) for row in rows]
 
-    def summaries(self, ids: list[str]) -> list[EntrySummary]:
+    def summaries(self, ids: list[str], build: str) -> list[EntrySummary]:
         if not ids:
             return []
         with self._connection() as conn:
-            rows = conn.execute(SUMMARY + "WHERE e.id = ANY(%s)", ([str(i) for i in ids],)).fetchall()
+            rows = conn.execute(SUMMARY + "WHERE e.id = ANY(%s)", (build, [str(i) for i in ids])).fetchall()
         return [EntrySummary(*row) for row in rows]
 
     def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:
@@ -149,13 +157,6 @@ class PostgresEntryStore:
         with self._connection() as conn:
             conn.execute("UPDATE entries SET archived_at = %s, updated_at = now() WHERE id = %s", (now, str(entry_id)))
 
-    def by_author(self, sub: str) -> list[HomebrewEntry]:
-        with self._connection() as conn:
-            rows = conn.execute(
-                f"SELECT {ENTRY_COLUMNS} FROM entries WHERE author_sub = %s ORDER BY created_at, id", (sub,)
-            ).fetchall()
-        return [_entry(row) for row in rows]
-
     def count_by_author(self, sub: str) -> int:
         with self._connection() as conn:
             return conn.execute(
@@ -176,20 +177,18 @@ class PostgresEntryStore:
                 (sub, since),
             ).fetchone()[0]
 
-    def latest_numbers(self, ids: list[str]) -> dict[str, int]:
-        if not ids:
-            return {}
-        with self._connection() as conn:
-            rows = conn.execute(
-                "SELECT id, latest_version FROM entries WHERE id = ANY(%s)", ([str(i) for i in ids],)
-            ).fetchall()
-        return dict(rows)
-
     def reassign(self, from_sub: str, to_sub: str) -> None:
         with self._connection() as conn:
             conn.execute(
                 "UPDATE entries SET author_sub = %s, updated_at = now() WHERE author_sub = %s", (to_sub, from_sub)
             )
+
+
+def _hash_columns(draft_hash: DraftHash | None, draft_rev: int) -> tuple[str | None, int | None, str | None]:
+    """`draft_hash`, `draft_hash_rev`, `draft_hash_build` for a draft written at `draft_rev`."""
+    if draft_hash is None:
+        return None, None, None
+    return draft_hash.value, draft_rev, draft_hash.build
 
 
 def _entry(row: tuple) -> HomebrewEntry:

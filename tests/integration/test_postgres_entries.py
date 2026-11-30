@@ -92,19 +92,6 @@ def test_versions(store: PostgresEntryStore) -> None:
     assert store.get("hb-aaaaaaaaaa").latest_version == 2
 
 
-def test_latest_numbers(store: PostgresEntryStore) -> None:
-    store.create(new_entry("hb-aaaaaaaaaa"))
-    store.create(new_entry("hb-bbbbbbbbbb"))
-    store.add_version(version("hb-aaaaaaaaaa", 1, datetime(2026, 11, 30, tzinfo=UTC)))
-    store.add_version(version("hb-aaaaaaaaaa", 2, datetime(2026, 11, 30, tzinfo=UTC)))
-
-    assert store.latest_numbers(["hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-cccccccccc"]) == {
-        "hb-aaaaaaaaaa": 2,
-        "hb-bbbbbbbbbb": 0,
-    }
-    assert store.latest_numbers([]) == {}
-
-
 def test_sharing_and_archive(store: PostgresEntryStore) -> None:
     store.create(new_entry("hb-aaaaaaaaaa"))
     moment = datetime(2026, 11, 30, 9, tzinfo=UTC)
@@ -116,7 +103,7 @@ def test_sharing_and_archive(store: PostgresEntryStore) -> None:
     assert (saved.visibility, saved.show_author, saved.archived_at) == (Visibility.PRIVATE, False, moment)
 
 
-def test_counts_and_by_author(store: PostgresEntryStore) -> None:
+def test_counts(store: PostgresEntryStore) -> None:
     store.create(new_entry("hb-aaaaaaaaaa"))
     store.create(new_entry("hb-bbbbbbbbbb"))
     store.create(new_entry("hb-cccccccccc", sub=BOB))
@@ -129,7 +116,7 @@ def test_counts_and_by_author(store: PostgresEntryStore) -> None:
     assert store.count_by_author(ALICE) == 2
     store.archive("hb-bbbbbbbbbb", midnight)
     assert store.count_by_author(ALICE) == 1  # archived entries do not count
-    assert [entry.id for entry in store.by_author(ALICE)] == ["hb-aaaaaaaaaa", "hb-bbbbbbbbbb"]
+    assert store.get("hb-bbbbbbbbbb").archived_at == midnight  # kept, only marked
     assert store.published_since(ALICE, midnight) == 2  # published versions count even when archived
     assert store.published_since(BOB, midnight) == 1
     assert store.published_since(ALICE, datetime(2026, 12, 1, tzinfo=UTC)) == 0

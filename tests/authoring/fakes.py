@@ -5,7 +5,7 @@ from collections import Counter
 from datetime import UTC, datetime
 
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import EntrySummary, EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import DraftHash, EntrySummary, EntryVersion, HomebrewEntry, Visibility
 from homebrew.authoring.domain.errors import StaleDraft, VersionConflict
 from homebrew.shared.events import DomainEvent, EventBus
 
@@ -65,43 +65,59 @@ class InMemoryEntryStore:
     def __init__(self) -> None:
         self.entries: dict[str, HomebrewEntry] = {}
         self.versions: dict[str, list[EntryVersion]] = {}
-        self.draft_hashes: dict[str, str | None] = {}
+        #: As the table keeps it: (`draft_hash`, `draft_hash_rev`, `draft_hash_build`).
+        self.hashes: dict[str, tuple[str | None, int | None, str | None]] = {}
 
-    def create(self, entry: HomebrewEntry, draft_hash: str | None = None) -> None:
+    def hash_of(self, entry_id: str) -> str | None:
+        """The stored `draft_hash`, current or not."""
+        return self.hashes.get(entry_id, (None, None, None))[0]
+
+    def _keep(self, entry_id: str, draft_hash: DraftHash | None, draft_rev: int) -> None:
+        kept = (None, None, None) if draft_hash is None else (draft_hash.value, draft_rev, draft_hash.build)
+        self.hashes[entry_id] = kept
+
+    def create(self, entry: HomebrewEntry, draft_hash: DraftHash | None = None) -> None:
         self.entries[entry.id] = copy.deepcopy(entry)
         self.versions[entry.id] = []
-        self.draft_hashes[entry.id] = draft_hash
+        self._keep(entry.id, draft_hash, entry.draft_rev)
 
     def get(self, entry_id: str) -> HomebrewEntry | None:
         entry = self.entries.get(entry_id)
         return copy.deepcopy(entry) if entry else None
 
-    def save_draft(self, entry_id: str, draft: Draft, expected_rev: int, draft_hash: str | None = None) -> int:
+    def save_draft(self, entry_id: str, draft: Draft, expected_rev: int, draft_hash: DraftHash | None = None) -> int:
         entry = self.entries[entry_id]
         if entry.draft_rev != expected_rev:
             raise StaleDraft(entry_id, expected_rev)
         entry.draft = draft
         entry.draft_rev += 1
-        self.draft_hashes[entry_id] = draft_hash
+        self._keep(entry_id, draft_hash, entry.draft_rev)
         return entry.draft_rev
 
-    def set_draft_hash(self, entry_id: str, draft_rev: int, draft_hash: str) -> None:
+    def save_draft_without_hash(self, entry_id: str, draft: Draft) -> None:
+        """What code that does not know the hash columns does (the previous release, after a rollback)."""
         entry = self.entries[entry_id]
-        if entry.draft_rev == draft_rev and self.draft_hashes.get(entry_id) is None:
-            self.draft_hashes[entry_id] = draft_hash
+        entry.draft = draft
+        entry.draft_rev += 1
 
-    def summaries_by_author(self, sub: str) -> list[EntrySummary]:
+    def set_draft_hash(self, entry_id: str, draft_rev: int, draft_hash: DraftHash) -> None:
+        if self.entries[entry_id].draft_rev == draft_rev:
+            self._keep(entry_id, draft_hash, draft_rev)
+
+    def summaries_by_author(self, sub: str, build: str) -> list[EntrySummary]:
         mine = [e for e in self.entries.values() if e.author_sub == sub and e.archived_at is None]
-        return [self._summary(e) for e in sorted(mine, key=lambda e: (e.created_at is None, e.created_at, e.id))]
+        ordered = sorted(mine, key=lambda e: (e.created_at is None, e.created_at, e.id))
+        return [self._summary(e, build) for e in ordered]
 
-    def summaries(self, ids: list[str]) -> list[EntrySummary]:
-        return [self._summary(self.entries[i]) for i in dict.fromkeys(ids) if i in self.entries]
+    def summaries(self, ids: list[str], build: str) -> list[EntrySummary]:
+        return [self._summary(self.entries[i], build) for i in dict.fromkeys(ids) if i in self.entries]
 
     def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:
         return [v for entry_id, n in wanted if (v := self.version(entry_id, n)) is not None]
 
-    def _summary(self, entry: HomebrewEntry) -> EntrySummary:
+    def _summary(self, entry: HomebrewEntry, build: str) -> EntrySummary:
         latest = self.version(entry.id, entry.latest_version) if entry.latest_version else None
+        value, rev, hashed_by = self.hashes.get(entry.id, (None, None, None))
         return EntrySummary(
             id=entry.id,
             author_sub=entry.author_sub,
@@ -114,7 +130,7 @@ class InMemoryEntryStore:
             archived_at=entry.archived_at,
             created_at=entry.created_at,
             name_uk=entry.draft.name_uk,
-            draft_hash=self.draft_hashes.get(entry.id),
+            draft_hash=value if rev == entry.draft_rev and hashed_by == build else None,
             latest_name_uk=None if latest is None else latest.compendium.get("name_uk"),
             latest_hash=None if latest is None else latest.hash,
         )
@@ -142,6 +158,7 @@ class InMemoryEntryStore:
         self.entries[entry_id].archived_at = now
 
     def by_author(self, sub: str) -> list[HomebrewEntry]:
+        """For tests to look at (not a port method)."""
         return [copy.deepcopy(e) for e in self.entries.values() if e.author_sub == sub]
 
     def count_by_author(self, sub: str) -> int:
@@ -162,9 +179,6 @@ class InMemoryEntryStore:
             for version in versions
             if version.published_at >= since
         )
-
-    def latest_numbers(self, ids: list[str]) -> dict[str, int]:
-        return {i: self.entries[i].latest_version for i in ids if i in self.entries}
 
     def reassign(self, from_sub: str, to_sub: str) -> None:
         for entry in self.entries.values():
