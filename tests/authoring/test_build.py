@@ -67,11 +67,11 @@ def test_class_slots_come_from_the_table(progression):
     assert mechanics["pact_slots"] == []
 
 
-def test_non_caster_has_zero_slots_and_null_progression():
+def test_non_caster_has_no_slots_and_null_progression():
     mechanics = build_mechanics(ENTRY_ID, "class", class_draft("none"))
 
     assert mechanics["caster_progression"] is None
-    assert mechanics["spell_slots"] == [ZEROS] * 20
+    assert mechanics["spell_slots"] == []
     assert mechanics["pact_slots"] == []
 
 
@@ -79,7 +79,7 @@ def test_pact_caster_has_pact_slots_only():
     mechanics = build_mechanics(ENTRY_ID, "class", class_draft("pact"))
 
     assert mechanics["caster_progression"] == "pact"
-    assert mechanics["spell_slots"] == [ZEROS] * 20
+    assert mechanics["spell_slots"] == []
     assert mechanics["pact_slots"] == slot_tables()["pact_slots"]["pact"]
 
 

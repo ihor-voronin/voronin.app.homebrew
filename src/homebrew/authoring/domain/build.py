@@ -7,7 +7,7 @@ import json
 import re
 from importlib import resources
 
-from homebrew.authoring.domain.draft import MAX_LEVEL, Draft, Feature
+from homebrew.authoring.domain.draft import Draft, Feature
 
 CATEGORIES = ("class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item")
 MECHANICS_CATEGORIES = ("class", "species", "background")
@@ -16,7 +16,6 @@ CASTER_PROGRESSIONS = ("none", "full", "1/2", "1/3", "pact")
 
 SOURCE_ID = "homebrew"
 SITE = "https://homebrew.voronin.app"
-SPELL_LEVELS = 9
 _ENTRY_ID = re.compile(r"hb-[a-z2-7]{10}")
 
 
@@ -85,10 +84,10 @@ def _class_fields(progression: object, features: tuple[Feature, ...]) -> dict:
         allowed = ", ".join(CASTER_PROGRESSIONS)
         raise ValueError(f"caster_progression: невідомий тип заклинателя {progression!r}; можна: {allowed}")
     tables = slot_tables()
-    zeros = [[0] * SPELL_LEVELS for _ in range(MAX_LEVEL)]
+    # Like dnd-sheet's own fighter, rogue and warlock: a class without a table has `[]`, not rows of zeros.
     return {
         "caster_progression": None if progression == "none" else progression,
-        "spell_slots": tables["spell_slots"].get(progression, zeros),
+        "spell_slots": tables["spell_slots"].get(progression, []),
         "pact_slots": tables["pact_slots"].get(progression, []),
         "features": [{"name": feature.name, "level": feature.level} for feature in features],
     }
