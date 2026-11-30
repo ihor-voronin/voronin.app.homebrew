@@ -1,10 +1,11 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Route, Routes } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { stubApi } from "../../test/api";
 import { ID } from "../../test/fixtures";
+import { gtagEvents, grantConsent } from "../../test/gtag";
 import { renderAt } from "../../test/render";
 import { NewPage } from "./NewPage";
 
@@ -19,9 +20,8 @@ function renderNew(path = "/new") {
 }
 
 describe("NewPage", () => {
-  it("creates the draft of the chosen kind, tracks entry-create and opens the editor", async () => {
-    const track = vi.fn();
-    (window as { umami?: unknown }).umami = { track };
+  it("creates the draft of the chosen kind, tracks entry_create and opens the editor", async () => {
+    grantConsent();
     const fetchMock = stubApi({ "POST /api/v1/entries": { status: 201, body: { id: ID, draft_rev: 1 } } });
     renderNew();
 
@@ -36,8 +36,7 @@ describe("NewPage", () => {
     expect(body.category).toBe("item");
     expect(body.draft.name_uk).toBe("Компас");
     expect(body.draft.data).toMatchObject({ magical: false, rarity: null });
-    expect(track).toHaveBeenCalledTimes(1);
-    expect(track.mock.calls[0][0]({ url: "real" })).toMatchObject({ name: "entry-create", data: { kind: "item" } });
+    expect(gtagEvents()).toEqual([["entry_create", { kind: "item" }]]);
   });
 
   it("preselects ?kind= and offers every kind, classes, subclasses and species too", async () => {

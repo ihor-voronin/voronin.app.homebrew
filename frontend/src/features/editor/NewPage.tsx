@@ -27,7 +27,7 @@ export function NewPage() {
     setFailed(null);
     try {
       const { id } = await createEntry(kind, emptyDraft(kind, name.trim()));
-      track("entry-create", { kind });
+      track("entry_create", { kind });
       navigate(`/e/${id}/edit`);
     } catch (error) {
       // A 401 has already sent the browser to sign-in.

@@ -1,166 +1,202 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { beforeSend, pageTemplate, setCurrentPath, track, trackPageView } from "./analytics";
+import { initAnalytics, pageView, reportable, template, track } from "./analytics";
 
-type Sent = Record<string, unknown>;
-type Umami = { track: ReturnType<typeof vi.fn> };
+type Command = unknown[];
 
-function install(): Umami {
-  const umami = { track: vi.fn() };
-  (window as { umami?: unknown }).umami = umami;
-  return umami;
+/** What was pushed to the gtag queue (gtag.js reads `arguments` objects; they are shown here as arrays). */
+function queue(): Command[] {
+  return ((window as { dataLayer?: unknown[] }).dataLayer ?? []).map((item) => Array.from(item as ArrayLike<unknown>));
 }
 
-/** What Umami would send for a call `umami.track(arg, data)`: the library resolves a function with its own payload. */
-function sent(umami: Umami, call = 0): Sent {
-  const [arg, data] = umami.track.mock.calls[call];
-  const base = { url: "https://homebrew.voronin.app/e/hb-abcdefghij", title: "x", referrer: "", website: "w" };
-  if (typeof arg === "function") return arg(base) as Sent;
-  return { ...base, name: arg, data };
+const events = () => queue().filter((command) => command[0] === "event");
+const sets = () => queue().filter((command) => command[0] === "set");
+
+/** Stands in for the brand's consent.js (`window.VoConsent`, the `vo:consent` event); returns `choose`. */
+function consent(initial: "granted" | "denied" | null) {
+  let value = initial;
+  (window as { VoConsent?: unknown }).VoConsent = { get: () => value };
+  return (next: "granted" | "denied") => {
+    value = next;
+    document.dispatchEvent(new CustomEvent("vo:consent", { detail: next }));
+  };
 }
 
-describe("pageTemplate()", () => {
+function at(path: string): void {
+  window.history.replaceState(null, "", path);
+}
+
+beforeEach(() => {
+  at("/");
+  initAnalytics();
+});
+
+describe("template() and reportable()", () => {
   it.each([
     ["/", "/"],
+    ["/library", "/library"],
+    ["/new", "/new"],
     ["/e/hb-abcdefghij", "/e/[id]"],
     ["/e/hb-abcdefghij/", "/e/[id]"],
-  ])("%s is public and reported as %s", (path, template) => {
-    expect(pageTemplate(path)).toBe(template);
+    ["/e/hb-abcdefghij/edit", "/e/[id]/edit"],
+  ])("%s is reported as %s", (path, expected) => {
+    expect(template(path)).toBe(expected);
+    expect(reportable(path)).toBe(expected);
   });
 
-  it.each(["/library", "/new", "/e/hb-abcdefghij/edit", "/api/v1/me", "/kb/spells/fireball", "/e", "/e/"])(
-    "%s is not a page view",
+  it.each(["/nope", "/kb/spells/fireball", "/api/v1/me", "/e", "/e/hb-abcdefghij/edit/x"])(
+    "%s is not one of the app's screens: it is reported as /[other]",
     (path) => {
-      expect(pageTemplate(path)).toBeNull();
+      expect(reportable(path)).toBe("/[other]");
     },
   );
 });
 
-describe("trackPageView()", () => {
-  it("reports a card page as /e/[id], never with the real id", () => {
-    const umami = install();
+describe("before consent", () => {
+  it("sends nothing: no event, no config, no page view, no script", () => {
+    consent(null);
 
-    trackPageView("/e/hb-abcdefghij");
+    track("entry_create", { kind: "spell" });
+    pageView("/library");
 
-    expect(umami.track).toHaveBeenCalledTimes(1);
-    const payload = sent(umami);
-    expect(payload.url).toBe("/e/[id]");
-    expect(JSON.stringify(payload)).not.toContain("hb-abcdefghij");
+    expect(events()).toEqual([]);
+    expect(queue().some((command) => command[0] === "config" || command[0] === "js")).toBe(false);
+    expect(document.querySelector("script[src*='googletagmanager']")).toBeNull();
   });
 
-  it("reports the landing as /", () => {
-    const umami = install();
-    trackPageView("/");
-    expect(sent(umami).url).toBe("/");
+  it("sends nothing when consent was refused, and nothing without consent.js at all", () => {
+    consent("denied");
+    track("library_add");
+    expect(events()).toEqual([]);
+
+    delete (window as { VoConsent?: unknown }).VoConsent;
+    expect(() => track("library_add")).not.toThrow();
+    expect(events()).toEqual([]);
   });
 
-  it.each(["/library", "/new", "/e/hb-abcdefghij/edit", "/nope"])("sends nothing for %s", (path) => {
-    const umami = install();
-    trackPageView(path);
-    expect(umami.track).not.toHaveBeenCalled();
-  });
+  it("only records, in the queue, where the visitor is, as a template, for the first page view consent.js sends", () => {
+    at("/e/hb-abcdefghij");
+    initAnalytics();
 
-  it("does not show the card's name as the page title", () => {
-    const umami = install();
-    trackPageView("/e/hb-abcdefghij");
-    expect(sent(umami).title).toBe("homebrew");
-  });
-
-  it("is a no-op without Umami", () => {
-    expect(() => trackPageView("/")).not.toThrow();
-  });
-});
-
-describe("track()", () => {
-  it("is a no-op without Umami", () => {
-    expect((window as { umami?: unknown }).umami).toBeUndefined();
-    expect(() => track("entry-create", { kind: "spell" })).not.toThrow();
-  });
-
-  it("sends the event with its properties and a url without ids", () => {
-    const umami = install();
-    setCurrentPath("/e/hb-abcdefghij");
-
-    track("entry-publish", { kind: "item" });
-    track("library-add");
-
-    expect(sent(umami, 0)).toMatchObject({ name: "entry-publish", data: { kind: "item" }, url: "/e/[id]" });
-    expect(sent(umami, 1)).toMatchObject({ name: "library-add", url: "/e/[id]" });
-    expect(JSON.stringify([sent(umami, 0), sent(umami, 1)])).not.toContain("hb-abcdefghij");
-  });
-
-  it("an event's title is «homebrew» off the landing", () => {
-    const umami = install();
-    setCurrentPath("/library");
-    track("library-add");
-    expect(sent(umami).title).toBe("homebrew");
-  });
-
-  it("an event from a private screen carries only the screen's fixed path, templated", () => {
-    const umami = install();
-    setCurrentPath("/e/hb-abcdefghij/edit");
-    track("entry-publish", { kind: "spell" });
-    expect(sent(umami).url).toBe("/e/[id]/edit");
-  });
-
-  it("never lets a failing analytics script break the page", () => {
-    (window as { umami?: unknown }).umami = {
-      track: () => {
-        throw new Error("blocked");
+    expect(sets().at(-1)).toEqual([
+      "set",
+      {
+        page_location: `${window.location.origin}/e/[id]`,
+        page_path: "/e/[id]",
+        page_title: "homebrew",
+        page_referrer: "",
       },
-    };
-    expect(() => track("library-add")).not.toThrow();
-    expect(() => trackPageView("/")).not.toThrow();
+    ]);
+  });
+
+  it("templates a referrer that is this site's, keeps an external one without its query", () => {
+    vi.spyOn(document, "referrer", "get").mockReturnValue(`${window.location.origin}/e/hb-abcdefghij/edit?x=1`);
+    initAnalytics();
+    expect(sets().at(-1)![1]).toMatchObject({ page_referrer: `${window.location.origin}/e/[id]/edit` });
+
+    vi.spyOn(document, "referrer", "get").mockReturnValue("https://t.me/somechat?start=secret");
+    initAnalytics();
+    expect(sets().at(-1)![1]).toMatchObject({ page_referrer: "https://t.me/somechat" });
   });
 });
 
-describe("beforeSend() (the safety net on whatever Umami is about to send)", () => {
-  const payload = {
-    url: "https://homebrew.voronin.app/e/hb-abcdefghij/edit",
-    referrer: "/e/hb-zzzzzzzzzz",
-    title: "Заклинання — homebrew закляття для D&D 5e",
-    name: "entry-create",
-  };
+describe("after the visitor agrees (vo:consent granted)", () => {
+  it("sends the events in snake_case with their properties, and nothing else", () => {
+    const choose = consent(null);
+    choose("granted");
 
-  it("replaces entry ids in the url and the referrer", () => {
-    const out = beforeSend("event", payload) as Sent;
-    expect(out.url).toBe("/e/[id]/edit");
-    expect(out.referrer).toBe("/e/[id]");
-    expect(JSON.stringify(out)).not.toMatch(/hb-[a-z2-7]{10}/);
+    track("entry_create", { kind: "spell" });
+    track("entry_publish", { kind: "item" });
+    track("library_add");
+
+    expect(events()).toEqual([
+      ["event", "entry_create", { kind: "spell" }],
+      ["event", "entry_publish", { kind: "item" }],
+      ["event", "library_add", undefined],
+    ]);
   });
 
-  it("drops an automatic page view of a private page", () => {
-    expect(beforeSend("event", { url: "https://homebrew.voronin.app/library", referrer: "" })).toBeUndefined();
+  it("stops again when the visitor takes it back", () => {
+    const choose = consent("granted");
+    choose("denied");
+    track("library_add");
+    expect(events()).toEqual([]);
   });
 
-  it("keeps a page view of a public page, with the template", () => {
-    expect(beforeSend("event", { url: "/e/[id]", referrer: "" })).toMatchObject({ url: "/e/[id]" });
+  it("sends a page view for each client-side move, with a templated location, no query, no id", () => {
+    consent("granted");
+
+    pageView("/library");
+    pageView("/e/hb-abcdefghij");
+    pageView("/e/hb-zzzzzzzzzz/edit");
+    pageView("/nope");
+
+    const origin = window.location.origin;
+    expect(events().map((command) => (command[2] as { page_location: string }).page_location)).toEqual([
+      `${origin}/library`,
+      `${origin}/e/[id]`,
+      `${origin}/e/[id]/edit`,
+      `${origin}/[other]`,
+    ]);
+    expect(events().every((command) => command[1] === "page_view")).toBe(true);
+    // The location of the next event is the template as well (`set` is gtag's default for every later call).
+    expect(sets().at(-1)![1]).toMatchObject({ page_path: "/[other]", page_title: "homebrew" });
   });
 
-  it("keeps an external referrer", () => {
-    const out = beforeSend("event", { url: "/", referrer: "https://t.me/somechat" }) as Sent;
-    expect(out.referrer).toBe("https://t.me/somechat");
+  it("names the previous screen as the referrer, templated", () => {
+    consent("granted");
+    pageView("/e/hb-abcdefghij");
+    pageView("/library");
+    expect(events()[1][2]).toMatchObject({ page_referrer: `${window.location.origin}/e/[id]` });
   });
 
-  it.each(["/e/hb-abcdefghij/foo?x=1", "/kb/spells/fireball", "/e/hb-abcdefghij/edit/x", "/api/v1/me", "/print"])(
-    "drops an event whose url is not a known screen: %s",
-    (url) => {
-      expect(beforeSend("event", { url: `https://homebrew.voronin.app${url}`, name: "library-add" })).toBeUndefined();
-    },
-  );
-
-  it.each([
-    ["/", "homebrew.voronin.app — конструктор homebrew для D&D 5e"],
-    ["/e/hb-abcdefghij?x=1", "homebrew"],
-    ["/new", "homebrew"],
-  ])("overwrites the title of an event on %s", (url, expected) => {
-    const out = beforeSend("event", { url, name: "entry-create", title: "Мій Вогняний Спис — homebrew" }) as Sent;
-    expect(out.title).toBe(expected);
-    expect(String(out.url)).not.toContain("?");
+  it("does not repeat a page view for the screen it is already on (the first one is consent.js's own)", () => {
+    consent("granted");
+    pageView("/");
+    pageView("/library");
+    pageView("/library");
+    expect(events()).toHaveLength(1);
   });
 
-  it("drops anything that is not an event (errors, performance)", () => {
-    expect(beforeSend("error", { url: "/" })).toBeUndefined();
-    expect(beforeSend("performance", { url: "/" })).toBeUndefined();
+  it("moving between two cards is two page views", () => {
+    consent("granted");
+    pageView("/e/hb-aaaaaaaaaa");
+    pageView("/e/hb-bbbbbbbbbb");
+    expect(events()).toHaveLength(2);
+  });
+
+  it("never lets a real entry id, a title or a query reach the queue", () => {
+    consent("granted");
+    at("/e/hb-abcdefghij?name=secret");
+    document.title = "Мій Вогняний Спис — homebrew закляття для D&D 5e";
+    initAnalytics();
+
+    pageView("/library?q=Спис");
+    pageView("/e/hb-abcdefghij/edit");
+    track("entry_publish", { kind: "spell" });
+
+    const text = JSON.stringify(queue());
+    expect(text).not.toMatch(/hb-[a-z2-7]{10}/);
+    expect(text).not.toContain("Спис");
+    expect(text).not.toContain("secret");
+    expect(text).not.toContain("?");
+  });
+
+  it("never lets a failing gtag break the page", () => {
+    consent("granted");
+    (window as { gtag?: unknown }).gtag = () => {
+      throw new Error("blocked");
+    };
+    expect(() => track("library_add")).not.toThrow();
+    expect(() => pageView("/library")).not.toThrow();
+  });
+});
+
+describe("Umami is gone", () => {
+  it("leaves no Umami hook or window.umami behind", async () => {
+    const module = await import("./analytics");
+    expect(Object.keys(module)).not.toContain("beforeSend");
+    expect((window as { homebrewBeforeSend?: unknown }).homebrewBeforeSend).toBeUndefined();
+    expect((window as { umami?: unknown }).umami).toBeUndefined();
   });
 });

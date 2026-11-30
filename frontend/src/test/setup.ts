@@ -21,5 +21,6 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
-  delete (window as { umami?: unknown }).umami;
+  for (const key of ["dataLayer", "gtag", "VoConsent"]) delete (window as unknown as Record<string, unknown>)[key];
+  document.head.querySelectorAll("script[data-ga]").forEach((script) => script.remove());
 });

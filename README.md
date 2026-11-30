@@ -37,7 +37,7 @@ npm run dev                              # Vite on :5173, /api proxied to :8000 
 ```
 
 The server (`src/homebrew/web/spa.py`) serves `dist/` and writes each route's `<head>` (title, robots, Open Graph,
-JSON-LD, the Umami script when `HOMEBREW_UMAMI_WEBSITE_ID` is set) into `index.html`; errors outside `/api` are the
+JSON-LD; the consent banner script when `HOMEBREW_GA_ID` is set) into `index.html`; errors outside `/api` are the
 brand's status pages (`src/homebrew/web/status_pages/`, copied from the brand at the pinned commit).
 
 The schema is plain SQL in `src/homebrew/db/migrations/` (forward only, checksummed). Apply it as the

@@ -21,9 +21,8 @@ class Settings:
     id_issuer: str = "https://id.voronin.app"
     spa_dist: Path | None = None
     secure_cookies: bool = True
-    #: Umami (self-hosted analytics); the script loads only when the site id is set.
-    umami_website_id: str | None = None
-    umami_script_url: str = "https://stats.voronin.app/script.js"
+    #: Google Analytics 4 measurement id (`G-…`); the consent banner and, after consent, gtag load only when it is set.
+    ga_id: str | None = None
     #: Sentry (EU): the API's and the browser's DSNs; off without them.
     sentry_dsn: str | None = field(default=None, repr=False)
     sentry_web_dsn: str | None = field(default=None, repr=False)
@@ -46,8 +45,7 @@ class Settings:
             spa_dist=Path(spa_dist) if spa_dist else None,
             secure_cookies=env.get("HOMEBREW_SECURE_COOKIES", "true").strip().lower()
             not in {"0", "false", "no", "off"},
-            umami_website_id=env.get("HOMEBREW_UMAMI_WEBSITE_ID", "").strip() or None,
-            umami_script_url=env.get("HOMEBREW_UMAMI_SCRIPT_URL", "").strip() or cls.umami_script_url,
+            ga_id=env.get("HOMEBREW_GA_ID", "").strip() or None,
             sentry_dsn=env.get("HOMEBREW_SENTRY_DSN", "").strip() or None,
             sentry_web_dsn=env.get("HOMEBREW_SENTRY_WEB_DSN", "").strip() or None,
             release=env.get("HOMEBREW_RELEASE", "").strip() or None,

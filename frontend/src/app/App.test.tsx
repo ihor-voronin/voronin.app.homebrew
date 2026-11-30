@@ -1,8 +1,10 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
+import { initAnalytics } from "../analytics";
 import { NOT_SIGNED_IN, stubApi } from "../test/api";
+import { grantConsent, gtagEvents, queue } from "../test/gtag";
 import { renderAt } from "../test/render";
 import { App } from "./App";
 
@@ -47,40 +49,70 @@ describe("App routes", () => {
   });
 });
 
-describe("page views", () => {
-  function umami() {
-    const mock = { track: vi.fn() };
-    (window as { umami?: unknown }).umami = mock;
-    return mock;
-  }
-  const urls = (mock: { track: ReturnType<typeof vi.fn> }) =>
-    mock.track.mock.calls.map(([arg]) => (typeof arg === "function" ? arg({ url: "real" }).url : arg));
+describe("page views (GA4, only after consent)", () => {
+  const views = () => gtagEvents().map(([name, params]) => [name, params?.page_location]);
+  const origin = () => window.location.origin;
 
-  it("reports the landing as /", async () => {
+  it("a client-side move sends a page view with the templated location, once the visitor agreed", async () => {
+    grantConsent();
+    initAnalytics();
     stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
-    const mock = umami();
     renderAt(<App />, "/");
     await screen.findByRole("heading", { level: 1, name: "Власне homebrew для D&D 5e" });
-    expect(urls(mock)).toEqual(["/"]);
-  });
-
-  it("a client-side move from the landing to /library sends no page view for /library", async () => {
-    stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
-    const mock = umami();
-    renderAt(<App />, "/");
-    await screen.findByRole("heading", { level: 1, name: "Власне homebrew для D&D 5e" });
+    expect(views()).toEqual([]); // the first page view is consent.js's own
 
     await userEvent.click(screen.getAllByRole("link", { name: "Моє homebrew" })[0]);
 
     await screen.findByRole("heading", { level: 1, name: "Моє homebrew" });
-    expect(urls(mock)).toEqual(["/"]);
+    expect(views()).toEqual([["page_view", `${origin()}/library`]]);
   });
 
-  it.each(["/library", "/new", "/e/hb-abcdefghij/edit", "/nope"])("%s sends no page view on arrival", async (path) => {
+  it.each([
+    ["/e/hb-abcdefghij/edit", "/e/[id]/edit"],
+    ["/e/hb-abcdefghij", "/e/[id]"],
+    ["/nope", "/[other]"],
+  ])("%s is reported as %s, never with the real id", async (path, expected) => {
+    grantConsent();
     stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
-    const mock = umami();
     renderAt(<App />, path);
     await screen.findByRole("link", { name: "Увійти" });
-    expect(mock.track).not.toHaveBeenCalled();
+
+    expect(views()).toEqual([["page_view", `${origin()}${expected}`]]);
+    expect(JSON.stringify(queue())).not.toMatch(/hb-[a-z2-7]{10}/);
+  });
+
+  it("sends nothing before consent, but keeps the location current for consent.js", async () => {
+    grantConsent(null);
+    stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
+    renderAt(<App />, "/library");
+    await screen.findByRole("link", { name: "Увійти" });
+
+    expect(gtagEvents()).toEqual([]);
+    expect(queue().at(-1)).toEqual([
+      "set",
+      expect.objectContaining({ page_location: `${origin()}/library`, page_path: "/library" }),
+    ]);
+  });
+});
+
+describe("the footer", () => {
+  it("has «Налаштування cookies» (data-consent-open) when the consent script is on the page", async () => {
+    const script = document.createElement("script");
+    script.dataset.ga = "G-TEST123";
+    document.head.append(script);
+    stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
+    renderAt(<App />, "/");
+
+    const button = await screen.findByRole("button", { name: "Налаштування cookies" });
+    expect(button).toHaveAttribute("data-consent-open");
+    expect(button.closest("footer")).not.toBeNull();
+  });
+
+  it("has no such button without analytics: there is no banner to reopen", async () => {
+    stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
+    renderAt(<App />, "/");
+
+    await screen.findByRole("link", { name: "Увійти" });
+    expect(screen.queryByRole("button", { name: "Налаштування cookies" })).not.toBeInTheDocument();
   });
 });
