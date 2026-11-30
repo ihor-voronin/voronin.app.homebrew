@@ -360,3 +360,26 @@ def test_publish_normalizes_data_key_order_and_owns_homebrew(service, store):
     data = store.version(entry.id, 1).compendium["data"]
     assert list(data) == list(draft.data)
     assert "homebrew" not in data
+
+
+def test_latest_numbers_of_what_the_reader_may_read(service):
+    shared = service.create(ALICE, "spell", spell())
+    service.publish(ALICE, shared.id)
+    service.edit(ALICE, shared.id, spell(name_uk="Друга"), shared.draft_rev)
+    service.publish(ALICE, shared.id)
+    hidden = service.create(ALICE, "spell", spell())
+    service.publish(ALICE, hidden.id)
+    service.set_sharing(ALICE, hidden.id, Visibility.PRIVATE, True)
+    own = service.create(BOB, "spell", spell())
+    service.publish(BOB, own.id)
+    service.set_sharing(BOB, own.id, Visibility.PRIVATE, True)
+    archived = service.create(ALICE, "spell", spell())
+    service.publish(ALICE, archived.id)
+    service.archive(ALICE, archived.id)
+    unpublished = service.create(BOB, "spell", spell())
+
+    ids = [shared.id, hidden.id, own.id, archived.id, unpublished.id, "hb-aaaaaaaaaa", "nope", shared.id]
+
+    # Archived entries keep their last version (a character may have taken it), like `published_version`.
+    assert service.latest_numbers(BOB, ids) == {shared.id: 2, own.id: 1, archived.id: 1}
+    assert service.latest_numbers(ALICE, ids) == {shared.id: 2, hidden.id: 1, archived.id: 1}

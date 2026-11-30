@@ -19,6 +19,10 @@ from homebrew.library.api.errors import install_library_errors
 from homebrew.library.api.router import router as library_router
 from homebrew.library.application.service import LibraryService
 from homebrew.library.domain.ports import LibraryStore
+from homebrew.publishing.api.errors import install_publishing_errors
+from homebrew.publishing.api.router import router as publishing_router
+from homebrew.publishing.application.service import PublishingService
+from homebrew.publishing.domain.ports import DndTokenVerifier
 from homebrew.settings import Settings
 from homebrew.shared.clock import Clock, SystemClock
 from homebrew.shared.events import AccountsMerged, EventBus
@@ -37,6 +41,8 @@ class Deps:
     contract: FormatContract
     library: LibraryStore
     clock: Clock = field(default_factory=SystemClock)
+    #: dnd-sheet's token check; `None` while `HOMEBREW_DND_JWKS_URL` is not set (its routes answer 503).
+    dnd_verifier: DndTokenVerifier | None = None
     #: The database pool behind the stores, opened and closed with the app (none in tests).
     pool: ConnectionPool | None = None
 
@@ -52,6 +58,7 @@ def build_deps(settings: Settings) -> Deps:
         PostgresUserStore,
     )
     from homebrew.library.infrastructure.postgres_library import PostgresLibraryStore  # noqa: PLC0415
+    from homebrew.publishing.infrastructure.dnd_jwt import DndJwtVerifier  # noqa: PLC0415
 
     pool = make_pool(settings.database_url)
     return Deps(
@@ -61,6 +68,7 @@ def build_deps(settings: Settings) -> Deps:
         entries=PostgresEntryStore(pool.connection),
         contract=JsonFormatContract.load(repo_contract_dir()),
         library=PostgresLibraryStore(pool.connection),
+        dnd_verifier=DndJwtVerifier(settings.dnd_jwks_url) if settings.dnd_jwks_url else None,
         pool=pool,
     )
 
@@ -97,14 +105,17 @@ def create_app(settings: Settings, *, deps: Deps | None = None) -> FastAPI:
     app.state.authoring = authoring
     app.state.auth = auth
     app.state.library = library
+    app.state.publishing = PublishingService(library, authoring, deps.dnd_verifier)
 
     install_problem_handlers(app)
     install_cross_site_guard(app)
     install_authoring_errors(app)
     install_library_errors(app)
+    install_publishing_errors(app)
     app.include_router(identity_router)
     app.include_router(authoring_router)
     app.include_router(library_router)
+    app.include_router(publishing_router)
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:
