@@ -15,6 +15,22 @@ pick from it in the wizard and on level-up.
 
 Nothing runs yet. Stage 1 (MVP) plan: [docs/superpowers/plans/2026-11-30-stage-1-mvp.md](docs/superpowers/plans/2026-11-30-stage-1-mvp.md).
 
+## Develop
+
+```
+uv sync                                  # dependencies (Python 3.12+)
+uv run ruff check . && uv run ruff format --check .
+uv run pytest                            # unit tests
+uv run pytest -m integration             # migrations and schema on PostgreSQL 18; needs Docker
+uv run lint-imports                      # DDD layer contracts
+```
+
+The schema is plain SQL in `src/homebrew/db/migrations/` (forward only, checksummed). Apply it as the
+schema owner role with `python -m homebrew.db migrate` (`--url` or `HOMEBREW_DATABASE_URL`);
+`python -m homebrew.db pending` lists what is missing. The app role has no DDL rights, so the app
+never migrates. `tests/integration/fixtures/` are copies of vps-infra's `postgresql.conf` and
+`create-project.sql`: keep them in step.
+
 ## How it fits together
 
 | Who | What it does for homebrew |
@@ -46,8 +62,8 @@ Two rulesets in `.github/rulesets/`, the same model as dnd-sheet, voronin.app.id
 
 | Ruleset | What it does |
 | --- | --- |
-| `main.json` | main changes only through a PR; required check `checks`; the branch up to date with main; conversations resolved; squash only, linear history; no force-push or deletion. Nobody bypasses it, the owner included |
+| `main.json` | main changes only through a PR; required checks `checks` and `integration`; the branch up to date with main; conversations resolved; squash only, linear history; no force-push or deletion. Nobody bypasses it, the owner included |
 | `main-merge.json` | blocks every update of main; the only bypass is the Repository admin role, and only through a PR. In a personal repository the owner is the only admin, so only the owner merges |
 
 To apply them: Settings → Rules → Rulesets → New ruleset → Import a ruleset, once per file. Apply
-`main.json` once CI has a `checks` job (the first code PR); add `integration` to it when that job exists.
+`main.json` once CI has the `checks` and `integration` jobs.
