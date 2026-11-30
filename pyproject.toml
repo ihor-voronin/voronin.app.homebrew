@@ -127,6 +127,8 @@ type = "forbidden"
 source_modules = [
     "homebrew.identity.domain",
     "homebrew.identity.application",
+    "homebrew.identity.infrastructure",
+    "homebrew.identity.api",
 ]
 forbidden_modules = [
     "homebrew.authoring.infrastructure",
@@ -145,6 +147,8 @@ type = "forbidden"
 source_modules = [
     "homebrew.authoring.domain",
     "homebrew.authoring.application",
+    "homebrew.authoring.infrastructure",
+    "homebrew.authoring.api",
 ]
 forbidden_modules = [
     "homebrew.identity.infrastructure",
@@ -163,6 +167,8 @@ type = "forbidden"
 source_modules = [
     "homebrew.library.domain",
     "homebrew.library.application",
+    "homebrew.library.infrastructure",
+    "homebrew.library.api",
 ]
 forbidden_modules = [
     "homebrew.identity.infrastructure",
@@ -181,6 +187,8 @@ type = "forbidden"
 source_modules = [
     "homebrew.cards.domain",
     "homebrew.cards.application",
+    "homebrew.cards.infrastructure",
+    "homebrew.cards.api",
 ]
 forbidden_modules = [
     "homebrew.identity.infrastructure",
@@ -199,6 +207,8 @@ type = "forbidden"
 source_modules = [
     "homebrew.publishing.domain",
     "homebrew.publishing.application",
+    "homebrew.publishing.infrastructure",
+    "homebrew.publishing.api",
 ]
 forbidden_modules = [
     "homebrew.identity.infrastructure",
@@ -209,4 +219,15 @@ forbidden_modules = [
     "homebrew.library.api",
     "homebrew.cards.infrastructure",
     "homebrew.cards.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "Domains of different contexts are independent"
+type = "independence"
+modules = [
+    "homebrew.identity.domain",
+    "homebrew.authoring.domain",
+    "homebrew.library.domain",
+    "homebrew.cards.domain",
+    "homebrew.publishing.domain",
 ]

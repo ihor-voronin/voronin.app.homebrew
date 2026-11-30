@@ -4,6 +4,7 @@ from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from typing import Any
 
 
 def _now() -> datetime:
@@ -68,11 +69,11 @@ class EventBus:
     """Calls the handlers subscribed to the exact type of a published event, in subscription order."""
 
     def __init__(self) -> None:
-        self._handlers: dict[type[DomainEvent], list[Callable]] = defaultdict(list)
+        self._handlers: dict[type[DomainEvent], list[Callable[[Any], object]]] = defaultdict(list)
 
     def subscribe[E: DomainEvent](self, event_type: type[E], handler: Callable[[E], object]) -> None:
         self._handlers[event_type].append(handler)
 
     def publish(self, event: DomainEvent) -> None:
-        for handler in list(self._handlers[type(event)]):
+        for handler in list(self._handlers.get(type(event), ())):
             handler(event)
