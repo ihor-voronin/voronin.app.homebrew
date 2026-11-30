@@ -1,5 +1,10 @@
-"""The FastAPI application factory and the wiring of ports, services and event subscriptions."""
+"""The FastAPI application factory and the wiring of ports, services and event subscriptions.
 
+`homebrew.main:app` is what the image runs (`uvicorn homebrew.main:app`): the app with the real dependencies and
+`Settings.from_env(os.environ)`, built on first access, so importing this module (tests do) needs no environment.
+"""
+
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
@@ -93,7 +98,7 @@ def build_deps(settings: Settings) -> Deps:
         sessions=PostgresSessionStore(pool.connection),
         id_provider=IdClient(issuer=settings.id_issuer, client_id=settings.id_client_id),
         entries=PostgresEntryStore(pool.connection),
-        contract=JsonFormatContract.load(repo_contract_dir()),
+        contract=JsonFormatContract.load(settings.contract_dir or repo_contract_dir()),
         library=PostgresLibraryStore(pool.connection),
         cards=PostgresCardStore(pool.connection),
         dnd_verifier=DndJwtVerifier(settings.dnd_jwks_url) if settings.dnd_jwks_url else None,
@@ -159,4 +164,13 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     # Last: the SPA's pages, assets, robots.txt and sitemap.xml (never under /api).
     install_spa(app, settings, entry_pages(authoring, auth))
 
+    return app
+
+
+def __getattr__(name: str) -> Any:
+    """`app`: the production app (settings from the environment, real dependencies), built once on first access."""
+    if name != "app":
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    app = create_app(Settings.from_env(os.environ))
+    globals()["app"] = app
     return app

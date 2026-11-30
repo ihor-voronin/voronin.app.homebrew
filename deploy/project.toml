@@ -1,0 +1,19 @@
+# How vps-infra deploys this project (its scripts/deploy_app.py and the reusable
+# .github/workflows/deploy-app.yml): https://github.com/ihor-voronin/vps-infra/blob/main/docs/deploys.md
+slug = "homebrew"
+image = "homebrew:local"
+compose = "deploy/compose.yml"
+site = "deploy/site.caddy"
+container = "homebrew-app" # the one whose health decides the deploy
+health_url = "https://homebrew.voronin.app/healthz"
+server = "deploy/secrets/server.toml"        # host, user, port
+ssh_key = "deploy/secrets/ssh/deploy_ed25519" # this project's own deploy key
+# Before `up -d`: a one-shot container of the new image applies the SQL migrations as the owner role;
+# migrate.env (HOMEBREW_DATABASE_URL of the owner role, vps-infra/scripts/new_project_secrets.py) is
+# uploaded to /tmp for it and deleted right after.
+migrate = ["python", "-m", "homebrew.db", "migrate"]
+migrate_env = "deploy/secrets/migrate.env"
+
+[files] # → /opt/homebrew/<name>, mode 600
+".env" = "deploy/secrets/prod.env"             # the app's settings (compose env_file)
+"database.env" = "deploy/secrets/database.env" # HOMEBREW_DATABASE_URL of the app role

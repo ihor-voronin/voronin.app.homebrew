@@ -1,9 +1,11 @@
 # CI: every PR into main and every push to main.
 #
 #   checks       ruff, the unit tests, the import contracts (DDD layers), the frontend (typecheck, lint, vitest,
-#                build), every file in deploy/secrets/ is encrypted in git (git-crypt) and the rulesets parse;
+#                build), every file in deploy/secrets/ is encrypted in git (git-crypt), the rulesets and the
+#                deploy files parse (compose config, caddy validate);
 #   integration  the migrations and the schema against PostgreSQL 18 set up like vps-infra does it
-#                (tests/integration: pytest starts the container through Docker itself).
+#                (tests/integration: pytest starts the container through Docker itself), and the image:
+#                migrate as the owner role, the app as homebrew_app, /healthz, a publish with its card.
 name: CI
 
 on:
@@ -66,6 +68,15 @@ jobs:
         run: python scripts/check_secrets_encrypted.py
       - name: Rulesets parse
         run: for f in .github/rulesets/*.json; do python -m json.tool "$f" > /dev/null; done
+      - name: Deploy files parse
+        run: |
+          mkdir -p /tmp/deploy && cp deploy/compose.yml deploy/site.caddy /tmp/deploy/
+          touch /tmp/deploy/.env /tmp/deploy/database.env
+          docker compose -f /tmp/deploy/compose.yml config -q
+          # The edge's Caddyfile defines the snippet `status` (vps-infra edge/Caddyfile); a stub stands in.
+          printf '(status) {\n\trespond /__status_stub 204\n}\n' | cat - deploy/site.caddy > /tmp/deploy/Caddyfile
+          docker run --rm -v /tmp/deploy/Caddyfile:/etc/caddy/Caddyfile:ro caddy:2-alpine \
+            caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 
   integration:
     name: integration
@@ -77,5 +88,7 @@ jobs:
           python-version: "3.12"
       - name: Tools
         run: pip install uv && uv sync --frozen
-      - name: Migrations and schema on PostgreSQL 18
+      - name: Image
+        run: docker build --target runtime -t homebrew:local .
+      - name: Migrations, schema and the image on PostgreSQL 18
         run: uv run pytest -m integration -v

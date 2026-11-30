@@ -13,7 +13,7 @@ pick from it in the wizard and on level-up.
 
 ## Status
 
-Nothing runs yet. Stage 1 (MVP) plan: [docs/superpowers/plans/2026-11-30-stage-1-mvp.md](docs/superpowers/plans/2026-11-30-stage-1-mvp.md).
+The deploy files are ready (stage 1, Task 14); the first deploy waits for vps-infra (see «First deploy» below). Stage 1 (MVP) plan: [docs/superpowers/plans/2026-11-30-stage-1-mvp.md](docs/superpowers/plans/2026-11-30-stage-1-mvp.md).
 
 ## Develop
 
@@ -68,7 +68,49 @@ copy in `deploy/secrets/local/` (ignored, never committed). On a new machine: `g
 
 | File | What | Written by |
 | --- | --- | --- |
-| `prod.env` | the app's settings: `HOMEBREW_ID_CLIENT_ID` (id.voronin.app client), `HOMEBREW_LOGIN_KEY` (signs the sign-in flow cookie: hex of 32+ random bytes, `python -c "import secrets; print(secrets.token_hex(32))"`), other keys | stage 1 |
+| `prod.env` | the app's settings, `/opt/homebrew/.env`: `HOMEBREW_ID_CLIENT_ID` (id.voronin.app client), `HOMEBREW_LOGIN_KEY` (signs the sign-in flow cookie: hex of 32+ random bytes, `python -c "import secrets; print(secrets.token_hex(32))"`), `HOMEBREW_DND_JWKS_URL`, `HOMEBREW_PUBLIC_URL`, `HOMEBREW_GA_ID`, `HOMEBREW_SENTRY_DSN`, `HOMEBREW_SENTRY_WEB_DSN` | stage 1 |
+| `database.env` | `HOMEBREW_DATABASE_URL` of the app role `homebrew_app`, `/opt/homebrew/database.env` | vps-infra `new_project_secrets.py` |
+| `migrate.env` | `HOMEBREW_DATABASE_URL` of the owner role `homebrew`, only for the migrate step | vps-infra `new_project_secrets.py` |
+| `server.toml` | host, user, port of the VPS | stage 1 |
+| `ssh/deploy_ed25519` | this project's deploy key (`ssh-keygen -t ed25519 -C homebrew-deploy`); the public half goes to vps-infra `projects/homebrew.toml` | stage 1 |
+
+## Deploy
+
+Production runs on the shared VPS of [vps-infra](https://github.com/ihor-voronin/vps-infra): one container
+`homebrew-app` (`deploy/compose.yml`, `mem_limit: 192m`, logs rotated 3 × 10 MB) on the networks `edge` (the
+shared Caddy, `deploy/site.caddy`) and `pg` (the shared PostgreSQL). A green CI on main runs
+`.github/workflows/deploy.yml`, which calls vps-infra's `deploy-app.yml@v1`: it builds the `runtime` image
+(`Dockerfile`: the SPA, the Python environment from `uv.lock`, dnd-sheet's `contract/`; uid 10001; `HEALTHCHECK` on
+`/healthz`; the build arg `GIT_SHA` becomes `HOMEBREW_RELEASE`, the release in Sentry), migrates with
+`python -m homebrew.db migrate` as the owner role (`deploy/project.toml`), starts the app as `homebrew_app`, waits
+for its health and `https://homebrew.voronin.app/healthz`, and rolls back on failure. Actions → Rollback swaps the
+running release with the previous one.
+
+The edge (`deploy/site.caddy`): HSTS, `nosniff`, no frames, a Content-Security-Policy (the app's own scripts, gtag
+after consent, the brand status pages' one inline script by its sha256: `python scripts/csp_hashes.py`; a test fails
+when a status page's script changes and the CSP did not), request bodies up to 512 KB, a year of cache for the
+hashed `/assets/*`, and vps-infra's 502/503/504 and «оновлюється» pages through `import status homebrew`.
+
+**Memory** (measured 2026-11-30 on the runtime image with 192 MB, Sentry SDK loaded, `docker stats --no-stream`):
+62 MiB right after start, 66–68 MiB once warm, at most 76 MiB in samples while publishing ~50 entries with their
+PNG cards (cgroup `memory.peak`, page cache included: 87 MiB).
+
+### First deploy (owner runbook)
+
+1. **Repository.** Add the git-crypt key as the Actions secret `GIT_CRYPT_KEY` (`git-crypt export-key` → base64,
+   as in dnd-sheet). The deploy key is already in `deploy/secrets/ssh/deploy_ed25519` (its public half:
+   `deploy_ed25519.pub`).
+2. **vps-infra.** `projects/homebrew.toml` (slug `homebrew`, domain `homebrew.voronin.app`, `database = true`,
+   the deploy key's public half), then
+   `python scripts/new_project_secrets.py homebrew --app-repo ../voronin.app.homebrew --url-env HOMEBREW_DATABASE_URL`
+   (writes `deploy/secrets/database.env` and `migrate.env` here: commit them). Merge, `terraform apply`
+   (DNS `homebrew`), then the platform deploy (database, roles, the edge status pages).
+3. **Deploy.** Set the repository variable `DEPLOY_ENABLED` to `true` (Settings → Secrets and variables → Actions →
+   Variables); until then deploy.yml does nothing. Then press Deploy or push to main.
+4. **id.voronin.app.** Once DNS answers, the client `homebrew-web` gets its back-channel logout URL
+   `https://homebrew.voronin.app/api/v1/auth/backchannel-logout` (the «id.voronin.app owner»).
+5. **Check.** `https://homebrew.voronin.app/healthz` → 200; sign in, create a spell, publish it, open its card and
+   its PNG.
 
 ## Rules for main (only the owner merges)
 
