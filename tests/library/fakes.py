@@ -50,5 +50,8 @@ class FakeCatalog:
     def view(self, entry_id: str) -> EntryView | None:
         return self.views.get(entry_id)
 
+    def views_of(self, ids: list[str]) -> dict[str, EntryView]:
+        return {i: self.views[i] for i in ids if i in self.views}
+
     def by_author(self, sub: str) -> list[EntryView]:
         return [v for v in self.views.values() if v.author_sub == sub]

@@ -1,10 +1,11 @@
 """In-memory stand-ins for the authoring service's ports."""
 
 import copy
+from collections import Counter
 from datetime import UTC, datetime
 
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import EntrySummary, EntryVersion, HomebrewEntry, Visibility
 from homebrew.authoring.domain.errors import StaleDraft, VersionConflict
 from homebrew.shared.events import DomainEvent, EventBus
 
@@ -36,26 +37,87 @@ class RecordingBus(EventBus):
         return [event for event in self.events if isinstance(event, event_type)]
 
 
+class Counting:
+    """Wraps a store and counts the calls of its methods by name (`calls`), passing them through: with the
+    PostgreSQL stores each call is one query, so this is a list path's query count."""
+
+    def __init__(self, inner: object) -> None:
+        self._inner = inner
+        self.calls: Counter[str] = Counter()
+
+    def __getattr__(self, name: str):
+        attribute = getattr(self._inner, name)
+        if not callable(attribute):
+            return attribute
+
+        def counted(*args, **kwargs):
+            self.calls[name] += 1
+            return attribute(*args, **kwargs)
+
+        return counted
+
+    @property
+    def total(self) -> int:
+        return sum(self.calls.values())
+
+
 class InMemoryEntryStore:
     def __init__(self) -> None:
         self.entries: dict[str, HomebrewEntry] = {}
         self.versions: dict[str, list[EntryVersion]] = {}
+        self.draft_hashes: dict[str, str | None] = {}
 
-    def create(self, entry: HomebrewEntry) -> None:
+    def create(self, entry: HomebrewEntry, draft_hash: str | None = None) -> None:
         self.entries[entry.id] = copy.deepcopy(entry)
         self.versions[entry.id] = []
+        self.draft_hashes[entry.id] = draft_hash
 
     def get(self, entry_id: str) -> HomebrewEntry | None:
         entry = self.entries.get(entry_id)
         return copy.deepcopy(entry) if entry else None
 
-    def save_draft(self, entry_id: str, draft: Draft, expected_rev: int) -> int:
+    def save_draft(self, entry_id: str, draft: Draft, expected_rev: int, draft_hash: str | None = None) -> int:
         entry = self.entries[entry_id]
         if entry.draft_rev != expected_rev:
             raise StaleDraft(entry_id, expected_rev)
         entry.draft = draft
         entry.draft_rev += 1
+        self.draft_hashes[entry_id] = draft_hash
         return entry.draft_rev
+
+    def set_draft_hash(self, entry_id: str, draft_rev: int, draft_hash: str) -> None:
+        entry = self.entries[entry_id]
+        if entry.draft_rev == draft_rev and self.draft_hashes.get(entry_id) is None:
+            self.draft_hashes[entry_id] = draft_hash
+
+    def summaries_by_author(self, sub: str) -> list[EntrySummary]:
+        mine = [e for e in self.entries.values() if e.author_sub == sub and e.archived_at is None]
+        return [self._summary(e) for e in sorted(mine, key=lambda e: (e.created_at is None, e.created_at, e.id))]
+
+    def summaries(self, ids: list[str]) -> list[EntrySummary]:
+        return [self._summary(self.entries[i]) for i in dict.fromkeys(ids) if i in self.entries]
+
+    def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:
+        return [v for entry_id, n in wanted if (v := self.version(entry_id, n)) is not None]
+
+    def _summary(self, entry: HomebrewEntry) -> EntrySummary:
+        latest = self.version(entry.id, entry.latest_version) if entry.latest_version else None
+        return EntrySummary(
+            id=entry.id,
+            author_sub=entry.author_sub,
+            category=entry.category,
+            visibility=entry.visibility,
+            show_author=entry.show_author,
+            draft_rev=entry.draft_rev,
+            latest_version=entry.latest_version,
+            forked_from=entry.forked_from,
+            archived_at=entry.archived_at,
+            created_at=entry.created_at,
+            name_uk=entry.draft.name_uk,
+            draft_hash=self.draft_hashes.get(entry.id),
+            latest_name_uk=None if latest is None else latest.compendium.get("name_uk"),
+            latest_hash=None if latest is None else latest.hash,
+        )
 
     def add_version(self, version: EntryVersion) -> None:
         entry = self.entries[version.entry_id]

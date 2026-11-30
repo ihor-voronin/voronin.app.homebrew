@@ -24,6 +24,13 @@ class PostgresUserStore:
             row = conn.execute("SELECT sub, name, picture FROM users WHERE sub = %s", (sub,)).fetchone()
         return User(*row) if row else None
 
+    def names(self, subs: list[str]) -> dict[str, str]:
+        if not subs:
+            return {}
+        with self._connection() as conn:
+            rows = conn.execute("SELECT sub, name FROM users WHERE sub = ANY(%s)", (list(subs),)).fetchall()
+        return dict(rows)
+
     def upsert(self, user: User) -> None:
         with self._connection() as conn:
             conn.execute(

@@ -31,6 +31,9 @@ class InMemoryUserStore:
     def get(self, sub: str) -> User | None:
         return self.users.get(sub)
 
+    def names(self, subs: list[str]) -> dict[str, str]:
+        return {sub: self.users[sub].name for sub in subs if sub in self.users}
+
     def upsert(self, user: User) -> None:
         self.users[user.sub] = user
 

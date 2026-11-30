@@ -27,6 +27,10 @@ class EntryCatalog(Protocol):
 
     def view(self, entry_id: str) -> EntryView | None: ...
 
+    def views_of(self, ids: list[str]) -> dict[str, EntryView]:
+        """The entries with these ids by id, in one lookup; unknown ids are left out."""
+        ...
+
     def by_author(self, sub: str) -> list[EntryView]:
-        """The author's own entries, archived and unpublished included (the library filters)."""
+        """The author's own entries that are not archived, unpublished ones included (the library filters)."""
         ...

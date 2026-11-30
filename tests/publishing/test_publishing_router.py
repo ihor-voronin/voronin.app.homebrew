@@ -8,9 +8,11 @@ from pathlib import Path
 import pytest
 from authoring.fakes import FixedClock, at
 from dnd_keys import DROP, JWKS_URL, DndKey, FakeJwks, LocalJwks, follows, foreign_alg, hs256_with, unsigned
+from fastapi.responses import JSONResponse
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
+from homebrew.authoring.application.service import VERSIONS_PER_QUERY
 from homebrew.identity.domain.user import IdProfile
 from homebrew.main import create_app
 from homebrew.publishing.infrastructure.dnd_jwt import MAX_BYTES, DndJwtVerifier, UrllibJwksFetcher
@@ -436,3 +438,31 @@ def test_latest_versions_needs_a_token() -> None:
             headers={"Authorization": f"Bearer {w.token(scope='library:write')}"},
         )
     )
+
+
+# --- the library streamed (N1) -------------------------------------------------------
+
+
+def test_library_body_is_what_json_response_renders() -> None:
+    w = World()
+    count = VERSIONS_PER_QUERY * 2 + 3  # several batches of version bodies
+    own = [w.published(w.bob, name=f"Закляття «{n}» ✓") for n in range(count)]
+    w.republish(own[0], "Друга версія", author=w.bob)
+
+    response = w.library()
+
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/json"
+    entries = response.json()["entries"]
+    assert [entry["id"] for entry in entries] == sorted(own)  # the library's order (created at one moment: by id)
+    # Byte for byte what the whole list through `JSONResponse` gave before it was streamed.
+    assert response.content == JSONResponse({"entries": entries}).body
+
+
+def test_empty_library_body() -> None:
+    w = World()
+
+    response = w.library()
+
+    assert response.content == b'{"entries":[]}'
+    assert response.headers["content-type"] == "application/json"
