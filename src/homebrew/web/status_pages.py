@@ -1,9 +1,9 @@
-"""The brand's status pages (`voronin.app.brand` 25365bb, `pages/homebrew/`) for errors outside `/api`.
+"""The brand's status pages (`voronin.app.brand` 1f86c07, `pages/homebrew/`) for errors outside `/api`.
 
 Each is one self-contained file, served as it is with the real status, `X-Robots-Tag: noindex` and, on 5xx,
 `Cache-Control: no-store`. The page fills the address and the time itself. The service adds the sign-in path to
-the 401 page, drops the request-id row (there is no request id) and, below 500, the analytics script (a broken
-link is a view; a failing page must not load more).
+the 401 page and drops the request-id row (there is no request id). They carry no analytics: a 404 of `/e/{id}`
+would report the id.
 """
 
 from functools import cache
@@ -12,8 +12,6 @@ from urllib.parse import quote
 
 from fastapi import Request
 from fastapi.responses import HTMLResponse
-
-from homebrew.web.analytics import umami_tag
 
 #: The codes the brand ships a page for; any other 4xx is shown as 400, any other 5xx as 500.
 PAGES = (400, 401, 403, 404, 410, 413, 429, 500)
@@ -39,6 +37,4 @@ def status_page(request: Request, status: int) -> HTMLResponse:
     headers = {"X-Robots-Tag": "noindex"}
     if status >= 500:
         headers["Cache-Control"] = "no-store"
-    else:
-        page = page.replace("</head>", f"{umami_tag(request.app.state.settings)}</head>", 1)
     return HTMLResponse(page, status_code=status, headers=headers)

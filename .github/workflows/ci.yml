@@ -54,6 +54,11 @@ jobs:
       - name: Frontend build
         working-directory: frontend
         run: npm run build
+      - name: The build has no Google Fonts and ships the self-hosted woff2
+        working-directory: frontend
+        run: |
+          ! grep -rq "fonts.g" dist
+          ls dist/assets/*.woff2 > /dev/null
       - name: Secrets are encrypted
         run: python scripts/check_secrets_encrypted.py
       - name: Rulesets parse

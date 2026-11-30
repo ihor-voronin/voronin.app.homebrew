@@ -57,7 +57,8 @@ describe("PublishDialog", () => {
     await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
 
     await waitFor(() => expect(onPublished).toHaveBeenCalled());
-    expect(track).toHaveBeenCalledWith("entry-publish", { kind: "spell" });
+    expect(track).toHaveBeenCalledTimes(1);
+    expect(track.mock.calls[0][0]({ url: "real" })).toMatchObject({ name: "entry-publish", data: { kind: "spell" } });
   });
 
   it("hands the 422 problems to the editor and does not track", async () => {
