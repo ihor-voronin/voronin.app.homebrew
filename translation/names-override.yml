@@ -3,18 +3,8 @@
 # `dnd` (dnd-sheet's name_uk, checked against the pinned file: a re-pin that changes it fails a test) and `uk`
 # (homebrew's name, used instead: in «a name dnd-sheet has is dnd-sheet's» and in the forbidden-word exemptions).
 #
-# Wand: dnd-sheet writes «Палочка» (Russian), Ukrainian is «паличка» (homebrew's avoid list forbids «палочк»).
-# The dnd-sheet owner has been told; when dnd-sheet's names change, re-pin and drop the entries here.
+# Empty since the re-pin at dnd-sheet 085eb33: dnd-sheet now writes «Паличка …» itself (it wrote «Палочка …», which
+# the eleven entries here corrected). Keep the mechanism for the next name homebrew must write differently; tell the
+# dnd-sheet owner, and drop the entry when dnd-sheet's name changes.
 
-overrides:
-- {file: names/items/names-15.json, id: phb-2014/item/wand, dnd: Палочка, uk: Паличка}
-- {file: names/items/names-15.json, id: xgte/item/wand-of-conducting, dnd: Палочка диригування, uk: Паличка диригування}
-- {file: names/items/names-15.json, id: tftyp/item/wand-of-entangle, dnd: Палочка заплутування, uk: Паличка заплутування}
-- {file: names/items/names-15.json, id: dmg-2014/item/wand-of-orcus, dnd: Палочка Оркуса, uk: Паличка Оркуса}
-- {file: names/items/names-15.json, id: xgte/item/wand-of-pyrotechnics, dnd: Палочка піротехніки, uk: Паличка піротехніки}
-- {file: names/items/names-15.json, id: twbtw/item/wand-of-scowls, dnd: Палочка насупленості, uk: Паличка насупленості}
-- {file: names/items/names-15.json, id: twbtw/item/wand-of-smiles, dnd: Палочка усмішок, uk: Паличка усмішок}
-- {file: names/items/names-15.json, id: oota/item/wand-of-viscid-globs, dnd: Палочка липких грудок, uk: Паличка липких грудок}
-- {file: names/items/names-15.json, id: hotdq/item/wand-of-winter, dnd: Палочка зими, uk: Паличка зими}
-- {file: names/items/names-15.json, id: erftlw/item/wand-sheath, dnd: Піхви для палочки, uk: Піхви для палички}
-- {file: names/items/names-15.json, id: phb-2014/item/yew-wand, dnd: Тисова палочка, uk: Тисова паличка}
+overrides: []

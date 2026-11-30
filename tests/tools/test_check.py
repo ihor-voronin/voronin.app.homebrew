@@ -439,8 +439,17 @@ def test_a_glossary_avoid_hit_is_reported():
 
 
 def test_a_homebrew_avoid_hit_is_reported():
+    found = one_uk(
+        lambda r: r["draft"]["data"].update(at_higher_levels=HIGHER_UK.replace("5-го рівня", "5-го уровня"))
+    )
+    assert found == ["deepm_abhorrent-apparition: draft.data.at_higher_levels: «уровн» — пишіть «Рівень»"]
+
+
+def test_a_spelling_both_lists_forbid_is_reported_once_by_the_glossary():
     found = one_uk(lambda r: r["draft"]["data"].update(at_higher_levels=HIGHER_UK.replace("комірку", "ячейку")))
-    assert found == ["deepm_abhorrent-apparition: draft.data.at_higher_levels: «ячейк» — пишіть «Комірка закляття»"]
+    assert found == [
+        "deepm_abhorrent-apparition: draft.data.at_higher_levels: «ячейк» — за глосарієм «Комірка закляття»"
+    ]
 
 
 @pytest.mark.parametrize(
@@ -481,7 +490,7 @@ def test_a_forbidden_word_outside_a_name_is_still_reported():
 def test_the_wand_is_palychka_everywhere(wand):
     found = one_uk(text(f"{TEXT_UK} {wand}."))
     assert len(found) == 1
-    assert "— пишіть «Паличка»" in found[0]
+    assert "— за глосарієм «Паличка»" in found[0]
 
 
 #: Correct Ukrainian that no forbidden pattern may reject (the review's examples and their neighbours).
@@ -541,8 +550,7 @@ def test_few_dnd_names_need_the_exemption_and_all_are_multi_word():
 
 def test_name_overrides_match_the_pinned_names_and_trip_nothing():
     rows = name_rows()
-    overrides = read_overrides()
-    assert overrides
+    overrides = read_overrides()  # none since dnd-sheet 085eb33; the next one is held to the same
     for override in overrides:
         pinned = json.loads(read(TRANSLATION / override["file"]))
         pinned_rows = pinned["items"] if isinstance(pinned, dict) else pinned
@@ -553,7 +561,14 @@ def test_name_overrides_match_the_pinned_names_and_trip_nothing():
         assert RULES.forbidden_hits(override["uk"]) == []
 
 
-def test_a_wand_dnd_sheet_has_is_named_by_the_override():
+def test_dnd_sheets_pinned_names_write_the_wand_palychka():
+    """dnd-sheet 085eb33 writes «Паличка …» itself, which is why names-override.yml is empty now."""
+    names = [row["name_uk"] for found in name_rows().values() for row in found]
+    assert not [name for name in names if "палочк" in name.lower()]
+    assert "Паличка зими" in names
+
+
+def test_a_wand_dnd_sheet_has_is_named_as_dnd_sheet_names_it():
     en = item_en()
     en["source_key"] = "vom_wand-of-winter"
     en["draft"]["name_uk"] = en["draft"]["name_en"] = "Wand of Winter"

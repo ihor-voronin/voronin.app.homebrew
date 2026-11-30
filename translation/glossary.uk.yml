@@ -219,6 +219,9 @@ terms:
   source: tbd
   citation: null
   status: draft
+  note: 'У художніх текстах «заклинання» = incantation (Incantations of Iriolarthas, стародавні заклинання).'
+  avoid_code:
+  - '[Зз]аклинан'
 - id: spell.cantrip
   en: Cantrip
   uk: Заговір
@@ -236,6 +239,7 @@ terms:
   status: draft
   avoid:
   - (?<![а-яіїєґ])[Сс]лот(?:и|ів|у|ом)?(?![а-яіїєґ])
+  - '[Яя]чейк'
 - id: spell.spell_level
   en: Spell Level
   uk: Рівень закляття
@@ -524,3 +528,12 @@ terms:
   source: tbd
   citation: null
   status: draft
+- id: item.wand
+  en: Wand
+  uk: Паличка
+  source: own
+  citation: null
+  status: draft
+  note: 'Паличка вогняних куль, Паличка магічних снарядів. «Палочка» — російське слово.'
+  avoid:
+  - '[Пп]алочк'

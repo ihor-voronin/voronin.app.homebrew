@@ -72,8 +72,8 @@ homebrew.
       *thaumaturgy* → «чудотворство», *dispel magic* → «розвіювання магії»;
     - риси — `translation/names/feats.json`;
     - предмети — `translation/names/items/names-NN.json`, ключ `id` закінчується англійською назвою через дефіси
-      (`…/item/bag-of-holding`); виправлення homebrew — `translation/names-override.yml` (dnd-sheet пише «Палочка …»,
-      homebrew — «Паличка …»: «Паличка зими», «Тисова паличка»), вони важать більше за `names/`;
+      (`…/item/bag-of-holding`): «Паличка зими», «Тисова паличка»; виправлення homebrew, якщо колись будуть, —
+      `translation/names-override.yml`, вони важать більше за `names/`;
     - класи, види, підкласи — `translation/names/terms.json` (wizard → маг, cleric → жрець, ranger → слідопит);
     - зброя й обладунки — таблиця нижче.
 

@@ -144,7 +144,17 @@ class Rules:
     exempt_names: tuple[str, ...] = ()
 
     def forbidden_hits(self, text: str) -> list[Hit]:
-        return [(rule, found) for rule in self.forbidden for found in rule.pattern.finditer(text)]
+        """Every forbidden spelling in `text`. Where homebrew's list and dnd-sheet's glossary both forbid the same text
+        (both have «ячейка» and «палочка»; homebrew's also in capitals), the glossary's rule alone reports it."""
+        hits: list[Hit] = []
+        for rule in self.forbidden:
+            for found in rule.pattern.finditer(text):
+                if rule.glossary or not any(
+                    kept_rule.glossary and found.start() < kept.end() and kept.start() < found.end()
+                    for kept_rule, kept in hits
+                ):
+                    hits.append((rule, found))
+        return hits
 
     def exempt(self, text: str, hit: Hit) -> bool:
         """The hit lies inside a dnd-sheet name written in the text (in any case form)."""
