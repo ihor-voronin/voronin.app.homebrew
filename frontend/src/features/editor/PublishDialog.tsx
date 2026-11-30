@@ -68,13 +68,18 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, onClose,
           <Button variant="ghost" type="button" onClick={onClose}>
             Скасувати
           </Button>
-          <Button variant="primary" type="button" onClick={() => void confirm()} aria-busy={busy || undefined} disabled={busy}>
+          <Button variant="primary" type="submit" form="entry-publish" aria-busy={busy || undefined} disabled={busy}>
             Опублікувати
           </Button>
         </>
       }
     >
-      <form id="entry-publish" name="entry-publish" className="vo-stack" onSubmit={(event) => event.preventDefault()}>
+      <form id="entry-publish" name="entry-publish" className="vo-stack" 
+        onSubmit={(event) => {
+          event.preventDefault();
+          void confirm();
+        }}
+      >
         {error ? <Notice tone="error" title={error} /> : null}
         <fieldset className="vo-fieldset">
           <legend className="vo-label">Хто бачить</legend>

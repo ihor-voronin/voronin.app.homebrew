@@ -83,6 +83,7 @@ describe("CardPage", () => {
     const create = vi.fn(() => "blob:http://localhost/abc");
     const revoke = vi.fn();
     vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke }));
+    const timers = vi.spyOn(globalThis, "setTimeout");
     const clicked: { download: string; href: string; connected: boolean }[] = [];
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
       clicked.push({ download: this.download, href: this.getAttribute("href") ?? "", connected: this.isConnected });
@@ -95,8 +96,35 @@ describe("CardPage", () => {
     expect(clicked[0]).toEqual({ download: "card.png", href: "blob:http://localhost/abc", connected: false });
     expect(create).toHaveBeenCalledTimes(1);
     expect((create.mock.calls[0] as unknown as [Blob])[0]).toBeInstanceOf(Blob);
-    await waitFor(() => expect(revoke).toHaveBeenCalledWith("blob:http://localhost/abc"));
+    // the blob address lives 30 s (a slow save dialog), then is revoked
+    expect(revoke).not.toHaveBeenCalled();
+    expect(timers.mock.calls.some(([, delay]) => delay === 30_000)).toBe(true);
     expect(document.querySelector("a[download]")).toBeNull();
+  });
+
+  it("«PNG» is busy and disabled while the file is fetched: no second download", async () => {
+    let release: (value: Response) => void = () => {};
+    const slow = new Promise<Response>((resolve) => (release = resolve));
+    stubApi({
+      "GET /api/v1/me": NOT_SIGNED_IN,
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+    });
+    const base = globalThis.fetch;
+    vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input).endsWith("card.png") ? slow : base(input, init),
+    );
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: () => "blob:x", revokeObjectURL: () => {} }));
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    renderCard();
+
+    const button = await screen.findByRole("button", { name: "PNG" });
+    await userEvent.click(button);
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute("aria-busy", "true");
+
+    release(new Response("PNG"));
+    await waitFor(() => expect(button).toBeEnabled());
   });
 
   it("a failed «PNG» download says so and leaves the page working", async () => {

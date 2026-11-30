@@ -10,5 +10,5 @@ export async function downloadCard(id: string, version: number): Promise<void> {
   link.href = href;
   link.download = "card.png";
   link.click();
-  setTimeout(() => URL.revokeObjectURL(href), 1000);
+  setTimeout(() => URL.revokeObjectURL(href), 30_000);
 }

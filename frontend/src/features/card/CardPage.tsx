@@ -62,6 +62,7 @@ export function CardPage() {
   });
 
   const [pngFailed, setPngFailed] = useState(false);
+  const [pngBusy, setPngBusy] = useState(false);
 
   const name = String(version.data?.compendium.name_uk ?? "");
   const kind = kindOf(entry.data?.category ?? "");
@@ -148,9 +149,14 @@ export function CardPage() {
         ) : null}
         <Button
           variant="secondary"
+          aria-busy={pngBusy || undefined}
+          disabled={pngBusy}
           onClick={() => {
             setPngFailed(false);
-            downloadCard(info.id, latest).catch(() => setPngFailed(true));
+            setPngBusy(true);
+            downloadCard(info.id, latest)
+              .catch(() => setPngFailed(true))
+              .finally(() => setPngBusy(false));
           }}
         >
           PNG
