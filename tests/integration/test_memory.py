@@ -7,7 +7,8 @@ recomputes every hash, as it does after any release that changes the build.
 The image runs with `--memory 160m --memory-swap 160m` (production's `mem_limit`; no swap to hide in), with the
 Ukrainian analyzer of the catalog loaded at startup (pymorphy3, ~18 MiB), and is called from outside the container:
 every entry made public through `PUT /api/v1/entries/{id}/sharing` (the app writes 200 catalog rows, lemmatizing each
-name), `/api/v1/mine` (cold, then warm), `/api/v1/library/me`, dnd-sheet's `/api/v1/library` (the whole ~100 MB
+name), `GET /api/v1/catalog` (a word-form search, page 1, page 2 signed in, five rounds), `/api/v1/mine`
+(cold, then warm), `/api/v1/library/me`, dnd-sheet's `/api/v1/library` (the whole ~100 MB
 body, then 304, then three bodies at once) and `/api/v1/versions/latest` for every id. The container must not be
 OOM-killed; the cgroup's memory is sampled during each call and logged (`-o log_cli=true --log-cli-level=INFO`, or
 written to the file `HOMEBREW_MEMORY_REPORT` names). `HOMEBREW_MEMORY_IMAGE` runs the same load against another
@@ -53,7 +54,7 @@ logger = logging.getLogger(__name__)
 IMAGE = os.environ.get("HOMEBREW_MEMORY_IMAGE", "homebrew:local")
 ENTRIES = int(os.environ.get("HOMEBREW_MEMORY_ENTRIES", "200"))
 #: Which calls to make (to measure one path alone against an image where an earlier one is fatal).
-CALLS = os.environ.get("HOMEBREW_MEMORY_CALLS", "catalog,mine,library_me,dnd_library,latest").split(",")
+CALLS = os.environ.get("HOMEBREW_MEMORY_CALLS", "catalog,catalog_api,mine,library_me,dnd_library,latest").split(",")
 SPELL = Path(__file__).resolve().parents[1] / "authoring" / "fixtures" / "spell.json"
 SUB = "sub-memory"
 #: Production's `mem_limit` (deploy/compose.yml) and the peak this load must stay under.
@@ -143,7 +144,8 @@ def get(
                 chunks.append(chunk)
             return response.status, {k.lower(): v for k, v in response.headers.items()}, b"".join(chunks)
     except urllib.error.HTTPError as error:
-        return error.code, {k.lower(): v for k, v in error.headers.items()}, error.read()
+        with error:  # closed here: an open 4xx is a ResourceWarning later
+            return error.code, {k.lower(): v for k, v in error.headers.items()}, error.read()
 
 
 def seed(owner_url: str, token: str, count: int) -> list[str]:
@@ -261,6 +263,25 @@ def make_public(app: App, cookie: dict[str, str]) -> str:
     page = store.search(CatalogQuery(q="ланцюгом"), PAGE_SIZE)  # the fixture's «Іскристий ланцюг», a word form
     assert page.total == len(app.ids) and len(page.items) == min(PAGE_SIZE, len(app.ids)), page.total
     return f"{len(app.ids)} rows; search «ланцюгом»: {page.total} hits"
+
+
+def catalog_api(app: App, cookie: dict[str, str]) -> str:
+    """The route itself over the 200 rows: a word-form search and a plain page, anonymous, then page 2 signed in,
+    each several times (the query path, its names join and the response)."""
+    for _ in range(5):
+        status, headers, body = get(f"{app.url}/api/v1/catalog?q=%D0%BB%D0%B0%D0%BD%D1%86%D1%8E%D0%B3%D0%BE%D0%BC", {})
+        assert status == 200, body[:500]
+        found = json.loads(body)
+        assert found["total"] == ENTRIES and len(found["items"]) == min(PAGE_SIZE, ENTRIES), body[:300]
+        assert headers["cache-control"] == "private, no-store"
+        assert found["items"][0]["author"] == "Памʼять"
+        status, _, body = get(f"{app.url}/api/v1/catalog", {})
+        assert status == 200, body[:500]
+        status, _, body = get(f"{app.url}/api/v1/catalog?page=2", {})
+        assert status == 401 and json.loads(body)["code"] == "sign_in_required", body[:300]
+        status, _, body = get(f"{app.url}/api/v1/catalog?page=2&kind=spell&level=1", cookie)
+        assert status == 200, body[:500]
+    return f"{len(found['items'])} of {found['total']} items, {len(body)} B"
 
 
 @pytest.fixture(scope="module")
@@ -397,6 +418,11 @@ def test_list_paths_fit_in_the_memory_limit(app: App) -> None:
     idle, idle_peak = mib(cgroup(app.name, "memory.current")), mib(cgroup(app.name, "memory.peak"))
     calls = [
         ("catalog", "catalog: every entry made public (rows written by the app)", lambda: make_public(app, cookie)),
+        (
+            "catalog_api",
+            "GET /api/v1/catalog (q, anonymous page 1, 401 on page 2, signed-in page 2) x5",
+            lambda: catalog_api(app, cookie),
+        ),
         ("mine", "/api/v1/mine (cold: every stored hash is another build's, all recomputed)", mine),
         ("mine", "/api/v1/mine (warm)", mine),
         ("library_me", "/api/v1/library/me", library_me),
