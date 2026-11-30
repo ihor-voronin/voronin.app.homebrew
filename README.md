@@ -13,7 +13,7 @@ pick from it in the wizard and on level-up.
 
 ## Status
 
-Nothing runs yet. Stage 1 (MVP) starts with a written plan in `docs/`.
+Nothing runs yet. Stage 1 (MVP) plan: [docs/superpowers/plans/2026-11-30-stage-1-mvp.md](docs/superpowers/plans/2026-11-30-stage-1-mvp.md).
 
 ## How it fits together
 
