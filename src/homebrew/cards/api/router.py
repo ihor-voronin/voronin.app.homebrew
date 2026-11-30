@@ -8,9 +8,10 @@ from homebrew.identity.application.auth import SESSION_COOKIE, AuthService
 
 router = APIRouter(prefix="/api/v1", tags=["cards"])
 
-#: The same as the version route's (`GET /entries/{id}/versions/{n}`): the card is as visible as the version.
+#: The card is as visible as the version (authoring decides), but not immutable: it names the author, and
+#: `show_author` can change after publishing, so a shared card is cached for an hour only.
 MAX_VERSION = 1_000_000
-IMMUTABLE = {"Cache-Control": "public, max-age=31536000, immutable"}
+SHARED = {"Cache-Control": "public, max-age=3600"}
 PRIVATE = {"Cache-Control": "private, no-store"}
 
 
@@ -32,4 +33,4 @@ def get_card(
         raise NotFound(f"{entry_id}@{n}")
     service: CardService = request.app.state.cards
     card = service.card(sub, entry_id, n)
-    return Response(card.png, media_type="image/png", headers=IMMUTABLE if card.shared else PRIVATE)
+    return Response(card.png, media_type="image/png", headers=SHARED if card.shared else PRIVATE)

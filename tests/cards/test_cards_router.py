@@ -16,7 +16,7 @@ from homebrew.main import Deps, create_app
 
 BASE = "https://testserver"
 FIXTURES = Path(__file__).parent.parent / "authoring" / "fixtures"
-IMMUTABLE = "public, max-age=31536000, immutable"
+SHARED = "public, max-age=3600"
 
 
 def draft_of(category: str = "spell") -> dict:
@@ -84,14 +84,14 @@ def test_failing_render_does_not_fail_publish(caplog: pytest.LogCaptureFixture) 
     assert "boom" in caplog.text
 
 
-def test_card_route_immutable_cache(w: World) -> None:
+def test_card_route_cached_for_an_hour_not_immutable(w: World) -> None:
     entry_id = w.published()
 
     response = w.anon.get(card_url(entry_id))
 
     assert response.status_code == 200
     assert response.headers["content-type"] == "image/png"
-    assert response.headers["cache-control"] == IMMUTABLE
+    assert response.headers["cache-control"] == SHARED
     assert Image.open(io.BytesIO(response.content)).size == (750, 1050)
 
 
