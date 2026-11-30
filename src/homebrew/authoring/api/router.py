@@ -227,7 +227,7 @@ def mine(request: Request, response: Response, user: CurrentUser = Depends(curre
             {
                 "id": row.entry.id,
                 "category": row.entry.category,
-                "name_uk": row.entry.draft.name_uk,
+                "name_uk": row.entry.name_uk,
                 "visibility": row.entry.visibility.value,
                 "show_author": row.entry.show_author,
                 "latest_version": row.entry.latest_version,

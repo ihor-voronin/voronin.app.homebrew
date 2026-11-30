@@ -66,6 +66,45 @@ class EntryVersion:
     published_at: datetime
 
 
+#: `DraftHash.value` of a draft that does not build (incomplete): never equal to a version's hash. Told apart from
+#: "not known" (`None`), so a draft that does not build is not rebuilt on every list.
+NO_BUILD = ""
+
+
+@dataclass(frozen=True)
+class DraftHash:
+    """What publishing a draft would hash to (`content_hash`, or `NO_BUILD`), and the build key of the code and
+    contract that computed it. The store keeps it with the draft revision it was computed for; it counts only while
+    both the revision and the build key are still current."""
+
+    value: str
+    build: str
+
+
+@dataclass(frozen=True)
+class EntrySummary:
+    """An entry for the lists, without its draft or version bodies: the draft's name and hash, and the latest
+    version's name and hash (`None` while nothing is published). Read in one query for many entries."""
+
+    id: str
+    author_sub: str
+    category: str
+    visibility: Visibility
+    show_author: bool
+    draft_rev: int
+    latest_version: int
+    forked_from: str | None
+    archived_at: datetime | None
+    created_at: datetime | None
+    name_uk: str  # the draft's
+    draft_hash: str | None  # the stored hash if it is for this revision and the running build, else None; `NO_BUILD`
+    latest_name_uk: str | None
+    latest_hash: str | None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "visibility", Visibility(self.visibility))
+
+
 def content_hash(compendium: dict, mechanics: dict | None) -> str:
     """SHA-256 of the canonical JSON of both records: the same content always gives the same hash."""
     canonical = json.dumps(

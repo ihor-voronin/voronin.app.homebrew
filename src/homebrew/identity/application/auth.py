@@ -5,6 +5,7 @@ Other contexts' api layers require a signed-in user with `AuthService.require(to
 """
 
 import secrets
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 from homebrew.identity.domain.errors import IdError
@@ -85,6 +86,10 @@ class AuthService:
     def user(self, sub: str) -> User | None:
         """Who a `sub` is (for other contexts that show an author's name and picture)."""
         return self._users.get(sub)
+
+    def names(self, subs: Iterable[str]) -> dict[str, str]:
+        """Display name by `sub`, for many authors in one lookup (unknown subs are left out)."""
+        return self._users.names(list(dict.fromkeys(subs)))
 
     def require(self, token: str | None) -> User:
         user = self.current(token)

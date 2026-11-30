@@ -8,9 +8,11 @@ from pathlib import Path
 import pytest
 from authoring.fakes import FixedClock, at
 from dnd_keys import DROP, JWKS_URL, DndKey, FakeJwks, LocalJwks, follows, foreign_alg, hs256_with, unsigned
+from fastapi.responses import JSONResponse
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
+from homebrew.authoring.application.service import VERSIONS_PER_QUERY
 from homebrew.identity.domain.user import IdProfile
 from homebrew.main import create_app
 from homebrew.publishing.infrastructure.dnd_jwt import MAX_BYTES, DndJwtVerifier, UrllibJwksFetcher
@@ -436,3 +438,60 @@ def test_latest_versions_needs_a_token() -> None:
             headers={"Authorization": f"Bearer {w.token(scope='library:write')}"},
         )
     )
+
+
+# --- the library streamed (N1) -------------------------------------------------------
+
+
+def test_library_body_is_what_json_response_renders() -> None:
+    w = World()
+    count = VERSIONS_PER_QUERY * 2 + 3  # several batches of version bodies
+    own = [w.published(w.bob, name=f"Закляття «{n}» ✓") for n in range(count)]
+    w.republish(own[0], "Друга версія", author=w.bob)
+
+    response = w.library()
+
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/json"
+    entries = response.json()["entries"]
+    assert [entry["id"] for entry in entries] == sorted(own)  # the library's order (created at one moment: by id)
+    # Byte for byte what the whole list through `JSONResponse` gave before it was streamed.
+    assert response.content == JSONResponse({"entries": entries}).body
+
+
+def test_empty_library_body() -> None:
+    w = World()
+
+    response = w.library()
+
+    assert response.content == b'{"entries":[]}'
+    assert response.headers["content-type"] == "application/json"
+
+
+def test_a_failure_mid_stream_is_reported_and_never_a_valid_short_list(monkeypatch) -> None:
+    w = World()
+    for n in range(VERSIONS_PER_QUERY + 1):
+        w.published(w.bob, name=f"Закляття {n}")
+    store = w.deps.entries
+    real = store.versions_of
+    calls: list[int] = []
+
+    def fails_the_second_time(wanted):
+        calls.append(len(wanted))
+        if len(calls) == 2:
+            raise RuntimeError("the database went away")
+        return real(wanted)
+
+    monkeypatch.setattr(store, "versions_of", fails_the_second_time)
+    reported: list[BaseException] = []
+    monkeypatch.setattr("homebrew.publishing.api.router.report_unhandled", reported.append)
+    client = TestClient(w.app, base_url=BASE, raise_server_exceptions=False)
+
+    response = client.get("/api/v1/library", headers={"Authorization": f"Bearer {w.token()}"})
+
+    # The status line went out with the first chunk; the body stops without its end, so it never parses as a
+    # (shorter) library. Over a real connection the server drops it without the last chunk: an incomplete read.
+    assert response.content.startswith(b'{"entries":[{')
+    with pytest.raises(json.JSONDecodeError):
+        json.loads(response.content)
+    assert [type(error) for error in reported] == [RuntimeError]

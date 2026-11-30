@@ -52,10 +52,12 @@ class LibraryService:
             if view.latest_version >= 1 and not view.archived
         ]
         own = {item.entry_id for item in created}
+        saved_ids = [entry_id for entry_id in self._library.saved(sub) if entry_id not in own]
+        views = self._entries.views_of(saved_ids) if saved_ids else {}  # one lookup for all of them, not one each
         saved: list[LibraryItem] = []
-        for entry_id in self._library.saved(sub):
-            view = self._entries.view(entry_id)
-            if view is None or view.author_sub == sub or entry_id in own:
+        for entry_id in saved_ids:
+            view = views.get(entry_id)
+            if view is None or view.author_sub == sub:
                 continue
             saved.append(_item(view, "saved", available=view.shared and not view.archived))
         return created + saved

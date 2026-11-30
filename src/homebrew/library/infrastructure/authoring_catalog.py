@@ -1,34 +1,45 @@
-"""`EntryCatalog` over authoring's and identity's application services (wired in `homebrew.main`)."""
+"""`EntryCatalog` over authoring's and identity's application services (wired in `homebrew.main`).
 
-from collections.abc import Callable
+Built from authoring's entry summaries (no drafts, no version bodies): one query for an author's entries or for a
+list of ids, plus one for the names of the authors shown.
+"""
 
-from homebrew.authoring.application.service import AuthoringService, EntryRecord
-from homebrew.authoring.domain.entry import Visibility
+from collections.abc import Callable, Iterable
+
+from homebrew.authoring.application.service import AuthoringService
+from homebrew.authoring.domain.entry import EntrySummary, Visibility
 from homebrew.library.domain.library import EntryView
 
 
 class AuthoringCatalog:
-    def __init__(self, authoring: AuthoringService, author_name: Callable[[str], str | None]) -> None:
+    def __init__(self, authoring: AuthoringService, author_names: Callable[[Iterable[str]], dict[str, str]]) -> None:
+        """`author_names`: display name by `sub` for the given subs, in one lookup (unknown subs left out)."""
         self._authoring = authoring
-        self._author_name = author_name
+        self._author_names = author_names
 
     def view(self, entry_id: str) -> EntryView | None:
-        record = self._authoring.record(entry_id)
-        return None if record is None else self._view(record)
+        return self.views_of([entry_id]).get(entry_id)
+
+    def views_of(self, ids: list[str]) -> dict[str, EntryView]:
+        return {view.entry_id: view for view in self._views(self._authoring.summaries(ids))}
 
     def by_author(self, sub: str) -> list[EntryView]:
-        return [self._view(record) for record in self._authoring.records_of(sub)]
+        return self._views(self._authoring.summaries_of(sub))
 
-    def _view(self, record: EntryRecord) -> EntryView:
-        entry = record.entry
-        name = record.latest.compendium.get("name_uk") if record.latest else None
-        return EntryView(
-            entry_id=entry.id,
-            author_sub=entry.author_sub,
-            category=entry.category,
-            name_uk=name or entry.draft.name_uk,
-            author_name=self._author_name(entry.author_sub) if entry.show_author else None,
-            latest_version=entry.latest_version,
-            shared=entry.visibility is Visibility.LINK,
-            archived=entry.archived_at is not None,
-        )
+    def _views(self, summaries: list[EntrySummary]) -> list[EntryView]:
+        shown = {summary.author_sub for summary in summaries if summary.show_author}
+        names = self._author_names(shown) if shown else {}
+        return [
+            EntryView(
+                entry_id=summary.id,
+                author_sub=summary.author_sub,
+                category=summary.category,
+                # The latest version's name: it stays known after the entry turns private or is archived.
+                name_uk=summary.latest_name_uk or summary.name_uk,
+                author_name=names.get(summary.author_sub) if summary.show_author else None,
+                latest_version=summary.latest_version,
+                shared=summary.visibility is Visibility.LINK,
+                archived=summary.archived_at is not None,
+            )
+            for summary in summaries
+        ]

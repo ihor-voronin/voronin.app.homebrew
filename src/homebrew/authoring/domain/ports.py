@@ -4,16 +4,38 @@ from datetime import datetime
 from typing import Protocol
 
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import DraftHash, EntrySummary, EntryVersion, HomebrewEntry, Visibility
 
 
 class EntryStore(Protocol):
-    def create(self, entry: HomebrewEntry) -> None: ...
+    def create(self, entry: HomebrewEntry, draft_hash: DraftHash | None = None) -> None:
+        """`draft_hash`: the draft's hash and build key, kept for `entry.draft_rev`; `None` when not known."""
+        ...
 
     def get(self, entry_id: str) -> HomebrewEntry | None: ...
 
-    def save_draft(self, entry_id: str, draft: Draft, expected_rev: int) -> int:
-        """Saves the draft if the stored revision is `expected_rev` and returns the new one, else `StaleDraft`."""
+    def save_draft(self, entry_id: str, draft: Draft, expected_rev: int, draft_hash: DraftHash | None = None) -> int:
+        """Saves the draft, and its hash for the new revision, if the stored revision is `expected_rev` and returns
+        the new one, else `StaleDraft`."""
+        ...
+
+    def set_draft_hash(self, entry_id: str, draft_rev: int, draft_hash: DraftHash) -> None:
+        """Stores a hash computed late (none stored, or one for another revision or build): only while the draft is
+        still at `draft_rev`, so a hash of an older draft never lands on a newer one."""
+        ...
+
+    def summaries_by_author(self, sub: str, build: str) -> list[EntrySummary]:
+        """The author's entries that are not archived, oldest first, in one query: no draft or version bodies.
+        `draft_hash` is the stored one only if it was computed for the current revision under `build`."""
+        ...
+
+    def summaries(self, ids: list[str], build: str) -> list[EntrySummary]:
+        """The entries with these ids (archived ones too) in one query, as `summaries_by_author`; unknown ids are
+        left out."""
+        ...
+
+    def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:
+        """The versions `(entry id, n)` in one query; missing ones are left out, in no particular order."""
         ...
 
     def add_version(self, version: EntryVersion) -> None:
@@ -28,8 +50,6 @@ class EntryStore(Protocol):
 
     def archive(self, entry_id: str, now: datetime) -> None: ...
 
-    def by_author(self, sub: str) -> list[HomebrewEntry]: ...
-
     def count_by_author(self, sub: str) -> int:
         """The author's entries that are not archived (archiving is the user's delete and frees room)."""
         ...
@@ -41,10 +61,6 @@ class EntryStore(Protocol):
 
     def published_since(self, sub: str, since: datetime) -> int:
         """Versions published by the author's entries at or after `since`."""
-        ...
-
-    def latest_numbers(self, ids: list[str]) -> dict[str, int]:
-        """Latest version number by entry id (0 when nothing is published); unknown ids are left out."""
         ...
 
     def reassign(self, from_sub: str, to_sub: str) -> None:

@@ -4,14 +4,20 @@ Authenticated only by `Authorization: Bearer <dnd JWT>`; cookies are never looke
 nothing here. Both routes are GET, so the cross-site guard does not apply.
 """
 
+import json
+import logging
+from collections.abc import Iterable, Iterator
+
 from fastapi import APIRouter, Depends, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
-from homebrew.publishing.application.service import PublishingService
+from homebrew.publishing.application.service import DndEntry, PublishingService
 from homebrew.publishing.domain.errors import InvalidDndToken
+from homebrew.web.errors import report_unhandled
 
 router = APIRouter(prefix="/api/v1", tags=["dnd-sheet"])
+logger = logging.getLogger("homebrew.publishing")
 
 #: The library may be cached by dnd-sheet, but revalidated every time (ETag).
 LIBRARY_CACHE = "private, no-cache"
@@ -43,17 +49,38 @@ def library(request: Request, sub: str = Depends(dnd_reader)) -> Response:
     headers = {"ETag": etag, "Cache-Control": LIBRARY_CACHE}
     if _matches(request.headers.get("if-none-match"), etag):
         return Response(status_code=304, headers=headers)
-    entries = [
-        {
-            "id": entry.id,
-            "category": entry.category,
-            "version": entry.version,
-            "compendium": entry.compendium,
-            "mechanics": entry.mechanics,
-        }
-        for entry in service.library_entries(state)
-    ]
-    return JSONResponse({"entries": entries}, headers=headers)
+    body = _library_body(service.library_entries(state))
+    return StreamingResponse(body, media_type="application/json", headers=headers)
+
+
+def _library_body(entries: Iterable[DndEntry]) -> Iterator[bytes]:
+    """`{"entries": [...]}` one entry at a time, byte for byte what `JSONResponse` renders for the whole list (a
+    library of 200 large entries is ~100 MB of JSON: held at once it would not fit the container).
+
+    A failure once the body has started cannot become a 500 any more: it is logged and reported here (the error
+    middleware only sees the handler, not the body), and re-raised, so the server drops the connection without the
+    last chunk and the client sees a broken response, never a valid short list."""
+    yield b'{"entries":['
+    try:
+        for index, entry in enumerate(entries):
+            item = {
+                "id": entry.id,
+                "category": entry.category,
+                "version": entry.version,
+                "compendium": entry.compendium,
+                "mechanics": entry.mechanics,
+            }
+            yield (b"," if index else b"") + _json(item)
+    except Exception as exc:
+        logger.exception("The library body failed while streaming")
+        report_unhandled(exc)
+        raise
+    yield b"]}"
+
+
+def _json(content: object) -> bytes:
+    """As `JSONResponse.render`."""
+    return json.dumps(content, ensure_ascii=False, allow_nan=False, indent=None, separators=(",", ":")).encode("utf-8")
 
 
 @router.get("/versions/latest")

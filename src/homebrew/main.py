@@ -140,7 +140,7 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     from homebrew.cards.infrastructure.pillow_renderer import PillowCardRenderer  # noqa: PLC0415
     from homebrew.library.infrastructure.authoring_catalog import AuthoringCatalog  # noqa: PLC0415
 
-    catalog = AuthoringCatalog(authoring, lambda sub: u.name if (u := auth.user(sub)) else None)
+    catalog = AuthoringCatalog(authoring, auth.names)
     library = LibraryService(deps.library, catalog, bus, deps.clock)
     # Accounts id merged: each context moves its own rows, before identity deletes the old user.
     bus.subscribe(AccountsMerged, lambda event: authoring.reassign(event.from_sub, event.to_sub))

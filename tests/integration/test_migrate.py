@@ -22,8 +22,8 @@ TABLES = ["entries", "entry_versions", "library_saves", "sessions", "users"]
 
 def test_migrate_applies_then_noop(pg: Postgres) -> None:
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
-        assert migrations.pending(connection) == ["0001_initial"]
-        assert migrations.migrate(connection) == ["0001_initial"]
+        assert migrations.pending(connection) == ["0001_initial", "0002_entries_draft_hash"]
+        assert migrations.migrate(connection) == ["0001_initial", "0002_entries_draft_hash"]
         assert migrations.migrate(connection) == []
         assert migrations.pending(connection) == []
         found = connection.execute(

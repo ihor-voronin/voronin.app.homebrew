@@ -13,6 +13,10 @@ class Problem:
 
 
 class FormatContract(Protocol):
+    #: SHA-256 hex of everything the checks depend on (the contract's content and the checking code), so a stored
+    #: result of building and checking a draft can tell it was made under another contract.
+    fingerprint: str
+
     def data_keys(self, category: str) -> tuple[str, ...]:
         """The category's compendium `data` keys in the contract's order."""
         ...

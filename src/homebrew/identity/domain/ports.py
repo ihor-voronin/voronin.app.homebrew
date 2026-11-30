@@ -45,6 +45,10 @@ class IdProvider(Protocol):
 class UserStore(Protocol):
     def get(self, sub: str) -> User | None: ...
 
+    def names(self, subs: list[str]) -> dict[str, str]:
+        """Display name by `sub` for these subs, in one query; unknown subs are left out."""
+        ...
+
     def upsert(self, user: User) -> None:
         """Creates the user or replaces its name and picture."""
         ...

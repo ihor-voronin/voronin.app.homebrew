@@ -2,9 +2,11 @@
 and the category `data` types of `compendium-format.json`, the mechanics fields, skills and `rules` bounds of
 `mechanics-format.json`. Messages are for the author, in Ukrainian."""
 
+import hashlib
 import json
 import re
 from collections.abc import Callable
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +34,17 @@ _TYPE_NAMES = {
 Check = Callable[[str, Any], list[Problem]]
 
 
+def fingerprint(specs: tuple[dict, ...], source: bytes) -> str:
+    """The contract's content (canonical JSON: neither file formatting nor line endings count), the checking code's
+    `source` (CRLF read as LF) and the jsonschema release that runs the schema."""
+    digest = hashlib.sha256()
+    for spec in specs:
+        digest.update(json.dumps(spec, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode() + b"\0")
+    digest.update(source.replace(b"\r\n", b"\n") + b"\0")
+    digest.update(version("jsonschema").encode())
+    return digest.hexdigest()
+
+
 def repo_contract_dir() -> Path:
     """`<repo>/contract` of a source checkout (`src/homebrew/...` lives beside it)."""
     return Path(__file__).resolve().parents[4] / "contract"
@@ -39,6 +52,7 @@ def repo_contract_dir() -> Path:
 
 class JsonFormatContract:
     def __init__(self, schema: dict, format_spec: dict, mechanics_spec: dict) -> None:
+        self.fingerprint = fingerprint((schema, format_spec, mechanics_spec), Path(__file__).read_bytes())
         self._validator = Draft7Validator(schema)
         self._data_kinds: dict[str, dict[str, str]] = {
             category: format_spec["categories"][category]["data"] for category in CATEGORIES

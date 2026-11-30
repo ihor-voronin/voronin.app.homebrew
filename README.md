@@ -94,6 +94,12 @@ hashed `/assets/*`, and vps-infra's 502/503/504 and «оновлюється» p
 **Memory**: the budget is 128 MB (`mem_limit: 128m`, set by vps-infra). Measured 2026-11-30 on the runtime image
 (Sentry SDK loaded, `docker stats --no-stream`): 62 MiB right after start, 66–68 MiB once warm, at most 76 MiB in
 samples while publishing ~50 entries with their PNG cards (cgroup `memory.peak`, page cache included: 87 MiB).
+The list paths never load drafts (`/mine` and the library read one summary query; `entries.draft_hash`, migration
+0002), and dnd-sheet's `/api/v1/library` streams its body a few versions per query: with one author's 200 published
+entries near the 256 KB draft limit (a ~100 MB library body) the cgroup peak stays at ~74 MiB, ~83 MiB with three
+library bodies at once, under `--memory 128m --memory-swap 128m`, including the first `/mine` after a release that
+changes the build (every stored hash recomputed) (`tests/integration/test_memory.py`; the code before this was
+OOM-killed by each of `/mine`, `/library/me` and dnd's `/library`).
 
 ### First deploy (owner runbook)
 
