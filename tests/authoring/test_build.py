@@ -8,6 +8,7 @@ from homebrew.authoring.domain.build import (
     CATEGORIES,
     build_compendium,
     build_mechanics,
+    normalize_data,
     slot_tables,
 )
 from homebrew.authoring.domain.draft import Draft, Feature, Uses
@@ -171,6 +172,24 @@ def test_no_homebrew_data_without_uses():
     draft = replace(fixture("species"), features=(Feature(name="Риса", level=1, text_uk="Текст.", uses=None),))
 
     assert "homebrew" not in build_compendium(ENTRY_ID, "species", draft)["data"]
+
+
+def test_builder_owns_data_homebrew():
+    draft = fixture("species")
+    junk = replace(draft, features=(), data={**draft.data, "homebrew": {"features": "junk", "extra": 1}})
+    with_uses = replace(junk, features=(Feature(name="Риса", level=1, text_uk="Т.", uses=Uses(count=1, per="short")),))
+
+    assert "homebrew" not in build_compendium(ENTRY_ID, "species", junk)["data"]
+    assert build_compendium(ENTRY_ID, "species", with_uses)["data"]["homebrew"] == {
+        "features": [{"name": "Риса", "level": 1, "uses": {"count": 1, "per": "short"}}]
+    }
+
+
+def test_normalize_data_orders_keys_homebrew_last():
+    data = {"homebrew": {}, "zzz": 1, "b": 2, "a": 3}
+
+    assert list(normalize_data(data, ("a", "b", "c"))) == ["a", "b", "zzz", "homebrew"]
+    assert data["a"] == 3
 
 
 def test_subclass_features_go_to_text_without_mechanics():

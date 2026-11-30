@@ -1,0 +1,314 @@
+import json
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+from fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
+
+from homebrew.authoring.application.service import (
+    MAX_DRAFT_BYTES,
+    MAX_ENTRIES_PER_AUTHOR,
+    MAX_PUBLISHES_PER_DAY,
+    AuthoringService,
+)
+from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.entry import EntryVersion, Visibility
+from homebrew.authoring.domain.errors import (
+    CategoryLocked,
+    DraftTooLarge,
+    LimitReached,
+    NotAuthor,
+    NotFound,
+    StaleDraft,
+)
+from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
+from homebrew.shared.events import (
+    DraftEdited,
+    EntryArchived,
+    EntryCreated,
+    EntryForked,
+    VersionPublished,
+    VisibilityChanged,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+ALICE, BOB = "sub-alice", "sub-bob"
+
+
+def fixture(category: str) -> Draft:
+    return Draft.from_json(json.loads((FIXTURES / f"{category}.json").read_text(encoding="utf-8")))
+
+
+def spell(**changes) -> Draft:
+    return replace(fixture("spell"), **changes)
+
+
+@pytest.fixture(scope="module")
+def contract() -> JsonFormatContract:
+    return JsonFormatContract.load(repo_contract_dir())
+
+
+@pytest.fixture
+def store() -> InMemoryEntryStore:
+    return InMemoryEntryStore()
+
+
+@pytest.fixture
+def clock() -> FixedClock:
+    return FixedClock(at(2026, 11, 30))
+
+
+@pytest.fixture
+def bus() -> RecordingBus:
+    return RecordingBus()
+
+
+@pytest.fixture
+def service(store, contract, clock, bus) -> AuthoringService:
+    return AuthoringService(store, contract, clock, bus)
+
+
+def test_publish_creates_v1_then_v2(service, store):
+    entry = service.create(ALICE, "spell", spell())
+
+    first = service.publish(ALICE, entry.id)
+    service.edit(ALICE, entry.id, spell(name_uk="Новий ланцюг"), entry.draft_rev)
+    second = service.publish(ALICE, entry.id)
+
+    assert (first.n, first.changed, first.problems) == (1, True, [])
+    assert (second.n, second.changed, second.problems) == (2, True, [])
+    assert store.get(entry.id).latest_version == 2
+    assert store.version(entry.id, 1).compendium["name_uk"] == "Іскристий ланцюг"
+    assert store.version(entry.id, 2).compendium["name_uk"] == "Новий ланцюг"
+    assert store.version(entry.id, 1).hash != store.version(entry.id, 2).hash
+
+
+def test_publish_unchanged_is_noop(service, store, bus):
+    entry = service.create(ALICE, "spell", spell())
+    service.publish(ALICE, entry.id)
+
+    again = service.publish(ALICE, entry.id)
+
+    assert (again.n, again.changed, again.problems) == (1, False, [])
+    assert store.get(entry.id).latest_version == 1
+    assert len(store.versions[entry.id]) == 1
+    assert len(bus.of(VersionPublished)) == 1
+
+
+def test_publish_with_problems_creates_nothing(service, store, bus):
+    entry = service.create(ALICE, "spell", spell(name_uk="  "))
+
+    result = service.publish(ALICE, entry.id)
+
+    assert result.changed is False
+    assert [problem.path for problem in result.problems] == ["name_uk"]
+    assert store.versions[entry.id] == []
+    assert store.get(entry.id).latest_version == 0
+    assert bus.of(VersionPublished) == []
+
+
+def test_publish_reports_builder_errors_as_problems(service, store):
+    draft = replace(fixture("class"), mechanics={**fixture("class").mechanics, "caster_progression": "weird"})
+    entry = service.create(ALICE, "class", draft)
+
+    result = service.publish(ALICE, entry.id)
+
+    assert result.changed is False
+    assert [problem.path for problem in result.problems] == ["draft"]
+    assert store.versions[entry.id] == []
+
+
+def test_stale_draft_409(service):
+    entry = service.create(ALICE, "spell", spell())
+    rev = service.edit(ALICE, entry.id, spell(), entry.draft_rev)
+
+    assert rev == entry.draft_rev + 1
+    with pytest.raises(StaleDraft):
+        service.edit(ALICE, entry.id, spell(), entry.draft_rev)
+
+
+def test_only_author_edits(service):
+    entry = service.create(ALICE, "spell", spell())
+
+    with pytest.raises(NotAuthor):
+        service.edit(BOB, entry.id, spell(), entry.draft_rev)
+    with pytest.raises(NotAuthor):
+        service.publish(BOB, entry.id)
+    with pytest.raises(NotAuthor):
+        service.set_sharing(BOB, entry.id, Visibility.PRIVATE, True)
+    with pytest.raises(NotAuthor):
+        service.archive(BOB, entry.id)
+    with pytest.raises(NotAuthor):
+        service.fork(BOB, entry.id)
+
+
+def test_unknown_entry_is_not_found(service):
+    with pytest.raises(NotFound):
+        service.publish(ALICE, "hb-aaaaaaaaaa")
+
+
+def test_entry_limit_200(service):
+    for _ in range(MAX_ENTRIES_PER_AUTHOR):
+        service.create(ALICE, "spell", spell())
+
+    with pytest.raises(LimitReached):
+        service.create(ALICE, "spell", spell())
+    assert service.create(BOB, "spell", spell()).author_sub == BOB
+
+
+def test_fork_counts_towards_entry_limit(service):
+    entry = service.create(ALICE, "spell", spell())
+    for _ in range(MAX_ENTRIES_PER_AUTHOR - 1):
+        service.create(ALICE, "spell", spell())
+
+    with pytest.raises(LimitReached):
+        service.fork(ALICE, entry.id)
+
+
+def test_publish_limit_50_per_day(service, clock):
+    entry = service.create(ALICE, "spell", spell())
+    clock.current = at(2026, 11, 30, 23, 59)
+    for i in range(MAX_PUBLISHES_PER_DAY):
+        service.edit(ALICE, entry.id, spell(name_uk=f"Ланцюг {i}"), 1 + i)
+        assert service.publish(ALICE, entry.id).n == i + 1
+
+    service.edit(ALICE, entry.id, spell(name_uk="Зайвий"), 1 + MAX_PUBLISHES_PER_DAY)
+    with pytest.raises(LimitReached):
+        service.publish(ALICE, entry.id)
+
+    clock.current = at(2026, 12, 1, 0, 1)
+    assert service.publish(ALICE, entry.id).n == MAX_PUBLISHES_PER_DAY + 1
+
+
+def test_unchanged_publish_ignores_the_day_limit(service, store, clock):
+    entry = service.create(ALICE, "spell", spell())
+    service.publish(ALICE, entry.id)
+    other = service.create(ALICE, "spell", spell())
+    for i in range(MAX_PUBLISHES_PER_DAY):  # the rest of today's quota
+        store.versions[other.id].append(EntryVersion(other.id, i + 1, {}, None, f"h{i}", clock.now()))
+
+    assert service.publish(ALICE, entry.id).changed is False
+
+
+def test_draft_size_limit(service):
+    entry = service.create(ALICE, "spell", spell())
+    huge = spell(text_uk="я" * MAX_DRAFT_BYTES)
+
+    with pytest.raises(DraftTooLarge):
+        service.create(ALICE, "spell", huge)
+    with pytest.raises(DraftTooLarge):
+        service.edit(ALICE, entry.id, huge, entry.draft_rev)
+
+
+def test_draft_size_counts_utf8_bytes(service):
+    # 140k Cyrillic letters: 140k characters, 280k bytes.
+    with pytest.raises(DraftTooLarge):
+        service.create(ALICE, "spell", spell(text_uk="я" * 140_000))
+
+
+def test_publish_emits_version_published(service, bus):
+    entry = service.create(ALICE, "spell", spell())
+
+    service.publish(ALICE, entry.id)
+    service.publish(ALICE, entry.id)  # unchanged: no second event
+
+    events = bus.of(VersionPublished)
+    assert [(e.entry_id, e.n, e.author_sub) for e in events] == [(entry.id, 1, ALICE)]
+
+
+def test_no_event_when_the_store_fails(contract, clock, bus):
+    class Broken(InMemoryEntryStore):
+        def add_version(self, version):
+            raise RuntimeError("db down")
+
+    service = AuthoringService(Broken(), contract, clock, bus)
+    entry = service.create(ALICE, "spell", spell())
+
+    with pytest.raises(RuntimeError):
+        service.publish(ALICE, entry.id)
+    assert bus.of(VersionPublished) == []
+
+
+def test_create_and_edit_events(service, bus):
+    entry = service.create(ALICE, "spell", spell())
+    rev = service.edit(ALICE, entry.id, spell(), entry.draft_rev)
+
+    assert [(e.entry_id, e.author_sub, e.category) for e in bus.of(EntryCreated)] == [(entry.id, ALICE, "spell")]
+    assert [(e.entry_id, e.draft_rev) for e in bus.of(DraftEdited)] == [(entry.id, rev)]
+
+
+def test_new_entry_defaults(service):
+    entry = service.create(ALICE, "spell", spell())
+
+    assert entry.id.startswith("hb-") and len(entry.id) == 13
+    assert (entry.visibility, entry.show_author) == (Visibility.LINK, True)
+    assert (entry.draft_rev, entry.latest_version, entry.forked_from, entry.archived_at) == (1, 0, None, None)
+
+
+def test_create_rejects_unknown_category(service):
+    with pytest.raises(ValueError):
+        service.create(ALICE, "monster", spell())
+
+
+def test_set_sharing_publishes_visibility_changed(service, store, bus):
+    entry = service.create(ALICE, "spell", spell())
+
+    service.set_sharing(ALICE, entry.id, Visibility.PRIVATE, False)
+
+    saved = store.get(entry.id)
+    assert (saved.visibility, saved.show_author) == (Visibility.PRIVATE, False)
+    assert [(e.entry_id, e.visibility) for e in bus.of(VisibilityChanged)] == [(entry.id, "private")]
+
+
+def test_archive_sets_archived_at_and_publishes(service, store, bus, clock):
+    entry = service.create(ALICE, "spell", spell())
+
+    service.archive(ALICE, entry.id)
+
+    assert store.get(entry.id).archived_at == clock.now()
+    assert [e.entry_id for e in bus.of(EntryArchived)] == [entry.id]
+
+
+def test_fork_copies_the_current_draft(service, store, bus):
+    entry = service.create(ALICE, "spell", spell())
+    service.publish(ALICE, entry.id)
+    service.edit(ALICE, entry.id, spell(name_uk="Правка"), entry.draft_rev)
+
+    fork = service.fork(ALICE, entry.id)
+
+    assert fork.id != entry.id
+    assert (fork.forked_from, fork.author_sub, fork.category) == (entry.id, ALICE, "spell")
+    assert (fork.draft_rev, fork.latest_version) == (1, 0)
+    assert fork.draft.name_uk == "Правка"
+    assert store.get(fork.id).forked_from == entry.id
+    assert [(e.from_id, e.to_id) for e in bus.of(EntryForked)] == [(entry.id, fork.id)]
+
+
+def test_category_is_locked_after_v1(service, store):
+    entry = service.create(ALICE, "spell", spell())
+    service.publish(ALICE, entry.id)
+
+    published = store.get(entry.id)
+    with pytest.raises(CategoryLocked):
+        published.category = "feat"
+    assert published.category == "spell"
+
+
+def test_reassign_moves_entries(service, store):
+    entry = service.create(ALICE, "spell", spell())
+
+    service.reassign(ALICE, BOB)
+
+    assert store.get(entry.id).author_sub == BOB
+
+
+def test_publish_normalizes_data_key_order_and_owns_homebrew(service, store):
+    draft = spell()
+    reversed_data = dict(reversed(list(draft.data.items())))
+    entry = service.create(ALICE, "spell", spell(data={**reversed_data, "homebrew": {"junk": 1}}))
+
+    service.publish(ALICE, entry.id)
+
+    data = store.version(entry.id, 1).compendium["data"]
+    assert list(data) == list(draft.data)
+    assert "homebrew" not in data
