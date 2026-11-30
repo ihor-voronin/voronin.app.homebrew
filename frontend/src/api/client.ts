@@ -18,7 +18,7 @@ export type Category =
   | "optionalfeature"
   | "spell"
   | "item";
-export type Visibility = "private" | "link";
+export type Visibility = "private" | "link" | "public";
 /** A draft as the server stores it (`name_uk`, `text_uk`, `data`, `features`, …); the editors give it shape. */
 export type Draft = Record<string, unknown>;
 

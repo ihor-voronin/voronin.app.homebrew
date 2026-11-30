@@ -118,6 +118,16 @@ def test_valid_token_returns_library() -> None:
     assert response.headers["etag"] == f'"{expected}"'
 
 
+def test_public_entry_is_in_the_library_of_its_saver() -> None:
+    w = World()
+    entry_id = w.published(visibility="public", show_author=True)
+    assert w.bob.post(f"/api/v1/library/{entry_id}").status_code == 204
+
+    entries = w.library(w.token(sub="sub-bob")).json()["entries"]
+
+    assert [entry["id"] for entry in entries] == [entry_id]
+
+
 def test_unknown_sub_empty_library() -> None:
     w = World()
     w.published()

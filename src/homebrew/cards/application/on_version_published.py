@@ -3,14 +3,14 @@
 import logging
 
 from homebrew.cards.application.service import CardService
-from homebrew.shared.events import EventBus, VersionPublished, VisibilityChanged
+from homebrew.shared.events import EventBus, SharingChanged, VersionPublished
 
 logger = logging.getLogger("homebrew.cards")
 
 
 def subscribe(bus: EventBus, cards: CardService) -> None:
     bus.subscribe(VersionPublished, lambda event: on_version_published(cards, event))
-    bus.subscribe(VisibilityChanged, lambda event: on_sharing_changed(cards, event))
+    bus.subscribe(SharingChanged, lambda event: on_sharing_changed(cards, event))
 
 
 def on_version_published(cards: CardService, event: VersionPublished) -> None:
@@ -22,7 +22,7 @@ def on_version_published(cards: CardService, event: VersionPublished) -> None:
         logger.exception("card of %s@%s was not drawn", event.entry_id, event.n)
 
 
-def on_sharing_changed(cards: CardService, event: VisibilityChanged) -> None:
+def on_sharing_changed(cards: CardService, event: SharingChanged) -> None:
     """Sharing settings include whether the author is named: cards drawn with the old setting are dropped."""
     try:
         cards.forget(event.entry_id)

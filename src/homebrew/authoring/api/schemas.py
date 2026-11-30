@@ -16,5 +16,5 @@ class SaveDraft(BaseModel):
 
 
 class Sharing(BaseModel):
-    visibility: Literal["private", "link"]
+    visibility: Literal["private", "link", "public"]
     show_author: bool

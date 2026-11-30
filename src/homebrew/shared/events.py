@@ -37,9 +37,10 @@ class VersionPublished(DomainEvent):
 
 
 @dataclass(frozen=True)
-class VisibilityChanged(DomainEvent):
+class SharingChanged(DomainEvent):
     entry_id: str
     visibility: str
+    show_author: bool
 
 
 @dataclass(frozen=True)

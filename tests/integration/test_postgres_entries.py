@@ -103,6 +103,39 @@ def test_sharing_and_archive(store: PostgresEntryStore) -> None:
     assert (saved.visibility, saved.show_author, saved.archived_at) == (Visibility.PRIVATE, False, moment)
 
 
+def test_public_entries(store: PostgresEntryStore) -> None:
+    early, late = datetime(2026, 11, 30, 9, tzinfo=UTC), datetime(2026, 11, 30, 10, tzinfo=UTC)
+    spell = {"name_uk": "Назва", "name_en": "Name", "data": {"level": 2, "school": "evocation", "ritual": False}}
+    item = {"name_uk": "Річ", "data": {"item_type": "wondrous item", "rarity": "rare", "level": 9}}
+    ids = {k: f"hb-aaaaaaaaa{k}" for k in "abcdefg"}
+    store.create(new_entry(ids["a"], visibility=Visibility.PUBLIC, latest_version=0))  # unpublished
+    for key, entry_kwargs in {
+        "b": {"visibility": Visibility.PRIVATE},
+        "c": {"visibility": Visibility.LINK},
+        "d": {"visibility": Visibility.PUBLIC, "archived_at": early},
+        "e": {"visibility": Visibility.PUBLIC, "show_author": False},
+        "f": {"visibility": Visibility.PUBLIC},
+    }.items():
+        store.create(new_entry(ids[key], **entry_kwargs))
+    store.create(replace(new_entry(ids["g"], visibility=Visibility.PUBLIC), category="item"))
+    for key in "bcdef":
+        store.add_version(EntryVersion(ids[key], 1, spell, None, f"h{key}", early))
+    store.add_version(EntryVersion(ids["e"], 2, {**spell, "name_uk": "Нова"}, None, "he2", late))
+    store.add_version(EntryVersion(ids["g"], 1, item, None, "hg", early))
+
+    found = store.public_entries()
+
+    assert [p.id for p in found] == [ids["e"], ids["f"], ids["g"]]  # newest publication first, then by id
+    e, f, g = found
+    assert (e.name_uk, e.latest_version, e.published_at, e.show_author) == ("Нова", 2, late, False)
+    assert e.facets == {"level": 2, "school": "evocation"}
+    assert (f.name_uk, f.name_en) == ("Назва", "Name")
+    assert (g.name_en, g.facets) == (None, {"rarity": "rare", "type": "wondrous item"})
+    assert store.public_entry(ids["e"]) == e
+    for hidden in "abcd":
+        assert store.public_entry(ids[hidden]) is None
+
+
 def test_counts(store: PostgresEntryStore) -> None:
     store.create(new_entry("hb-aaaaaaaaaa"))
     store.create(new_entry("hb-bbbbbbbbbb"))

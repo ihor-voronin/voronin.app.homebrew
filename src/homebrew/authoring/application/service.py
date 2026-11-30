@@ -16,6 +16,7 @@ from homebrew.authoring.domain.entry import (
     EntrySummary,
     EntryVersion,
     HomebrewEntry,
+    PublicEntry,
     Visibility,
     content_hash,
 )
@@ -28,8 +29,8 @@ from homebrew.shared.events import (
     EntryCreated,
     EntryForked,
     EventBus,
+    SharingChanged,
     VersionPublished,
-    VisibilityChanged,
 )
 from homebrew.shared.ids import new_entry_id
 
@@ -122,7 +123,7 @@ class AuthoringService:
         self._own(sub, entry_id)
         visibility = Visibility(visibility)
         self._store.set_sharing(entry_id, visibility, show_author)
-        self._bus.publish(VisibilityChanged(entry_id=entry_id, visibility=visibility.value))
+        self._bus.publish(SharingChanged(entry_id=entry_id, visibility=visibility.value, show_author=show_author))
 
     def archive(self, sub: str, entry_id: str) -> None:
         entry = self._own(sub, entry_id, writable=False)
@@ -237,10 +238,20 @@ class AuthoringService:
     def _record(self, entry: HomebrewEntry) -> EntryRecord:
         return EntryRecord(entry, self._store.latest(entry.id) if entry.latest_version else None)
 
-    def is_link(self, entry_id: str) -> bool:
-        """Whether the entry exists and is shared by link (so its existence is no secret)."""
+    def is_shared(self, entry_id: str) -> bool:
+        """Whether the entry exists and is shared, by link or in the catalog (so its existence is no secret)."""
         entry = self._store.get(entry_id)
-        return entry is not None and entry.visibility is Visibility.LINK
+        return entry is not None and entry.visibility.shared
+
+    def public_entries(self) -> list[PublicEntry]:
+        """Every public, published, not archived entry, newest publication first, in one query."""
+        return self._store.public_entries()
+
+    def public_entry(self, entry_id: str) -> PublicEntry | None:
+        """One such entry; `None` if it is unknown, not public, unpublished or archived."""
+        if not ENTRY_ID.fullmatch(entry_id):
+            return None
+        return self._store.public_entry(entry_id)
 
     def reassign(self, from_sub: str, to_sub: str) -> None:
         """Gives the entries of `from_sub` to `to_sub` (an account merged into another)."""
