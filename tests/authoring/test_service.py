@@ -14,6 +14,7 @@ from homebrew.authoring.application.service import (
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import EntryVersion, Visibility
 from homebrew.authoring.domain.errors import (
+    ArchivedEntry,
     CategoryLocked,
     DraftTooLarge,
     LimitReached,
@@ -267,6 +268,53 @@ def test_archive_sets_archived_at_and_publishes(service, store, bus, clock):
 
     assert store.get(entry.id).archived_at == clock.now()
     assert [e.entry_id for e in bus.of(EntryArchived)] == [entry.id]
+
+
+def test_archived_entry_is_read_only(service, store):
+    entry = service.create(ALICE, "spell", spell())
+    service.archive(ALICE, entry.id)
+
+    with pytest.raises(ArchivedEntry):
+        service.edit(ALICE, entry.id, spell(), entry.draft_rev)
+    with pytest.raises(ArchivedEntry):
+        service.publish(ALICE, entry.id)
+    with pytest.raises(ArchivedEntry):
+        service.set_sharing(ALICE, entry.id, Visibility.PRIVATE, True)
+    with pytest.raises(ArchivedEntry):
+        service.fork(ALICE, entry.id)
+    assert store.versions[entry.id] == []
+
+
+def test_archiving_twice_is_a_noop(service, store, bus, clock):
+    entry = service.create(ALICE, "spell", spell())
+    service.archive(ALICE, entry.id)
+    first = store.get(entry.id).archived_at
+    clock.current = at(2026, 12, 2)
+
+    service.archive(ALICE, entry.id)
+
+    assert store.get(entry.id).archived_at == first
+    assert len(bus.of(EntryArchived)) == 1
+
+
+def test_archiving_someone_elses_entry_is_refused_even_when_archived(service):
+    entry = service.create(ALICE, "spell", spell())
+    service.archive(ALICE, entry.id)
+
+    with pytest.raises(NotAuthor):
+        service.archive(BOB, entry.id)
+
+
+def test_archived_entries_free_room_under_the_limit(service):
+    first = service.create(ALICE, "spell", spell())
+    for _ in range(MAX_ENTRIES_PER_AUTHOR - 1):
+        service.create(ALICE, "spell", spell())
+    with pytest.raises(LimitReached):
+        service.create(ALICE, "spell", spell())
+
+    service.archive(ALICE, first.id)
+
+    assert service.create(ALICE, "spell", spell()).author_sub == ALICE
 
 
 def test_fork_copies_the_current_draft(service, store, bus):

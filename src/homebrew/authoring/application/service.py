@@ -8,7 +8,7 @@ from homebrew.authoring.domain.build import CATEGORIES, build_compendium, build_
 from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry, Visibility, content_hash
-from homebrew.authoring.domain.errors import DraftTooLarge, LimitReached, NotFound
+from homebrew.authoring.domain.errors import ArchivedEntry, DraftTooLarge, LimitReached, NotFound
 from homebrew.authoring.domain.ports import EntryStore
 from homebrew.shared.clock import Clock
 from homebrew.shared.events import (
@@ -92,7 +92,9 @@ class AuthoringService:
         self._bus.publish(VisibilityChanged(entry_id=entry_id, visibility=visibility.value))
 
     def archive(self, sub: str, entry_id: str) -> None:
-        self._own(sub, entry_id)
+        entry = self._own(sub, entry_id, writable=False)
+        if entry.archived_at is not None:
+            return  # already archived: nothing to do, nothing to announce
         self._store.archive(entry_id, self._clock.now())
         self._bus.publish(EntryArchived(entry_id=entry_id))
 
@@ -118,11 +120,13 @@ class AuthoringService:
         """Gives the entries of `from_sub` to `to_sub` (an account merged into another)."""
         self._store.reassign(from_sub, to_sub)
 
-    def _own(self, sub: str, entry_id: str) -> HomebrewEntry:
+    def _own(self, sub: str, entry_id: str, *, writable: bool = True) -> HomebrewEntry:
         entry = self._store.get(entry_id)
         if entry is None:
             raise NotFound(entry_id)
         entry.ensure_author(sub)
+        if writable and entry.archived_at is not None:
+            raise ArchivedEntry(entry_id)
         return entry
 
     def _check_entry_quota(self, sub: str) -> None:

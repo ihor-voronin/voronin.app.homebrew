@@ -46,6 +46,14 @@ class DraftTooLarge(AuthoringError):
         self.limit = limit
 
 
+class ArchivedEntry(AuthoringError):
+    """An archived (deleted) entry is read-only for its author."""
+
+    def __init__(self, entry_id: str) -> None:
+        super().__init__(f"Запис {entry_id} в архіві: його не можна змінювати")
+        self.entry_id = entry_id
+
+
 class CategoryLocked(AuthoringError):
     def __init__(self, entry_id: str) -> None:
         super().__init__(f"Категорію запису {entry_id} не можна змінити після першої публікації")

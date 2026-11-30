@@ -114,7 +114,9 @@ class PostgresEntryStore:
 
     def count_by_author(self, sub: str) -> int:
         with self._connection() as conn:
-            return conn.execute("SELECT count(*) FROM entries WHERE author_sub = %s", (sub,)).fetchone()[0]
+            return conn.execute(
+                "SELECT count(*) FROM entries WHERE author_sub = %s AND archived_at IS NULL", (sub,)
+            ).fetchone()[0]
 
     def published_since(self, sub: str, since: datetime) -> int:
         with self._connection() as conn:

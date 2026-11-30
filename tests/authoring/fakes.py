@@ -83,7 +83,7 @@ class InMemoryEntryStore:
         return [copy.deepcopy(e) for e in self.entries.values() if e.author_sub == sub]
 
     def count_by_author(self, sub: str) -> int:
-        return sum(1 for e in self.entries.values() if e.author_sub == sub)
+        return sum(1 for e in self.entries.values() if e.author_sub == sub and e.archived_at is None)
 
     def published_since(self, sub: str, since: datetime) -> int:
         return sum(

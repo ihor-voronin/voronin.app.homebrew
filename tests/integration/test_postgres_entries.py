@@ -126,8 +126,10 @@ def test_counts_and_by_author(store: PostgresEntryStore) -> None:
     midnight = datetime(2026, 11, 30, tzinfo=UTC)
 
     assert store.count_by_author(ALICE) == 2
+    store.archive("hb-bbbbbbbbbb", midnight)
+    assert store.count_by_author(ALICE) == 1  # archived entries do not count
     assert [entry.id for entry in store.by_author(ALICE)] == ["hb-aaaaaaaaaa", "hb-bbbbbbbbbb"]
-    assert store.published_since(ALICE, midnight) == 2
+    assert store.published_since(ALICE, midnight) == 2  # published versions count even when archived
     assert store.published_since(BOB, midnight) == 1
     assert store.published_since(ALICE, datetime(2026, 12, 1, tzinfo=UTC)) == 0
 

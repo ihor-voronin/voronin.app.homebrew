@@ -31,7 +31,7 @@ class EntryStore(Protocol):
     def by_author(self, sub: str) -> list[HomebrewEntry]: ...
 
     def count_by_author(self, sub: str) -> int:
-        """All the author's entries, archived ones too."""
+        """The author's entries that are not archived (archiving is the user's delete and frees room)."""
         ...
 
     def published_since(self, sub: str, since: datetime) -> int:
