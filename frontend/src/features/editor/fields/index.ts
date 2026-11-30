@@ -5,4 +5,5 @@ export { BoolField } from "./BoolField";
 export { IntField } from "./IntField";
 export { LowerField, normalizeLower } from "./LowerField";
 export { StrLowerField } from "./StrLowerField";
+export { requiredProps } from "./required";
 export { TextField } from "./TextField";

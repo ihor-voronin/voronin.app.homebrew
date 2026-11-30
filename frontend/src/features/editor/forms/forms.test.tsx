@@ -85,6 +85,45 @@ describe("forms", () => {
   });
 });
 
+describe("required fields (R19)", () => {
+  const field = (label: string) => screen.getByLabelText(label);
+  const marked = (label: string) => field(label).closest(".vo-field")?.classList.contains("app-required");
+
+  it("the spell form marks the level, the school and the name", () => {
+    render(<Harness category="spell" onDraft={() => {}} />);
+
+    for (const label of ["Рівень", "Школа", "Назва українською"]) {
+      expect(field(label)).toHaveAttribute("aria-required", "true");
+      expect(marked(label)).toBe(true);
+    }
+  });
+
+  it("leaves the optional ones unmarked", () => {
+    render(<Harness category="spell" onDraft={() => {}} />);
+
+    for (const label of ["Час накладання", "Дистанція", "Тривалість"]) {
+      expect(field(label)).not.toHaveAttribute("aria-required");
+      expect(marked(label)).toBe(false);
+    }
+  });
+
+  it.each([
+    ["item", "Тип"],
+    ["background", "Особливість"],
+  ] as const)("the %s form marks %s", (category, label) => {
+    render(<Harness category={category} onDraft={() => {}} />);
+
+    expect(field(label)).toHaveAttribute("aria-required", "true");
+    expect(marked(label)).toBe(true);
+  });
+
+  it("the feat form needs nothing but the name", () => {
+    render(<Harness category="feat" onDraft={() => {}} />);
+
+    expect(document.querySelectorAll("[aria-required]")).toHaveLength(1);
+  });
+});
+
 describe("draftToPreview", () => {
   it("takes the name, the data and the text; mechanics only where the category has them", () => {
     const draft = { ...emptyDraft("background", "Перевізник"), text_uk: "Текст." };

@@ -9,18 +9,19 @@ import pytest
 from homebrew.authoring.domain.build import CATEGORIES, build_compendium, build_mechanics
 from homebrew.authoring.domain.contract import Problem
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, apply_overlay, repo_contract_dir
+from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 
 FIXTURES = Path(__file__).parent / "fixtures"
 ENTRY_ID = "hb-abcdefgh23"
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 
-# SHA-256 of dnd-sheet `git show e78de08:contract/<file>`: the copies stay byte for byte.
-DND_SHEET_E78DE08 = {
-    "compendium-format.json": "7b361ee4df1bf7589ab34b5366eaf52b537f2d6319c77935f04706876b916a7e",
-    "compendium-entry.schema.json": "5b8911e68d7e904de039731554db7a3cc8186c8761a457afc937ac5d7747faf1",
-    "mechanics-format.json": "1526b5a9d80dab8decaf5da5cba24ab31cb7adfd57de36716ac5b07abe22da92",
+# SHA-256 of dnd-sheet `git show ce81d2c:contract/<file>`: the copies stay byte for byte.
+DND_SHEET_CE81D2C = {
+    "compendium-format.json": "777d12aba931bde26bbb8dc47622dd3f9f559dc887222fe69842613014180850",
+    "compendium-entry.schema.json": "482cb4ce31dcb62e1822d58b8be8b241dbb499249e6348ebc0ccc4067a0f99c3",
+    "mechanics-format.json": "ad3ec4f71d97649ef37bdcfd5106ea2dcfa17ee45147ef2ef64fc79818a0926a",
+    "fixtures/homebrew/records.json": "bddb47ca902695e1b59afb6b906b76af02f989414a17d7deda1e29091f4c9c63",
 }
 
 
@@ -41,14 +42,14 @@ def paths(problems: list[Problem]) -> list[str]:
 
 
 def test_contract_files_are_byte_copies_of_dnd_sheet():
-    for name, digest in DND_SHEET_E78DE08.items():
+    for name, digest in DND_SHEET_CE81D2C.items():
         assert hashlib.sha256((repo_contract_dir() / name).read_bytes()).hexdigest() == digest, name
 
 
 def test_readme_names_the_source_commit():
     first_line = (repo_contract_dir() / "README.md").read_text(encoding="utf-8").splitlines()[0]
 
-    assert "e78de08" in first_line
+    assert "ce81d2c" in first_line
     assert "dnd-sheet" in first_line
 
 
@@ -323,29 +324,19 @@ def test_schema_problems_have_dotted_paths(contract):
     assert sorted(found) == ["extra", "name_en", "page", "status"]
 
 
-def test_overlay_adds_only_the_homebrew_license(contract):
+def test_only_the_homebrew_license_passes(contract):
     compendium, mechanics = records("feat")
 
     assert contract.problems("feat", {**compendium, "license": "homebrew"}, mechanics) == []
-    assert contract.problems("feat", {**compendium, "license": "srd"}, mechanics) == []
-    assert paths(contract.problems("feat", {**compendium, "license": "mine"}, mechanics)) == ["license"]
+    for license_ in ("srd", "proprietary", "mine"):
+        assert paths(contract.problems("feat", {**compendium, "license": license_}, mechanics)) == ["license"]
 
 
-def test_overlay_adds_one_license_value():
-    schema = json.loads((repo_contract_dir() / "compendium-entry.schema.json").read_text(encoding="utf-8"))
-    overlay = json.loads((repo_contract_dir() / "homebrew-overlay.json").read_text(encoding="utf-8"))
-
-    merged = apply_overlay(schema, overlay)
-
-    assert merged["properties"]["license"]["enum"] == [*schema["properties"]["license"]["enum"], "homebrew"]
-    assert {**merged, "properties": {**merged["properties"], "license": schema["properties"]["license"]}} == schema
-
-
-def test_overlay_with_other_keys_is_refused():
+def test_the_schema_has_the_homebrew_license_itself():
     schema = json.loads((repo_contract_dir() / "compendium-entry.schema.json").read_text(encoding="utf-8"))
 
-    with pytest.raises(ValueError, match="status"):
-        apply_overlay(schema, {"license": "homebrew", "status": "homebrew"})
+    assert "homebrew" in schema["properties"]["license"]["enum"]
+    assert not (repo_contract_dir() / "homebrew-overlay.json").exists()
 
 
 def test_category_must_match(contract):
@@ -381,7 +372,158 @@ def test_messages_are_ukrainian(contract):
 
 
 def test_loading_does_not_change_the_files():
-    before = {path.name: path.read_bytes() for path in repo_contract_dir().iterdir()}
+    def snapshot() -> dict[str, bytes]:
+        return {str(path): path.read_bytes() for path in repo_contract_dir().rglob("*") if path.is_file()}
+
+    before = snapshot()
     JsonFormatContract.load(repo_contract_dir())
 
-    assert {path.name: path.read_bytes() for path in repo_contract_dir().iterdir()} == before
+    assert snapshot() == before
+
+
+# --- the homebrew block of compendium-format.json ------------------------------
+
+HB_FEATURE = {"name": "Лють", "level": 3, "uses": {"count": 2, "per": "long"}}
+
+
+def with_homebrew(block, category="subclass"):
+    compendium, mechanics = records(category)
+    compendium["data"]["homebrew"] = block
+    return compendium, mechanics
+
+
+def test_data_homebrew_features_pass(contract):
+    compendium, mechanics = with_homebrew({"features": [HB_FEATURE]})
+
+    assert contract.problems("subclass", compendium, mechanics) == []
+
+
+@pytest.mark.parametrize(
+    ("block", "path"),
+    [
+        ({"features": [HB_FEATURE], "spells": []}, "data.homebrew.spells"),
+        ({}, "data.homebrew.features"),
+        ({"features": []}, "data.homebrew.features"),
+        ({"features": "x"}, "data.homebrew.features"),
+        ({"features": [{**HB_FEATURE, "extra": 1}]}, "data.homebrew.features.0"),
+        ({"features": [{"name": "Лють", "level": 3}]}, "data.homebrew.features.0"),
+        ({"features": [{**HB_FEATURE, "name": " "}]}, "data.homebrew.features.0.name"),
+        ({"features": [{**HB_FEATURE, "level": 21}]}, "data.homebrew.features.0.level"),
+        ({"features": [{**HB_FEATURE, "level": True}]}, "data.homebrew.features.0.level"),
+        ({"features": [{**HB_FEATURE, "uses": {"count": 2}}]}, "data.homebrew.features.0.uses"),
+        ({"features": [{**HB_FEATURE, "uses": None}]}, "data.homebrew.features.0.uses"),
+        ({"features": [{**HB_FEATURE, "uses": {"count": 0, "per": "long"}}]}, "data.homebrew.features.0.uses.count"),
+        (
+            {"features": [{**HB_FEATURE, "uses": {"count": True, "per": "long"}}]},
+            "data.homebrew.features.0.uses.count",
+        ),
+        ({"features": [{**HB_FEATURE, "uses": {"count": 1, "per": "day"}}]}, "data.homebrew.features.0.uses.per"),
+        ({"features": [HB_FEATURE, {**HB_FEATURE, "name": ""}]}, "data.homebrew.features.1.name"),
+    ],
+)
+def test_data_homebrew_refused(contract, block, path):
+    compendium, mechanics = with_homebrew(block)
+
+    problems = contract.problems("subclass", compendium, mechanics)
+
+    assert paths(problems) == [path]
+    assert CYRILLIC.search(problems[0].message_uk)
+
+
+def test_homebrew_constants_are_the_blocks(contract):
+    compendium, mechanics = records("feat")
+    compendium.update(source_id="phb", status="draft")
+
+    assert sorted(paths(contract.problems("feat", compendium, mechanics))) == ["source_id", "status"]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "homebrew/feat/hb-abcdefgh2",
+        "homebrew/feat/HB-abcdefgh23",
+        "homebrew/feat/hb-abcdefgh2!",
+        "homebrew/spell/hb-abcdefgh23",
+    ],
+)
+def test_the_id_pattern_is_the_blocks(contract, bad):
+    compendium, mechanics = records("feat")
+
+    assert paths(contract.problems("feat", {**compendium, "id": bad}, mechanics)) == ["id"]
+
+
+def test_ids_dnd_sheet_accepts_are_accepted(contract):
+    # Our own ids are a-z2-7; the contract (and dnd-sheet's examples) also allow 0, 1, 8 and 9.
+    compendium, mechanics = records("feat")
+
+    assert contract.problems("feat", {**compendium, "id": "homebrew/feat/hb-k3x9q2m7p0"}, mechanics) == []
+
+
+def test_the_block_names_our_eight_categories():
+    spec = json.loads((repo_contract_dir() / "compendium-format.json").read_text(encoding="utf-8"))
+
+    assert sorted(spec["homebrew"]["categories"]) == sorted(CATEGORIES)
+
+
+def test_version_keys_of_a_published_version_match_dnd_sheet():
+    spec = json.loads((repo_contract_dir() / "compendium-format.json").read_text(encoding="utf-8"))
+
+    assert spec["homebrew"]["version_key"] == "hb:<id>@<n>"
+    assert re.fullmatch(r"hb:hb-[a-z0-9]{10}@[1-9][0-9]*", f"hb:{ENTRY_ID}@3")
+
+
+# --- dnd-sheet's own homebrew examples -----------------------------------------
+
+
+def dnd_records() -> list[dict]:
+    return json.loads((repo_contract_dir() / "fixtures" / "homebrew" / "records.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("record", dnd_records(), ids=lambda record: record["id"])
+def test_dnd_sheets_homebrew_examples_pass(contract, record):
+    # The examples carry the compendium record only; the mechanics half is ours to build.
+    problems = contract.problems(record["category"], record, None)
+
+    assert [problem for problem in problems if not problem.path.startswith("mechanics")] == []
+
+
+# --- skills of mechanics-format.json -------------------------------------------
+
+
+def test_rules_list_eighteen_skills(contract):
+    assert len(contract.skills) == 18
+
+
+@pytest.mark.parametrize(
+    ("category", "field", "value", "path"),
+    [
+        (
+            "class",
+            "skill_choices",
+            [{"count": 2, "from": ["athletics", "stealing"]}],
+            "mechanics.skill_choices.0.from.1",
+        ),
+        ("class", "skill_choices", [{"count": 1, "from": ["Athletics"]}], "mechanics.skill_choices.0.from.0"),
+        ("species", "skill_proficiencies", ["survival", "hiding"], "mechanics.skill_proficiencies.1"),
+        ("background", "skill_proficiencies", ["stealth", "lockpicking"], "mechanics.skill_proficiencies.1"),
+    ],
+)
+def test_unknown_skill_refused(contract, category, field, value, path):
+    compendium, mechanics = records(category)
+    mechanics[field] = value
+
+    problems = contract.problems(category, compendium, mechanics)
+
+    assert paths(problems) == [path]
+    assert CYRILLIC.search(problems[0].message_uk)
+
+
+def test_every_known_skill_passes(contract):
+    skills = list(contract.skills)
+    compendium, mechanics = records("species")
+    mechanics["skill_proficiencies"] = skills
+    compendium_class, mechanics_class = records("class")
+    mechanics_class["skill_choices"] = [{"count": 2, "from": skills}]
+
+    assert contract.problems("species", compendium, mechanics) == []
+    assert contract.problems("class", compendium_class, mechanics_class) == []

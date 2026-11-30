@@ -1,6 +1,6 @@
 import { Field } from "../../../brand";
 import { dataOf, errorAt, type FormProps, mechanicsOf, withData, withMechanics, withTop } from "../draft";
-import { BoolField, IntField, LowerField, StrLowerField, TextField } from "../fields";
+import { BoolField, IntField, LowerField, requiredProps, StrLowerField, TextField } from "../fields";
 
 export { BoolField, IntField, LowerField, StrLowerField, TextField };
 
@@ -12,6 +12,7 @@ export function NameFields({ draft, onChange, errors }: FormProps) {
     <>
       <Field
         label="Назва українською"
+        {...requiredProps(true)}
         value={str(draft.name_uk)}
         error={errorAt(errors, "name_uk")}
         onChange={(event) => onChange(withTop(draft, "name_uk", event.target.value))}

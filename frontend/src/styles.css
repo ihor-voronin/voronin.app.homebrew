@@ -160,6 +160,12 @@
   gap: var(--space-5);
 }
 
+/* A field that must be filled before publishing: the asterisk is decoration, `aria-required` says it to a reader. */
+.app-required > .vo-label::after {
+  content: " *" / "";
+  color: var(--ink-muted);
+}
+
 .app-more > summary {
   cursor: pointer;
   color: var(--ink-muted);

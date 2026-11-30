@@ -1,0 +1,56 @@
+[
+  {
+    "id": "homebrew/class/hb-k3x9q2m7pa",
+    "schema": "compendium-entry/1",
+    "source_id": "homebrew",
+    "category": "class",
+    "name_en": "Wanderer",
+    "name_uk": "Мандрівник",
+    "edition": "2014",
+    "license": "homebrew",
+    "url": "https://homebrew.voronin.app/e/hb-k3x9q2m7pa",
+    "page": null,
+    "text_en": "Мандрівник знає дороги, яких нема на мапах.\n\n**Лють предків.** Двічі до тривалого відпочинку…",
+    "text_uk": "Мандрівник знає дороги, яких нема на мапах.\n\n**Лють предків.** Двічі до тривалого відпочинку…",
+    "data": {
+      "homebrew": {
+        "features": [
+          { "name": "Лють предків", "level": 3, "uses": { "count": 2, "per": "long" } },
+          { "name": "Дорожній відпочинок", "level": 5, "uses": { "count": 1, "per": "short" } }
+        ]
+      }
+    },
+    "status": "verified",
+    "fetched_at": null,
+    "notes": null
+  },
+  {
+    "id": "homebrew/spell/hb-ab12cd34ef",
+    "schema": "compendium-entry/1",
+    "source_id": "homebrew",
+    "category": "spell",
+    "name_en": "Ember Thread",
+    "name_uk": "Жаринна нитка",
+    "edition": "2014",
+    "license": "homebrew",
+    "url": "https://homebrew.voronin.app/e/hb-ab12cd34ef",
+    "page": null,
+    "text_en": "Тонка нитка жару тягнеться від ваших пальців.",
+    "text_uk": "Тонка нитка жару тягнеться від ваших пальців.",
+    "data": {
+      "level": 1,
+      "school": "evocation",
+      "ritual": false,
+      "concentration": false,
+      "casting_time": "1 action",
+      "range": "30 feet",
+      "components": "V, S",
+      "duration": "Instantaneous",
+      "classes": ["sorcerer", "wizard"],
+      "at_higher_levels": null
+    },
+    "status": "verified",
+    "fetched_at": null,
+    "notes": null
+  }
+]
