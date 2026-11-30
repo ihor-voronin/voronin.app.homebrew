@@ -48,3 +48,33 @@
     display: none;
   }
 }
+
+/* Phone: the brand's header is one 56 px row, too tight for mark, sections and sign-in. Below 640 px the mark and the
+   account stay on the first row and the sections get their own scrollable row beneath (nothing overlaps). */
+@media (max-width: 640px) {
+  .vo-header {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 0;
+    justify-content: space-between;
+  }
+
+  .vo-header-domain {
+    display: none;
+  }
+
+  .vo-header-brand,
+  .vo-header-end {
+    height: var(--header-height);
+    margin-left: 0;
+  }
+
+  .vo-nav {
+    order: 3;
+    flex: 0 0 100%;
+    align-self: auto;
+    height: 40px;
+    margin-inline: calc(-1 * var(--space-3));
+    border-top: 1px solid var(--line);
+  }
+}

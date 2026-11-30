@@ -55,4 +55,15 @@ describe("Header", () => {
     );
     expect(posted).toBe(true);
   });
+
+  it("keeps the account beside the mark and the sections in their own nav (the phone layout hangs on this)", async () => {
+    stubApi({ "GET /api/v1/me": NOT_SIGNED_IN });
+    const { container } = renderAt(<Header />, "/library");
+    await screen.findByRole("link", { name: "Увійти" });
+
+    const header = container.querySelector("header.vo-header") as HTMLElement;
+    const children = Array.from(header.children).map((child) => child.className);
+    expect(children).toEqual(["vo-header-brand", "vo-nav", "vo-header-end"]);
+    expect(header.querySelector(".vo-nav")).not.toContainElement(screen.getByRole("link", { name: "Увійти" }));
+  });
 });
