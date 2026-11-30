@@ -4,7 +4,14 @@ from datetime import datetime
 from typing import Protocol
 
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import DraftHash, EntrySummary, EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import (
+    DraftHash,
+    EntrySummary,
+    EntryVersion,
+    HomebrewEntry,
+    PublicEntry,
+    Visibility,
+)
 
 
 class EntryStore(Protocol):
@@ -32,6 +39,15 @@ class EntryStore(Protocol):
     def summaries(self, ids: list[str], build: str) -> list[EntrySummary]:
         """The entries with these ids (archived ones too) in one query, as `summaries_by_author`; unknown ids are
         left out."""
+        ...
+
+    def public_entries(self) -> list[PublicEntry]:
+        """The entries that are public, have a published version and are not archived, newest publication first, in
+        one query: names and facets of the latest version, no bodies."""
+        ...
+
+    def public_entry(self, entry_id: str) -> PublicEntry | None:
+        """One of those, or `None`."""
         ...
 
     def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:

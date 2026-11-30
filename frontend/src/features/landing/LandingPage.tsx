@@ -1,8 +1,9 @@
-import { Link } from "react-router-dom";
+import { type FormEvent, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 import { loginUrl } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
-import { Section, Tag } from "../../brand";
+import { Button, Field, Section, Tag } from "../../brand";
 import { useMe } from "../../session";
 
 const KINDS = ["Клас", "Підклас", "Вид", "Передісторія", "Риса", "Додаткова риса", "Закляття", "Предмет"];
@@ -13,7 +14,36 @@ const STEPS = [
   { title: "Додайте персонажу", text: "У майстрі персонажа на dnd.voronin.app збережене й створене вами стає вибором." },
 ];
 
-/** The first screen and the only page search engines index: what homebrew is and where to start. */
+/** The catalog's search: the form has a technical id and the route template as its `action`, so GA4 never reads the
+ * query from it; submitting moves inside the app. */
+function CatalogSearch() {
+  const navigate = useNavigate();
+  const [text, setText] = useState("");
+  function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    const q = text.trim().replace(/\s+/g, " ");
+    navigate(q ? `/catalog?q=${encodeURIComponent(q)}` : "/catalog");
+  }
+  return (
+    <form id="landing-search" name="landing-search" role="search" action="/catalog" className="app-landing-search" onSubmit={onSubmit}>
+      <Field
+        label="Пошук у каталозі"
+        type="search"
+        name="q"
+        value={text}
+        maxLength={100}
+        autoComplete="off"
+        placeholder="Закляття, предмет, клас..."
+        onChange={(event: { target: { value: string } }) => setText(event.target.value)}
+      />
+      <Button variant="secondary" type="submit">
+        Шукати
+      </Button>
+    </form>
+  );
+}
+
+/** The first screen: what homebrew is and where to start (search engines index it, `/catalog` and public cards). */
 export function LandingPage() {
   useTitle("Конструктор homebrew для D&D 5e");
   const me = useMe();
@@ -45,6 +75,7 @@ export function LandingPage() {
                 Лист персонажа на dnd.voronin.app
               </a>
             </div>
+            <CatalogSearch />
           </div>
         </div>
       </div>

@@ -16,6 +16,7 @@ from homebrew.authoring.domain.entry import (
     EntrySummary,
     EntryVersion,
     HomebrewEntry,
+    PublicEntry,
     Visibility,
     content_hash,
 )
@@ -28,8 +29,8 @@ from homebrew.shared.events import (
     EntryCreated,
     EntryForked,
     EventBus,
+    SharingChanged,
     VersionPublished,
-    VisibilityChanged,
 )
 from homebrew.shared.ids import new_entry_id
 
@@ -122,7 +123,7 @@ class AuthoringService:
         self._own(sub, entry_id)
         visibility = Visibility(visibility)
         self._store.set_sharing(entry_id, visibility, show_author)
-        self._bus.publish(VisibilityChanged(entry_id=entry_id, visibility=visibility.value))
+        self._bus.publish(SharingChanged(entry_id=entry_id, visibility=visibility.value, show_author=show_author))
 
     def archive(self, sub: str, entry_id: str) -> None:
         entry = self._own(sub, entry_id, writable=False)
@@ -155,16 +156,16 @@ class AuthoringService:
         return self._own(sub, entry_id)
 
     def readable(self, sub: str | None, entry_id: str) -> HomebrewEntry:
-        """The entry for someone who opens its page: a `link` entry (anyone) or one's own. A private entry of
-        another is `NotFound`, the same as an unknown id; an archived one is `ArchivedEntry`."""
+        """The entry for someone who opens its page: a shared entry (`link` or `public`: anyone) or one's own. A
+        private entry of another is `NotFound`, the same as an unknown id; an archived one is `ArchivedEntry`."""
         entry = self._visible(sub, entry_id)
         if entry.archived_at is not None:
             raise ArchivedEntry(entry_id)
         return entry
 
     def published_version(self, sub: str | None, entry_id: str, n: int) -> tuple[HomebrewEntry, EntryVersion]:
-        """Version `n`: of a `link` entry for anyone, archived ones included (a character may have taken it),
-        of a private one for its author only; else `NotFound`."""
+        """Version `n`: of a shared (`link` or `public`) entry for anyone, archived ones included (a character may
+        have taken it), of a private one for its author only; else `NotFound`."""
         entry = self._visible(sub, entry_id)
         version = self._store.version(entry_id, n)
         if version is None:
@@ -173,7 +174,7 @@ class AuthoringService:
 
     def latest_numbers(self, sub: str, ids: Iterable[str]) -> dict[str, int]:
         """The latest version number of each entry `sub` may read, as `published_version` allows: its own, or a
-        `link` one (archived ones too). Private entries of others, unknown or malformed ids and entries with
+        shared one (archived ones too). Private entries of others, unknown or malformed ids and entries with
         nothing published are left out, so the answer reveals nothing about them."""
         numbers: dict[str, int] = {}
         for summary in self.summaries(ids):  # one query; the same access rule as `published_version`
@@ -237,10 +238,20 @@ class AuthoringService:
     def _record(self, entry: HomebrewEntry) -> EntryRecord:
         return EntryRecord(entry, self._store.latest(entry.id) if entry.latest_version else None)
 
-    def is_link(self, entry_id: str) -> bool:
-        """Whether the entry exists and is shared by link (so its existence is no secret)."""
+    def is_shared(self, entry_id: str) -> bool:
+        """Whether the entry exists and is shared, by link or in the catalog (so its existence is no secret)."""
         entry = self._store.get(entry_id)
-        return entry is not None and entry.visibility is Visibility.LINK
+        return entry is not None and entry.visibility.shared
+
+    def public_entries(self) -> list[PublicEntry]:
+        """Every public, published, not archived entry, newest publication first, in one query."""
+        return self._store.public_entries()
+
+    def public_entry(self, entry_id: str) -> PublicEntry | None:
+        """One such entry; `None` if it is unknown, not public, unpublished or archived."""
+        if not ENTRY_ID.fullmatch(entry_id):
+            return None
+        return self._store.public_entry(entry_id)
 
     def reassign(self, from_sub: str, to_sub: str) -> None:
         """Gives the entries of `from_sub` to `to_sub` (an account merged into another)."""
@@ -312,7 +323,7 @@ class AuthoringService:
 
 
 def _may_read(sub: str | None, author_sub: str, visibility: Visibility) -> bool:
-    """Who may read an entry's versions: anyone a `link` entry, only its author a private one."""
+    """Who may read an entry's versions: anyone a shared (`link` or `public`) entry, only its author a private one."""
     return visibility is not Visibility.PRIVATE or author_sub == sub
 
 

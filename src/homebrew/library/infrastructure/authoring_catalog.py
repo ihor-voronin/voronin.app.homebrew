@@ -7,7 +7,7 @@ list of ids, plus one for the names of the authors shown.
 from collections.abc import Callable, Iterable
 
 from homebrew.authoring.application.service import AuthoringService
-from homebrew.authoring.domain.entry import EntrySummary, Visibility
+from homebrew.authoring.domain.entry import EntrySummary
 from homebrew.library.domain.library import EntryView
 
 
@@ -38,7 +38,7 @@ class AuthoringCatalog:
                 name_uk=summary.latest_name_uk or summary.name_uk,
                 author_name=names.get(summary.author_sub) if summary.show_author else None,
                 latest_version=summary.latest_version,
-                shared=summary.visibility is Visibility.LINK,
+                shared=summary.visibility.shared,
                 archived=summary.archived_at is not None,
             )
             for summary in summaries

@@ -215,7 +215,7 @@ def get_version(
     if not 1 <= n <= MAX_VERSION:
         raise NotFound(f"{entry_id}@{n}")
     entry, version = _service(request).published_version(sub, entry_id, n)
-    response.headers.update(IMMUTABLE if entry.visibility is Visibility.LINK else PRIVATE)
+    response.headers.update(IMMUTABLE if entry.visibility.shared else PRIVATE)
     return {"compendium": version.compendium, "mechanics": version.mechanics}
 
 

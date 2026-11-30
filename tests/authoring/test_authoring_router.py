@@ -455,6 +455,6 @@ def test_publish_limit_429(w: World) -> None:
 def test_bad_sharing_body_422(w: World) -> None:
     entry_id = w.create()
 
-    response = w.alice.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "public", "show_author": True})
+    response = w.alice.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "everyone", "show_author": True})
 
     assert_problem(response, 422, "invalid")

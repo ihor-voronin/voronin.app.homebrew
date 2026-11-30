@@ -4,7 +4,7 @@ import logging
 from dataclasses import dataclass
 
 from homebrew.authoring.application.service import AuthoringService
-from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry
 from homebrew.cards.domain.card import CardContent
 from homebrew.cards.domain.ports import CardRenderer, CardStore
 from homebrew.identity.application.auth import AuthService
@@ -15,7 +15,8 @@ logger = logging.getLogger("homebrew.cards")
 @dataclass(frozen=True)
 class CardImage:
     png: bytes
-    #: The entry is shared by link (its card is public, cached for an hour: R18); else it is its author's private one.
+    #: The entry is shared (`link` or `public`; its card is public, cached for an hour: R18); else it is its
+    #: author's private one.
     shared: bool
 
 
@@ -43,7 +44,7 @@ class CardService:
         if png is None:
             png = self._renderer.render(self._content(entry, version))
             self._store.save(entry_id, n, png)
-        return CardImage(png, entry.visibility is Visibility.LINK)
+        return CardImage(png, entry.visibility.shared)
 
     def forget(self, entry_id: str) -> None:
         """Drops the stored cards of the entry (what they show may have changed): each is drawn again on demand."""

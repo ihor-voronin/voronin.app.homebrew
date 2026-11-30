@@ -30,8 +30,8 @@ from homebrew.shared.events import (
     EntryArchived,
     EntryCreated,
     EntryForked,
+    SharingChanged,
     VersionPublished,
-    VisibilityChanged,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -323,14 +323,16 @@ def test_create_rejects_unknown_category(service):
         service.create(ALICE, "monster", spell())
 
 
-def test_set_sharing_publishes_visibility_changed(service, store, bus):
+def test_set_sharing_publishes_sharing_changed(service, store, bus):
     entry = service.create(ALICE, "spell", spell())
 
     service.set_sharing(ALICE, entry.id, Visibility.PRIVATE, False)
 
     saved = store.get(entry.id)
     assert (saved.visibility, saved.show_author) == (Visibility.PRIVATE, False)
-    assert [(e.entry_id, e.visibility) for e in bus.of(VisibilityChanged)] == [(entry.id, "private")]
+    assert [(e.entry_id, e.visibility, e.show_author) for e in bus.of(SharingChanged)] == [
+        (entry.id, "private", False)
+    ]
 
 
 def test_archive_sets_archived_at_and_publishes(service, store, bus, clock):

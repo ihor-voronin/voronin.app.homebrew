@@ -5,7 +5,14 @@ from collections import Counter
 from datetime import UTC, datetime
 
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import DraftHash, EntrySummary, EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import (
+    DraftHash,
+    EntrySummary,
+    EntryVersion,
+    HomebrewEntry,
+    PublicEntry,
+    Visibility,
+)
 from homebrew.authoring.domain.errors import StaleDraft, VersionConflict
 from homebrew.shared.events import DomainEvent, EventBus
 
@@ -111,6 +118,34 @@ class InMemoryEntryStore:
 
     def summaries(self, ids: list[str], build: str) -> list[EntrySummary]:
         return [self._summary(self.entries[i], build) for i in dict.fromkeys(ids) if i in self.entries]
+
+    def public_entries(self) -> list[PublicEntry]:
+        found = []
+        for entry in self.entries.values():
+            latest = self.version(entry.id, entry.latest_version) if entry.latest_version else None
+            if entry.visibility != Visibility.PUBLIC or entry.archived_at is not None or latest is None:
+                continue
+            data = latest.compendium.get("data") or {}
+            keys = {"spell": {"level": "level", "school": "school"}, "item": {"rarity": "rarity", "type": "item_type"}}
+            wanted = keys.get(entry.category, {})
+            facets = {name: data[key] for name, key in wanted.items() if data.get(key) is not None}
+            found.append(
+                PublicEntry(
+                    entry.id,
+                    entry.author_sub,
+                    entry.category,
+                    entry.show_author,
+                    entry.latest_version,
+                    latest.published_at,
+                    latest.compendium["name_uk"],
+                    latest.compendium.get("name_en"),
+                    facets,
+                )
+            )
+        return sorted(found, key=lambda p: (-p.published_at.timestamp(), p.id))
+
+    def public_entry(self, entry_id: str) -> PublicEntry | None:
+        return next((p for p in self.public_entries() if p.id == entry_id), None)
 
     def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:
         return [v for entry_id, n in wanted if (v := self.version(entry_id, n)) is not None]

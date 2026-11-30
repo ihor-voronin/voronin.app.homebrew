@@ -4,6 +4,7 @@ import { Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
 import { ME, NOT_SIGNED_IN, stubApi } from "../../test/api";
+import { nav } from "../../app/navigation";
 import { ID, PROBLEM, libraryItem, problemBody } from "../../test/fixtures";
 import { renderAt } from "../../test/render";
 import { CardPage } from "./CardPage";
@@ -57,7 +58,7 @@ describe("CardPage", () => {
     expect(screen.getByRole("button", { name: "PNG" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Друк" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Додати до персонажа" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Зберегти" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Зберегти в бібліотеку" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Редагувати" })).not.toBeInTheDocument();
   });
 
@@ -185,7 +186,60 @@ describe("CardPage", () => {
     renderCard();
 
     expect(await screen.findByRole("link", { name: "Редагувати" })).toHaveAttribute("href", `/e/${ID}/edit`);
-    expect(screen.queryByRole("button", { name: "Зберегти" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Зберегти/ })).not.toBeInTheDocument();
+  });
+
+  it("another author's public or link entry: «Зберегти в бібліотеку» for a signed-in reader", async () => {
+    const fetchMock = stubApi({
+      "GET /api/v1/me": { status: 200, body: ME },
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell", { visibility: "public" }) },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+      "GET /api/v1/library/me": { status: 200, body: { items: [] } },
+      [`POST /api/v1/library/${ID}`]: { status: 204 },
+    });
+    renderCard();
+
+    const button = await screen.findByRole("button", { name: "Зберегти в бібліотеку" });
+    await userEvent.click(button);
+    await waitFor(() =>
+      expect(fetchMock.mock.calls.some(([url, init]) => init?.method === "POST" && String(url) === `/api/v1/library/${ID}`)).toBe(true),
+    );
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
+    expect(screen.getByText("Публічний (у каталозі)", { selector: ".vo-tag" })).toBeInTheDocument();
+  });
+
+  it("anonymous «Зберегти в бібліотеку» sends to sign-in and back to this card (a button: no entry id in an href)", async () => {
+    const goto = vi.spyOn(nav, "goto").mockImplementation(() => undefined);
+    open({
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell", { visibility: "public" }) },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+    });
+
+    const button = await screen.findByRole("button", { name: "Зберегти в бібліотеку" });
+    await waitFor(() => expect(button).toBeEnabled());
+    await userEvent.click(button);
+    expect(goto).toHaveBeenCalledWith(`/api/v1/auth/login?return_to=${encodeURIComponent(`/e/${ID}`)}`);
+  });
+
+  it("the author sees the sharing settings with three options and the current one checked; «Застосувати» saves", async () => {
+    const fetchMock = stubApi({
+      "GET /api/v1/me": { status: 200, body: ME },
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell", { show_author: true, visibility: "link" }) },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+      "GET /api/v1/library/me": { status: 200, body: { items: [] } },
+      [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "public", show_author: true } },
+    });
+    renderCard();
+
+    expect(await screen.findAllByRole("radio")).toHaveLength(3);
+    expect(screen.getByRole("radio", { name: /За посиланням/ })).toBeChecked();
+    await userEvent.click(screen.getByRole("radio", { name: /Публічний \(у каталозі\)/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Застосувати" }));
+
+    await waitFor(() => expect(fetchMock.mock.calls.some(([url, init]) => init?.method === "PUT" && String(url).endsWith("/sharing"))).toBe(true));
+    const put = fetchMock.mock.calls.find(([, init]) => init?.method === "PUT")!;
+    expect(put[1]?.body).toBe(JSON.stringify({ visibility: "public", show_author: true }));
+    expect(await screen.findByText("Збережено")).toBeInTheDocument();
   });
 
   it("shows a Notice for a missing or deleted entry", async () => {

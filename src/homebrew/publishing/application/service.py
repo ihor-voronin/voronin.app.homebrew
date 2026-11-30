@@ -73,8 +73,9 @@ class PublishingService:
         )
 
     def latest_versions(self, sub: str, ids: list[str]) -> dict[str, int]:
-        """`{id: n}` for the entries `sub` may read (its own, or shared by link); private entries of others,
-        unknown and malformed ids are left out alike. One query whatever the number of ids."""
+        """`{id: n}` for the entries `sub` may read (its own, or shared: `link` or `public`);
+        private entries of others, unknown and malformed ids are left out alike. One query whatever the number of
+        ids."""
         if len(ids) > MAX_IDS:
             raise TooManyIds(len(ids), MAX_IDS)
         return self._authoring.latest_numbers(sub, ids)

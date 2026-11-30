@@ -334,3 +334,17 @@
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
+/* Landing: the catalog's search */
+.app-landing-search {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-end;
+  max-width: 520px;
+  margin-top: var(--space-5);
+}
+
+.app-landing-search > .vo-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}

@@ -14,6 +14,13 @@ from homebrew.authoring.domain.errors import CategoryLocked, NotAuthor
 class Visibility(StrEnum):
     PRIVATE = "private"
     LINK = "link"
+    PUBLIC = "public"
+
+    @property
+    def shared(self) -> bool:
+        """Whether anyone with the link may read and save the entry: `link` and `public` (which also lists it in
+        the catalog)."""
+        return self is not Visibility.PRIVATE
 
 
 class EntryId(str):
@@ -103,6 +110,23 @@ class EntrySummary:
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "visibility", Visibility(self.visibility))
+
+
+@dataclass(frozen=True)
+class PublicEntry:
+    """A public, published, not archived entry as the catalog shows it: names and facets of the latest version,
+    picked out of its jsonb in SQL (never a whole body). `facets` has only the keys the category has: spell
+    `level` and `school`, item `rarity` and `type`."""
+
+    id: str
+    author_sub: str
+    category: str
+    show_author: bool
+    latest_version: int
+    published_at: datetime
+    name_uk: str
+    name_en: str | None
+    facets: dict[str, str | int]
 
 
 def content_hash(compendium: dict, mechanics: dict | None) -> str:

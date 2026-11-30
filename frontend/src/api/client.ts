@@ -18,7 +18,7 @@ export type Category =
   | "optionalfeature"
   | "spell"
   | "item";
-export type Visibility = "private" | "link";
+export type Visibility = "private" | "link" | "public";
 /** A draft as the server stores it (`name_uk`, `text_uk`, `data`, `features`, …); the editors give it shape. */
 export type Draft = Record<string, unknown>;
 
@@ -130,7 +130,7 @@ interface Options {
   saving?: boolean;
 }
 
-async function request<T>(method: string, path: string, body?: unknown, options: Options = {}): Promise<T> {
+export async function request<T>(method: string, path: string, body?: unknown, options: Options = {}): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" };
   const init: RequestInit = { method, headers, credentials: "same-origin" };
   if (body !== undefined) {

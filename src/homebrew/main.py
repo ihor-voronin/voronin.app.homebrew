@@ -4,14 +4,17 @@
 `Settings.from_env(os.environ)`, built on first access, so importing this module (tests do) needs no environment.
 """
 
+import asyncio
 import logging
 import os
+import time
 from collections.abc import AsyncIterator, Callable
-from contextlib import asynccontextmanager
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import dataclass, field
 from typing import Any
 
 from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response
 from psycopg_pool import ConnectionPool
 
@@ -25,6 +28,12 @@ from homebrew.cards.api.router import router as cards_router
 from homebrew.cards.application.on_version_published import subscribe as subscribe_cards
 from homebrew.cards.application.service import CardService
 from homebrew.cards.domain.ports import CardRenderer, CardStore
+from homebrew.catalog.api.errors import install_catalog_errors
+from homebrew.catalog.api.router import router as catalog_router
+from homebrew.catalog.application.service import CatalogService
+from homebrew.catalog.application.service import subscribe as subscribe_catalog
+from homebrew.catalog.domain.errors import CatalogError
+from homebrew.catalog.domain.ports import CatalogStore
 from homebrew.entry_pages import entry_pages
 from homebrew.identity.api.router import router as identity_router
 from homebrew.identity.application.auth import AuthService
@@ -44,10 +53,11 @@ from homebrew.settings import Settings
 from homebrew.shared.clock import Clock, SystemClock
 from homebrew.shared.errors import AppError
 from homebrew.shared.events import AccountsMerged, EventBus
+from homebrew.web.access_log import install_access_log_filter
 from homebrew.web.cross_site import install_cross_site_guard
-from homebrew.web.errors import init_error_reporting
+from homebrew.web.errors import init_error_reporting, report_unhandled
 from homebrew.web.problem import install_problem_handlers, problem
-from homebrew.web.spa import install_spa
+from homebrew.web.spa import install_spa, no_sitemap_urls
 
 logger = logging.getLogger("homebrew.main")
 
@@ -58,6 +68,7 @@ EXPECTED_ERRORS: tuple[type[BaseException], ...] = (
     AuthoringError,
     LibraryError,
     PublishingError,  # includes InvalidDndToken
+    CatalogError,  # SignInRequired, InvalidPage
     IdError,
 )
 
@@ -78,6 +89,11 @@ class Deps:
     dnd_verifier: DndTokenVerifier | None = None
     #: Draws the PNG cards; `None` is the Pillow renderer.
     card_renderer: CardRenderer | None = None
+    #: The catalog's read model (production: PostgreSQL with the app's Ukrainian lemmas). `None` leaves the catalog
+    #: unwired: no subscribers, `app.state.catalog` is None (tests that do not need it).
+    catalog_store: CatalogStore | None = None
+    #: Reconcile the catalog with authoring at startup (production: true; a failure is logged, never fatal).
+    reconcile_catalog: bool = False
     #: The database pool behind the stores, opened and closed with the app (none in tests).
     pool: ConnectionPool | None = None
     #: `/healthz`'s database check (`SELECT 1` through the pool, short timeout); raises when the database is not
@@ -90,6 +106,8 @@ def build_deps(settings: Settings) -> Deps:
     from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir  # noqa: PLC0415
     from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore  # noqa: PLC0415
     from homebrew.cards.infrastructure.postgres_cards import PostgresCardStore  # noqa: PLC0415
+    from homebrew.catalog.infrastructure import lemmas  # noqa: PLC0415
+    from homebrew.catalog.infrastructure.postgres_catalog import PostgresCatalogStore  # noqa: PLC0415
     from homebrew.db.postgres import make_pool, ping  # noqa: PLC0415
     from homebrew.identity.infrastructure.id_oidc import IdClient  # noqa: PLC0415
     from homebrew.identity.infrastructure.postgres_identity import (  # noqa: PLC0415
@@ -100,6 +118,7 @@ def build_deps(settings: Settings) -> Deps:
     from homebrew.publishing.infrastructure.dnd_jwt import DndJwtVerifier  # noqa: PLC0415
 
     pool = make_pool(settings.database_url)
+    lemmas.load()  # the Ukrainian analyzer (~25 MB), once per process, before the first request needs it
     return Deps(
         users=PostgresUserStore(pool.connection),
         sessions=PostgresSessionStore(pool.connection),
@@ -108,6 +127,8 @@ def build_deps(settings: Settings) -> Deps:
         contract=JsonFormatContract.load(settings.contract_dir or repo_contract_dir()),
         library=PostgresLibraryStore(pool.connection),
         cards=PostgresCardStore(pool.connection),
+        catalog_store=PostgresCatalogStore(pool.connection, lemmas.lemmas),
+        reconcile_catalog=True,
         dnd_verifier=DndJwtVerifier(settings.dnd_jwks_url) if settings.dnd_jwks_url else None,
         pool=pool,
         db_ping=lambda: ping(pool),
@@ -117,19 +138,10 @@ def build_deps(settings: Settings) -> Deps:
 def create_app(settings: Settings, *, deps: Deps | None = None, error_transport: Any | None = None) -> FastAPI:
     """`error_transport` replaces the SDK's HTTP transport (tests only; Sentry is off without a DSN anyway)."""
     init_error_reporting(settings, EXPECTED_ERRORS, transport=error_transport)
+    install_access_log_filter()
     deps = deps if deps is not None else build_deps(settings)
 
-    @asynccontextmanager
-    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        if deps.pool is not None:
-            deps.pool.open()
-        try:
-            yield
-        finally:
-            if deps.pool is not None:
-                deps.pool.close()
-
-    app = FastAPI(title="homebrew.voronin.app", lifespan=lifespan)
+    app = FastAPI(title="homebrew.voronin.app", lifespan=_lifespan(deps))
     app.state.settings = settings
     app.state.deps = deps
     app.state.clock = deps.clock
@@ -148,8 +160,10 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     cards = CardService(authoring, auth, deps.card_renderer or PillowCardRenderer(), deps.cards)
     subscribe_cards(bus, cards)
     app.state.bus = bus
+    app.state.catalog = _wire_catalog(deps, authoring, bus)
     app.state.authoring = authoring
     app.state.auth = auth
+    app.state.catalog_names = auth.names
     app.state.library = library
     app.state.cards = cards
     app.state.publishing = PublishingService(library, authoring, deps.dnd_verifier)
@@ -159,18 +173,66 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     install_authoring_errors(app)
     install_library_errors(app)
     install_publishing_errors(app)
+    install_catalog_errors(app)
     app.include_router(identity_router)
     app.include_router(authoring_router)
     app.include_router(library_router)
     app.include_router(publishing_router)
     app.include_router(cards_router)
+    app.include_router(catalog_router)
 
     _install_healthz(app, deps)
 
     # Last: the SPA's pages, assets, robots.txt and sitemap.xml (never under /api).
-    install_spa(app, settings, entry_pages(authoring, auth))
+    store = deps.catalog_store
+    install_spa(app, settings, entry_pages(authoring, auth), no_sitemap_urls if store is None else store.sitemap)
 
     return app
+
+
+def _wire_catalog(deps: Deps, authoring: AuthoringService, bus: EventBus) -> CatalogService | None:
+    """The catalog service with its event subscriptions (failures of its handlers go to Sentry), or `None` without a
+    store."""
+    if deps.catalog_store is None:
+        return None
+    from homebrew.catalog.infrastructure.authoring_source import AuthoringCatalogSource  # noqa: PLC0415
+
+    catalog = CatalogService(deps.catalog_store, AuthoringCatalogSource(authoring), report_unhandled)
+    subscribe_catalog(bus, catalog)
+    return catalog
+
+
+def _lifespan(deps: Deps) -> Callable[[FastAPI], AbstractAsyncContextManager[None]]:
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        if deps.pool is not None:
+            deps.pool.open()
+        # In the background: the app serves (and /healthz answers) while the catalog is repaired.
+        reconcile = asyncio.create_task(_reconcile_catalog(app, deps))
+        try:
+            yield
+        finally:
+            reconcile.cancel()  # a thread already running is left to finish; its result is dropped
+            await asyncio.gather(reconcile, return_exceptions=True)
+            if deps.pool is not None:
+                deps.pool.close()
+
+    return lifespan
+
+
+async def _reconcile_catalog(app: FastAPI, deps: Deps) -> None:
+    """Makes the catalog equal to authoring's public entries (repairs any stale row on every start). It must never
+    keep the app from starting: a failure is logged and reported, and the event handlers carry on."""
+    catalog: CatalogService | None = app.state.catalog
+    if catalog is None or not deps.reconcile_catalog:
+        return
+    started = time.monotonic()
+    try:
+        rows = await run_in_threadpool(catalog.reconcile)
+        logger.info("catalog reconciled: %d public entries in %.2f s", rows, time.monotonic() - started)
+    except Exception as error:
+        logger.exception("catalog reconcile failed after %.2f s; the app serves anyway", time.monotonic() - started)
+        report_unhandled(error)
 
 
 def _install_healthz(app: FastAPI, deps: Deps) -> None:

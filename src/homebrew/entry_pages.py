@@ -7,6 +7,7 @@ this callable (`homebrew.web.spa.EntryPages`) instead of reading authoring itsel
 from fastapi import Request
 
 from homebrew.authoring.application.service import AuthoringService
+from homebrew.authoring.domain.entry import Visibility
 from homebrew.authoring.domain.errors import ArchivedEntry, NotFound
 from homebrew.identity.application.auth import SESSION_COOKIE, AuthService
 from homebrew.web.spa import EntryGone, EntryPage, EntryPages, summarize
@@ -43,6 +44,7 @@ def entry_pages(authoring: AuthoringService, auth: AuthService) -> EntryPages:
             version=0 if latest is None else latest.n,
             author=None if author is None else author.name,
             published_at=published_at,
+            public=entry.visibility is Visibility.PUBLIC and latest is not None,
         )
 
     return lookup

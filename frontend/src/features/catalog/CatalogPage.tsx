@@ -1,0 +1,261 @@
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+
+import { track } from "../../analytics";
+import { catalogQuery, type CatalogParams, SIGN_IN_REQUIRED, searchCatalog } from "../../api/catalog";
+import { ApiError } from "../../api/client";
+import { loginUrl } from "../../app/navigation";
+import { useTitle } from "../../app/useTitle";
+import { Button, EmptyState, Field, Notice, Row, Rows, Spinner } from "../../brand";
+import { useMe } from "../../session";
+import { isCategory, KINDS } from "../kinds";
+import "./catalog.css";
+
+const DEBOUNCE_MS = 300;
+const MAX_Q = 100;
+/** The search form's `action`: the route template, never the address with the query (GA4 sends a form's `action`). */
+const FORM_ACTION = "/catalog";
+
+/** The server's rarity keys (`GET /catalog?rarity=`); «Звичайний» is `common` (`none` means the same). */
+const RARITIES = [
+  { value: "common", label: "Звичайний" },
+  { value: "uncommon", label: "Незвичайний" },
+  { value: "rare", label: "Рідкісний" },
+  { value: "very rare", label: "Дуже рідкісний" },
+  { value: "legendary", label: "Легендарний" },
+  { value: "artifact", label: "Артефакт" },
+];
+const LEVELS = [
+  { value: "", label: "Будь-який" },
+  { value: "0", label: "Замовляння" },
+  ...Array.from({ length: 9 }, (_, index) => ({ value: String(index + 1), label: `${index + 1}-й рівень` })),
+];
+const ANY_RARITY = [{ value: "", label: "Будь-яка" }, ...RARITIES];
+
+/** What the address says, made safe: an unknown kind, a level outside a spell search or a stray rarity is dropped. */
+export function paramsOf(search: URLSearchParams): CatalogParams {
+  const kind = search.get("kind");
+  const level = Number(search.get("level"));
+  const rarity = search.get("rarity");
+  const page = Number(search.get("page"));
+  return {
+    q: (search.get("q") ?? "").trim().slice(0, MAX_Q),
+    kind: isCategory(kind) ? kind : null,
+    level: kind === "spell" && /^\d$/.test(search.get("level") ?? "") && Number.isInteger(level) && level >= 0 && level <= 9 ? level : null,
+    rarity: kind === "item" && RARITIES.some((entry) => entry.value === rarity) ? rarity : null,
+    page: Number.isInteger(page) && page >= 1 && page <= 1000 ? page : 1,
+  };
+}
+
+function Pager({ page, pages, go }: { page: number; pages: number; go: (page: number) => void }) {
+  return (
+    <nav className="vo-cluster app-pager" aria-label="Сторінки">
+      <Button variant="secondary" className="vo-btn-sm" disabled={page <= 1} onClick={() => go(page - 1)}>
+        Назад
+      </Button>
+      <span className="app-muted">
+        Сторінка {page} з {pages}
+      </span>
+      <Button variant="secondary" className="vo-btn-sm" disabled={page >= pages} onClick={() => go(page + 1)}>
+        Далі
+      </Button>
+    </nav>
+  );
+}
+
+/** «Каталог»: the public entries, searchable by text, kind, spell level and item rarity. The address holds the state. */
+export function CatalogPage() {
+  useTitle("Каталог");
+  const [search, setSearch] = useSearchParams();
+  const params = paramsOf(search);
+  const me = useMe();
+  const [text, setText] = useState(params.q);
+  const committed = useRef(params.q);
+
+  /** One change of the query; every change but the page goes back to page 1, a kind change drops the other kind's filter. */
+  function update(patch: Partial<CatalogParams>, replace = false) {
+    setSearch(
+      (previous) => {
+        const next = { ...paramsOf(previous), ...patch };
+        if (patch.kind !== undefined) next.level = next.rarity = null;
+        if (patch.page === undefined) next.page = 1;
+        return new URLSearchParams(catalogQuery(next));
+      },
+      { replace },
+    );
+  }
+
+  function commit(raw: string, replace: boolean) {
+    const q = raw.trim().replace(/\s+/g, " ");
+    if (q === committed.current) return;
+    committed.current = q;
+    if (q) track("catalog_search", params.kind ? { kind: params.kind } : {});
+    update({ q }, replace);
+  }
+
+  // The address changed from outside (back, a link): the box follows, unless it is what this box just wrote.
+  useEffect(() => {
+    if (params.q !== committed.current) {
+      committed.current = params.q;
+      setText(params.q);
+    }
+  }, [params.q]);
+
+  // Typing: the address follows 300 ms after the last key.
+  useEffect(() => {
+    if (text.trim().replace(/\s+/g, " ") === committed.current) return;
+    const timer = window.setTimeout(() => commit(text, true), DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text]);
+
+  const result = useQuery({
+    queryKey: ["catalog", params],
+    queryFn: () => searchCatalog(params),
+    placeholderData: keepPreviousData,
+    retry: false,
+  });
+  const here = `/catalog${catalogQuery(params)}`;
+  const guest = !me.isPending && !me.data;
+
+  function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    commit(text, false);
+  }
+
+  let body;
+  if (result.error instanceof ApiError && result.error.code === SIGN_IN_REQUIRED) {
+    body = (
+      <EmptyState
+        title={result.error.title}
+        text={result.error.detail}
+        action={
+          <>
+            <a className="vo-btn vo-btn-primary" href={loginUrl(here)}>
+              Увійти
+            </a>
+            <Link className="vo-btn vo-btn-secondary" to={`/catalog${catalogQuery({ ...params, page: 1 })}`}>
+              До перших записів
+            </Link>
+          </>
+        }
+      />
+    );
+  } else if (result.isError) {
+    body = (
+      <Notice tone="error" title="Не вдалося завантажити каталог">
+        Спробуйте оновити сторінку за хвилину.
+      </Notice>
+    );
+  } else if (!result.data) {
+    body = <Spinner label="Завантажуємо каталог" />;
+  } else if (result.data.items.length === 0) {
+    const filtered = Boolean(params.q || params.kind);
+    body = filtered ? (
+      <EmptyState title="Нічого не знайдено" text="Спробуйте інші слова або зніміть фільтри." />
+    ) : (
+      <EmptyState
+        title="Тут ще нічого немає — опублікуйте перший запис"
+        text="Публічні записи з'являються тут одразу після публікації."
+        action={
+          <Link className="vo-btn vo-btn-primary" to="/new">
+            Створити запис
+          </Link>
+        }
+      />
+    );
+  } else {
+    const { items, page, pages, total } = result.data;
+    body = (
+      <div className="vo-stack">
+        <Rows label="Записи каталогу">
+          {items.map((item) => (
+            <Row
+              key={item.id}
+              title={item.name_uk}
+              text={item.author ? `${item.line} · ${item.author}` : item.line}
+              detail={item.name_en ?? undefined}
+              href={`/e/${encodeURIComponent(item.id)}`}
+            />
+          ))}
+        </Rows>
+        {me.data && pages > 1 ? <Pager page={page} pages={pages} go={(next) => update({ page: next })} /> : null}
+        {guest && pages > 1 ? (
+          <p>
+            <a className="vo-btn vo-btn-secondary" href={loginUrl(here)}>
+              Увійдіть, щоб побачити всі {total}
+            </a>
+          </p>
+        ) : null}
+      </div>
+    );
+  }
+
+  return (
+    <main className="vo-page app-catalog">
+      <div className="vo-page-head">
+        <h1 className="vo-h1">Каталог</h1>
+        <p className="vo-lead">Записи, які автори зробили публічними: закляття, предмети, класи та решта.</p>
+      </div>
+      <form
+        id="catalog-search"
+        name="catalog-search"
+        role="search"
+        action={FORM_ACTION}
+        className="app-catalog-search"
+        onSubmit={onSubmit}
+      >
+        <Field
+          label="Пошук"
+          type="search"
+          name="q"
+          value={text}
+          maxLength={MAX_Q}
+          autoComplete="off"
+          placeholder="Назва або слово з тексту"
+          onChange={(event: { target: { value: string } }) => setText(event.target.value)}
+        />
+        <Button variant="primary" type="submit">
+          Шукати
+        </Button>
+      </form>
+      <div className="vo-cluster" role="group" aria-label="Тип запису">
+        {KINDS.map((kind) => (
+          <button
+            key={kind.id}
+            className="vo-chip"
+            type="button"
+            aria-pressed={params.kind === kind.id}
+            onClick={() => update({ kind: params.kind === kind.id ? null : kind.id })}
+          >
+            {kind.plural}
+          </button>
+        ))}
+      </div>
+      {params.kind === "spell" ? (
+        <Field
+          as="select"
+          label="Рівень"
+          className="app-catalog-select"
+          options={LEVELS}
+          value={params.level === null ? "" : String(params.level)}
+          onChange={(event: { target: { value: string } }) =>
+            update({ level: event.target.value === "" ? null : Number(event.target.value) })
+          }
+        />
+      ) : null}
+      {params.kind === "item" ? (
+        <Field
+          as="select"
+          label="Рідкість"
+          className="app-catalog-select"
+          options={ANY_RARITY}
+          value={params.rarity ?? ""}
+          onChange={(event: { target: { value: string } }) => update({ rarity: event.target.value || null })}
+        />
+      ) : null}
+      <div aria-live="polite">{body}</div>
+    </main>
+  );
+}

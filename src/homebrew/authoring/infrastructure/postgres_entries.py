@@ -10,7 +10,14 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import DraftHash, EntrySummary, EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import (
+    DraftHash,
+    EntrySummary,
+    EntryVersion,
+    HomebrewEntry,
+    PublicEntry,
+    Visibility,
+)
 from homebrew.authoring.domain.errors import StaleDraft, VersionConflict
 
 ENTRY_COLUMNS = (
@@ -28,6 +35,21 @@ SUMMARY = (
     "v.compendium->>'name_uk', v.hash "
     "FROM entries e LEFT JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
 )
+#: `PublicEntry`: the latest version's names and facet fields picked out of its jsonb in SQL (never a body). A
+#: public entry is listed only with a published version and while not archived.
+PUBLIC = (
+    "SELECT e.id, e.author_sub, e.category, e.show_author, e.latest_version, v.published_at, "
+    "v.compendium->>'name_uk', v.compendium->>'name_en', "
+    "v.compendium->'data'->>'level', v.compendium->'data'->>'school', "
+    "v.compendium->'data'->>'rarity', v.compendium->'data'->>'item_type' "
+    "FROM entries e JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
+    "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
+)
+#: The facet keys each category has: facet name -> key in the record's `data`.
+FACET_KEYS = {
+    "spell": {"level": "level", "school": "school"},
+    "item": {"rarity": "rarity", "type": "item_type"},
+}
 
 
 class PostgresEntryStore:
@@ -96,6 +118,16 @@ class PostgresEntryStore:
         with self._connection() as conn:
             rows = conn.execute(SUMMARY + "WHERE e.id = ANY(%s)", (build, [str(i) for i in ids])).fetchall()
         return [EntrySummary(*row) for row in rows]
+
+    def public_entries(self) -> list[PublicEntry]:
+        with self._connection() as conn:
+            rows = conn.execute(PUBLIC + "ORDER BY v.published_at DESC, e.id").fetchall()
+        return [_public(row) for row in rows]
+
+    def public_entry(self, entry_id: str) -> PublicEntry | None:
+        with self._connection() as conn:
+            row = conn.execute(PUBLIC + "AND e.id = %s", (str(entry_id),)).fetchone()
+        return _public(row) if row else None
 
     def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:
         if not wanted:
@@ -189,6 +221,17 @@ def _hash_columns(draft_hash: DraftHash | None, draft_rev: int) -> tuple[str | N
     if draft_hash is None:
         return None, None, None
     return draft_hash.value, draft_rev, draft_hash.build
+
+
+def _public(row: tuple) -> PublicEntry:
+    id_, author_sub, category, show_author, latest, published, name_uk, name_en, level, school, rarity, item_type = row
+    found = {"level": level, "school": school, "rarity": rarity, "type": item_type}
+    facets: dict[str, str | int] = {}
+    for facet in FACET_KEYS.get(category, {}):
+        value = found[facet]
+        if value is not None:
+            facets[facet] = int(value) if facet == "level" else value
+    return PublicEntry(id_, author_sub, category, show_author, latest, published, name_uk, name_en, facets)
 
 
 def _entry(row: tuple) -> HomebrewEntry:

@@ -17,13 +17,14 @@ from homebrew.db.postgres import PING_TIMEOUT_S, make_pool, ping
 
 pytestmark = pytest.mark.integration
 
-TABLES = ["entries", "entry_versions", "library_saves", "sessions", "users"]
+ALL = ["0001_initial", "0002_entries_draft_hash", "0003_visibility_public", "0004_catalog"]
+TABLES = ["catalog_entries", "entries", "entry_versions", "library_saves", "sessions", "users"]
 
 
 def test_migrate_applies_then_noop(pg: Postgres) -> None:
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
-        assert migrations.pending(connection) == ["0001_initial", "0002_entries_draft_hash"]
-        assert migrations.migrate(connection) == ["0001_initial", "0002_entries_draft_hash"]
+        assert migrations.pending(connection) == ALL
+        assert migrations.migrate(connection) == ALL
         assert migrations.migrate(connection) == []
         assert migrations.pending(connection) == []
         found = connection.execute(
@@ -31,6 +32,23 @@ def test_migrate_applies_then_noop(pg: Postgres) -> None:
             "ORDER BY 1"
         ).fetchall()
     assert [row[0] for row in found] == TABLES
+
+
+def test_0003_allows_public_and_nothing_else(pg: Postgres) -> None:
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        migrations.migrate(connection)
+        connection.execute("INSERT INTO users (sub, name) VALUES ('s1', 'Ann')")
+        for n, visibility in enumerate(["private", "link", "public"]):
+            connection.execute(
+                "INSERT INTO entries (id, author_sub, category, draft, visibility) "
+                "VALUES (%s, 's1', 'spell', '{}', %s)",
+                (f"hb-aaaaaaaaa{'abc'[n]}", visibility),
+            )
+        with pytest.raises(errors.CheckViolation):
+            connection.execute(
+                "INSERT INTO entries (id, author_sub, category, draft, visibility) "
+                "VALUES ('hb-aaaaaaaaad', 's1', 'spell', '{}', 'everyone')"
+            )
 
 
 def test_changed_applied_migration_refused(pg: Postgres, tmp_path: Path) -> None:

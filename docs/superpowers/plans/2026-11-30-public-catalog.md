@@ -7,10 +7,10 @@ more, saving to the library, indexable.
 
 **Architecture:** A new visibility level `public` in authoring; a new bounded context `homebrew.catalog` with its
 own read table `catalog_entries`, kept up to date by domain-event subscribers that re-read one entry through
-authoring's application service; search in PostgreSQL with a Ukrainian hunspell text-search configuration plus
+authoring's application service; search in PostgreSQL over Ukrainian lemmas computed in the app (pymorphy3) plus
 `pg_trgm`; a `/api/v1/catalog` route; a `/catalog` SPA page; SEO head and sitemap for public cards.
 
-**Tech Stack:** Python 3.12, FastAPI, psycopg 3, PostgreSQL 18.7 (`pg_trgm`, ispell/hunspell dictionary),
+**Tech Stack:** Python 3.12, FastAPI, psycopg 3, PostgreSQL 18.7 (`pg_trgm`, `simple` tsvector), pymorphy3 + pymorphy3-dicts-uk (Ukrainian lemmas in the app),
 import-linter; React 18 + TypeScript + react-query on the voronin.app.brand kit (pin 701ef46); Playwright suite
 (homebrew-e2e, moved into the repo here).
 
@@ -20,7 +20,7 @@ import-linter; React 18 + TypeScript + react-query on the voronin.app.brand kit 
 
 - Everything in stage 1's Global Constraints still holds (Ukrainian UI addressing «ви», problem+json with
   Ukrainian title/detail and a machine `code`, DDD import contracts, no attribution in commits, brand `vo-*` only).
-- Production `mem_limit: 128m`: no catalog path loads drafts or version bodies; one query per catalog page
+- Production `mem_limit: 160m` (raised from 128m by vps-infra on 2026-11-30 for the analyzer): no catalog path loads drafts or version bodies; one query per catalog page
   (+ one capped count); names and facets are extracted in SQL when rows are (re)built.
 - Visibility values: `private`, `link`, `public`. Labels: «Приватний», «За посиланням», «Публічний (у каталозі)».
   PUBLIC grants everything LINK grants (card, PNG `public, max-age=3600`, save to library, dnd library).
@@ -30,14 +30,15 @@ import-linter; React 18 + TypeScript + react-query on the voronin.app.brand kit 
   = '2s'`.
 - Anonymous visitors: any `q`/filters, `page = 1` only; `page > 1` → 401, problem `code: sign_in_required`, title
   «Потрібно увійти», detail «Увійдіть, щоб переглянути всі записи каталогу.»; `total` and `pages` are returned.
-- Text search: configuration `homebrew_uk` (dictionary `homebrew_uk_ispell`: `TEMPLATE = ispell, DictFile =
-  uk_ua, AffFile = uk_ua, StopWords = ukrainian`, then `simple`) for `name_uk`; `english` for `name_en`.
-  Apostrophes `'`, `’`, `ʼ` are normalised to `ʼ` in both stored text and queries.
+- Text search: lemmas from pymorphy3 + pymorphy3-dicts-uk in the app (one analyzer per process), stored as a
+  `simple`-config `tsvector` (`name_uk` lemmas weight A, `english` `name_en` weight B); queries lemmatized the same
+  way. No text-search dictionary on the server. Apostrophes `ʼ` and `’` are normalised to ASCII `'` in both stored
+  text and queries.
 - GA4: page template `/catalog`, title «Каталог»; event `catalog_search` with at most `{kind}` — never the query
   text, filters other than kind, or ids.
 - SEO: `/catalog` (no query) and public card pages `index`; link-only/private cards, `/catalog?…` `noindex`;
   `/sitemap.xml` lists the landing, `/catalog` and public cards (≤ 50 000 URLs per file, sitemap index above).
-- Deploy order: vps-infra's Ukrainian dictionary on the server before the release that runs migration 0004.
+- App memory: measure RSS with the analyzer loaded; above ~105 MiB peak of 128 MB, ask vps-infra for more.
 
 ## Review Focus
 
@@ -126,34 +127,36 @@ import-linter; React 18 + TypeScript + react-query on the voronin.app.brand kit 
 
 ### Task 3: Postgres catalog store, Ukrainian search, migration 0004
 
-Blocked until vps-infra delivers the Ukrainian dictionary files and says how to mirror them in tests.
+Changed 2026-11-30 (owner: lemmatize in the app, «варіант B»): no server dictionary; pymorphy3 in the app.
 
 **Files:**
 - Create: `src/homebrew/db/migrations/0004_catalog.sql`, `src/homebrew/catalog/infrastructure/postgres_catalog.py`,
-  `tests/integration/fixtures/tsearch_data/` (copies of vps-infra's `uk_ua.dict`, `uk_ua.affix`,
-  `ukrainian.stop`, mounted into the test Postgres the way vps-infra mounts them)
-- Modify: `tests/integration/conftest.py` (mount), `src/homebrew/main.py` (Postgres store in production deps)
+  `src/homebrew/catalog/infrastructure/lemmas.py`, `tests/catalog/test_lemmas.py`
+- Modify: `pyproject.toml` (`pymorphy3`, `pymorphy3-dicts-uk`), `src/homebrew/main.py` (Postgres store and the
+  analyzer in production deps), `tests/integration/test_memory.py` (RSS with the analyzer loaded)
 - Test: `tests/integration/test_postgres_catalog.py`
 
 **Interfaces:**
 - Consumes: Task 2's `CatalogStore` port and `CatalogQuery`/`CatalogPage`.
-- Produces: `PostgresCatalogStore(pool)` implementing the port.
+- Produces: `PostgresCatalogStore(pool, lemmas: Callable[[str], list[str]])` implementing the port;
+  `lemmas(text: str) -> list[str]` in `lemmas.py`.
 
 - [ ] **Step 1: Failing integration tests** — fixtures: public entries «Вогняна іскра» (spell, level 1, school
   evocation), «Крижаний вʼязень» (spell, level 3), «Плащ тіней» (item, rarity rare). Assertions:
   `search(q="іскри")`, `q="іскрою"`, `q="вогняною"` → «Вогняна іскра» first; `q="іскар"`, `q="вогнянна"` (typos)
   → found; `q="в'язень"`, `q="В’ЯЗЕНЬ"` → «Крижаний вʼязень»; `q="%"`, `q="_"`, `q="\\"` → no rows (not all);
   `kind="spell", level=3` → only «Крижаний вʼязень»; `kind="item", rarity="rare"` → «Плащ тіней»; no `q` → newest
-  first; `total` correct; the migration runs as the owner role (incl. `CREATE EXTENSION IF NOT EXISTS pg_trgm`,
-  the TS dictionary and configuration); the app role can upsert/delete; a query count of 2 per `search`.
+  first; `total` correct; the migration runs as the owner role (incl. `CREATE EXTENSION IF NOT EXISTS pg_trgm`);
+  the app role can upsert/delete; a query count of 2 per `search`. Unit `test_lemmas`: «іскри», «іскрою» ->
+  «іскра»; «вогняною» -> «вогняний»; «в’язнями», «вʼязнями» -> «в'язень»; Latin «Fire Bolt» kept, lowercased; the
+  memory test reports RSS with the analyzer loaded and stays under the 128 MiB limit.
 - [ ] **Step 2:** run, expect FAIL.
-- [ ] **Step 3:** migration 0004: extension, `TEXT SEARCH DICTIONARY homebrew_uk_ispell`, `TEXT SEARCH
-  CONFIGURATION homebrew_uk (COPY = simple)` with `ALTER MAPPING FOR word, hword, hword_part WITH
-  homebrew_uk_ispell, simple`; table `catalog_entries` (columns per Task 2's `CatalogEntry` + `search_text text`
-  (lowercased, apostrophes normalised `name_uk || ' ' || coalesce(name_en,'')`), `search_tsv tsvector GENERATED
-  ALWAYS AS (setweight(to_tsvector('homebrew_uk', …name_uk), 'A') || setweight(to_tsvector('english',
-  coalesce(name_en,'')), 'B')) STORED`); GIN on `search_tsv`, GIN `gin_trgm_ops` on `search_text`, btree
-  `(category, published_at DESC)`; grants to the app role like 0001. Search SQL per the spec (tsquery OR trigram
+- [ ] **Step 3:** migration 0004: `CREATE EXTENSION IF NOT EXISTS pg_trgm`; table `catalog_entries` (columns per
+  Task 2's `CatalogEntry` + `search_text text` (lowercased, apostrophes normalised, `name_uk || ' ' ||
+  coalesce(name_en,'')`) and `search_lemmas tsvector` written on upsert from the app's lemma string as
+  `setweight(to_tsvector('simple', lemmas), 'A') || setweight(to_tsvector('english', name_en), 'B')`); GIN on
+  `search_lemmas`, GIN `gin_trgm_ops` on `search_text`, btree
+  `(category, published_at DESC)`; grants to the app role like 0001. Search SQL per the spec (lemma tsquery OR trigram
   OR escaped ILIKE; `ts_rank` desc, `word_similarity` desc, `published_at` desc), `SET LOCAL statement_timeout`.
 - [ ] **Step 4:** integration suite PASS; report a sample `EXPLAIN` using the GIN indexes.
 - [ ] **Step 5:** commit «Catalog in PostgreSQL: Ukrainian word forms and typos».
@@ -241,6 +244,6 @@ Blocked until vps-infra delivers the Ukrainian dictionary files and says how to 
 
 ## Outside this repository
 
-- vps-infra owner: Ukrainian dictionary in the shared Postgres (requested 2026-11-30), test mirror instructions.
+- vps-infra owner: nothing for search (owner chose app-side lemmas); only a memory limit change if the measured RSS needs one.
 - dnd owner: confirm nothing switches on the raw visibility string before the release (they said their reader
   checks only id/category/source_id/edition/features).

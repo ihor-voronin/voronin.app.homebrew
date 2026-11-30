@@ -1,0 +1,22 @@
+{
+  "name": "homebrew-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end перевірки живого homebrew.voronin.app (Playwright)",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "login": "node scripts/login.ts",
+    "test": "playwright test --project=anon --project=main --project=second",
+    "test:anon": "playwright test --project=anon",
+    "test:signout": "playwright test --project=signout",
+    "test:logout": "playwright test --project=logout",
+    "report": "playwright show-report report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

@@ -21,9 +21,10 @@ shop window: a visitor who is not signed in sees that there is real content and 
   add others' entries to characters.
 - **Architecture.** A catalog read table in PostgreSQL kept up to date from domain events; search in that table
   with `pg_trgm` (typo-tolerant, no new service, no new memory on the box).
-- **Ukrainian morphology now** («1+»): full-text search with a Ukrainian hunspell dictionary in the shared
-  PostgreSQL («іскри», «іскрою» find «Іскра»), combined with `pg_trgm` for typos. The dictionary is a platform
-  piece (vps-infra), usable by every project's database.
+- **Ukrainian morphology now** («1+»), **lemmatized in the app** (owner's choice «варіант B», 2026-11-30, after
+  vps-infra measured the hunspell dictionary in PostgreSQL at ~75 MB per connection): pymorphy3 +
+  pymorphy3-dicts-uk (loaded once per process, ~25 MB), lemmas stored in a `tsvector` with the built-in `simple`
+  configuration, plus `pg_trgm` for typos. No platform change.
 
 ## Goals
 
@@ -52,7 +53,7 @@ shop window: a visitor who is not signed in sees that there is real content and 
 
 ## Constraints
 
-- Production runs with `mem_limit: 128m`; PostgreSQL is shared (512 MB, `max_connections` 40, app role limit 10).
+- Production runs with `mem_limit: 160m` (128m until vps-infra raised it for the analyzer, 2026-11-30); PostgreSQL is shared (512 MB, `max_connections` 40, app role limit 10).
 - Migrations are forward-only, run as the owner role. `pg_trgm` is a trusted extension: the database owner can
   `CREATE EXTENSION pg_trgm` without the superuser. (Verify on Postgres 18.7-alpine in the integration test.)
 - DDD import contracts (`lint-imports`) stay kept; the catalog is its own bounded context
@@ -107,31 +108,24 @@ shop window: a visitor who is not signed in sees that there is real content and 
 ### Search (`CatalogSearch` port, Postgres adapter)
 
 - Query `q` (trimmed, ≤ 100 chars), filters `kind`, `level` (spells), `rarity` (items), `page` (≥ 1).
-- No `q`: newest first. With `q`: a row matches when the Ukrainian full-text query matches
-  (`search_tsv @@ websearch_to_tsquery('homebrew_uk', q)`, word forms) OR the trigram match does
+- No `q`: newest first. With `q`: a row matches when the lemma query matches
+  (`search_lemmas @@ <simple tsquery of the query's lemmas>`, word forms) OR the trigram match does
   (`search_text % q` OR `search_text ILIKE '%' || q || '%'`, typos and substrings). Order: `ts_rank` (word-form
   hits first) then `word_similarity(q, search_text)` then `published_at` desc. Tuned in tests with Ukrainian
   word forms («іскри», «вогняною» → «Вогняна іскра») and typos («іскар», «вогнянна»).
-- `search_tsv` is a stored generated `tsvector` column over `name_uk` (weight A) and `name_en` (weight B, with
-  the `english` config), GIN-indexed.
+- `search_lemmas` is a stored `tsvector` column written by the app (see «Ukrainian lemmas»), GIN-indexed.
 
-### Ukrainian dictionary (platform, vps-infra)
+### Ukrainian lemmas (in the app)
 
-- The hunspell Ukrainian dictionary (brown-uk/dict_uk build of `uk_UA.dic`/`uk_UA.aff`, converted to UTF-8
-  `uk_ua.dict`/`uk_ua.affix`, plus a Ukrainian stop-word list) is placed in the shared Postgres container's
-  `$SHAREDIR/tsearch_data/` by vps-infra (mounted read-only or baked into a pinned image), the same files in
-  homebrew's integration-test Postgres (fixtures mirror vps-infra as they do now). License of the dictionary
-  checked and recorded by vps-infra.
-- In homebrew's database a migration (owner role) creates `TEXT SEARCH DICTIONARY homebrew_uk_ispell
-  (TEMPLATE = ispell, DictFile = uk_ua, AffFile = uk_ua, StopWords = ukrainian)` and `TEXT SEARCH CONFIGURATION
-  homebrew_uk` (Cyrillic words → `homebrew_uk_ispell, simple`; the rest → `simple`), so unknown words still match
-  as themselves. If creating them needs privileges the owner role lacks, vps-infra provides them in
-  `create-project.sql` for every project.
-- Memory: the ispell dictionary is loaded per backend on first use (a few MB per connection that searches);
-  measure under the app role's 10 connections and Postgres's 512 MB limit and report to vps-infra.
-- The catalog must still work (trigram only) if the dictionary is missing — the migration fails loudly instead,
-  so this is a deploy-order dependency: vps-infra's dictionary first, then homebrew's release.
-- One query per page (plus a cheap `count` capped, e.g. «понад 1000»); never loads version bodies.
+- `homebrew.catalog.infrastructure.lemmas`: one `pymorphy3.MorphAnalyzer(lang="uk")` per process, created at
+  startup; `lemmas(text) -> list[str]`: lowercase, apostrophes `ʼ` (U+02BC) and `’` normalised to ASCII `'`,
+  split into words, each word -> its first parse's `normal_form` (Latin words kept as they are).
+- On upsert the catalog row stores `search_lemmas tsvector` = `to_tsvector('simple', <lemmas joined>)` (weight A)
+  plus `to_tsvector('english', name_en)` (weight B), computed in SQL from the app's lemma string (no dictionary on
+  the server). A query is lemmatized the same way and matched with a `simple` tsquery of all its lemmas (prefix
+  match on the last word for typing).
+- Memory: measure the app's RSS with the analyzer loaded (~25 MB measured locally) under the 200-entry load test;
+  if the peak exceeds ~105 MiB of the 128 MB limit, ask vps-infra for a higher limit with the numbers.
 
 ### API
 

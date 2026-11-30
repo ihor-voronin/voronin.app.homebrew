@@ -29,7 +29,7 @@ def install_authoring_errors(app: FastAPI) -> None:
             # A private entry of another author looks exactly like a missing one. A write on a shared entry of
             # another author is a plain "no"; a read (the draft) reveals nothing.
             service: AuthoringService = request.app.state.authoring
-            shared = request.method not in SAFE_METHODS and await run_in_threadpool(service.is_link, exc.entry_id)
+            shared = request.method not in SAFE_METHODS and await run_in_threadpool(service.is_shared, exc.entry_id)
             if shared:
                 return problem(403, "Це не ваш запис", "Змінювати запис може лише його автор.", "forbidden", request)
             return problem(404, *NOT_FOUND, "not_found", request)

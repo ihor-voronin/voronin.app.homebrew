@@ -1,0 +1,38 @@
+/* Catalog page */
+.app-catalog {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.app-catalog-search {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-end;
+}
+
+.app-catalog-search > .vo-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.app-catalog-select {
+  max-width: 260px;
+}
+
+.app-pager {
+  justify-content: center;
+}
+
+@media (max-width: 520px) {
+  .app-catalog-search {
+    flex-wrap: wrap;
+  }
+
+  .app-catalog-search > .vo-btn {
+    flex: 1 0 100%;
+  }
+
+  .app-catalog-select {
+    max-width: none;
+  }
+}

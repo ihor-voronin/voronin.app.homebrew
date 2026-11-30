@@ -2,8 +2,9 @@ import { useState } from "react";
 
 import { track } from "../../analytics";
 import { ApiError, type Category, type FieldProblem, publish, setSharing, type Visibility } from "../../api/client";
-import { Button, Checkbox, Dialog, Notice, Radio } from "../../brand";
+import { Button, Checkbox, Dialog, Notice } from "../../brand";
 import { FORM_ACTION } from "./formAction";
+import { SharingChoice } from "./SharingChoice";
 
 export interface Sharing {
   visibility: Visibility;
@@ -17,6 +18,9 @@ export interface PublishDialogProps {
   /** The entry's name, for the question in the title. */
   name?: string;
   initial: Sharing;
+  /** The entry's published versions so far: 0 is a first publish, which offers «Публічний» first; a republish keeps the
+   * current visibility. */
+  latestVersion: number;
   /** Saves what is still waiting in the editor; `false` stops the publishing. */
   prepare?: () => Promise<boolean>;
   onClose: () => void;
@@ -26,8 +30,8 @@ export interface PublishDialogProps {
 }
 
 /** «Опублікувати»: what others will see, who may open it, whether the name is shown; then sharing and publish. */
-export function PublishDialog({ open, id, kind, name, initial, prepare, onClose, onPublished, onProblems }: PublishDialogProps) {
-  const [visibility, setVisibility] = useState<Visibility>(initial.visibility);
+export function PublishDialog({ open, id, kind, name, initial, prepare, latestVersion, onClose, onPublished, onProblems }: PublishDialogProps) {
+  const [visibility, setVisibility] = useState<Visibility>(latestVersion === 0 ? "public" : initial.visibility);
   const [showAuthor, setShowAuthor] = useState(initial.showAuthor);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -86,23 +90,7 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, onClose,
         }}
       >
         {error ? <Notice tone="error" title={error} /> : null}
-        <fieldset className="vo-fieldset">
-          <legend className="vo-label">Хто бачить</legend>
-          <Radio
-            name="visibility"
-            label="За посиланням"
-            hint="Картку відкриє й збереже кожен, у кого є посилання."
-            checked={visibility === "link"}
-            onChange={() => setVisibility("link")}
-          />
-          <Radio
-            name="visibility"
-            label="Приватний"
-            hint="Бачите лише ви; інші не зможуть його зберегти."
-            checked={visibility === "private"}
-            onChange={() => setVisibility("private")}
-          />
-        </fieldset>
+        <SharingChoice value={visibility} onChange={setVisibility} />
         <Checkbox
           label="Показувати ім'я автора"
           hint="Ім'я з вашого акаунта буде на картці. Це налаштування запису, його можна змінити пізніше."
