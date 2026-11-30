@@ -46,6 +46,21 @@ schema owner role with `python -m homebrew.db migrate` (`--url` or `HOMEBREW_DAT
 never migrates. `tests/integration/fixtures/` are copies of vps-infra's `postgresql.conf` and
 `create-project.sql`: keep them in step.
 
+## End-to-end tests (`e2e/`)
+
+Playwright checks of the live site as a signed-in owner: every entry kind, versions, sharing, the public catalog,
+consent and analytics privacy, mobile layout. Not part of CI: it needs the owner's own sign-in (saved by hand with
+`npm run login -- main`, never typed by the script) and it creates a few entries named `e2e …` on the real site
+(a per-run budget guards the 50-a-day limit). The catalog scenarios skip themselves while `GET /api/v1/catalog`
+answers 404. See `e2e/README.md` (Ukrainian):
+
+```
+cd e2e && npm ci && npx playwright install chromium
+npm run login -- main        # a headed browser; you sign in
+npm run test:anon            # anonymous checks only
+npm test                     # anon + main + second
+```
+
 ## How it fits together
 
 | Who | What it does for homebrew |

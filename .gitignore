@@ -12,3 +12,8 @@ local/
 .superpowers/
 # Temp dirs pytest makes in the cwd when the system temp dir is not writable (sandboxed runs).
 pytest-of-*/
+# The e2e suite (e2e/README.md): the owner's saved sessions are live cookies.
+e2e/.auth/
+e2e/node_modules/
+e2e/report/
+e2e/test-results/
