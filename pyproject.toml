@@ -33,6 +33,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 "homebrew.db" = ["migrations/*.sql"]
 "homebrew.authoring.domain" = ["*.json"]
+"homebrew.cards.infrastructure" = ["fonts/*.ttf", "fonts/OFL.txt"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "tests"]
