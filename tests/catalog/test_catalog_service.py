@@ -7,7 +7,7 @@ import pytest
 
 from homebrew.catalog.application.service import PAGE_SIZE, CatalogService, subscribe
 from homebrew.catalog.domain.catalog import CatalogEntry, CatalogQuery
-from homebrew.catalog.domain.errors import SignInRequired
+from homebrew.catalog.domain.errors import InvalidPage, SignInRequired
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
 from homebrew.shared.events import AccountsMerged, EntryArchived, EventBus, SharingChanged, VersionPublished
 
@@ -45,7 +45,8 @@ class World:
     def __init__(self) -> None:
         self.store = InMemoryCatalogStore()
         self.source = FakeSource()
-        self.service = CatalogService(self.store, self.source)
+        self.reported: list[BaseException] = []
+        self.service = CatalogService(self.store, self.source, self.reported.append)
         self.bus = EventBus()
         subscribe(self.bus, self.service)
 
@@ -107,28 +108,33 @@ def test_repeated_and_out_of_order_events_converge(world: World) -> None:
     assert world.ids() == ["hb-bbbbbbbbbb"]
 
 
-def test_failing_source_does_not_break_the_publisher(world: World) -> None:
+def test_failing_source_fails_closed_and_reports(world: World) -> None:
     class Broken(FakeSource):
         def entry(self, entry_id: str) -> CatalogEntry | None:
             raise RuntimeError("database down")
 
-    broken = World()
-    broken.service = CatalogService(broken.store, Broken())
-    broken.bus = EventBus()
-    subscribe(broken.bus, broken.service)
+    world.store.upsert(row("hb-aaaaaaaaaa"))  # listed while public
+    world.store.upsert(row("hb-bbbbbbbbbb"))  # an unrelated row stays
+    world.service = CatalogService(world.store, Broken(), world.reported.append)
+    world.bus = EventBus()
+    subscribe(world.bus, world.service)
 
-    broken.bus.publish(VersionPublished(entry_id="hb-aaaaaaaaaa", n=1, author_sub=ALICE))  # no raise
+    world.bus.publish(SharingChanged(entry_id="hb-aaaaaaaaaa", visibility="private", show_author=True))  # no raise
+
+    assert world.ids() == ["hb-bbbbbbbbbb"]
+    assert [str(error) for error in world.reported] == ["database down"]
 
 
 def test_merge_reassigns_author(world: World) -> None:
     world.source.public["hb-aaaaaaaaaa"] = row("hb-aaaaaaaaaa", ALICE)
     world.source.public["hb-bbbbbbbbbb"] = row("hb-bbbbbbbbbb", BOB)
+    world.source.public["hb-cccccccccc"] = row("hb-cccccccccc", "sub-carol")
     world.service.rebuild_if_empty()
 
     world.bus.publish(AccountsMerged(from_sub=ALICE, to_sub=BOB))
 
     authors = {e.entry_id: e.author_sub for e in world.store.search(CatalogQuery(), 10).items}
-    assert authors == {"hb-aaaaaaaaaa": BOB, "hb-bbbbbbbbbb": BOB}
+    assert authors == {"hb-aaaaaaaaaa": BOB, "hb-bbbbbbbbbb": BOB, "hb-cccccccccc": "sub-carol"}
 
 
 def test_anonymous_page_two_raises_sign_in_required(world: World) -> None:
@@ -150,7 +156,36 @@ def test_rebuild_if_empty_fills_once(world: World) -> None:
 
     assert world.service.rebuild_if_empty() == 2
     assert world.service.rebuild_if_empty() == 0
+    assert world.store.search(CatalogQuery(), 10).total == 2
+
+
+def test_reconcile_repairs_stale_rows(world: World) -> None:
+    world.store.upsert(row("hb-stale00000"))  # no longer public
+    world.store.upsert(replace(row("hb-aaaaaaaaaa"), name_uk="Стара назва"))
+    world.source.public["hb-aaaaaaaaaa"] = row("hb-aaaaaaaaaa")
+    world.source.public["hb-bbbbbbbbbb"] = row("hb-bbbbbbbbbb", day=2)
+
+    assert world.service.reconcile() == 2
+
     assert sorted(world.ids()) == ["hb-aaaaaaaaaa", "hb-bbbbbbbbbb"]
+    assert world.store.search(CatalogQuery(q="Стара"), 10).total == 0
+    assert world.service.rebuild_if_empty() == 0  # not empty: left alone
+    assert world.service.reconcile() == 2  # and reconcile is repeatable
+
+
+@pytest.mark.parametrize("page", [0, -1, 1001])
+@pytest.mark.parametrize("signed_in", [False, True])
+def test_bad_page_is_invalid_before_the_sign_in_gate(world: World, page: int, signed_in: bool) -> None:
+    with pytest.raises(InvalidPage):
+        world.service.search(CatalogQuery(page=page), signed_in=signed_in)
+
+
+def test_empty_result_has_one_page_and_a_page_past_the_end_is_empty(world: World) -> None:
+    empty = world.service.search(CatalogQuery(), signed_in=False)
+    assert (empty.items, empty.pages, empty.total) == ([], 1, 0)
+    world.store.upsert(row("hb-aaaaaaaaaa"))
+    past = world.service.search(CatalogQuery(page=5), signed_in=True)
+    assert (past.items, past.pages, past.total) == ([], 1, 1)
 
 
 def test_store_filters_and_sitemap(world: World) -> None:

@@ -10,3 +10,11 @@ class SignInRequired(CatalogError):
 
     def __init__(self) -> None:
         super().__init__("Увійдіть, щоб переглянути всі записи каталогу.")
+
+
+class InvalidPage(CatalogError):
+    """`page` is outside 1..MAX_PAGE. The API answers it with 422."""
+
+    def __init__(self, page: int) -> None:
+        super().__init__(f"Сторінка {page} поза межами каталогу")
+        self.page = page

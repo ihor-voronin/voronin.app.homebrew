@@ -34,6 +34,11 @@ def test_events_from_authoring_reach_the_catalog() -> None:
     client.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "private", "show_author": True})
     assert deps.catalog_store.is_empty()
 
+    client.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "public", "show_author": True})
+    assert deps.catalog_store.search(CatalogQuery(), 24).total == 1
+    client.delete(f"/api/v1/entries/{entry_id}")  # archive
+    assert deps.catalog_store.is_empty()
+
 
 def test_catalog_is_off_without_a_store() -> None:
     app = create_app(make_settings(), deps=fake_deps())

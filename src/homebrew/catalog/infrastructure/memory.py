@@ -1,5 +1,7 @@
-"""An in-memory `CatalogStore`: tests and the wiring before the Postgres store. Matching is a plain substring on
-the names; the Postgres store does the real (lemma) search."""
+"""An in-memory `CatalogStore`: tests and the wiring before the Postgres store, and the reference for its semantics
+(see the port's docstrings): order `published_at` DESC then `entry_id` DESC, exact `kind`/`level`/`rarity`, `pages`
+at least 1, a page past the end is empty with the real `total`. Name matching is a plain substring here; the Postgres
+store does the real (lemma) search."""
 
 import math
 from dataclasses import replace
@@ -23,6 +25,9 @@ class InMemoryCatalogStore:
             if row.author_sub == from_sub:
                 self._rows[entry_id] = replace(row, author_sub=to_sub)
 
+    def ids(self) -> set[str]:
+        return set(self._rows)
+
     def is_empty(self) -> bool:
         return not self._rows
 
@@ -40,7 +45,7 @@ class InMemoryCatalogStore:
         return CatalogPage(
             items=rows[start : start + page_size],
             page=query.page,
-            pages=math.ceil(len(rows) / page_size),
+            pages=max(1, math.ceil(len(rows) / page_size)),
             total=len(rows),
         )
 

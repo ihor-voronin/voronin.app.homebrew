@@ -48,7 +48,7 @@ from homebrew.shared.clock import Clock, SystemClock
 from homebrew.shared.errors import AppError
 from homebrew.shared.events import AccountsMerged, EventBus
 from homebrew.web.cross_site import install_cross_site_guard
-from homebrew.web.errors import init_error_reporting
+from homebrew.web.errors import init_error_reporting, report_unhandled
 from homebrew.web.problem import install_problem_handlers, problem
 from homebrew.web.spa import install_spa
 
@@ -187,7 +187,7 @@ def _wire_catalog(deps: Deps, authoring: AuthoringService, bus: EventBus) -> Cat
         return None
     from homebrew.catalog.infrastructure.authoring_source import AuthoringCatalogSource  # noqa: PLC0415
 
-    catalog = CatalogService(deps.catalog_store, AuthoringCatalogSource(authoring))
+    catalog = CatalogService(deps.catalog_store, AuthoringCatalogSource(authoring), report_unhandled)
     subscribe_catalog(bus, catalog)
     return catalog
 

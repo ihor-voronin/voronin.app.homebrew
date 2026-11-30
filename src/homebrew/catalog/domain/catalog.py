@@ -36,5 +36,5 @@ class CatalogQuery:
 class CatalogPage:
     items: list[CatalogEntry] = field(default_factory=list)
     page: int = 1
-    pages: int = 0
+    pages: int = 1
     total: int = 0
