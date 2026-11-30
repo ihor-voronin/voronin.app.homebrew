@@ -1,0 +1,47 @@
+# The site block of homebrew.voronin.app in vps-infra's edge Caddy (/opt/edge/sites/homebrew.caddy).
+# Caddy obtains the certificate itself and redirects http:// to https://. Global options, the bare-IP redirect
+# and the `status` snippet live in vps-infra's edge/Caddyfile, not here.
+homebrew.voronin.app {
+	encode zstd gzip
+
+	# The largest body the app takes is a draft (≤ 256 KB of JSON, the app checks it too); anything far bigger
+	# stops here with 413 instead of reaching the container (ruling R16). Nothing outside /api takes a body.
+	request_body {
+		max_size 512KB
+	}
+
+	# Built files carry a content hash in their name (Vite): they never change, so browsers keep them for a year.
+	# The brand's files in /assets/brand/ keep their names across versions: the app gives them a day itself.
+	# index.html has no hash and the app revalidates it. Only a 200: a 404 of a missing asset must not stick.
+	@hashed {
+		path /assets/*
+		not path /assets/brand/*
+	}
+	header @hashed {
+		>Cache-Control "public, max-age=31536000, immutable"
+		match status 200
+	}
+
+	# HTTPS only; no MIME sniffing; not in anyone's frame; the full URL (entry ids are capabilities) doesn't leak.
+	# The CSP: scripts are the app's own files, gtag (only after consent, brand consent.js) and one inline script,
+	# the brand status pages' (its sha256: scripts/csp_hashes.py, kept in step by tests/test_deploy_files.py);
+	# inline styles because the status pages are self-contained (one <style> each). Analytics and Sentry (EU)
+	# are the only other hosts the browser talks to; the sign-in form posts only to id.voronin.app.
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-Sh4OAutTp3+/+Wxg0X4UjU65se81PxHLX+C9TyKMpek='; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://o4512520735293440.ingest.de.sentry.io; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://id.voronin.app"
+		-Server
+	}
+
+	# Branded 502/503/504 and «Майстерня оновлюється» during a deploy (vps-infra edge, brand pages/homebrew).
+	# Only proxy errors get them; the app's own 4xx/500 pass through. vps-infra docs/platform.md § 3.
+	# Those pages come from vps-infra's `handle_errors` and today go out without this site's headers (no CSP,
+	# HSTS, nosniff: the deferred `header` block above does not reach them). If vps-infra ever adds the headers
+	# inside `(status)`, the edge pages' inline script hash must be in script-src too.
+	import status homebrew
+
+	reverse_proxy homebrew-app:8000
+}

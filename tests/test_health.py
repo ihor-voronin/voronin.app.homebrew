@@ -76,3 +76,25 @@ def test_ga_settings():
     assert make_settings(HOMEBREW_GA_ID=" G-TEST123 ").ga_id == "G-TEST123"
     assert make_settings(HOMEBREW_GA_ID="  ").ga_id is None
     assert not hasattr(make_settings(), "umami_website_id")
+
+
+def test_contract_dir_setting():
+    assert make_settings().contract_dir is None
+    assert make_settings(HOMEBREW_CONTRACT_DIR="/app/contract").contract_dir == Path("/app/contract")
+
+
+def test_module_app_is_built_from_the_environment(monkeypatch: pytest.MonkeyPatch):
+    """`uvicorn homebrew.main:app`: importing the module needs no environment; `app` reads it on first access."""
+    from homebrew import main
+
+    for key, value in REQUIRED.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.delitem(main.__dict__, "app", raising=False)
+    try:
+        app = main.app
+        assert app.state.settings.id_client_id == "cid"
+        assert main.app is app
+    finally:
+        main.__dict__.pop("app", None)
+    with pytest.raises(AttributeError):
+        _ = main.not_there

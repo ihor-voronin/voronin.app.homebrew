@@ -1,0 +1,25 @@
+# Production on the shared VPS (vps-infra): the app only. The edge Caddy of vps-infra serves HTTPS and reaches the app
+# by its container name on the `edge` network (deploy/site.caddy). Written to /opt/homebrew/compose.yml by vps-infra's
+# scripts/deploy_app.py (deploy/project.toml).
+name: homebrew
+
+services:
+  app:
+    image: ${DEPLOY_IMAGE:-homebrew:local}
+    container_name: homebrew-app
+    # .env: prod.env (HOMEBREW_ID_CLIENT_ID, HOMEBREW_LOGIN_KEY, …); database.env: HOMEBREW_DATABASE_URL, the app role.
+    # HOMEBREW_SPA_DIST, HOMEBREW_CONTRACT_DIR and HOMEBREW_RELEASE come from the image (Dockerfile).
+    env_file: [.env, database.env]
+    # Measured 2026-11-30 on the runtime image: 62 MiB idle, at most 76 MiB while publishing cards (README, Deploy).
+    mem_limit: 192m
+    logging: # json-file, rotated: at most 3 × 10 MB, the oldest is dropped
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    networks: [edge, pg] # edge: the shared Caddy; pg: the shared PostgreSQL (vps-infra)
+    restart: unless-stopped
+
+networks:
+  edge:
+    external: true
+  pg:
+    external: true
