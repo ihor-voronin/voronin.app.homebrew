@@ -65,6 +65,15 @@ class EntryUnsaved(DomainEvent):
     entry_id: str
 
 
+@dataclass(frozen=True)
+class AccountsMerged(DomainEvent):
+    """id merged the account `from_sub` into `to_sub`: each context moves its rows of `from_sub` to `to_sub`.
+    Published while both users exist; identity deletes the old user after every handler has returned."""
+
+    from_sub: str
+    to_sub: str
+
+
 class EventBus:
     """Calls the handlers subscribed to the exact type of a published event, in subscription order."""
 

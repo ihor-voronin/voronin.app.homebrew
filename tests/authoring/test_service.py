@@ -3,7 +3,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
+from authoring.fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
 
 from homebrew.authoring.application.service import (
     MAX_DRAFT_BYTES,
