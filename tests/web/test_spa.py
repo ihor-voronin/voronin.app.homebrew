@@ -220,7 +220,7 @@ def test_robots_and_sitemap(w: World) -> None:
     assert f"Sitemap: {PUBLIC}/sitemap.xml" in lines
     assert sitemap.status_code == 200
     assert sitemap.headers["content-type"].startswith("application/xml")
-    assert re.findall(r"<loc>(.*?)</loc>", sitemap.text) == [f"{PUBLIC}/"]
+    assert re.findall(r"<loc>(.*?)</loc>", sitemap.text) == [f"{PUBLIC}/", f"{PUBLIC}/catalog"]
 
 
 def consent_tags(page: str) -> list[str]:

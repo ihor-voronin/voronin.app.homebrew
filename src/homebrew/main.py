@@ -55,7 +55,7 @@ from homebrew.shared.events import AccountsMerged, EventBus
 from homebrew.web.cross_site import install_cross_site_guard
 from homebrew.web.errors import init_error_reporting, report_unhandled
 from homebrew.web.problem import install_problem_handlers, problem
-from homebrew.web.spa import install_spa
+from homebrew.web.spa import install_spa, no_sitemap_urls
 
 logger = logging.getLogger("homebrew.main")
 
@@ -180,7 +180,8 @@ def create_app(settings: Settings, *, deps: Deps | None = None, error_transport:
     _install_healthz(app, deps)
 
     # Last: the SPA's pages, assets, robots.txt and sitemap.xml (never under /api).
-    install_spa(app, settings, entry_pages(authoring, auth))
+    store = deps.catalog_store
+    install_spa(app, settings, entry_pages(authoring, auth), no_sitemap_urls if store is None else store.sitemap)
 
     return app
 

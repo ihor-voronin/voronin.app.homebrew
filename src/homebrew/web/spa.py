@@ -6,13 +6,16 @@ page's `<title>`, description, `robots`, canonical, Open Graph tags, JSON-LD and
 error-reporting block. The consent banner's script (`HOMEBREW_GA_ID`) goes at the end of `<body>`.
 So search engines and link previews (Telegram, Discord) see the real head without running any JavaScript.
 
-SEO rules (brand `docs/guide/seo.md`, `docs/projects/homebrew.md`): stage 1 indexes only the landing page `/`;
-everything else is `noindex` (`<meta name="robots">` and `X-Robots-Tag`), cards by link included. A card page
+SEO rules (brand `docs/guide/seo.md`, `docs/projects/homebrew.md`): indexed are the landing page `/`, `/catalog`
+(without a query: with one it is `noindex, follow` and its canonical is `/catalog`) and the card pages of public
+entries; everything else is `noindex` (`<meta name="robots">` and `X-Robots-Tag`), cards by link included.
+`sitemap.xml` lists them all (a sitemap index of `/sitemap-N.xml` above 50 000 URLs). A card page
 `/e/{id}` has the title «<Назва> — homebrew <тип> для D&D 5e», the card PNG as `og:image` and `CreativeWork` JSON-LD.
 
 Unknown paths, and an unknown, private-to-others or malformed `/e/{id}`, answer the brand's 404 page; an archived
 entry the 410 page. This module never handles `/api`. It imports no bounded context (an import-linter contract):
-what the entry page needs comes from `EntryPages`, a callable `homebrew.main` wires from the authoring service.
+what the entry page needs comes from `EntryPages`, and the sitemap's cards from `SitemapUrls`: callables
+`homebrew.main` wires from the authoring service and the catalog store.
 """
 
 import json
@@ -21,7 +24,7 @@ import mimetypes
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from html import escape
 from pathlib import Path
 
@@ -43,9 +46,14 @@ BRAND_PREFIX = "brand/"
 IMMUTABLE = "public, max-age=31536000, immutable"
 #: The brand's files keep their names across versions, so they cannot be immutable.
 BRAND_CACHE = "public, max-age=86400"
-NOINDEX = {"X-Robots-Tag": "noindex"}
 SITE_CACHE = {"Cache-Control": "public, max-age=3600"}
 SUMMARY_LENGTH = 155
+#: The sitemap protocol's cap per file. The first file also carries the landing and `/catalog`.
+SITEMAP_MAX_URLS = 50_000
+SITEMAP_STATIC_PAGES = ("/", "/catalog")
+SITEMAP_CARDS_PER_FILE = SITEMAP_MAX_URLS - len(SITEMAP_STATIC_PAGES)
+NOINDEX_FOLLOW = "noindex, follow"
+NOINDEX_NOFOLLOW = "noindex, nofollow"
 #: The card PNG is drawn at 750 x 1050 (portrait), the landing's image is the brand's 1200 x 630.
 CARD_SIZE = (750, 1050)
 BRAND_OG_SIZE = (1200, 630)
@@ -86,6 +94,11 @@ PRIVATE_PAGES = {
     "/library": ("Моє homebrew", "Ваші записи й збережене з homebrew: закляття, предмети, класи для D&D 5e."),
     "/new": ("Новий запис", "Створіть власне homebrew для D&D 5e: закляття, предмет, клас, вид чи іншу річ."),
 }
+CATALOG_TITLE = "Каталог homebrew для D&D 5e"
+CATALOG_DESCRIPTION = (
+    "Каталог публічного homebrew для D&D 5e: класи, види, закляття, предмети та інші записи спільноти "
+    "з готовими картками. Шукайте за назвою й додавайте до персонажа."
+)
 EDIT_PAGE = ("Редактор", "Редактор запису homebrew для D&D 5e з живим переглядом картки.")
 
 
@@ -105,11 +118,16 @@ class EntryPage:
     version: int
     author: str | None
     published_at: datetime | None
+    #: Public and published (so listed in the catalog): the only card pages that are indexed.
+    public: bool = False
 
 
 #: Looks an entry page up for the request's viewer: `None` for unknown or private-to-others (404), raises
 #: `EntryGone` for an archived one.
 EntryPages = Callable[[Request, str], EntryPage | None]
+
+#: `(offset, limit)` -> `(entry id, published at)` of listed entries, newest first (the catalog store's `sitemap`).
+SitemapUrls = Callable[[int, int], list[tuple[str, datetime]]]
 
 
 @dataclass(frozen=True)
@@ -122,6 +140,8 @@ class Head:
     image_size: tuple[int, int]
     image_alt: str
     indexable: bool = False
+    #: The `robots` content of a page that is not indexed.
+    robots: str = NOINDEX_NOFOLLOW
     canonical: str | None = None
     json_ld: dict | None = None
     extra: list[str] = field(default_factory=list)
@@ -144,7 +164,7 @@ def render_head(head: Head, analytics: str) -> str:
         f'<meta name="description" content="{_attr(head.description)}">',
     ]
     if not head.indexable:
-        lines.append('<meta name="robots" content="noindex, nofollow">')
+        lines.append(f'<meta name="robots" content="{head.robots}">')
     if head.canonical:
         lines.append(f'<link rel="canonical" href="{_attr(head.canonical)}">')
     width, height = head.image_size
@@ -178,9 +198,15 @@ def summarize(text: str | None) -> str | None:
     return flat if len(flat) <= SUMMARY_LENGTH else flat[: SUMMARY_LENGTH - 1].rstrip() + "…"
 
 
-def install_spa(app: FastAPI, settings: Settings, entry_pages: EntryPages) -> None:
+def no_sitemap_urls(offset: int, limit: int) -> list[tuple[str, datetime]]:
+    return []
+
+
+def install_spa(
+    app: FastAPI, settings: Settings, entry_pages: EntryPages, sitemap_urls: SitemapUrls = no_sitemap_urls
+) -> None:
     """Registers the SPA's routes. Without `HOMEBREW_SPA_DIST` (or a build in it) the app's pages are 404 and
-    only `robots.txt` and `sitemap.xml` are served."""
+    only `robots.txt` and the sitemap are served."""
     public = settings.public_url.rstrip("/")
     # The page head's browser error reporting, when configured; the consent banner's script, when configured, goes
     # at the end of the body (see `web/analytics.py`).
@@ -197,7 +223,7 @@ def install_spa(app: FastAPI, settings: Settings, entry_pages: EntryPages) -> No
             body = _with_consent(body, consent)
         headers = {"Cache-Control": cache}
         if not head.indexable:
-            headers.update(NOINDEX)
+            headers["X-Robots-Tag"] = head.robots
         return HTMLResponse(body, headers=headers)
 
     def private(title: str, description: str) -> Head:
@@ -227,6 +253,22 @@ def install_spa(app: FastAPI, settings: Settings, entry_pages: EntryPages) -> No
                     "operatingSystem": "Web",
                     "isAccessibleForFree": True,
                 },
+            )
+            return page(head)
+
+        @app.api_route("/catalog", methods=["GET", "HEAD"], include_in_schema=False)
+        def catalog_page(request: Request) -> Response:
+            # Filters and pages are the same page for a search engine: only the bare `/catalog` is indexed.
+            head = Head(
+                CATALOG_TITLE,
+                CATALOG_TITLE,
+                CATALOG_DESCRIPTION,
+                brand_og,
+                BRAND_OG_SIZE,
+                SITE,
+                indexable=not request.url.query,
+                robots=NOINDEX_FOLLOW,
+                canonical=f"{public}/catalog",
             )
             return page(head)
 
@@ -284,16 +326,7 @@ def install_spa(app: FastAPI, settings: Settings, entry_pages: EntryPages) -> No
         )
         return Response(body, media_type="text/plain; charset=utf-8", headers=SITE_CACHE)
 
-    @app.get("/sitemap.xml", include_in_schema=False)
-    def sitemap() -> Response:
-        # The landing only: cards are `noindex` until the public catalog (stage 2). No `lastmod`: no true date.
-        body = (
-            '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            f"  <url><loc>{escape(public)}/</loc></url>\n"
-            "</urlset>\n"
-        )
-        return Response(body, media_type="application/xml", headers=SITE_CACHE)
+    _install_sitemap(app, public, sitemap_urls)
 
 
 def _with_consent(page: str, tag: str) -> str:
@@ -353,6 +386,44 @@ def _entry_head(found: EntryPage, public: str, brand_og: str) -> Head:
         image,
         CARD_SIZE,
         f"Картка: {found.name}",
+        indexable=found.public,
         canonical=url,
         json_ld=data,
     )
+
+
+def _install_sitemap(app: FastAPI, public: str, sitemap_urls: SitemapUrls) -> None:
+    def xml(body: str) -> Response:
+        return Response(
+            f'<?xml version="1.0" encoding="UTF-8"?>\n{body}', media_type="application/xml", headers=SITE_CACHE
+        )
+
+    def urlset(number: int) -> str:
+        """File `number` (from 1): the pages the catalog lists, newest first; the first file starts with the
+        landing and `/catalog` (no `lastmod` for them: no true date)."""
+        urls = (
+            [f"  <url><loc>{escape(public)}{path}</loc></url>" for path in SITEMAP_STATIC_PAGES] if number == 1 else []
+        )
+        for entry_id, published_at in sitemap_urls((number - 1) * SITEMAP_CARDS_PER_FILE, SITEMAP_CARDS_PER_FILE):
+            day = published_at.astimezone(UTC).date().isoformat()
+            urls.append(f"  <url><loc>{escape(public)}/e/{entry_id}</loc><lastmod>{day}</lastmod></url>")
+        return '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
+
+    @app.get("/sitemap.xml", include_in_schema=False)
+    def sitemap() -> Response:
+        # One file while the cards fit; above that an index of `/sitemap-N.xml`. Each probe is one id at an offset.
+        files = 1
+        while sitemap_urls(files * SITEMAP_CARDS_PER_FILE, 1):
+            files += 1
+        if files == 1:
+            return xml(urlset(1))
+        items = "\n".join(
+            f"  <sitemap><loc>{escape(public)}/sitemap-{n}.xml</loc></sitemap>" for n in range(1, files + 1)
+        )
+        return xml(f'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}\n</sitemapindex>\n')
+
+    @app.get("/sitemap-{number}.xml", include_in_schema=False)
+    def sitemap_file(number: int, request: Request) -> Response:
+        if number < 1 or (number > 1 and not sitemap_urls((number - 1) * SITEMAP_CARDS_PER_FILE, 1)):
+            return status_page(request, 404)
+        return xml(urlset(number))
