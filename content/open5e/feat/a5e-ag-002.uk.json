@@ -1,0 +1,441 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_rallying-speaker",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Оратор-натхненник",
+        "name_en": "Rallying Speaker",
+        "text_uk": "- Коли ви 10 хвилин виголошуєте надихальну промову, ви можете обрати до 6 дружніх істот (включно з вами) у межах 30 футів, які можуть вас чути й розуміти. Кожна істота отримує тимчасові хіти, що дорівнюють вашому рівню + вашому модифікатору Харизми. Істота не може знову отримувати тимчасові хіти від цієї риси, доки не завершить відпочинок.",
+        "data": {
+          "prerequisite": "Харизма 13 або вище"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_rallying-speaker"
+      }
+    },
+    {
+      "source_key": "a5e-ag_resonant-bond",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Резонансний зв’язок",
+        "name_en": "Resonant Bond",
+        "text_uk": "Ви здатні утворювати глибший зв’язок із магічними предметами. Під час короткого відпочинку ви можете зосередитися на невитратному магічному предметі й створити з ним унікальний зв’язок, що називається резонансом. Ви можете мати резонанс лише з одним предметом одночасно. Спроба увійти в резонанс з іншим предметом зазнає невдачі, доки ви не припините резонанс із поточним предметом. Увійшовши в резонанс із предметом, ви отримуєте такі вигоди.\n\n- Якщо резонансний предмет потребує настроювання, а ви відповідаєте для цього вимогам, ви настроюєтеся на предмет. Якщо ви не відповідаєте вимогам, і настроювання, і резонанс із предметом зазнають невдачі.\n\nЦе настроювання не враховується в максимальній кількості предметів, на які ви можете бути настроєні. На відміну від інших настроєних предметів, ваше настроювання на цей предмет не припиняється через те, що ви перебуваєте далі ніж за 100 футів від нього протягом 24 годин.\n- Один раз за відпочинок ви можете бонусною дією прикликати резонансний предмет, який миттєво з’являється у вашій руці, якщо він перебуває на тій самій площині існування. Для цього вміння ви маєте мати вільну руку й бути здатними тримати предмет.\n- Якщо резонансний предмет має розум, ви маєте перевагу на перевірки Харизми й рятівні кидки, зроблені для розв’язання конфлікту з предметом.\n- Якщо резонансний предмет є артефактом, ви можете ігнорувати наслідки однієї незначної шкідливої властивості.\n- Ви втрачаєте резонанс із предметом, якщо інша істота настроюється на нього або входить із ним у резонанс. Ви також можете добровільно припинити резонанс, зосередившись на предметі під час короткого відпочинку або під час тривалого відпочинку, якщо предмета немає у вашому володінні.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_resonant-bond"
+      }
+    },
+    {
+      "source_key": "a5e-ag_rite-master",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Майстер обрядів",
+        "name_en": "Rite Master",
+        "text_uk": "- Ви отримуєте книгу ритуалів із закляттями, які можете чарувати як ритуали, тримаючи її.\n- Оберіть один із таких класів: бард, жрець, друїд, геральд, чародій, чаклун або маг. Коли ви здобуваєте цю рису, ви створюєте книгу ритуалів, що містить два закляття 1-го рівня на ваш вибір зі списку заклять цього класу. Ці закляття повинні мати позначку «ритуал». Обраний клас визначає вашу здібність чарування для цих заклять: Інтелект для мага, Мудрість для жерця або друїда, Харизма для барда, геральда або чародія, або Інтелект, Мудрість чи Харизма на ваш вибір для чаклуна.\n- Якщо вам трапиться записане закляття з позначкою «ритуал» (наприклад, на сувої закляття або в книзі заклять мага), ви можете додати його до своєї книги ритуалів, якщо це закляття є у списку заклять обраного вами класу, а його рівень не вищий за половину вашого рівня (округлено вгору). Копіювання закляття до книги ритуалів коштує 50 золотих і 2 години за кожен рівень закляття.",
+        "data": {
+          "prerequisite": "Інтелект або Мудрість 13 або вище"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_rite-master"
+      }
+    },
+    {
+      "source_key": "a5e-ag_shield-focus",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Щитовий бій",
+        "name_en": "Shield Focus",
+        "text_uk": "Ви отримуєте такі вигоди, поки тримаєте щит:\n\n- Коли ви виконуєте дію Атака у свій хід, ви можете бонусною дією виконати маневр «Поштовх» проти істоти в межах 5 футів від вас.\n- Коли ви робите рятівний кидок Спритності проти закляття або шкідливого ефекту, що має ціллю лише вас, якщо ви не недієздатні, ви отримуєте бонус, що дорівнює бонусу до класу захисту від вашого щита.\n- Коли ви успішно робите рятівний кидок Спритності проти ефекту, що завдає половину урону в разі успіху, ви можете реакцією не отримати жодного урону, захистившись щитом.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_shield-focus"
+      }
+    },
+    {
+      "source_key": "a5e-ag_skillful",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Умілий",
+        "name_en": "Skillful",
+        "text_uk": "- Оберіть три навички, інструменти, мови або будь-яку їх комбінацію. Ви здобуваєте володіння кожним із трьох ваших виборів. Якщо ви вже володієте обраною навичкою, ви натомість здобуваєте спеціалізацію в цій навичці.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_skillful"
+      }
+    },
+    {
+      "source_key": "a5e-ag_skirmisher",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Застрільник",
+        "name_en": "Skirmisher",
+        "text_uk": "- Ваша Швидкість зростає на 10 футів.\n- Ви можете виконувати Ривок через складну місцевість, не витрачаючи додатковий рух.\n- Щоразу, коли ви атакуєте істоту, до кінця вашого ходу ви не провокуєте від неї атак нагоди.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_skirmisher"
+      }
+    },
+    {
+      "source_key": "a5e-ag_spellbreaker",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Руйнівник чар",
+        "name_en": "Spellbreaker",
+        "text_uk": "- Ви здобуваєте володіння маневром «Очищення від магії» і не мусите витрачати напруження, щоб його активувати.\n- Коли істота, яка концентрується на заклятті, зазнає від вас урону, вона має заваду на перевірку концентрації, щоб підтримувати це закляття.\n- Ви маєте перевагу на рятівні кидки проти заклять, начарованих у межах 30 футів від вас.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_spellbreaker"
+      }
+    },
+    {
+      "source_key": "a5e-ag_stalwart",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Незламний",
+        "name_en": "Stalwart",
+        "text_uk": "- Значення вашої Статури зростає на 1, до максимуму 20.\n- Ви відновлюєте додаткову кількість хітів, що дорівнює подвоєному модифікатору Статури (мінімум 2), щоразу, коли кидаєте кість хітів для відновлення хітів.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_stalwart"
+      }
+    },
+    {
+      "source_key": "a5e-ag_stealth-expert",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Експерт скритності",
+        "name_en": "Stealth Expert",
+        "text_uk": "- Ви можете спробувати сховатися від істоти, навіть якщо ви лише слабко приховані від неї.\n- Ваше розташування не розкривається, коли ви промахуєтеся атакою зброєю дальнього бою по істоті, від якої ви сховані.\n- Тьмяне світло не накладає завади, коли ви робите перевірки Спостережливості.",
+        "data": {
+          "prerequisite": "Спритність 13 або вище"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_stealth-expert"
+      }
+    },
+    {
+      "source_key": "a5e-ag_street-fighter",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Вуличний боєць",
+        "name_en": "Street Fighter",
+        "text_uk": "- Значення вашої Сили або Статури зростає на 1, до максимуму 20.\n- Замість звичайного урону беззбройних ударів ви можете кидати 1d4.\n- Ви володієте саморобною зброєю.\n- Ви можете бонусною дією виконати маневр «Захоплення» проти цілі, по якій влучили беззбройним ударом або саморобною зброєю у свій хід.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_street-fighter"
+      }
+    },
+    {
+      "source_key": "a5e-ag_surgical-combatant",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Хірургічний боєць",
+        "name_en": "Surgical Combatant",
+        "text_uk": "- Ви здобуваєте володіння маневром «Небезпечні удари» і не мусите витрачати напруження, щоб його активувати.\n- Ви здобуваєте володіння навичкою Медицина. Якщо ви вже нею володієте, ви натомість отримуєте кість експертизи.\n- Ви отримуєте кість експертизи на перевірки Медицини, зроблені для встановлення причини поранень або їх лікування.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_surgical-combatant"
+      }
+    },
+    {
+      "source_key": "a5e-ag_survivor",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Вцілілий",
+        "name_en": "Survivor",
+        "text_uk": "- Коли ваші хіти знижуються до 0 або менше, ви можете реакцією пересунутися на відстань до вашої Швидкості, перш ніж упасти непритомним. Такий рух не провокує атак нагоди.\n- У перший хід, який ви починаєте з 0 хітів і мусите зробити рятівний кидок від смерті, ви робите цей рятівний кидок із перевагою.\n- Коли ви отримуєте масивний урон, що миттєво вбив би вас, ви можете реакцією зробити рятівний кидок від смерті. Якщо рятівний кидок успішний, ви натомість падаєте непритомним і помираєте.\n- Перевірки Медицини, зроблені для вашої стабілізації, мають перевагу.\n- Один раз між тривалими відпочинками, коли істота успішно стабілізує вас, на початку вашого наступного ходу ви відновлюєте 1 хіт.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_survivor"
+      }
+    },
+    {
+      "source_key": "a5e-ag_swift-combatant",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Прудкий боєць",
+        "name_en": "Swift Combatant",
+        "text_uk": "- Ваша Швидкість зростає на 5 футів.\n- Ви здобуваєте володіння маневрами «Натиск», «Швидке пиття» та «Прудка стійка» і не мусите витрачати напруження, щоб їх активувати.",
+        "data": {
+          "prerequisite": "8-й рівень або вище"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_swift-combatant"
+      }
+    },
+    {
+      "source_key": "a5e-ag_tactical-support",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Тактична підтримка",
+        "name_en": "Tactical Support",
+        "text_uk": "- Використовуючи дію Допомога, щоб допомогти союзникові атакувати істоту, ця ціль може бути на відстані до 30 футів замість 5 футів.\n- Якщо союзник, який скористався вашою дією Допомога, завдає критичного влучання по цій цілі, ви можете реакцією зробити одну атаку зброєю по цій істоті. Ваша атака завдає критичного влучання, коли випадає 19–20. Якщо ви вже маєте уміння, що збільшує діапазон ваших критичних влучань, діапазон критичних влучань для цієї атаки збільшується на 1 (максимум 17–20).\n- Коли істота зазнає урону від атаки, якій допомогло використання вашої дії Допомога, ви не провокуєте від цієї істоти атак нагоди до кінця вашого наступного ходу.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_tactical-support"
+      }
+    },
+    {
+      "source_key": "a5e-ag_tenacious",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Наполегливий",
+        "name_en": "Tenacious",
+        "text_uk": "- Оберіть одну характеристику. Значення обраної характеристики зростає на 1, до максимуму 20, і ви здобуваєте володіння рятівними кидками з нею.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_tenacious"
+      }
+    },
+    {
+      "source_key": "a5e-ag_thespian",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Лицедій",
+        "name_en": "Thespian",
+        "text_uk": "- Значення вашої Харизми зростає на 1, до максимуму 20.\n- Ви маєте перевагу на перевірки Обману й Виступу, зроблені під час спроби наслідувати зовнішність, манери чи мовлення іншої істоти.\n- Ви маєте природний талант до ідеального наслідування звуків інших істот, які ви чули принаймні 1 хвилину. Підозріливий слухач може розгледіти ваше ідеальне наслідування, досягнувши успіху в перевірці Мудрості (Проникливості), протиставленій вашій перевірці Харизми (Обману).",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_thespian"
+      }
+    },
+    {
+      "source_key": "a5e-ag_weapons-specialist",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Спеціаліст зі зброї",
+        "name_en": "Weapons Specialist",
+        "text_uk": "- Значення вашої Сили або Спритності зростає на 1, до максимуму 20.\n- Ви здобуваєте володіння чотирма видами зброї на ваш вибір. Три з них мають бути простою або військовою зброєю. Четвертий вибір може бути простою, військовою або рідкісною зброєю.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_weapons-specialist"
+      }
+    },
+    {
+      "source_key": "a5e-ag_well-heeled",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Заможний",
+        "name_en": "Well-Heeled",
+        "text_uk": "- Більшість простолюдинів і торговців ставляться до вас як до королівської особи (або якомога ближче до цього), а під час зустрічі з іншими владними особами — як до рівного (вони знаходять час у своєму розкладі, щоб побачити вас на ваше прохання).\n- Ви маєте пасивні інвестиції й прибутки, що дозволяють вам підтримувати високу якість життя. Ви ведете багатий спосіб життя й не мусите за нього платити.\n- Ви отримуєте другий Центр престижу. Це має бути місцевість, у якій ви провели принаймні тиждень.",
+        "data": {
+          "prerequisite": "Показник престижу 2 або вище"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_well-heeled"
+      }
+    },
+    {
+      "source_key": "a5e-ag_woodcraft-training",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Лісова підготовка",
+        "name_en": "Woodcraft Training",
+        "text_uk": "- Ви здобуваєте володіння набором травника, набором навігатора, простою зброєю дальнього бою або військовою зброєю дальнього бою.\n- Ви отримуєте дві хитрощі дослідника на ваш вибір із класу слідопита.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_woodcraft-training"
+      }
+    }
+  ]
+}

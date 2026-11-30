@@ -1,0 +1,924 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_ace-driver",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Ас за кермом",
+        "name_en": "Ace Driver",
+        "text_uk": "Ви — віртуоз керування й пілотування транспорту: ви здатні виводити його за межі звичайних можливостей і з плавною граціозністю маневрувати в небезпечних ситуаціях. Ви отримуєте такі вигоди:\n\n- Ви отримуєте кість експертизи на перевірки характеристики, зроблені для керування або пілотування транспорту.\n- Пілотуючи транспорт, ви можете реакцією виконати дії «Гальмування» або «Маневр транспортом».\n- Завантажений вами транспорт може везти на 25% більше вантажу, ніж зазвичай.\n- Транспорт, яким ви керуєте, зазнає несправності лише тоді, коли його хіти знижуються до 25%, а не до 50%. Крім того, коли транспорт таки зазнає несправності, ви кидаєте дві кості за таблицею маневрів і обираєте, яку з них використати для результату.\n- Транспорт, яким ви керуєте, отримує до свого класу захисту бонус, що дорівнює половині вашого бонусу майстерності.\n- Коли ви гальмуєте, ви можете обрати негайну зупинку транспорту, не проїжджаючи прямо вперед половину його швидкості руху.",
+        "data": {
+          "prerequisite": "Володіння одним із типів транспорту"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_ace-driver"
+      }
+    },
+    {
+      "source_key": "a5e-ag_athletic",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Спортивний",
+        "name_en": "Athletic",
+        "text_uk": "Ваша посилена фізична підготовка дає вам такі вигоди:\n\n- Значення вашої Сили або Спритності зростає на 1, до максимуму 20.\n- Коли ви збиті з ніг, підвестися коштує лише 5 футів вашого руху (замість половини).\n- Ваша швидкість не зменшується вдвічі через лазіння.\n- Ви можете виконати стрибок у довжину або у висоту з розбігу, пройшовши пішки 5 футів (замість 10 футів).",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_athletic"
+      }
+    },
+    {
+      "source_key": "a5e-ag_attentive",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Уважний",
+        "name_en": "Attentive",
+        "text_uk": "Ви завжди усвідомлюєте, що відбувається навколо, тож отримуєте такі вигоди:\n\n- Кидаючи ініціативу, ви отримуєте бонус +5.\n- Вас можна заскочити зненацька, лише якщо ви непритомні. Істота, що атакує вас, не отримує переваги від того, що сховалася від вас або була невидимою для вас.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_attentive"
+      }
+    },
+    {
+      "source_key": "a5e-ag_battle-caster",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Бойовий заклинач",
+        "name_en": "Battle Caster",
+        "text_uk": "Ви почуваєтеся впевнено, чарюючи навіть у хаосі битви.\n\n- Ви отримуєте кість експертизи 1d6 на перевірки концентрації, щоб підтримувати закляття, які ви начарували.\n- Тримаючи зброю та щити, ви можете чарувати закляття із соматичним компонентом.\n- Замість атаки нагоди зброєю ви можете реакцією начарувати закляття з часом чарування 1 дія. Це закляття має бути таким, що має ціллю лише цю істоту.",
+        "data": {
+          "prerequisite": "Потрібна здатність чарувати принаймні одне закляття 1-го рівня або вище"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_battle-caster"
+      }
+    },
+    {
+      "source_key": "a5e-ag_brutal-attack",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Жорстока атака",
+        "name_en": "Brutal Attack",
+        "text_uk": "Зробивши атаку ближнього бою, ви можете перекинути будь-який урон зброї й обрати кращий результат. Цю рису можна використовувати не більше одного разу за хід.\n\n- Зробивши атаку ближнього бою, ви можете перекинути будь-який урон зброї й обрати кращий результат. Цю рису можна використовувати не більше одного разу за хід.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_brutal-attack"
+      }
+    },
+    {
+      "source_key": "a5e-ag_bull-rush",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Таранний ривок",
+        "name_en": "Bull Rush",
+        "text_uk": "Ваш стрімкий напір нищить ворогів. Після ривку (дією Ривок) принаймні на десять футів у бік ворога ви можете бонусною дією обрати один із таких варіантів.\n**Атака.** Зробіть одну атаку зброєю ближнього бою, завдавши в разі влучання додаткових 5 урону.\n**Поштовх.** Використайте маневр «Поштовх», відштовхнувши ціль на 10 футів прямо від себе в разі успіху.\n\n- Після ривку (дією Ривок) принаймні на десять футів у бік ворога ви можете бонусною дією обрати один із таких варіантів.\n**Атака.** Зробіть одну атаку зброєю ближнього бою, завдавши в разі влучання додаткових 5 урону.\n**Поштовх.** Використайте маневр «Поштовх», відштовхнувши ціль на 10 футів прямо від себе в разі успіху.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_bull-rush"
+      }
+    },
+    {
+      "source_key": "a5e-ag_combat-thievery",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Бойове злодійство",
+        "name_en": "Combat Thievery",
+        "text_uk": "Ви вмієте обмінюватися ударами не лише заради завдання шкоди.\n\n- Ви здобуваєте володіння маневрами «Облудна стійка» та «Болісна кишенькова крадіжка» й не мусите витрачати напруження, щоб їх активувати.\n- Ви отримуєте кість експертизи на перевірки Спритності рук.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_combat-thievery"
+      }
+    },
+    {
+      "source_key": "a5e-ag_covert-training",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Таємна підготовка",
+        "name_en": "Covert Training",
+        "text_uk": "Ви засвоїли частину уроків світу шпигунів, злочинців та інших, хто діє в тіні. Ви отримуєте такі вигоди:\n\n- Ви здобуваєте володіння інструментами злодія, набором отруйника або рідкісною зброєю з властивістю «скритна».\n- Ви отримуєте два навичкові прийоми на ваш вибір із класу пройдисвіта.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_covert-training"
+      }
+    },
+    {
+      "source_key": "a5e-ag_crafting-expert",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Майстер ремесла",
+        "name_en": "Crafting Expert",
+        "text_uk": "Ви присвятили час вивченню й практиці мистецтва виготовлення, отримавши такі вигоди:\n\n- Оберіть один із таких типів виготовлених предметів: обладунки, інженерні вироби, зілля, персні та жезли, посохи й палички, зброя, дивовижні предмети.\n\nЦю рису можна обирати кілька разів, щоразу обираючи інший тип виготовлених предметів.\n- Ви отримуєте перевагу на перевірки, зроблені для виготовлення, обслуговування й ремонту предметів цього типу.\n- Ви отримуєте кість експертизи на перевірки, зроблені для виготовлення, обслуговування й ремонту предметів.\n- Ви здобуваєте володіння двома інструментами на ваш вибір.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_crafting-expert"
+      }
+    },
+    {
+      "source_key": "a5e-ag_crossbow-expertise",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Майстерність з арбалетом",
+        "name_en": "Crossbow Expertise",
+        "text_uk": "- Якщо ви володієте арбалетом, ви ігноруєте його властивість «зарядна».\n- Ви не маєте завади на кидки дальньої атаки через те, що перебуваєте в межах 5 футів від ворожої істоти.\n- Коли ви атакуєте одноручною зброєю дією Атака, ви можете бонусною дією атакувати арбалетом ручним, який тримаєте в другій руці.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_crossbow-expertise"
+      }
+    },
+    {
+      "source_key": "a5e-ag_deadeye",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Влучне око",
+        "name_en": "Deadeye",
+        "text_uk": "Ваш природний талант або вміння роблять вас смертельно небезпечним із зброєю дальнього бою.\n\n- Ви здобуваєте володіння маневрами «Стійка далекого пострілу» та «Рикошет» і не мусите витрачати напруження, щоб їх активувати.\n- Перш ніж зробити атаку зброєю дальнього бою, якою ви володієте, ви можете обрати штраф до кидка атаки, що дорівнює вашому бонусу майстерності. Якщо атака влучає, ви завдаєте додаткового урону, що дорівнює подвоєному бонусу майстерності. Цей додатковий урон не подвоюється при критичному влучанні.\n- Ви ігноруєте половинне укриття й укриття на три чверті, коли робите атаку зброєю дальнього бою.",
+        "data": {
+          "prerequisite": "8-й рівень або вище"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_deadeye"
+      }
+    },
+    {
+      "source_key": "a5e-ag_deflector",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Відбивач",
+        "name_en": "Deflector",
+        "text_uk": "Коли ви тримаєте спритну зброю, якою володієте, і по вас мала б влучити атака ближнього бою, ви можете реакцією додати свій бонус майстерності до класу захисту проти цієї атаки.\n\n- Коли ви тримаєте спритну зброю, якою володієте, і по вас мала б влучити атака ближнього бою, ви можете реакцією додати свій бонус майстерності до класу захисту проти цієї атаки.",
+        "data": {
+          "prerequisite": "Спритність 13 або вище"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_deflector"
+      }
+    },
+    {
+      "source_key": "a5e-ag_destinys-call",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Поклик долі",
+        "name_en": "Destiny’s Call",
+        "text_uk": "- Значення однієї характеристики на ваш вибір зростає на 1.\n- Коли ви здобуваєте натхнення від джерела натхнення вашої долі, ви можете обрати одного члена групи в межах 30 футів від вас. Цей член групи здобуває натхнення, якщо його ще не має. Після того як ви надихнули члена групи так, ви не можете знову використати це вміння щодо нього, доки не завершите тривалий відпочинок.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_destinys-call"
+      }
+    },
+    {
+      "source_key": "a5e-ag_dual-wielding-expert",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Експерт бою двома зброями",
+        "name_en": "Dual-Wielding Expert",
+        "text_uk": "- Тримаючи в кожній руці окрему зброю ближнього бою, ви отримуєте бонус +1 до класу захисту.\n- Ви можете битися двома зброями з будь-якими двома одноручними зброями ближнього бою, якщо жодна з них не має властивості «важка».\n- Коли ви зазвичай виймаєте або ховаєте одноручну зброю, ви можете натомість вийняти або сховати дві одноручні зброї.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_dual-wielding-expert"
+      }
+    },
+    {
+      "source_key": "a5e-ag_dungeoneer",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Підземельник",
+        "name_en": "Dungeoneer",
+        "text_uk": "- Ви маєте перевагу на перевірки Розслідування й Спостережливості, зроблені для виявлення таємних дверей.\n- Ви маєте перевагу на рятівні кидки проти пасток.\n- Ви маєте опір до урону від пасток.\n- Ви не отримуєте штрафу −5 до пасивної Спостережливості від подорожі швидким темпом.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_dungeoneer"
+      }
+    },
+    {
+      "source_key": "a5e-ag_empathic",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Емпатичний",
+        "name_en": "Empathic",
+        "text_uk": "- Значення вашої Мудрості або Харизми зростає на 1.\n- Ви отримуєте кість експертизи на перевірки Проникливості щодо інших істот.\n- Використовуючи соціальну навичку й виконуючи перевірку Харизми проти іншої істоти, ви завдаєте критичного успіху, випавши 19–20.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_empathic"
+      }
+    },
+    {
+      "source_key": "a5e-ag_fear-breaker",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Руйнівник страху",
+        "name_en": "Fear Breaker",
+        "text_uk": "- Ви здобуваєте володіння маневром «Поза переможця» й не мусите витрачати напруження, щоб його активувати. Крім того, ви можете застосовувати цей маневр із трьома різними видами зброї на ваш вибір замість одного й впливати на союзників у межах 60 футів.\n- Союзник, на якого вплинула ваша «Поза переможця», отримує кість експертизи на свій наступний рятівний кидок проти страху, а якщо він збентежений, цей стан для нього закінчується.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_fear-breaker"
+      }
+    },
+    {
+      "source_key": "a5e-ag_fortunate",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Везучий",
+        "name_en": "Fortunate",
+        "text_uk": "- Ви отримуєте 3 очки долі.\n- Щоразу, коли ви робите кидок атаки, перевірку характеристики чи рятівний кидок і не маєте завади, ви можете витратити очко долі, щоб кинути додатковий d20 і обрати будь-який результат на свій розсуд.\nВи можете зробити це після початкового кидка, але до того, як стане відомий наслідок. Якщо ви маєте заваду, ви можете натомість витратити очко долі, щоб обрати один із кидків d20 і перекинути його.\n- Крім того, коли вас атакують, ви можете витратити очко долі, щоб змусити істоту, що атакує, перекинути атаку. Істота визначає наслідок атаки за результатом, який ви оберете.\n- Ви повертаєте всі витрачені очки долі, коли завершуєте тривалий відпочинок.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_fortunate"
+      }
+    },
+    {
+      "source_key": "a5e-ag_guarded-warrior",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Обережний воїн",
+        "name_en": "Guarded Warrior",
+        "text_uk": "- Істота, що виконує дію Відхід, усе одно провокує від вас атаки нагоди.\n- Ви здобуваєте володіння маневром «Попереджувальний удар» і не мусите витрачати напруження, щоб його активувати.\n- Ви можете реакцією зробити атаку зброєю ближнього бою по істоті в межах 5 футів, яка атакує ціль, що не є вами, якщо ця ціль також не має цієї риси.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_guarded-warrior"
+      }
+    },
+    {
+      "source_key": "a5e-ag_hardy-adventurer",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Міцний шукач пригод",
+        "name_en": "Hardy Adventurer",
+        "text_uk": "- Коли ви берете цю рису, ви отримуєте кількість хітів, що дорівнює вдвічі вашому рівню.\n- Щоразу, коли ви здобуваєте новий рівень, ви отримуєте ще 2 хіти до свого максимуму хітів.\n- Під час короткого відпочинку ви відновлюєте 1 додатковий хіт за кожну кість хітів, витрачену на лікування.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_hardy-adventurer"
+      }
+    },
+    {
+      "source_key": "a5e-ag_heavily-outfitted",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Важко споряджений",
+        "name_en": "Heavily Outfitted",
+        "text_uk": "- Значення вашої Сили зростає на 1, до максимуму 20.\n- Ви здобуваєте володіння важкою бронею.",
+        "data": {
+          "prerequisite": "Володіння середньою бронею"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_heavily-outfitted"
+      }
+    },
+    {
+      "source_key": "a5e-ag_heavy-armor-expertise",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Майстерність у важкій броні",
+        "name_en": "Heavy Armor Expertise",
+        "text_uk": "- Значення вашої Сили зростає на 1, до максимуму 20.\n- Вдягнувши важку броню, ви зменшуєте на 3 увесь дробильний, колотий і рубаний урон від немагічної зброї.",
+        "data": {
+          "prerequisite": "Володіння важкою бронею"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_heavy-armor-expertise"
+      }
+    },
+    {
+      "source_key": "a5e-ag_heraldic-training",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Геральдична підготовка",
+        "name_en": "Heraldic Training",
+        "text_uk": "- Ви здобуваєте володіння на ваш вибір: одним видом військової зброї, одним видом рідкісної зброї або щитами.\n- Ви отримуєте два божественні уроки на ваш вибір із класу геральда.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_heraldic-training"
+      }
+    },
+    {
+      "source_key": "a5e-ag_idealistic-leader",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Ідеалістичний лідер",
+        "name_en": "Idealistic Leader",
+        "text_uk": "- Будь-яка ваша твердиня, яку ви маєте або купуєте, скромної якості автоматично поліпшується до середньої якості без додаткових витрат.\n- Ви отримуєте нового послідовника за кожні 50 прислужників у вашій твердині, а не за кожні 100.\n- Коли ви здійснюєте свою долю, оберіть кількість послідовників, що дорівнює вашому бонусу майстерності. Кожного з них буде поліпшено до найдорожчої версії.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_idealistic-leader"
+      }
+    },
+    {
+      "source_key": "a5e-ag_intuitive",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Інтуїтивний",
+        "name_en": "Intuitive",
+        "text_uk": "- Значення вашого Інтелекту або Мудрості зростає на 1, до максимуму 20.\n- Ваші пасивні Спостережливість і Розслідування зростають на 5.\n- Якщо ви бачите рот істоти, поки вона розмовляє мовою, яку ви знаєте, ви можете читати по її губах.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_intuitive"
+      }
+    },
+    {
+      "source_key": "a5e-ag_keen-intellect",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Гострий інтелект",
+        "name_en": "Keen Intellect",
+        "text_uk": "- Значення вашого Інтелекту зростає на 1, до максимуму 20.\n- Ви можете пригадати все, що бачили чи чули протягом кількості тижнів, що дорівнює вашому модифікатору Інтелекту.\n- Ви знаєте, скільки лишилося до наступного заходу чи сходу сонця.\n- Ви знаєте, де північ.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_keen-intellect"
+      }
+    },
+    {
+      "source_key": "a5e-ag_lightly-outfitted",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Легко споряджений",
+        "name_en": "Lightly Outfitted",
+        "text_uk": "- Значення вашої Сили або Спритності зростає на 1, до максимуму 20.\n- Ви здобуваєте володіння легкою бронею.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_lightly-outfitted"
+      }
+    },
+    {
+      "source_key": "a5e-ag_linguistics-expert",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Експерт лінгвістики",
+        "name_en": "Linguistics Expert",
+        "text_uk": "- Значення вашого Інтелекту зростає на 1, до максимуму 20.\n- Ви вивчаєте три мови на ваш вибір.\n- Ви можете вигадувати шифри й навчати інших шифру, який створили. Кожен, хто знає шифр, може кодувати й читати приховані ним повідомлення; видимий текст має бути принаймні вчетверо довшим за приховане повідомлення. Істота може виявити наявність шифру, якщо витратить хвилину на його вивчення й досягне успіху в перевірці Розслідування проти КС 8 + ваш бонус майстерності + ваш модифікатор Інтелекту. Якщо перевірка успішна на 5 або більше, вона може прочитати приховане повідомлення.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_linguistics-expert"
+      }
+    },
+    {
+      "source_key": "a5e-ag_martial-scholar",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Бойовий учений",
+        "name_en": "Martial Scholar",
+        "text_uk": "- Ви здобуваєте володіння бойовою традицією на ваш вибір.\n- Ви вивчаєте два бойові маневри з бойової традиції, яку знаєте. Якщо ви ще не знаєте жодних бойових маневрів, обидва мають бути 1-го ступеня. Бойові маневри, здобуті завдяки цій рисі, не враховуються в максимальній кількості бойових маневрів, які ви знаєте.\n- Ваш запас напруження зростає на 3. Якщо у вас немає запасу напруження, ви отримуєте запас напруження з 3 напруження й відновлюєте його щоразу, коли завершуєте відпочинок.",
+        "data": {
+          "prerequisite": "Володіння принаймні одним видом військової зброї"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_martial-scholar"
+      }
+    },
+    {
+      "source_key": "a5e-ag_medium-armor-expert",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Експерт середньої броні",
+        "name_en": "Medium Armor Expert",
+        "text_uk": "- Середня броня не накладає завади на ваші перевірки Спритності (Скритності).\n- Вдягнувши середню броню, ви можете додавати до класу захисту модифікатор Спритності до максимуму 3.",
+        "data": {
+          "prerequisite": "Володіння середньою бронею"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_medium-armor-expert"
+      }
+    },
+    {
+      "source_key": "a5e-ag_moderately-outfitted",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Помірно споряджений",
+        "name_en": "Moderately Outfitted",
+        "text_uk": "- Значення вашої Сили або Спритності зростає на 1, до максимуму 20.\n- Ви здобуваєте володіння середньою бронею та щитами.",
+        "data": {
+          "prerequisite": "Володіння легкою бронею"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_moderately-outfitted"
+      }
+    },
+    {
+      "source_key": "a5e-ag_monster-hunter",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Мисливець на чудовиськ",
+        "name_en": "Monster Hunter",
+        "text_uk": "- Ви отримуєте кість експертизи на перевірки, зроблені для з’ясування легенд і знань про істоту, яку ви бачите.\n- Ви вивчаєте заговір «змінений удар».\n- Ви здобуваєте володіння маневром «Гасіння» і не мусите витрачати напруження, щоб його активувати.\n- Ви здобуваєте спеціалізацію вистежування в навичці Виживання.",
+        "data": {
+          "prerequisite": "Володіння навичкою Виживання, 8-й рівень або вище"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_monster-hunter"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mounted-warrior",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Верховий воїн",
+        "name_en": "Mounted Warrior",
+        "text_uk": "- Ви здобуваєте володіння маневром «Удар списника» і не мусите витрачати напруження, щоб його активувати.\n- Коли ціллю атаки стає ваш скакун, ви можете натомість зробити ціллю цієї атаки себе.\n- Коли ваш скакун робить рятівний кидок Спритності проти ефекту, що завдає половину урону в разі успіху, він не отримує урону в разі успіху й отримує половину урону в разі провалу.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_mounted-warrior"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mystical-talent",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Містичний талант",
+        "name_en": "Mystical Talent",
+        "text_uk": "Оберіть клас: бард, жрець, друїд, геральд, чародій, чаклун або маг.\n\n- Ви вивчаєте два заговори на ваш вибір зі списку заклять цього класу.\n- Оберіть одне закляття 1-го рівня, яке вивчите з цього списку заклять. Один раз між тривалими відпочинками ви можете начарувати це закляття, не витрачаючи комірку закляття. Ви також можете чарувати це закляття, використовуючи комірку закляття відповідного рівня (або відповідну кількість очок закляття, якщо у вас є рівні чаклуна).\n\nВаша здібність чарування для цих заклять — Інтелект для мага, Мудрість для жерця або друїда, Харизма для барда, геральда або чародія, або Інтелект, Мудрість чи Харизма на ваш вибір для чаклуна.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_mystical-talent"
+      }
+    },
+    {
+      "source_key": "a5e-ag_natural-warrior",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Природний воїн",
+        "name_en": "Natural Warrior",
+        "text_uk": "- Ваша Швидкість зростає на 5 футів.\n- Виконуючи перевірку Акробатики або Атлетики в бою, ви можете обрати модифікатор Сили або Спритності для будь-якої з цих навичок.\n- Ви здобуваєте володіння маневром «Стрибковий удар» і не мусите витрачати напруження, щоб його активувати.\n- Замість звичайного урону беззбройних ударів ви можете кидати 1d4. Кидаючи урон беззбройних ударів, ви можете обрати дробильний, колотий або рубаний урон.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_natural-warrior"
+      }
+    },
+    {
+      "source_key": "a5e-ag_physician",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Лікар",
+        "name_en": "Physician",
+        "text_uk": "- Коли ви використовуєте сумку цілителя, щоб стабілізувати істоту, що помирає, вона відновлює кількість хітів, що дорівнює вашому модифікатору Мудрості.\n- Ви можете витратити дію й одне використання сумки цілителя, щоб доглянути істоту. Істота відновлює 1d6 + 4 хіти плюс один хіт за кожну свою кість хітів. Істота не може знову відновлювати хіти від цієї риси, доки не завершить відпочинок.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_physician"
+      }
+    },
+    {
+      "source_key": "a5e-ag_polearm-savant",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Знавець древкової зброї",
+        "name_en": "Polearm Savant",
+        "text_uk": "- Коли ви атакуєте глефою, алебардою, бойовим посохом або списом і жодною іншою зброєю дією Атака, ви можете бонусною дією зробити атаку ближнього бою протилежним кінцем зброї. Ця атака використовує той самий модифікатор характеристики, що й основна, і в разі влучання завдає 1d4 дробильного урону.\n- Поки ви тримаєте глефу, алебарду, піку, бойовий посох або спис, істота, що входить у вашу зону досяжності, провокує від вас атаку нагоди. Істота може реакцією уникнути провокування від вас атаки нагоди таким чином.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_polearm-savant"
+      }
+    },
+    {
+      "source_key": "a5e-ag_power-caster",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Могутній заклинач",
+        "name_en": "Power Caster",
+        "text_uk": "- Дистанція подвоюється для будь-якого закляття, яке ви чаруєте і яке потребує кидка атаки закляттям.\n- Ви ігноруєте половинне укриття й укриття на три чверті, коли робите дальню атаку закляттям.\n- Оберіть один заговір, що потребує кидка атаки. Цей заговір має бути зі списку заклять барда, жерця, друїда, геральда, чародія, чаклуна або мага. Ви вивчаєте цей заговір, а ваша здібність чарування для нього залежить від обраного списку заклять: Інтелект для мага, Мудрість для жерця або друїда, Харизма для барда, геральда або чародія, або Інтелект, Мудрість чи Харизма на ваш вибір для чаклуна.",
+        "data": {
+          "prerequisite": "Здатність чарувати принаймні одне закляття"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_power-caster"
+      }
+    },
+    {
+      "source_key": "a5e-ag_powerful-attacker",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Потужний нападник",
+        "name_en": "Powerful Attacker",
+        "text_uk": "- Ви здобуваєте володіння маневром «Розтинний змах» і не мусите витрачати напруження, щоб його активувати. Крім того, ви можете використовувати «Розтинний змах» з універсальною зброєю, яку тримаєте двома руками.\n- Перш ніж зробити атаку ближнього бою дворучною зброєю або універсальною зброєю, яку тримаєте двома руками, ви можете оголосити потужну атаку, якщо володієте цією зброєю й не маєте завади. Потужна атака має заваду, але в разі влучання завдає 10 додаткового урону.",
+        "data": {
+          "prerequisite": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_powerful-attacker"
+      }
+    },
+    {
+      "source_key": "a5e-ag_primordial-caster",
+      "kind": "feat",
+      "draft": {
+        "name_uk": "Первісний заклинач",
+        "name_en": "Primordial Caster",
+        "text_uk": "Отримавши цю рису, оберіть один із таких типів урону: кислотний, холодом, вогняний, блискавкою або громовий.\n\n- Коли ви чаруєте закляття, що завдає урону, урон вашого закляття ігнорує опір до урону обраного типу.\n- Коли ви чаруєте закляття, що завдає урону обраного типу, ви завдаєте 1 додаткового урону за кожну кістку урону з результатом 1.\n- Цю рису можна обирати кілька разів, щоразу обираючи інший тип урону.",
+        "data": {
+          "prerequisite": "Здатність чарувати принаймні одне закляття"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/feats/a5e-ag_primordial-caster"
+      }
+    }
+  ]
+}
