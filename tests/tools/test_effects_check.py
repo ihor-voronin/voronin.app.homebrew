@@ -532,3 +532,35 @@ def test_a_subspecies_without_its_parent_is_still_held_to_the_rules():
     overlay = {"source_key": "toh_pantheran", "features": [feature], "coverage": "partial", "notes": []}
     [found] = problems(overlay, record)
     assert found.startswith("features.0.effects.grants.1.id: ")
+
+
+def test_a_subclass_effect_repeating_its_features_uses_is_refused():
+    """dnd counts a subclass feature's `uses` itself: an effect of that feature with the same uses would be a second
+    counter on the sheet (brief rule 7)."""
+    record = record_of("subclass", "toh_ancient-dragons")
+    feature = record["draft"]["features"][4]
+    assert (feature["name"], feature["uses"]) == ("Draconic Manifestation", {"count": 1, "per": "long"})
+    action = {
+        "id": "action-9",
+        "type": "action",
+        "name": "Прояв",
+        "activation": "action",
+        "text": "Дією ви проявляєте.",
+    }
+    block = {"format": 1, "grants": [action], "coverage": "full"}
+    overlay = {
+        "source_key": record["source_key"],
+        "features": [{"name": feature["name"], "level": feature["level"], "index": 4, "effects": block}],
+        "coverage": "partial",
+        "notes": [],
+    }
+    assert not [found for found in problems(overlay, record) if "repeats" in found]
+
+    repeated = copy.deepcopy(overlay)
+    repeated["features"][0]["effects"]["grants"][0] |= {"uses": 1, "per": "long"}
+    assert "features.0.effects.grants.0: repeats the feature's uses (1 per long): dnd counts them already" in problems(
+        repeated, record
+    )
+    other = copy.deepcopy(overlay)
+    other["features"][0]["effects"]["grants"][0] |= {"uses": 1, "per": "short"}
+    assert not [found for found in problems(other, record) if "repeats" in found]
