@@ -1,6 +1,32 @@
 {
   "records": [
     {
+      "source_key": "toh_acid-cap",
+      "features": [
+        {
+          "name": "Acid Spores",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Кислотні спори",
+                "activation": "reaction",
+                "range": "5 футів",
+                "text": "Коли вас влучає атака зброєю ближнього бою від істоти в межах 5 футів від вас, ви можете реакцією випустити кислотні спори. Якщо ви це робите, нападник отримує кислотний урон, що дорівнює половині вашого рівня (з округленням угору)."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
+    },
+    {
       "source_key": "toh_alseid",
       "effects": {
         "format": 1,
@@ -50,6 +76,69 @@
       "notes": []
     },
     {
+      "source_key": "toh_darakhul",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Потужна щелепа",
+            "activation": "action",
+            "attack": {
+              "ability": "str"
+            },
+            "damage": {
+              "dice": "1d4",
+              "type": "piercing",
+              "add": "str"
+            },
+            "text": "Ваш укус є природною зброєю ближнього бою, якою ви можете завдавати беззбройних ударів. Коли ви влучаєте ним, ваш укус завдає колотого урону, що дорівнює 1d4 + ваш модифікатор Сили, замість дробильного урону, звичайного для беззбройного удару."
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:perception",
+            "disadvantage": true,
+            "against": "що спираються на зір, коли ви або те, що ви намагаєтеся помітити, перебуваєте під прямим сонячним світлом"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Чутливість до сонячного світла: ви маєте заваду на кидки атаки, коли ви або ціль вашої атаки перебуваєте під прямим сонячним світлом."
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "щоб не стати зачарованим чи отруєним"
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "defenses",
+            "text": "Стійкість нежиті: ви маєте імунітет до хвороб. Коли ви завершуєте короткий відпочинок, ви можете зменшити свій рівень виснаження на 1, якщо за останні 24 години з’їли щонайменше 1 фунт сирого м’яса (див. «Голод до плоті»)."
+          },
+          {
+            "id": "advantage-3",
+            "type": "advantage",
+            "on": "skill:perception",
+            "disadvantage": true,
+            "against": "доки ви в заціпенінні"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Undead Resilience: immunity to disease has no shape (disease is no condition key): a note in defenses",
+        "Undead Vitality: no need to breathe and the 6-hour dormant state instead of sleep have no shape: text",
+        "Imperfect Undeath: being affected by effects that target undead has no shape: text",
+        "Hunger for Flesh: daily raw meat and its exhaustion have no shape: text on the trait card"
+      ]
+    },
+    {
       "source_key": "toh_derro",
       "effects": {
         "format": 1,
@@ -84,6 +173,164 @@
             "type": "note",
             "place": "attacks",
             "text": "Чутливість до сонячного світла: ви маєте заваду на кидки атаки, коли ви або ціль вашої атаки перебуваєте під прямим сонячним світлом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_derro-heritage",
+      "features": [
+        {
+          "name": "Calculating Insanity",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "True Strike"
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_dragonborn-heritage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зіпсований укус",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "long",
+            "text": "Бонусною дією ви видихаєте некротичну енергію на свої ікла й здійснюєте одну атаку укусом. Якщо атака влучає, вона завдає додаткового некротичного урону, що дорівнює вашому рівню. Ви не можете знову використати цю особливість, доки не завершите тривалий відпочинок."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_drow-heritage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Отруйний укус",
+            "activation": "special",
+            "uses": 1,
+            "per": "short",
+            "text": "Коли ви влучаєте атакою укусом, ви можете впорснути ворогові отруту. Якщо ви це робите, ваш укус завдає додаткових 1d6 отруйного урону. Урон зростає до 3d6 на 11-му рівні. Впорснувши цю отруту істоті, ви не можете зробити це знову, доки не завершите короткий або тривалий відпочинок."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_dwarf-chassis",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:sleight_of_hand",
+            "against": "щоб приховати вбудовану зброю"
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "weapon",
+            "choose": {
+              "count": 2,
+              "from": [
+                "battleaxe",
+                "flail",
+                "glaive",
+                "greataxe",
+                "greatsword",
+                "halberd",
+                "lance",
+                "longsword",
+                "maul",
+                "morningstar",
+                "pike",
+                "rapier",
+                "scimitar",
+                "shortsword",
+                "trident",
+                "war pick",
+                "warhammer",
+                "whip",
+                "blowgun",
+                "hand crossbow",
+                "heavy crossbow",
+                "longbow",
+                "net"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "armor",
+            "keys": [
+              "light",
+              "medium"
+            ]
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_dwarf-heritage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "hp_per_level",
+            "value": 1
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_elfshadow-fey-heritage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:perception",
+            "against": "щоб помітити або знайти істоту в межах 30 футів від вас, яка не має всіх своїх хітів"
           }
         ],
         "coverage": "full"
@@ -191,6 +438,198 @@
         "Mad Fervor: Charisma as the spellcasting ability of these spells has no field (no dc set); a note says it",
         "Insanity: Void Speech has no dnd language key (read and understand only): a note"
       ]
+    },
+    {
+      "source_key": "toh_favored",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Spare the Dying"
+            }
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "level": 3,
+            "spell": {
+              "name_en": "Bless"
+            },
+            "uses": 1,
+            "per": "long"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_gearforged",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Мови: ви можете розмовляти, читати й писати машинною мовою (мовою свисту й клацання, незрозумілою для всіх, крім ґірфорджів)."
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "щоб не стати отруєним"
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "defenses",
+            "text": "Витривалість конструкта: ви маєте імунітет до хвороб."
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:perception",
+            "disadvantage": true,
+            "against": "поки ви в стані спокою"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Languages: Machine Speech has no dnd language key: a note in skills",
+        "Construct Resilience: immunity to disease has no shape (disease is no condition key): a note in defenses",
+        "Construct Vitality: no need to eat, drink or breathe and the 6-hour dormant state instead of sleep have no shape: text",
+        "Living Construct: being affected by effects that target constructs, and the soul gem rules, have no shape: text"
+      ]
+    },
+    {
+      "source_key": "toh_gnome-chassis",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Незламний розум: оберіть Інтелект, Мудрість або Харизму. Ви маєте перевагу на рятівні кидки цієї характеристики проти магії."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Швидкий ремонт",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "short",
+            "text": "Коли у вас менше половини максимуму хітів, ви можете бонусною дією швидко підлатати своє ушкоджене тіло. Ви отримуєте тимчасові хіти, що дорівнюють вашому бонусу майстерності. Ви не можете використати цю особливість знову, доки не завершите короткий або тривалий відпочинок."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Mental Fortitude: advantage on saves of one chosen ability (Intelligence, Wisdom or Charisma) against magic; an advantage has no choice of ability: a note in saving throws"
+      ]
+    },
+    {
+      "source_key": "toh_gnome-heritage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Магічний голод",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "short",
+            "range": "30 футів",
+            "text": "Коли істота, яку ви бачите в межах 30 футів від вас, чарує закляття, ви можете реакцією поглинути залишкову магію закляття. Ваше поглинання не протидіє закляттю й жодним іншим чином не впливає на закляття чи заклинача. Коли ви поглинаєте цю залишкову магію, ви отримуєте тимчасові хіти, що дорівнюють вашому модифікатору Статури (щонайменше 1), і не можете знову використати цю особливість, доки не завершите короткий або тривалий відпочинок."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_halfling-heritage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Лиха доля: коли істота викидає 20 на d20 під час кидка атаки проти вас, вона мусить перекинути атаку й використати новий результат. Якщо другий кидок атаки не влучає у вас, атакувальна істота отримує некротичний урон, що дорівнює вашому подвоєному модифікатору Статури (щонайменше 2)."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_human-chassis",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Гнучкий розум: ви отримуєте володіння двома навичками або інструментами на ваш вибір. Оберіть одну з цих навичок чи один із цих інструментів або іншу навичку чи інструмент, якими ви володієте. Ваш бонус майстерності подвоюється для будь-якої перевірки характеристики, яку ви робите з обраною навичкою чи інструментом."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Натхненна винахідливість",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "short",
+            "text": "Коли ви викидаєте 9 або менше на d20 для перевірки характеристики, ви можете реакцією змінити результат кидка на 10. Ви не можете використати цю особливість знову, доки не завершите короткий або тривалий відпочинок."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Adaptable Acumen: two proficiencies chosen among skills or tools together, and expertise in one of them or in another one you have, have no shape (a choice is of one category): a note in skills"
+      ]
+    },
+    {
+      "source_key": "toh_humanhalf-elf-heritage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 2,
+              "from": "any"
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": "any"
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     }
   ]
 }

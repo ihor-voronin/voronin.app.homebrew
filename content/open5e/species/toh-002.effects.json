@@ -1,6 +1,48 @@
 {
   "records": [
     {
+      "source_key": "toh_kobold-chassis",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Помічник кладки",
+            "activation": "bonus",
+            "text": "Ви можете виконувати дію Допомога бонусною дією."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Майстер на всі руки",
+            "activation": "minute",
+            "text": "Якщо у вас є хоча б один набір інструментів, ви можете за 1 хвилину роботи змайструвати з нього один набір саморобних інструментів іншого типу. Наприклад, якщо у вас є кухонне начиння, ви можете зробити з нього тимчасовий набір злодійських інструментів. Саморобні інструменти існують 10 хвилин, а тоді розпадаються на складники, і ваші інструменти повертаються до свого звичайного вигляду. Доки саморобні інструменти існують, ви не можете використовувати набір інструментів, з якого їх створили. На розсуд майстра ви можете не змогти відтворити деякі інструменти, як-от алембік з алхімічного приладдя чи косметику з набору для маскування. Будь-яка інша істота, яка використовує саморобні інструменти, має заваду на перевірку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_kobold-heritage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Підступний укус: коли ви влучаєте в істоту атакою укусом і маєте перевагу на кидок атаки, ваш укус завдає додаткових 1d4 колотого урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
       "source_key": "toh_malkin",
       "effects": {
         "format": 1,
@@ -16,6 +58,61 @@
       },
       "coverage": "full",
       "notes": []
+    },
+    {
+      "source_key": "toh_morel",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Мінливе маскування",
+            "activation": "minute",
+            "text": "Якщо ви проводите щонайменше 1 хвилину в місцевості з рясними дикими рослинами чи грибами, як-от на луках, у лісі чи в підземній грибній печері, ви можете змінити своє природне забарвлення, щоб злитися з місцевою рослинністю. Якщо ви це робите, то протягом наступних 24 годин, поки перебуваєте в цій місцевості, ви маєте перевагу на перевірки Спритності (Скритність)."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_mushroomfolk",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "language",
+            "choose": {
+              "count": 1,
+              "from": [
+                "common",
+                "undercommon"
+              ]
+            }
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти отрути"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Грибоподібна форма: ви маєте імунітет до хвороб."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Fungoid Form: immunity to disease has no shape (disease is no condition key): a note in defenses"
+      ]
     },
     {
       "source_key": "toh_mutated",
@@ -147,6 +244,24 @@
       "notes": []
     },
     {
+      "source_key": "toh_ravenfolk",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Раптовий укус і втеча",
+            "activation": "bonus",
+            "text": "Якщо ви застаєте істоту зненацька під час першого раунду бою, ви можете бонусною дією здійснити атаку укусом. Якщо вона влучає, ви можете негайно виконати дію Ухилення як реакцію."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
       "source_key": "toh_satarre",
       "effects": {
         "format": 1,
@@ -198,6 +313,26 @@
         "Languages: Void Speech has no dnd language key, so the choice of Abyssal, Infernal or Void Speech is a note, not a proficiency choice",
         "Carrier of Rot: damage 1d4, 2d4 at 6th, 3d4 at 11th, 4d4 at 16th stays in the action text; splitting it needs level_max 5/10/15 the text does not state (brief rule 7)"
       ]
+    },
+    {
+      "source_key": "toh_tiefling-heritage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Некротична відсіч",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "long",
+            "text": "Коли вас влучають атакою зброєю, ви можете реакцією огорнути нападника тіньовим полум’ям. Нападник отримує некротичний урон, що дорівнює вашому модифікатору Харизми (щонайменше 1), і має заваду на кидки атаки до кінця свого наступного ходу. Ви мусите завершити тривалий відпочинок, перш ніж зможете знову використати це вміння."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "toh_uncorrupted",
