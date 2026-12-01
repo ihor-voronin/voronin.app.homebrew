@@ -1,7 +1,7 @@
 import { Field } from "../../../brand";
 import { BoolField, BoundedIntField } from "../fields";
 import { PickedSpell, sameRef, SpellSearch, type SpellRef, useReferenceSpells } from "../SubclassSpells";
-import { type CardProps, ChooseToggle, errorOf, UsesFields } from "./controls";
+import { type CardProps, ChooseToggle, EMPTY_CHOICE, errorOf, UsesFields } from "./controls";
 import { isObject } from "./model";
 
 const isRef = (value: unknown): value is SpellRef =>
@@ -70,7 +70,7 @@ export function SpellCard(props: CardProps) {
   const from = Array.isArray(choose.from) ? choose.from.filter(isRef) : [];
   const count = typeof choose.count === "number" ? choose.count : 1;
   const spellError = errorOf(props, "spell");
-  const chooseError = errorOf(props, "choose");
+  const chooseError = [from.length === 0 ? EMPTY_CHOICE : null, errorOf(props, "choose")].filter(Boolean).join(" ") || undefined;
   return (
     <>
       <ChooseToggle
@@ -93,6 +93,9 @@ export function SpellCard(props: CardProps) {
             value={count}
             onChange={(next) => next !== null && onPatch({ choose: { count: next, from } })}
           />
+          <span className="app-required">
+            <span className="vo-label">Закляття на вибір</span>
+          </span>
           {from.length > 0 ? (
             <ul className="vo-tags" aria-label="Закляття на вибір">
               {from.map((spell) => (

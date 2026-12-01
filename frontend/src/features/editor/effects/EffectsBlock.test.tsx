@@ -46,6 +46,8 @@ function renderBlock(initial: Effects | null = null, { errors = {}, item = null,
 }
 
 const grantOf = (last: () => Effects | null, index = 0): Grant => last()!.grants[index];
+/** A new grant's id: the type and a random suffix. */
+const newId = (prefix: string) => expect.stringMatching(new RegExp(`^${prefix}-[a-z0-9]{4}$`));
 const card = (name: string) => within(screen.getByRole("group", { name }));
 
 async function add(group: string) {
@@ -71,7 +73,7 @@ describe("EffectsBlock", () => {
     expect(screen.queryByText("Як це буде на листі")).not.toBeInTheDocument();
     await add("Клас захисту");
 
-    expect(last()).toEqual({ format: 1, grants: [{ id: "armor-class-1", type: "armor_class", mode: "bonus", value: 1 }], coverage: "full" });
+    expect(last()).toEqual({ format: 1, grants: [{ id: newId("armor-class"), type: "armor_class", mode: "bonus", value: 1 }], coverage: "full" });
     expect(card("Ефект 1: Клас захисту").getByLabelText("Що дає")).toHaveFocus();
     expect(screen.getByText("КЗ +1 — від предмета «Посох»")).toBeInTheDocument();
     expect(screen.getByText("Автоматично на листі")).toBeInTheDocument();
@@ -89,7 +91,8 @@ describe("EffectsBlock", () => {
     await userEvent.selectOptions(card("Ефект 1: Характеристика").getByLabelText("Характеристика"), "dex");
     await add("Характеристики");
 
-    expect(last()!.grants.map((grant) => grant.id)).toEqual(["asi", "ability-2"]);
+    expect(last()!.grants.map((grant) => grant.id)).toEqual(["asi", newId("ability")]);
+    expect(last()!.grants[1].id).not.toBe("ability-1");
     expect(grantOf(last)).toMatchObject({ id: "asi", ability: "dex" });
   });
 
@@ -100,10 +103,10 @@ describe("EffectsBlock", () => {
 
     await userEvent.selectOptions(ability.getByLabelText("Характеристика"), "str");
     await userEvent.type(ability.getByLabelText(/Не вище за/), "22");
-    expect(grantOf(last)).toEqual({ id: "ability-1", type: "ability", ability: "str", mode: "bonus", value: 1, cap: 22 });
+    expect(grantOf(last)).toEqual({ id: newId("ability"), type: "ability", ability: "str", mode: "bonus", value: 1, cap: 22 });
 
     await userEvent.click(ability.getByRole("checkbox", { name: /Гравець обирає характеристику/ }));
-    expect(grantOf(last)).toEqual({ id: "ability-1", type: "ability", mode: "bonus", value: 1, cap: 22, choose: { count: 1, from: ["str"] } });
+    expect(grantOf(last)).toEqual({ id: newId("ability"), type: "ability", mode: "bonus", value: 1, cap: 22, choose: { count: 1, from: ["str"] } });
     await userEvent.selectOptions(ability.getByLabelText("З яких характеристик: додати"), "dex");
     expect(grantOf(last).choose).toEqual({ count: 1, from: ["str", "dex"] });
     expect(screen.getByText("Характеристика (1 на вибір: Сила, Спритність) +1 (до 22) — від предмета «Посох»")).toBeInTheDocument();
@@ -121,7 +124,7 @@ describe("EffectsBlock", () => {
 
     await userEvent.selectOptions(proficiency.getByLabelText("Навички: додати"), "stealth");
     await userEvent.selectOptions(proficiency.getByLabelText("Ступінь"), "expertise");
-    expect(grantOf(last)).toEqual({ id: "proficiency-1", type: "proficiency", category: "skill", keys: ["stealth"], degree: "expertise" });
+    expect(grantOf(last)).toEqual({ id: newId("proficiency"), type: "proficiency", category: "skill", keys: ["stealth"], degree: "expertise" });
     expect(screen.getByText("Компетентність: Скритність — від предмета «Посох»")).toBeInTheDocument();
 
     await userEvent.selectOptions(proficiency.getByLabelText("Чим володіє"), "weapon");
@@ -142,23 +145,23 @@ describe("EffectsBlock", () => {
     await userEvent.selectOptions(defense.getByLabelText("Що дає"), "immunity");
     await userEvent.selectOptions(defense.getByLabelText("Види шкоди: додати"), "fire");
     await userEvent.selectOptions(defense.getByLabelText("Стани: додати"), "poisoned");
-    expect(grantOf(last)).toEqual({ id: "defense-1", type: "defense", mode: "immunity", damage: ["fire"], conditions: ["poisoned"] });
+    expect(grantOf(last)).toEqual({ id: newId("defense"), type: "defense", mode: "immunity", damage: ["fire"], conditions: ["poisoned"] });
 
     await userEvent.click(defense.getByRole("button", { name: "Прибрати «вогонь»" }));
     expect(grantOf(last).damage).toBeUndefined();
   });
 
-  it("speed and sense are one group: the card switches the kind and keeps the id", async () => {
+  it("speed and sense are one group: the card switches the kind with a fresh id", async () => {
     const last = renderBlock();
     await add("Швидкість і чуття");
     const movement = card("Ефект 1: Швидкість");
-    expect(grantOf(last)).toEqual({ id: "speed-1", type: "speed", movement: "walk", mode: "bonus", value: 10 });
+    expect(grantOf(last)).toEqual({ id: newId("speed"), type: "speed", movement: "walk", mode: "bonus", value: 10 });
 
     await userEvent.selectOptions(movement.getByLabelText("Що робить"), "equal_walk");
     expect(grantOf(last).value).toBeUndefined();
 
     await userEvent.selectOptions(movement.getByLabelText("Вид"), "sense");
-    expect(grantOf(last)).toEqual({ id: "speed-1", type: "sense", sense: "darkvision", range: 60 });
+    expect(grantOf(last)).toEqual({ id: newId("sense"), type: "sense", sense: "darkvision", range: 60 });
     expect(screen.getByText("Темний зір 60 фт — від предмета «Посох»")).toBeInTheDocument();
     const sense = card("Ефект 1: Чуття");
     await userEvent.clear(sense.getByLabelText("Дальність, фт"));
@@ -174,16 +177,16 @@ describe("EffectsBlock", () => {
 
     await userEvent.selectOptions(bonus.getByLabelText("До чого"), "saving_throws");
     await userEvent.selectOptions(bonus.getByLabelText("Бонус"), "proficiency_bonus");
-    expect(grantOf(last)).toEqual({ id: "bonus-1", type: "bonus", target: "saving_throws", value: "proficiency_bonus" });
+    expect(grantOf(last)).toEqual({ id: newId("bonus"), type: "bonus", target: "saving_throws", value: "proficiency_bonus" });
     expect(screen.getByText("Рятівні кидки + бонус майстерності — від предмета «Посох»")).toBeInTheDocument();
   });
 
-  it("a conditional numeric effect becomes a note at its place, with the same id (decision 9)", async () => {
+  it("a conditional numeric effect becomes a note at its place, with a fresh id (decision 9)", async () => {
     const last = renderBlock();
     await add("Клас захисту");
 
     await userEvent.click(screen.getByRole("button", { name: "Діє лише за умови — у примітку" }));
-    expect(grantOf(last)).toEqual({ id: "armor-class-1", type: "note", place: "armor_class", text: "КЗ +1, коли " });
+    expect(grantOf(last)).toEqual({ id: newId("note"), type: "note", place: "armor_class", text: "КЗ +1, коли " });
     expect(card("Ефект 1: Примітка").getByLabelText("Текст примітки")).toHaveValue("КЗ +1, коли ");
   });
 
@@ -196,7 +199,7 @@ describe("EffectsBlock", () => {
     await userEvent.selectOptions(advantage.getByLabelText("На що"), "saving_throws:con");
     await userEvent.type(advantage.getByLabelText(/Проти чого чи коли/), "проти отрути");
     await userEvent.click(advantage.getByRole("checkbox", { name: "Це завада, не перевага" }));
-    expect(grantOf(last)).toEqual({ id: "advantage-1", type: "advantage", on: "saving_throws:con", against: "проти отрути", disadvantage: true });
+    expect(grantOf(last)).toEqual({ id: newId("advantage"), type: "advantage", on: "saving_throws:con", against: "проти отрути", disadvantage: true });
   });
 
   it("spell: the subclass's picker, a cost in the item's charges and the item's DC", async () => {
@@ -217,7 +220,7 @@ describe("EffectsBlock", () => {
     await userEvent.clear(spell.getByLabelText("КС рятівного кидка: число"));
     await userEvent.type(spell.getByLabelText("КС рятівного кидка: число"), "15");
 
-    expect(grantOf(last)).toEqual({ id: "spell-1", type: "spell", spell: { name_en: "Fireball" }, cost: { charges: 3 }, dc: 15 });
+    expect(grantOf(last)).toEqual({ id: newId("spell"), type: "spell", spell: { name_en: "Fireball" }, cost: { charges: 3 }, dc: 15 });
     expect(screen.getByText("Закляття: Вогняна куля (Fireball) (3 заряди, КС 15) — від предмета «Посох»")).toBeInTheDocument();
 
     await userEvent.click(spell.getByRole("checkbox", { name: /Гравець обирає закляття/ }));
@@ -252,7 +255,7 @@ describe("EffectsBlock", () => {
     await userEvent.selectOptions(action.getByLabelText("Вид шкоди"), "fire");
 
     expect(grantOf(last)).toEqual({
-      id: "action-1",
+      id: newId("action"),
       type: "action",
       name: "Подих",
       text: "Конус вогню.",
@@ -276,14 +279,14 @@ describe("EffectsBlock", () => {
     await userEvent.type(feature.getByLabelText("Назва вміння"), "Удача");
     await userEvent.type(feature.getByLabelText("Що вміння робить"), "Перекиньте к20.");
     await userEvent.selectOptions(feature.getByLabelText("Як часто"), "uses");
-    expect(grantOf(last)).toEqual({ id: "feature-1", type: "feature", name: "Удача", text: "Перекиньте к20.", uses: 1, per: "long" });
+    expect(grantOf(last)).toEqual({ id: newId("feature"), type: "feature", name: "Удача", text: "Перекиньте к20.", uses: 1, per: "long" });
 
     await add("Примітка");
     await loaded();
     const note = card("Ефект 2: Примітка");
     await userEvent.selectOptions(note.getByLabelText("Де на листі"), "defenses");
     await userEvent.type(note.getByLabelText("Текст примітки"), "У люті: опір холоду");
-    expect(grantOf(last, 1)).toEqual({ id: "note-1", type: "note", place: "defenses", text: "У люті: опір холоду" });
+    expect(grantOf(last, 1)).toEqual({ id: newId("note"), type: "note", place: "defenses", text: "У люті: опір холоду" });
   });
 
   it("the coverage switch: everything from the text, or partly", async () => {
@@ -311,14 +314,34 @@ describe("EffectsBlock", () => {
 });
 
 describe("EffectsBlock of an item", () => {
-  it("«Діє, коли»: attuned when the item needs attunement, equipped otherwise; strict attunement", async () => {
-    const last = renderBlock(null, { item: { attunement: true } });
+  it("«Діє, коли» is fixed to «налаштовано» when the item needs attunement (decision 8), free otherwise", async () => {
+    renderBlock(null, { item: { attunement: true } });
     expect(screen.getByLabelText("Діє, коли")).toHaveValue("attuned");
+    expect(screen.getByLabelText("Діє, коли")).toBeDisabled();
+  });
+
+  it("without attunement the item's condition is equipped by default and may be another", async () => {
+    const last = renderBlock(null, { item: { attunement: false } });
+    expect(screen.getByLabelText("Діє, коли")).toHaveValue("equipped");
 
     await userEvent.selectOptions(screen.getByLabelText("Діє, коли"), "carried");
     expect(last()).toEqual({ format: 1, active: "carried", grants: [], coverage: "full" });
-    await userEvent.selectOptions(screen.getByLabelText("Діє, коли"), "attuned");
+    await userEvent.selectOptions(screen.getByLabelText("Діє, коли"), "equipped");
     expect(last()).toBeNull();
+  });
+
+  it("refuses a weaker condition on an item that needs attunement, on the block and on a grant, and offers to drop it", async () => {
+    const last = renderBlock(
+      { format: 1, active: "equipped", grants: [{ id: "dv", type: "sense", sense: "darkvision", range: 60, active: "carried" }], coverage: "full" },
+      { item: { attunement: true } },
+    );
+    expect(screen.getAllByText(/Предмет потребує налаштування: його ефекти діють лише налаштованим/)).toHaveLength(2);
+
+    await userEvent.click(screen.getByRole("button", { name: "Діє, коли налаштовано" }));
+    expect(last()?.active).toBeUndefined();
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати умову" }));
+    expect(grantOf(last).active).toBeUndefined();
+    expect(screen.getByText("Діє, коли налаштовано: предмет потребує налаштування.")).toBeInTheDocument();
   });
 
   it("says an «attuned» block needs «Потрібне налаштування»", () => {
@@ -388,5 +411,68 @@ describe("EffectsBlock problems", () => {
     expect(spell.getByText("Закляття hb-aaaaaaaaaa не опубліковане для всіх")).toBeInTheDocument();
     // A problem in the level opens the folded conditions.
     expect(spell.getByLabelText(/З рівня/)).toHaveAccessibleDescription(expect.stringContaining("Нижче за рівень уміння"));
+  });
+});
+
+describe("EffectsBlock focus and choices", () => {
+  it("opens the menu with the focus on the first group; Escape and a click outside close it", async () => {
+    renderBlock();
+    const toggle = screen.getByRole("button", { name: "+ Додати ефект" });
+
+    await userEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Характеристики" })).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("list", { name: "Який ефект додати" })).not.toBeInTheDocument();
+    expect(toggle).toHaveFocus();
+
+    await userEvent.click(toggle);
+    await userEvent.click(screen.getByText(/Необов.язково/));
+    expect(screen.queryByRole("list", { name: "Який ефект додати" })).not.toBeInTheDocument();
+  });
+
+  it("after «Прибрати» the focus goes to the next card, or to the add button after the last", async () => {
+    renderBlock({
+      format: 1,
+      grants: [
+        { id: "a", type: "armor_class", mode: "bonus", value: 1 },
+        { id: "b", type: "armor_class", mode: "bonus", value: 2 },
+      ],
+      coverage: "full",
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати ефект 1: Клас захисту" }));
+    expect(screen.getByText("Ефект 1: Клас захисту", { selector: "legend" })).toHaveFocus();
+    expect(screen.getByLabelText("На скільки")).toHaveValue(2);
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати ефект 1: Клас захисту" }));
+    expect(screen.getByRole("button", { name: "+ Додати ефект" })).toHaveFocus();
+  });
+
+  it("gives a removed grant's id to no new grant", async () => {
+    const last = renderBlock();
+    await add("Характеристики");
+    const first = grantOf(last).id;
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати ефект 1: Характеристика" }));
+    await add("Характеристики");
+    expect(grantOf(last).id).not.toBe(first);
+  });
+
+  it("says before publishing that a choice needs something to choose from", async () => {
+    renderBlock({
+      format: 1,
+      grants: [
+        { id: "d", type: "defense", mode: "resistance", choose: { count: 1, from: [] } },
+        { id: "s", type: "spell", choose: { count: 1, from: [] } },
+        { id: "a", type: "ability", mode: "bonus", value: 1, choose: { count: 1, from: "any" } },
+      ],
+      coverage: "full",
+    });
+    expect(card("Ефект 1: Опір чи імунітет").getByText(/Оберіть хоча б один варіант/)).toBeInTheDocument();
+    expect(card("Ефект 2: Закляття").getByText(/Оберіть хоча б один варіант/)).toBeInTheDocument();
+
+    const ability = card("Ефект 3: Характеристика");
+    expect(ability.queryByText(/Оберіть хоча б один варіант/)).not.toBeInTheDocument();
+    await userEvent.click(ability.getByRole("checkbox", { name: "З усіх характеристик" }));
+    expect(ability.getByText(/Оберіть хоча б один варіант/)).toBeInTheDocument();
   });
 });

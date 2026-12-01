@@ -58,7 +58,7 @@ export function ActionCard(props: CardProps) {
           label="Дальність"
           note="необов'язково"
           maxLength={60}
-          hint="Наприклад: 9 м, на дотик, конус 4,5 м."
+          hint="У футах, як у книзі: 30 фт, на дотик, конус 15 фт."
           value={typeof grant.range === "string" ? grant.range : null}
           error={errorOf(props, "range")}
           onChange={(range) => onPatch({ range: range ?? undefined })}

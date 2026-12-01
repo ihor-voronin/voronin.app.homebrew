@@ -254,6 +254,9 @@ export function DiceField({
   );
 }
 
+/** What an empty «з яких» says: the player has nothing to pick from. */
+export const EMPTY_CHOICE = "Оберіть хоча б один варіант, з якого гравець обиратиме.";
+
 /** «Гравець обирає»: `count` of `from` (keys of a list, or any of them where the contract allows `any`). */
 export function ChooseFields({
   choose,
@@ -276,6 +279,8 @@ export function ChooseFields({
   const any = value.from === "any";
   const from = Array.isArray(value.from) ? value.from.filter((key): key is string => typeof key === "string") : [];
   const most = any ? 10 : Math.max(1, Math.min(10, from.length || 10));
+  // The contract wants at least one option (`from` minItems 1): said here, before the publish does.
+  const empty = !any && from.length === 0 ? EMPTY_CHOICE : undefined;
   return (
     <div className="vo-stack app-choose">
       <BoundedIntField
@@ -302,7 +307,7 @@ export function ChooseFields({
           options={options}
           value={from}
           required
-          error={error}
+          error={[empty, error].filter(Boolean).join(" ") || undefined}
           onChange={(next) => onChange({ count: Math.min(count, Math.max(1, next.length)), from: next })}
         />
       )}

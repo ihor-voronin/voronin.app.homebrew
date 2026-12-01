@@ -26,8 +26,8 @@ const KEY_LABELS: Record<Exclude<Kind, "shield">, string> = {
   weapon: "Базова зброя",
   ammunition: "Базові боєприпаси",
 };
-/** The bases a magic bonus may be on (`compendium-format.json` → `effects.rules`). */
-const MAGIC_KINDS: string[] = ["armor", "shield", "weapon"];
+/** The bases a magic bonus may be on (`compendium-format.json` → `effects.rules`; +1 arrows too). */
+const MAGIC_KINDS: string[] = ["armor", "shield", "weapon", "ammunition"];
 const BONUS_OPTIONS = [0, 1, 2, 3].map((n) => ({ value: String(n), label: `+${n}` }));
 
 export interface ItemBaseFieldProps {
@@ -39,7 +39,7 @@ export interface ItemBaseFieldProps {
 }
 
 /** «Базовий тип»: a plain item, or armor, a shield, a weapon, ammunition made from a book item (the sheet takes its AC,
- * damage and properties), and the magic bonus +0…+3 of armor, a shield or a weapon. */
+ * damage and properties), and the magic bonus +0…+3 of armor, a shield, a weapon or ammunition. */
 export function ItemBaseField({ base, magicBonus, onChange, errors }: ItemBaseFieldProps) {
   const titleId = useId();
   const { keys } = useReferenceKeys();
@@ -81,7 +81,7 @@ export function ItemBaseField({ base, magicBonus, onChange, errors }: ItemBaseFi
           <Field
             as="select"
             label="Магічний бонус"
-            hint="До КЗ обладунку чи щита, до атаки й шкоди зброї."
+            hint="До КЗ обладунку чи щита, до атаки й шкоди зброї (боєприпасів — зброї, якою ними стріляють)."
             options={BONUS_OPTIONS}
             value={String(bonus)}
             error={errorAt(errors, "data.magic_bonus")}

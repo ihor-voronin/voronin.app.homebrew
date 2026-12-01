@@ -47,11 +47,16 @@ const CARDS: Partial<Record<GrantType, ComponentType<CardProps>>> = {
 
 /** «Діє, коли налаштовано» without «Потрібне налаштування»: attunement is strict (decision 8). */
 export const NO_ATTUNEMENT = "Діє, коли налаштовано, але предмет не потребує налаштування: увімкніть «Потрібне налаштування» або оберіть іншу умову.";
+/** A weaker condition on an item that needs attunement: its effects apply only while attuned (decision 8). */
+export const ONLY_ATTUNED = "Предмет потребує налаштування: його ефекти діють лише налаштованим.";
 
 export interface GrantCardProps extends Omit<CardProps, "onPatch"> {
   index: number;
   onChange: (grant: Grant) => void;
   onRemove: () => void;
+  /** A new id for a grant of `type`, unique in the record: a grant that changes its kind gets one (a player's stored
+   * choice must not land on another kind of effect). */
+  newId: (type: GrantType) => string;
   /** The lowest level a grant may start at (a feature's own level). */
   minLevel?: number;
   /** Just added: the focus goes to its first field. */
@@ -72,7 +77,7 @@ function looseErrors(grant: Grant, path: string, errors: CardProps["errors"]): s
 
 /** One effect: its card by type, the level and condition it applies from, a way to make a conditional effect a note,
  * and «Прибрати». */
-export function GrantCard({ grant, index, onChange, onRemove, path, errors, keys, item, minLevel, autoFocus }: GrantCardProps) {
+export function GrantCard({ grant, index, onChange, onRemove, newId, path, errors, keys, item, minLevel, autoFocus }: GrantCardProps) {
   const ref = useRef<HTMLFieldSetElement>(null);
   // The level and condition are folded away until the grant has one (or a problem in them).
   const [open, setOpen] = useState(grant.level !== undefined || grant.level_max !== undefined || grant.active !== undefined);
@@ -89,10 +94,11 @@ export function GrantCard({ grant, index, onChange, onRemove, path, errors, keys
   const conditionErrors = ["level", "level_max", "active"].some((key) => errorAt(errors, `${path}.${key}`));
   const narrowed = item ? ACTIVE_OPTIONS.filter((option) => ACTIVE_ORDER[option.value] > ACTIVE_ORDER[item.active]) : [];
   const attunedWithout = item !== null && grant.active === "attuned" && !item.attunement;
+  const weakerThanAttuned = item !== null && item.attunement && typeof grant.active === "string" && grant.active !== "attuned";
 
   return (
-    <fieldset ref={ref} className="vo-fieldset app-feature app-grant">
-      <legend className="vo-label">
+    <fieldset ref={ref} className="vo-fieldset app-feature app-grant" data-grant={grant.id}>
+      <legend className="vo-label" tabIndex={-1}>
         Ефект {index + 1}: {title}
       </legend>
       {group && group.types.length > 1 ? (
@@ -101,7 +107,10 @@ export function GrantCard({ grant, index, onChange, onRemove, path, errors, keys
           label="Вид"
           options={group.types.map((type) => ({ value: type, label: TYPE_LABELS[type] }))}
           value={grant.type}
-          onChange={(event) => onChange(patchGrant(newGrant(event.target.value as GrantType, grant.id), common))}
+          onChange={(event) => {
+            const type = event.target.value as GrantType;
+            onChange(patchGrant(newGrant(type, newId(type)), common));
+          }}
         />
       ) : null}
       {Card ? (
@@ -111,7 +120,7 @@ export function GrantCard({ grant, index, onChange, onRemove, path, errors, keys
           {grantText(grant, { keys })}. Цей вид ефекту редактор поки лише показує: його можна прибрати.
         </p>
       )}
-      <details className="app-more" open={open || conditionErrors} onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <details className="app-more" open={open || conditionErrors || weakerThanAttuned} onToggle={(event) => setOpen(event.currentTarget.open)}>
         <summary>З якого рівня{item ? " і коли діє" : ""}</summary>
         <div className="vo-stack">
           <div className="app-feature-uses">
@@ -138,7 +147,21 @@ export function GrantCard({ grant, index, onChange, onRemove, path, errors, keys
               onChange={(levelMax) => onPatch({ level_max: levelMax ?? undefined })}
             />
           </div>
-          {item ? (
+          {item?.attunement ? (
+            <div className="vo-field">
+              <p className="vo-hint">Діє, коли налаштовано: предмет потребує налаштування.</p>
+              {weakerThanAttuned || errorOf({ errors, path }, "active") ? (
+                <p className="vo-error">
+                  {[weakerThanAttuned ? ONLY_ATTUNED : null, errorOf({ errors, path }, "active")].filter(Boolean).join(" ")}{" "}
+                  {weakerThanAttuned ? (
+                    <Button type="button" variant="link" className="vo-btn-sm" onClick={() => onPatch({ active: undefined })}>
+                      Прибрати умову
+                    </Button>
+                  ) : null}
+                </p>
+              ) : null}
+            </div>
+          ) : item ? (
             <Field
               as="select"
               label="Діє, коли"
@@ -163,7 +186,7 @@ export function GrantCard({ grant, index, onChange, onRemove, path, errors, keys
             className="vo-btn-sm"
             title="Лист не рахує умовні ефекти («у люті», «проти нежиті»): їх записують приміткою біля числа."
             onClick={() =>
-              onChange(patchGrant({ id: grant.id, type: "note" }, { ...common, place, text: `${grantText(grant, { keys })}, коли ` }))
+              onChange(patchGrant({ id: newId("note"), type: "note" }, { ...common, place, text: `${grantText(grant, { keys })}, коли ` }))
             }
           >
             Діє лише за умови — у примітку

@@ -132,14 +132,19 @@ export function idsOf(effects: Effects | null): string[] {
   return effects ? effects.grants.map((grant) => grant.id).filter((id): id is string => typeof id === "string") : [];
 }
 
-/** A new id for a grant of `type` that no grant of the record has: `armor-class-1`, `armor-class-2`… An existing
- * grant's id is never changed (the sheet's counters and choices hang on it). */
-export function nextId(type: GrantType, taken: Iterable<string>): string {
+const ID_LETTERS = "abcdefghijkmnpqrstuvwxyz23456789";
+
+/** A new id for a grant of `type` that no grant of the record has: `armor-class-k3f9`. The suffix is random, so an id
+ * a removed grant had is not given again (a player's stored choice or counter must not land on another effect); an
+ * existing grant's id is never changed. `random` is for the tests. */
+export function nextId(type: GrantType, taken: Iterable<string>, random: () => number = Math.random): string {
   const used = new Set(taken);
   const prefix = type.replace(/_/g, "-");
-  for (let n = 1; ; n += 1) {
-    const id = `${prefix}-${n}`;
-    if (!used.has(id)) return id;
+  for (;;) {
+    let suffix = "";
+    for (let at = 0; at < 4; at += 1) suffix += ID_LETTERS[Math.floor(random() * ID_LETTERS.length) % ID_LETTERS.length];
+    const id = `${prefix}-${suffix}`;
+    if (!used.has(id) && ID_PATTERN.test(id)) return id;
   }
 }
 

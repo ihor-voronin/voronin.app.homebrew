@@ -31,8 +31,9 @@ ITEM_KEYS = ("item_base", "magic_bonus")
 DATA_KEYS = ("item_base", "magic_bonus", "effects")
 #: When an item's effects apply: each one narrower than the one before.
 ACTIVE_ORDER = {"carried": 0, "equipped": 1, "attuned": 2}
-#: The item bases a magic bonus may be on (`compendium-format.json` → `effects.rules`).
-MAGIC_BASES = ("armor", "shield", "weapon")
+#: The item bases a magic bonus may be on (`compendium-format.json` → `effects.rules`; ammunition since dnd 8f15413:
+#: +1 arrows add to the attack and damage of the weapon that shoots them).
+MAGIC_BASES = ("armor", "shield", "weapon", "ammunition")
 
 #: Key orders, as dnd's schema lists the properties (`effects.schema.json` → `$defs`).
 ENVELOPE_KEYS = ("format", "active", "charges", "grants", "coverage")
@@ -218,13 +219,16 @@ def effects_problems(category: str, data: Mapping, features: Sequence[LeveledEff
     (`data.effects.grants.2.choose`, `features.0.effects.grants.1.level`); every problem is `EFFECT_INVALID`."""
     found = _placement_problems(category, data)
     is_item = category == "item"
-    default_active = ("attuned" if data.get("attunement") is True else "equipped") if is_item else None
+    attunes = is_item and data.get("attunement") is True
+    default_active = ("attuned" if attunes else "equipped") if is_item else None
     seen: dict[Any, str] = {}
     for path, block, feature_level in _blocks(category, data, features):
         if path != "data.effects" and category not in FEATURE_CATEGORIES:
             found.append(_problem(path, "Ефекти вмінь є лише в класу, підкласу й виду"))
         found += _block_problems(path, block, is_item, data)
-        block_active = block.active if block.active in ACTIVE_ORDER else default_active
+        # Strict attunement (owner's decision 8): an item that needs it applies its effects only while attuned, so its
+        # block's condition is «attuned» whatever the block says (a weaker one is the block's problem).
+        block_active = "attuned" if attunes else block.active if block.active in ACTIVE_ORDER else default_active
         for index, grant in block.granted():
             where = f"{path}.grants.{index}"
             found += _id_problems(where, grant, seen)
@@ -264,7 +268,7 @@ def _placement_problems(category: str, data: Mapping) -> list[Problem]:
     if category == "item" and isinstance(bonus, int) and not isinstance(bonus, bool) and bonus > 0:
         base = data.get("item_base") if isinstance(data.get("item_base"), dict) else {}
         if base.get("kind") not in MAGIC_BASES:
-            message = "Магічний бонус дають обладунку, щиту чи зброї: оберіть базовий предмет"
+            message = "Магічний бонус дають обладунку, щиту, зброї чи боєприпасам: оберіть базовий предмет"
             found.append(_problem("data.magic_bonus", message))
     return found
 
@@ -278,6 +282,8 @@ def _block_problems(path: str, block: Effects, is_item: bool, data: Mapping) -> 
         found += [_problem(f"{path}.{key}", "Лише в предмета") for key in ("active", "charges") if key in block.fields]
     elif block.active == "attuned" and data.get("attunement") is not True:
         found.append(_problem(f"{path}.active", _NO_ATTUNEMENT))
+    elif block.active in ACTIVE_ORDER and block.active != "attuned" and data.get("attunement") is True:
+        found.append(_problem(f"{path}.active", _ONLY_ATTUNED))
     full = block.fields.get("coverage") == "full"
     if is_item and full and isinstance(block.charges, dict) and not any(map(_spends_charges, block.grants)):
         message = (
@@ -319,13 +325,24 @@ def _active_problems(
         return [_problem(f"{where}.active", "Лише в предмета")]
     if active not in ACTIVE_ORDER:
         return []  # the schema says so
-    if block_active is not None and ACTIVE_ORDER[active] < ACTIVE_ORDER[block_active]:
-        message = f"Ефект може лише звузити умову предмета ({_ACTIVE_LABELS[block_active]}), не розширити"
-        return [_problem(f"{where}.active", message)]
-    if active == "attuned" and data.get("attunement") is not True:
-        return [_problem(f"{where}.active", _NO_ATTUNEMENT)]
-    return []
+    message = _active_message(active, block_active, data.get("attunement") is True)
+    return [] if message is None else [_problem(f"{where}.active", message)]
 
+
+def _active_message(active: str, block_active: str | None, attunes: bool) -> str | None:
+    """What is wrong with an item's grant's own condition, if anything."""
+    if attunes and active != "attuned":
+        return _ONLY_ATTUNED
+    if block_active is not None and ACTIVE_ORDER[active] < ACTIVE_ORDER[block_active]:
+        return f"Ефект може лише звузити умову предмета ({_ACTIVE_LABELS[block_active]}), не розширити"
+    if active == "attuned" and not attunes:
+        return _NO_ATTUNEMENT
+    return None
+
+
+#: Owner's decision 8 (strict attunement), homebrew's own rule over dnd's «may only narrow»: dnd's fixtures give an
+#: item that attunes no weaker condition.
+_ONLY_ATTUNED = "Предмет потребує налаштування: його ефекти діють лише налаштованим. Приберіть цю умову"
 
 _ACTIVE_LABELS = {"carried": "при собі", "equipped": "споряджено", "attuned": "налаштовано"}
 

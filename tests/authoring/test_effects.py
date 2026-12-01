@@ -324,11 +324,27 @@ def test_an_effect_may_only_narrow_the_items_condition(contract):
     explicit = item(block({**SENSE, "active": "carried"}, active="equipped"), attunement=False)
     # an item that attunes is «налаштовано» unless its block says otherwise
     default = item(block({**SENSE, "active": "equipped"}), attunement=True)
-    narrower = item(block({**SENSE, "active": "attuned"}, active="equipped"), attunement=True)
+    narrower = item(block({**SENSE, "active": "equipped"}, active="carried"), attunement=False)
 
     assert problems("item", explicit, contract) == [("data.effects.grants.0.active", EFFECT_INVALID)]
     assert problems("item", default, contract) == [("data.effects.grants.0.active", EFFECT_INVALID)]
     assert not isinstance(build_records(ENTRY_ID, "item", narrower, contract), list)
+
+
+def test_an_item_that_attunes_applies_its_effects_only_attuned(contract):
+    """Owner's decision 8: strict attunement, no weaker condition on the block or a grant."""
+    on_block = item(block(SENSE, active="equipped"), attunement=True)
+    on_grant = item(block({**SENSE, "active": "carried"}, active="attuned"), attunement=True)
+    weaker_both = item(block({**SENSE, "active": "equipped"}, active="carried"), attunement=True)
+    attuned = item(block({**SENSE, "active": "attuned"}, active="attuned"), attunement=True)
+
+    assert problems("item", on_block, contract) == [("data.effects.active", EFFECT_INVALID)]
+    assert problems("item", on_grant, contract) == [("data.effects.grants.0.active", EFFECT_INVALID)]
+    assert problems("item", weaker_both, contract) == [
+        ("data.effects.active", EFFECT_INVALID),
+        ("data.effects.grants.0.active", EFFECT_INVALID),
+    ]
+    assert not isinstance(build_records(ENTRY_ID, "item", attuned, contract), list)
 
 
 def test_only_an_item_has_active_and_charges(contract):
@@ -361,9 +377,12 @@ def test_a_magic_bonus_needs_a_base_it_can_be_on(contract):
     no_base = item(magic_bonus=1)
     other = item(magic_bonus=2, item_base={"kind": "other"})
     weapon = item(magic_bonus=2, item_base={"key": "longsword", "kind": "weapon"})
+    # dnd 8f15413: +1 arrows (the bonus goes to the attack and damage of the weapon that shoots them)
+    arrows = item(magic_bonus=1, item_base={"kind": "ammunition", "key": "arrow"})
 
     assert problems("item", no_base, contract) == [("data.magic_bonus", EFFECT_INVALID)]
     assert problems("item", other, contract) == [("data.magic_bonus", EFFECT_INVALID)]
+    assert not isinstance(build_records(ENTRY_ID, "item", arrows, contract), list)
     compendium, _ = build_records(ENTRY_ID, "item", weapon, contract)
     assert list(compendium["data"])[-2:] == ["item_base", "magic_bonus"]
     assert list(compendium["data"]["item_base"]) == ["kind", "key"]

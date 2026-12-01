@@ -3,9 +3,12 @@ import { describe, expect, it } from "vitest";
 import { effectsOf, ID_PATTERN, isBlank, newGrant, nextId, parseDice, patchGrant } from "./model";
 
 describe("effects model", () => {
-  it("makes ids from the type that no grant of the record has, in the contract's pattern", () => {
-    expect(nextId("armor_class", [])).toBe("armor-class-1");
-    expect(nextId("ability", ["ability-1", "ability-2", "ability-4"])).toBe("ability-3");
+  it("makes ids from the type and a random suffix that no grant of the record has, in the contract's pattern", () => {
+    expect(nextId("armor_class", [])).toMatch(/^armor-class-[a-z0-9]{4}$/);
+    // the first draws give a taken id: the next one is used
+    const draws = [0, 0, 0, 0, 0.5, 0.5, 0.5, 0.5];
+    const random = () => draws.shift() ?? 0.9;
+    expect(nextId("ability", ["ability-aaaa"], random)).toBe("ability-ssss");
     expect(ID_PATTERN.test(nextId("spell_list", []))).toBe(true);
   });
 

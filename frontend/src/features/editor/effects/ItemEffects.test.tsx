@@ -29,7 +29,10 @@ describe("the item form's effects", () => {
     expect(last().data).toMatchObject({ item_base: { kind: "shield", key: "shield" }, magic_bonus: 2 });
 
     await userEvent.selectOptions(screen.getByLabelText("Базовий тип"), "ammunition");
-    expect(screen.queryByLabelText("Магічний бонус")).not.toBeInTheDocument();
+    expect(last().data).toMatchObject({ item_base: { kind: "ammunition" }, magic_bonus: 2 });
+    await userEvent.selectOptions(screen.getByLabelText("Базові боєприпаси"), "arrow");
+    await userEvent.selectOptions(screen.getByLabelText("Магічний бонус"), "0");
+    expect(last().data).toMatchObject({ item_base: { kind: "ammunition", key: "arrow" } });
     expect(last().data).not.toHaveProperty("magic_bonus");
 
     await userEvent.selectOptions(screen.getByLabelText("Базовий тип"), "");
@@ -44,16 +47,39 @@ describe("the item form's effects", () => {
     await userEvent.click(screen.getByRole("button", { name: "+ Додати ефект" }));
     await userEvent.click(within(screen.getByRole("list", { name: "Який ефект додати" })).getByRole("button", { name: "Клас захисту" }));
 
-    expect(last().data).toMatchObject({ effects: { format: 1, grants: [{ id: "armor-class-1", type: "armor_class" }], coverage: "full" } });
+    expect(last().data).toMatchObject({ effects: { format: 1, grants: [{ id: expect.stringMatching(/^armor-class-[a-z0-9]{4}$/), type: "armor_class" }], coverage: "full" } });
     expect(screen.getByText("КЗ +1 — від предмета «Плащ захисту»")).toBeInTheDocument();
     expect(screen.getByText("Діє, коли налаштовано.")).toBeInTheDocument();
+  });
+
+  it("turning attunement on drops a weaker condition of the block and the grants (decision 8)", async () => {
+    const draft = {
+      ...emptyDraft("item"),
+      data: {
+        ...(emptyDraft("item").data as object),
+        effects: {
+          format: 1,
+          active: "carried",
+          grants: [{ id: "dv", type: "sense", sense: "darkvision", range: 60, active: "equipped" }],
+          coverage: "full",
+        },
+      },
+    };
+    const { last } = renderForm("item", draft);
+
+    await userEvent.click(screen.getByRole("checkbox", { name: "Потрібне налаштування" }));
+    expect(last().data).toMatchObject({
+      attunement: true,
+      effects: { format: 1, grants: [{ id: "dv", type: "sense", sense: "darkvision", range: 60 }], coverage: "full" },
+    });
+    expect((last().data as { effects: object }).effects).not.toHaveProperty("active");
   });
 
   it("shows the problems of the base and the magic bonus", () => {
     renderForm(
       "item",
       { ...emptyDraft("item"), data: { ...emptyDraft("item").data as object, magic_bonus: 1 } },
-      { "data.magic_bonus": "Магічний бонус дають обладунку, щиту чи зброї: оберіть базовий предмет" },
+      { "data.magic_bonus": "Магічний бонус дають обладунку, щиту, зброї чи боєприпасам: оберіть базовий предмет" },
     );
     expect(screen.getByText(/оберіть базовий предмет/)).toBeInTheDocument();
   });

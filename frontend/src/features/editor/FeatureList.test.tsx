@@ -126,7 +126,7 @@ describe("FeatureList", () => {
     await userEvent.click(within(storm.getByRole("list", { name: "Який ефект додати" })).getByRole("button", { name: "Опори й імунітети" }));
     expect(last()[1].effects).toEqual({
       format: 1,
-      grants: [{ id: "defense-2", type: "defense", mode: "resistance" }],
+      grants: [{ id: expect.stringMatching(/^defense-[a-z0-9]{4}$/), type: "defense", mode: "resistance" }],
       coverage: "full",
     });
     expect(storm.getByText("Опір: (не обрано) — від підкласу «Шлях бурі»")).toBeInTheDocument();

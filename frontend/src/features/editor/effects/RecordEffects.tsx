@@ -5,7 +5,7 @@ import { dataOf, type FormProps } from "../draft";
 import { EffectsBlock } from "./EffectsBlock";
 import { sourceLabel } from "./effectsPreview";
 import { ItemBaseField } from "./ItemBaseField";
-import { effectsOf } from "./model";
+import { effectsOf, patchEffects, patchGrant } from "./model";
 
 /** The draft with `data`'s keys set, a key given `undefined` taken out (the effects keys are optional: an entry
  * without them is «лише текст», never `null`). */
@@ -16,6 +16,17 @@ export function withDataKeys(draft: Draft, patch: Record<string, unknown>): Draf
     else data[key] = value;
   }
   return { ...draft, data };
+}
+
+/** The item with «Потрібне налаштування» set. Turned on, the effects apply only while attuned (decision 8): a weaker
+ * condition of the block or of a grant is taken out (the block's default is then «налаштовано»). */
+export function withAttunement(draft: Draft, on: boolean): Draft {
+  const effects = effectsOf(dataOf(draft).effects);
+  if (!on || !effects) return withDataKeys(draft, { attunement: on });
+  const weaker = (active: unknown) => active !== undefined && active !== "attuned";
+  const grants = effects.grants.map((grant) => (weaker(grant.active) ? patchGrant(grant, { active: undefined }) : grant));
+  const block = patchEffects(effects, { grants, active: weaker(effects.active) ? undefined : effects.active });
+  return withDataKeys(draft, { attunement: on, effects: block });
 }
 
 /** `data.effects` of an item, feat, optional feature or background: what the entry grants the character. */

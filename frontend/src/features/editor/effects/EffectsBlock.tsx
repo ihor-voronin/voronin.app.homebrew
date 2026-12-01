@@ -1,12 +1,12 @@
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
-import { Field, Notice, Radio, Tag } from "../../../brand";
+import { Button, Field, Notice, Radio, Tag } from "../../../brand";
 import { type Errors, errorAt } from "../draft";
 import { dndLabel, useReferenceSpells } from "../SubclassSpells";
 import { AddEffectMenu } from "./AddEffectMenu";
 import { ChargesField } from "./ChargesField";
 import { effectsPreview } from "./effectsPreview";
-import { GrantCard, NO_ATTUNEMENT } from "./GrantCard";
+import { GrantCard, NO_ATTUNEMENT, ONLY_ATTUNED } from "./GrantCard";
 import {
   type Active,
   ACTIVE_OPTIONS,
@@ -56,11 +56,35 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
   const titleId = useId();
   const { keys, failed } = useReferenceKeys();
   const { spells } = useReferenceSpells();
-  const [focus, setFocus] = useState<number | null>(null);
+  const section = useRef<HTMLElement>(null);
+  /** The grant just added (its first field gets the focus). */
+  const [added, setAdded] = useState<string | null>(null);
+  /** After «Прибрати»: the grant whose legend gets the focus, or the add button (`""`). */
+  const [afterRemove, setAfterRemove] = useState<string | null>(null);
   const block = value ?? emptyEffects();
   const grants = value?.grants ?? [];
-  const active: Active = value?.active ?? defaultActive(item?.attunement === true);
+  // Strict attunement (decision 8): an item that needs it applies its effects only while attuned.
+  const active: Active = item?.attunement ? "attuned" : (value?.active ?? defaultActive(false));
   const context = item ? { charges: value?.charges !== undefined, attunement: item.attunement, active } : null;
+  const weakerThanAttuned = item?.attunement === true && value?.active !== undefined && value.active !== "attuned";
+  const taken = () => [...takenIds, ...idsOf(value)];
+  // A card is keyed by its grant's id (stable when grants are removed); a repeated id (the server names it) by place.
+  const seen = new Set<string>();
+  const cardKeys = grants.map((grant, index) => {
+    const key = seen.has(grant.id) ? `${grant.id}#${index}` : grant.id;
+    seen.add(grant.id);
+    return key;
+  });
+  useEffect(() => {
+    if (afterRemove === null) return;
+    const root = section.current;
+    const target =
+      afterRemove === ""
+        ? root?.querySelector<HTMLElement>(".app-add-effect button")
+        : root?.querySelector<HTMLElement>(`[data-grant="${CSS.escape(afterRemove)}"] > legend`);
+    target?.focus();
+    setAfterRemove(null);
+  }, [afterRemove]);
 
   function commit(next: Effects) {
     onChange(isBlank(next) ? null : next);
@@ -78,12 +102,16 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
   const whole = [errors[path], errors[`${path}.format`], errors[`${path}.grants`]].filter(Boolean).join(" ") || undefined;
   const Heading = nested ? "h3" : "h2";
   const Subheading = nested ? "h4" : "h3";
-  const activeError = [item && active === "attuned" && !item.attunement ? NO_ATTUNEMENT : null, errorAt(errors, `${path}.active`)]
+  const activeError = [
+    item && active === "attuned" && !item.attunement ? NO_ATTUNEMENT : null,
+    weakerThanAttuned ? ONLY_ATTUNED : null,
+    errorAt(errors, `${path}.active`),
+  ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <section className="vo-stack app-effects" aria-labelledby={titleId}>
+    <section ref={section} className="vo-stack app-effects" aria-labelledby={titleId}>
       <Heading className={nested ? "vo-label" : "vo-h3 app-form-section"} id={titleId}>
         Що це дає на листі
       </Heading>
@@ -109,12 +137,20 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
             }
             options={ACTIVE_OPTIONS}
             value={active}
+            disabled={item.attunement}
             error={activeError || undefined}
             onChange={(event) => {
               const next = event.target.value as Active;
               commit(patchEffects(block, { active: next === defaultActive(item.attunement) ? undefined : next }));
             }}
           />
+          {weakerThanAttuned ? (
+            <div className="vo-actions">
+              <Button type="button" variant="secondary" className="vo-btn-sm" onClick={() => commit(patchEffects(block, { active: undefined }))}>
+                Діє, коли налаштовано
+              </Button>
+            </div>
+          ) : null}
           <ChargesField
             value={value?.charges}
             path={`${path}.charges`}
@@ -126,7 +162,7 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
       {whole ? <p className="vo-error">{whole}</p> : null}
       {grants.map((grant, index) => (
         <GrantCard
-          key={`${grant.id}:${index}`}
+          key={cardKeys[index]}
           grant={grant}
           index={index}
           path={`${path}.grants.${index}`}
@@ -134,10 +170,12 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
           keys={keys}
           item={context}
           minLevel={minLevel}
-          autoFocus={focus === index}
+          autoFocus={added === grant.id}
+          newId={(type) => nextId(type, taken())}
           onChange={(next) => setGrants(grants.map((other, at) => (at === index ? next : other)))}
           onRemove={() => {
-            setFocus(null);
+            setAdded(null);
+            setAfterRemove(grants[index + 1]?.id ?? "");
             setGrants(grants.filter((_, at) => at !== index));
           }}
         />
@@ -145,8 +183,8 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
       <AddEffectMenu
         count={grants.length}
         onAdd={(type) => {
-          const id = nextId(type, [...takenIds, ...idsOf(value)]);
-          setFocus(grants.length);
+          const id = nextId(type, taken());
+          setAdded(id);
           setGrants([...grants, newGrant(type, id)]);
         }}
       />
