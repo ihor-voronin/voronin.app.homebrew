@@ -1,0 +1,5276 @@
+# Канонічні терміни перекладу відкритих матеріалів Open5e для homebrew.voronin.app.
+#
+# Обов’язкові для перекладачів (translation/BRIEF.md) поруч із глосарієм dnd-sheet (glossary.uk.yml) і шаром назв
+# (names/). Джерела за старшинством: dnd-sheet (glossary, content/translations/**, frontend labels.ts і uk*.ts), BRIEF і
+# translation-rules.md, а де dnd-sheet нічого не має — найкращий чи найчастіший варіант пакетів (note: majority).
+#
+# Поля:
+#   terms:  id, group, en (англійський термін), uk (лема — називний відмінок; «;» розділяє форми, як «Кі; очко кі»),
+#           variants (леми написань із пакетів, які треба замінити на uk у потрібному відмінку), context (де варіант —
+#           справді помилка, а де те саме слово правильне в іншому значенні; без context варіант замінюється скрізь,
+#           де англійською стоїть en), note (джерело).
+#   spells: кожне закляття content/open5e/spell/*.uk.json — en (name_en), uk (name_uk), source_key, variants (як
+#           текст іншого запису називає його інакше), note (однойменні закляття).
+#   dnd_spells: закляття dnd-sheet (translation/names/spells.json), які згадують тексти пакетів, — uk з dnd-sheet,
+#           referenced (скільки разів), variants.
+# Скільки разів і де трапляється кожен варіант — content/open5e/terms-report.md.
+terms:
+- id: creature_types.aberration
+  group: creature_types
+  en: aberration
+  uk: аберація
+  variants: []
+  note: 'dnd content/translations/classes/texts-07.json (перелік типів істот: «аберації, звірі, небожителі, конструкти, дракони,
+    елементалі, феї, дияволи, велетні, чудовиська, слизи, рослини або нежить»)'
+- id: creature_types.beast
+  group: creature_types
+  en: beast
+  uk: звір
+  variants: []
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот); «тварина» — лише для animal
+- id: creature_types.celestial
+  group: creature_types
+  en: celestial (creature)
+  uk: небожитель
+  variants:
+  - небесна істота
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот)
+- id: creature_types.construct
+  group: creature_types
+  en: construct
+  uk: конструкт
+  variants: []
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот)
+- id: creature_types.dragon
+  group: creature_types
+  en: dragon
+  uk: дракон
+  variants: []
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот)
+- id: creature_types.elemental
+  group: creature_types
+  en: elemental
+  uk: елементаль
+  variants:
+  - стихійна істота
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот)
+- id: creature_types.fey
+  group: creature_types
+  en: fey
+  uk: фея
+  variants:
+  - фейська істота
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот) (мн. «феї», род. мн. «фей»)
+- id: creature_types.fiend
+  group: creature_types
+  en: fiend
+  uk: диявол
+  variants:
+  - біс
+  - пекельна істота
+  - пекельник
+  - фієнд
+  context: «пекельна істота», «пекельник» — помилка лише там, де англійською fiend. «пекельний» для hell, hellfire («пекельний
+    вогонь»), hell hound («пекельний пес»), Infernal («пекельна» мова, «Пекельна зброя») — правильно.
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот); прикметник fiendish — «диявольський». Devil
+    теж «диявол» (dnd), demon — «демон»
+- id: creature_types.giant
+  group: creature_types
+  en: giant (creature)
+  uk: велетень
+  variants: []
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот)
+- id: creature_types.giant-beast-names
+  group: creature_types
+  en: 'giant (in beast names: giant spider, giant eagle…)'
+  uk: гігантський
+  variants:
+  - велетенський
+  context: Лише giant + назва звіра (гігантська змія, гігантські орли, гігантський щур, гігантські комарі). «велетенський»
+    для massive, oversized і в описах («велетенські тіньові ікла») лишається.
+  note: dnd content/translations/classes/texts-04.json («Гігантський орел»), content/translations/feats/texts-07.json («гігантського
+    лося», «гігантської сови»), uk-spells «Гігантська комаха»
+- id: creature_types.humanoid
+  group: creature_types
+  en: humanoid
+  uk: гуманоїд
+  variants:
+  - людиноподібна істота
+  context: «людиноподібний» — помилка там, де humanoid означає тип істоти. Humanoid-shaped в описі («людиноподібна маса рідкої
+    плоті») лишається.
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот)
+- id: creature_types.monstrosity
+  group: creature_types
+  en: monstrosity
+  uk: чудовисько
+  variants:
+  - потвора
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот); «потвора» в пакетах — замінити
+- id: creature_types.ooze
+  group: creature_types
+  en: ooze
+  uk: слиз
+  variants: []
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот) (мн. «слизи»)
+- id: creature_types.plant
+  group: creature_types
+  en: plant (creature)
+  uk: рослина
+  variants: []
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот)
+- id: creature_types.undead
+  group: creature_types
+  en: undead
+  uk: нежить
+  variants: []
+  note: dnd content/translations/classes/texts-07.json (перелік типів істот) (род. «нежиті», ор. «нежиттю»)
+- id: creature_types.devil
+  group: creature_types
+  en: devil
+  uk: диявол
+  variants:
+  - чорт
+  context: 'Лише окреме слово «чорт» (чорта, чорти, чортів…) про істоту devil. Не стем: «чортеня» (imp — `monsters.imp`) і
+    похідні — інші терміни.'
+  note: dnd content/translations/items/text-06.json, content/translations/classes/texts-07.json
+- id: creature_types.demon
+  group: creature_types
+  en: demon
+  uk: демон
+  variants: []
+  note: dnd content/translations/spells/names.json, content/translations/items/text-07.json
+- id: creature_types.shapechanger
+  group: creature_types
+  en: shapechanger
+  uk: перевертень
+  variants: []
+  note: dnd content/translations/species/names.json («Перевертень»)
+- id: creature_types.swarm
+  group: creature_types
+  en: swarm
+  uk: рій
+  variants: []
+  note: majority (рій, рою, роєм)
+- id: sizes.tiny
+  group: sizes
+  en: Tiny
+  uk: крихітний
+  variants: []
+  note: dnd frontend/src/labels.ts SIZE_LABELS
+- id: sizes.small
+  group: sizes
+  en: Small
+  uk: малий
+  variants:
+  - маленький
+  - невеликий
+  context: Лише розмір істоти (Small creature, Small or smaller, розміру Малого — «малого розміру»). Звичайне small («невеликий
+    срібний ріг», «невелике скупчення») лишається «невеликий/маленький».
+  note: dnd frontend/src/labels.ts SIZE_LABELS; про розмір істоти «Small or smaller» — «малий»; у звичайному значенні small
+    — як у тексті
+- id: sizes.medium
+  group: sizes
+  en: Medium
+  uk: середній
+  variants: []
+  note: dnd frontend/src/labels.ts SIZE_LABELS
+- id: sizes.large
+  group: sizes
+  en: Large
+  uk: великий
+  variants: []
+  note: dnd frontend/src/labels.ts SIZE_LABELS
+- id: sizes.huge
+  group: sizes
+  en: Huge
+  uk: величезний
+  variants: []
+  note: dnd frontend/src/labels.ts SIZE_LABELS
+- id: sizes.gargantuan
+  group: sizes
+  en: Gargantuan
+  uk: гігантський
+  variants:
+  - велетенський
+  context: «велетенський» замінюється тут лише там, де англійською Gargantuan (розмір). Giant у назвах звірів — `creature_types.giant-beast-names`;
+    massive, oversized, huge в описах («велетенські лапи», «велетенська сокира») — лишається.
+  note: dnd frontend/src/labels.ts SIZE_LABELS
+- id: skills.acrobatics
+  group: skills
+  en: Acrobatics
+  uk: Акробатика
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.animal-handling
+  group: skills
+  en: Animal Handling
+  uk: Поводження з тваринами
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.arcana
+  group: skills
+  en: Arcana
+  uk: Магія
+  variants:
+  - Аркана
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.athletics
+  group: skills
+  en: Athletics
+  uk: Атлетика
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.deception
+  group: skills
+  en: Deception
+  uk: Обман
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.history
+  group: skills
+  en: History
+  uk: Історія
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.insight
+  group: skills
+  en: Insight
+  uk: Проникливість
+  variants:
+  - Прозріння
+  context: «Прозріння» — помилка лише як назва навички Insight. Insight в іншому значенні (закляття «Прозріння свічки», «Закладка
+    містичного прозріння», «спалах прозріння») лишається.
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.intimidation
+  group: skills
+  en: Intimidation
+  uk: Залякування
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.investigation
+  group: skills
+  en: Investigation
+  uk: Розслідування
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.medicine
+  group: skills
+  en: Medicine
+  uk: Медицина
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.nature
+  group: skills
+  en: Nature
+  uk: Природа
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.perception
+  group: skills
+  en: Perception
+  uk: Спостережливість
+  variants:
+  - Сприйняття
+  - Уважність
+  context: «Сприйняття» — помилка лише як назва навички Perception. Perception в іншому значенні (закляття «Звірине сприйняття»,
+    «питання сприйняття») лишається.
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.performance
+  group: skills
+  en: Performance
+  uk: Виступ
+  variants:
+  - Майстерність
+  context: «Майстерність» — помилка лише як назва навички Performance. Proficiency/expertise («володієте майстерністю», «бонус
+    майстерності», риса «Майстерність з арбалетом») — правильно.
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.persuasion
+  group: skills
+  en: Persuasion
+  uk: Переконання
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.religion
+  group: skills
+  en: Religion
+  uk: Релігія
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.sleight-of-hand
+  group: skills
+  en: Sleight of Hand
+  uk: Спритність рук
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.stealth
+  group: skills
+  en: Stealth
+  uk: Скритність
+  variants:
+  - Непомітність
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.survival
+  group: skills
+  en: Survival
+  uk: Виживання
+  variants: []
+  note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: languages.common
+  group: languages
+  en: Common (language)
+  uk: спільна мова
+  variants:
+  - загальна мова
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.elvish
+  group: languages
+  en: Elvish
+  uk: ельфійська
+  variants: []
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.dwarvish
+  group: languages
+  en: Dwarvish
+  uk: дворфська
+  variants: []
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.infernal
+  group: languages
+  en: Infernal
+  uk: пекельна
+  variants:
+  - інфернальна
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.celestial
+  group: languages
+  en: Celestial (language)
+  uk: небесна
+  variants: []
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.draconic
+  group: languages
+  en: Draconic
+  uk: драконяча
+  variants:
+  - драконська
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.abyssal
+  group: languages
+  en: Abyssal
+  uk: мова безодні
+  variants:
+  - абісальна
+  - безодня мова
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS («безодні»)
+- id: languages.sylvan
+  group: languages
+  en: Sylvan
+  uk: лісова
+  variants:
+  - сильванська
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.primordial
+  group: languages
+  en: Primordial
+  uk: первісна
+  variants: []
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.giant
+  group: languages
+  en: Giant (language)
+  uk: мова велетнів
+  variants: []
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS («велетнів»)
+- id: languages.goblin
+  group: languages
+  en: Goblin (language)
+  uk: гоблінська
+  variants: []
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.orc
+  group: languages
+  en: Orc (language)
+  uk: ороча
+  variants: []
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.undercommon
+  group: languages
+  en: Undercommon
+  uk: підземна
+  variants: []
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.deep-speech
+  group: languages
+  en: Deep Speech
+  uk: глибока мова
+  variants:
+  - глибинна мова
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS
+- id: languages.druidic
+  group: languages
+  en: Druidic
+  uk: друїдська мова
+  variants: []
+  note: dnd content/translations/classes/names.json («Друїдська мова»)
+- id: languages.void-speech
+  group: languages
+  en: Void Speech
+  uk: мова порожнечі
+  variants: []
+  note: 'majority (усі пакети: «мовою порожнечі»); мова — з малої, як інші'
+- id: languages.telepathy
+  group: languages
+  en: telepathy; telepathically
+  uk: телепатія; телепатично
+  variants: []
+  note: dnd content/translations/classes/texts-11.json
+- id: conditions.blinded
+  group: conditions
+  en: blinded
+  uk: засліплений
+  variants:
+  - осліплений
+  note: BRIEF «Часті пастки» (dnd)
+- id: conditions.charmed
+  group: conditions
+  en: charmed
+  uk: зачарований
+  variants:
+  - причарований
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: conditions.deafened
+  group: conditions
+  en: deafened
+  uk: оглухлий
+  variants:
+  - оглушений
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: conditions.exhaustion
+  group: conditions
+  en: exhaustion
+  uk: виснаження
+  variants:
+  - втома
+  context: «втома» — помилка там, де англійською exhaustion (dnd glossary avoid). Fatigue — «стомлення» (`conditions.fatigue`).
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: conditions.fatigue
+  group: conditions
+  en: fatigue
+  uk: стомлення
+  variants:
+  - втома
+  context: Fatigue — не стан; стан exhaustion — «виснаження». «втома» не вживати взагалі (dnd glossary avoid для exhaustion).
+  note: dnd glossary.uk.yml condition.exhaustion («Виснаження», avoid «втома»); пакети («стомлення чи виснаження»)
+- id: conditions.frightened
+  group: conditions
+  en: frightened
+  uk: переляканий
+  variants:
+  - наляканий
+  - заляканий
+  context: «наляканий» — помилка як назва стану. Дієслово «налякати» («не можна причарувати чи налякати», «дією налякати істоту»)
+    — правильно, так і в dnd.
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: conditions.grappled
+  group: conditions
+  en: grappled
+  uk: схоплений
+  variants: []
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml); дія grapple — «захоплення»
+- id: conditions.incapacitated
+  group: conditions
+  en: incapacitated
+  uk: недієздатний
+  variants:
+  - знешкоджений
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: conditions.invisible
+  group: conditions
+  en: invisible
+  uk: невидимий
+  variants: []
+  note: BRIEF «Часті пастки» (dnd)
+- id: conditions.paralyzed
+  group: conditions
+  en: paralyzed
+  uk: паралізований
+  variants:
+  - знерухомлений
+  note: BRIEF «Часті пастки» (dnd)
+- id: conditions.petrified
+  group: conditions
+  en: petrified
+  uk: скам’янілий
+  variants:
+  - окам’янілий
+  note: BRIEF «Часті пастки» (dnd)
+- id: conditions.poisoned
+  group: conditions
+  en: poisoned
+  uk: отруєний
+  variants: []
+  note: BRIEF «Часті пастки» (dnd)
+- id: conditions.prone
+  group: conditions
+  en: prone
+  uk: збитий з ніг
+  variants:
+  - падає ниць
+  - лежачий
+  - падає, збитий з ніг
+  - збивається з ніг
+  context: «лежачий» — помилка як назва стану; «падає, збитий з ніг» і «падає збитим з ніг» — помилка як переклад falls prone;
+    «збивається з ніг» (ідіома «збитися з ніг» — «забігатися») — помилка як переклад is knocked prone, треба «стає збитим
+    з ніг». Активне «збиває з ніг або валить предмети» лишається.
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml); «falls prone» / «fall prone» — «падає й стає збитим з ніг»
+    («впаде й стане збитим з ніг», «не впасти й не стати збитим з ніг»), не «падає, збитий з ніг» чи «падає збитим з ніг»;
+    «knocked prone» — «збитий з ніг»
+- id: conditions.restrained
+  group: conditions
+  en: restrained
+  uk: стриманий
+  variants:
+  - скутий
+  - знерухомлений
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: conditions.stunned
+  group: conditions
+  en: stunned
+  uk: приголомшений
+  variants:
+  - оглушений
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: conditions.unconscious
+  group: conditions
+  en: unconscious
+  uk: непритомний
+  variants:
+  - втрачає свідомість
+  note: BRIEF «Часті пастки» (dnd)
+- id: class_features.rage
+  group: class_features
+  en: Rage
+  uk: Лють
+  variants:
+  - шал
+  - несамовитість
+  note: dnd content/translations/classes/names.json
+- id: class_features.wild-shape
+  group: class_features
+  en: Wild Shape
+  uk: Дика форма
+  variants:
+  - дика подоба
+  - дикий образ
+  note: dnd content/translations/classes/names.json
+- id: class_features.channel-divinity
+  group: class_features
+  en: Channel Divinity
+  uk: Канал божественності
+  variants:
+  - використання божественного каналу
+  - Канал божества
+  note: dnd content/translations/classes/names.json
+- id: class_features.divine-smite
+  group: class_features
+  en: Divine Smite
+  uk: Божественна кара
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.turn-undead
+  group: class_features
+  en: Turn Undead
+  uk: Вигнання нежиті
+  variants:
+  - проганяння нежиті
+  - Знищення нежиті
+  note: dnd content/translations/classes/texts-02.json («вигнання нежиті»); Destroy Undead — «Знищення нежиті» (content/translations/classes/names.json)
+- id: class_features.turning-defiance
+  group: class_features
+  en: Turning Defiance
+  uk: Непокора вигнанню
+  variants:
+  - Опірність вигнанню
+  note: majority (немає в dnd)
+- id: class_features.rebuke-fey
+  group: class_features
+  en: Rebuke Fey
+  uk: Відсіч феям
+  variants:
+  - Докір феям
+  note: dnd content/translations/optional-features/names.json (Rebuke of the Talisman — «Відсіч талісмана»)
+- id: class_features.retributive-strike
+  group: class_features
+  en: Retributive Strike
+  uk: Відплатний удар
+  variants: []
+  note: majority (немає в dnd)
+- id: class_features.bardic-inspiration
+  group: class_features
+  en: Bardic Inspiration
+  uk: Бардівське натхнення
+  variants:
+  - кість натхнення
+  note: dnd content/translations/classes/names.json; Bardic Inspiration die — «кість бардівського натхнення»
+- id: class_features.metamagic
+  group: class_features
+  en: Metamagic
+  uk: Метамагія
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.ki
+  group: class_features
+  en: Ki; ki point
+  uk: Кі; очко кі (мн. очки кі)
+  variants:
+  - очко ци
+  context: «ци» окремо з варіантів прибрано (надто коротке, ловить чужі слова); лишається «очко ци». Якщо ki перекладено як
+    «ци», виправити на «кі».
+  note: dnd content/translations/classes/names.json («Кі»), content/translations/classes/texts-05.json («очки кі»); BRIEF
+- id: class_features.sorcery-points
+  group: class_features
+  en: sorcery points
+  uk: очки чарів (одн. очко чарів)
+  variants:
+  - очки чародійства
+  note: dnd content/translations/classes/texts-09.json; BRIEF
+- id: class_features.font-of-magic
+  group: class_features
+  en: Font of Magic
+  uk: Джерело магії
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.unarmored-defense
+  group: class_features
+  en: Unarmored Defense
+  uk: Оборона без броні
+  variants:
+  - Захист без броні
+  note: dnd content/translations/classes/names.json
+- id: class_features.flurry-of-blows
+  group: class_features
+  en: Flurry of Blows
+  uk: Шквал ударів
+  variants: []
+  note: dnd content/translations/classes/texts-05.json
+- id: class_features.extra-attack
+  group: class_features
+  en: Extra Attack
+  uk: Додаткова атака
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.lay-on-hands
+  group: class_features
+  en: Lay on Hands
+  uk: Накладання рук
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.aura-of-courage
+  group: class_features
+  en: Aura of Courage
+  uk: Аура відваги
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.aura-of-protection
+  group: class_features
+  en: Aura of Protection
+  uk: Аура захисту
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.divine-sense
+  group: class_features
+  en: Divine Sense
+  uk: Божественне чуття
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.second-wind
+  group: class_features
+  en: Second Wind
+  uk: Друге дихання
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.action-surge
+  group: class_features
+  en: Action Surge
+  uk: Приплив сил
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.sneak-attack
+  group: class_features
+  en: Sneak Attack
+  uk: Підступна атака
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.favored-enemy
+  group: class_features
+  en: Favored Enemy
+  uk: Улюблений ворог
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.fighting-style
+  group: class_features
+  en: Fighting Style
+  uk: Бойовий стиль
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.spellcasting
+  group: class_features
+  en: Spellcasting (feature)
+  uk: Чарування
+  variants:
+  - чаклування
+  note: dnd content/translations/classes/names.json
+- id: class_features.song-of-rest
+  group: class_features
+  en: Song of Rest
+  uk: Пісня відпочинку
+  variants: []
+  note: dnd content/translations/classes/names.json
+- id: class_features.countercharm
+  group: class_features
+  en: Countercharm
+  uk: Протичари
+  variants:
+  - Контрчарівність
+  note: dnd content/translations/classes/names.json
+- id: class_features.eldritch-invocations
+  group: class_features
+  en: Eldritch Invocations
+  uk: Містичні виклики
+  variants: []
+  note: dnd content/translations/classes/names.json; glossary
+- id: class_features.pact-boon
+  group: class_features
+  en: Pact Boon
+  uk: Дар угоди
+  variants: []
+  note: dnd content/translations/classes/names.json; glossary
+- id: class_features.great-old-one
+  group: class_features
+  en: Great Old One (patron)
+  uk: Великий Стародавній
+  variants:
+  - Великий Древній
+  - Великий Давній
+  note: 'dnd frontend/src/features/character/uk.ts TERMS («the great old one»: «Великий Стародавній»)'
+- id: class_features.multiattack
+  group: class_features
+  en: Multiattack
+  uk: Мультиатака
+  variants: []
+  note: dnd content/translations/subclasses/names.json
+- id: rules.spellcasting-focus
+  group: rules
+  en: spellcasting focus
+  uk: осередок чарування
+  variants:
+  - фокус чарування
+  note: dnd content/translations/classes/names.json («Осередок чарування»), uk.ts ITEMS («Арканний осередок», «Друїдичний
+    осередок»); у текстах класів dnd трапляється й «фокус чарування» — назва з шару names важить більше
+- id: rules.arcane-focus
+  group: rules
+  en: arcane focus
+  uk: арканний осередок
+  variants:
+  - чарівний фокус
+  - арканний фокус
+  note: dnd uk.ts ITEMS, content/translations/classes/texts-09.json
+- id: rules.druidic-focus
+  group: rules
+  en: druidic focus
+  uk: друїдичний осередок
+  variants:
+  - друїдичний фокус
+  note: dnd uk.ts ITEMS
+- id: rules.holy-symbol
+  group: rules
+  en: holy symbol
+  uk: священний символ
+  variants: []
+  note: dnd translation/names/items (dnd content/translations/items, frontend uk-items.ts ITEM_NAMES)
+- id: rules.command-word
+  group: rules
+  en: command word
+  uk: командне слово
+  variants:
+  - слово-команда
+  - кодове слово
+  note: dnd content/translations/items/text-*.json (50× «командне слово», жодного «слово-команда»)
+- id: rules.hit-die-hit-dice
+  group: rules
+  en: Hit Die / Hit Dice
+  uk: кість хітів (мн. кістки хітів)
+  variants:
+  - кубик хітів
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: rules.temporary-hit-points
+  group: rules
+  en: temporary hit points
+  uk: тимчасові хіти
+  variants: []
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: rules.spell-save-dc
+  group: rules
+  en: spell save DC
+  uk: КС рятівного кидка від закляття
+  variants:
+  - КС рятівного кидка ваших заклять
+  - КС закляття
+  note: dnd content/translations/classes/texts-*.json («КС рятівного кидка від закляття», «…від вашого закляття», «…від ваших
+    заклять»); завжди з «від»
+- id: rules.spell-attack
+  group: rules
+  en: spell attack
+  uk: атака закляттям
+  variants: []
+  note: glossary/BRIEF
+- id: rules.spellcasting-ability
+  group: rules
+  en: spellcasting ability
+  uk: здібність чарування
+  variants: []
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: rules.spellcaster
+  group: rules
+  en: spellcaster
+  uk: заклинач
+  variants:
+  - чарівник
+  context: «чарівник» — помилка лише там, де англійською spellcaster або caster («заклинач», «заклиначі-кавалеристи»). Wizard
+    — «чарівник» (клас і загальне «могутній чарівник»).
+  note: dnd content/translations/items/text-*.json («вимагає настроювання заклиначем»)
+- id: rules.cantrip
+  group: rules
+  en: cantrip
+  uk: заговір
+  variants: []
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: rules.material-plane
+  group: rules
+  en: Material Plane
+  uk: Матеріальний план
+  variants:
+  - Матеріальна площина
+  note: dnd content/translations/species/descriptions-01.json, content/translations/spells/texts-45.json
+- id: rules.ethereal-plane
+  group: rules
+  en: Ethereal Plane
+  uk: Ефірний план
+  variants:
+  - Ефірна площина
+  note: dnd content/translations/items/text-17.json, content/translations/spells/texts-05.json
+- id: rules.astral-plane
+  group: rules
+  en: Astral Plane
+  uk: Астральний план
+  variants:
+  - Астральна площина
+  note: dnd content/translations/items/text-02.json
+- id: rules.lower-planes
+  group: rules
+  en: Lower Planes
+  uk: Нижні плани
+  variants:
+  - Нижні площини
+  note: dnd content/translations/spells/texts-45.json
+- id: rules.plane-of-shadow
+  group: rules
+  en: Plane of Shadow (Shadow Realm; Midgard's Shadowfell)
+  uk: План Тіней
+  variants:
+  - Площина Тіней
+  - План Тіні
+  - Тіньовий план
+  context: «План Тіні» — лише однина «Тіні» (План Тіні, Плану Тіні); «Плану Тіней», «Планом Тіней» — відмінки канону, не варіант.
+    «Тіньовий план» — варіант у будь-якому відмінку.
+  note: dnd має лише Shadowfell — «Царство тіней» (content/translations/spells/texts-10.json); план — «план» (як Матеріальний
+    план); пакети 3:3 «Тіні»/«Тіней»
+- id: rules.plane
+  group: rules
+  en: plane (of existence)
+  uk: план (існування)
+  variants:
+  - площина
+  note: dnd content/translations/classes/texts-05.json («плані існування» 31×); «площина» лише в геометричному значенні
+- id: rules.demiplane
+  group: rules
+  en: demiplane
+  uk: напівплан
+  variants: []
+  note: majority
+- id: rules.extradimensional-space
+  group: rules
+  en: extradimensional space
+  uk: позавимірний простір
+  variants:
+  - позапросторовий
+  note: majority
+- id: rules.extraplanar
+  group: rules
+  en: extraplanar
+  uk: позаплановий
+  variants: []
+  note: majority
+- id: rules.the-void
+  group: rules
+  en: the Void (Midgard)
+  uk: Порожнеча
+  variants:
+  - Пустота
+  note: dnd content/translations/items/text-06.json, content/translations/spells/texts-23.json («Порожнеча»)
+- id: rules.abyss
+  group: rules
+  en: Abyss
+  uk: Безодня
+  variants: []
+  note: dnd content/translations/backgrounds/descriptions-05.json
+- id: rules.abyssal-adj
+  group: rules
+  en: 'abyssal (adj.: abyssal energy, abyssal bile)'
+  uk: … безодні
+  variants:
+  - абісальний
+  - безодній
+  context: Прикметник abyssal — постпозиційний родовий «безодні» («енергія безодні», «жовч безодні»). Мова Abyssal — «мова
+    безодні» (`languages.abyssal`).
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS («безодні»); content/translations/backgrounds/descriptions-05.json («Безодня»)
+- id: rules.heavily-obscured
+  group: rules
+  en: heavily obscured
+  uk: сильно затемнений
+  variants:
+  - сильно затьмарений
+  - щільно затемнений
+  note: dnd content/translations/items/text-24.json («сильно затемненою»)
+- id: rules.lightly-obscured
+  group: rules
+  en: lightly obscured
+  uk: слабко затемнений
+  variants:
+  - слабко затьмарений
+  - злегка затемнений
+  - слабко прихований
+  note: dnd content/translations/items/text-24.json («слабко затемненою»)
+- id: rules.dim-light
+  group: rules
+  en: dim light
+  uk: тьмяне світло
+  variants:
+  - сутінки
+  context: «сутінки» — помилка лише як переклад dim light. Dusk («до наступних сутінків», «щодня в сутінки») — «сутінки» правильно.
+  note: dnd content/translations/classes/texts-*.json (66×)
+- id: rules.bright-light
+  group: rules
+  en: bright light
+  uk: яскраве світло
+  variants: []
+  note: dnd content/translations/classes/texts-*.json
+- id: rules.darkvision
+  group: rules
+  en: darkvision
+  uk: темний зір
+  variants: []
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: rules.blindsight
+  group: rules
+  en: blindsight
+  uk: сліпе чуття
+  variants: []
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: rules.truesight
+  group: rules
+  en: truesight
+  uk: істинний зір
+  variants: []
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: rules.tremorsense
+  group: rules
+  en: tremorsense
+  uk: чуття вібрацій
+  variants:
+  - відчуття вібрацій
+  note: немає в dnd; за зразком «сліпе чуття» (glossary) — «чуття»
+- id: rules.lair-action
+  group: rules
+  en: lair action
+  uk: дія лігва
+  variants: []
+  note: dnd content/translations/classes/texts-04.json («дії лігва»)
+- id: rules.legendary-action
+  group: rules
+  en: legendary action
+  uk: легендарна дія
+  variants: []
+  note: dnd content/translations/classes/texts-04.json
+- id: rules.legendary-resistance
+  group: rules
+  en: legendary resistance
+  uk: легендарна стійкість
+  variants:
+  - легендарний опір
+  note: 'рішення таблиці (dnd-sheet не має): це вміння автоматично пройти рятівний кидок, а не опір урону, тож не «опір»'
+- id: rules.short-term-madness
+  group: rules
+  en: short-term madness
+  uk: короткочасне божевілля
+  variants:
+  - короткочасне безумство
+  note: dnd content/translations/species/descriptions-09.json («божевілля»); majority
+- id: rules.long-term-madness
+  group: rules
+  en: long-term madness
+  uk: довготривале божевілля
+  variants:
+  - довготривале безумство
+  note: як short-term madness
+- id: rules.indefinite-madness
+  group: rules
+  en: indefinite madness
+  uk: безстрокове божевілля
+  variants:
+  - безстрокове безумство
+  note: як short-term madness
+- id: rules.madness
+  group: rules
+  en: madness
+  uk: божевілля
+  variants:
+  - безумство
+  note: dnd content/translations/species/descriptions-09.json
+- id: rules.unoccupied-space
+  group: rules
+  en: unoccupied space
+  uk: вільний простір
+  variants:
+  - незайнятий простір
+  note: 'dnd обидва (content/translations/classes/texts-*.json: «вільному просторі» 92× проти «незайнятий простір» 60×); пакети
+    39:21'
+- id: rules.line-of-sight
+  group: rules
+  en: line of sight
+  uk: лінія видимості
+  variants:
+  - лінія огляду
+  - лінія зору
+  note: majority
+- id: rules.critical-hit
+  group: rules
+  en: critical hit
+  uk: критичний удар
+  variants:
+  - критичне влучання
+  note: dnd content/translations/classes/names.json («Покращений критичний удар», «Жорстокий критичний удар»), content/translations/classes/texts-*.json
+    (25× проти 12× «влучання»)
+- id: rules.unarmed-strike
+  group: rules
+  en: unarmed strike
+  uk: беззбройний удар
+  variants:
+  - безозброєний удар
+  - удар без зброї
+  note: dnd content/translations/classes/texts-05.json («беззбройним ударом»)
+- id: rules.immunity
+  group: rules
+  en: immunity; immune
+  uk: імунітет; має імунітет
+  variants:
+  - невразливість
+  context: «невразливий до X» → «має імунітет до X» («стає невразливим» → «отримує імунітет», «невразливі до страху» → «мають
+    імунітет до стану «переляканий»»). Invulnerable — «невразливий» (лишається).
+  note: dnd content/translations/classes/texts-*.json (імунітет 118×); «невразливість» лише як назва (закляття «Невразливість»);
+    прикметник immune — «має імунітет до X», не «невразливий до X»
+- id: rules.resistance
+  group: rules
+  en: resistance
+  uk: опір
+  variants:
+  - стійкість
+  context: «стійкість» — помилка там, де resistance означає опір урону. Legendary Resistance — «легендарна стійкість» (`rules.legendary-resistance`);
+    Undead Fortitude — «Стійкість нежиті»; resilience — «стійкість».
+  note: dnd content/translations/classes/texts-*.json («опір до» 78×); glossary combat.resistance
+- id: rules.magic-resistance
+  group: rules
+  en: Magic Resistance (trait)
+  uk: Опір магії
+  variants:
+  - магічний опір
+  - стійкість до магії
+  note: dnd content/translations/species/names.json, content/translations/spells/texts-43.json («Опір магії. … має перевагу
+    на рятівні кидки»)
+- id: rules.vulnerability
+  group: rules
+  en: vulnerability
+  uk: вразливість
+  variants: []
+  note: majority
+- id: rules.nonmagical
+  group: rules
+  en: nonmagical
+  uk: немагічний
+  variants: []
+  note: majority
+- id: rules.challenge-rating
+  group: rules
+  en: Challenge Rating
+  uk: показник небезпеки (ПН)
+  variants: []
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: rules.game-master
+  group: rules
+  en: Game Master; GM
+  uk: майстер
+  variants: []
+  note: BRIEF «Усе українською» (GM → майстер); з малої в тексті
+- id: rules.burrow-speed
+  group: rules
+  en: burrow speed
+  uk: швидкість риття
+  variants: []
+  note: majority
+- id: rules.climb-speed
+  group: rules
+  en: climb speed
+  uk: швидкість лазіння
+  variants: []
+  note: majority
+- id: rules.fly-speed
+  group: rules
+  en: fly speed
+  uk: швидкість польоту
+  variants: []
+  note: majority
+- id: rules.swim-speed
+  group: rules
+  en: swim speed
+  uk: швидкість плавання
+  variants: []
+  note: majority
+- id: rules.walking-speed
+  group: rules
+  en: walking speed
+  uk: швидкість ходьби
+  variants: []
+  note: majority
+- id: rules.hover
+  group: rules
+  en: hover
+  uk: ширяння (може ширяти)
+  variants:
+  - зависання
+  note: majority
+- id: rules.dash-action
+  group: rules
+  en: Dash action
+  uk: дія Ривок
+  variants: []
+  note: BRIEF; dnd «дію Ривок»
+- id: rules.disengage-action
+  group: rules
+  en: Disengage action
+  uk: дія Відхід
+  variants: []
+  note: BRIEF; dnd «дію Відхід»
+- id: rules.dodge-action
+  group: rules
+  en: Dodge action
+  uk: дія Ухилення
+  variants: []
+  note: BRIEF; dnd «дію Ухилення»
+- id: rules.help-action
+  group: rules
+  en: Help action
+  uk: дія Допомога
+  variants: []
+  note: dnd content/translations/subclasses/texts-11.json
+- id: rules.hide-action
+  group: rules
+  en: Hide action
+  uk: дія Сховатися
+  variants: []
+  note: majority
+- id: rules.opportunity-attack
+  group: rules
+  en: opportunity attack
+  uk: атака нагоди
+  variants: []
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: rules.charges
+  group: rules
+  en: charges (of an item)
+  uk: заряди
+  variants: []
+  note: dnd content/translations/items/text-*.json
+- id: rules.dawn
+  group: rules
+  en: dawn
+  uk: світанок («щодня на світанку»)
+  variants: []
+  note: dnd content/translations/items/text-*.json
+- id: rules.spell-scroll
+  group: rules
+  en: spell scroll
+  uk: сувій закляття
+  variants: []
+  note: dnd translation/names/items (dnd content/translations/items, frontend uk-items.ts ITEM_NAMES) («Сувій закляття»)
+- id: rules.magic-item
+  group: rules
+  en: magic item
+  uk: магічний предмет
+  variants: []
+  note: majority (dnd items)
+- id: rules.uncommon
+  group: rules
+  en: uncommon (rarity)
+  uk: незвичайний
+  variants:
+  - нечастий
+  note: dnd content/translations/items/text-*.json («незвичайний» 60×)
+- id: rules.very-rare
+  group: rules
+  en: very rare (rarity)
+  uk: дуже рідкісний
+  variants: []
+  note: dnd content/translations/items/text-*.json
+- id: rules.martial-weapon
+  group: rules
+  en: martial weapon
+  uk: військова зброя
+  variants:
+  - воєнна зброя
+  note: dnd content/translations/classes/texts-*.json («військова зброя» 21×; «воєнна» лише в labels.ts) і BRIEF
+- id: rules.simple-weapon
+  group: rules
+  en: simple weapon
+  uk: проста зброя
+  variants: []
+  note: BRIEF; dnd
+- id: rules.nonmagical-weapon-attacks-magic-weapon
+  group: rules
+  en: nonmagical weapon attacks / magic weapon
+  uk: магічна зброя
+  variants: []
+  note: dnd spells «Магічна зброя»
+- id: weapons_armor.club
+  group: weapons_armor
+  en: Club
+  uk: Палиця
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: club'
+- id: weapons_armor.dagger
+  group: weapons_armor
+  en: Dagger
+  uk: Кинджал
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: dagger'
+- id: weapons_armor.greatclub
+  group: weapons_armor
+  en: Greatclub
+  uk: Дворучна палиця
+  variants:
+  - Дубина
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: greatclub'
+- id: weapons_armor.handaxe
+  group: weapons_armor
+  en: Handaxe
+  uk: Ручна сокира
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: handaxe'
+- id: weapons_armor.javelin
+  group: weapons_armor
+  en: Javelin
+  uk: Метальний спис
+  variants:
+  - Сулиця
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: javelin'
+- id: weapons_armor.light-hammer
+  group: weapons_armor
+  en: Light hammer
+  uk: Легкий молот
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: light-hammer'
+- id: weapons_armor.mace
+  group: weapons_armor
+  en: Mace
+  uk: Булава
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: mace'
+- id: weapons_armor.quarterstaff
+  group: weapons_armor
+  en: Quarterstaff
+  uk: Бойова жердина
+  variants:
+  - Бойовий посох
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: quarterstaff'
+- id: weapons_armor.sickle
+  group: weapons_armor
+  en: Sickle
+  uk: Серп
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: sickle'
+- id: weapons_armor.spear
+  group: weapons_armor
+  en: Spear
+  uk: Спис
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: spear'
+- id: weapons_armor.light-crossbow
+  group: weapons_armor
+  en: Light crossbow
+  uk: Арбалет, легкий
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: crossbow-light'
+- id: weapons_armor.dart
+  group: weapons_armor
+  en: Dart
+  uk: Дротик
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: dart'
+- id: weapons_armor.shortbow
+  group: weapons_armor
+  en: Shortbow
+  uk: Короткий лук
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: shortbow'
+- id: weapons_armor.sling
+  group: weapons_armor
+  en: Sling
+  uk: Праща
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: sling'
+- id: weapons_armor.battleaxe
+  group: weapons_armor
+  en: Battleaxe
+  uk: Бойова сокира
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: battleaxe'
+- id: weapons_armor.flail
+  group: weapons_armor
+  en: Flail
+  uk: Ціп
+  variants:
+  - Бойовий ціп
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: flail'
+- id: weapons_armor.glaive
+  group: weapons_armor
+  en: Glaive
+  uk: Глефа
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: glaive'
+- id: weapons_armor.greataxe
+  group: weapons_armor
+  en: Greataxe
+  uk: Дворучна сокира
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: greataxe'
+- id: weapons_armor.greatsword
+  group: weapons_armor
+  en: Greatsword
+  uk: Дворучний меч
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: greatsword'
+- id: weapons_armor.halberd
+  group: weapons_armor
+  en: Halberd
+  uk: Алебарда
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: halberd'
+- id: weapons_armor.lance
+  group: weapons_armor
+  en: Lance
+  uk: Спис-ланс
+  variants:
+  - Кавалерійський спис
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: lance'
+- id: weapons_armor.longsword
+  group: weapons_armor
+  en: Longsword
+  uk: Довгий меч
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: longsword'
+- id: weapons_armor.maul
+  group: weapons_armor
+  en: Maul
+  uk: Молот
+  variants:
+  - Вершляг
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: maul'
+- id: weapons_armor.morningstar
+  group: weapons_armor
+  en: Morningstar
+  uk: Моргенштерн
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: morningstar'
+- id: weapons_armor.pike
+  group: weapons_armor
+  en: Pike
+  uk: Піка
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: pike'
+- id: weapons_armor.rapier
+  group: weapons_armor
+  en: Rapier
+  uk: Рапіра
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: rapier'
+- id: weapons_armor.scimitar
+  group: weapons_armor
+  en: Scimitar
+  uk: Шабля
+  variants:
+  - Скимитар
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: scimitar'
+- id: weapons_armor.shortsword
+  group: weapons_armor
+  en: Shortsword
+  uk: Короткий меч
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: shortsword'
+- id: weapons_armor.trident
+  group: weapons_armor
+  en: Trident
+  uk: Тризуб
+  variants:
+  - Тризубець
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: trident'
+- id: weapons_armor.war-pick
+  group: weapons_armor
+  en: War pick
+  uk: Бойове кайло
+  variants:
+  - Клевець
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: war-pick'
+- id: weapons_armor.warhammer
+  group: weapons_armor
+  en: Warhammer
+  uk: Бойовий молот
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: warhammer'
+- id: weapons_armor.whip
+  group: weapons_armor
+  en: Whip
+  uk: Батіг
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: whip'
+- id: weapons_armor.blowgun
+  group: weapons_armor
+  en: Blowgun
+  uk: Духова трубка
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: blowgun'
+- id: weapons_armor.hand-crossbow
+  group: weapons_armor
+  en: Hand crossbow
+  uk: Арбалет, ручний
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: crossbow-hand'
+- id: weapons_armor.heavy-crossbow
+  group: weapons_armor
+  en: Heavy crossbow
+  uk: Арбалет, важкий
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: crossbow-heavy'
+- id: weapons_armor.longbow
+  group: weapons_armor
+  en: Longbow
+  uk: Довгий лук
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: longbow'
+- id: weapons_armor.net
+  group: weapons_armor
+  en: Net
+  uk: Сітка
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: net'
+- id: weapons_armor.padded-armor
+  group: weapons_armor
+  en: Padded armor
+  uk: Стьобана броня
+  variants:
+  - Гамбезон
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: padded'
+- id: weapons_armor.leather-armor
+  group: weapons_armor
+  en: Leather armor
+  uk: Шкіряна броня
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: leather'
+- id: weapons_armor.studded-leather-armor
+  group: weapons_armor
+  en: Studded leather armor
+  uk: Шкіряна броня з заклепками
+  variants:
+  - Шипована шкіра
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: studded-leather'
+- id: weapons_armor.hide-armor
+  group: weapons_armor
+  en: Hide armor
+  uk: Шкура
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: hide'
+- id: weapons_armor.chain-shirt
+  group: weapons_armor
+  en: Chain shirt
+  uk: Кольчужна сорочка
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: chain-shirt'
+- id: weapons_armor.scale-mail
+  group: weapons_armor
+  en: Scale mail
+  uk: Луската броня
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: scale-mail'
+- id: weapons_armor.breastplate
+  group: weapons_armor
+  en: Breastplate
+  uk: Кіраса
+  variants:
+  - Нагрудник
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: breastplate'
+- id: weapons_armor.half-plate
+  group: weapons_armor
+  en: Half plate
+  uk: Напівпанцир
+  variants:
+  - Напівлати
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: half-plate'
+- id: weapons_armor.ring-mail
+  group: weapons_armor
+  en: Ring mail
+  uk: Кільчаста броня
+  variants:
+  - Байдана
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: ring-mail'
+- id: weapons_armor.chain-mail
+  group: weapons_armor
+  en: Chain mail
+  uk: Кольчуга
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: chain-mail'
+- id: weapons_armor.splint-armor
+  group: weapons_armor
+  en: Splint armor
+  uk: Пластинчаста броня
+  variants:
+  - Бригантина
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: splint'
+- id: weapons_armor.plate-armor
+  group: weapons_armor
+  en: Plate armor
+  uk: Латна броня
+  variants:
+  - Лати
+  - Латні обладунки
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: plate'
+- id: weapons_armor.shield
+  group: weapons_armor
+  en: Shield
+  uk: Щит
+  variants: []
+  note: 'dnd translation/names/items (basic-rules-2014/item/{slug}); = uk-items.ts ITEM_NAMES: shield'
+- id: srd_items.bag-of-holding
+  group: srd_items
+  en: bag of holding
+  uk: Сумка зберігання
+  variants:
+  - сумка схову
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.portable-hole
+  group: srd_items
+  en: portable hole
+  uk: Портативна діра
+  variants:
+  - переносна діра
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.potion-of-healing
+  group: srd_items
+  en: potion of healing
+  uk: Зілля лікування
+  variants:
+  - зілля зцілення
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.mace-of-disruption
+  group: srd_items
+  en: mace of disruption
+  uk: Булава руйнування
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.ring-of-free-action
+  group: srd_items
+  en: ring of free action
+  uk: Перстень вільних дій
+  variants:
+  - перстень вільної дії
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.ring-of-resistance
+  group: srd_items
+  en: ring of resistance
+  uk: Перстень опору
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.ring-of-djinni-summoning
+  group: srd_items
+  en: ring of djinni summoning
+  uk: Перстень виклику джина
+  variants:
+  - перстень прикликання джина
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.ring-of-elemental-command
+  group: srd_items
+  en: ring of elemental command
+  uk: Перстень повеління стихіями
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.boots-of-the-winterlands
+  group: srd_items
+  en: boots of the winterlands
+  uk: Чоботи зимових країв
+  variants:
+  - чоботи зимових земель
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.chime-of-opening
+  group: srd_items
+  en: chime of opening
+  uk: Дзвіночок відмикання
+  variants:
+  - дзвіночок відчинення
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.sovereign-glue
+  group: srd_items
+  en: sovereign glue
+  uk: Суверенний клей
+  variants:
+  - верховний клей
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.spell-scroll
+  group: srd_items
+  en: spell scroll
+  uk: Сувій закляття
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.ioun-stone
+  group: srd_items
+  en: ioun stone
+  uk: Камінь Іоун
+  variants:
+  - камінь іуна
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.healer-s-kit
+  group: srd_items
+  en: healer's kit
+  uk: Набір цілителя
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.thieves-tools
+  group: srd_items
+  en: thieves' tools
+  uk: Злодійські інструменти
+  variants:
+  - інструменти злодія
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.smith-s-tools
+  group: srd_items
+  en: smith's tools
+  uk: Інструменти коваля
+  variants:
+  - ковальські інструменти
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.navigator-s-tools
+  group: srd_items
+  en: navigator's tools
+  uk: Інструменти навігатора
+  variants:
+  - навігаторські інструменти
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.herbalism-kit
+  group: srd_items
+  en: herbalism kit
+  uk: Набір травника
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.poisoner-s-kit
+  group: srd_items
+  en: poisoner's kit
+  uk: Набір отруйника
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.grappling-hook
+  group: srd_items
+  en: grappling hook
+  uk: Гак-кішка
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.holy-water
+  group: srd_items
+  en: holy water
+  uk: Свята вода
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.alchemist-s-fire
+  group: srd_items
+  en: alchemist's fire
+  uk: Алхімічний вогонь
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.antitoxin
+  group: srd_items
+  en: antitoxin
+  uk: Антитоксин
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.crystal-ball
+  group: srd_items
+  en: crystal ball
+  uk: Кришталева куля
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.figurine-of-wondrous-power
+  group: srd_items
+  en: figurine of wondrous power
+  uk: фігурка дивовижної сили
+  variants:
+  - статуетка дивовижної сили
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.wand-of-magic-missiles
+  group: srd_items
+  en: wand of magic missiles
+  uk: Паличка магічних снарядів
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: srd_items.sailing-ship
+  group: srd_items
+  en: sailing ship
+  uk: Вітрильний корабель
+  variants: []
+  note: dnd frontend/src/features/character/uk-items.ts ITEM_NAMES (= content/translations/items)
+- id: books.tome-of-beasts
+  group: books
+  en: Tome of Beasts
+  uk: «Том звірів»
+  variants:
+  - «Книга звірів»
+  note: majority (немає в dnd); у лапках, як назва книжки
+- id: books.tome-of-beasts-2
+  group: books
+  en: Tome of Beasts 2
+  uk: «Том звірів 2»
+  variants:
+  - «Книга звірів 2»
+  note: majority
+- id: books.tome-of-beasts-3
+  group: books
+  en: Tome of Beasts 3
+  uk: «Том звірів 3»
+  variants: []
+  note: за зразком «Том звірів»
+- id: books.creature-codex
+  group: books
+  en: Creature Codex
+  uk: «Кодекс істот»
+  variants: []
+  note: majority
+- id: books.deep-magic-for-5th-edition
+  group: books
+  en: Deep Magic for 5th Edition
+  uk: «Глибока магія для 5-ї редакції»
+  variants: []
+  note: majority; у непрямих відмінках змінюється лише «Глибока магія» («у „Глибокій магії для 5-ї редакції“»)
+- id: books.deep-magic-mythos-magic
+  group: books
+  en: 'Deep Magic: Mythos Magic (chapter)'
+  uk: розділ «Магія міфу»
+  variants: []
+  note: majority
+- id: books.midgard-worldbook
+  group: books
+  en: Midgard Worldbook
+  uk: «Світова книга Мідґарду»
+  variants: []
+  note: batch (1×); Мідґард — з «Ґ» (BRIEF)
+- id: books.midgard-heroes-handbook
+  group: books
+  en: Midgard Heroes Handbook
+  uk: «Довідник героїв Мідґарду»
+  variants: []
+  note: batch (1×)
+- id: books.tome-of-heroes
+  group: books
+  en: Tome of Heroes
+  uk: «Том героїв»
+  variants: []
+  note: за зразком «Том звірів»
+- id: books.midgard
+  group: books
+  en: Midgard
+  uk: Мідґард
+  variants:
+  - Мідгард
+  note: BRIEF («Мідґард»)
+- id: books.basic-rules
+  group: books
+  en: Basic Rules
+  uk: «Базові правила»
+  variants: []
+  note: majority
+- id: books.system-reference-document-5-1
+  group: books
+  en: System Reference Document 5.1 (SRD)
+  uk: Системний довідник правил 5.1
+  variants: []
+  note: majority
+- id: monsters.shabti
+  group: monsters
+  en: shabti
+  uk: шабті
+  variants: []
+  note: majority (усі пакети)
+- id: monsters.zombie
+  group: monsters
+  en: zombie
+  uk: зомбі
+  variants: []
+  note: dnd content/translations/classes/texts-13.json
+- id: monsters.skeleton
+  group: monsters
+  en: skeleton
+  uk: скелет
+  variants:
+  - кістяк
+  note: dnd content/translations/classes/texts-13.json
+- id: monsters.ghost
+  group: monsters
+  en: ghost
+  uk: привид
+  variants: []
+  context: Ghost — «привид»; specter — «примара» (`monsters.specter`).
+  note: dnd content/translations/items/names (привида)
+- id: monsters.specter
+  group: monsters
+  en: specter
+  uk: примара
+  variants:
+  - привид
+  - спектр
+  context: «привид» — помилка лише там, де англійською specter. Ghost — «привид» (`monsters.ghost`), так само ілюзорний привид
+    (phantasm, apparition); «спектральний» (spectral) і «спектр» кольорів лишаються.
+  note: SRD-істота Specter окрема від Ghost («привид», dnd), тож не «привид» (пакети 6:1)
+- id: monsters.wight
+  group: monsters
+  en: wight
+  uk: умертвіє
+  variants:
+  - вайт
+  note: dnd content/translations/spells/texts-10.json («умертвій»)
+- id: monsters.ghoul
+  group: monsters
+  en: ghoul
+  uk: гуль
+  variants:
+  - упир
+  - ґуль
+  note: dnd content/translations/spells/texts-10.json («гулів»)
+- id: monsters.ghast
+  group: monsters
+  en: ghast
+  uk: ґаст
+  variants:
+  - гаст
+  note: dnd content/translations/spells/texts-10.json («ґастів»)
+- id: monsters.vampire
+  group: monsters
+  en: vampire
+  uk: вампір
+  variants: []
+  note: dnd content/translations/subclasses/intro-01.json
+- id: monsters.vampire-spawn
+  group: monsters
+  en: vampire spawn
+  uk: породження вампіра
+  variants: []
+  note: majority
+- id: monsters.lich
+  group: monsters
+  en: lich
+  uk: ліч
+  variants: []
+  note: dnd content/translations/spells/texts-45.json
+- id: monsters.golem
+  group: monsters
+  en: golem
+  uk: голем
+  variants:
+  - ґолем
+  note: dnd translation/names/items (dnd content/translations/items, frontend uk-items.ts ITEM_NAMES) («голема»); пакети 33:3
+- id: monsters.stirge
+  group: monsters
+  en: stirge
+  uk: стрідж
+  variants:
+  - стірдж
+  - стридж
+  note: majority (немає в dnd)
+- id: monsters.worg
+  group: monsters
+  en: worg
+  uk: варґ
+  variants:
+  - варг
+  note: majority «варг/варґ» (немає в dnd); тверде g — «ґ» (BRIEF, правило 1)
+- id: monsters.doppelganger
+  group: monsters
+  en: doppelganger
+  uk: доппельґанґер
+  variants:
+  - доппельґенґер
+  note: majority
+- id: monsters.dretch
+  group: monsters
+  en: dretch
+  uk: дретч
+  variants: []
+  note: dnd content/translations/spells/texts-43.json
+- id: monsters.lemure
+  group: monsters
+  en: lemure
+  uk: лемур
+  variants: []
+  note: majority
+- id: monsters.imp
+  group: monsters
+  en: imp
+  uk: імп
+  variants:
+  - чортеня
+  note: majority
+- id: monsters.quasit
+  group: monsters
+  en: quasit
+  uk: квазіт
+  variants:
+  - квазит
+  note: dnd content/translations/classes/texts-10.json («квазіт», «квазіти»; раз «квазит» — optional-features/texts-03.json);
+    пакети «квазіт»
+- id: monsters.mephit
+  group: monsters
+  en: mephit
+  uk: мефіт
+  variants: []
+  note: majority
+- id: monsters.hag
+  group: monsters
+  en: hag
+  uk: карга
+  variants:
+  - відьма
+  note: dnd content/translations/spells/texts-44.json («карг»)
+- id: monsters.kobold
+  group: monsters
+  en: kobold
+  uk: кобольд
+  variants: []
+  note: dnd content/translations/species/names.json
+- id: monsters.goblin
+  group: monsters
+  en: goblin
+  uk: гоблін
+  variants:
+  - ґоблін
+  note: dnd content/translations/species/descriptions-03.json («гобліни»), frontend/src/labels.ts «гоблінська»; terms.json
+    має «Ґоблін» як вид — у текстах dnd «гоблін»
+- id: monsters.troll
+  group: monsters
+  en: troll
+  uk: троль
+  variants:
+  - тролль
+  note: dnd content/translations/items/text-05.json («Троль»)
+- id: monsters.ogre
+  group: monsters
+  en: ogre
+  uk: огр
+  variants: []
+  note: dnd content/translations/items/text-08.json
+- id: monsters.dire-wolf
+  group: monsters
+  en: dire wolf
+  uk: лютий вовк
+  variants: []
+  note: majority
+- id: monsters.winter-wolf
+  group: monsters
+  en: winter wolf
+  uk: зимовий вовк
+  variants: []
+  note: majority
+- id: monsters.hell-hound
+  group: monsters
+  en: hell hound
+  uk: пекельний пес
+  variants: []
+  note: majority
+- id: monsters.death-dog
+  group: monsters
+  en: death dog
+  uk: пес смерті
+  variants:
+  - собака смерті
+  note: majority 1:3 → за зразком «пекельний пес»
+- id: monsters.phase-spider
+  group: monsters
+  en: phase spider
+  uk: фазовий павук
+  variants: []
+  note: majority
+- id: monsters.mastiff
+  group: monsters
+  en: mastiff
+  uk: мастиф
+  variants: []
+  note: dnd translation/names/items (dnd content/translations/items, frontend uk-items.ts ITEM_NAMES)
+- id: monsters.rust-monster
+  group: monsters
+  en: rust monster
+  uk: іржавий монстр
+  variants: []
+  note: majority
+- id: monsters.animated-armor
+  group: monsters
+  en: animated armor
+  uk: оживлений обладунок
+  variants:
+  - оживлена броня
+  note: majority 15:3
+- id: monsters.wyrmling
+  group: monsters
+  en: wyrmling
+  uk: дракончик
+  variants: []
+  note: dnd content/translations/subclasses/texts-10.json
+- id: monsters.nightmare
+  group: monsters
+  en: nightmare (creature)
+  uk: кошмар
+  variants: []
+  note: majority
+- id: monsters.hydra
+  group: monsters
+  en: hydra
+  uk: гідра
+  variants: []
+  note: majority
+- id: monsters.djinni
+  group: monsters
+  en: djinni
+  uk: джин
+  variants: []
+  note: dnd content/translations/items/text-16.json
+- id: monsters.minotaur
+  group: monsters
+  en: minotaur
+  uk: мінотавр
+  variants: []
+  note: dnd content/translations/species/names.json
+- id: monsters.centaur
+  group: monsters
+  en: centaur
+  uk: кентавр
+  variants: []
+  note: dnd content/translations/species/names.json
+- id: monsters.griffon
+  group: monsters
+  en: griffon
+  uk: грифон
+  variants: []
+  note: dnd content/translations/spells/texts-17.json
+- id: monsters.pegasus
+  group: monsters
+  en: pegasus
+  uk: пегас
+  variants: []
+  note: dnd content/translations/spells/texts-17.json
+- id: monsters.cockatrice
+  group: monsters
+  en: cockatrice
+  uk: кокатрикс
+  variants: []
+  note: majority
+- id: monsters.shadow-fey
+  group: monsters
+  en: shadow fey
+  uk: тіньові феї
+  variants: []
+  note: majority (одн. «тіньова фея»)
+- id: monsters.clockwork
+  group: monsters
+  en: clockwork (adj.)
+  uk: механічний
+  variants:
+  - заводний
+  note: dnd content/translations/subclasses (Clockwork Soul — «Механічна душа»); пакети 21:18
+spells:
+- en: Abhorrent Apparition
+  uk: Огидне видіння
+  source_key: deepm_abhorrent-apparition
+- en: Accelerando
+  uk: Акселерандо
+  source_key: a5e-ag_accelerando
+- en: Accelerate
+  uk: Пришвидшення
+  source_key: deepm_accelerate
+  note: не плутати з deepm_quicken («Пожвавлення»)
+- en: Acid Gate
+  uk: Кислотний портал
+  source_key: deepm_acid-gate
+- en: Acid Rain
+  uk: Кислотний дощ
+  source_key: deepm_acid-rain
+- en: Adaptation
+  uk: Пристосування
+  source_key: spells-that-dont-suck_adaptation
+- en: Adjust Position
+  uk: Зміна позиції
+  source_key: deepm_adjust-position
+- en: Afflict Line
+  uk: Прокляття роду
+  source_key: deepm_afflict-line
+- en: Agonizing Mark
+  uk: Болісна мітка
+  source_key: deepm_agonizing-mark
+- en: Air Wave
+  uk: Повітряна хвиля
+  source_key: a5e-ag_air-wave
+- en: Alchemical Form
+  uk: Алхімічна форма
+  source_key: deepm_alchemical-form
+- en: Ale-dritch Blast
+  uk: Пивний розряд
+  source_key: deepm_ale-dritch-blast
+- en: Ally Aegis
+  uk: Егіда союзника
+  source_key: deepm_ally-aegis
+- en: Alone
+  uk: Самотність
+  source_key: deepm_alone
+- en: Alter Arrow’s Fortune
+  uk: Зміна долі стріли
+  source_key: deepm_alter-arrows-fortune
+- en: Alter Weather
+  uk: Зміна погоди
+  source_key: spells-that-dont-suck_alter-weather
+- en: Altered Strike
+  uk: Змінений удар
+  source_key: a5e-ag_altered-strike
+- en: Althea’s Travel Tent
+  uk: Мандрівний намет Алтеї
+  source_key: deepm_altheas-travel-tent
+- en: Ambush Chute
+  uk: Засадний жолоб
+  source_key: toh_ambush-chute
+- en: Amplify Gravity
+  uk: Посилення гравітації
+  source_key: deepm_amplify-gravity
+- en: Analyze Device
+  uk: Аналіз пристрою
+  source_key: deepm_analyze-device
+- en: Ancestor’s Strength
+  uk: Сила предка
+  source_key: deepm_ancestors-strength
+- en: Anchoring Rope
+  uk: Якірна линва
+  source_key: deepm_anchoring-rope
+- en: Anchoring Rope (Reaction)
+  uk: Якірна линва для реакції
+  source_key: deepm_anchoring-rope-reaction
+- en: Ancient Shade
+  uk: Давня тінь
+  source_key: deepm_ancient-shade
+- en: Angel Paradox
+  uk: Парадокс ангела
+  source_key: a5e-ag_angel-paradox
+- en: Angelic Guardian
+  uk: Ангельський охоронець
+  source_key: deepm_angelic-guardian
+- en: Animal Ally
+  uk: Тваринний союзник
+  source_key: spells-that-dont-suck_animal-ally
+- en: Animal Transformation
+  uk: Тваринне перетворення
+  source_key: spells-that-dont-suck_animal-transformation
+- en: Animate Ghoul
+  uk: Оживлення гуля
+  source_key: deepm_animate-ghoul
+- en: Animate Greater Undead
+  uk: Оживлення вищої нежиті
+  source_key: deepm_animate-greater-undead
+- en: Animated Scroll
+  uk: Оживлений сувій
+  source_key: deepm_animated-scroll
+- en: Anticipate Arcana
+  uk: Передбачення чар
+  source_key: deepm_anticipate-arcana
+- en: Anticipate Attack
+  uk: Передбачення атаки
+  source_key: deepm_anticipate-attack
+- en: Anticipate Weakness
+  uk: Передбачення слабкості
+  source_key: deepm_anticipate-weakness
+- en: Arcane Muscles
+  uk: Чарівні м’язи
+  source_key: a5e-ag_arcane-muscles
+- en: Arcane Riposte
+  uk: Чарівний рипост
+  source_key: a5e-ag_arcane-riposte
+- en: Arcane Shelter
+  uk: Чарівний прихисток
+  source_key: spells-that-dont-suck_arcane-shelter
+- en: Arcane Sight
+  uk: Чародійський зір
+  source_key: deepm_arcane-sight
+- en: Arcane Wall
+  uk: Чарівна стіна
+  source_key: spells-that-dont-suck_arcane-wall
+- en: Arcanist's Sword
+  uk: Меч арканіста
+  source_key: spells-that-dont-suck_arcanists-sword
+- en: Arctic Breath
+  uk: Арктичний подих
+  source_key: spells-that-dont-suck_arctic-breath
+- en: Armored Formation
+  uk: Броньований стрій
+  source_key: toh_armored-formation
+- en: As You Were
+  uk: Як було
+  source_key: deepm_as-you-were
+- en: Ashen Memories
+  uk: Попелясті спогади
+  source_key: deepm_ashen-memories
+- en: Aspect of the Dragon
+  uk: Подоба дракона
+  source_key: deepm_aspect-of-the-dragon
+- en: Aspect of the Moon
+  uk: Лик місяця
+  source_key: a5e-ag_aspect-of-the-moon
+- en: Aspect of the Serpent
+  uk: Подоба змії
+  source_key: deepm_aspect-of-the-serpent
+- en: Assemble
+  uk: Складання
+  source_key: spells-that-dont-suck_assemble
+- en: Aura of Concealment
+  uk: Аура приховування
+  source_key: spells-that-dont-suck_aura-of-concealment
+- en: Aura of Protection or Destruction
+  uk: Аура захисту або руйнування
+  source_key: deepm_aura-of-protection-or-destruction
+- en: Aura of Truth
+  uk: Аура істини
+  source_key: spells-that-dont-suck_aura-of-truth
+- en: Auspicious Warning
+  uk: Щасливе застереження
+  source_key: deepm_auspicious-warning
+- en: Avoid Grievous Injury
+  uk: Уникнення тяжкого поранення
+  source_key: deepm_avoid-grievous-injury
+- en: Avronin’s Astral Assembly
+  uk: Астральне зібрання Авроніна
+  source_key: deepm_avronins-astral-assembly
+- en: Awaken Object
+  uk: Пробудження предмета
+  source_key: deepm_awaken-object
+- en: Babble
+  uk: Белькотіння
+  source_key: toh_babble
+- en: Bad Timing
+  uk: Невчасність
+  source_key: deepm_bad-timing
+- en: Batsense
+  uk: Чуття кажана
+  source_key: deepm_batsense
+- en: Battle Mind
+  uk: Бойовий розум
+  source_key: toh_battle-mind
+- en: Battlecry Ballad
+  uk: Балада бойового клича
+  source_key: a5e-ag_battlecry-ballad
+- en: Beast Perception
+  uk: Звірине сприйняття
+  source_key: spells-that-dont-suck_beast-perception
+- en: Beast Within
+  uk: Звір усередині
+  source_key: toh_beast-within
+- en: Become Nightwing
+  uk: Стати нічнокрилом
+  source_key: deepm_become-nightwing
+  variants:
+  - перетворення на нічнокрила
+- en: Befriend
+  uk: Заприязнення
+  source_key: spells-that-dont-suck_befriend
+- en: Befriend Beast
+  uk: Заприязнення зі звіром
+  source_key: spells-that-dont-suck_befriend-beast
+- en: Beguiling Bet
+  uk: Спокусливе парі
+  source_key: deepm_beguiling-bet
+- en: Benediction
+  uk: Бенедикція
+  source_key: deepm_benediction
+  note: 'однойменне закляття з іншої книжки: spells-that-dont-suck_benediction — своя назва'
+- en: Benediction
+  uk: Благословення
+  source_key: spells-that-dont-suck_benediction
+  note: 'однойменне закляття з іншої книжки: deepm_benediction — своя назва'
+- en: Bestial Fury
+  uk: Звіряча лють
+  source_key: deepm_bestial-fury
+- en: Betraying Bauble
+  uk: Зрадлива цяцька
+  source_key: toh_betraying-bauble
+- en: Bewilder
+  uk: Спантеличення
+  source_key: spells-that-dont-suck_bewilder
+- en: Binding Oath
+  uk: Зв’язувальна клятва
+  source_key: deepm_binding-oath
+- en: Biting Arrow
+  uk: Пекуча стріла
+  source_key: deepm_biting-arrow
+- en: Bitter Chains
+  uk: Гіркі ланцюги
+  source_key: deepm_bitter-chains
+- en: Black Goat’s Blessing
+  uk: Благословення Чорного Козла
+  source_key: deepm_black-goats-blessing
+  variants:
+  - благословення чорного цапа
+- en: Black Hand
+  uk: Чорна рука
+  source_key: deepm_black-hand
+- en: Black Ice
+  uk: Чорна ожеледь
+  source_key: spells-that-dont-suck_black-ice
+- en: Black Ribbons
+  uk: Чорні стрічки
+  source_key: deepm_black-ribbons
+- en: Black Sunshine
+  uk: Чорне сонячне світло
+  source_key: deepm_black-sunshine
+- en: Black Swan Storm
+  uk: Буря чорного лебедя
+  source_key: deepm_black-swan-storm
+- en: Black Well
+  uk: Чорна криниця
+  source_key: deepm_black-well
+- en: Blade Burst
+  uk: Вибух клинків
+  source_key: spells-that-dont-suck_blade-burst
+- en: Blade of my Brother
+  uk: Клинок мого брата
+  source_key: deepm_blade-of-my-brother
+- en: Blade of Wrath
+  uk: Клинок гніву
+  source_key: deepm_blade-of-wrath
+- en: Blazing Blade
+  uk: Пломенистий клинок
+  source_key: spells-that-dont-suck_blazing-blade
+- en: Blazing Chariot
+  uk: Полум’яна колісниця
+  source_key: deepm_blazing-chariot
+- en: Bleating Call
+  uk: Мекання
+  source_key: deepm_bleating-call
+- en: Bleed
+  uk: Кровотеча
+  source_key: deepm_bleed
+- en: Bless the Dead
+  uk: Благословення мертвих
+  source_key: deepm_bless-the-dead
+- en: Blessed Halo
+  uk: Благословенний німб
+  source_key: deepm_blessed-halo
+- en: Blizzard
+  uk: Хуртовина
+  source_key: deepm_blizzard
+- en: Blood and Steel
+  uk: Кров і сталь
+  source_key: deepm_blood-and-steel
+- en: Blood Armor
+  uk: Кривава броня
+  source_key: deepm_blood-armor
+- en: Blood Lure
+  uk: Принада крові
+  source_key: deepm_blood-lure
+- en: Blood Offering
+  uk: Кривава жертва
+  source_key: deepm_blood-offering
+- en: Blood Puppet
+  uk: Кривава маріонетка
+  source_key: deepm_blood-puppet
+- en: Blood Scarab
+  uk: Кривавий скарабей
+  source_key: deepm_blood-scarab
+- en: Blood Spoor
+  uk: Кривавий слід
+  source_key: deepm_blood-spoor
+- en: Blood Tide
+  uk: Кривавий приплив
+  source_key: deepm_blood-tide
+- en: Blood to Acid
+  uk: Кров на кислоту
+  source_key: deepm_blood-to-acid
+- en: Blood-Writ Bargain
+  uk: Угода, писана кров’ю
+  source_key: a5e-ag_blood-writ-bargain
+- en: Bloodhound
+  uk: Кровний нюх
+  source_key: deepm_bloodhound
+- en: Bloodlust
+  uk: Жага крові
+  source_key: toh_bloodlust
+- en: Bloodshot
+  uk: Кривавий постріл
+  source_key: deepm_bloodshot
+- en: Bloody Hands
+  uk: Закривавлені руки
+  source_key: deepm_bloody-hands
+- en: Bloody Smite
+  uk: Кривава кара
+  source_key: deepm_bloody-smite
+- en: Bloom
+  uk: Розквіт
+  source_key: deepm_bloom
+  variants:
+  - цвітіння
+- en: Blunted Edge
+  uk: Затуплене лезо
+  source_key: toh_blunted-edge
+- en: Boiling Blood
+  uk: Кипляча кров
+  source_key: deepm_boiling-blood
+- en: Boiling Oil
+  uk: Кипляча олія
+  source_key: deepm_boiling-oil
+- en: Bolster Fortifications
+  uk: Зміцнення укріплень
+  source_key: toh_bolster-fortifications
+- en: Bolster Undead
+  uk: Зміцнення нежиті
+  source_key: deepm_bolster-undead
+- en: Booster Shot
+  uk: Підсилений постріл
+  source_key: deepm_booster-shot
+- en: Boreas’s Breath
+  uk: Подих Борея
+  source_key: deepm_boreass-breath
+- en: Bottled Arcana
+  uk: Магія в пляшці
+  source_key: deepm_bottled-arcana
+- en: Bottomless Stomach
+  uk: Бездонний шлунок
+  source_key: deepm_bottomless-stomach
+- en: Bound Haze
+  uk: Прив’язана імла
+  source_key: toh_bound-haze
+- en: Breathtaking Wind
+  uk: Вітер, що перехоплює подих
+  source_key: deepm_breathtaking-wind
+- en: Breeze Compass
+  uk: Компас-вітерець
+  source_key: deepm_breeze-compass
+- en: Brilliance
+  uk: Осяяння
+  source_key: spells-that-dont-suck_brilliance
+- en: Brimstone Infusion
+  uk: Сірчане настоювання
+  source_key: deepm_brimstone-infusion
+- en: Brittling
+  uk: Крихкість
+  source_key: deepm_brittling
+- en: Broken Charge
+  uk: Зірваний натиск
+  source_key: deepm_broken-charge
+- en: Burst of Flame
+  uk: Спалах полум’я
+  source_key: spells-that-dont-suck_burst-of-flame
+- en: Burst Stone
+  uk: Розрив каменю
+  source_key: toh_burst-stone
+- en: Butterfly Effect
+  uk: Ефект метелика
+  source_key: toh_butterfly-effect
+- en: By the Light of the Moon
+  uk: У світлі місяця
+  source_key: deepm_by-the-light-of-the-moon
+- en: By the Light of the Watchful Moon
+  uk: У світлі пильного місяця
+  source_key: deepm_by-the-light-of-the-watchful-moon
+- en: Calculate
+  uk: Обчислення
+  source_key: a5e-ag_calculate
+- en: Calculated Retribution
+  uk: Розрахована відплата
+  source_key: a5e-ag_calculated-retribution
+- en: Call for Aid
+  uk: Поклик допомоги
+  source_key: spells-that-dont-suck_call-for-aid
+- en: Call Shadow Mastiff
+  uk: Виклик тіньового мастифа
+  source_key: deepm_call-shadow-mastiff
+- en: Calm Beasts
+  uk: Заспокоєння звірів
+  source_key: toh_calm-beasts
+- en: Calm of the Storm
+  uk: Спокій бурі
+  source_key: deepm_calm-of-the-storm
+- en: Candle’s Insight
+  uk: Прозріння свічки
+  source_key: deepm_candles-insight
+- en: Captivate
+  uk: Полонення уваги
+  source_key: spells-that-dont-suck_captivate
+- en: Carmello-Volta’s Irksome Preserves
+  uk: Дошкульне варення Кармелло-Вольти
+  source_key: deepm_carmello-voltas-irksome-preserves
+- en: Catch the Breath
+  uk: Перевести подих
+  source_key: deepm_catch-the-breath
+- en: Caustic Blood
+  uk: Їдка кров
+  source_key: deepm_caustic-blood
+- en: Caustic Quarrel
+  uk: Їдкий болт
+  source_key: spells-that-dont-suck_caustic-quarrel
+- en: Caustic Torrent
+  uk: Їдкий потік
+  source_key: deepm_caustic-torrent
+- en: Caustic Touch
+  uk: Їдкий дотик
+  source_key: deepm_caustic-touch
+- en: Celebration
+  uk: Святкування
+  source_key: deepm_celebration
+- en: Chains of the Goddess
+  uk: Ланцюги богині
+  source_key: deepm_chains-of-the-goddess
+- en: Chains of Torment
+  uk: Ланцюги мук
+  source_key: deepm_chains-of-torment
+- en: Champion’s Weapon
+  uk: Зброя чемпіона
+  source_key: deepm_champions-weapon
+- en: Chaotic Form
+  uk: Хаотична форма
+  source_key: deepm_chaotic-form
+- en: Chaotic Vitality
+  uk: Хаотична життєвість
+  source_key: deepm_chaotic-vitality
+- en: Chaotic World
+  uk: Хаотичний світ
+  source_key: deepm_chaotic-world
+- en: Chilling Words
+  uk: Холодні слова
+  source_key: deepm_chilling-words
+- en: Chronal Lance
+  uk: Спис часу
+  source_key: deepm_chronal-lance
+- en: Circle of Protection
+  uk: Коло захисту
+  source_key: spells-that-dont-suck_circle-of-protection
+- en: Circle of Wind
+  uk: Коло вітру
+  source_key: deepm_circle-of-wind
+- en: Circular Breathing
+  uk: Циркулярне дихання
+  source_key: a5e-ag_circular-breathing
+- en: Clash of Glaciers
+  uk: Зіткнення льодовиків
+  source_key: deepm_clash-of-glaciers
+- en: Claws of Darkness
+  uk: Пазурі темряви
+  source_key: deepm_claws-of-darkness
+- en: Claws of the Earth Dragon
+  uk: Пазурі земляного дракона
+  source_key: deepm_claws-of-the-earth-dragon
+- en: Clear the Board
+  uk: Очищення дошки
+  source_key: toh_clear-the-board
+- en: Clearing the Field
+  uk: Розчищення поля
+  source_key: deepm_clearing-the-field
+- en: Cloak of Shadow
+  uk: Плащ тіні
+  source_key: deepm_cloak-of-shadow
+- en: Clockwork Bolt
+  uk: Механічний болт
+  source_key: deepm_clockwork-bolt
+  variants:
+  - заводний болт
+- en: Closing In
+  uk: Стискання
+  source_key: deepm_closing-in
+- en: Cobra Fangs
+  uk: Ікла кобри
+  source_key: deepm_cobra-fangs
+- en: Cobra's Spit
+  uk: Плювок кобри
+  source_key: a5e-ag_cobras-spit
+- en: Cold Snap
+  uk: Холодний спалах
+  source_key: spells-that-dont-suck_cold-snap
+- en: Command Beast
+  uk: Наказ звіру
+  source_key: spells-that-dont-suck_command-beast
+- en: Command Objects
+  uk: Наказ предметам
+  source_key: spells-that-dont-suck_command-objects
+- en: Compelled Movement
+  uk: Примусовий рух
+  source_key: deepm_compelled-movement
+- en: Compelling Fate
+  uk: Невідворотна доля
+  source_key: deepm_compelling-fate
+  variants:
+  - примусова доля
+- en: Comprehend Wild Shape
+  uk: Розуміння дикої форми
+  source_key: deepm_comprehend-wild-shape
+  variants:
+  - розуміння дикого образу
+- en: Cone of Flame
+  uk: Конус полум’я
+  source_key: spells-that-dont-suck_cone-of-flame
+- en: Confinement
+  uk: Ув’язнення
+  source_key: spells-that-dont-suck_confinement
+- en: Confound Senses
+  uk: Спантеличення чуттів
+  source_key: deepm_confound-senses
+  variants:
+  - збентеження чуттів
+- en: Conjure Beast Pack
+  uk: Виклик зграї звірів
+  source_key: spells-that-dont-suck_conjure-beast-pack
+- en: Conjure Construct
+  uk: Виклик конструкта
+  source_key: toh_conjure-construct
+- en: Conjure Fey Hound
+  uk: Виклик гончака фей
+  source_key: deepm_conjure-fey-hound
+- en: Conjure Forest Defender
+  uk: Виклик захисника лісу
+  source_key: deepm_conjure-forest-defender
+- en: Conjure Greater Spectral Dead
+  uk: Виклик вищих примарних мерців
+  source_key: deepm_conjure-greater-spectral-dead
+- en: Conjure Herald
+  uk: Виклик вісника
+  source_key: spells-that-dont-suck_conjure-herald
+- en: Conjure Minor Fiends
+  uk: Виклик дрібних дияволів
+  source_key: spells-that-dont-suck_conjure-minor-fiends
+  variants:
+  - виклик дрібних пекельників
+- en: Conjure Minor Voidborn
+  uk: Виклик нижчих породжень Порожнечі
+  source_key: deepm_conjure-minor-voidborn
+- en: Conjure Scarab Swarm
+  uk: Виклик рою скарабеїв
+  source_key: deepm_conjure-scarab-swarm
+- en: Conjure Shadow Titan
+  uk: Виклик тіньового титана
+  source_key: deepm_conjure-shadow-titan
+- en: Conjure Spectral Allies
+  uk: Виклик примарних союзників
+  source_key: toh_conjure-spectral-allies
+- en: Conjure Spectral Dead
+  uk: Виклик примарних мерців
+  source_key: deepm_conjure-spectral-dead
+- en: Conjure Undead
+  uk: Виклик нежиті
+  source_key: deepm_conjure-undead
+- en: Conjure Voidborn
+  uk: Виклик породження Порожнечі
+  source_key: deepm_conjure-voidborn
+- en: Consult the Storm
+  uk: Порада бурі
+  source_key: deepm_consult-the-storm
+- en: Converse With Dragon
+  uk: Розмова з драконом
+  source_key: deepm_converse-with-dragon
+- en: Convey Inner Peace
+  uk: Передача внутрішнього спокою
+  source_key: toh_convey-inner-peace
+- en: Corpse Explosion
+  uk: Вибух трупа
+  source_key: a5e-ag_corpse-explosion
+- en: Corpse Puppets
+  uk: Трупи-маріонетки
+  source_key: spells-that-dont-suck_corpse-puppets
+- en: Corrosive Burst
+  uk: Їдкий вибух
+  source_key: spells-that-dont-suck_corrosive-burst
+- en: Costly Victory
+  uk: Дорога перемога
+  source_key: deepm_costly-victory
+- en: Create Ring Servant
+  uk: Створення кільцевого слуги
+  source_key: deepm_create-ring-servant
+- en: Create Thunderstaff
+  uk: Створення громового посоха
+  source_key: deepm_create-thunderstaff
+- en: Creeping Ice
+  uk: Повзучий лід
+  source_key: deepm_creeping-ice
+- en: Crown of Thorns
+  uk: Терновий вінець
+  source_key: toh_crown-of-thorns
+- en: Crushing Curse
+  uk: Нищівне прокляття
+  source_key: deepm_crushing-curse
+- en: Crushing Haymaker
+  uk: Нищівний хук
+  source_key: a5e-ag_crushing-haymaker
+- en: Crushing Trample
+  uk: Нищівне розтоптування
+  source_key: deepm_crushing-trample
+- en: Cure Beast
+  uk: Зцілення звіра
+  source_key: deepm_cure-beast
+- en: Curse of Boreas
+  uk: Прокляття Борея
+  source_key: deepm_curse-of-boreas
+- en: Curse of Dust
+  uk: Прокляття пилу
+  source_key: deepm_curse-of-dust
+- en: Curse of Incompetence
+  uk: Прокляття нездарності
+  source_key: deepm_curse-of-incompetence
+- en: Curse of the Grave
+  uk: Прокляття могили
+  source_key: deepm_curse-of-the-grave
+- en: Curse of Weakness
+  uk: Прокляття слабкості
+  source_key: spells-that-dont-suck_curse-of-weakness
+- en: Curse of Yig
+  uk: Прокляття Їга
+  source_key: deepm_curse-of-yig
+  variants:
+  - прокляття Їґ
+- en: Curse Ring
+  uk: Проклятий перстень
+  source_key: deepm_curse-ring
+- en: Cursed Gift
+  uk: Проклятий дар
+  source_key: deepm_cursed-gift
+- en: Cynophobia
+  uk: Кінофобія
+  source_key: deepm_cynophobia
+- en: Daggerhawk
+  uk: Яструб-кинджал
+  source_key: deepm_daggerhawk
+- en: Damaging Intel
+  uk: Згубні відомості
+  source_key: toh_damaging-intel
+- en: Dark Dementing
+  uk: Темне безумство
+  source_key: deepm_dark-dementing
+- en: Dark Heraldry
+  uk: Темна геральдика
+  source_key: deepm_dark-heraldry
+- en: Dark Maw
+  uk: Темна паща
+  source_key: deepm_dark-maw
+- en: Dark Path
+  uk: Темна стежка
+  source_key: deepm_dark-path
+- en: Darkbolt
+  uk: Стріла темряви
+  source_key: deepm_darkbolt
+  variants:
+  - темний болт
+- en: Darklight
+  uk: Темне світло
+  source_key: a5e-ag_darklight
+- en: Dazzle
+  uk: Засліплення
+  source_key: spells-that-dont-suck_dazzle
+- en: Dead Walking
+  uk: Хода мерців
+  source_key: deepm_dead-walking
+- en: Deadly Salvo
+  uk: Смертельний залп
+  source_key: toh_deadly-salvo
+- en: Deadly Sting
+  uk: Смертельне жало
+  source_key: deepm_deadly-sting
+- en: Deadweight
+  uk: Мертва вага
+  source_key: a5e-ag_deadweight
+- en: Death God’s Touch
+  uk: Дотик бога смерті
+  source_key: deepm_death-gods-touch
+- en: Death Ray
+  uk: Промінь смерті
+  source_key: spells-that-dont-suck_death-ray
+- en: Decay
+  uk: Тління
+  source_key: deepm_decay
+- en: Decelerate
+  uk: Уповільнення
+  source_key: deepm_decelerate
+- en: Deep Breath
+  uk: Глибокий вдих
+  source_key: deepm_deep-breath
+- en: Defile Healing
+  uk: Осквернення зцілення
+  source_key: deepm_defile-healing
+- en: Deflect
+  uk: Відхилення
+  source_key: spells-that-dont-suck_deflect
+- en: Delay Potion
+  uk: Відстрочення зілля
+  source_key: deepm_delay-potion
+- en: Delayed Healing
+  uk: Відкладене зцілення
+  source_key: deepm_delayed-healing
+- en: Demon Within
+  uk: Демон усередині
+  source_key: deepm_demon-within
+- en: Desiccating Breath
+  uk: Висушувальний подих
+  source_key: deepm_desiccating-breath
+- en: Desolation
+  uk: Спустошення
+  source_key: deepm_desolation
+- en: Destructive Resonance
+  uk: Руйнівний резонанс
+  source_key: deepm_destructive-resonance
+- en: Detect Dragons
+  uk: Виявлення драконів
+  source_key: deepm_detect-dragons
+- en: Detect Hazards
+  uk: Виявлення небезпек
+  source_key: spells-that-dont-suck_detect-hazards
+- en: Detect Otherworldly Influence
+  uk: Виявлення потойбічного впливу
+  source_key: spells-that-dont-suck_detect-otherworldly-influence
+- en: Deva’s Wings
+  uk: Крила дева
+  source_key: deepm_devas-wings
+- en: Devil Binding
+  uk: Зв’язування диявола
+  source_key: spells-that-dont-suck_devil-binding
+- en: Dimensional Shove
+  uk: Вимірний поштовх
+  source_key: deepm_dimensional-shove
+- en: Disquieting Gaze
+  uk: Тривожний погляд
+  source_key: deepm_disquieting-gaze
+- en: Disrupting Smite
+  uk: Руйнівна кара
+  source_key: spells-that-dont-suck_disrupting-smite
+- en: Disruptive Aura
+  uk: Аура розладу
+  source_key: deepm_disruptive-aura
+- en: Distracting Divination
+  uk: Відволікальне ворожіння
+  source_key: deepm_distracting-divination
+- en: Distraction Cascade
+  uk: Каскад відволікання
+  source_key: deepm_distraction-cascade
+- en: Divine Retribution
+  uk: Божественна відплата
+  source_key: toh_divine-retribution
+- en: Divine Temple
+  uk: Божественний храм
+  source_key: spells-that-dont-suck_divine-temple
+- en: Doom of Blue Crystal
+  uk: Рок блакитного кристала
+  source_key: deepm_doom-of-blue-crystal
+- en: Doom of Consuming Fire
+  uk: Рок пожерливого вогню
+  source_key: deepm_doom-of-consuming-fire
+- en: Doom of Dancing Blades
+  uk: Рок танцівних клинків
+  source_key: deepm_doom-of-dancing-blades
+- en: Doom of Disenchantment
+  uk: Рок розчаклування
+  source_key: deepm_doom-of-disenchantment
+- en: Doom of Serpent Coils
+  uk: Рок зміїних кілець
+  source_key: deepm_doom-of-serpent-coils
+- en: Doom of the Cracked Shield
+  uk: Рок тріснутого щита
+  source_key: deepm_doom-of-the-cracked-shield
+- en: Doom of the Earthen Maw
+  uk: Рок земляної пащі
+  source_key: deepm_doom-of-the-earthen-maw
+- en: Doom of the Slippery Rogue
+  uk: Рок слизького плута
+  source_key: deepm_doom-of-the-slippery-rogue
+- en: Douse Light
+  uk: Гасіння світла
+  source_key: deepm_douse-light
+  variants:
+  - погашення світла
+- en: Draconic Smite
+  uk: Драконяча кара
+  source_key: deepm_draconic-smite
+- en: Dragon Breath
+  uk: Драконячий подих
+  source_key: deepm_dragon-breath
+- en: Dragon Roar
+  uk: Рик дракона
+  source_key: deepm_dragon-roar
+- en: Draining Bolt
+  uk: Болт виснаження
+  source_key: spells-that-dont-suck_draining-bolt
+- en: Dramatic Sting
+  uk: Драматичний акорд
+  source_key: a5e-ag_dramatic-sting
+- en: Dreamwine
+  uk: Вино сновидінь
+  source_key: toh_dreamwine
+- en: Drink Life
+  uk: Випивання життя
+  source_key: spells-that-dont-suck_drink-life
+- en: Drown
+  uk: Втоплення
+  source_key: deepm_drown
+- en: Dryad’s Kiss
+  uk: Поцілунок дріади
+  source_key: deepm_dryads-kiss
+- en: Dust Cyclone
+  uk: Пиловий циклон
+  source_key: spells-that-dont-suck_dust-cyclone
+- en: Earth Barrier
+  uk: Земляний бар’єр
+  source_key: a5e-ag_earth-barrier
+- en: Earth Forming
+  uk: Переформування землі
+  source_key: spells-that-dont-suck_earth-forming
+- en: Earth Leash
+  uk: Земляний повідець
+  source_key: spells-that-dont-suck_earth-leash
+- en: Earth Rumble
+  uk: Гуркіт землі
+  source_key: spells-that-dont-suck_earth-rumble
+- en: Earthskimmer
+  uk: Земляний ковзун
+  source_key: deepm_earthskimmer
+  variants:
+  - землеплав
+- en: Earworm Melody
+  uk: Причепливий мотив
+  source_key: deepm_earworm-melody
+- en: Echoes of Steel
+  uk: Відлуння сталі
+  source_key: deepm_echoes-of-steel
+- en: Ectoplasm
+  uk: Ектоплазма
+  source_key: deepm_ectoplasm
+- en: Eidetic Memory
+  uk: Ейдетична пам’ять
+  source_key: deepm_eidetic-memory
+- en: Eldritch Armor
+  uk: Містична броня
+  source_key: spells-that-dont-suck_eldritch-armor
+- en: Eldritch Communion
+  uk: Містичне єднання
+  source_key: deepm_eldritch-communion
+- en: Eldritch Cube
+  uk: Містичний куб
+  source_key: a5e-ag_eldritch-cube
+- en: Eldritch Rift
+  uk: Містичний розлом
+  source_key: spells-that-dont-suck_eldritch-rift
+- en: Elemental Horns
+  uk: Стихійні роги
+  source_key: deepm_elemental-horns
+- en: Elemental Reflection
+  uk: Стихійне відбиття
+  source_key: spells-that-dont-suck_elemental-reflection
+- en: Elemental Shield
+  uk: Стихійний щит
+  source_key: spells-that-dont-suck_elemental-shield
+- en: Elemental Twist
+  uk: Стихійне викривлення
+  source_key: deepm_elemental-twist
+- en: Emanation of Yoth
+  uk: Випромінення Йота
+  source_key: deepm_emanation-of-yoth
+  variants:
+  - випромінювання Йоту
+- en: Emerald Eyes
+  uk: Смарагдові очі
+  source_key: toh_emerald-eyes
+- en: Enchant Ring
+  uk: Зачарування перстня
+  source_key: deepm_enchant-ring
+- en: Enchanted Bloom
+  uk: Зачарована квітка
+  source_key: toh_enchanted-bloom
+- en: Encroaching Shadows
+  uk: Наступ тіней
+  source_key: deepm_encroaching-shadows
+- en: Encrypt / Decrypt
+  uk: Шифрування / розшифрування
+  source_key: deepm_encrypt-decrypt
+- en: Endow Attribute
+  uk: Наділення характеристикою
+  source_key: deepm_endow-attribute
+- en: Energy Absorption
+  uk: Поглинання енергії
+  source_key: deepm_energy-absorption
+- en: Energy Foreknowledge
+  uk: Передбачення енергії
+  source_key: deepm_energy-foreknowledge
+- en: Enhance Greed
+  uk: Посилення жадібності
+  source_key: deepm_enhance-greed
+- en: Enkindle
+  uk: Розпалення
+  source_key: spells-that-dont-suck_enkindle
+- en: Enrage Architecture
+  uk: Розлючення будівлі
+  source_key: a5e-ag_enrage-architecture
+- en: Entomb
+  uk: Замурування
+  source_key: deepm_entomb
+- en: Entropic Damage Field
+  uk: Поле ентропійного урону
+  source_key: deepm_entropic-damage-field
+- en: Erudition
+  uk: Ерудиція
+  source_key: spells-that-dont-suck_erudition
+- en: Eruption
+  uk: Виверження
+  source_key: toh_eruption
+- en: Essence Instability
+  uk: Нестабільність сутності
+  source_key: deepm_essence-instability
+- en: Ethereal Slip
+  uk: Ефірний зсув
+  source_key: spells-that-dont-suck_ethereal-slip
+- en: Evercold
+  uk: Вічний холод
+  source_key: deepm_evercold
+- en: Expose Weakness
+  uk: Викриття слабкості
+  source_key: spells-that-dont-suck_expose-weakness
+- en: Expulsion
+  uk: Виштовхування
+  source_key: spells-that-dont-suck_expulsion
+- en: Exsanguinate
+  uk: Знекровлення
+  source_key: deepm_exsanguinate
+- en: Exsanguinating Cloud
+  uk: Знекровлювальна хмара
+  source_key: deepm_exsanguinating-cloud
+- en: Extract Knowledge
+  uk: Вилучення знань
+  source_key: deepm_extract-knowledge
+- en: False Death
+  uk: Хибна смерть
+  source_key: spells-that-dont-suck_false-death
+- en: False Foes
+  uk: Хибні вороги
+  source_key: spells-that-dont-suck_false-foes
+- en: Fated Strike
+  uk: Приречений удар
+  source_key: spells-that-dont-suck_fated-strike
+- en: Fault Line
+  uk: Лінія розлому
+  source_key: deepm_fault-line
+- en: Fearsome Visage
+  uk: Жахливий лик
+  source_key: spells-that-dont-suck_fearsome-visage
+- en: Feather Field
+  uk: Пір’яне поле
+  source_key: deepm_feather-field
+- en: Feather Travel
+  uk: Пір’їнна подорож
+  source_key: deepm_feather-travel
+- en: Feint
+  uk: Фінт
+  source_key: toh_feint
+- en: Fey Crown
+  uk: Корона фей
+  source_key: deepm_fey-crown
+- en: Fey Food
+  uk: Їжа фей
+  source_key: toh_fey-food
+- en: Fey-Touched Blade
+  uk: Клинок, торкнутий феями
+  source_key: toh_fey-touched-blade
+- en: Fiery Blade
+  uk: Вогняний клинок
+  source_key: spells-that-dont-suck_fiery-blade
+- en: Fiery Quiver
+  uk: Вогняний сагайдак
+  source_key: spells-that-dont-suck_fiery-quiver
+- en: Find in Nature
+  uk: Пошук у природі
+  source_key: spells-that-dont-suck_find-in-nature
+- en: Find Kin
+  uk: Пошук рідні
+  source_key: deepm_find-kin
+- en: Fire Darts
+  uk: Вогняні дротики
+  source_key: deepm_fire-darts
+- en: Fire Under the Tongue
+  uk: Вогонь під язиком
+  source_key: deepm_fire-under-the-tongue
+- en: Fireblast
+  uk: Вогняний вибух
+  source_key: spells-that-dont-suck_fireblast
+- en: Firewalk
+  uk: Хода по вогню
+  source_key: deepm_firewalk
+- en: Fist of Iron
+  uk: Залізний кулак
+  source_key: deepm_fist-of-iron
+- en: Flame Wave
+  uk: Хвиля полум’я
+  source_key: deepm_flame-wave
+- en: Fleeting Portals
+  uk: Скороминущі портали
+  source_key: spells-that-dont-suck_fleeting-portals
+- en: Flesh to Paper
+  uk: Плоть у папір
+  source_key: deepm_flesh-to-paper
+- en: Flex
+  uk: Напруження
+  source_key: a5e-ag_flex
+- en: Flickering Fate
+  uk: Мерехтлива доля
+  source_key: deepm_flickering-fate
+- en: Flickering Strikes
+  uk: Мерехтливі удари
+  source_key: spells-that-dont-suck_flickering-strikes
+- en: Fluctuating Alignment
+  uk: Мінливий світогляд
+  source_key: deepm_fluctuating-alignment
+- en: Flurry
+  uk: Заметіль
+  source_key: deepm_flurry
+  variants:
+  - завірюха
+- en: Force of Will
+  uk: Сила волі
+  source_key: a5e-ag_force-of-will
+- en: Force Punch
+  uk: Силовий кулак
+  source_key: a5e-ag_force-punch
+- en: Force Weapon
+  uk: Силова зброя
+  source_key: spells-that-dont-suck_force-weapon
+- en: Forced Reposition
+  uk: Примусове переміщення
+  source_key: toh_forced-reposition
+- en: Forest Army
+  uk: Лісова армія
+  source_key: a5e-ag_forest-army
+- en: Forest Native
+  uk: Дитя лісу
+  source_key: deepm_forest-native
+- en: Forest Sanctuary
+  uk: Лісове святилище
+  source_key: deepm_forest-sanctuary
+- en: Foretell Distraction
+  uk: Пророкування відволікання
+  source_key: deepm_foretell-distraction
+- en: Form of Fire
+  uk: Подоба вогню
+  source_key: spells-that-dont-suck_form-of-fire
+- en: Form of Ice
+  uk: Подоба льоду
+  source_key: spells-that-dont-suck_form-of-ice
+- en: Form of Stone
+  uk: Подоба каменю
+  source_key: spells-that-dont-suck_form-of-stone
+- en: Form of the Gods
+  uk: Подоба богів
+  source_key: deepm_form-of-the-gods
+- en: Form of Water
+  uk: Подоба води
+  source_key: spells-that-dont-suck_form-of-water
+- en: Form of Wind
+  uk: Подоба вітру
+  source_key: spells-that-dont-suck_form-of-wind
+- en: Fortune
+  uk: Фортуна
+  source_key: spells-that-dont-suck_fortune
+- en: Freeze Blood
+  uk: Замороження крові
+  source_key: deepm_freeze-blood
+- en: Freeze Potion
+  uk: Замороження зілля
+  source_key: deepm_freeze-potion
+- en: Freezing Fog
+  uk: Морозний туман
+  source_key: deepm_freezing-fog
+  variants:
+  - крижаний туман
+- en: Frenzied Bolt
+  uk: Несамовитий промінь
+  source_key: deepm_frenzied-bolt
+- en: Frost Shuriken
+  uk: Крижаний сюрікен
+  source_key: spells-that-dont-suck_frost-shuriken
+- en: Frostbitten Fingers
+  uk: Обморожені пальці
+  source_key: deepm_frostbitten-fingers
+- en: Frozen Razors
+  uk: Крижані бритви
+  source_key: deepm_frozen-razors
+  variants:
+  - крижані леза
+- en: Furious Hooves
+  uk: Люті копита
+  source_key: deepm_furious-hooves
+- en: Furious Wail
+  uk: Несамовитий лемент
+  source_key: toh_furious-wail
+- en: Fuse Armor
+  uk: Зварювання броні
+  source_key: toh_fuse-armor
+- en: Fusillade of Ice
+  uk: Крижаний залп
+  source_key: deepm_fusillade-of-ice
+- en: Gale
+  uk: Буревій
+  source_key: toh_gale
+  note: не плутати з spells-that-dont-suck_tempest («Буря»)
+- en: Gear Barrage
+  uk: Шестерінний обстріл
+  source_key: deepm_gear-barrage
+- en: Ghost Lights
+  uk: Примарні вогні
+  source_key: spells-that-dont-suck_ghost-lights
+- en: Ghost Touch
+  uk: Примарний дотик
+  source_key: spells-that-dont-suck_ghost-touch
+- en: Ghoul King’s Cloak
+  uk: Плащ короля гулів
+  source_key: deepm_ghoul-kings-cloak
+- en: Gird the Spirit
+  uk: Зміцнення духу
+  source_key: deepm_gird-the-spirit
+- en: Glacial Cascade
+  uk: Льодовиковий каскад
+  source_key: deepm_glacial-cascade
+- en: Glacial Fog
+  uk: Льодовиковий туман
+  source_key: deepm_glacial-fog
+- en: Glacial Orbs
+  uk: Льодовикові кулі
+  source_key: spells-that-dont-suck_glacial-orbs
+- en: Glare
+  uk: Зневажливий погляд
+  source_key: toh_glare
+- en: Gliding Step
+  uk: Ковзний крок
+  source_key: deepm_gliding-step
+- en: Glimpse of the Void
+  uk: Проблиск Порожнечі
+  source_key: deepm_glimpse-of-the-void
+- en: Gloomwrought Barrier
+  uk: Морочний бар’єр
+  source_key: deepm_gloomwrought-barrier
+- en: Gluey Globule
+  uk: Липка грудка
+  source_key: deepm_gluey-globule
+- en: Glyph of Power
+  uk: Накреслення сили
+  source_key: spells-that-dont-suck_glyph-of-power
+- en: Glyph of Shifting
+  uk: Гліф зсуву
+  source_key: deepm_glyph-of-shifting
+- en: Goat's Hoof Charm
+  uk: Оберіг козиного копита
+  source_key: deepm_goats-hoof-charm
+- en: Going in Circles
+  uk: Ходіння колами
+  source_key: deepm_going-in-circles
+- en: Gordolay’s Pleasant Aroma
+  uk: Приємний аромат Ґордолея
+  source_key: deepm_gordolays-pleasant-aroma
+- en: Grapevine
+  uk: Лозяна пошта
+  source_key: a5e-ag_grapevine
+- en: Grasp of the Tupilak
+  uk: Хватка тупілака
+  source_key: deepm_grasp-of-the-tupilak
+- en: Grave Call
+  uk: Поклик могили
+  source_key: spells-that-dont-suck_grave-call
+- en: Great Wave
+  uk: Велика хвиля
+  source_key: spells-that-dont-suck_great-wave
+- en: Greater Maze
+  uk: Вищий лабіринт
+  source_key: deepm_greater-maze
+- en: Greater Seal of Sanctuary
+  uk: Вища печатка святилища
+  source_key: deepm_greater-seal-of-sanctuary
+- en: Green Decay
+  uk: Зелений розклад
+  source_key: deepm_green-decay
+  variants:
+  - зелений розпад
+- en: Grudge Match
+  uk: Поєдинок ворогів
+  source_key: deepm_grudge-match
+- en: Guest of Honor
+  uk: Почесний гість
+  source_key: deepm_guest-of-honor
+- en: Guiding Star
+  uk: Дороговказна зоря
+  source_key: deepm_guiding-star
+- en: Hailstorm
+  uk: Град
+  source_key: spells-that-dont-suck_hailstorm
+- en: Hallucination
+  uk: Галюцинація
+  source_key: spells-that-dont-suck_hallucination
+- en: Hamstring
+  uk: Підрізання сухожилля
+  source_key: deepm_hamstring
+- en: Hard Heart
+  uk: Черстве серце
+  source_key: deepm_hard-heart
+- en: Harmonic Resonance
+  uk: Гармонійний резонанс
+  source_key: a5e-ag_harmonic-resonance
+- en: Harry
+  uk: Цькування
+  source_key: deepm_harry
+- en: Harrying Hounds
+  uk: Цькувальні пси
+  source_key: deepm_harrying-hounds
+- en: Harsh Light of Summer’s Glare
+  uk: Різке світло літнього сяйва
+  source_key: deepm_harsh-light-of-summers-glare
+- en: Heart of Dis
+  uk: Серце Діса
+  source_key: a5e-ag_heart-of-dis
+- en: Heart to Heart
+  uk: Серце до серця
+  source_key: deepm_heart-to-heart
+- en: Heart-Seeking Arrow
+  uk: Стріла, що шукає серце
+  source_key: deepm_heart-seeking-arrow
+- en: Heartache
+  uk: Серцевий біль
+  source_key: deepm_heartache
+- en: Heartstop
+  uk: Зупинка серця
+  source_key: deepm_heartstop
+- en: Heartstrike
+  uk: Серцевий постріл
+  source_key: deepm_heartstrike
+- en: Heavenly Crown
+  uk: Небесна корона
+  source_key: deepm_heavenly-crown
+- en: Hedren’s Birds of Clay
+  uk: Глиняні птахи Гедрена
+  source_key: deepm_hedrens-birds-of-clay
+- en: Hematomancy
+  uk: Гематомантія
+  source_key: deepm_hematomancy
+- en: Hero's Steel
+  uk: Сталь героя
+  source_key: deepm_heros-steel
+- en: Hide in One’s Shadow
+  uk: Сховатися у власній тіні
+  source_key: deepm_hide-in-ones-shadow
+- en: High Ground
+  uk: Висота
+  source_key: toh_high-ground
+- en: Hoarfrost
+  uk: Паморозь
+  source_key: deepm_hoarfrost
+- en: Hobble
+  uk: Спутування ніг
+  source_key: deepm_hobble
+- en: Hobble Mount
+  uk: Спутування скакуна
+  source_key: deepm_hobble-mount
+  variants:
+  - сковування скакуна
+- en: Holy Fire
+  uk: Святий вогонь
+  source_key: spells-that-dont-suck_holy-fire
+- en: Holy Ground
+  uk: Свята земля
+  source_key: deepm_holy-ground
+- en: Hone Blade
+  uk: Заточування клинка
+  source_key: deepm_hone-blade
+- en: Hunger of Leng
+  uk: Голод Ленґу
+  source_key: deepm_hunger-of-leng
+- en: Hunter's Endurance
+  uk: Витривалість мисливця
+  source_key: deepm_hunters-endurance
+- en: Hunting Stand
+  uk: Мисливська засідка
+  source_key: deepm_hunting-stand
+- en: Ice Fortress
+  uk: Крижана фортеця
+  source_key: deepm_ice-fortress
+- en: Ice Hammer
+  uk: Крижаний молот
+  source_key: deepm_ice-hammer
+- en: Ice Soldiers
+  uk: Крижані солдати
+  source_key: deepm_ice-soldiers
+- en: Icicle Daggers
+  uk: Кинджали-бурульки
+  source_key: deepm_icicle-daggers
+- en: Icy Grasp of the Void
+  uk: Крижана хватка Порожнечі
+  source_key: deepm_icy-grasp-of-the-void
+- en: Icy Manipulation
+  uk: Крижаний вплив
+  source_key: deepm_icy-manipulation
+- en: Ill-Fated Word
+  uk: Лихе слово
+  source_key: deepm_ill-fated-word
+- en: Illuminate Spoor
+  uk: Освітлення слідів
+  source_key: deepm_illuminate-spoor
+- en: Imbue Element
+  uk: Наділення стихією
+  source_key: spells-that-dont-suck_imbue-element
+- en: Immolating Gibbet
+  uk: Полум’яна шибениця
+  source_key: toh_immolating-gibbet
+- en: Impaling Spires
+  uk: Пронизливі шпилі
+  source_key: spells-that-dont-suck_impaling-spires
+- en: Impending Ally
+  uk: Прийдешній союзник
+  source_key: deepm_impending-ally
+- en: Incinerate
+  uk: Спопеляння
+  source_key: spells-that-dont-suck_incinerate
+- en: Inescapable Malady
+  uk: Невідворотна недуга
+  source_key: a5e-ag_inescapable-malady
+- en: Inexorable Summons
+  uk: Невблаганний поклик
+  source_key: toh_inexorable-summons
+- en: Infernal Weapon
+  uk: Пекельна зброя
+  source_key: a5e-ag_infernal-weapon
+  variants:
+  - інфернальна зброя
+- en: Inflict Disease
+  uk: Накладення хвороби
+  source_key: spells-that-dont-suck_inflict-disease
+- en: Injunction
+  uk: Заборона
+  source_key: spells-that-dont-suck_injunction
+- en: Innocuous Aspect
+  uk: Безневинний вигляд
+  source_key: deepm_innocuous-aspect
+- en: Insightful Maneuver
+  uk: Проникливий маневр
+  source_key: deepm_insightful-maneuver
+- en: Inspiring Speech
+  uk: Промова-натхнення
+  source_key: deepm_inspiring-speech
+- en: Instant Armored Vehicle
+  uk: Миттєвий броньований транспорт
+  source_key: toh_instant-armored-vehicle
+- en: Instant Fortification
+  uk: Миттєва фортифікація
+  source_key: deepm_instant-fortification
+- en: Instant Siege Weapon
+  uk: Миттєва облогова зброя
+  source_key: deepm_instant-siege-weapon
+- en: Instant Snare
+  uk: Миттєва петля
+  source_key: deepm_instant-snare
+- en: Invested Champion
+  uk: Довірений поборник
+  source_key: toh_invested-champion
+- en: Invigorated Strikes
+  uk: Бадьорі удари
+  source_key: a5e-ag_invigorated-strikes
+- en: Ire of the Mountain
+  uk: Гнів гори
+  source_key: deepm_ire-of-the-mountain
+- en: Iron Gut
+  uk: Залізний шлунок
+  source_key: toh_iron-gut
+- en: Iron Hand
+  uk: Залізна рука
+  source_key: deepm_iron-hand
+- en: Irradiate
+  uk: Опромінення
+  source_key: spells-that-dont-suck_irradiate
+- en: Jagged Forcelance
+  uk: Зубчастий спис сили
+  source_key: toh_jagged-forcelance
+- en: Jarring Growl
+  uk: Різке гарчання
+  source_key: toh_jarring-growl
+- en: Kareef’s Entreaty
+  uk: Благання Каріфа
+  source_key: deepm_kareefs-entreaty
+- en: Keening Wail
+  uk: Скорботне голосіння
+  source_key: deepm_keening-wail
+- en: Killing Fields
+  uk: Поля смерті
+  source_key: deepm_killing-fields
+- en: Kiss of the Succubus
+  uk: Поцілунок суккуба
+  source_key: deepm_kiss-of-the-succubus
+- en: Kobold’s Fury
+  uk: Лють кобольда
+  source_key: deepm_kobolds-fury
+- en: Labyrinth Mastery
+  uk: Майстерність лабіринтів
+  source_key: deepm_labyrinth-mastery
+- en: Labyrinthine Howl
+  uk: Лабіринтове виття
+  source_key: deepm_labyrinthine-howl
+- en: Lacerate
+  uk: Роздирання
+  source_key: deepm_lacerate
+- en: Lair Sense
+  uk: Чуття лігва
+  source_key: deepm_lair-sense
+- en: Lance
+  uk: Спис
+  source_key: toh_lance
+- en: Lashing Vine
+  uk: Батогоподібна лоза
+  source_key: spells-that-dont-suck_lashing-vine
+- en: Last Rays of the Dying Sun
+  uk: Останні промені сонця, що вмирає
+  source_key: deepm_last-rays-of-the-dying-sun
+- en: Lava Stone
+  uk: Лавовий камінь
+  source_key: deepm_lava-stone
+- en: Lay to Rest
+  uk: Упокоєння
+  source_key: deepm_lay-to-rest
+- en: Legend Killer
+  uk: Убивця легенд
+  source_key: deepm_legend-killer
+- en: Legion
+  uk: Легіон
+  source_key: deepm_legion
+- en: Legion of Rabid Squirrels
+  uk: Легіон скажених білок
+  source_key: deepm_legion-of-rabid-squirrels
+- en: Lemure Transformation
+  uk: Перетворення на лемура
+  source_key: a5e-ag_lemure-transformation
+- en: Less Fool, I
+  uk: Менший дурень, я
+  source_key: toh_less-fool-i
+- en: Lesser Maze
+  uk: Нижчий лабіринт
+  source_key: deepm_lesser-maze
+- en: Life Burst
+  uk: Сплеск життя
+  source_key: toh_life-burst
+- en: Life Drain
+  uk: Викачування життя
+  source_key: deepm_life-drain
+  note: 'однойменне закляття з іншої книжки: spells-that-dont-suck_life-drain («Висмоктування життя») — своя назва: вихор,
+    що викачує життя з істот і віддає його іншим'
+- en: Life Drain
+  uk: Висмоктування життя
+  source_key: spells-that-dont-suck_life-drain
+  note: 'однойменне закляття з іншої книжки: deepm_life-drain («Викачування життя») — своя назва: вуси енергії висмоктують
+    життєву сутність'
+- en: Life from Death
+  uk: Життя зі смерті
+  source_key: deepm_life-from-death
+- en: Life Hack
+  uk: Злом життя
+  source_key: deepm_life-hack
+- en: Life Sense
+  uk: Чуття життя
+  source_key: deepm_life-sense
+- en: Life Transference Arrow
+  uk: Стріла перенесення життя
+  source_key: deepm_life-transference-arrow
+- en: Lightless Torch
+  uk: Смолоскип без світла
+  source_key: toh_lightless-torch
+- en: Lightning Beam
+  uk: Промінь блискавки
+  source_key: spells-that-dont-suck_lightning-beam
+- en: Lightning Leash
+  uk: Блискавичний повідець
+  source_key: spells-that-dont-suck_lightning-leash
+- en: Lightning Tendril
+  uk: Блискавичний вус
+  source_key: spells-that-dont-suck_lightning-tendril
+- en: Litany of Sure Hands
+  uk: Літанія вправних рук
+  source_key: deepm_litany-of-sure-hands
+- en: Living Shadows
+  uk: Живі тіні
+  source_key: deepm_living-shadows
+- en: Lock Armor
+  uk: Блокування обладунку
+  source_key: deepm_lock-armor
+  variants:
+  - замикання броні
+- en: Long Game
+  uk: Довга гра
+  source_key: toh_long-game
+- en: Looping Trail
+  uk: Стежка-петля
+  source_key: deepm_looping-trail
+- en: Lovesick
+  uk: Закоханість
+  source_key: deepm_lovesick
+- en: Luminous Smite
+  uk: Світлоносна кара
+  source_key: spells-that-dont-suck_luminous-smite
+- en: Lunar Beam
+  uk: Місячний промінь
+  source_key: spells-that-dont-suck_lunar-beam
+- en: Maddening Whispers
+  uk: Шепіт божевілля
+  source_key: deepm_maddening-whispers
+  variants:
+  - безумні шепоти
+- en: Magic Fruit
+  uk: Чарівні плоди
+  source_key: spells-that-dont-suck_magic-fruit
+- en: Magic Net
+  uk: Чарівна сітка
+  source_key: spells-that-dont-suck_magic-net
+- en: Magma Spray
+  uk: Бризки магми
+  source_key: toh_magma-spray
+- en: Maim
+  uk: Каліцтво
+  source_key: deepm_maim
+- en: Malevolent Waves
+  uk: Злостиві хвилі
+  source_key: deepm_malevolent-waves
+- en: Mammon’s Due
+  uk: Належне Маммоні
+  source_key: deepm_mammons-due
+- en: Manipulate Earth
+  uk: Маніпулювання землею
+  source_key: spells-that-dont-suck_manipulate-earth
+- en: Manipulate Fire
+  uk: Маніпулювання вогнем
+  source_key: spells-that-dont-suck_manipulate-fire
+- en: Manipulate Water
+  uk: Маніпулювання водою
+  source_key: spells-that-dont-suck_manipulate-water
+- en: Manipulate Wind
+  uk: Маніпулювання вітром
+  source_key: spells-that-dont-suck_manipulate-wind
+- en: Mantle of the Brave
+  uk: Мантія хоробрих
+  source_key: toh_mantle-of-the-brave
+- en: Mark Prey
+  uk: Позначити здобич
+  source_key: deepm_mark-prey
+- en: Martial Transformation
+  uk: Воїнське перетворення
+  source_key: spells-that-dont-suck_martial-transformation
+- en: Martyr's Rally
+  uk: Згуртування мученика
+  source_key: toh_martyrs-rally
+- en: Mass Faerie Fire
+  uk: Масовий вогонь фей
+  source_key: toh_mass-faerie-fire
+- en: Mass Freeze
+  uk: Масове заморожування
+  source_key: spells-that-dont-suck_mass-freeze
+- en: Mass Hobble Mount
+  uk: Масове спутування скакунів
+  source_key: deepm_mass-hobble-mount
+  variants:
+  - масове сковування скакунів
+- en: Mass Surge Dampener
+  uk: Масовий гаситель сплесків
+  source_key: deepm_mass-surge-dampener
+- en: Maw of Needles
+  uk: Паща з голок
+  source_key: deepm_maw-of-needles
+- en: Memento Mori
+  uk: Пам’ятай про смерть
+  source_key: deepm_memento-mori
+- en: Mental Grip
+  uk: Ментальна хватка
+  source_key: a5e-ag_mental-grip
+- en: Mephitic Croak
+  uk: Смердюче кумкання
+  source_key: deepm_mephitic-croak
+- en: Mind Exchange
+  uk: Обмін розумами
+  source_key: deepm_mind-exchange
+- en: Mind Link
+  uk: Розумовий зв’язок
+  source_key: spells-that-dont-suck_mind-link
+- en: Mindshield
+  uk: Щит розуму
+  source_key: a5e-ag_mindshield
+- en: Minor Drain
+  uk: Малий витік
+  source_key: spells-that-dont-suck_minor-drain
+- en: Mire
+  uk: Драговина
+  source_key: deepm_mire
+- en: Misdirection
+  uk: Відведення очей
+  source_key: spells-that-dont-suck_misdirection
+  note: 'однойменне закляття з іншої книжки: toh_misdirection — своя назва'
+- en: Misdirection
+  uk: Відволікання
+  source_key: toh_misdirection
+  note: 'однойменне закляття з іншої книжки: spells-that-dont-suck_misdirection — своя назва'
+- en: Misfortune
+  uk: Нещастя
+  source_key: spells-that-dont-suck_misfortune
+- en: Misstep
+  uk: Хибний крок
+  source_key: deepm_misstep
+- en: Mist of Wonders
+  uk: Туман див
+  source_key: deepm_mist-of-wonders
+- en: Monstrous Empathy
+  uk: Емпатія з чудовиськами
+  source_key: deepm_monstrous-empathy
+  variants:
+  - емпатія з потворами
+- en: Moon Trap
+  uk: Місячна пастка
+  source_key: deepm_moon-trap
+- en: Morph Earth
+  uk: Перетворення землі
+  source_key: spells-that-dont-suck_morph-earth
+- en: Mosquito Bane
+  uk: Погибель комарів
+  source_key: deepm_mosquito-bane
+- en: Mud
+  uk: Багнюка
+  source_key: toh_mud
+- en: Mud Pack
+  uk: Багнюковий покрив
+  source_key: deepm_mud-pack
+- en: Muddy Servant
+  uk: Багнистий слуга
+  source_key: spells-that-dont-suck_muddy-servant
+- en: Muted Foe
+  uk: Приглушений ворог
+  source_key: toh_muted-foe
+- en: Nature's Fury
+  uk: Лють природи
+  source_key: spells-that-dont-suck_natures-fury
+- en: Nature's Protection
+  uk: Захист природи
+  source_key: spells-that-dont-suck_natures-protection
+- en: Necromantic Infusion
+  uk: Некромантичне наповнення
+  source_key: spells-that-dont-suck_necromantic-infusion
+- en: Necromantic Storm
+  uk: Некромантична буря
+  source_key: spells-that-dont-suck_necromantic-storm
+- en: Necrotic Sphere
+  uk: Некротична сфера
+  source_key: spells-that-dont-suck_necrotic-sphere
+- en: Negative Image
+  uk: Негативний образ
+  source_key: deepm_negative-image
+- en: Nether Weapon
+  uk: Зброя безодні
+  source_key: deepm_nether-weapon
+  variants:
+  - потойбічна зброя
+- en: Never Surrender
+  uk: Не здаватися
+  source_key: toh_never-surrender
+- en: Night Terrors
+  uk: Нічні жахи
+  source_key: deepm_night-terrors
+- en: Nightfall
+  uk: Настання ночі
+  source_key: deepm_nightfall
+- en: Nip at the Heels
+  uk: Кусання за п’яти
+  source_key: deepm_nip-at-the-heels
+- en: Not Dead Yet
+  uk: Ще не мертвий
+  source_key: deepm_not-dead-yet
+- en: Not This Day!
+  uk: Не сьогодні!
+  source_key: deepm_not-this-day
+- en: Oakenhide
+  uk: Дубова шкіра
+  source_key: spells-that-dont-suck_oakenhide
+- en: Oathbound Implement
+  uk: Знаряддя присяги
+  source_key: toh_oathbound-implement
+- en: Orb of Light
+  uk: Куля світла
+  source_key: deepm_orb-of-light
+- en: Outflanking Boon
+  uk: Дар обхідного маневру
+  source_key: deepm_outflanking-boon
+- en: Outmaneuver
+  uk: Маневр випередження
+  source_key: toh_outmaneuver
+- en: Oversized Paws
+  uk: Велетенські лапи
+  source_key: toh_oversized-paws
+- en: Paragon of Chaos
+  uk: Взірець хаосу
+  source_key: deepm_paragon-of-chaos
+- en: Pendulum
+  uk: Маятник
+  source_key: deepm_pendulum
+- en: Pestilence
+  uk: Мор
+  source_key: a5e-ag_pestilence
+- en: Petrify
+  uk: Скам’яніння
+  source_key: spells-that-dont-suck_petrify
+- en: Phantasm
+  uk: Фантазм
+  source_key: spells-that-dont-suck_phantasm
+- en: Phantasmal Horror
+  uk: Фантасмальний жах
+  source_key: spells-that-dont-suck_phantasmal-horror
+- en: Phantasmal Nightmares
+  uk: Фантасмальні кошмари
+  source_key: spells-that-dont-suck_phantasmal-nightmares
+- en: Phantasmal Talons
+  uk: Примарні пазурі
+  source_key: a5e-ag_phantasmal-talons
+- en: Phantom Dragon
+  uk: Примарний дракон
+  source_key: deepm_phantom-dragon
+- en: Pincer
+  uk: Кліщі
+  source_key: toh_pincer
+- en: Piper's Lure
+  uk: Принада сопілкаря
+  source_key: toh_pipers-lure
+- en: Pitfall
+  uk: Яма-пастка
+  source_key: deepm_pitfall
+- en: Poison Fang
+  uk: Отруйне ікло
+  source_key: spells-that-dont-suck_poison-fang
+- en: Poison Skin
+  uk: Отруйна шкіра
+  source_key: a5e-ag_poison-skin
+- en: Poisoned Volley
+  uk: Отруйний залп
+  source_key: deepm_poisoned-volley
+- en: Portal Jaunt
+  uk: Мандрівка порталом
+  source_key: toh_portal-jaunt
+- en: Portal Trap
+  uk: Пастка-портал
+  source_key: toh_portal-trap
+- en: Potency of the Pack
+  uk: Сила зграї
+  source_key: deepm_potency-of-the-pack
+- en: Power Word Fling
+  uk: 'Слово сили: кидок'
+  source_key: toh_power-word-fling
+- en: Power Word Kneel
+  uk: 'Слово сили: навколішки'
+  source_key: deepm_power-word-kneel
+- en: Power Word Nap
+  uk: 'Слово сили: дрімота'
+  source_key: spells-that-dont-suck_power-word-nap
+- en: Power Word Rend
+  uk: 'Слово сили: розрив'
+  source_key: toh_power-word-rend
+- en: Primal Infusion
+  uk: Первісне вливання
+  source_key: deepm_primal-infusion
+- en: Prismatic Bolt
+  uk: Призматичний болт
+  source_key: spells-that-dont-suck_prismatic-bolt
+- en: Prismatic Ray
+  uk: Призматичний промінь
+  source_key: deepm_prismatic-ray
+- en: Protection from the Void
+  uk: Захист від Порожнечі
+  source_key: deepm_protection-from-the-void
+- en: Protective Ice
+  uk: Захисний лід
+  source_key: deepm_protective-ice
+- en: Psychic Skewer
+  uk: Психічний рожен
+  source_key: spells-that-dont-suck_psychic-skewer
+- en: Psychokinesis
+  uk: Психокінез
+  source_key: spells-that-dont-suck_psychokinesis
+- en: Puff of Smoke
+  uk: Клуб диму
+  source_key: deepm_puff-of-smoke
+- en: Pummelstone
+  uk: Каменебій
+  source_key: deepm_pummelstone
+  variants:
+  - камінний кулак
+- en: Pyroclasm
+  uk: Піроклазм
+  source_key: deepm_pyroclasm
+- en: Quick Time
+  uk: Швидкий час
+  source_key: deepm_quick-time
+- en: Quicken
+  uk: Пожвавлення
+  source_key: deepm_quicken
+  note: 'не плутати з deepm_accelerate («Пришвидшення»): Quicken — «Пожвавлення» (d4 до ініціативи); «Прискорення» — Haste
+    у dnd'
+- en: Quicksilver Mantle
+  uk: Ртутна мантія
+  source_key: deepm_quicksilver-mantle
+- en: Quintessence
+  uk: Квінтесенція
+  source_key: deepm_quintessence
+- en: Rage of the Meek
+  uk: Гнів лагідних
+  source_key: a5e-ag_rage-of-the-meek
+- en: Raid the Lair
+  uk: Набіг на лігво
+  source_key: deepm_raid-the-lair
+- en: Rain of Blades
+  uk: Дощ клинків
+  source_key: deepm_rain-of-blades
+- en: Rain of Fire
+  uk: Вогняний дощ
+  source_key: spells-that-dont-suck_rain-of-fire
+- en: Raise Hell
+  uk: Влаштувати пекло
+  source_key: a5e-ag_raise-hell
+- en: Ray of Alchemical Negation
+  uk: Промінь алхімічного заперечення
+  source_key: deepm_ray-of-alchemical-negation
+- en: Ray of Life Suppression
+  uk: Промінь пригнічення життя
+  source_key: deepm_ray-of-life-suppression
+- en: Reanimation
+  uk: Реанімація
+  source_key: spells-that-dont-suck_reanimation
+- en: Reanimation, Greater
+  uk: Велика реанімація
+  source_key: spells-that-dont-suck_reanimation-greater
+- en: Reaper's Knell
+  uk: Дзвін жнеця
+  source_key: toh_reapers-knell
+- en: Reaver Spirit
+  uk: Дух грабіжника
+  source_key: deepm_reaver-spirit
+- en: Rebounding Bolt
+  uk: Рикошетний розряд
+  source_key: toh_rebounding-bolt
+- en: Rejuvenation
+  uk: Омолодження
+  source_key: spells-that-dont-suck_rejuvenation
+- en: Reposition
+  uk: Перестановка
+  source_key: deepm_reposition
+- en: Repulsing Wall
+  uk: Стіна відсічі
+  source_key: toh_repulsing-wall
+- en: Reset
+  uk: Скидання
+  source_key: deepm_reset
+- en: Retribution
+  uk: Відплата
+  source_key: toh_retribution
+- en: Reverberate
+  uk: Відлуння
+  source_key: deepm_reverberate
+- en: Revive Beast
+  uk: Воскресіння звіра
+  source_key: deepm_revive-beast
+- en: Right the Stars
+  uk: Вирівнювання зірок
+  source_key: deepm_right-the-stars
+- en: Ring Strike
+  uk: Удар кільцем
+  source_key: deepm_ring-strike
+- en: Ring Ward
+  uk: Кільце захисту
+  source_key: deepm_ring-ward
+- en: Riptide
+  uk: Зворотна течія
+  source_key: deepm_riptide
+  note: 'однойменне закляття з іншої книжки: spells-that-dont-suck_riptide — своя назва'
+- en: Riptide
+  uk: Підводна течія
+  source_key: spells-that-dont-suck_riptide
+  note: 'однойменне закляття з іншої книжки: deepm_riptide — своя назва'
+- en: Rockfall Ward
+  uk: Захист від обвалу
+  source_key: toh_rockfall-ward
+- en: Rolling Thunder
+  uk: Розкотистий грім
+  source_key: deepm_rolling-thunder
+- en: Rot
+  uk: Гниль
+  source_key: spells-that-dont-suck_rot
+- en: Rotting Corpse
+  uk: Зогнилий труп
+  source_key: deepm_rotting-corpse
+- en: Rune of Imprisonment
+  uk: Руна ув’язнення
+  source_key: deepm_rune-of-imprisonment
+- en: Sacred Circle
+  uk: Священне коло
+  source_key: spells-that-dont-suck_sacred-circle
+- en: Sacred Strikes
+  uk: Священні удари
+  source_key: spells-that-dont-suck_sacred-strikes
+- en: Sacrifice Pawn
+  uk: Жертва пішака
+  source_key: toh_sacrifice-pawn
+- en: Sacrificial Healing
+  uk: Жертовне зцілення
+  source_key: toh_sacrificial-healing
+- en: Safe Transposition
+  uk: Безпечна заміна
+  source_key: toh_safe-transposition
+- en: Safekeeping
+  uk: Схов
+  source_key: spells-that-dont-suck_safekeeping
+- en: Salt Lash
+  uk: Соляний батіг
+  source_key: deepm_salt-lash
+- en: Sand Ship
+  uk: Піщаний корабель
+  source_key: deepm_sand-ship
+- en: Sanguine Horror
+  uk: Кривавий жах
+  source_key: deepm_sanguine-horror
+- en: Scale Rot
+  uk: Гниль лусок
+  source_key: deepm_scale-rot
+- en: Scentless
+  uk: Без запаху
+  source_key: deepm_scentless
+- en: Scintillant Blast
+  uk: Іскристий вибух
+  source_key: spells-that-dont-suck_scintillant-blast
+- en: Screaming Ray
+  uk: Промінь крику
+  source_key: deepm_screaming-ray
+- en: Scribe
+  uk: Переписувач
+  source_key: deepm_scribe
+- en: Scry Ambush
+  uk: Передбачення засідки
+  source_key: deepm_scry-ambush
+- en: Sculpt Snow
+  uk: Ліплення зі снігу
+  source_key: deepm_sculpt-snow
+- en: Seal Away
+  uk: Запечатування
+  source_key: spells-that-dont-suck_seal-away
+- en: Seal of Sanctuary
+  uk: Печатка святилища
+  source_key: deepm_seal-of-sanctuary
+- en: Searing Equation
+  uk: Пекуче рівняння
+  source_key: a5e-ag_searing-equation
+- en: Searing Sun
+  uk: Пекуче сонце
+  source_key: deepm_searing-sun
+- en: Secret Blind
+  uk: Таємна схованка
+  source_key: toh_secret-blind
+- en: Secret Missive
+  uk: Таємне послання
+  source_key: spells-that-dont-suck_secret-missive
+- en: See Beyond
+  uk: Погляд за межі
+  source_key: deepm_see-beyond
+- en: Seed Bomb
+  uk: Насіннєва бомба
+  source_key: a5e-ag_seed-bomb
+- en: Seed of Destruction
+  uk: Зерно руйнування
+  source_key: deepm_seed-of-destruction
+- en: Seeping Death
+  uk: Просякання смертю
+  source_key: deepm_seeping-death
+- en: Seer’s Reaction
+  uk: Реакція провидця
+  source_key: deepm_seers-reaction
+- en: Semblance of Dread
+  uk: Подоба жаху
+  source_key: deepm_semblance-of-dread
+- en: Shade
+  uk: Тінь
+  source_key: deepm_shade
+- en: Shadow Armor
+  uk: Тіньова броня
+  source_key: deepm_shadow-armor
+- en: Shadow Bite
+  uk: Тіньовий укус
+  source_key: deepm_shadow-bite
+- en: Shadow Blindness
+  uk: Тіньова сліпота
+  source_key: deepm_shadow-blindness
+- en: Shadow Hands
+  uk: Тіньові руки
+  source_key: deepm_shadow-hands
+- en: Shadow Monsters
+  uk: Тіньові монстри
+  source_key: deepm_shadow-monsters
+- en: Shadow Puppets
+  uk: Тіньові ляльки
+  source_key: deepm_shadow-puppets
+- en: Shadow Trove
+  uk: Тіньова скарбниця
+  source_key: deepm_shadow-trove
+- en: Shadows Brought to Light
+  uk: Тіні викривають
+  source_key: deepm_shadows-brought-to-light
+- en: Shadowy Retribution
+  uk: Тіньова відплата
+  source_key: deepm_shadowy-retribution
+- en: Shape Winds
+  uk: Формування вітрів
+  source_key: spells-that-dont-suck_shape-winds
+- en: Shared Frenzy
+  uk: Спільне шаленство
+  source_key: toh_shared-frenzy
+- en: Shared Sacrifice
+  uk: Спільна жертва
+  source_key: deepm_shared-sacrifice
+- en: Shatter Mind
+  uk: Розтрощення розуму
+  source_key: spells-that-dont-suck_shatter-mind
+- en: Shattering Barrage
+  uk: Розбивний залп
+  source_key: a5e-ag_shattering-barrage
+- en: Sheen of Ice
+  uk: Блиск криги
+  source_key: deepm_sheen-of-ice
+- en: Shifting the Odds
+  uk: Зміна шансів
+  source_key: deepm_shifting-the-odds
+- en: Shiver
+  uk: Тремтіння
+  source_key: deepm_shiver
+- en: Shocking Volley
+  uk: Електричний шквал
+  source_key: toh_shocking-volley
+- en: Shroud of Death
+  uk: Покров смерті
+  source_key: deepm_shroud-of-death
+- en: Sidestep Arrow
+  uk: Крок убік від стріли
+  source_key: deepm_sidestep-arrow
+- en: Sightburst
+  uk: Сплеск зору
+  source_key: toh_sightburst
+- en: Sign of Koth
+  uk: Знак Кота
+  source_key: deepm_sign-of-koth
+- en: Silhouette
+  uk: Силует
+  source_key: deepm_silhouette
+- en: Silvershout
+  uk: Срібний крик
+  source_key: toh_silvershout
+- en: Siphon Life
+  uk: Відкачування життя
+  source_key: spells-that-dont-suck_siphon-life
+- en: Sir Mittinz’s Move Curse
+  uk: Прокляття переміщення сера Міттінза
+  source_key: deepm_sir-mittinzs-move-curse
+- en: Sky Omen
+  uk: Небесна ознака
+  source_key: spells-that-dont-suck_sky-omen
+- en: Sleep of the Deep
+  uk: Сон глибин
+  source_key: deepm_sleep-of-the-deep
+- en: Slippery Fingers
+  uk: Слизькі пальці
+  source_key: deepm_slippery-fingers
+- en: Slither
+  uk: Сповзання
+  source_key: deepm_slither
+  variants:
+  - ковзання
+  context: «ковзання» — помилка лише як назва закляття Slither. Skating, glide («Зілля ковзання», «Сандалі піщаного ковзання»,
+    «Зимове ковзання», «Кам’яне ковзання») — правильно.
+- en: Smelting Blast
+  uk: Плавильний розряд
+  source_key: toh_smelting-blast
+- en: Sneer
+  uk: Глузлива гримаса
+  source_key: toh_sneer
+- en: Snow Boulder
+  uk: Сніговий валун
+  source_key: deepm_snow-boulder
+  variants:
+  - сніжна брила
+- en: Snow Fort
+  uk: Сніговий форт
+  source_key: deepm_snow-fort
+- en: Snowy Coat
+  uk: Сніжне вбрання
+  source_key: deepm_snowy-coat
+- en: Song of the Forest
+  uk: Пісня лісу
+  source_key: deepm_song-of-the-forest
+- en: Sonic Rift
+  uk: Звуковий розлом
+  source_key: spells-that-dont-suck_sonic-rift
+- en: Soul Transfer
+  uk: Перенесення душі
+  source_key: spells-that-dont-suck_soul-transfer
+- en: Soulwrought Fists
+  uk: Кулаки, викуті душею
+  source_key: a5e-ag_soulwrought-fists
+- en: Sparking Shot
+  uk: Іскровий постріл
+  source_key: spells-that-dont-suck_sparking-shot
+- en: Speak with Inanimate Object
+  uk: Розмова з неживим предметом
+  source_key: deepm_speak-with-inanimate-object
+- en: Speak with Nature
+  uk: Розмова з природою
+  source_key: spells-that-dont-suck_speak-with-nature
+- en: Spectral Champion
+  uk: Примарний чемпіон
+  source_key: spells-that-dont-suck_spectral-champion
+- en: Spell Glyph
+  uk: Накреслення заклять
+  source_key: spells-that-dont-suck_spell-glyph
+  variants:
+  - чарівне накреслення
+  context: Лише назва закляття Spell Glyph. Загальне «a spell glyph» («чарівне накреслення» серед пасток) лишається.
+- en: Spiked Barricade
+  uk: Барикада з шипів
+  source_key: toh_spiked-barricade
+- en: Spin
+  uk: Обертання
+  source_key: deepm_spin
+- en: Spinning Axes
+  uk: Крутні сокири
+  source_key: deepm_spinning-axes
+- en: Spirit Remnant
+  uk: Залишок духу
+  source_key: spells-that-dont-suck_spirit-remnant
+- en: Spite
+  uk: Злоба
+  source_key: toh_spite
+- en: Spiteful Weapon
+  uk: Злопам’ятна зброя
+  source_key: deepm_spiteful-weapon
+- en: Sporesight
+  uk: Зір спор
+  source_key: a5e-ag_sporesight
+- en: Spreadshot
+  uk: Розсіяний постріл
+  source_key: spells-that-dont-suck_spreadshot
+- en: Spur Mount
+  uk: Пришпорити скакуна
+  source_key: deepm_spur-mount
+- en: Staff of Violet Fire
+  uk: Посох фіолетового вогню
+  source_key: deepm_staff-of-violet-fire
+- en: Stanch
+  uk: Спинення крові
+  source_key: deepm_stanch
+- en: Star's Heart
+  uk: Серце зорі
+  source_key: deepm_stars-heart
+- en: Starburst
+  uk: Зоряний спалах
+  source_key: deepm_starburst
+- en: Starfall
+  uk: Зорепад
+  source_key: deepm_starfall
+- en: Starry Vision
+  uk: Зоряне видіння
+  source_key: deepm_starry-vision
+- en: Steal Warmth
+  uk: Викрадення тепла
+  source_key: deepm_steal-warmth
+- en: Steam Blast
+  uk: Паровий вибух
+  source_key: deepm_steam-blast
+- en: Steam Gout
+  uk: Паровий викид
+  source_key: toh_steam-gout
+- en: Steam Whistle
+  uk: Паровий свисток
+  source_key: deepm_steam-whistle
+- en: Stench of Rot
+  uk: Сморід гнилі
+  source_key: deepm_stench-of-rot
+- en: Stinging Insects
+  uk: Жальні комахи
+  source_key: spells-that-dont-suck_stinging-insects
+- en: Stone Aegis
+  uk: Кам’яна егіда
+  source_key: toh_stone-aegis
+- en: Stone Fetch
+  uk: Кам’яний двійник
+  source_key: toh_stone-fetch
+- en: Stone Pact
+  uk: Кам’яна угода
+  source_key: spells-that-dont-suck_stone-pact
+- en: Storm Kick
+  uk: Грозовий удар ногою
+  source_key: a5e-ag_storm-kick
+- en: Storm of Wings
+  uk: Буря крил
+  source_key: deepm_storm-of-wings
+- en: Stormcloud
+  uk: Грозова хмара
+  source_key: spells-that-dont-suck_stormcloud
+- en: Stream of Flame
+  uk: Потік полум’я
+  source_key: spells-that-dont-suck_stream-of-flame
+- en: Sudden Dawn
+  uk: Раптовий світанок
+  source_key: deepm_sudden-dawn
+- en: Sudden Slue
+  uk: Ведмежа навала
+  source_key: toh_sudden-slue
+- en: Sudden Stampede
+  uk: Раптовий тупіт копит
+  source_key: toh_sudden-stampede
+- en: Summon Animal Spirit
+  uk: Виклик духа звіра
+  source_key: spells-that-dont-suck_summon-animal-spirit
+- en: Summon Eldritch Servitor
+  uk: Виклик містичного слуги
+  source_key: deepm_summon-eldritch-servitor
+- en: Summon Golem
+  uk: Виклик голема
+  source_key: spells-that-dont-suck_summon-golem
+- en: Summon Grave Spirit
+  uk: Виклик духа могили
+  source_key: spells-that-dont-suck_summon-grave-spirit
+- en: Summon Star
+  uk: Виклик зорі
+  source_key: deepm_summon-star
+- en: Surge Dampener
+  uk: Гаситель сплесків
+  source_key: deepm_surge-dampener
+- en: Surprise Blessing
+  uk: Несподіване благословення
+  source_key: deepm_surprise-blessing
+- en: Symbol of Resilience
+  uk: Символ стійкості
+  source_key: spells-that-dont-suck_symbol-of-resilience
+- en: Symbol of Sorcery
+  uk: Символ чародійства
+  source_key: deepm_symbol-of-sorcery
+- en: Synaptic Shockwave
+  uk: Синаптична ударна хвиля
+  source_key: spells-that-dont-suck_synaptic-shockwave
+- en: Synaptic Spear
+  uk: Синаптичний спис
+  source_key: spells-that-dont-suck_synaptic-spear
+- en: Talons of a Hungry Land
+  uk: Пазурі голодної землі
+  source_key: deepm_talons-of-a-hungry-land
+- en: Targeting Foreknowledge
+  uk: Передзнання цілі
+  source_key: deepm_targeting-foreknowledge
+- en: Tearful Sonnet
+  uk: Плаксивий сонет
+  source_key: a5e-ag_tearful-sonnet
+- en: Tempest
+  uk: Буря
+  source_key: spells-that-dont-suck_tempest
+  note: не плутати з toh_gale («Буревій»); «Шквал» — Gust у dnd
+- en: Thin the Ice
+  uk: Витончення криги
+  source_key: deepm_thin-the-ice
+- en: Thought Wisp
+  uk: Пасмо думки
+  source_key: spells-that-dont-suck_thought-wisp
+- en: Thousand Darts
+  uk: Тисяча дротиків
+  source_key: deepm_thousand-darts
+- en: Throes of Ecstasy
+  uk: Корчі екстазу
+  source_key: deepm_throes-of-ecstasy
+- en: Thunder Bolt
+  uk: Громовий снаряд
+  source_key: deepm_thunder-bolt
+- en: Thunder Burst
+  uk: Громовий вибух
+  source_key: spells-that-dont-suck_thunder-burst
+- en: Thunderous Charge
+  uk: Громовий натиск
+  source_key: deepm_thunderous-charge
+- en: Thunderous Stampede
+  uk: Громова навала
+  source_key: deepm_thunderous-stampede
+- en: Thunderous Wave
+  uk: Грозова хвиля
+  source_key: deepm_thunderous-wave
+- en: Thunderstorm
+  uk: Гроза
+  source_key: deepm_thunderstorm
+- en: Tidal Barrier
+  uk: Припливний бар’єр
+  source_key: deepm_tidal-barrier
+- en: Time in a Bottle
+  uk: Час у пляшці
+  source_key: deepm_time-in-a-bottle
+- en: Time Jump
+  uk: Стрибок у часі
+  source_key: deepm_time-jump
+- en: Time Loop
+  uk: Петля часу
+  source_key: deepm_time-loop
+- en: Time Slippage
+  uk: Зсув часу
+  source_key: deepm_time-slippage
+- en: Time Step
+  uk: Крок у часі
+  source_key: deepm_time-step
+- en: Time Vortex
+  uk: Часовий вир
+  source_key: deepm_time-vortex
+- en: Timely Distraction
+  uk: Вчасне відволікання
+  source_key: deepm_timely-distraction
+- en: Tireless
+  uk: Невтомність
+  source_key: deepm_tireless
+- en: Toadstool Ring
+  uk: Кільце поганок
+  source_key: toh_toadstool-ring
+- en: Tongue of Sand
+  uk: Язик піску
+  source_key: deepm_tongue-of-sand
+- en: Tongue Tied
+  uk: Зв’язаний язик
+  source_key: deepm_tongue-tied
+- en: Toothless Beast
+  uk: Беззубий звір
+  source_key: toh_toothless-beast
+- en: Torrent of Fire
+  uk: Потік вогню
+  source_key: deepm_torrent-of-fire
+- en: Touch of Filth
+  uk: Дотик бруду
+  source_key: spells-that-dont-suck_touch-of-filth
+- en: Touch of the Unliving
+  uk: Дотик неживого
+  source_key: deepm_touch-of-the-unliving
+- en: Tracer
+  uk: Маячок
+  source_key: deepm_tracer
+- en: Traveler's Ward
+  uk: Оберіг мандрівника
+  source_key: a5e-ag_travelers-ward
+- en: Treasure Chasm
+  uk: Скарбова ущелина
+  source_key: deepm_treasure-chasm
+- en: Tree Heal
+  uk: Зцілення дерева
+  source_key: deepm_tree-heal
+- en: Tree Running
+  uk: Біг по деревах
+  source_key: deepm_tree-running
+- en: Tree Speak
+  uk: Розмова з деревом
+  source_key: deepm_tree-speak
+- en: Trench
+  uk: Рів
+  source_key: deepm_trench
+- en: Trick Question
+  uk: Підступне запитання
+  source_key: deepm_trick-question
+- en: Triumph of Ice
+  uk: Тріумф криги
+  source_key: deepm_triumph-of-ice
+- en: Trollish Charge
+  uk: Тролячий натиск
+  source_key: toh_trollish-charge
+- en: Twist the Skein
+  uk: Скручування пасма
+  source_key: deepm_twist-the-skein
+- en: Twister
+  uk: Смерч
+  source_key: spells-that-dont-suck_twister
+- en: Umbral Storm
+  uk: Сутінкова буря
+  source_key: deepm_umbral-storm
+- en: Unbridled Fury
+  uk: Нестримана лють
+  source_key: spells-that-dont-suck_unbridled-fury
+- en: Uncontrollable Transformation
+  uk: Неконтрольоване перетворення
+  source_key: deepm_uncontrollable-transformation
+- en: Undermine Armor
+  uk: Підрив броні
+  source_key: deepm_undermine-armor
+- en: Unearth Legend
+  uk: Розкопування легенди
+  source_key: spells-that-dont-suck_unearth-legend
+- en: Unerring Sentry
+  uk: Безпомилковий вартовий
+  source_key: spells-that-dont-suck_unerring-sentry
+- en: Unholy Defiance
+  uk: Нечестива непокора
+  source_key: deepm_unholy-defiance
+- en: Unholy Star
+  uk: Нечестива зоря
+  source_key: a5e-ag_unholy-star
+- en: Unleash Effigy
+  uk: Звільнення подобизни
+  source_key: deepm_unleash-effigy
+- en: Unluck On That
+  uk: Невдача на це
+  source_key: deepm_unluck-on-that
+- en: Unseen Strangler
+  uk: Невидимий душитель
+  source_key: deepm_unseen-strangler
+- en: Venomous Succor
+  uk: Отруйне полегшення
+  source_key: a5e-ag_venomous-succor
+- en: Vine Carpet
+  uk: Килим із лози
+  source_key: toh_vine-carpet
+- en: Vine Trestle
+  uk: Лозяна естакада
+  source_key: deepm_vine-trestle
+- en: Visage of Madness
+  uk: Лик божевілля
+  source_key: deepm_visage-of-madness
+  variants:
+  - лик безумства
+- en: Vital Mark
+  uk: Життєва мітка
+  source_key: deepm_vital-mark
+- en: Void Rift
+  uk: Розлом Порожнечі
+  source_key: deepm_void-rift
+- en: Void Strike
+  uk: Удар Порожнечі
+  source_key: deepm_void-strike
+- en: Volley Shield
+  uk: Щит від залпів
+  source_key: deepm_volley-shield
+- en: Vomit Tentacles
+  uk: Щупальця з рота
+  source_key: deepm_vomit-tentacles
+- en: Voorish Sign
+  uk: Вуріанський знак
+  source_key: deepm_voorish-sign
+  variants:
+  - вуріський знак
+- en: Waft
+  uk: Ширяння
+  source_key: deepm_waft
+- en: Walk the Twisted Path
+  uk: Хід звивистим шляхом
+  source_key: deepm_walk-the-twisted-path
+- en: Walking Wall
+  uk: Ходяча стіна
+  source_key: deepm_walking-wall
+- en: Wall of Dust
+  uk: Стіна пилу
+  source_key: spells-that-dont-suck_wall-of-dust
+- en: Wall of Flesh
+  uk: Стіна плоті
+  source_key: a5e-ag_wall-of-flesh
+- en: Wall of Time
+  uk: Стіна часу
+  source_key: deepm_wall-of-time
+- en: War Horn
+  uk: Бойовий ріг
+  source_key: toh_war-horn
+- en: Warding Sigil
+  uk: Захисна печатка
+  source_key: spells-that-dont-suck_warding-sigil
+- en: Warning Shout
+  uk: Застережний вигук
+  source_key: deepm_warning-shout
+- en: Warp Mind and Matter
+  uk: Спотворення розуму й матерії
+  source_key: deepm_warp-mind-and-matter
+  variants:
+  - викривлення розуму й матерії
+- en: Warrior's Instincts
+  uk: Інстинкти воїна
+  source_key: a5e-ag_warriors-instincts
+- en: Water Wall
+  uk: Водяна стіна
+  source_key: spells-that-dont-suck_water-wall
+- en: Wayfinding
+  uk: Пошук шляху
+  source_key: spells-that-dont-suck_wayfinding
+- en: Weapon of Blood
+  uk: Зброя з крові
+  source_key: deepm_weapon-of-blood
+- en: Weiler’s Ward
+  uk: Захист Вайлера
+  source_key: deepm_weilers-ward
+- en: Wellspring
+  uk: Джерело
+  source_key: spells-that-dont-suck_wellspring
+- en: Whirling Blades
+  uk: Вихор клинків
+  source_key: spells-that-dont-suck_whirling-blades
+- en: Whirling Water
+  uk: Вихрова вода
+  source_key: spells-that-dont-suck_whirling-water
+- en: Whirlpool
+  uk: Водоверть
+  source_key: spells-that-dont-suck_whirlpool
+- en: Whirlwind Kick
+  uk: Удар ногою-вихор
+  source_key: a5e-ag_whirlwind-kick
+- en: Wild Hunt
+  uk: Дике полювання
+  source_key: toh_wild-hunt
+- en: Wild Shield
+  uk: Дикий щит
+  source_key: deepm_wild-shield
+- en: Wind Lash
+  uk: Батіг вітру
+  source_key: deepm_wind-lash
+- en: Wind of the Hereafter
+  uk: Вітер потойбіччя
+  source_key: deepm_wind-of-the-hereafter
+- en: Wind Tunnel
+  uk: Вітряний тунель
+  source_key: deepm_wind-tunnel
+- en: Wind Up
+  uk: Накрутка
+  source_key: a5e-ag_wind-up
+- en: Winter's Radiance
+  uk: Сяйво зими
+  source_key: deepm_winters-radiance
+- en: Winterdark
+  uk: Зимова темрява
+  source_key: deepm_winterdark
+- en: Wintry Glide
+  uk: Зимове ковзання
+  source_key: deepm_wintry-glide
+- en: Withered Sight
+  uk: Зів’ялий зір
+  source_key: deepm_withered-sight
+- en: Withering Field
+  uk: Поле в’янення
+  source_key: spells-that-dont-suck_withering-field
+- en: Wolfsong
+  uk: Вовча пісня
+  source_key: deepm_wolfsong
+- en: Word of Misfortune
+  uk: Слово нещастя
+  source_key: deepm_word-of-misfortune
+- en: Wormway
+  uk: Шлях хробака
+  source_key: a5e-ag_wormway
+- en: Wound
+  uk: Рана
+  source_key: spells-that-dont-suck_wound
+- en: Wresting Wind
+  uk: Вітер-вириватель
+  source_key: deepm_wresting-wind
+  variants:
+  - виривання вітром
+- en: Writhing Arms
+  uk: Звивисті руки
+  source_key: deepm_writhing-arms
+- en: Writhing Transformation
+  uk: Звивисте перетворення
+  source_key: a5e-ag_writhing-transformation
+- en: Yellow Sign
+  uk: Жовтий знак
+  source_key: deepm_yellow-sign
+dnd_spells:
+- en: Acid Splash
+  uk: Кислотний сплеск
+  referenced: 8
+- en: Alarm
+  uk: Тривога
+  referenced: 1
+- en: Alter Self
+  uk: Зміна форми
+  referenced: 4
+- en: Animal Friendship
+  uk: Дружба з тваринами
+  referenced: 1
+- en: Animate Dead
+  uk: Оживлення мертвих
+  referenced: 2
+- en: Animate Objects
+  uk: Оживлення предметів
+  referenced: 3
+- en: Antimagic Field
+  uk: Поле антимагії
+  referenced: 1
+- en: Arcane Lock
+  uk: Чарівний замок
+  referenced: 16
+- en: Astral Projection
+  uk: Астральна проекція
+  referenced: 2
+- en: Augury
+  uk: Ворожба
+  referenced: 5
+- en: Bane
+  uk: Лихо
+  referenced: 1
+- en: Banishment
+  uk: Вигнання
+  referenced: 2
+- en: Barkskin
+  uk: Дубова шкіра
+  referenced: 5
+- en: Beacon of Hope
+  uk: Маяк надії
+  referenced: 1
+- en: Bestow Curse
+  uk: Накласти прокляття
+  referenced: 6
+- en: Bless
+  uk: Благословення
+  referenced: 1
+- en: Blight
+  uk: В’янення
+  referenced: 1
+- en: Call Lightning
+  uk: Виклик блискавки
+  referenced: 1
+- en: Calm Emotions
+  uk: Заспокоєння емоцій
+  referenced: 2
+- en: Charm Person
+  uk: Зачарування особи
+  referenced: 5
+- en: Chill Touch
+  uk: Крижаний дотик
+  referenced: 4
+- en: Circle of Death
+  uk: Коло смерті
+  referenced: 2
+- en: Cloudkill
+  uk: Смертельна хмара
+  referenced: 1
+- en: Color Spray
+  uk: Різнобарвний сплеск
+  referenced: 2
+- en: Command
+  uk: Наказ
+  referenced: 2
+- en: Comprehend Languages
+  uk: Розуміння мов
+  referenced: 3
+- en: Cone of Cold
+  uk: Конус холоду
+  referenced: 2
+- en: Confusion
+  uk: Замішання
+  referenced: 3
+- en: Conjure Animals
+  uk: Виклик тварин
+  referenced: 5
+- en: Conjure Fey
+  uk: Виклик феї
+  referenced: 1
+- en: Conjure Woodland Beings
+  uk: Виклик лісових істот
+  referenced: 2
+- en: Contagion
+  uk: Зараза
+  referenced: 1
+- en: Control Water
+  uk: Керування водою
+  referenced: 2
+- en: Control Weather
+  uk: Керування погодою
+  referenced: 3
+- en: Counterspell
+  uk: Контрзакляття
+  referenced: 1
+- en: Create Food and Water
+  uk: Створення їжі та води
+  referenced: 1
+- en: Create Undead
+  uk: Створення нежиті
+  referenced: 1
+- en: Cure Wounds
+  uk: Лікування ран
+  referenced: 8
+- en: Dancing Lights
+  uk: Танцівні вогники
+  referenced: 1
+- en: Darkness
+  uk: Темрява
+  referenced: 9
+- en: Darkvision
+  uk: Темний зір
+  referenced: 1
+- en: Daylight
+  uk: Денне світло
+  referenced: 1
+- en: Death Ward
+  uk: Оберіг від смерті
+  referenced: 1
+- en: Detect Evil and Good
+  uk: Виявлення зла та добра
+  referenced: 3
+- en: Detect Magic
+  uk: Виявлення магії
+  referenced: 10
+- en: Detect Poison and Disease
+  uk: Виявлення отрут та хвороб
+  referenced: 6
+- en: Detect Thoughts
+  uk: Виявлення думок
+  referenced: 3
+- en: Dimension Door
+  uk: Двері вимірів
+  referenced: 7
+- en: Disguise Self
+  uk: Маскування
+  referenced: 3
+- en: Disintegrate
+  uk: Розпад
+  referenced: 4
+- en: Dispel Evil and Good
+  uk: Розвіювання зла та добра
+  referenced: 2
+- en: Dispel Magic
+  uk: Розвіювання магії
+  referenced: 22
+- en: Divination
+  uk: Ворожіння
+  referenced: 3
+- en: Divine Favor
+  uk: Божественна прихильність
+  referenced: 1
+- en: Divine Word
+  uk: Божественне слово
+  referenced: 1
+- en: Dominate Monster
+  uk: Панування над чудовиськом
+  referenced: 1
+- en: Dominate Person
+  uk: Панування над особою
+  referenced: 3
+- en: Dragon’s Breath
+  uk: Подих дракона
+  referenced: 2
+- en: Dream
+  uk: Сновидіння
+  referenced: 1
+- en: Enlarge/Reduce
+  uk: Збільшення/зменшення
+  referenced: 3
+- en: Entangle
+  uk: Сплутування
+  referenced: 2
+- en: Enthrall
+  uk: Заворожування
+  referenced: 1
+- en: Faerie Fire
+  uk: Вогонь фей
+  referenced: 4
+- en: False Life
+  uk: Хибне життя
+  referenced: 3
+- en: Fear
+  uk: Страх
+  referenced: 1
+- en: Feather Fall
+  uk: Легкість пір’їнки
+  referenced: 2
+- en: Find Familiar
+  uk: Знайти фамільяра
+  referenced: 1
+- en: Find the Path
+  uk: Знайти дорогу
+  referenced: 3
+- en: Fire Bolt
+  uk: Вогняна стріла
+  referenced: 1
+- en: Flame Strike
+  uk: Вогняний удар
+  referenced: 2
+- en: Flaming Sphere
+  uk: Палаюча сфера
+  referenced: 2
+- en: Flesh to Stone
+  uk: Плоть у камінь
+  referenced: 1
+- en: Fog Cloud
+  uk: Туманна хмара
+  referenced: 15
+- en: Freedom of Movement
+  uk: Свобода руху
+  referenced: 1
+- en: Frostbite
+  uk: Обмороження
+  referenced: 1
+- en: Gaseous Form
+  uk: Газоподібна форма
+  referenced: 5
+- en: Geas
+  uk: Ґеас
+  referenced: 1
+- en: Gentle Repose
+  uk: Тихий спочинок
+  referenced: 9
+- en: Giant Insect
+  uk: Гігантська комаха
+  referenced: 1
+- en: Goodberry
+  uk: Чарівна ягода
+  referenced: 4
+- en: Grease
+  uk: Мастило
+  referenced: 2
+  variants:
+  - жир
+  context: Лише назва закляття («закляття жир» → «Мастило»). Прикметник «жирний» (greasy) лишається.
+- en: Greater Restoration
+  uk: Вище відновлення
+  referenced: 24
+- en: Guidance
+  uk: Настанова
+  referenced: 4
+- en: Guiding Bolt
+  uk: Направлений розряд
+  referenced: 2
+- en: Gust of Wind
+  uk: Порив вітру
+  referenced: 6
+- en: Haste
+  uk: Прискорення
+  referenced: 4
+- en: Heal
+  uk: Зцілення
+  referenced: 3
+- en: Heroes’ Feast
+  uk: Бенкет героїв
+  referenced: 7
+  variants:
+  - героїчний бенкет
+- en: Hold Monster
+  uk: Утримання чудовиська
+  referenced: 2
+- en: Hold Person
+  uk: Утримання особи
+  referenced: 1
+- en: Hypnotic Pattern
+  uk: Гіпнотичний візерунок
+  referenced: 2
+- en: Ice Storm
+  uk: Крижана буря
+  referenced: 2
+- en: Identify
+  uk: Розпізнавання
+  referenced: 5
+- en: Illusory Dragon
+  uk: Ілюзорний дракон
+  referenced: 2
+- en: Insect Plague
+  uk: Комашина чума
+  referenced: 1
+- en: Invisibility
+  uk: Невидимість
+  referenced: 1
+- en: Jump
+  uk: Стрибок
+  referenced: 1
+- en: Knock
+  uk: Відмикання
+  referenced: 6
+- en: Lesser Restoration
+  uk: Менше відновлення
+  referenced: 8
+- en: Life Transference
+  uk: Передача життя
+  referenced: 1
+- en: Light
+  uk: Світло
+  referenced: 5
+- en: Lightning Bolt
+  uk: Удар блискавки
+  referenced: 1
+- en: Locate Creature
+  uk: Пошук істоти
+  referenced: 4
+- en: Locate Object
+  uk: Пошук предмета
+  referenced: 2
+- en: Mage Armor
+  uk: Чарівна броня
+  referenced: 2
+- en: Mage Hand
+  uk: Магічна рука
+  referenced: 1
+- en: Magic Jar
+  uk: Чарівна посудина
+  referenced: 1
+- en: Magic Missile
+  uk: Магічна стріла
+  referenced: 6
+- en: Magic Mouth
+  uk: Магічний рот
+  referenced: 2
+  variants:
+  - чарівні вуста
+- en: Magic Stone
+  uk: Магічний камінь
+  referenced: 1
+- en: Magic Weapon
+  uk: Магічна зброя
+  referenced: 180
+- en: Major Image
+  uk: Досконала ілюзія
+  referenced: 2
+- en: Maze
+  uk: Лабіринт
+  referenced: 3
+- en: Meld into Stone
+  uk: Злиття з каменем
+  referenced: 2
+- en: Mending
+  uk: Лагодження
+  referenced: 1
+- en: Meteor Swarm
+  uk: Метеоритний дощ
+  referenced: 1
+- en: Minor Illusion
+  uk: Мала ілюзія
+  referenced: 2
+- en: Mirror Image
+  uk: Дзеркальне відображення
+  referenced: 1
+- en: Misty Step
+  uk: Туманний крок
+  referenced: 5
+- en: Modify Memory
+  uk: Зміна пам’яті
+  referenced: 4
+- en: Mold Earth
+  uk: Формування землі
+  referenced: 1
+- en: Nondetection
+  uk: Невиявлення
+  referenced: 1
+- en: Pass without Trace
+  uk: Пройти без сліду
+  referenced: 2
+- en: Phantom Steed
+  uk: Примарний кінь
+  referenced: 1
+- en: Planar Binding
+  uk: Планарне підкорення
+  referenced: 1
+- en: Plane Shift
+  uk: Переміщення між планами
+  referenced: 1
+- en: Plant Growth
+  uk: Ріст рослин
+  referenced: 2
+- en: Poison Spray
+  uk: Отруйні бризки
+  referenced: 1
+- en: Polymorph
+  uk: Перевтілення
+  referenced: 5
+- en: Prismatic Spray
+  uk: Призматичний промінь
+  referenced: 1
+- en: Produce Flame
+  uk: Створення вогню
+  referenced: 1
+- en: Protection from Evil and Good
+  uk: Захист від зла та добра
+  referenced: 16
+- en: Protection from Poison
+  uk: Захист від отрути
+  referenced: 9
+- en: Raise Dead
+  uk: Воскресіння мертвих
+  referenced: 4
+- en: Ray of Enfeeblement
+  uk: Промінь слабкості
+  referenced: 1
+- en: Ray of Frost
+  uk: Морозний промінь
+  referenced: 3
+- en: Regenerate
+  uk: Регенерація
+  referenced: 1
+- en: Remove Curse
+  uk: Зняття прокляття
+  referenced: 24
+- en: Resistance
+  uk: Опір
+  referenced: 2
+- en: Resurrection
+  uk: Воскресіння
+  referenced: 1
+- en: Rope Trick
+  uk: Мотузковий трюк
+  referenced: 1
+- en: Sacred Flame
+  uk: Священне полум’я
+  referenced: 1
+- en: Sanctuary
+  uk: Святилище
+  referenced: 1
+- en: Scorching Ray
+  uk: Пекучий промінь
+  referenced: 2
+- en: Scrying
+  uk: Спостереження
+  referenced: 1
+- en: See Invisibility
+  uk: Бачення невидимого
+  referenced: 1
+- en: Shape Water
+  uk: Форма води
+  referenced: 1
+- en: Shield
+  uk: Щит
+  referenced: 3
+- en: Shield of Faith
+  uk: Щит віри
+  referenced: 1
+- en: Silence
+  uk: Тиша
+  referenced: 3
+- en: Silent Image
+  uk: Безмовний образ
+  referenced: 1
+- en: Sleep
+  uk: Сон
+  referenced: 1
+- en: Sleet Storm
+  uk: Буря з мокрим снігом
+  referenced: 3
+- en: Slow
+  uk: Сповільнення
+  referenced: 3
+- en: Spare the Dying
+  uk: Догляд за помираючим
+  referenced: 3
+- en: Speak with Animals
+  uk: Розмова з тваринами
+  referenced: 4
+- en: Speak with Dead
+  uk: Розмова з мертвими
+  referenced: 8
+- en: Speak with Plants
+  uk: Розмова з рослинами
+  referenced: 4
+- en: Spider Climb
+  uk: Павуче лазіння
+  referenced: 1
+- en: Spike Growth
+  uk: Ріст шипів
+  referenced: 2
+- en: Spirit Guardians
+  uk: Духовні охоронці
+  referenced: 1
+- en: Stinking Cloud
+  uk: Смердюча хмара
+  referenced: 1
+- en: Stone Shape
+  uk: Формування каменю
+  referenced: 2
+- en: Suggestion
+  uk: Навіювання
+  referenced: 2
+- en: Teleport
+  uk: Телепортація
+  referenced: 2
+- en: Thaumaturgy
+  uk: Чудотворство
+  referenced: 1
+- en: Thunderwave
+  uk: Громова хвиля
+  referenced: 1
+- en: Time Stop
+  uk: Зупинка часу
+  referenced: 1
+- en: Tree Stride
+  uk: Крок крізь дерева
+  referenced: 2
+  variants:
+  - хода деревами
+- en: True Resurrection
+  uk: Істинне воскресіння
+  referenced: 7
+- en: True Seeing
+  uk: Істинне бачення
+  referenced: 4
+- en: True Strike
+  uk: Точний удар
+  referenced: 1
+- en: Unseen Servant
+  uk: Невидимий слуга
+  referenced: 1
+- en: Vampiric Touch
+  uk: Вампірський дотик
+  referenced: 1
+- en: Vicious Mockery
+  uk: Злісна насмішка
+  referenced: 3
+- en: Wall of Fire
+  uk: Стіна вогню
+  referenced: 3
+- en: Wall of Force
+  uk: Стіна сили
+  referenced: 5
+- en: Wall of Ice
+  uk: Стіна льоду
+  referenced: 1
+- en: Wall of Light
+  uk: Стіна світла
+  referenced: 1
+- en: Wall of Stone
+  uk: Стіна каменю
+  referenced: 2
+- en: Wall of Thorns
+  uk: Стіна шипів
+  referenced: 2
+- en: Wall of Water
+  uk: Стіна води
+  referenced: 1
+- en: Water Breathing
+  uk: Дихання під водою
+  referenced: 2
+- en: Water Walk
+  uk: Ходіння по воді
+  referenced: 2
+- en: Wind Walk
+  uk: Ходіння по вітру
+  referenced: 2
+- en: Wind Wall
+  uk: Стіна вітру
+  referenced: 1
+- en: Wish
+  uk: Бажання
+  referenced: 16
+- en: Word of Recall
+  uk: Слово повернення
+  referenced: 1

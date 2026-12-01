@@ -10,13 +10,15 @@ stricter, with homebrew's own rules:
 - what is not text stays as in the English: `kind`, `source`, `draft.name_en`, numbers, flags and keys of `data`
   (level, school, classes, item type, rarity, …), `mechanics`, `features`;
 - every text (`draft.name_uk`, `draft.text_uk`, the kind's text fields in `data`) is not empty and keeps the
-  English dice (`2d6`, `d20`, `d%`) and numbers, counted both ways (none lost, none added; ordinals compared by their
-  number: `3rd` = `3-го`); keeps its Markdown links (targets, counted) and Markdown shape (paragraphs, list items,
+  English dice (`2d6`, `d20`, `d%`; a table's `D6` matches a Ukrainian table's `К6`) and numbers, counted both ways
+  (none lost, none added; ordinals compared by their number: `3rd` = `3-го`; a number glued to its unit counts:
+  `100gp` = `100 зм`); keeps its Markdown links (targets, counted) and Markdown shape (paragraphs, list items,
   table rows and their cells, headings, `**`, `*`); has no Latin-letter word left (dice and links aside; a Roman
   numeral only where the English field has it, never in `components`); hits no forbidden spelling (the pinned
   glossary's `avoid`; homebrew's `translation/avoid-homebrew.yml`, any case) except inside a multi-word name
   dnd-sheet has, in any case form; uses the typographic apostrophe `’`; keeps each paragraph of `MIN_RATIO_LENGTH`
-  characters or more at 60–180% of the English length; and has about as many sentences as the English (`SENTENCES`);
+  characters or more at 60–180% of the English length; and has about as many sentences as the English (`SENTENCES`;
+  a Ukrainian abbreviation such as «див.» or «т. д.» never ends one);
 - `name_uk` has no parentheses (the site adds the English) and, for a name dnd-sheet has, is dnd-sheet's
   (`translation/names/`, corrected by `translation/names-override.yml`), except the records in `SAME_NAME_AS_DND`.
 """
@@ -55,9 +57,15 @@ ROMAN = frozenset({"I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", 
 #: How many Latin-letter words a problem line names (an untranslated text would list them all).
 LATIN_SHOWN = 10
 
-DICE = re.compile(r"(?<!\w)\d*d(?:\d+|%)(?!\w)")
-#: A number, not a piece of a die, a word or a decimal (`1.5`, `1,5`).
-NUMBER = re.compile(r"(?<![\w.,])\d+(?!\w|[.,]\d)")
+#: A die: `2d6`, `d20`, `d%`, a table header's `D6` (compared as `d6`), and one the source glued to a word (`take1d10`,
+#: `a5d8`).
+DICE = re.compile(r"(?<!\w)\d*[dD](?:\d+|%)(?!\w)|(?<=[^\W\d_])\d+d(?:\d+|%)(?!\w)")
+#: A Ukrainian die in a table row (`| К6 | Ефект |`, `| к20 |`), compared as `d6`, `d20`; elsewhere dice stay `2d6`.
+TABLE_DIE = re.compile(r"(?<!\w)[Кк](\d+|%)(?!\w)")
+#: Units an English source glues to the number (`100gp`, `5ft.`), and the Ukrainian ones.
+UNITS = r"(?:gp|sp|cp|ep|pp|ft|lbs?|mi|зм|ср|мм|ем|пм|фт|фнт)\b"
+#: A number, not a piece of a die, a word or a decimal (`1.5`, `1,5`), or one glued to a unit (`100gp`).
+NUMBER = re.compile(rf"(?<![\w.,])\d+(?={UNITS}|(?!\w|[.,]\d))")
 #: Ordinals, compared by their number: `3rd`, `5th-level` (English), `3-го`, `5-й` (Ukrainian).
 ORDINAL_EN = re.compile(r"(\d+)(?:st|nd|rd|th)\b")
 ORDINAL_UK = re.compile(r"(\d+)-[а-яіїєґ’]+", re.IGNORECASE)
@@ -70,6 +78,8 @@ WRONG_APOSTROPHES = ("'", "ʼ")
 #: A sentence's end: `.`, `!`, `?`, `…` (closing marks after it) before the end of the text or a capital letter
 #: (`3 lb. of oil` is not an end, `3 lb. You` is, in both languages alike).
 SENTENCE_END = re.compile(r"[.!?…]+[*_)»\"”]*(?=\s*$|\s+[«\"“*_(\[]*[A-ZА-ЯІЇЄҐ])")
+#: Ukrainian abbreviations whose dot never ends a sentence («див. „Кодекс істот“», «і т. д.», «с. 5», «10 хв.»).
+ABBREVIATION = re.compile(r"(?<![^\W\d_])(?:[Дд]ив|[Нн]апр|т\.\s?д|т\.\s?ін|т\.\s?п|с|хв|год)\.")
 PARAGRAPH = re.compile(r"\n\s*\n")
 
 
@@ -246,6 +256,15 @@ def _links(text: str) -> Counter[str]:
     return Counter(LINK_TARGET.findall(text)) + Counter(BARE_URL.findall(LINK_TARGET.sub("]", text)))
 
 
+def _dice(text: str) -> Counter[str]:
+    """The dice of a text (links already dropped), lowercase (`D6` → `d6`), with a table row's `К6` as `d6`."""
+    found = Counter(die.lower() for die in DICE.findall(text))
+    for line in text.splitlines():
+        if line.lstrip().startswith("|"):
+            found.update(f"d{size}" for size in TABLE_DIE.findall(line))
+    return found
+
+
 def _numbers(text: str) -> Counter[str]:
     plain = DICE.sub(" ", _without_links(text))
     plain = ORDINAL_UK.sub(r"\1", ORDINAL_EN.sub(r"\1", plain))
@@ -264,7 +283,8 @@ def _counted(what: str, lost: Counter[str], added: Counter[str], key=None) -> It
 
 
 def _sentences(text: str) -> int:
-    return len(SENTENCE_END.findall(_without_links(text)))
+    plain = ABBREVIATION.sub(lambda found: found.group(0)[:-1], _without_links(text))
+    return len(SENTENCE_END.findall(plain))
 
 
 def _ratio(en: str, uk: str) -> str | None:
@@ -295,7 +315,7 @@ def _check_text(en: str, uk: object, rules: Rules, *, prose: bool, roman: bool =
         yield "порожній текст"
         return
     en_plain, uk_plain = _without_links(en), _without_links(uk)
-    en_dice, uk_dice = Counter(DICE.findall(en_plain)), Counter(DICE.findall(uk_plain))
+    en_dice, uk_dice = _dice(en_plain), _dice(uk_plain)
     yield from _counted("кістку", en_dice - uk_dice, uk_dice - en_dice)
     en_numbers, uk_numbers = _numbers(en), _numbers(uk)
     yield from _counted("число", en_numbers - uk_numbers, uk_numbers - en_numbers, key=int)

@@ -1,0 +1,996 @@
+{
+  "records": [
+    {
+      "source_key": "deepm_unluck-on-that",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Невдача на це",
+        "name_en": "Unluck On That",
+        "text_uk": "Вимовивши швидке прокляття («Невдача на це!»), ви накликаєте нещастя на спробу цілі; уражена істота має заваду на цей кидок.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли істота в межах дистанції робить кидок атаки, рятівний кидок чи перевірку характеристики",
+          "range": "25 футів",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, дистанція закляття збільшується на 5 футів за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_unluck-on-that"
+      }
+    },
+    {
+      "source_key": "deepm_unseen-strangler",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Невидимий душитель",
+        "name_en": "Unseen Strangler",
+        "text_uk": "Ви викликаєте безтілесну щупальцеву аберацію у вільному просторі, який ви бачите в межах дистанції, і визначаєте пароль, який привид розпізнає. Істота лишається там, де ви її викликали, доки закляття не закінчиться, доки ви не відпустите її дією або доки ви не віддалитеся від неї більше ніж на 80 футів.\n\nДушитель невидимий для всіх істот, окрім вас, і його не можна поранити. Коли істота розміру Малого або більшого наближається до нього на 30 футів, не вимовивши визначеного вами пароля, душитель починає шепотіти ваше ім’я. Цей шепіт завжди чути вам, незалежно від інших звуків в області, доки ви при свідомості. Душитель бачить невидимих істот і може бачити в Ефірний план. Він ігнорує ілюзії.\n\nЯкщо будь-які істоти, вороже налаштовані до вас, перебувають у межах 5 футів від душителя на початку вашого ходу, душитель атакує одну з них щупальцем. Він робить рукопашну атаку зброєю з бонусом, що дорівнює модифікатору вашої здібності чарування + вашому бонусу майстерності. У разі влучання він завдає 3d6 дробильного урону, а істота розміру Великого або меншого стає схопленою (КС вивільнення = модифікатор вашої здібності чарування + ваш бонус майстерності). Доки цей захват не закінчиться, ціль є стриманою, а душитель не може атакувати іншу ціль. Якщо душитель завдає критичного удару, ціль починає задихатися й не може говорити, доки захват не закінчиться.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (дрібка сірки та живий гризун)",
+          "duration": "8 годин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_unseen-strangler"
+      }
+    },
+    {
+      "source_key": "deepm_vine-trestle",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лозяна естакада",
+        "name_en": "Vine Trestle",
+        "text_uk": "Ви змушуєте лозу проростити із землі й повзти по поверхні чи здійматися в повітря в обраному вами напрямку. Лоза має проростати з твердої поверхні (як-от земля чи стіна), і вона достатньо міцна, щоб витримувати 600 фунтів ваги по всій своїй довжині. Лоза негайно руйнується, якщо цей ліміт у 600 фунтів перевищено. Лоза, що руйнується від ваги чи пошкодження, миттєво розпадається.\n\nЛоза має багато дрібних пагонів, тож по ній можна лізти за успішної перевірки Сили (Атлетика) з КС 5. Вона має КЗ 8, хіти, що дорівнюють 5 × ваш рівень чарування, і поріг урону 5.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "10 хвилин",
+          "range": "30 футів",
+          "components": "В, С, М (шматок зеленої лози завдовжки 1 дюйм, який поглинається під час чарування)",
+          "duration": "1 година",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, лоза може витримати додаткові 30 фунтів, а її поріг урону зростає на 1 за кожен рівень комірки вище 2-го.\n\n***Ритуальний фокус.*** Якщо ви витрачаєте свій ритуальний фокус, лоза постійна, доки її не буде знищено або розвіяно."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_vine-trestle"
+      }
+    },
+    {
+      "source_key": "deepm_visage-of-madness",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лик божевілля",
+        "name_en": "Visage of Madness",
+        "text_uk": "Коли ви чаруєте це закляття, ваше обличчя на мить стає обличчям володаря демонів, достатньо жахливим, щоб звести ворогів з розуму. Кожен ворог у межах 30 футів від вас, що може вас бачити, мусить зробити рятівний кидок Мудрості. У разі провалу істота несамовито дряпає свої очі, завдаючи собі колотого урону, що дорівнює 1d6 + модифікатор Сили істоти. Істота також приголомшена до кінця свого наступного ходу й засліплена на 1d4 раунди. Істота, яка викидає максимальний урон проти себе (6 на d6), засліплена назавжди.",
+        "data": {
+          "level": 4,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_visage-of-madness"
+      }
+    },
+    {
+      "source_key": "deepm_vital-mark",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Життєва мітка",
+        "name_en": "Vital Mark",
+        "text_uk": "Ви позначаєте магічний предмет без нагляду (зокрема зброю й броню) чітко видимою плямою своєї крові. Точний вигляд кривавої плями залежить від вас. Магічні здібності предмета не діють для будь-кого іншого, доки пляма лишається на ньому. Наприклад, **вогняний довгий меч +1** із життєвою міткою діє як немагічний довгий меч у руках будь-кого, крім заклинача, але все ще діє як **вогняний довгий меч +1** для заклинача, що поставив на нього криваву пляму. [Паличка магічних снарядів](https://api.open5e.com/spells/wand-of-magic-missiles) була б у руках будь-кого, крім заклинача, не більше ніж палицею.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "10 хвилин",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "24 години",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, на той самий предмет протягом 28 днів поспіль, ефект стає постійним, доки його не розвіють."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_vital-mark"
+      }
+    },
+    {
+      "source_key": "deepm_void-rift",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Розлом Порожнечі",
+        "name_en": "Void Rift",
+        "text_uk": "Ви вимовляєте жахливий ряд слів Мови Порожнечі, від яких ваш рот стікає кров’ю, спричиняючи роздирання розлому в ніщо. Розлом має форму сфери радіусом 10 футів і утворюється навколо точки, яку ви бачите в межах дистанції. Область у межах 40 футів від зовнішнього краю сфери стає складною місцевістю, бо Порожнеча намагається втягнути все в себе. Істота, що починає свій хід у межах 40 футів від сфери або вперше за хід входить у цю область, мусить успішно пройти рятівний кидок Сили, інакше її втягне на 15 футів до розлому. Істота, що починає свій хід у розломі або вперше за хід торкається його, отримує 8d10 некротичного урону. Істоти всередині розлому засліплені й оглухлі. Предмети без нагляду в межах 40 футів від розлому притягуються на 15 футів до нього на початку вашого ходу й отримують урон як істоти, якщо торкаються його.\n\nПідтримуючи концентрацію на закляття, ви отримуєте 2d6 некротичного урону наприкінці кожного свого ходу.",
+        "data": {
+          "level": 9,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "300 футів",
+          "components": "В, С, М (чорний опал вартістю 500 зм, вирізьблений гліфом Порожнечі)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_void-rift"
+      }
+    },
+    {
+      "source_key": "deepm_void-strike",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Удар Порожнечі",
+        "name_en": "Void Strike",
+        "text_uk": "Короткою фразою Мови Порожнечі ви збираєте навколо своєї руки звивисту темряву. Коли ви чаруєте закляття, і дією в наступні ходи, поки ви підтримуєте концентрацію, ви можете випустити снаряд темряви в істоту в межах дистанції. Зробіть дистанційну атаку закляттям. Якщо ціль у тьмяному світлі або темряві, ви маєте перевагу на кидок. У разі влучання ціль отримує 5d8 некротичного урону й стає переляканою через вас до початку вашого наступного ходу.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте закляття, використовуючи комірку закляття 4-го рівня або вище, урон зростає на 1d8 за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_void-strike"
+      }
+    },
+    {
+      "source_key": "deepm_volley-shield",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Щит від залпів",
+        "name_en": "Volley Shield",
+        "text_uk": "Ви торкаєтеся охочої істоти й створюєте мерехтливий щит енергії, що її захищає. Щит дає цілі бонус +5 до КЗ та опір до немагічного дробильного, колотого й рубаного урону протягом дії закляття.\n\nКрім того, щит може відбивати ворожі закляття назад у їхніх заклиначів. Коли ціль робить успішний рятівний кидок проти ворожого закляття, заклинач цього закляття негайно стає новою ціллю закляття. Заклинач має право на відповідний рятівний кидок проти повернутого закляття, якщо такий є, і зазнає його дії так, ніби воно походить від заклинача рівня заклинача.",
+        "data": {
+          "level": 7,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_volley-shield"
+      }
+    },
+    {
+      "source_key": "deepm_vomit-tentacles",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Щупальця з рота",
+        "name_en": "Vomit Tentacles",
+        "text_uk": "Ваші щелепи розтуляються, і з рота вилізають десятки тонких слизьких щупалець, щоб хапати й зв’язувати ваших супротивників. Зробіть рукопашну атаку закляттям проти ворога в межах 15 футів від вас. У разі влучання ціль отримує дробильний урон, що дорівнює 2d6 + ваш модифікатор Сили, і стає схопленою (КС вивільнення дорівнює КС рятівного кидка від вашого закляття). Доки цей захват не закінчиться, ціль є стриманою й отримує такий самий урон на початку кожного вашого ходу. Ви можете тримати лише одну істоту водночас.\n\nКлас захисту щупалець дорівнює вашому. Якщо вони отримують рубаний урон, що дорівнює 5 + ваш модифікатор Статури, від однієї атаки, відрубується достатньо щупалець, щоб схоплена істота могла вивільнитися. Відрубані щупальця замінюються новими на початку вашого ходу. Урон, завданий щупальцям, не впливає на ваші хіти.\n\nПоки закляття діє, ви нездатні говорити й не можете чарувати закляття зі словесними компонентами.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (шматок щупальця)",
+          "duration": "5 раундів",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_vomit-tentacles"
+      }
+    },
+    {
+      "source_key": "deepm_voorish-sign",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вуріанський знак",
+        "name_en": "Voorish Sign",
+        "text_uk": "Протягом дії закляття невидимі істоти й предмети в межах 20 футів від вас стають вам видимими, і ви маєте перевагу на рятівні кидки проти ефектів, що спричиняють стан переляканого. Ефект рухається разом з вами, лишаючись з центром на вас, доки не спливе тривалість.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "С",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, радіус збільшується на 5 футів за кожні два рівні комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_voorish-sign"
+      }
+    },
+    {
+      "source_key": "deepm_waft",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Ширяння",
+        "name_en": "Waft",
+        "text_uk": "Це закляття вперше винайшли батьки-дракони, щоб допомагати своєму потомству вчитися літати. Ви отримуєте швидкість польоту 60 футів на 1 раунд. На початку вашого наступного ходу ви швидко опускаєтеся вниз і м’яко приземляєтеся на тверду поверхню під вами.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (топаз вартістю щонайменше 10 зм)",
+          "duration": "1 раунд",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_waft"
+      }
+    },
+    {
+      "source_key": "deepm_walk-the-twisted-path",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Хід звивистим шляхом",
+        "name_en": "Walk the Twisted Path",
+        "text_uk": "Коли ви чаруєте це закляття, ви та до п’яти істот, яких ви бачите в межах 20 футів від вас, входите в мінливий краєвид нескінченних стін і коридорів, що з’єднуються з багатьма місцями по всьому світу.\n\nВи можете знайти шлях до пункту призначення в межах 100 миль, якщо ви напевно знаєте, що пункт призначення існує (хоча вам не потрібно бачити чи відвідувати його раніше), і ви мусите зробити успішну перевірку Інтелекту з КС 20. Якщо ви здатні пройти заново шлях, яким уже ходили, без перевірки (як мінотавр чи ґорістро), ця перевірка автоматично успішна. У разі провалу перевірки ви не знаходите свого шляху цього раунду, і ви та ваші супутники отримуєте по 4d6 психічного урону, бо божевілля мінливого лабіринту стягує свою данину. Ви мусите повторювати перевірку на початку кожного свого ходу, доки не знайдете шлях до пункту призначення або доки не помрете. В обох випадках закляття закінчується.\n\nКоли закляття закінчується, ви та ті, хто подорожує з вами, з’являєтеся в безпечному місці у вашому пункті призначення.",
+        "data": {
+          "level": 6,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (карта)",
+          "duration": "Особлива",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 7-го рівня або вище, ви можете взяти з собою двох додаткових істот або подолати додаткові 100 миль за кожен рівень комірки вище 6-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_walk-the-twisted-path"
+      }
+    },
+    {
+      "source_key": "deepm_walking-wall",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Ходяча стіна",
+        "name_en": "Walking Wall",
+        "text_uk": "Це закляття створює стіну з розмахуваних сокир з купи мініатюрних сокир, яку ви надаєте під час чарування закляття. Стіна заповнює прямокутник завширшки 10 футів, заввишки 10 футів і завдовжки 20 футів. Стіна має базову швидкість 50 футів, але не може виконувати дію Ривок. Вона може зробити до чотирьох атак за раунд у ваш хід, використовуючи ваш модифікатор атаки закляттям для влучання і з досяжністю 10 футів. Ви керуєте рухом і атаками стіни бонусною дією. Якщо ви вирішуєте не керувати нею, стіна продовжує намагатися виконати останній наказ, який ви їй дали. Стіна не може використовувати реакції. Кожна успішна атака завдає 4d6 рубаного урону, і цей урон вважається магічним.\n\nСтіна має КЗ 12 і 200 хітів та має імунітет до некротичного, отруйного, психічного й колотого урону. Якщо вона опускається до 0 хітів або коли спливає тривалість закляття, стіна зникає, а мініатюрні сокири падають на землю охайною купою.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (100 мініатюрних сокир)",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_walking-wall"
+      }
+    },
+    {
+      "source_key": "deepm_wall-of-time",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Стіна часу",
+        "name_en": "Wall of Time",
+        "text_uk": "Ви створюєте стіну з мерехтливих прозорих блоків на твердій поверхні в межах дистанції. Ви можете зробити пряму стіну завдовжки до 60 футів, заввишки 20 футів і завтовшки 1 фут або циліндричну стіну заввишки до 20 футів, завтовшки 1 фут і діаметром 20 футів. Немагічні дистанційні атаки, що перетинають стіну, зникають у потоці часу без жодного іншого ефекту. Дистанційні атаки закляттям і дистанційні атаки магічною зброєю, що проходять крізь стіну, робляться із завадою. Істота, що навмисно входить у стіну чи проходить крізь неї, зазнає впливу так, ніби щойно провалила початковий рятівний кидок проти закляття [сповільнення](https://api.open5e.com/spells/slow).",
+        "data": {
+          "level": 5,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М (пісочний годинник)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_wall-of-time"
+      }
+    },
+    {
+      "source_key": "deepm_warning-shout",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Застережний вигук",
+        "name_en": "Warning Shout",
+        "text_uk": "Ви відчуваєте небезпеку до того, як вона настає, і гукаєте попередження союзнику. Одна істота, яку ви бачите і яка може вас чути, отримує перевагу на кидок ініціативи.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте безпосередньо перед киданням ініціативи",
+          "range": "30 футів",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_warning-shout"
+      }
+    },
+    {
+      "source_key": "deepm_warp-mind-and-matter",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Спотворення розуму й матерії",
+        "name_en": "Warp Mind and Matter",
+        "text_uk": "Істота, яку ви бачите в межах дистанції, зазнає згубної трансмутації. Ціль мусить успішно пройти рятівний кидок Мудрості, інакше її плоть викривиться, і вона буде вражена формою безстрокового божевілля.",
+        "data": {
+          "level": 6,
+          "school": "transmutation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (корінь беладони та крапля крові заклинача)",
+          "duration": "Доки не зцілять або не розвіють",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_warp-mind-and-matter"
+      }
+    },
+    {
+      "source_key": "deepm_weapon-of-blood",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зброя з крові",
+        "name_en": "Weapon of Blood",
+        "text_uk": "Коли ви чаруєте це закляття, ви завдаєте собі 1d4 рубаного урону, який не можна зцілити, доки клинок, створений цим закляттям, не буде знищено або закляття не закінчиться. Кров, що цебенить, перетворюється на кинджал із червоного металу, що діє як **кинджал +1**.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (дрібка залізних ошурок)",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття від 3-го до 5-го рівня, власне поранення завдає 3d4 рубаного урону, і закляття створює **кинджал +2**. Якщо ви чаруєте це закляття, використовуючи комірку закляття від 6-го до 8-го рівня, власне поранення завдає 6d4 рубаного урону, і закляття створює **кинджал ран +2**. Якщо ви чаруєте це закляття, використовуючи комірку закляття 9-го рівня, власне поранення завдає 9d4 рубаного урону, і закляття створює **кинджал ран +3**."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_weapon-of-blood"
+      }
+    },
+    {
+      "source_key": "deepm_weilers-ward",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Захист Вайлера",
+        "name_en": "Weiler’s Ward",
+        "text_uk": "Ви створюєте чотири маленькі кулі магії фей, що пливуть навколо вашої голови й дають тьмяне світло в радіусі 15 футів. Щоразу, коли ворог розміру Великого або меншого входить у цю область тьмяного світла або починає там свій хід, ви можете реакцією атакувати його однією чи кількома кулями. Ворожа істота робить рятівний кидок Харизми. У разі провалу істота відштовхується на 20 футів прямо від вас, а кожна куля, використана в атаці, жорстоко вибухає, завдаючи істоті 1d6 силового урону.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В, С, М (пасмо волосся феї)",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, кількість куль збільшується на одну за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_weilers-ward"
+      }
+    },
+    {
+      "source_key": "deepm_wild-shield",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Дикий щит",
+        "name_en": "Wild Shield",
+        "text_uk": "Ви оточуєте себе силами хаосу. Дикі вогні й дивні звуки огортають вас, унеможливлюючи скритність. Доки **дикий щит** активний, ви можете реакцією відбити закляття 4-го рівня або нижчого, що обирає вас ціллю або в чию область ви потрапляєте. Відбите закляття на вас не діє, але це спричиняє ймовірність сплеску хаотичної магії, ніби ви чарували закляття, а для будь-якого ефекту сплеску вважаєтеся заклиначем.\n\n**Дикий щит** закінчується, коли спливає тривалість або коли він поглинає 4 рівні заклять. Якщо ви намагаєтеся відбити закляття, чий рівень перевищує кількість рівнів, що лишилися, зробіть перевірку характеристики, використовуючи свою здібність чарування. КС дорівнює 10 + рівень закляття – кількість рівнів, які **дикий щит** ще може відбити. Якщо перевірка успішна, закляття відбито; якщо перевірка провалена, закляття діє повністю. Ймовірність сплеску хаотичної магії існує незалежно від того, відбито закляття чи ні.",
+        "data": {
+          "level": 4,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, ви можете відбити один додатковий рівень закляття за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_wild-shield"
+      }
+    },
+    {
+      "source_key": "deepm_wind-lash",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Батіг вітру",
+        "name_en": "Wind Lash",
+        "text_uk": "Ваш швидкий жест створює твердий батіг із вітру, що завиває. Зробіть рукопашну атаку закляттям проти цілі. У разі влучання ціль отримує 1d8 рубаного урону від січного вітру й відштовхується на 5 футів від вас.",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "20 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Урон закляття зростає на 1d8, коли ви досягаєте 5-го рівня (2d8), 11-го рівня (3d8) і 17-го рівня (4d8)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_wind-lash"
+      }
+    },
+    {
+      "source_key": "deepm_wind-of-the-hereafter",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вітер потойбіччя",
+        "name_en": "Wind of the Hereafter",
+        "text_uk": "Ви створюєте сферу радіусом 30 футів із вихрового вітру, що несе задушливий сморід смерті. Сфера має центр у точці, яку ви обираєте в межах дистанції. Вітер обдуває кути. Коли істота починає свій хід у сфері, вона отримує 8d8 некротичного урону, або половину цього урону в разі успішного рятівного кидка Статури. Істоти зазнають впливу, навіть якщо затримують дихання або їм не потрібно дихати.\n\nСфера віддаляється на 10 футів від вас на початку кожного вашого ходу, дрейфуючи по поверхні землі. Вона не важча за повітря, але дрейфує по прямій протягом дії закляття, навіть якщо це несе її над урвищем чи ярком. Якщо сфера зустрічає стіну чи іншу непрохідну перешкоду, вона повертає ліворуч або праворуч (оберіть випадково).",
+        "data": {
+          "level": 8,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М (флакон повітря з гробниці)",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_wind-of-the-hereafter"
+      }
+    },
+    {
+      "source_key": "deepm_wind-tunnel",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вітряний тунель",
+        "name_en": "Wind Tunnel",
+        "text_uk": "Ви створюєте вихровий тунель сильного вітру, що тягнеться від вас у обраному вами напрямку. Тунель — це лінія завдовжки 60 футів і завширшки 10 футів. Вітер дме від вас до кінця лінії, який нерухомий після створення. Істота в лінії, що рухається з вітром (від вас), додає 10 футів до своєї швидкості, а дистанційні атаки зброєю, випущені з вітром, не мають завади через велику дистанцію. Істоти в лінії, що рухаються проти вітру (до вас), витрачають 2 фути руху за кожен 1 фут, який вони долають, а дистанційні атаки зброєю, випущені вздовж лінії проти вітру, робляться із завадою.\n\nВітряний тунель негайно розсіює газ чи пару й гасить свічки, смолоскипи та подібне незахищене полум’я в лінії. Він змушує захищене полум’я, як-от у ліхтарях, шалено танцювати й має 50-відсотковий шанс їх згасити.",
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (паперова соломинка)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_wind-tunnel"
+      }
+    },
+    {
+      "source_key": "deepm_winterdark",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зимова темрява",
+        "name_en": "Winterdark",
+        "text_uk": "Це закляття викликає найглибшу частину ночі в день зимового сонцестояння. Ви обираєте ціллю циліндр радіусом 40 футів і заввишки 60 футів із центром у точці в межах дистанції, який занурюється в темряву й нестерпний холод. Кожна істота в області, коли ви чаруєте закляття і на початку свого ходу, мусить успішно пройти рятівний кидок Статури, інакше отримає 1d6 урону холодом і один рівень виснаження. Істоти з імунітетом до урону холодом також мають імунітет до ефекту виснаження, як і істоти в одязі для холодної погоди чи інакше пристосовані до холодного середовища.\n\nБонусною дією ви можете перемістити центр ефекту на 20 футів.",
+        "data": {
+          "level": 6,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_winterdark"
+      }
+    },
+    {
+      "source_key": "deepm_winters-radiance",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сяйво зими",
+        "name_en": "Winter's Radiance",
+        "text_uk": "Коли ви чаруєте це закляття, пронизливі промені цілого дня сонячного світла, що відбивається від свіжого снігу, огортають область. Істота, захоплена областю закляття, мусить успішно пройти рятівний кидок Статури, інакше матиме заваду на дистанційні атаки та перевірки Мудрості (Спостережливість) протягом дії закляття. Крім того, зір ураженої істоти ускладнений так, що вороги, яких вона обирає ціллю, вважаються такими, що мають укриття на три чверті.",
+        "data": {
+          "level": 6,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "400 футів",
+          "components": "В, С, М (шматок полірованого скла)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_winters-radiance"
+      }
+    },
+    {
+      "source_key": "deepm_wintry-glide",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зимове ковзання",
+        "name_en": "Wintry Glide",
+        "text_uk": "Чаруючи зимове ковзання, ви можете подорожувати кригою чи снігом, не долаючи простір між ними. Якщо ви поруч із масою криги чи снігу, ви можете увійти в неї, витративши 5 футів руху. Витративши ще 5 футів руху, ви можете негайно вийти з цієї маси в будь-якій точці — у межах 500 футів, — що є частиною суцільної маси криги чи снігу. Коли ви входите в кригу чи сніг, ви миттєво дізнаєтеся про розмір матеріалу в межах 500 футів. Ви мусите мати принаймні 10 футів руху, коли чаруєте закляття, інакше воно не діє.\n\nЯкщо маса криги чи снігу руйнується, поки ви проходите крізь неї, ви мусите зробити успішний рятівний кидок Статури проти КС рятівного кидка від вашого закляття, щоб не отримати 4d6 дробильного урону, не впасти й не стати збитим з ніг у середній точці лінії між точкою входу та запланованою точкою виходу.",
+        "data": {
+          "level": 4,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_wintry-glide"
+      }
+    },
+    {
+      "source_key": "deepm_withered-sight",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зів’ялий зір",
+        "name_en": "Withered Sight",
+        "text_uk": "Ви змушуєте очі істоти, яку бачите в межах дистанції, втрачати гостроту. Ціль мусить зробити рятівний кидок Статури. У разі провалу істота має заваду на перевірки Мудрості (Спостережливість) і всі кидки атаки протягом дії закляття. Уражена істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи ефект на собі. Це закляття не діє на істоту, що сліпа або не використовує очей для зору.",
+        "data": {
+          "level": 1,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (висушене око ящірки)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, ви можете обрати ціллю одну додаткову істоту за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_withered-sight"
+      }
+    },
+    {
+      "source_key": "deepm_wolfsong",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вовча пісня",
+        "name_en": "Wolfsong",
+        "text_uk": "Ви видаєте виття, яке чітко чути за 300 футів просто неба. Виття може передавати повідомлення до дев’яти слів, яке розуміють усі собаки й вовки в цій області, а також (на ваш вибір) одна конкретна істота будь-якого виду, яку ви називаєте під час чарування закляття.\n\nЯкщо ви чаруєте закляття в приміщенні над землею, виття чути на відстані до 200 футів від вас. Якщо ви чаруєте закляття під землею, виття чути за 100 футів. Істота, що розуміє повідомлення, не змушена діяти певним чином, хоча характер повідомлення може підказувати чи навіть диктувати хід дій.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, ви можете назвати іншого конкретного отримувача за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_wolfsong"
+      }
+    },
+    {
+      "source_key": "deepm_word-of-misfortune",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Слово нещастя",
+        "name_en": "Word of Misfortune",
+        "text_uk": "Ви шиплячи вимовляєте слово Мови Порожнечі. Оберіть одну істоту, яку ви бачите в межах дистанції. Наступного разу, коли ціль робить рятівний кидок протягом дії закляття, вона мусить кинути d4 і відняти результат від суми рятівного кидка. Після цього закляття закінчується.",
+        "data": {
+          "level": 0,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_word-of-misfortune"
+      }
+    },
+    {
+      "source_key": "deepm_wresting-wind",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вітер-вириватель",
+        "name_en": "Wresting Wind",
+        "text_uk": "Здуваючи дрібку конфеті зі складеної долоні, ви створюєте порив повітря, що може вирвати зброю та інші предмети з рук ваших ворогів. Кожен ворог у радіусі 20 футів із центром у точці, яку ви обираєте в межах дистанції, мусить успішно пройти рятівний кидок Сили, інакше випустить усе, що тримає в руках. Предмети падають за 10 футів від істот, що їх випустили, у випадкових напрямках.",
+        "data": {
+          "level": 2,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В, С, М (жменя паперового конфеті)",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_wresting-wind"
+      }
+    },
+    {
+      "source_key": "deepm_writhing-arms",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Звивисті руки",
+        "name_en": "Writhing Arms",
+        "text_uk": "Ваші руки стають щупальцями, що постійно звиваються. Ви можете дією зробити рукопашну атаку закляттям проти будь-якої цілі в межах дистанції. Ціль отримує 1d10 некротичного урону й стає схопленою (КС вивільнення — це КС рятівного кидка від вашого закляття). Якщо ціль не вивільняється від вашого захвату, ви можете дією в кожному наступному ході автоматично завдавати цілі 1d10 некротичного урону.\n\nХоча ви керуєте щупальцями, вони ускладнюють поводження з предметами. Ви не можете володіти зброєю чи тримати предмети, зокрема матеріальні компоненти, поки діє це закляття.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "10 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, урон від вашої атаки щупальцем зростає на 1d10 за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_writhing-arms"
+      }
+    },
+    {
+      "source_key": "deepm_yellow-sign",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Жовтий знак",
+        "name_en": "Yellow Sign",
+        "text_uk": "Ви намагаєтеся вразити гуманоїда, якого бачите в межах дистанції, спогадами про далекі чужі світи та їхніх химерних мешканців. Ціль мусить успішно пройти рятівний кидок Мудрості, інакше буде вражена формою довготривалого божевілля й зачарована вами на строк дії закляття або доки ви чи один із ваших союзників не завдасте їй шкоди будь-яким чином. Доки істота зачарована таким чином, вона сприймає вас як священного монарха. Якщо ви чи ваш союзник б’єтеся з істотою, вона має перевагу на свій рятівний кидок.\n\nУспішне закляття [зняття прокляття](https://api.open5e.com/spells/remove-curse) закінчує обидва ефекти.",
+        "data": {
+          "level": 4,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "1d10 годин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_yellow-sign"
+      }
+    }
+  ]
+}

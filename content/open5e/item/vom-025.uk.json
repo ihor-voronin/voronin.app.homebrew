@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_talking-torches",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Балакучі смолоскипи",
+        "name_en": "Talking Torches",
+        "text_uk": "Ці важкі залізно-дерев’яні смолоскипи зазвичай трапляються парами або наборами по чотири. Тримаючи такий смолоскип, ви можете дією вимовити командне слово, і він породить магічне бездимне й негаряче полум’я, що випромінює яскраве світло в радіусі 20 футів і тьмяне світло ще на 20 футів. Ви можете бонусною дією повторити командне слово, щоб погасити світло. Якщо більше ніж один балакучий смолоскип лишаються запаленими й торкаються один одного протягом 1 хвилини, вони магічно зв’язуються між собою. Смолоскип лишається зв’язаним, доки його не знищать або доки він не зв’яжеться з іншим балакучим смолоскипом чи набором балакучих смолоскипів. Тримаючи або несучи смолоскип, ви можете спілкуватися телепатично з будь-якою істотою, що тримає чи несе один зі смолоскипів, зв’язаних з вашим, якщо обидва смолоскипи запалені й перебувають не далі ніж за 5 миль один від одного.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_talking-torches"
+      }
+    },
+    {
+      "source_key": "vom_tamers-whip",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Батіг приборкувача",
+        "name_en": "Tamer's Whip",
+        "text_uk": "Цей батіг сплетений зі шкіри, вичиненої з шкур дванадцяти різних небезпечних звірів. Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви атакуєте звіра цією зброєю, ви маєте перевагу на кидок атаки.\nКоли ви викидаєте 20 на кидку атаки цією зброєю, а ціль є звіром, звір мусить встояти в рятівному кидку Мудрості проти КС 15, інакше стане зачарованим або переляканим (на ваш вибір) на 1 хвилину.\nЯкщо істота зачарована, вона розуміє й виконує однослівні накази, як-от «атакуй», «наближайся», «стій» чи подібні. Якщо вона зачарована й розуміє мову, вона виконує будь-який ваш наказ цією мовою. Зачарована або перелякана істота може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху припиняючи дію ефекту на себе.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Батіг",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 рубаний",
+          "properties": "Досяжність",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tamers-whip"
+      }
+    },
+    {
+      "source_key": "vom_tarian-graddfeydd-ddraig",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Тар’ян Граддвейдд Драйґ",
+        "name_en": "Tarian Graddfeydd Ddraig",
+        "text_uk": "Цей металевий щит має зовнішнє покриття із затверділих смолистих комахоподібних виділень, у які вкраплені лусочки з подрібненої драконячої луски, зібраної в різних дракончиків і в одного дракона, вбитого тіньовою магією. Тримаючи цей щит, ви отримуєте бонус +2 до КЗ. Цей бонус додається до звичайного бонусу щита до КЗ. Крім того, ви маєте опір кислотному, холодному, вогняному, блискавковому, некротичному й отруйному урону, завданому подихом драконів. Володіючи щитом у зоні тьмяного або яскравого світла, ви можете дією відбити світло від лусочок драконячої луски на щиті, щоб з нього спалахнув конус різнобарвного світла (конус 15 футів у тьмяному світлі; конус 30 футів у яскравому світлі). Кожна істота в зоні мусить зробити рятівний кидок Спритності проти КС 17. Для кожної цілі киньте d6 і зверніться до наступної таблиці, щоб визначити, якого кольору світло на неї потрапило. Цим щитом не можна скористатися так знову до наступного світанку. | d6 | Ефект |\n| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| 1 | **Червоний**. У разі провалу ціль отримує 6d6 вогняного урону, а в разі успіху — половину цього урону. |\n| 2 | **Білий**. У разі провалу ціль отримує 4d6 урону холодом і стає стриманою до початку вашого наступного ходу, а в разі успіху — половину урону й не стає стриманою. |\n| 3 | **Синій**. У разі провалу ціль отримує 4d6 урону блискавкою і стає паралізованою до початку вашого наступного ходу, а в разі успіху — половину урону й не стає паралізованою. |\n| 4 | **Чорний**. У разі провалу ціль отримує 4d6 кислотного урону, а в разі успіху — половину цього урону. Якщо ціль провалила кидок, на початку вашого наступного ходу вона отримує ще 2d6 кислотного урону. |\n| 5 | **Зелений**. У разі провалу ціль отримує 4d6 отруйного урону і стає отруєною до початку вашого наступного ходу, а в разі успіху — половину урону й не стає отруєною. |\n| 6 | **Тіньовий**. У разі провалу ціль отримує 4d6 некротичного урону, а її значення Сили зменшується на 1d4, а в разі успіху — половину урону й значення Сили не зменшується. Якщо це зменшення знижує Силу цілі до 0, ціль помирає. Інакше зменшення триває, доки ціль не завершить короткий або тривалий відпочинок. |",
+        "data": {
+          "item_type": "shield",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tarian-graddfeydd-ddraig"
+      }
+    },
+    {
+      "source_key": "vom_teapot-of-soothing",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Чайник заспокоєння",
+        "name_en": "Teapot of Soothing",
+        "text_uk": "Цей чавунний чайник прикрашений простим зображенням пухнастих хмар, які ніби повільно пересуваються по ньому під легким вітерцем. Будь-яка вода, налита в чайник, одразу стає гарячим чаєм ідеальної температури, а коли її наливають, вона набуває точнісінько того смаку, якого прагне той, хто наливає. Чайник може обслужити до 6 істот, і будь-яка істота, що проведе 10 хвилин, п’ючи чашку цього чаю, отримує 2d6 тимчасових хітів на 24 години. Істота, яка наливає чай, має перевагу на перевірки Харизми (Переконання) протягом 10 хвилин після того, як налила першу чашку. Після використання чайником не можна скористатися знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_teapot-of-soothing"
+      }
+    },
+    {
+      "source_key": "vom_tenebrous-flail-of-screams",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Похмурий ціп криків",
+        "name_en": "Tenebrous Flail of Screams",
+        "text_uk": "Руків’я цього ціпа зроблене з кістки мамонта, обмотаної чорною шкірою з крил кажанів. Його навершя прикрашене кігтями круків, а голівка ціпа звисає на гнучкій, висушеній косі з нутрощів. Голівка зроблена з скам’янілого дерева, інкрустованого дзьобами сов-ведмедів і круків. Коли ціпом змахують, він видає неземний вереск. Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви влучаєте цим ціпом по істоті, ціль отримує додатково 1d6 психічного урону. Коли ви викидаєте 20 на кидку атаки цією зброєю, ціль мусить встояти в рятівному кидку Мудрості проти КС 15, інакше стане недієздатною до кінця свого наступного ходу.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Ціп",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 дробильний",
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tenebrous-flail-of-screams"
+      }
+    },
+    {
+      "source_key": "vom_tenebrous-mantle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Похмура мантія",
+        "name_en": "Tenebrous Mantle",
+        "text_uk": "Цей чорний плащ виглядає зробленим із чистої тіні й огортає вас темрявою. Носячи його, ви отримуєте такі вигоди: - Ви маєте перевагу на перевірки Спритності (Скритність).\n- Ви маєте опір некротичному урону.\n- Ви можете чарувати закляття темрява й туманний крок з нього скільки завгодно разів. Чарування будь-якого з цих заклять з плаща потребує дії. Замість сріблястого туману під час чарування туманного кроку вас огортає темрява плаща, і ви виринаєте з темряви плаща в місці призначення.\n- Ви можете дією чарувати з нього закляття чорні щупальця або живі тіні (див. «Глибока магія для 5-ї редакції»). Плащем не можна скористатися так знову до наступних сутінків.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tenebrous-mantle"
+      }
+    },
+    {
+      "source_key": "vom_thirsting-scalpel",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Спраглий скальпель",
+        "name_en": "Thirsting Scalpel",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону цією магічною зброєю, що завдає рубаного урону замість колотого. Коли ви атакуєте істоту цією зброєю й викидаєте 20 на кидку атаки, ціль отримує додатково 2d6 рубаного урону. Якщо ціль — істота, що не є нежиттю чи конструктом, вона мусить встояти в рятівному кидку Статури проти КС 13, інакше на початку кожного зі своїх ходів втрачатиме 2d6 хітів від кривавої рани. Будь-яка істота може витратити дію, щоб зупинити кровотечу, склавши перевірку Мудрості (Медицина) проти КС 11. Рана також закривається, якщо ціль отримує магічне зцілення. Крім того, раз на 7 днів, поки скальпель при вас, ви мусите встояти в рятівному кидку Харизми проти КС 15, інакше вас охопить потяг нагодувати скальпель кров’ю. Ви маєте перевагу на кидки атаки скальпелем, доки його не наситять. Кинджал насититься, коли ви викинете 20 на кидку атаки ним, після того як завдасте ним 14 рубаного урону або коли мине 1 година. Якщо година минула, а ви не вгамували його спрагу крові, кинджал завдасть вам 14 рубаного урону. Якщо кинджал завдає вам урону внаслідок прокляття, ви не можете зцілити цей урон 24 години. Закляття зняття прокляття знімає ваше настроювання на предмет і звільняє вас від прокляття. Крім того, чаруючи на кинджал закляття вигнання, ви змушуєте сутність бородатого диявола покинути його. Тоді скальпель стає кинджалом +1 без інших властивостей.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Кинджал",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 колотий",
+          "properties": "Спритна, легка, метальна (дистанція 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_thirsting-scalpel"
+      }
+    },
+    {
+      "source_key": "vom_thirsting-thorn",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Спраглий шип",
+        "name_en": "Thirsting Thorn",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією зброєю. Крім того, поки ви несете меч, ви маєте опір некротичному урону. Щоразу, коли ви цією зброєю зменшуєте хіти істоти до 0, ви можете відновити 2d8+2 хітів. Щоразу, коли ви так відновлюєте хіти, ви мусите встояти в рятівному кидку Мудрості проти КС 12, інакше жахливі видіння зроблять вас недієздатним до кінця вашого наступного ходу. Якщо ви досягаєте свого максимуму хітів завдяки цьому ефекту, ви автоматично провалюєте рятівний кидок. Доки ви лишаєтеся проклятим, ви не хочете розлучатися з мечем і весь час тримаєте його в межах досяжності. Якщо за останні 24 години ви не завдали цим мечем урону жодній істоті, ви маєте заваду на кидки атаки зброєю, окрім цієї, бо його жага крові змушує вас вгамувати його спрагу.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Короткий меч",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 рубаний",
+          "properties": "Спритна, легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_thirsting-thorn"
+      }
+    },
+    {
+      "source_key": "vom_thornish-nocturnal",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Торнійський ноктурнал",
+        "name_en": "Thornish Nocturnal",
+        "text_uk": "Стародавні ельфи будували ці морські прилади, щоб використовувати їх як навігаційні засоби на всіх своїх мореплавних суднах. Знання про їх виготовлення втрачене, і лишилося їх небагато. Будучи настроєним на ноктурнал, ви можете витратити 1 хвилину, користуючись ним, щоб визначити точний місцевий час, якщо ви бачите сонце чи зорі. Ви можете дією захистити до чотирьох суден, що перебувають у межах 1 милі від ноктурнала, від небажаного впливу місцевої погоди на 1 годину. Наприклад, судна, захищені ноктурналом, не можуть зазнати шкоди від бур або бути викинуті на гострі скелі несприятливим вітром. Для цього ви мусите провести щонайменше 1 годину на борту кожного з підконтрольних суден, виконуючи прості морські завдання та знайомлячись із судном.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_thornish-nocturnal"
+      }
+    },
+    {
+      "source_key": "vom_three-section-boots",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Чоботи з трьох секцій",
+        "name_en": "Three-Section Boots",
+        "text_uk": "Ці чоботи часто прикрашені очима, полум’ям або іншими сміливими візерунками, як-от блискавки чи колеса. Коли ви ступаєте на воду, повітря або камінь, ви можете реакцією вимовити командне слово чобіт. Протягом 1 години ви отримуєте ефект закляття злиття з каменем, ходіння по воді або ходіння по вітру залежно від типу поверхні, на яку ви ступили. Чобітьми не можна скористатися так знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_three-section-boots"
+      }
+    },
+    {
+      "source_key": "vom_throttlers-gauntlets",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Рукавиці душителя",
+        "name_en": "Throttler's Gauntlets",
+        "text_uk": "Ці міцні шкіряні рукавиці дають змогу душити істоту, яку ви схопили, не даючи їй говорити. Поки ви тримаєте істоту у захваті, ви можете бонусною дією задушити її. Істота отримує урон, що дорівнює вашому бонусу майстерності, і не може зв’язно говорити чи чарувати закляття з вербальними компонентами до кінця свого наступного ходу. Ви можете вирішити не завдавати істоті урону, коли душите її. Істота все ж може дихати, хоч і з труднощами, поки її душать.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_throttlers-gauntlets"
+      }
+    },
+    {
+      "source_key": "vom_thunderous-kazoo",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Громовий казу",
+        "name_en": "Thunderous Kazoo",
+        "text_uk": "Ви можете дією вимовити командне слово казу, а потім просурмити в нього, що породить громовий вибух, чутний на відстані до 1 милі, спрямований в одну Велику або меншу істоту, яку ви бачите в межах 30 футів від себе. Ціль мусить зробити рятівний кидок Статури проти КС 13. У разі провалу істоту відштовхує від вас, і вона стає оглухлою та переляканою вами до початку вашого наступного ходу. Малу істоту відштовхує на відстань до 30 футів, Середню — до 20 футів, а Велику — до 10 футів. У разі успіху істоту відштовхує на половину відстані, і вона не стає ні оглухлою, ні переляканою. Казу не можна використати так знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_thunderous-kazoo"
+      }
+    },
+    {
+      "source_key": "vom_tick-stop-watch",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Стоп-годинник",
+        "name_en": "Tick Stop Watch",
+        "text_uk": "Тримаючи цей срібний кишеньковий годинник, ви можете дією магічно зупинити один механічний пристрій або конструкт у межах 10 футів від себе. Якщо ціль є предметом, він застигає на місці, навіть у повітрі, на строк до 1 хвилини або доки його не зрушать. Якщо ціль є конструктом, вона мусить встояти в рятівному кидку Мудрості проти КС 15, інакше стане паралізованою до кінця свого наступного ходу. Годинником не можна скористатися так знову до наступного світанку. Годинник треба заводити щонайменше раз на 24 години, як і звичайний кишеньковий годинник, інакше його магія перестане діяти. Якщо його не заводити 24 години, годинник втрачає магію, але сила повертається через 24 години після наступного разу, коли його заведуть.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tick-stop-watch"
+      }
+    },
+    {
+      "source_key": "vom_timeworn-timepiece",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Потертий часом хронометр",
+        "name_en": "Timeworn Timepiece",
+        "text_uk": "Цей потьмянілий срібний кишеньковий годинник наче тимчасово зміщений і дає змогу в обмеженій мірі маніпулювати часом. У хронометрі є 3 заряди, і щодня опівночі він відновлює 1d3 витрачених зарядів. Тримаючи хронометр, ви можете реакцією витратити 1 заряд після того, як ви або істота, яку ви бачите в межах 30 футів від себе, зробить кидок атаки, перевірку характеристики чи рятівний кидок, щоб змусити істоту перекинути кістки. Ви ухвалюєте це рішення після того, як побачите, чи кидок вдався, чи ні. Ціль мусить використати результат другого кидка. Крім того, ви можете реакцією на початку ходу іншої істоти витратити 2 заряди, щоб помінятися з цією істотою місцями в порядку ініціативи. Неохоча істота, яка встоїть у рятівному кидку Харизми проти КС 15, лишається незачепленою.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_timeworn-timepiece"
+      }
+    },
+    {
+      "source_key": "vom_tincture-of-moonlit-blossom",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Настоянка місячного цвіту",
+        "name_en": "Tincture of Moonlit Blossom",
+        "text_uk": "Це зілля настояне на цвіті, що росте лише в місячному світлі. Коли ви п’єте це зілля, ваша тіньова скверна (див. «Світова книга Мідґарду») зменшується на три рівні. Якщо ви не граєте в сеттингу Мідґарду, ви натомість отримуєте ефект закляття вище відновлення.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tincture-of-moonlit-blossom"
+      }
+    },
+    {
+      "source_key": "vom_tipstaff",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Жезл пристава",
+        "name_en": "Tipstaff",
+        "text_uk": "Непосвяченим цей короткий ебеновий жезл здається важкою кийкою з обмотаним шнуром руків’ям і срібним наконечником. Зброя має 5 зарядів і щодня на світанку відновлює 1d4 + 1 витрачених зарядів. Коли ви влучаєте по істоті атакою ближнього бою цією магічною зброєю, ви можете витратити 1 заряд, щоб змусити ціль зробити рятівний кидок Статури проти КС 15. Якщо істота отримала від цієї атаки 20 або більше урону, вона має заваду на рятівний кидок. У разі провалу ціль стає паралізованою на 1 хвилину. Вона може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху припиняючи дію ефекту на себе.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Палиця",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 дробильний",
+          "properties": "Легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tipstaff"
+      }
+    },
+    {
+      "source_key": "vom_tome-of-knowledge",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Том знань",
+        "name_en": "Tome of Knowledge",
+        "text_uk": "Ця книга містить мнемонічні прийоми й інші поради для кращого виконання певного розумового завдання, а її слова напоєні магією. Якщо ви витратите 24 години протягом періоду не більше ніж у 3 дні, вивчаючи том і практикуючи його настанови, ви здобуваєте володіння навичкою на основі Інтелекту, Мудрості чи Харизми (як-от Історія, Проникливість чи Залякування), пов’язаною з цією книгою. Тоді том втрачає магію, але відновлює її через десять років.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tome-of-knowledge"
+      }
+    },
+    {
+      "source_key": "vom_tonic-for-the-troubled-mind",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Тонік для стривоженого розуму",
+        "name_en": "Tonic for the Troubled Mind",
+        "text_uk": "Це зілля пахне й смакує лавандою та ромашкою. Коли ви його випиваєте, воно знімає будь-яке короткочасне божевілля, що вас мучить, і притлумлює будь-яке довготривале божевілля на 8 годин.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tonic-for-the-troubled-mind"
+      }
+    },
+    {
+      "source_key": "vom_tonic-of-blandness",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Тонік прісності",
+        "name_en": "Tonic of Blandness",
+        "text_uk": "Ця надзвичайно гірка чорна оліїста рідина притуплює ваше відчуття смаку. Коли ви випиваєте цей тонік, ви можете їсти будь-яку їжу без реакції, навіть якщо вона вам не до вподоби, протягом 1 години. Протягом цього часу ви автоматично провалюєте перевірки Мудрості (Спостережливість), що покладаються на смак. Цей тонік не захищає вас від наслідків вживання отруєної чи зіпсованої їжі, але може завадити вам помітити такі домішки, коли ви куштуєте їжу.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tonic-of-blandness"
+      }
+    },
+    {
+      "source_key": "vom_toothsome-purse",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Зубастий гаманець",
+        "name_en": "Toothsome Purse",
+        "text_uk": "Цей непримітний шкіряний гаманець таїть неприємний сюрприз для кишенькових злодіїв. Якщо в гаманець залізе істота, окрім вас, з його отвору виринають дрібні гострі зуби. Гаманець робить проти цієї істоти кидок атаки ближнього бою з бонусом +3 ( 1d20+3). У разі влучання ціль отримує 2d4 колотого урону. Якщо гаманець викидає 20 на кидку атаки, невдалий кишеньковий злодій має заваду на будь-які перевірки Спритності цією рукою, доки урон не буде зцілено. Якщо гаманець викрадуть повністю, він кусатиме злодія щораунду, доки той його не кине або не покладе туди, де той не дістане до своєї цілі. Він кусає будь-яку істоту, окрім вас, що намагається його підняти, якщо тільки ця істота щиро не бажає повернути вам гаманець і його вміст. Гаманець атакує лише тоді, коли він настроєний на істоту. Гаманець, не настроєний на істоту, лежить бездіяльно й не атакує.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_toothsome-purse"
+      }
+    },
+    {
+      "source_key": "vom_torc-of-the-comet",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Торк комети",
+        "name_en": "Torc of the Comet",
+        "text_uk": "Цей срібний торк з одного кінця оздоблений великим опалом, а з другого звужується до вістря. Носячи торк, ви маєте опір урону холодом і можете дією вимовити командне слово, щоб торк почав випромінювати блакитнувато-біле яскраве світло в радіусі 20 футів і тьмяне світло ще на 20 футів. Світло триває, доки ви не вимовите командне слово знову бонусною дією. Торк має 4 заряди. Ви можете дією витратити 1 заряд і випустити з торка крихітну комету в ціль, яку ви бачите в межах 120 футів від себе. Торк робить кидок дальньої атаки з бонусом +7 ( 1d20+7). У разі влучання ціль отримує 2d6 дробильного урону й 2d6 урону холодом. Уночі урон холодом від комет зростає до 6d6. Торк щодня на світанку відновлює 1d4 витрачених зарядів.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_torc-of-the-comet"
+      }
+    },
+    {
+      "source_key": "vom_tracking-dart",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Стежний дротик",
+        "name_en": "Tracking Dart",
+        "text_uk": "Коли ви влучаєте по Великій або меншій істоті атакою цим барвистим магічним дротиком, ціль обприскує магічна фарба, що обводить її тьмяним сяйвом (колір на ваш вибір) на 1 хвилину. Будь-який кидок атаки по істоті, обведеній сяйвом, має перевагу, якщо нападник бачить істоту, а істота не може скористатися перевагами невидимості. Істота, обведена сяйвом, може достроково припинити ефект, витративши дію на те, щоб зітерти плями фарби.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Дротик",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 колотий",
+          "properties": "Спритна, метальна (дистанція 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tracking-dart"
+      }
+    },
+    {
+      "source_key": "vom_treebleed-bucket",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Відро деревної крові",
+        "name_en": "Treebleed Bucket",
+        "text_uk": "Це поєднання відра для соку й крана використовують для добування соку з певних дерев. Через 1 годину відро соку магічно перетворюється на зілля. Зілля лишається придатним 24 години, а його тип залежить від дерева так: дуб (зілля опору), горобина (зілля лікування), верба (зілля дружби з тваринами) і падуб (зілля лазіння). Відро деревної крові може магічно перетворити сік 20 разів, після чого відро й кран стають немагічними.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_treebleed-bucket"
+      }
+    },
+    {
+      "source_key": "vom_trident-of-the-vortex",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Тризуб виру",
+        "name_en": "Trident of the Vortex",
+        "text_uk": "Цей бронзовий тризуб має руків’я, інкрустоване блакитною перлиною. Ви отримуєте бонус +2 до кидків атаки й урону цією магічною зброєю. Вир. Володіючи тризубом під водою, ви можете дією вимовити його командне слово й змусити воду навколо вас закрутитися виром на 1 хвилину. Протягом цього часу кожна істота, що входить у простір у межах 10 футів від вас або починає там свій хід, мусить встояти в рятівному кидку Сили проти КС 15, інакше вир її стримає. Вир рухається разом з вами, а стримані ним істоти рухаються з ним. Істота в межах 5 футів від виру може витягнути з нього іншу істоту, витративши дію на перевірку Сили проти КС 15 і склавши її. Стримана істота може спробувати вирватися, витративши дію на перевірку Сили проти КС 15. У разі успіху істота вивільняється й опиняється у вільному просторі на свій вибір у межах 5 футів від виру. Після використання цією властивістю не можна скористатися знову до наступного світанку.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Батіг",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 рубаний",
+          "properties": "Досяжність",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_trident-of-the-vortex"
+      }
+    },
+    {
+      "source_key": "vom_trident-of-the-yearning-tide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Тризуб тужливого припливу",
+        "name_en": "Trident of the Yearning Tide",
+        "text_uk": "Зубці цього тризуба викувані з перламутру, а руків’я зроблене з викинутої морем деревини. Ви отримуєте бонус +2 до кидків атаки й урону, зроблених цією магічною зброєю. Тримаючи тризуб, ви можете дихати під водою. Тризуб має 3 заряди для таких інших властивостей. Він щодня на світанку відновлює 1d3 витрачених зарядів. Поклик морського життя. Тримаючи тризуб, ви можете дією витратити 3 його заряди, щоб чарувати з нього закляття виклик тварин. Істоти, яких ви закликаєте, мусять бути звірами, що можуть дихати водою. Туга за припливом. Коли ви влучаєте по істоті атакою ближнього бою тризубом, ви можете бонусною дією витратити 1 заряд, щоб змусити ціль зробити рятівний кидок Мудрості проти КС 17. У разі провалу ціль мусить витратити свій наступний хід на те, щоб стрибнути в найближчу водойму й попливти до дна. Істота, що може дихати під водою, автоматично встоює в рятівному кидку. Якщо в полі зору цілі немає води, ціль автоматично встоює в рятівному кидку.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Тризуб",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 колотий",
+          "properties": "Дворучна, метальна (дистанція 20/60), універсальна (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_trident-of-the-yearning-tide"
+      }
+    },
+    {
+      "source_key": "vom_troll-skin-hide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шкура з тролячої шкіри",
+        "name_en": "Troll Skin Hide",
+        "text_uk": "Носячи броню з тролячої шкіри, ви отримуєте бонус +1 до КЗ і стабілізуєтеся щоразу, коли на початку вашого ходу ви помираєте. Крім того, ви можете дією регенерувати протягом 1 хвилини. Під час регенерації ви відновлюєте 2 хіти на початку кожного зі своїх ходів. Бронею не можна скористатися так знову до наступного світанку.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкура",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "12 фнт.",
+          "armor_class": "12 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_troll-skin-hide"
+      }
+    },
+    {
+      "source_key": "vom_troll-skin-leather",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шкіряна броня з тролячої шкіри",
+        "name_en": "Troll Skin Leather",
+        "text_uk": "Носячи броню з тролячої шкіри, ви отримуєте бонус +1 до КЗ і стабілізуєтеся щоразу, коли на початку вашого ходу ви помираєте. Крім того, ви можете дією регенерувати протягом 1 хвилини. Під час регенерації ви відновлюєте 2 хіти на початку кожного зі своїх ходів. Бронею не можна скористатися так знову до наступного світанку.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкіряна броня",
+          "group": "Легка броня",
+          "cost": null,
+          "weight": "10 фнт.",
+          "armor_class": "11 + модифікатор Спритності",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_troll-skin-leather"
+      }
+    },
+    {
+      "source_key": "vom_trollsblood-elixir",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Еліксир тролячої крові",
+        "name_en": "Trollsblood Elixir",
+        "text_uk": "Ця густа рожева рідина хлюпається й рухається, навіть коли пляшка нерухома. Коли ви випиваєте це зілля, ви регенеруєте втрачені хіти протягом 1 години. На початку вашого ходу ви відновлюєте 5 хітів. Якщо ви отримуєте кислотний або вогняний урон, зілля не діє на початку вашого наступного ходу. Якщо ви втрачаєте кінцівку, ви можете приєднати її назад, утримуючи на місці протягом 1 хвилини. Протягом дії зілля ви можете померти від урону лише тоді, коли ваші хіти зменшено до 0, а ви не регенеруєте на своєму ході.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_trollsblood-elixir"
+      }
+    },
+    {
+      "source_key": "vom_tyrants-whip",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Батіг тирана",
+        "name_en": "Tyrant's Whip",
+        "text_uk": "Цей лиховісний батіг має 3 заряди й щодня на світанку відновлює всі витрачені заряди. Коли ви влучаєте атакою цим магічним батогом, ви можете бонусною дією витратити 1 його заряд, щоб чарувати з нього закляття наказ (КС рятівного кидка 13) на істоту, по якій ви влучили. Якщо атака є критичним ударом, ціль має заваду на рятівний кидок.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Батіг",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 рубаний",
+          "properties": "Досяжність",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_tyrants-whip"
+      }
+    },
+    {
+      "source_key": "vom_umber-beans",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Боби умбри",
+        "name_en": "Umber Beans",
+        "text_uk": "Ці магічні боби мають скромний охристий або умбровий відтінок, а розміром і вагою схожі на волоські горіхи. Зазвичай разом трапляється 1d4 + 4 боби умбри. Ви можете дією кинути один чи кілька бобів на відстань до 10 футів. Коли біб приземляється, з нього виростає істота, яку ви визначаєте, кинувши d10 і звернувшись до наступної таблиці. Істота зникає на наступному світанку або коли отримує дробильний, колотий чи рубаний урон. Біб знищується, коли істота зникає. Істота є ілюзорною, і ви про це знаєте. Ви можете бонусною дією наказати, як ілюзорна істота рухатиметься й які дії виконає у свій наступний хід, або дати їй загальні накази, як-от атакувати ваших ворогів. За відсутності таких наказів істота діє відповідно до своєї природи. Атаки істоти завдають психічного урону, хоча ціль сприймає його як тип, що відповідає ілюзії, наприклад рубаний для пазурів врока. Істота з істинним зором або та, що витратить дію на огляд ілюзії, може визначити, що це ілюзія, склавши перевірку Інтелекту (Розслідування) проти КС 13. Якщо істота розпізнає ілюзію такою, якою вона є, вона бачить ілюзію блідою, і ілюзія не може атакувати цю істоту. | кістка: 1d10 | Істота |\n| ---------- | ---------------------------- |\n| 1 | Дретч |\n| 2-3 | 2 Тіні |\n| 4-6 | Чуул |\n| 7-8 | Врок |\n| 9 | Гезру або Псоглав |\n| 10 | Ремораз або Войдлінг |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_umber-beans"
+      }
+    },
+    {
+      "source_key": "vom_umbral-band",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Тіньовий перстень",
+        "name_en": "Umbral Band",
+        "text_uk": "Цей почорнілий сталевий перстень холодний на дотик. Носячи цей перстень, ви маєте темний зір на відстані 30 футів і перевагу на перевірки Спритності (Скритність) у зоні тьмяного світла або темряви.",
+        "data": {
+          "item_type": "ring",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_umbral-band"
+      }
+    },
+    {
+      "source_key": "vom_umbral-chopper",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Тіньовий рубач",
+        "name_en": "Umbral Chopper",
+        "text_uk": "Ця проста сокира не відрізняється від звичайного лісорубного знаряддя. Однобічне лезо вставлене в проріз руків’я й зв’язане міцним шнуром. Сокиру знайшла бригада лісовозів, що зникла в тінях печери глибоко в старому лісі. Коли сокиру витягли в темряві печери, виявилося, що вона має тривожні магічні властивості. Ви отримуєте бонус +1 до кидків атаки й урону цією зброєю, що завдає некротичного урону замість рубаного. Коли ви влучаєте по рослинній істоті атакою цією зброєю, ціль мусить зробити рятівний кидок Статури проти КС 15. У разі провалу істота отримує 4d6 некротичного урону, а її швидкість зменшується вдвічі до кінця її наступного ходу. У разі успіху істота отримує половину урону, і її швидкість не зменшується.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Дворучна сокира",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d12 рубаний",
+          "properties": "Дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_umbral-chopper"
+      }
+    },
+    {
+      "source_key": "vom_umbral-lantern",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Тіньовий ліхтар",
+        "name_en": "Umbral Lantern",
+        "text_uk": "Цей предмет виглядає як звичайний латунний ліхтар із заслінкою, але по його поверхні повзуть тіньові форми, а замість світла він випромінює темряву. Ліхтар може горіти до 3 годин щодня. Поки ліхтар горить, він випромінює темряву так, ніби на нього було накладено закляття темрява, але в радіусі 30 футів.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_umbral-lantern"
+      }
+    },
+    {
+      "source_key": "vom_umbral-staff",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Тіньовий посох",
+        "name_en": "Umbral Staff",
+        "text_uk": "Цей могутній посох, зроблений зі скрученого темного дерева й укритий складними рунами та знаками, наче випромінює темряву. Тримаючи цей посох, ви маєте опір променистому урону. Посох має 20 зарядів для таких властивостей. Він щодня опівночі відновлює 2d8 + 4 витрачених зарядів. Якщо ви витрачаєте останній заряд, киньте d20. З результатом 1 посох зберігає здатність чарувати закляття пазурі темряви*, гасіння світла* і тіньова сліпота*, але втрачає всі інші властивості. З результатом 20 посох відновлює 1d8 + 2 заряди. Закляття. Тримаючи посох, ви можете дією витратити 1 або більше його зарядів, щоб чарувати з нього одне з таких заклять, використовуючи КС рятівного кидка від закляття і вашу здібність чарування: стати нічнокрилом* (6 зарядів), чорна рука* (4 заряди), чорні стрічки* (1 заряд), чорна криниця* (6 зарядів), плащ тіні* (1 заряд), темний зір (2 заряди), темрява (2 заряди), темне безумство* (5 зарядів), темна стежка* (2 заряди), стріла темряви* (2 заряди), наступ тіней* (6 зарядів), нічні жахи* (4 заряди), тіньова броня* (1 заряд), тіньові руки* (1 заряд), тіньові ляльки* (2 заряди) або сповзання* (2 заряди). Ви також можете дією чарувати закляття пазурі темряви*, гасіння світла* або тіньова сліпота* з посоха без витрати зарядів. Закляття, позначені зірочкою (*), можна знайти в «Глибока магія для 5-ї редакції». На розсуд майстра закляття з «Глибока магія для 5-ї редакції» можна замінити іншими закляттями подібних рівнів, так само пов’язаними з темрявою, тінями чи жахом. Відплатний удар. Ви можете дією зламати посох об коліно або тверду поверхню, виконавши відплатний удар. Посох знищується й вивільняє решту своєї магії у вибуху темряви (як закляття темрява), що розширюється, заповнюючи сферу радіусом 30 футів із центром на посоху. Ви маєте 50-відсотковий шанс миттєво перенестися на План Тіней, уникнувши вибуху. Якщо вам не вдається уникнути ефекту, ви отримуєте некротичний урон, що дорівнює 16 × кількість зарядів у посоху. Кожна інша істота в зоні мусить зробити рятівний кидок Спритності проти КС 17. У разі провалу істота отримує урон, що залежить від її відстані до точки початку, як показано в наступній таблиці. У разі успіху істота отримує половину урону. | Відстань від початку | Урон |\n| --------------------- | -------------------------------------- |\n| 10 фт. або ближче | 8 × кількість зарядів у посоху |\n| 11–20 фт. | 6 × кількість зарядів у посоху |\n| 21–30 фт. | 4 × кількість зарядів у посоху |",
+        "data": {
+          "item_type": "staff",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Бойова жердина",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 дробильний",
+          "properties": "Універсальна (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_umbral-staff"
+      }
+    },
+    {
+      "source_key": "vom_undine-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Латна броня ундини",
+        "name_en": "Undine Plate",
+        "text_uk": "Ця яскраво-зелена латна броня оздоблена рельєфними зображеннями різних морських істот, як-от восьминогів і скатів. Носячи цю броню, ви маєте швидкість плавання 40 футів і не маєте завади на перевірки Спритності (Скритність) під водою.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Латна броня",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "65 фнт.",
+          "armor_class": "18",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": "Сила 15"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_undine-plate"
+      }
+    },
+    {
+      "source_key": "vom_unerring-dowsing-rod",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Безпомилковий лозоходний прут",
+        "name_en": "Unerring Dowsing Rod",
+        "text_uk": "Цей темний, покручений корінь верби стертий і гладкий. Коли ви тримаєте цей прут обома руками за короткі роздвоєні гілки, ви відчуваєте, як він легенько тягне вас до найближчого джерела прісної води. Якщо найближче джерело прісної води розташоване під землею, лозоходний прут спрямовує вас до місця над джерелом, а тоді нахиляє кінець униз до землі. Коли ви користуєтеся цим прутом на Матеріальному плані, він спрямовує вас до водойм, як-от струмки й ставки. Коли ви користуєтеся ним у місцях, де прісну воду знайти значно важче, як-от пустеля чи План Вогню, він спрямовує вас до водойм, але може також спрямувати до осель з бочками прісної води або до істот, які мають при собі ємності з прісною водою.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_unerring-dowsing-rod"
+      }
+    },
+    {
+      "source_key": "vom_unquiet-dagger",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Неспокійний кинджал",
+        "name_en": "Unquiet Dagger",
+        "text_uk": "Викуваний істотами, що з перших рук знають, що лежить між зірками, цей темно-сірий клинок іноді здається таким, що сіпається або брижиться, наче вода, коли на нього не дивляться прямо. Ви отримуєте бонус +1 до кидків атаки й урону цією магічною зброєю. Крім того, коли ви влучаєте атакою цим кинджалом, ціль отримує додатково 2d6 психічного урону. Ви можете дією змусити клинок брижитися протягом 1 хвилини. Поки клинок брижиться, кожна істота, що отримує психічний урон від кинджала, мусить встояти в рятівному кидку Харизми проти КС 15, інакше стане переляканою вами на 1 хвилину. Перелякана істота може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху припиняючи дію ефекту на себе. Кинджалом не можна скористатися так знову до наступного світанку.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Кинджал",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 колотий",
+          "properties": "Спритна, легка, метальна (дистанція 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_unquiet-dagger"
+      }
+    },
+    {
+      "source_key": "vom_unseelie-staff",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Посох Неблагого двору",
+        "name_en": "Unseelie Staff",
+        "text_uk": "Цей ебеновий посох оздоблений сріблом і увінчаний зазубреним шматком обсидіану. Цей посох можна використовувати як магічну бойову жердину. Тримаючи посох, ви маєте перевагу на перевірки Харизми, зроблені, щоб вплинути на феїв або соціально взаємодіяти з ними. Посох має 10 зарядів для таких властивостей. Посох щодня на світанку відновлює 1d6 + 4 заряди. Якщо ви витрачаєте останній заряд, киньте d20. З результатом 1 посох розсипається зливою порошкового снігу, який розвіює раптовий холодний вітер. Відсіч феям. Коли ви влучаєте по феї атакою ближнього бою посохом, ви можете витратити 1 заряд, щоб завдати цілі додатково 2d6 некротичного урону. Якщо фея має добрий світогляд, додатковий урон зростає до 4d6, і ціль мусить встояти в рятівному кидку Мудрості проти КС 15, інакше стане переляканою вами до початку вашого наступного ходу. Закляття. Тримаючи цей посох, ви можете дією витратити 1 або більше його зарядів, щоб чарувати з нього одне з таких заклять, використовуючи КС рятівного кидка від закляття і вашу здібність чарування: зачарування особи (1 заряд), виклик лісових істот (4 заряди), замішання (4 заряди), невидимість (2 заряди) або телепортація (7 зарядів). Ви також можете дією чарувати заговір злісна насмішка з посоха без витрати зарядів.",
+        "data": {
+          "item_type": "staff",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Бойова жердина",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 дробильний",
+          "properties": "Універсальна (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_unseelie-staff"
+      }
+    },
+    {
+      "source_key": "vom_valkyries-bite",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Укус валькірії",
+        "name_en": "Valkyrie's Bite",
+        "text_uk": "Ця шабля з чорним лезом має гарду, схожу на розправлені крила ворона, а в її навершя вмонтований полірований аметист. Ви маєте бонус +2 до кидків атаки й урону, зроблених цією магічною зброєю. Будучи настроєним на шаблю, ви маєте перевагу на кидки ініціативи. Поки ви тримаєте шаблю, вона випромінює тьмяне пурпурове світло в радіусі 10 футів.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Шабля",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 рубаний",
+          "properties": "Спритна, легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_valkyries-bite"
+      }
+    },
+    {
+      "source_key": "vom_vengeful-coat",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Мстивий каптан",
+        "name_en": "Vengeful Coat",
+        "text_uk": "Цей жорсткий, трохи незручний каптан прикриває ваш торс. Він пахне попелом і сочиться речовиною, схожою на сік. Носячи цей каптан, ви маєте опір рубаному урону від немагічних атак. Наприкінці кожного тривалого відпочинку виберіть один з таких типів урону: кислотний, холодом, вогняний, блискавкою або громовий. Коли ви отримуєте урон цього типу, ви маєте перевагу на кидки атаки до кінця вашого наступного ходу. Коли ви отримуєте понад 10 урону цього типу, ви маєте перевагу на кидки атаки протягом 2 раундів. Коли ціллю ефекту, що завдає урону обраного вами типу, стаєте ви, ви можете реакцією отримати опір цьому урону до початку вашого наступного ходу. Ви маєте перевагу на кидки атаки, як описано вище, а потім магія каптана перестає діяти, доки ви не завершите тривалий відпочинок.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_vengeful-coat"
+      }
+    }
+  ]
+}

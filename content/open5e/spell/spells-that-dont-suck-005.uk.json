@@ -1,0 +1,715 @@
+{
+  "records": [
+    {
+      "source_key": "spells-that-dont-suck_synaptic-shockwave",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Синаптична ударна хвиля",
+        "name_en": "Synaptic Shockwave",
+        "text_uk": "Ви посилаєте бурхливу хвилю псіонічної енергії назовні в конусі псіонічної сили завдовжки 60 футів, створюючи психічні бурі в мозках уражених істот. Усі істоти в області мусять зробити рятівний кидок Інтелекту. У разі провалу істота отримує 10d8 психічного урону й стає приголомшеною. У разі успіху вона отримує половину урону й не зазнає інших ефектів.\n\nНаприкінці кожного ходу приголомшеної істоти вона кидає 1d6. Її значення Інтелекту зменшується на величину, що дорівнює результату кидка. Потім істота повторює рятівний кидок, використовуючи своє початкове значення інтелекту, отримуючи бонус до кидка, що дорівнює загальній величині, на яку зменшено її Інтелект. У разі успіху вона більше не приголомшена. Якщо Інтелект істоти зменшується до 0, вона помирає.\n\nІстота відновлює 1 пункт втраченого Інтелекту після завершення тривалого відпочинку. Закляття _зцілення_, _масове зцілення_, _регенерація_ та _бажання_ можуть миттєво відновити весь втрачений Інтелект. _Вище відновлення_ може відновити 1d6 пунктів втраченого Інтелекту.",
+        "data": {
+          "level": 9,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "С",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_synaptic-shockwave"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_synaptic-spear",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Синаптичний спис",
+        "name_en": "Synaptic Spear",
+        "text_uk": "Ви посилаєте спис психічної енергії в істоту в межах дистанції. Ціль мусить зробити рятівний кидок Інтелекту. У разі провалу вона отримує 6d8 психічного урону й стає засліпленою та оглухлою до кінця вашого наступного ходу. У разі успіху вона отримує половину урону й не зазнає інших ефектів.",
+        "data": {
+          "level": 4,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, урон зростає на 1d8 за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_synaptic-spear"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_tempest",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Буря",
+        "name_en": "Tempest",
+        "text_uk": "Ви створюєте вихрову грозову хмару із центром у точці, яку бачите, що вкриває циліндр радіусом 60 футів і заввишки до 2 000 футів. Кожна істота, що починає свій хід під хмарою, мусить досягти успіху в рятівному кидку Статури, інакше отримає 4d8 громового урону й стане оглухлою до початку свого наступного ходу.\n\nДоки ви підтримуєте концентрацію на закляття, ви можете використовувати свою дію, щоб посилити бурю. Ви можете додати до бурі один із таких ефектів, що триває на час дії. Додавання ефекту не прибирає попередніх ефектів, хоча більшість ефектів можна додати лише раз.\n\n -  **Блискавка.** Падають удари блискавок. Бонусною дією ви можете позначити дві точки під хмарою, у які вдарить блискавка. Усі істоти в радіусі 10 футів від будь-якої з точок мусять зробити рятівний кидок Спритності, отримуючи 4d12 урону блискавкою в разі провалу або половину цього в разі успіху.\n\n -  **Злива.** Падає проливний дощ. Уся область бурі стає складною місцевістю і сильно затемненою для кожної істоти, крім вас.\n\n -  **Ураган.** Поривчастий вітер шмагає з брутальною люттю. Дальні атаки зброєю в області автоматично промахуються. Кожна величезна чи менша істота, що починає свій хід під хмарою, мусить досягти успіху в рятівному кидку Сили, інакше буде відкинута на 30 футів у випадковому напрямку й збита з ніг.\n\n -  **Град.** Падає крижане каміння. Кожна істота, що починає свій хід під хмарою, отримує 2d10 дробильного урону. Будь-яка істота під хмарою має заваду на рятівні кидки, які вона робить для підтримання концентрації.\n\n -  **Розширення.** Ви можете пересунути бурю на 120 футів або збільшити її радіус на 60 футів. Ви можете додавати цей ефект будь-яку кількість разів.",
+        "data": {
+          "level": 9,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "360 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_tempest"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_thought-wisp",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пасмо думки",
+        "name_en": "Thought Wisp",
+        "text_uk": "Ви торкаєтеся своєї голови, переносячи думку в хмароподібне пасмо, що з’являється у вашій руці як крихітний, невагомий напівтвердий предмет. Колір пасма думки залежить від думки: ідеї жовті, спогади срібні, а повідомлення сині.\n\nКоли ви чаруєте закляття, ви можете обмежити коло тих, хто може отримати вміст, певними істотами чи типами істот. Указана істота може дією отримати все, що містить пасмо думки, закінчуючи закляття. Якщо обмеження не вказано, будь-яка істота може це зробити.\n\nБудь-яка істота, що може чарувати це закляття або зосереджується на закляття, що дозволяє читати думки (як-от виявлення думок чи зміна пам’яті), може дією отримати те, що містить пасмо думки, закінчуючи закляття. Істота, що так зосереджується, також може чарувати це закляття, щоб перетворити прочитані нею думки на пасмо думки. Крім того, зміна пам’яті може впливати на пасма думок.\n\nІстота може торкнутися пасма думки й використати свою дію, щоб розсіяти його, закінчуючи закляття.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "С",
+          "duration": "24 години",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_thought-wisp"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_thunder-burst",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Громовий вибух",
+        "name_en": "Thunder Burst",
+        "text_uk": "Ви створюєте вибуховий імпульс, що видає гуркіт, чутний на відстані до 300 футів. Усі інші істоти в межах 5 футів від вас мусять досягти успіху в рятівному кидку Статури, інакше отримають 1d8 громового урону й стануть оглухлими до кінця свого наступного ходу.\n\nУрон закляття зростає на 1d8, коли ви досягаєте 5-го рівня (2d8), 11-го рівня (3d8) і 17-го рівня (4d8).",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "С",
+          "duration": "Миттєва",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_thunder-burst"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_touch-of-filth",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Дотик бруду",
+        "name_en": "Touch of Filth",
+        "text_uk": "Ви огортаєте свою руку мерзенними міазмами. Зробіть атаку закляттям ближнього бою проти істоти в межах вашої досяжності. У разі влучання ціль отримує 1d6 отруйного урону й стає отруєною. Наприкінці кожного свого ходу вона може зробити рятівний кидок Статури, і в разі успіху отрута закінчується. Доки закляття не закінчиться, ви можете знову робити цю атаку на кожному своєму ході дією.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (шматок гнилої їжі)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, урон зростає на 1d6 за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_touch-of-filth"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_twister",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Смерч",
+        "name_en": "Twister",
+        "text_uk": "Ви спускаєте величезний торнадо в точку, яку бачите на землі в межах дистанції. Смерч займає циліндр радіусом 30 футів і заввишки 100 футів із центром у цій точці. Дією ви можете перемістити смерч до 30 футів по землі.\n\nКоли істота входить у смерч на своєму ході або починає там свій хід, вона мусить зробити рятівний кидок Сили. У разі провалу вона отримує 10d6 дробильного урону, а велика чи менша істота засмоктується у смерч і стає стриманою. Стримані істоти рухаються зі смерчем, коли він переміщується, і переносяться вертикально на 25 футів щораунду до центру смерчу. Наприкінці кожного свого ходу стримана істота може повторити рятівний кидок. У разі успіху її відкидає на 60 футів по горизонталі зі смерчу у випадковому напрямку.\n\nОбласть смерчу слабко затемнена, а дальні атаки, що проходять крізь смерч, автоматично промахуються.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "300 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_twister"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_unbridled-fury",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Нестримана лють",
+        "name_en": "Unbridled Fury",
+        "text_uk": "Ви вселяєте незгасну лють у розум одного гуманоїда, якого бачите в межах дистанції. Ціль мусить досягти успіху в рятівному кидку Мудрості, інакше стане зачарованою вами, а її очі світитимуться вогняним сяйвом. Коли ви чаруєте закляття і дією на наступних ходах, ви можете активувати цю лють.\n\nЯкщо ви активуєте лють цілі, вона мусить на початку свого ходу пройти до своєї швидкості до найближчої істоти й використати свою дію, щоб зробити одну атаку ближнього бою проти цієї істоти. Якщо ви не активуєте її лють або вона не може дістатися до іншої істоти своїм рухом, ціль виконує свій хід як звичайно. Ціль може повторювати рятівний кидок наприкінці кожного свого ходу, і в разі успіху закляття закінчується.",
+        "data": {
+          "level": 2,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, ціль робить дві атаки ближнього бою, якщо має здібність, що зазвичай дозволяє їй робити більше однієї атаки на своєму ході."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_unbridled-fury"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_unearth-legend",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Розкопування легенди",
+        "name_en": "Unearth Legend",
+        "text_uk": "Ви зв’язуєтеся з потойбічною сутністю, пропонуючи їй самоцвіти, використані під час чарування закляття, в обмін на історію людини, місця чи предмета. Сутність розповідає вам усе, що знає про тему (зазвичай добре відомі перекази або широко розказані історії).\n\nПісля того як із нею зв’язалися, сутність досліджує тему до семи днів. Її відкриття з’являються як написи в прикрашеному самоцвітами записнику. Вона може дізнатися про незрозумілі міфи, забуті легенди чи навіть втрачені таємниці. Що більше інформації ви маєте, коли чаруєте закляття, то швидшими й докладнішими будуть результати. Сутність може не розуміти знайденої інформації, а тому може передати невирішені загадки, заплутані вірші чи інші спантеличливі повідомлення. Коли сутність передала все, що змогла знайти, закляття закінчується.",
+        "data": {
+          "level": 5,
+          "school": "divination",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "На себе",
+          "components": "В, С, М (рідкісні самоцвіти вартістю щонайменше 250 зм, які закляття поглинає, і прикрашений самоцвітами записник вартістю щонайменше 200 зм)",
+          "duration": "7 днів",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_unearth-legend"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_unerring-sentry",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Безпомилковий вартовий",
+        "name_en": "Unerring Sentry",
+        "text_uk": "Ви викликаєте арканного вартового у вільному просторі, який бачите в межах дистанції. Він може мати будь-яку бажану вами форму, але очевидно магічний за своєю природою й завжди малий або середній. Він існує на час дії, доки ви його не скасуєте, доки ви не віддалитеся від нього на 100 футів або доки ви не чаруєте закляття знову.\n\nКоли ви чаруєте закляття, призначте будь-яку кількість істот, яких бачите, союзниками вартового. Вартовий невидимий для всіх, окрім своїх союзників, і якщо будь-яка інша істота з показником небезпеки 1/4 або вищим наближається до нього на 60 футів, він здіймає тривогу. Він бачить невидимих істот, бачить в Ефірний план і не піддається обману ілюзіями.\n\nДією на своєму ході ви можете наказати вартовому атакувати ціль, яку бачите в межах 100 футів від його первісного розташування. Він може пройти до 30 футів і атакувати істоту в межах 5 футів від себе. Зробіть атаку закляттям ближнього бою. У разі влучання він завдає 4d8 силового урону. Якщо ви недієздатні, непритомні або іншим чином не можете наказувати вартовому, то наприкінці вашого ходу він атакує найближчу істоту з показником небезпеки 1/4 або вищим, що не є його союзником.",
+        "data": {
+          "level": 4,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "30 футів",
+          "components": "В, С, М (нашийник собаки)",
+          "duration": "8 годин",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_unerring-sentry"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_wall-of-dust",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Стіна пилу",
+        "name_en": "Wall of Dust",
+        "text_uk": "Ви споруджуєте стіну з вітром здійманої землі та піску в точці, яку бачите в межах дистанції. Стіна може мати до 30 футів завдовжки, 10 футів заввишки й 10 футів завтовшки. Стіна блокує лінію видимості, а істота засліплена й оглухла, поки перебуває в стіні. Коли істота входить у стіну або починає там свій хід, вона мусить зробити рятівний кидок Сили. У разі провалу кожен фут, який істота проходить крізь стіну, коштує 6 футів руху. У разі успіху кожен фут, який істота проходить крізь стіну, коштує лише 3 фути руху.\n\nСтіна зникає, коли закляття закінчується.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В, С, М (жменя землі чи піску)",
+          "duration": "10 хвилин",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_wall-of-dust"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_warding-sigil",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Захисна печатка",
+        "name_en": "Warding Sigil",
+        "text_uk": "Ви робите магічний знак, створюючи захисний оберіг навколо себе. Оберіг має 4 хіти й опір до дробильного, колотого та рубаного урону. На час дії, щоразу, коли ви отримуєте урон, його натомість отримує оберіг. Якщо цей урон опускає оберіг до 0 хітів, ви отримуєте весь урон, що лишився, і закляття закінчується.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "С",
+          "duration": "1 хвилина",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, хіти оберега зростають на 2d4 за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_warding-sigil"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_water-wall",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Водяна стіна",
+        "name_en": "Water Wall",
+        "text_uk": "Ви викликаєте стіну бурхливої води в точці на землі, яку бачите в межах дистанції. Стіна може мати до 30 футів завдовжки, 10 футів заввишки й 5 футів завтовшки або мати форму кільця діаметром до 15 футів, заввишки 20 футів і завтовшки 5 футів. Кожен фут, пройдений крізь стіну, коштує 3 фути руху. Вода стіни зникає, коли закляття закінчується.\n\nІстота, що починає свій хід у стіні або входить у неї на своєму ході, мусить зробити рятівний кидок Сили, зазнаючи 2d6 дробильного урону в разі провалу або половину цього в разі успіху. Дальні атаки, що проходять крізь стіну, мають заваду й завдають половину урону. Ефекти вогню, що проходять крізь неї, миттєво гаснуть. Ефекти холоду, що проходять крізь неї, застосовуються до будь-якої істоти в межах 5 футів від точки, де вони торкаються стіни. Ефекти блискавки застосовують половину свого урону до будь-якої істоти, що контактує зі стіною, коли вони проходять крізь неї.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (флакон чистої води)",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_water-wall"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_wayfinding",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пошук шляху",
+        "name_en": "Wayfinding",
+        "text_uk": "Ви називаєте конкретне місце в тому самому плані існування, отримуючи надприродне знання про шлях між вами та пунктом призначення. Якщо пункт призначення переміщується в інший план, закляття не спрацьовує.\n\nКоли ви чаруєте закляття, оберіть один із таких варіантів; їхні ефекти тривають на час дії закляття. Поки закляття діє, ви можете закінчити дію одного варіанта як дію, щоб отримати вигоди іншого:\n\n -  **Лозоходіння.** Маятник тягне в напрямку дедалі наполегливіше, коли ви наближаєтеся до пункту призначення, повідомляючи вам про його відстань і напрямок.\n\n -  **З’ясування.** Щоразу, коли вам пропонують вибір шляхів дорогою до пункту призначення, маятник вказує на найкоротший і найпрямиший маршрут (не зважаючи на безпеку).\n\n -  **Передбачення.** Дзеркало показує зображення наступних 30 миль шляху до пункту призначення, надаючи загальне уявлення про природні небезпеки чи перешкоди, такі як гнилі мости чи скелі.",
+        "data": {
+          "level": 5,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "На себе",
+          "components": "В, С, М (два ворожбитські знаряддя для вказівки напрямку чи показу зображення, такі як маятник і дзеркало, вартістю 100 зм)",
+          "duration": "24 години",
+          "classes": [
+            "bard",
+            "cleric",
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_wayfinding"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_wellspring",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Джерело",
+        "name_en": "Wellspring",
+        "text_uk": "Ви виливаєте струмінь чистої води й створюєте магічну цілющу калюжу радіусом 10 футів у точці на землі, яку бачите в межах дистанції. У будь-який момент (ваших дій не потрібно) ви можете обрати відновити 2d4 хітів будь-якій істоті в калюжі, виснажуючи магію калюжі. Магія калюжі відновлюється на початку кожного вашого ходу.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (крихітна срібна лійка)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "druid",
+            "ranger"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, зцілення зростає на 1d4, а радіус калюжі зростає на 5 футів за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_wellspring"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_whirling-blades",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вихор клинків",
+        "name_en": "Whirling Blades",
+        "text_uk": "Ви створюєте бурю з металевих уламків, що займає сферу діаметром 5 футів у просторі, який ви бачите в межах дистанції. Істота отримує 4d4 рубаного урону, коли вперше за хід входить в область закляття або починає там свій хід.\n\nДією ви можете змусити леза націлитися й вистрілити в істоту в межах 30 футів від сфери. Зробіть дальню атаку закляттям. У разі влучання цілі отримують 4d4 колотого урону, або половину цього урону в разі промаху. Влучили чи промахнулися, закляття потім закінчується.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (жменя металевої стружки)",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, урон зростає на 2d4 за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_whirling-blades"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_whirling-water",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вихрова вода",
+        "name_en": "Whirling Water",
+        "text_uk": "Ви створюєте вихрову водяну кулю радіусом 10 футів у точці на землі чи у воді, яку бачите в межах дистанції. Будь-яка істота, що входить у сферу на своєму ході або починає в ній свій хід, мусить досягти успіху в рятівному кидку Сили, інакше стане стриманою та потрапить у пастку у воді. На початку кожного свого ходу стримана ціль може повторити рятівний кидок, і в разі успіху ефект закінчується. Величезна чи менша істота, що частково перебуває в сфері, робить свій рятівний кидок з перевагою, а гігантська істота досягає успіху автоматично.\n\nДією ви можете змусити сферу покотитися до 30 футів, несучи з собою всіх стриманих істот і гасячи будь-яке немагічне полум’я, крізь яке вона проходить. Якщо це призводить до того, що істота в сфері зіштовхується з істотою поза нею, обидві істоти отримують 4d6 дробильного урону. Стримані істоти не зазнають впливу жодної місцевості, над якою проходить сфера.\n\nБонусною дією ви можете викинути стриману істоту зі сфери. Її відкидає на 20 футів у напрямку на ваш вибір, і вона отримує 4d6 дробильного урону. Якщо вона зіштовхується з іншою істотою, та істота мусить досягти успіху в рятівному кидку Спритності, інакше отримає 4d6 дробильного урону.\n\nКоли закляття закінчується, істоти, стримані ним, падають і стають збитими з ніг, а всі вогні в межах 20 футів гаснуть. Після цього вода зникає.",
+        "data": {
+          "level": 4,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В, С, М (крапля води)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_whirling-water"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_whirlpool",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Водоверть",
+        "name_en": "Whirlpool",
+        "text_uk": "Ви викликаєте коло бурхливої води радіусом 30 футів із центром у точці на землі чи у водоймі, яку бачите в межах дистанції. Область водоверті є складною місцевістю, але недостатньо глибока, щоб вимагати плавання. Будь-яка істота, що починає там свій хід або входить на своєму ході, мусить зробити рятівний кидок Сили. У разі провалу вона отримує 5d8 дробильного урону й втягується на 10 футів до центру. Якщо закляття націлене на наявну водойму, урон зростає на 1d8.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М (ложка)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 6-го рівня або вище, урон зростає на 1d8 за кожен рівень комірки вище 5-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_whirlpool"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_withering-field",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Поле в’янення",
+        "name_en": "Withering Field",
+        "text_uk": "Ви висушуєте й руйнуєте кожну живу істоту в межах куба 30 футів, який бачите в межах дистанції, висмоктуючи життя, доки цілі не розсиплються на порох. Кожна істота в області мусить зробити рятівний кидок Статури. У разі провалу ціль отримує 12d8 некротичного урону, її швидкість зменшується вдвічі, і вона має заваду на всі свої кидки атаки та перевірки характеристик до кінця свого наступного ходу. У разі успіху вона отримує половину урону й не зазнає інших ефектів.\n\nКонструкти й нежить автоматично досягають успіху в цьому рятівному кидку, а рослини мають заваду. Усе, що опускається до 0 хітів під дією закляття, розсипається на порох.",
+        "data": {
+          "level": 8,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М (жменя тонкого піску й крапля крові)",
+          "duration": "1 раунд",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_withering-field"
+      }
+    },
+    {
+      "source_key": "spells-that-dont-suck_wound",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Рана",
+        "name_en": "Wound",
+        "text_uk": "Ви посилаєте сплеск негативної енергії в істоту, яку бачите в межах дистанції. Ціль мусить зробити рятівний кидок Статури. У разі провалу вона отримує 14d6 некротичного урону, або половину цього урону в разі успіху. Протягом 1 години максимум хітів цілі зменшений на величину, що дорівнює отриманому некротичному урону.",
+        "data": {
+          "level": 6,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "spells-that-dont-suck",
+        "document_title": "Spells That Don't Suck",
+        "publisher": "Somanyrobots",
+        "authors": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/spells-that-dont-suck_wound"
+      }
+    }
+  ]
+}

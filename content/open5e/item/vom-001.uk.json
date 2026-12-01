@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_aberrant-agreement",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Угода з аберацією",
+        "name_en": "Aberrant Agreement",
+        "text_uk": "Цей довгий сувій несе дивні руни й печатки містичних сил. Коли ви дією показуєте цей сувій аберації, показник небезпеки якої дорівнює вашому рівню або менший за нього, зв’язувальна сила сувою змушує її вислухати вас. Тоді ви можете спробувати укласти з аберацією угоду й домовитися про послугу від неї в обмін на винагороду. Аберацію ніщо не змушує укладати угоду; вона вимушена лише вести перемовини достатньо довго, щоб ви змогли запропонувати угоду й провести переговори. Якщо ви або ваші союзники атакуєте аберацію чи іншим чином намагаєтеся їй зашкодити, перемир’я порушується, і істота може діяти як завжди. Якщо аберація відхиляє пропозицію, вона вільна робити все, що забажає. Якщо ви з аберацією дійдете згоди, що влаштовує обидві сторони, ви маєте підписати угоду й домогтися, щоб аберація зробила те саме (або поставила свій знак, якщо в неї немає письма). Напис на сувої змінюється, відображаючи умови укладеної угоди. Магія грамоти зобов’язує і вас, і аберацію дотримуватися угоди, доки послугу не буде надано, а винагороду виплачено; тоді сувій чорніє й розсипається на порох. Мислення аберації чуже більшості гуманоїдів, а нечітко сформульовані договори можуть мати непередбачені наслідки, адже істота може інакше уявляти, як найкраще досягти мети. Якщо будь-яка зі сторін порушує угоду, ця істота негайно отримує 10d6 психічного урону, а грамота знищується, і договір припиняється.",
+        "data": {
+          "item_type": "scroll",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_aberrant-agreement"
+      }
+    },
+    {
+      "source_key": "vom_accursed-idol",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Проклятий ідол",
+        "name_en": "Accursed Idol",
+        "text_uk": "Цей маленький тотем вирізьблено з дивного чорного каменю невідомого походження, і він зроблений за моторошною подобою Великого Стародавнього. Доки ви настроєні на ідола й тримаєте його, ви отримуєте такі вигоди:\n- Ви можете говорити, читати й писати глибокою мовою.\n- Ви можете дією промовити командне слово ідола й послати потойбічних духів шепотіти в розумах до трьох істот, яких ви бачите в межах 30 футів від вас. Кожна ціль мусить зробити рятівний кидок Харизми з КС 13. У разі провалу істота отримує 2d6 психічного урону й стає переляканою вас на 1 хвилину. У разі успіху істота отримує половину урону й не стає переляканою. Якщо ціль гине від цього урону або перебуваючи переляканою, потойбічні духи в ідолі тимчасово насичуються, і ви не зазнаєте наслідків властивості ідола «Потойбічний шепіт» наступного присмерку. Щойно цю властивість ідола використано, її не можна використати знову до наступного присмерку.\n- Ви можете дією чарувати з ідола закляття ворожба. Ідола не можна використати так знову до наступного присмерку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_accursed-idol"
+      }
+    },
+    {
+      "source_key": "vom_adamantine-spearbiter",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Адамантовий загризач списів",
+        "name_en": "Adamantine Spearbiter",
+        "text_uk": "Передня частина цього щита має форму голови вовка, що загрозливо вищирився. Загризач списів (незвичайний). Коли істота, яку ви бачите в межах 5 футів від себе, здійснює проти вас атаку зброєю ближнього бою, ви можете реакцією атакувати зброю нападника: вовча голова оживає й клацає щелепами по зброї. Здійсніть щитом атаку зброєю ближнього бою. Ви володієте цією атакою, якщо володієте щитами. Якщо результат вищий за кидок атаки нападника проти вас, його атака по вас промахується. Ви не можете знову використати цю властивість щита до наступного світанку. Адамантовий загризач списів (рідкісний). Існує потужніша версія цього щита. Її вовча голова має адамантові ікла й виглядає більшою та загрозливішою. Коли ви використовуєте реакцію й оживляєте вовчу голову, щоб вона вчепилася в зброю нападника, ви маєте перевагу на кидок атаки. До того ж кількість разів, коли ви можете використати цю властивість щита, більше не обмежена.",
+        "data": {
+          "item_type": "shield",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_adamantine-spearbiter"
+      }
+    },
+    {
+      "source_key": "vom_agile-breastplate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Проворна кіраса",
+        "name_en": "Agile Breastplate",
+        "text_uk": "Ця магічно вдосконалена броня менш громіздка, ніж її немагічна версія. Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2. Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_agile-breastplate"
+      }
+    },
+    {
+      "source_key": "vom_agile-chain-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Проворна кольчуга",
+        "name_en": "Agile Chain Mail",
+        "text_uk": "Ця магічно вдосконалена броня менш громіздка, ніж її немагічна версія. Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2. Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_agile-chain-mail"
+      }
+    },
+    {
+      "source_key": "vom_agile-chain-shirt",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Проворна кольчужна сорочка",
+        "name_en": "Agile Chain Shirt",
+        "text_uk": "Ця магічно вдосконалена броня менш громіздка, ніж її немагічна версія. Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2. Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_agile-chain-shirt"
+      }
+    },
+    {
+      "source_key": "vom_agile-half-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Проворний напівпанцир",
+        "name_en": "Agile Half Plate",
+        "text_uk": "Ця магічно вдосконалена броня менш громіздка, ніж її немагічна версія. Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2. Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_agile-half-plate"
+      }
+    },
+    {
+      "source_key": "vom_agile-hide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Проворна шкура",
+        "name_en": "Agile Hide",
+        "text_uk": "Ця магічно вдосконалена броня менш громіздка, ніж її немагічна версія. Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2. Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_agile-hide"
+      }
+    },
+    {
+      "source_key": "vom_agile-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Проворна латна броня",
+        "name_en": "Agile Plate",
+        "text_uk": "Ця магічно вдосконалена броня менш громіздка, ніж її немагічна версія. Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2. Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_agile-plate"
+      }
+    },
+    {
+      "source_key": "vom_agile-ring-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Проворна кільчаста броня",
+        "name_en": "Agile Ring Mail",
+        "text_uk": "Ця магічно вдосконалена броня менш громіздка, ніж її немагічна версія. Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2. Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_agile-ring-mail"
+      }
+    },
+    {
+      "source_key": "vom_agile-scale-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Проворна луската броня",
+        "name_en": "Agile Scale Mail",
+        "text_uk": "Ця магічно вдосконалена броня менш громіздка, ніж її немагічна версія. Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2. Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_agile-scale-mail"
+      }
+    },
+    {
+      "source_key": "vom_agile-splint",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Проворна пластинчаста броня",
+        "name_en": "Agile Splint",
+        "text_uk": "Ця магічно вдосконалена броня менш громіздка, ніж її немагічна версія. Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2. Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_agile-splint"
+      }
+    },
+    {
+      "source_key": "vom_air-seed",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Повітряне насіння",
+        "name_en": "Air Seed",
+        "text_uk": "Цей майже кулястий пісковик завбільшки зі сливу просякнутий дотиком магії повітря. Зазвичай разом знаходять 1d4 + 4 повітряні насінини. Ви можете дією жбурнути насінину на відстань до 60 футів. Насінина вибухає від удару й знищується. Коли вона вибухає, вона вивільняє хвилю свіжого придатного для дихання повітря, розвіює газ чи випари й гасить свічки, смолоскипи та подібне незахищене полум’я в межах 10 футів від місця, куди впала насінина. Кожна істота, що задихається чи давиться, в межах 10 футів від місця, куди впала насінина, отримує повні груди повітря, що дозволяє їй затримати подих на 5 хвилин. Якщо ви розламуєте насінину під водою, кожна істота в межах 10 футів від місця, де ви її розламали, отримує повні груди повітря, що дозволяє їй затримати подих на 5 хвилин.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_air-seed"
+      }
+    },
+    {
+      "source_key": "vom_akaasit-blade",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Клинок акаасіта",
+        "name_en": "Akaasit Blade",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Цей кинджал виготовлено з клинка-руки переможеного акаасіта (див. «Том звірів 2»). Ви можете дією активувати в кинджалі дещицю передбачення на 1 хвилину. Якщо поки цей ефект діє, вас атакує істота, яку ви бачите в межах 5 футів від себе, ви можете реакцією зробити один кидок атаки цим кинджалом по нападнику. Якщо ваша атака влучає, кинджал втрачає передбачення, і його не можна активувати знову до наступного світанку.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кинджал",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 колотий",
+          "properties": "Спритна, легка, метальна (дистанція 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_akaasit-blade"
+      }
+    },
+    {
+      "source_key": "vom_alabaster-salt-shaker",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Алебастрова сільничка",
+        "name_en": "Alabaster Salt Shaker",
+        "text_uk": "Цю сільничку вирізьблено з найчистішого алебастру у формі сови. Вона має 7 дюймів заввишки й містить достатньо солі, щоб присмачити 25 страв. Коли сільничка порожня, її не можна наповнити знову, і вона стає немагічною. Коли ви або інша істота їсте страву, присмачену цією сільничкою, вам не потрібно їсти знову 48 годин, після чого магія вичерпується. Якщо ви не поїсте протягом 1 години після того, як магія вичерпалася, ви отримуєте один рівень виснаження. Ви й далі отримуєте по одному рівню виснаження за кожну наступну годину, коли не їсте.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_alabaster-salt-shaker"
+      }
+    },
+    {
+      "source_key": "vom_alchemical-lantern",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Алхімічний ліхтар",
+        "name_en": "Alchemical Lantern",
+        "text_uk": "Цей ліхтар із заслінкою має 3 заряди й щодня на присмерку відновлює всі витрачені заряди. Доки ліхтар світить, ви можете дією витратити 1 заряд, щоб ліхтар виплюнув липкий алхімічний вогонь в істоту, яку ви бачите в яскравому світлі ліхтаря. Ліхтар робить свій кидок атаки з бонусом +5. У разі влучання ціль отримує 2d6 вогняного урону й спалахує. Доки істота не витратить дію, щоб загасити вогонь, ціль отримує 1d6 вогняного урону на початку кожного свого ходу.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_alchemical-lantern"
+      }
+    },
+    {
+      "source_key": "vom_alembic-of-unmaking",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Алембік розтворення",
+        "name_en": "Alembic of Unmaking",
+        "text_uk": "Цей великий алембік — скляна реторта на бронзовому триногу, з’єднана бронзовим носиком із меншою скляною ємністю. Бронзові деталі витравлено арканними символами, а скляні частини алембіка іноді випромінюють яскраві аметистові іскри. Якщо магічний предмет покласти всередину алембіка й розпалити під ним вогонь, магічний предмет розчиняється, а його магічна енергія стікає в меншу ємність. Артефакти, легендарні магічні предмети й будь-який магічний предмет, що фізично не вміщується в алембік (будь-що більше за короткий меч чи плащ), не можна розчинити таким чином. Повне розчинення й перегонка магічної енергії предмета займає 1 годину, але 10 хвилин досить, щоб зробити немагічною більшість предметів. Якщо предмет розчиняється в алембіку повну годину, його магічна енергія збирається в меншій ємності грудкою речовини, схожої на сіро-пурпурове густе тісто, відомої як арканоплазма. З цією речовиною безпечно поводитися, і її легко додати до нових магічних предметів. Використання арканоплазми під час створення магічного предмета зменшує вартість нового предмета на 10 відсотків за кожен ступінь рідкісності магічного предмета, який було переганяно в арканоплазму. Алембік розтворення може переганяти чи розчаровувати один предмет за 24 години.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_alembic-of-unmaking"
+      }
+    },
+    {
+      "source_key": "vom_almanac-of-common-wisdom",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Альманах загальної мудрості",
+        "name_en": "Almanac of Common Wisdom",
+        "text_uk": "Потріпані сторінки цього товстого зношеного тому містять корисні поради, факти й статистичні відомості на широке коло тем. Теми змінюються відповідно до відомостей, доречних для місцевості, де він зараз перебуває. Якщо ви витрачаєте короткий відпочинок на вивчення альманаха, ви вважаєте свій бонус майстерності на 1 вищим під час будь-яких перевірок навичок Інтелекту, Мудрості чи Харизми, щоб дізнатися, пригадати чи навести відомості про місцеві події, місця чи істот протягом наступних 4 годин. Наприклад, магія цього альманаха може допомогти вам пригадати й знайти місце найстарішої в місті таверни, але не допоможе помітити бандита, що ховається в провулку біля таверни.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_almanac-of-common-wisdom"
+      }
+    },
+    {
+      "source_key": "vom_amulet-of-memory",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Амулет пам’яті",
+        "name_en": "Amulet of Memory",
+        "text_uk": "Цей кулястий медальйон із золота чи срібла прикрашено гравіюванням двох гребенів хвиль, повернених у протилежні боки та зв’язаних скрученою петлею. Він зберігає спогад, щоб пережити його пізніше. Доки ви носите цей амулет, ви можете дією промовити командне слово й відкрити медальйон. Відкритий медальйон зберігає те, що ви бачите й переживаєте, до 10 хвилин. Ви можете закрити медальйон будь-коли (дія не потрібна), зупинивши запис спогаду. Повторне відкриття медальйона командним словом перезаписує збережений спогад. Доки спогад збережено, ви або інша істота можете торкнутися медальйона, щоб пережити спогад із початку. Розрив дотику достроково припиняє спогад. До того ж ви маєте перевагу на будь-яку перевірку навички, пов’язану з деталями чи знаннями збереженого спогаду. Якщо ви помираєте, носячи амулет, він зберігає вас. На ваше тіло діє закляття тихий спочинок, доки амулет не знімуть або доки вас не повернуть до життя. До того ж у мить вашої смерті ви можете зберегти в амулеті будь-який спогад. Істота, що торкається амулета, сприймає збережений там спогад навіть після вашої смерті. Настроювання на амулет пам’яті стирає всі попередні спогади, збережені в ньому.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_amulet-of-memory"
+      }
+    },
+    {
+      "source_key": "vom_amulet-of-sustaining-health",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Амулет підтримки здоров’я",
+        "name_en": "Amulet of Sustaining Health",
+        "text_uk": "Доки ви носите цей амулет, вам потрібно їсти й пити лише раз на 7 днів. До того ж ви маєте перевагу на рятівні кидки проти ефектів, що змусили б вас отримати рівень виснаження.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_amulet-of-sustaining-health"
+      }
+    },
+    {
+      "source_key": "vom_amulet-of-the-oracle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Амулет оракула",
+        "name_en": "Amulet of the Oracle",
+        "text_uk": "Коли ви завершуєте тривалий відпочинок, носячи цей амулет, ви можете обрати один заговір зі списку заклять жерця. Ви можете чарувати цей заговір з амулета за бажанням, використовуючи Мудрість як свою здібність чарування для нього.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_amulet-of-the-oracle"
+      }
+    },
+    {
+      "source_key": "vom_amulet-of-whirlwinds",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Амулет вихорів",
+        "name_en": "Amulet of Whirlwinds",
+        "text_uk": "Цей амулет нанизано на латунне намисто, і він містить частку магії джинів. Амулет має 9 зарядів. Ви можете дією витратити 1 його заряд, щоб створити вихор у точці, яку ви бачите в межах 60 футів від себе. Вихор — це циліндр завихреного повітря радіусом 5 футів і заввишки 30 футів, що існує, доки ви підтримуєте концентрацію (так, ніби концентруєтеся на закляття). Будь-яка істота, крім вас, що входить у вихор, мусить досягти успіху в рятівному кидку Сили з КС 15, інакше вихор її стримає. Ви можете дією перемістити вихор на відстань до 60 футів, а істоти, яких стримує вихор, рухаються разом із ним. Вихор закінчується, якщо ви втрачаєте його з поля зору. Істота в межах 5 футів від вихору може витягти з нього іншу істоту, витративши дію на перевірку Сили з КС 15 і досягнувши успіху. Стримана істота може спробувати вибратися, витративши дію на перевірку Сили з КС 15. У разі успіху істота вибирається й опиняється в просторі на її вибір у межах 5 футів від вихору. Коли всі заряди амулета витрачено, амулет стає немагічною прикрасою вартістю 50 зм.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_amulet-of-whirlwinds"
+      }
+    },
+    {
+      "source_key": "vom_anchor-of-striking",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Якір ударів",
+        "name_en": "Anchor of Striking",
+        "text_uk": "Цей маленький іржавий залізний якір на дотик міцний, попри свій вигляд. Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цим магічним бойовим кайлом. Коли ви викидаєте 20 на кидку атаки цією зброєю, ціль обплітають ефірні золоті ланцюги, що тягнуться від низу якоря. Скована ціль може дією зробити перевірку Сили чи Спритності з КС 15, звільнившись від ланцюгів у разі успіху. Також ви можете бонусною дією наказати ланцюгам зникнути, звільнивши ціль. Ланцюги зроблені з магічної сили й не можуть бути пошкоджені, хоча їх можна знищити закляттям розпад. Доки ціль обплетено цими ланцюгами, ви та ціль не можете віддалятися одне від одного більш ніж на 50 футів.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Бойове кайло",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 колотий",
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_anchor-of-striking"
+      }
+    },
+    {
+      "source_key": "vom_angelic-earrings",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ангельські сережки",
+        "name_en": "Angelic Earrings",
+        "text_uk": "Ці сережки мають платинові кільця, на яких висять бронзові пазурі чамроша (див. «Том звірів 2»), добровільно подаровані ангельським псом. Доки ви носите ці сережки, ви маєте перевагу на перевірки Мудрості (Проникливість), щоб визначити, чи бреше істота або чи має вона злий світогляд. Якщо ви чаруєте виявлення зла та добра, носячи ці сережки, дистанція збільшується до 60 футів, а закляття діє 10 хвилин без потреби в концентрації.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_angelic-earrings"
+      }
+    },
+    {
+      "source_key": "vom_angry-hornet",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Розлючений шершень",
+        "name_en": "Angry Hornet",
+        "text_uk": "Цей чорний боєприпас має жовте оперення або жовту фарбу. Коли ви стріляєте цим магічним боєприпасом, він видає розлючене дзижчання й розмножується в польоті. Під час польоту навколо нього магічно з’являються 2d4 однакових боєприпасів, які мчать до вашої цілі. Здійсніть окремі кидки атаки для кожної додаткової стріли чи кулі. Дублікати боєприпасу зникають після промаху або після завдання свого урону. Якщо розлючений шершень і всі його дублікати схибили, розлючений шершень лишається магічним і його можна вистрілити знову, а в іншому разі він знищується.",
+        "data": {
+          "item_type": "ammunition",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_angry-hornet"
+      }
+    },
+    {
+      "source_key": "vom_animated-abacus",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Оживлений абак",
+        "name_en": "Animated Abacus",
+        "text_uk": "Якщо ви промовляєте математичне рівняння в межах 5 футів від цього абака, він обчислює рівняння й показує розв’язок. Якщо ви торкаєтеся абака, він обчислює лише рівняння, які промовляєте ви, ігноруючи всі інші промовлені рівняння.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_animated-abacus"
+      }
+    },
+    {
+      "source_key": "vom_animated-chain-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Оживлена кольчуга",
+        "name_en": "Animated Chain Mail",
+        "text_uk": "Доки ви носите цю броню, ви отримуєте бонус +1 до КЗ і можете дією змусити частини броні розплестися на довгі оживлені ланцюги. Доки ланцюги активні, ви маєте швидкість лазіння, що дорівнює вашій швидкості ходьби, а ваш КЗ зменшується на 2. Ви можете бонусною дією деактивувати ланцюги, повернувши броню до звичайного вигляду.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кольчуга",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "55 фнт.",
+          "armor_class": "16",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": "Сила 13"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_animated-chain-mail"
+      }
+    },
+    {
+      "source_key": "vom_ankh-of-aten",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Анх Атона",
+        "name_en": "Ankh of Aten",
+        "text_uk": "Цей золотий анх має близько 12 дюймів завдовжки й 5 зарядів. Тримаючи анх за петлю, ви можете дією витратити 1 заряд, щоб випустити з його кінця промінь сліпучого сонячного світла лінією завширшки 5 футів і завдовжки 60 футів. Кожна істота на лінії мусить зробити рятівний кидок Статури з КС 15. У разі провалу істота отримує 5d8 променистого урону й засліплюється до кінця вашого наступного ходу. У разі успіху вона отримує половину урону й не засліплюється. Нежить має завади на цей рятівний кидок. Анх щодня на світанку відновлює 1d4 + 1 витрачених зарядів.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ankh-of-aten"
+      }
+    },
+    {
+      "source_key": "vom_anointing-mace",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Булава помазання",
+        "name_en": "Anointing Mace",
+        "text_uk": "Її також називають помазувальною гадою; ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. До того ж пишно оздоблена голівка булави містить резервуар, пробитий дрібними отворами. Ви можете дією наповнити резервуар єдиним зіллям чи флаконом рідини, як-от святою водою чи вогнем алхіміка. Ви можете бонусною дією натиснути кнопку на руків’ї зброї, що відкриває отвори. Якщо ви влучаєте по цілі зброєю, поки отвори відкриті, зброя завдає звичайного урону, а ціль зазнає ефектів рідини. Наприклад, булава помазання, наповнена святою водою, завдає додаткових 2d6 променистого урону, якщо влучає по дияволу чи нежиті. Після того як ви натиснули кнопку й зробили кидок атаки, рідина витрачається незалежно від того, влучила ваша атака чи ні.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Булава",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 дробильний",
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_anointing-mace"
+      }
+    },
+    {
+      "source_key": "vom_apron-of-the-eager-artisan",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Фартух запопадливого майстра",
+        "name_en": "Apron of the Eager Artisan",
+        "text_uk": "Створений дворфами-майстрами, цей шкіряний фартух має вузькі кишені, що містять один вид інструментів майстра. Якщо ви носите фартух і витрачаєте 10 хвилин на роздуми про свій наступний проєкт виготовлення, інструменти у фартусі магічно змінюються на ті, що найкраще підходять для завдання. Щойно ви змінили доступні інструменти, ви не можете змінити їх знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_apron-of-the-eager-artisan"
+      }
+    },
+    {
+      "source_key": "vom_arcanaphage-stone",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Камінь аркафага",
+        "name_en": "Arcanaphage Stone",
+        "text_uk": "Подібний до каменів у пташиному шлунку, цей гладкий камінь допомагає аркафагові (див. «Кодекс істот») перетравлювати магію. Доки ви тримаєте чи носите камінь, ви маєте перевагу на рятівні кидки проти заклять.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_arcanaphage-stone"
+      }
+    },
+    {
+      "source_key": "vom_armor-of-cushioning",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Броня амортизації",
+        "name_en": "Armor of Cushioning",
+        "text_uk": "Доки ви носите цю броню, ви маєте опір дробильному урону. До того ж ви можете реакцією, коли падаєте, зменшити будь-який урон від падіння на величину, що вдвічі більша за ваш рівень.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Стьобана броня",
+          "group": "Легка броня",
+          "cost": null,
+          "weight": "8 фнт.",
+          "armor_class": "11 + модифікатор Спритності",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_armor-of-cushioning"
+      }
+    },
+    {
+      "source_key": "vom_armor-of-the-ngobou",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Броня нґобу",
+        "name_en": "Armor of the Ngobou",
+        "text_uk": "Ця товста й груба броня зроблена зі шкури нґобу (див. «Том звірів»), агресивного динозавра завбільшки з бика, відомого тим, що загрожує слонам рівнин. Роги й ікла динозавра вправлено в броню як шипасті наплічники. Доки ви носите цю броню, ви отримуєте бонус +1 до КЗ і маєте магічне чуття на слонів. Ви автоматично виявляєте, чи проходив слон у межах 90 футів від вашого місцеперебування за останні 24 години, і маєте перевагу на будь-які перевірки Мудрості (Спостережливість) чи Мудрості (Виживання), які ви робите, щоб знайти слонів.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Шкура",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "12 фнт.",
+          "armor_class": "12 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_armor-of-the-ngobou"
+      }
+    },
+    {
+      "source_key": "vom_arrow-of-grabbing",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Стріла хапання",
+        "name_en": "Arrow of Grabbing",
+        "text_uk": "Ця стріла має зазублений наконечник і обмотана тонкою, але міцною ниткою, що розмотується, коли стріла летить. Якщо істота отримує урон від стріли, вона мусить досягти успіху в рятівному кидку Статури з КС 17, інакше отримує 4d6 урону, а наконечник застрягає в її плоті. Істота, схоплена цією стрілою, не може віддалятися від вас. Наприкінці свого ходу істота може спробувати рятівний кидок Статури з КС 17; у разі успіху вона отримує 4d6 колотого урону й звільняється від стріли. Ви можете дією спробувати підтягти схоплену істоту на відстань до 10 футів по прямій до себе, змусивши істоту повторити рятівний кидок. Якщо істота провалює його, вона наближається до вас на відстань до 10 футів. Якщо вона досягає успіху, вона отримує 4d6 колотого урону, а стріла вивільняється.",
+        "data": {
+          "item_type": "ammunition",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_arrow-of-grabbing"
+      }
+    },
+    {
+      "source_key": "vom_arrow-of-unpleasant-herbs",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Стріла неприємних трав",
+        "name_en": "Arrow of Unpleasant Herbs",
+        "text_uk": "Наконечник цієї стріли наповнено магічно законсервованими отруйними травами. Коли істота отримує урон від стріли, наконечник ламається, вивільняючи трави. Істота мусить досягти успіху в рятівному кидку Статури з КС 15, інакше стає недієздатною до кінця свого наступного ходу, поки її рве й хитає від отрути.",
+        "data": {
+          "item_type": "ammunition",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_arrow-of-unpleasant-herbs"
+      }
+    },
+    {
+      "source_key": "vom_ash-of-the-ebon-birch",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Попіл ебенової берези",
+        "name_en": "Ash of the Ebon Birch",
+        "text_uk": "Цю мазь створюють, спалюючи кору рідкісної ебенової берези, а потім змішуючи попіл з олією та тваринною кров’ю, щоб отримати вишнево-червоний пігмент, яким розмальовують себе чи іншу істоту, наділяючи її мерзенними захистами. Нанесення пігменту на істоту займає 1 хвилину, і ви можете обрати, чи намалювати певний сигіл, чи розмазати пігмент по певній частині тіла істоти.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ash-of-the-ebon-birch"
+      }
+    },
+    {
+      "source_key": "vom_ashes-of-the-fallen",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Прах полеглих",
+        "name_en": "Ashes of the Fallen",
+        "text_uk": "Цей грубий смердючий чорний порох, що трапляється в маленькому пакетику, зроблений з розтертих останків небожителя. Кожен пакетик містить досить праху для одного використання. Ви можете дією розвіяти порох конусом 15 футів. Кожен заклинач у конусі мусить досягти успіху в рятівному кидку Мудрості з КС 15, інакше стає проклятим на 1 годину або доки прокляття не буде знято закляттям зняття прокляття чи подібною магією. Істоти, що не чарують закляття, не зазнають дії. Проклятий заклинач мусить робити рятівний кидок Мудрості з КС 15 щоразу, коли чарує закляття. У разі успіху закляття чарується як завжди. У разі провалу заклинач чарує інше, випадково обране закляття того самого або нижчого рівня серед своїх підготовлених чи відомих заклять. Якщо в заклинача немає відповідних заклять, жодне закляття не чарується.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ashes-of-the-fallen"
+      }
+    },
+    {
+      "source_key": "vom_ashwood-wand",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ясенева паличка",
+        "name_en": "Ashwood Wand",
+        "text_uk": "Ви можете використовувати цю паличку як осередок чарування. Паличка має 3 заряди й щодня на світанку відновлює всі витрачені заряди. Коли ви чаруєте закляття, що завдає вогняного урону, використовуючи цю паличку як свій осередок чарування, закляття завдає 1 додаткової одиниці вогняного урону. Якщо ви витрачаєте 1 заряд палички під час чарування, закляття натомість завдає 1d4 + 1 додаткового вогняного урону.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ashwood-wand"
+      }
+    },
+    {
+      "source_key": "vom_asps-kiss",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Поцілунок аспіда",
+        "name_en": "Asp's Kiss",
+        "text_uk": "Цей галаді має два короткі, трохи вигнуті клинки, прикріплені до єдиного руків’я з коротким синюватим шипом на гарді. Ви отримуєте бонус +2 до кидків атаки й урону, зроблених цією магічною зброєю. Доки ви настроєні на цей меч, ви маєте імунітет до отруйного урону, а коли ви виконуєте дію Ривок, додатковий рух, який ви отримуєте, вдвічі більший за вашу швидкість замість дорівнювати їй. Коли ви виконуєте дію Атака цим мечем, ви можете бонусною дією зробити одну атаку шипом його гарди (вважайте його кинджалом). Ви можете дією змусити індигову отруту вкрити клинки цього меча. Отрута лишається 1 хвилину або доки дві атаки клинком цієї зброї не влучать по одній чи кількох істотах. Ціль мусить досягти успіху в рятівному кидку Статури з КС 17, інакше отримує 2d10 отруйного урону, а її максимум хітів зменшується на величину, що дорівнює отриманому отруйному урону. Це зменшення триває, доки ціль не завершить тривалий відпочинок. Ціль помирає, якщо цей ефект зменшує її максимум хітів до 0. Меч не можна використати так знову до наступного світанку. Коли ви вбиваєте істоту цією зброєю, вона проливає єдину блакитну сльозу, роблячи свій останній подих.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Кинджал",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 колотий",
+          "properties": "Спритна, легка, метальна (дистанція 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_asps-kiss"
+      }
+    },
+    {
+      "source_key": "vom_aurochs-bracers",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Наруччя тура",
+        "name_en": "Aurochs Bracers",
+        "text_uk": "На цьому наруччі вигравіюване зображення бичачої голови. Ваше значення Сили дорівнює 19, доки ви носите це наруччя. Воно не діє на вас, якщо ваша Сила вже дорівнює 19 або вище. До того ж, коли ви використовуєте дію Атака, щоб штовхнути істоту, ви маєте перевагу на перевірку Сили (Атлетика).",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_aurochs-bracers"
+      }
+    }
+  ]
+}
