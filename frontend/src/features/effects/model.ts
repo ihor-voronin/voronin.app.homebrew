@@ -35,7 +35,7 @@ export interface Charges {
 }
 export type RechargeOn = "short" | "long" | "dawn" | "dusk" | "special" | "never";
 
-/** `data.effects` of an item, feat, optional feature or background; `features[].effects` of a class, subclass or
+/** `data.effects` of an item, feat, optional feature, background or species; `features[].effects` of a class, subclass or
  * species feature (no `active`, no `charges`: those are an item's). */
 export interface Effects {
   format: 1;

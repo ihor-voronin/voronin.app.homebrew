@@ -1,10 +1,11 @@
 """What an entry grants a character (`effects`), in dnd's language: `contract/effects.schema.json` says the shape,
 `compendium-format.json` → `effects` the rules the schema can't say.
 
-An item, feat, optional feature or background has its block in `data.effects`; a class, subclass or species feature
-has its own (`features[].effects` of the draft, `data.homebrew.features[].effects` of the record). An item also has
-`data.item_base` and `data.magic_bonus`. All of them are optional: an entry without them is «лише текст» and builds as
-before.
+An item, feat, optional feature, background or species has its block in `data.effects` (a species' for traits written
+as text with no feature list, as in open materials: dnd 42ce73b); a class, subclass or species feature has its own
+(`features[].effects` of the draft, `data.homebrew.features[].effects` of the record). An item also has
+`data.item_base` and `data.magic_bonus`. All of them are optional: an entry without them is «лише текст» and builds
+as before.
 
 The value objects keep what the author wrote, whatever it is (the contract's schema names what is wrong, with its
 path); they only put the keys in the contract's order, so the same effects always build the same record, however a
@@ -23,7 +24,7 @@ from homebrew.authoring.domain.dnd_reference import dnd_spell
 #: The problem code of everything `effects_problems` finds.
 EFFECT_INVALID = "effect_invalid"
 #: Where a record has `data.effects`; the feature categories have effects in their features.
-RECORD_CATEGORIES = ("item", "feat", "optionalfeature", "background")
+RECORD_CATEGORIES = ("item", "feat", "optionalfeature", "background", "species")
 FEATURE_CATEGORIES = ("class", "subclass", "species")
 #: The `data` keys of an item only (`compendium-format.json` → `effects.where`).
 ITEM_KEYS = ("item_base", "magic_bonus")
@@ -273,7 +274,7 @@ def _placement_problems(category: str, data: Mapping) -> list[Problem]:
     return found
 
 
-_RECORD_PLACES = "лише в предмета, риси, опційного вміння й передісторії"
+_RECORD_PLACES = "лише в предмета, риси, опційного вміння, передісторії й виду"
 
 
 def _block_problems(path: str, block: Effects, is_item: bool, data: Mapping) -> list[Problem]:
