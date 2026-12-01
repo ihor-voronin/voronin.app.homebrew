@@ -1,86 +1,64 @@
 {
-  "abilities": {"str": "Сила", "dex": "Спритність", "con": "Статура", "int": "Інтелект", "wis": "Мудрість", "cha": "Харизма"},
-  "skills": {
-    "athletics": "Атлетика", "acrobatics": "Акробатика", "sleight_of_hand": "Спритність рук", "stealth": "Скритність",
-    "arcana": "Магія", "history": "Історія", "investigation": "Розслідування", "nature": "Природа",
-    "religion": "Релігія", "animal_handling": "Поводження з тваринами", "insight": "Проникливість",
-    "medicine": "Медицина", "perception": "Спостережливість", "survival": "Виживання", "deception": "Обман",
-    "intimidation": "Залякування", "performance": "Виступ", "persuasion": "Переконання"
-  },
-  "damage_types": {
-    "acid": "кислота", "bludgeoning": "дробильна", "cold": "холод", "fire": "вогонь", "force": "силове поле",
-    "lightning": "блискавка", "necrotic": "некротична", "piercing": "колюча", "poison": "отрута",
-    "psychic": "психічна", "radiant": "променева", "slashing": "рубальна", "thunder": "грім"
-  },
   "conditions": {
-    "blinded": "засліплений", "charmed": "зачарований", "deafened": "оглухлий", "exhaustion": "виснаження",
-    "frightened": "переляканий", "grappled": "схоплений", "incapacitated": "недієздатний", "invisible": "невидимий",
-    "paralyzed": "паралізований", "petrified": "скам’янілий", "poisoned": "отруєний", "prone": "збитий з ніг",
-    "restrained": "стриманий", "stunned": "приголомшений", "unconscious": "непритомний"
+    "blinded": "засліплений",
+    "charmed": "зачарований",
+    "deafened": "оглухлий",
+    "exhaustion": "виснаження",
+    "frightened": "переляканий",
+    "grappled": "схоплений",
+    "incapacitated": "недієздатний",
+    "invisible": "невидимий",
+    "paralyzed": "паралізований",
+    "petrified": "скам’янілий",
+    "poisoned": "отруєний",
+    "prone": "збитий з ніг",
+    "restrained": "стриманий",
+    "stunned": "приголомшений",
+    "unconscious": "непритомний"
   },
   "senses": {
-    "darkvision": "темний зір", "blindsight": "сліпе чуття", "tremorsense": "відчуття вібрацій",
+    "darkvision": "темний зір",
+    "blindsight": "сліпе чуття",
+    "tremorsense": "відчуття вібрацій",
     "truesight": "істинний зір"
   },
-  "movements": {"walk": "ходьба", "fly": "політ", "swim": "плавання", "climb": "лазіння", "burrow": "риття"},
-  "armor": {"light": "легкі обладунки", "medium": "середні обладунки", "heavy": "важкі обладунки", "shield": "щити"},
-  "weapons": {
-    "simple": "проста зброя", "martial": "воєнна зброя",
-    "club": "кийок", "dagger": "кинджал", "greatclub": "великий кийок", "handaxe": "ручна сокира",
-    "javelin": "метальний спис", "light hammer": "легкий молот", "mace": "булава", "quarterstaff": "посох",
-    "sickle": "серп", "spear": "спис", "light crossbow": "легкий арбалет", "dart": "дротик", "shortbow": "короткий лук",
-    "sling": "праща", "battleaxe": "бойова сокира", "flail": "ціп", "glaive": "глеф", "greataxe": "велика сокира",
-    "greatsword": "великий меч", "halberd": "алебарда", "lance": "кавалерійська піка", "longsword": "довгий меч", "maul": "молот",
-    "morningstar": "моргенштерн", "pike": "піка", "rapier": "рапіра", "scimitar": "скімітар",
-    "shortsword": "короткий меч", "trident": "тризуб", "war pick": "бойова кирка", "warhammer": "бойовий молот",
-    "whip": "батіг", "blowgun": "духова трубка", "hand crossbow": "ручний арбалет", "heavy crossbow": "важкий арбалет",
-    "longbow": "довгий лук", "net": "сітка"
-  },
-  "tools": {
-    "alchemist's supplies": "алхімічне приладдя", "brewer's supplies": "пивоварне приладдя",
-    "calligrapher's supplies": "каліграфічне приладдя", "carpenter's tools": "теслярські інструменти",
-    "cartographer's tools": "картографічні інструменти", "cobbler's tools": "швецькі інструменти",
-    "cook's utensils": "кухарське приладдя", "glassblower's tools": "склодувні інструменти",
-    "jeweler's tools": "ювелірні інструменти", "leatherworker's tools": "шкіряні інструменти",
-    "mason's tools": "муляські інструменти", "painter's supplies": "малярське приладдя",
-    "potter's tools": "гончарні інструменти", "smith's tools": "ковальські інструменти",
-    "tinker's tools": "лудильні інструменти", "weaver's tools": "ткацькі інструменти",
-    "woodcarver's tools": "різьбярські інструменти", "disguise kit": "набір для маскування",
-    "forgery kit": "набір для підробок", "herbalism kit": "набір травника", "navigator's tools": "навігаторські інструменти",
-    "poisoner's kit": "набір отруйника", "thieves' tools": "інструменти злодія",
-    "vehicles (land)": "транспорт (наземний)", "vehicles (water)": "транспорт (водний)",
-    "dice set": "набір кісток", "dragonchess set": "набір драконячих шахів", "playing card set": "набір карт",
-    "three-dragon ante set": "набір «Ставка трьох драконів»", "bagpipes": "волинка", "drum": "барабан",
-    "dulcimer": "цимбали", "flute": "флейта", "horn": "ріг", "lute": "лютня", "lyre": "ліра",
-    "pan flute": "сопілка Пана", "shawm": "шалмей", "viol": "віола"
-  },
-  "languages": {
-    "common": "спільна мова", "dwarvish": "дворфська", "elvish": "ельфійська", "giant": "мова велетнів",
-    "gnomish": "гномська", "goblin": "гоблінська", "halfling": "мова халфлінгів", "orc": "ороча",
-    "abyssal": "мова безодні", "celestial": "небесна", "draconic": "драконяча", "deep speech": "глибока мова",
-    "infernal": "пекельна", "primordial": "первісна", "sylvan": "лісова", "undercommon": "підземна"
-  },
-  "item_armor": {
-    "padded": "стьобаний", "leather": "шкіряний", "studded leather": "клепаний шкіряний", "hide": "шкурний",
-    "chain shirt": "кольчужна сорочка", "scale mail": "лускатий", "breastplate": "нагрудник",
-    "half plate": "напівлати", "ring mail": "кільчастий", "chain mail": "кольчуга", "splint": "пластинчастий",
-    "plate": "латний"
-  },
-  "item_shield": {"shield": "щит"},
-  "item_ammunition": {
-    "arrow": "стріла", "bolt": "болт", "sling bullet": "куля для пращі", "blowgun needle": "голка для духової трубки"
+  "movements": {
+    "walk": "ходьба",
+    "fly": "політ",
+    "swim": "плавання",
+    "climb": "лазіння",
+    "burrow": "риття"
   },
   "note_places": {
-    "armor_class": "Клас броні", "saving_throws": "Рятівні кидки", "skills": "Навички", "speed": "Швидкість",
-    "senses": "Чуття", "defenses": "Захист", "attacks": "Атаки", "spells": "Закляття"
+    "armor_class": "Клас броні",
+    "saving_throws": "Рятівні кидки",
+    "skills": "Навички",
+    "speed": "Швидкість",
+    "senses": "Чуття",
+    "defenses": "Захист",
+    "attacks": "Атаки",
+    "spells": "Закляття"
   },
   "targets": {
-    "saving_throws": "Рятівні кидки", "ability_checks": "Перевірки характеристик", "initiative": "Ініціатива",
-    "attack:weapon": "Атака зброєю", "attack:melee": "Атака в ближньому бою", "attack:ranged": "Атака в дальньому бою",
-    "attack:spell": "Атака закляттям", "damage:weapon": "Шкода зброєю", "damage:melee": "Шкода в ближньому бою",
-    "damage:ranged": "Шкода в дальньому бою", "damage:spell": "Шкода закляттям", "spell_dc": "Складність рятівного кидка закляття",
-    "hp_max": "Максимум здоровʼя", "hp_per_level": "Здоровʼя за рівень", "concentration": "Концентрація",
+    "saving_throws": "Рятівні кидки",
+    "ability_checks": "Перевірки характеристик",
+    "initiative": "Ініціатива",
+    "attack:weapon": "Атака зброєю",
+    "attack:melee": "Атака в ближньому бою",
+    "attack:ranged": "Атака в дальньому бою",
+    "attack:spell": "Атака закляттям",
+    "damage:weapon": "Шкода зброєю",
+    "damage:melee": "Шкода в ближньому бою",
+    "damage:ranged": "Шкода в дальньому бою",
+    "damage:spell": "Шкода закляттям",
+    "spell_dc": "Складність рятівного кидка закляття",
+    "hp_max": "Максимум здоров’я",
+    "hp_per_level": "Здоров’я за рівень",
+    "concentration": "Концентрація",
     "death_saves": "Рятівні кидки від смерті"
   },
-  "target_prefixes": {"skill": "Навичка", "passive": "Пасивна навичка"}
+  "target_prefixes": {
+    "skill": "Навичка",
+    "passive": "Пасивна навичка"
+  }
 }

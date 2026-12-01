@@ -4,14 +4,16 @@ Reads a dnd-sheet checkout (read-only) and writes `src/homebrew/authoring/domain
 of `content/index/origin-mechanics.json`, the class keys of `class-mechanics.json`, and the distinct
 `[name_uk | null, name_en]` of species, subclasses and spells across `content/compendium/*/`. name_uk comes from
 `content/translations/`: terms (species), `subclasses/entries.json` (by the sha1 of name_en) and `spells/names.json`.
+`labels` holds the Ukrainian labels dnd's editor shows (`frontend/src/labels.ts`, item names of the PHB/basic rules).
 The file carries the dnd-sheet commit and is sorted throughout, so the same commit gives the same file. A checkout
-with uncommitted `content/` changes is refused (the commit would not say what the data is).
+with uncommitted `content/` or `frontend/src/labels.ts` changes is refused (the commit would not say what the data is).
 """
 
 import argparse
 import hashlib
 import json
 import logging
+import re
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -22,6 +24,22 @@ from tools.open5e.common import REPO, write_json
 logger = logging.getLogger("tools.dnd_pin")
 OUTPUT = REPO / "src" / "homebrew" / "authoring" / "domain" / "dnd_reference.json"
 CONTENT = Path("content")
+LABELS_TS = Path("frontend") / "src" / "labels.ts"
+#: The `labels.ts` constants the editor's pickers use, by the name they get in `labels`.
+LABEL_CONSTANTS = {
+    "abilities": "ABILITY_LABELS",
+    "skills": "SKILL_LABELS",
+    "languages": "LANGUAGE_LABELS",
+    "proficiency": "PROFICIENCY_VALUE_LABELS",
+    "tools": "TOOL_LABELS",
+    "damage_types": "DAMAGE_TYPE_LABELS",
+}
+#: Item names come from these books' ids (`<book>/item/<slug>`), the later overriding the earlier: the weapons and
+#: armor are only in the basic rules, the ammunition and tools in the PHB.
+ITEM_BOOKS = ("basic-rules-2014", "phb-2014")
+_CONSTANT_START = "export const "
+_CONSTANT_END = ": Record<string, string> = {"
+_ENTRY = re.compile(r'^\s*(?:"(?P<quoted>[^"]+)"|(?P<bare>[A-Za-z_][A-Za-z0-9_]*)):\s*"(?P<value>[^"]*)",?\s*$')
 
 
 def translations(path: Path, *, key_of_en=lambda en: en) -> dict[str, str]:
@@ -56,6 +74,43 @@ def compendium_names(compendium: Path, category: str, uk_names: dict[str, str], 
     return [[uk, en] for uk, en in sorted(found, key=lambda pair: (pair[0] or "", pair[1]))]
 
 
+def ts_labels(text: str, name: str) -> dict[str, str]:
+    """`{key: label}` of `export const <name>: Record<string, string> = {…};` in a TypeScript file (one entry per line,
+    string literals only); a constant that is not there, or has a line it cannot read, is an error."""
+    start = text.find(_CONSTANT_START + name + _CONSTANT_END)
+    end = text.find("\n};", start)
+    found = text[start:end] if start >= 0 and end > start else None
+    if found is None:
+        raise ValueError(f"labels.ts: no constant {name}")
+    labels: dict[str, str] = {}
+    for line in found.splitlines()[1:]:
+        entry = _ENTRY.match(line)
+        if entry is None:
+            raise ValueError(f"labels.ts {name}: cannot read {line!r}")
+        labels[entry["quoted"] or entry["bare"]] = entry["value"]
+    return labels
+
+
+def item_names(items: Path) -> dict[str, str]:
+    """`{slug: name_uk}` of the items of `ITEM_BOOKS` in `translations/items/names-*.json`."""
+    found: dict[str, str] = {}
+    rows = [row for path in sorted(items.glob("names-*.json")) for row in json.loads(path.read_text("utf-8"))["items"]]
+    for book in ITEM_BOOKS:
+        for row in rows:
+            row_book, _, slug = row["id"].partition("/item/")
+            if row_book == book and isinstance(row.get("name_uk"), str) and row["name_uk"].strip():
+                found[slug] = row["name_uk"].strip()
+    return dict(sorted(found.items()))
+
+
+def labels(dnd_sheet: Path) -> dict:
+    """What dnd's screens call things: the `labels.ts` constants (`LABEL_CONSTANTS`) and the item names."""
+    text = (dnd_sheet / LABELS_TS).read_text(encoding="utf-8")
+    found: dict = {name: ts_labels(text, constant) for name, constant in LABEL_CONSTANTS.items()}
+    found["items"] = item_names(dnd_sheet / CONTENT / "translations" / "items")
+    return found
+
+
 def read_index(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -83,6 +138,7 @@ def build(dnd_sheet: Path, commit: str) -> dict:
         },
         "spells": compendium_names(compendium, "spell", spell_names, by_en),
         "classes": sorted(key.lower() for key in read_index(index / "class-mechanics.json")["classes"]),
+        "labels": labels(dnd_sheet),
     }
 
 
@@ -97,8 +153,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             ["git", "-C", str(args.dnd_sheet), *command], check=True, capture_output=True, text=True
         ).stdout.strip()
 
-    if git("status", "--porcelain", "--", str(CONTENT)):
-        logger.error("%s has uncommitted changes: commit or stash them first", args.dnd_sheet / CONTENT)
+    if git("status", "--porcelain", "--", str(CONTENT), str(LABELS_TS)):
+        logger.error("%s or %s has uncommitted changes: commit or stash them first", CONTENT, LABELS_TS)
         return 1
     reference = build(args.dnd_sheet, git("rev-parse", "HEAD"))
     write_json(OUTPUT, reference)

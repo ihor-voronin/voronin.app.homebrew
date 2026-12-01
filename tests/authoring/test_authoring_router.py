@@ -513,7 +513,7 @@ def test_the_endpoint_serves_keys_with_labels_publicly(w: World) -> None:
     assert {"key": "acid", "label": "кислота"} in body["damage_types"]
     assert {"key": "athletics", "label": "Атлетика"} in body["skills"]
     assert {"key": "simple", "label": "проста зброя"} in body["weapons"]
-    assert body["item_base"]["ammunition"][0] == {"key": "arrow", "label": "стріла"}
+    assert body["item_base"]["ammunition"][0] == {"key": "arrow", "label": "Стріли"}
     assert set(body["item_base"]) == {"armor", "shield", "weapon", "ammunition"}
     assert {"key": "saving_throws:dex", "label": "Рятівні кидки: Спритність"} in body["bonus_targets"]
     assert all(item["label"] != item["key"] for name, items in body.items() if name != "item_base" for item in items)

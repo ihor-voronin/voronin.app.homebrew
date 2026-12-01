@@ -52,6 +52,13 @@ def dnd_spells() -> list[tuple[str | None, str]]:
     return [(uk, en) for uk, en in _reference()["spells"]]
 
 
+def dnd_labels(section: str) -> dict[str, str]:
+    """The Ukrainian labels dnd's editor shows (`labels` of the pin): `abilities`, `skills`, `languages`,
+    `proficiency` (armor trainings, simple/martial), `tools`, `damage_types` by key, `items` by the slug of the
+    item's id (`longsword`, `crossbow-light`, `arrows-20`)."""
+    return _reference()["labels"][section]
+
+
 def dnd_class(key: str) -> bool:
     return key in _reference()["classes"]
 
