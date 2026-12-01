@@ -159,7 +159,11 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
             value={value?.charges}
             path={`${path}.charges`}
             errors={errors}
-            onChange={(charges) => commit(patchEffects(block, { charges }))}
+            onChange={(charges) => {
+              // Charges added to a block with no grants: nothing spends them yet, so the text is not all expressed.
+              const added = charges !== undefined && value?.charges === undefined && grants.length === 0;
+              commit(patchEffects(block, added ? { charges, coverage: "partial" } : { charges }));
+            }}
           />
         </>
       ) : null}
@@ -194,7 +198,7 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
           setGrants([...grants, newGrant(type, nextId(type, taken()))]);
         }}
       />
-      {value && grants.length > 0 ? (
+      {value && (grants.length > 0 || value.charges !== undefined) ? (
         <fieldset className="vo-fieldset">
           <legend className="vo-label">Чи все з тексту виражено ефектами</legend>
           {COVERAGE.map((option) => (

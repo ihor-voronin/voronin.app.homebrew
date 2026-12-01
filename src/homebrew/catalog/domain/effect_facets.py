@@ -6,6 +6,7 @@ keeps them for its version (see `CatalogStore.upsert`).
 Kept in `facets` with the category's own keys (spell `level`, item `rarity`…), for the filters (`facets @>`) and the
 result row's chips:
   - `coverage`: `full` | `partial` | `none` («лише текст»: nothing the sheet applies) — every kind in `EFFECT_KINDS`;
+    a class, subclass or species is `full` only when every feature with text has a full block;
   - `effects`: the grant types, sorted; `tags`: `TAGS`, sorted; `spells`: the spells it names (a book spell's English
     name lowercased, a homebrew spell's id);
   - an item's `attunement`, `charges` (bools), `magic_bonus` (1–3, when it has one), `base` (`BASE_KINDS`) and
@@ -19,6 +20,8 @@ from typing import Any
 
 #: The kinds that can grant anything (spells never do: decision 2).
 EFFECT_KINDS = ("item", "feat", "optionalfeature", "background", "class", "subclass", "species")
+#: The kinds whose effects are their features' (`data.homebrew.features[].effects`).
+FEATURE_KINDS = ("class", "subclass", "species")
 #: dnd's grant types (`effects.schema.json` → `grant`).
 GRANT_TYPES = (
     "ability",
@@ -114,7 +117,7 @@ def effect_facets(category: str, item_type: object, data: Mapping, grants: Seque
         magic_bonus = None
 
     applies = bool(types) or charges is not None or (base is not None and base[0] != "other")
-    partial = any(block.get("coverage") != "full" for block in blocks)
+    partial = any(block.get("coverage") != "full" for block in blocks) or _text_left(category, data)
     facets: dict[str, Any] = {
         "coverage": ("partial" if partial else "full") if applies else "none",
         "effects": types,
@@ -151,6 +154,23 @@ def _blocks(data: Mapping) -> Iterable[Mapping]:
     for feature in features if isinstance(features, list) else ():
         if isinstance(feature, Mapping) and isinstance(feature.get("effects"), Mapping):
             yield feature["effects"]
+
+
+def _text_left(category: str, data: Mapping) -> bool:
+    """A class, subclass or species with a feature whose text is not blank and that has no block: that text stays
+    text, so the entry is «частково» (owner's ruling). `has_text` is the slice's (`effects_slice`); a whole record's
+    `text` counts too."""
+    if category not in FEATURE_KINDS:
+        return False
+    homebrew = data.get("homebrew")
+    features = homebrew.get("features") if isinstance(homebrew, Mapping) else None
+    for feature in features if isinstance(features, list) else ():
+        if not isinstance(feature, Mapping) or isinstance(feature.get("effects"), Mapping):
+            continue
+        text = feature.get("text")
+        if feature.get("has_text") is True or (isinstance(text, str) and text.strip()):
+            return True
+    return False
 
 
 def _base(data: Mapping) -> tuple[str, str | None] | None:

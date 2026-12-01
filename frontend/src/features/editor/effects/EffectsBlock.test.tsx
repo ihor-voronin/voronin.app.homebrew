@@ -329,9 +329,18 @@ describe("EffectsBlock of an item", () => {
     expect(screen.getByLabelText("Діє, коли")).toHaveValue("equipped");
 
     await userEvent.selectOptions(screen.getByLabelText("Діє, коли"), "carried");
-    expect(last()).toEqual({ format: 1, active: "carried", grants: [], coverage: "full" });
-    await userEvent.selectOptions(screen.getByLabelText("Діє, коли"), "equipped");
-    expect(last()).toBeNull();
+    expect(last()).toBeNull(); // a condition alone applies nothing: no block
+  });
+
+  it("a condition of a block with a grant stays, and the default one leaves the block", async () => {
+    const sense: Grant = { id: "dv", type: "sense", sense: "darkvision", range: 60 };
+    const last = renderBlock({ format: 1, grants: [sense], coverage: "full" }, { item: { attunement: false } });
+
+    const blockActive = () => screen.getAllByLabelText("Діє, коли")[0]; // the block's, before the card's own
+    await userEvent.selectOptions(blockActive(), "carried");
+    expect(last()).toEqual({ format: 1, active: "carried", grants: [sense], coverage: "full" });
+    await userEvent.selectOptions(blockActive(), "equipped");
+    expect(last()).toEqual({ format: 1, grants: [sense], coverage: "full" });
   });
 
   it("refuses a weaker condition on an item that needs attunement, on the block and on a grant, and offers to drop it", async () => {

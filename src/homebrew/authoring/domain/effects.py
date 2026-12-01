@@ -278,6 +278,9 @@ _RECORD_PLACES = "лише в предмета, риси, опційного в�
 
 def _block_problems(path: str, block: Effects, is_item: bool, data: Mapping) -> list[Problem]:
     found = []
+    if block.fields.get("grants") == [] and "charges" not in block.fields:
+        # Nothing the sheet applies (a condition alone included): the editor drops such a block (`isBlank`).
+        return [_problem(path, "Блок ефектів порожній: додайте ефект або заряди, або приберіть його")]
     if not is_item:
         found += [_problem(f"{path}.{key}", "Лише в предмета") for key in ("active", "charges") if key in block.fields]
     elif block.active == "attuned" and data.get("attunement") is not True:
@@ -460,20 +463,24 @@ SLICE_KEYS = ("effects", "item_base", "magic_bonus", "attunement")
 
 def effects_slice(compendium: Mapping) -> dict:
     """The record cut down to what the catalog's effect facets read: `{"data": {...}}` with the `SLICE_KEYS` its `data`
-    has (not null) and `homebrew.features` as `[{"effects": …}]`, one per feature that has a block (`record_effects`
-    of the slice gives the same grants, without the features' names and levels). PostgreSQL's `public_entry` builds
-    the same in SQL (`PUBLIC_ONE`), so a refresh never loads the features' texts."""
+    has (not null) and `homebrew.features` as `[{"has_text": bool, "effects"?: …}]`, one per feature in order: whether
+    its text is not blank (a feature with text and no full block leaves the entry «частково») and its block when it
+    has one. `record_effects` of the slice gives the same grants, without the features' names and levels.
+    PostgreSQL's `public_entry` builds the same in SQL (`PUBLIC_ONE`), so a refresh never loads the features' texts."""
     data = compendium.get("data") if isinstance(compendium.get("data"), dict) else {}
     sliced = {key: copy.deepcopy(data[key]) for key in SLICE_KEYS if data.get(key) is not None}
     homebrew = data.get("homebrew")
     features = homebrew.get("features") if isinstance(homebrew, dict) else None
-    blocks = [
-        {"effects": copy.deepcopy(item["effects"])}
-        for item in (features if isinstance(features, list) else ())
-        if isinstance(item, dict) and item.get("effects") is not None
-    ]
-    if blocks:
-        sliced["homebrew"] = {"features": blocks}
+    found = []
+    for item in features if isinstance(features, list) else ():
+        raw = item if isinstance(item, dict) else {}
+        text = raw.get("text")
+        feature: dict = {"has_text": isinstance(text, str) and bool(text.strip())}
+        if raw.get("effects") is not None:
+            feature["effects"] = copy.deepcopy(raw["effects"])
+        found.append(feature)
+    if found:
+        sliced["homebrew"] = {"features": found}
     return {"data": sliced}
 
 

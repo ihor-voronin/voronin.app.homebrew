@@ -72,6 +72,16 @@ function featureGroups(data: Record<string, unknown>, source: string, labels: Pr
   return { groups, blocks };
 }
 
+/** A class, subclass or species with a feature whose text is not blank and that has no block: that text stays text,
+ * so the entry is «частково» (owner's ruling; the catalog's `effect_facets` says the same). */
+function textLeft(data: Record<string, unknown>): boolean {
+  const homebrew = isObject(data.homebrew) ? data.homebrew : {};
+  const features = Array.isArray(homebrew.features) ? homebrew.features : [];
+  return features.some(
+    (feature) => isObject(feature) && !isObject(feature.effects) && typeof feature.text === "string" && feature.text.trim() !== "",
+  );
+}
+
 /** What the record gives on the sheet, or `null` for an entry with nothing the sheet applies. */
 export function givesOf(
   compendium: Record<string, unknown>,
@@ -101,6 +111,6 @@ export function givesOf(
     if (category === "item") base = itemBaseText(data, keys);
   }
   if (groups.length === 0 && !charges && !base) return null;
-  const partial = blocks.some((block) => block.coverage === "partial");
+  const partial = blocks.some((block) => block.coverage !== "full") || (FEATURE_CATEGORIES.has(category) && textLeft(data));
   return { base, charges, groups, coverage: partial ? "partial" : "full" };
 }

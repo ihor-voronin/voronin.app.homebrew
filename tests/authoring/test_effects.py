@@ -366,6 +366,18 @@ def test_charges_nothing_spends_on_a_full_block(contract):
     assert not isinstance(build_records(ENTRY_ID, "item", partial, contract), list)
 
 
+def test_an_empty_block_is_refused_and_one_with_charges_only_is_not(contract):
+    """A block that applies nothing (a condition alone included) is refused, as the editor drops it (`isBlank`); a
+    charges-only block is an item's pool, «частково» since nothing spends it yet."""
+    only_active = item(block(active="carried"))
+    empty_feature = with_feature_effects(fixture("subclass"), block())
+    charges_only = item({**block(charges=CHARGES), "coverage": "partial"})
+
+    assert problems("item", only_active, contract) == [("data.effects", EFFECT_INVALID)]
+    assert problems("subclass", empty_feature, contract) == [("features.0.effects", EFFECT_INVALID)]
+    assert not isinstance(build_records(ENTRY_ID, "item", charges_only, contract), list)
+
+
 def test_a_feature_effect_starts_no_lower_than_its_feature(contract):
     draft = with_feature_effects(fixture("subclass"), block({**SENSE, "level": 2}))  # the feature is level 3
     capped = with_feature_effects(fixture("subclass"), block({**SENSE, "level_max": 2}))
@@ -609,6 +621,14 @@ def test_effects_slice_gives_the_same_grants_without_the_texts():
         ]
         assert "text_uk" not in json.dumps(sliced)
         features = sliced["data"].get("homebrew", {}).get("features", [])
-        assert all(set(feature) == {"effects"} for feature in features)  # no feature name or text
+        assert all(set(feature) <= {"has_text", "effects"} for feature in features)  # no feature name or text
+    watch = next(r["compendium"] for r in library() if r["compendium"]["name_en"] == "Silent Watch")
+    assert [set(feature) for feature in effects_slice(watch)["data"]["homebrew"]["features"]] == [
+        {"has_text", "effects"},
+        {"has_text"},  # a feature with text and no block: kept, it leaves the entry «частково»
+    ]
+    assert effects_slice({"data": {"homebrew": {"features": [{"text": " "}, 3]}}}) == {
+        "data": {"homebrew": {"features": [{"has_text": False}, {"has_text": False}]}}
+    }
     assert effects_slice({"data": {"item_type": "wand", "attunement": None}}) == {"data": {}}
     assert effects_slice({}) == {"data": {}}

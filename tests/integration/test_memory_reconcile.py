@@ -1,12 +1,15 @@
 """The startup reconcile under the production memory limit (`pytest -m integration`): `HOMEBREW_RECONCILE_ENTRIES`
 (default 2 100) public entries with real Ukrainian descriptions (the open materials in `content/open5e`, repeated to
-the count) and no catalog rows yet: the first start after migration 0007, the reconcile's worst case. It writes every
-row in batches (no descriptions), counts, then reads and lemmatizes every description one entry at a time.
+the count), every one of a kind that can grant anything with effects (dnd's effects fixture: an item's block and base,
+a feat's block, a subclass' or species' feature blocks; with spells the rest, about 60% of the entries), and no
+catalog rows yet: the first start after migrations 0007 and
+0008, the reconcile's worst case. It writes every row in batches (no bodies), counts, then reads every row whole one
+entry at a time: lemmatizes its description and makes its effect facets.
 
 The image runs with `--memory 160m --memory-swap 160m`. Its cgroup's `memory.current` is sampled from the start until
-every row's description is searchable (polled in the database), then `memory.peak` (the kernel's high-water mark
-since the start, the analyzer's load included) must stay under `CEILING_MIB`. The numbers are logged
-(`-o log_cli=true --log-cli-level=INFO`) and written to the file `HOMEBREW_MEMORY_REPORT` names, if set.
+every row is read whole (description searchable and `read_rev` set, polled in the database), then `memory.peak` (the
+kernel's high-water mark since the start, the analyzer's load included) must stay under `CEILING_MIB`. The numbers
+are logged (`-o log_cli=true --log-cli-level=INFO`) and written to the file `HOMEBREW_MEMORY_REPORT` names, if set.
 """
 
 from __future__ import annotations
@@ -38,6 +41,7 @@ ENTRIES = int(os.environ.get("HOMEBREW_RECONCILE_ENTRIES", "2100"))
 #: vps-infra's target for the reconcile (production saw a 122 MiB peak of 160 before batching).
 CEILING_MIB = 120
 CONTENT = Path(__file__).resolve().parents[2] / "content" / "open5e"
+EFFECTS_LIBRARY = Path(__file__).resolve().parents[2] / "contract" / "fixtures" / "homebrew" / "effects-library.json"
 SUB = "sub-reconcile"
 TIMEOUT_S = 600
 
@@ -52,10 +56,27 @@ def records() -> list[tuple[str, dict]]:
     return found
 
 
+def effects_by_kind() -> dict[str, dict]:
+    """The `data` keys of effects to seed per kind, from dnd's fixture: an item's (the wand: charges, spells, an
+    action), a feat's, a subclass' features (also given to species)."""
+    entries = json.loads(EFFECTS_LIBRARY.read_text(encoding="utf-8"))["entries"]
+    by_name = {entry["compendium"]["name_en"]: entry["compendium"]["data"] for entry in entries}
+    keys = ("effects", "item_base", "magic_bonus", "homebrew")
+    found = {
+        "item": by_name["Wand of Copper Sparks"],
+        "feat": by_name["Road-Hardened"],
+        "subclass": by_name["Silent Watch"],
+        "species": by_name["Silent Watch"],
+    }
+    return {kind: {key: data[key] for key in keys if key in data} for kind, data in found.items()}
+
+
 def seed(owner_url: str, count: int) -> None:
     """`count` public published entries, written as the owner role: each version holds what the catalog reads (names,
-    the description, no facets), so the reconcile has every row to write and every description to read."""
+    the description, effects where the kind has them), so the reconcile has every row to write and every one to read
+    whole."""
     start = datetime(2026, 11, 1, tzinfo=UTC)
+    effects = effects_by_kind()
     with psycopg.connect(owner_url, autocommit=True) as conn:
         conn.execute("INSERT INTO users (sub, name) VALUES (%s, 'Звірка')", (SUB,))
         with conn.transaction():
@@ -65,7 +86,7 @@ def seed(owner_url: str, count: int) -> None:
                     "name_uk": f"{draft['name_uk']} {n}",
                     "name_en": draft.get("name_en"),
                     "text_uk": draft.get("text_uk", ""),
-                    "data": {},
+                    "data": effects.get(kind, {}),
                 }
                 conn.execute(
                     "INSERT INTO entries (id, author_sub, category, draft, latest_version, visibility, created_at) "
@@ -80,7 +101,9 @@ def seed(owner_url: str, count: int) -> None:
 
 def searchable(owner_url: str) -> int:
     with psycopg.connect(owner_url) as conn:
-        return conn.execute("SELECT count(*) FROM catalog_entries WHERE text_lemmas IS NOT NULL").fetchone()[0]
+        return conn.execute(
+            "SELECT count(*) FROM catalog_entries WHERE text_lemmas IS NOT NULL AND read_rev IS NOT NULL"
+        ).fetchone()[0]
 
 
 def sampled_until(app: str, condition: Callable[[], bool]) -> tuple[bool, int]:
@@ -101,7 +124,7 @@ def sampled_until(app: str, condition: Callable[[], bool]) -> tuple[bool, int]:
         sampler.join()
 
 
-def test_the_first_reconcile_after_0007_fits_in_the_memory_limit() -> None:
+def test_the_first_reconcile_after_0008_fits_in_the_memory_limit() -> None:
     assert docker("image", "inspect", IMAGE, check=False).returncode == 0, (
         f"no image {IMAGE}: docker build --target runtime -t {IMAGE} ."
     )
@@ -147,7 +170,8 @@ def test_the_first_reconcile_after_0007_fits_in_the_memory_limit() -> None:
         peak = mib(cgroup(app, "memory.peak"))
         state = json.loads(docker("inspect", "-f", "{{json .State}}", app).stdout)
         report = (
-            f"reconcile of {ENTRIES} entries with descriptions, image {IMAGE}: {seconds} s from the start, "
+            f"reconcile of {ENTRIES} entries with descriptions and effects, image {IMAGE}: "
+            f"{seconds} s from the start, "
             f"sampled max {round(highest / MIB, 1)} MiB, memory.peak {peak} MiB, "
             f"searchable {searchable(owner_url)}, OOMKilled {state['OOMKilled']}"
         )

@@ -15,7 +15,7 @@ ADDED_SHOWN_FROM = 5
 SORTS = ("new", "name", "popular")
 #: The revision of what a row's full read makes (the description's lemmas, `effect_facets`): a row written by an
 #: older one is read again by the next reconcile (`CatalogStore.unread`). Bump it when `effect_facets` changes.
-READ_REVISION = 1
+READ_REVISION = 2
 
 
 @dataclass(frozen=True)

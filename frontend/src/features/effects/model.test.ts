@@ -30,6 +30,7 @@ describe("effects model", () => {
     expect(effectsOf({ format: 1, grants: [{ id: "a", type: "note" }, 3], coverage: "full" })?.grants).toEqual([{ id: "a", type: "note" }]);
     expect(isBlank({ format: 1, grants: [], coverage: "full" })).toBe(true);
     expect(isBlank({ format: 1, grants: [], coverage: "full", charges: { max: 1, recharge: { on: "never" } } })).toBe(false);
+    expect(isBlank({ format: 1, active: "carried", grants: [], coverage: "full" })).toBe(true); // a condition alone applies nothing
   });
 
   it("takes dice as the author types them, in the contract's notation", () => {

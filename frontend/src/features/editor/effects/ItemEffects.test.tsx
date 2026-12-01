@@ -75,6 +75,27 @@ describe("the item form's effects", () => {
     expect((last().data as { effects: object }).effects).not.toHaveProperty("active");
   });
 
+  it("charges alone: the block is «частково» and asks whether the text is all expressed", async () => {
+    const { last } = renderForm("item");
+    expect(screen.queryByText("Чи все з тексту виражено ефектами")).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("checkbox", { name: /У предмета є заряди/ }));
+
+    expect(last().data).toMatchObject({ effects: { format: 1, charges: { max: 3 }, grants: [], coverage: "partial" } });
+    expect(screen.getByText("Чи все з тексту виражено ефектами")).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: /частково/ })).toBeChecked();
+    await userEvent.click(screen.getByRole("radio", { name: /усе з тексту виражено/ }));
+    expect(last().data).toMatchObject({ effects: { coverage: "full" } });
+  });
+
+  it("a condition alone is no block: it leaves the draft", async () => {
+    const { last } = renderForm("item");
+
+    await userEvent.selectOptions(screen.getByLabelText("Діє, коли"), "carried");
+
+    expect(last().data).not.toHaveProperty("effects");
+  });
+
   it("shows the problems of the base and the magic bonus", () => {
     renderForm(
       "item",

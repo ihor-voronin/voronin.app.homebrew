@@ -73,10 +73,35 @@ def test_a_partial_block_and_a_feature_category() -> None:
 
     assert cloak["coverage"] == "partial"
     assert [chip["type"] for chip in cloak["gives"]["grants"]] == ["bonus"]  # a note is never a chip
-    assert watch["coverage"] == "full"
+    assert watch["coverage"] == "partial"  # its second feature has text and no block (owner's ruling)
     assert watch["effects"] == ["proficiency", "sense"]
     assert watch["tags"] == ["senses"]
     assert "attunement" not in watch and "charges" not in watch  # an item's facets only on an item
+
+
+def feature(text: str, effects: dict | None = None) -> dict:
+    found: dict = {"name": "Уміння", "level": 1, "text": text}
+    return found if effects is None else found | {"effects": effects}
+
+
+def subclass(*features: dict) -> dict:
+    return {"category": "subclass", "data": {"class": "wizard", "homebrew": {"format": 2, "features": list(features)}}}
+
+
+def test_a_feature_kind_is_full_only_when_every_feature_with_text_has_a_full_block() -> None:
+    sense = grant(1, "sense", sense="darkvision", range=60)
+
+    full = subclass(feature("Темний зір.", block(sense)), feature("  "))  # a blank text needs no block
+    left = subclass(feature("Темний зір.", block(sense)), feature("Лише текст."))
+    partial = subclass(feature("Темний зір.", {**block(sense), "coverage": "partial"}))
+    text_only = subclass(feature("Лише текст."), feature("Ще текст."))
+
+    assert facets_of(full)["coverage"] == "full"
+    assert facets_of(left)["coverage"] == "partial"
+    assert facets_of(partial)["coverage"] == "partial"
+    assert facets_of(text_only)["coverage"] == "none"
+    # The whole record's `text` reads the same as the slice's `has_text`.
+    assert effect_facets("subclass", None, left["data"], record_effects(left))["coverage"] == "partial"
 
 
 def test_text_only_entries_and_spells() -> None:
@@ -202,7 +227,7 @@ def test_query_facets_are_contained_like_jsonb() -> None:
 #: `READ_REVISION` → the hash of `effect_facets` over `PINNED`. Rows keep their facets until a reconcile reads them
 #: again, and it reads them again only when the revision changes: a change of the output without a new revision would
 #: leave every stored row with the old facets.
-PINNED_FACETS = {1: "5fb7a20bd4e8ceee5337a0edc9a9d48b48da379be65b1b2d8811d82cadb27dd6"}
+PINNED_FACETS = {2: "72052d3e1647236217cac30d60ce05b993f6c9874a9759ab79d7940616deab7b"}
 
 
 def pinned_records() -> list[dict]:
@@ -213,6 +238,7 @@ def pinned_records() -> list[dict]:
         {"category": "item", "data": {"item_base": {"kind": "weapon", "key": "longsword"}, "magic_bonus": 2}},
         {"category": "feat", "data": {"prerequisite": "Сила 13"}},
         {"category": "spell", "data": {"level": 1}},
+        subclass(feature("Темний зір.", block(grant(1, "sense", sense="darkvision", range=60))), feature("Текст.")),
         {
             "category": "item",
             "data": {

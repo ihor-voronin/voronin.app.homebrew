@@ -54,11 +54,17 @@ PUBLIC = (
     "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
 )
 #: What the catalog's effect facets read of a record (`effects.effects_slice`, built here in SQL): the `data` keys
-#: `SLICE_KEYS` (JSON null when missing) and every feature's block (`features`), never the features' texts.
+#: `SLICE_KEYS` (JSON null when missing) and, per feature in order, its block and whether its text is not blank
+#: (`features`), never the features' texts themselves.
+FEATURES = "v.compendium->'data'->'homebrew'->'features'"
 EFFECTS_SLICE = (
     "jsonb_build_object("
     + ", ".join(f"'{key}', v.compendium->'data'->'{key}'" for key in SLICE_KEYS)
-    + ", 'features', jsonb_path_query_array(v.compendium, '$.data.homebrew.features[*].effects ? (@ != null)'))"
+    + ", 'features', (SELECT coalesce(jsonb_agg(jsonb_build_object('effects', f.value->'effects', 'has_text', "
+    "coalesce(jsonb_typeof(f.value->'text') = 'string' AND btrim(f.value->>'text') <> '', false)) "
+    "ORDER BY f.n), '[]') "
+    f"FROM jsonb_array_elements(CASE WHEN jsonb_typeof({FEATURES}) = 'array' THEN {FEATURES} ELSE '[]' END) "
+    "WITH ORDINALITY AS f (value, n)))"
 )
 #: `PUBLIC`, then the latest version's description and its effects' slice: one entry only (`public_entry`), never the
 #: whole list.
@@ -414,11 +420,16 @@ def _public(row: tuple) -> PublicEntry:
 
 
 def _effects_record(found: dict) -> dict:
-    """`EFFECTS_SLICE`'s object as `effects_slice` gives it: the keys that are there, the features' blocks under
-    `homebrew.features`."""
+    """`EFFECTS_SLICE`'s object as `effects_slice` gives it: the keys that are there, the features under
+    `homebrew.features` (a feature's `effects` only when it has a block)."""
     data = {key: found[key] for key in SLICE_KEYS if found.get(key) is not None}
     if found.get("features"):
-        data["homebrew"] = {"features": [{"effects": block} for block in found["features"]]}
+        data["homebrew"] = {
+            "features": [
+                {key: value for key, value in feature.items() if key != "effects" or value is not None}
+                for feature in found["features"]
+            ]
+        }
     return {"data": data}
 
 

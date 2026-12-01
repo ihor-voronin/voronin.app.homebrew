@@ -122,9 +122,10 @@ export function emptyEffects(): Effects {
   return { format: 1, grants: [], coverage: "full" };
 }
 
-/** Nothing in the block: no grants, no charges, no condition of its own. The editor then takes it out of the draft. */
+/** Nothing in the block: no grants, no charges (a condition of its own alone applies nothing). The editor then takes it
+ * out of the draft; the server refuses such a block (`effects.py` → `_block_problems`). */
 export function isBlank(effects: Effects): boolean {
-  return effects.grants.length === 0 && effects.charges === undefined && effects.active === undefined;
+  return effects.grants.length === 0 && effects.charges === undefined;
 }
 
 /** The ids of a block's grants. */
