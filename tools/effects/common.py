@@ -124,8 +124,12 @@ class SpellIndex:
     dnd: dict[str, str] = field(default_factory=dict)
     open5e: dict[str, str] = field(default_factory=dict)
 
-    def ref(self, name: str) -> dict | None:
+    def ref(self, name: str, *, starred: bool = False) -> dict | None:
+        """The ref of a spell by name; a starred name («frostbite*», the books' mark of a Deep Magic spell) is only a
+        wave-1 spell, never dnd's spell of the same name."""
         key = normalise_name(name)
+        if starred:
+            return {"open5e": self.open5e[key]} if key in self.open5e else None
         if key in self.dnd:
             return {"name_en": self.dnd[key]}
         if key in self.open5e:

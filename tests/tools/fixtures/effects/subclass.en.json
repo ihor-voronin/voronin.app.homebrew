@@ -330,6 +330,380 @@
         "license": "OGL-1.0a",
         "url": "https://open5e.com/classes/toh_circle-of-crystals"
       }
+    },
+    {
+      "source_key": "toh_oath-of-the-hearth",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Oath of the Hearth",
+        "name_en": "Oath of the Hearth",
+        "text_uk": "Paladins who swear the Oath of the Hearth endeavor to extend the comforts of home to others, by allaying the rigors of travel or simply assuring those who grow despondent of the possibility of returning home. Ironically, paladins who follow this oath remain far from home in pursuit of their goals. Their oath reflects the welcoming warmth and light provided by the hearth, and paladins following the oath use these elements to turn away the cold or defeat enemies who employ cold as weapons.\n\n### Divine Sense\n\nIn addition to knowing the location of any celestial, fiend, or undead, your Divine Sense feature allows you to know the location of any cold creature within 60 feet of you that is not behind total cover.\n\n### Fiery Smite\n\nWhen you use your Divine Smite feature, you can choose for the extra damage you deal to be fire or radiant, and the extra damage increases to 1d8 only if the target is an undead or a cold creature.\n\n### Oath Spells\n\nYou gain oath spells at the paladin levels listed in the Oath of the Hearth Spells table. See the Sacred Oath class feature for how oath spells work.\n\n **Oath of the Hearth Spells (table)**\n| Paladin Level  | Spells                               |\n|----------------|--------------------------------------|\n| 3rd            | *burning hands*, *sanctuary*         |\n| 5th            | *calm emotions*, *flame blade*       |\n| 9th            | *protection from energy*, *tiny hut* |\n| 13th           | *guardian of faith*, *wall of fire*  |\n| 17th           | *flame strike*, *hallow*             |\n\n### Tenets of the Hearth\n\nPaladins who take the Oath of the Hearth accommodate all creatures and attempt to find diplomatic solutions to conflicts. Once engaged in battle, though, these paladins fight until they defeat their enemies, or their enemies surrender. They rarely extend this peaceful stance to creatures who attack with cold or desire to spread cold conditions beyond natural confines.\n\n***Bastion of Peace.*** Reach out the hand of friendship when encountering strangers, and advocate for peace at the outset of any meeting. Encourage your companions to do likewise. When it becomes clear your opponents wish for violence, don't shrink away from combat.\n\n ***Beacon in the Dark.*** When winter comes and the nights increasingly lengthen, shine a welcoming light to which all people can rally. No creature shall prey on others under the cover of darkness while you are there.\n\n ***Hospitality of Home.*** Provide the comforts of home to those who meet with you peacefully. Respect others' cultures and traditions, provided they don't espouse aggression and violence toward others.\n\n ***Protection from the Elements.*** Ensure all people have shelter from the weather. Help during spring flooding, wintry blizzards, and when the blistering sun threatens heatstroke in the summer.\n\n ***Repel the Cold.*** Strive against foes that seek to bring eternal winter to the world or expand their icy domains into warmer climates. Understand the necessity of the changing of seasons and seek to banish only cold that is abnormal.",
+        "data": {
+          "class": "paladin",
+          "level": 3,
+          "subclass_spells": {
+            "mode": "prepared",
+            "by_level": {
+              "3": [
+                {
+                  "name_en": "Burning Hands"
+                },
+                {
+                  "name_en": "Sanctuary"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Calm Emotions"
+                },
+                {
+                  "name_en": "Flame Blade"
+                }
+              ],
+              "9": [
+                {
+                  "name_en": "Protection from Energy"
+                },
+                {
+                  "name_en": "Leomund’s Tiny Hut"
+                }
+              ],
+              "13": [
+                {
+                  "name_en": "Guardian of Faith"
+                },
+                {
+                  "name_en": "Wall of Fire"
+                }
+              ],
+              "17": [
+                {
+                  "name_en": "Flame Strike"
+                },
+                {
+                  "name_en": "Hallow"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Channel Divinity",
+            "level": 3,
+            "text_uk": "When you take this oath at 3rd level, you gain the following two Channel Divinity options. See the Sacred Oath class feature for how Channel Divinity works.\n\n ***Cease Hostility.*** As an action, you can use your Channel Divinity and speak soothing words. For 1 minute, each creature within 60 feet of you that can see or hear you must succeed on a Charisma saving throw to attack another creature. A creature hostile to you has disadvantage on the saving throw. This effect ends on a creature if it is attacked or harmed by a spell.\n\n ***Turn Boreal Creatures.*** As an action, you can use your Channel Divinity and speak a prayer against unnatural cold. Each cold creature within 30 feet of you and that can see or hear you must succeed on a Wisdom saving throw or be turned for 1 minute or until it takes damage.\n  A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action.",
+            "uses": null
+          },
+          {
+            "name": "Aura of the Hearth",
+            "level": 7,
+            "text_uk": "Beginning at 7th level, you and friendly creatures within 10 feet of you have advantage on saving throws against spells and effects that deal cold damage. If such a creature succeeds on a saving throw against a spell or effect that allows the creature to take only half the cold damage on a successful save, the creature instead takes no damage. In addition, you and friendly creatures within 10 feet of you have advantage on saving throws against the longterm effects of exposure to cold weather. When you reach 18th level in this class, the range of this aura increases to 30 feet.",
+            "uses": null
+          },
+          {
+            "name": "Icewalker",
+            "level": 15,
+            "text_uk": "Starting at 15th level, you have resistance to cold damage, and you can't be restrained or petrified by cold or ice. In addition, you can move across and climb icy surfaces without needing to make an ability check, and difficult terrain composed of ice or snow doesn't cost you extra movement.",
+            "uses": null
+          },
+          {
+            "name": "Roaring Fire",
+            "level": 20,
+            "text_uk": "At 20th level, you can take on the aspects of a healthy, tended fire, radiating heat and light. For 1 minute, you gain the following benefits:\n* You shed bright light in a 20-foot radius and dim light for an additional 20 feet.\n* Whenever a cold creature starts its turn within 20 feet of you, the creature takes 2d8 fire damage, which ignores resistance and immunity to fire damage.\n* Whenever you cast a paladin spell that deals fire damage and has a casting time of 1 action, you can cast it as a bonus action instead.\n* Your weapon attacks deal an extra 1d6 fire damage on a hit. If you deal fire damage to a cold creature, it must succeed on a Wisdom saving throw or become frightened of you for 1 minute, or until it takes any damage.\nOnce you use this feature, you can't use it again until you finish a long rest.",
+            "uses": {
+              "count": 1,
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_oath-of-the-hearth"
+      }
+    },
+    {
+      "source_key": "toh_way-of-the-still-waters",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Way of the Still Waters",
+        "name_en": "Way of the Still Waters",
+        "text_uk": "Monks who follow the Way of the Still Waters are like placid mountain lakes; they are still and calm until some outside force disrupts them and forces a reaction. Many adherents live a pacifistic lifestyle and never seek conflict. When strife finds them, though, they deal with it in a swift and decisive use of power and grace.",
+        "data": {
+          "class": "monk",
+          "level": 3
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Perfect Calm",
+            "level": 3,
+            "text_uk": "Starting when you choose this tradition at 3rd level, when you spend a ki point on Flurry of Blows, Patient Defense, or Step of the Wind, you also have advantage on one saving throw of your choice that you make before the end of your next turn.",
+            "uses": null
+          },
+          {
+            "name": "Turbulent Waters",
+            "level": 3,
+            "text_uk": "Starting at 3rd level, when an attack made by a hostile creature misses you or you succeed on a saving throw, you can use your reaction to gain a Turbulence die, which is the same type as your Martial Arts die. You can have a maximum number of Turbulence dice equal to your proficiency bonus. When you hit with an attack, you can roll any number of Turbulence dice and add the total result to the damage you deal. Turbulence dice that result in a 1 or 2 are expended, otherwise you don't expend Turbulence dice when you add them to the damage you deal. You lose all accumulated Turbulence dice when you haven't made an attack or been the target of an attack by a hostile creature for 1 minute.",
+            "uses": null
+          },
+          {
+            "name": "Spreading Ripples",
+            "level": 6,
+            "text_uk": "At 6th level, when a creature within 10 feet of you and friendly to you is hit by an attack or fails a saving throw, you can use your reaction to gain a Turbulence die.\n  When you hit with an attack and use two or more Turbulence dice on the attack's damage, you can choose one creature within 10 feet of your target that you can see. That creature takes damage equal to the roll of one of the Turbulence dice you rolled. If you spend 1 ki point, you can instead choose any number of creatures within 10 feet of your target to take that amount of damage.",
+            "uses": null
+          },
+          {
+            "name": "Duality of Water",
+            "level": 11,
+            "text_uk": "Beginning at 11th level, when you have no Turbulence dice, you have advantage on saving throws against being frightened, and you have resistance to fire damage. When you have at least one Turbulence die, you have advantage on saving throws against being charmed, and you have resistance to cold damage.",
+            "uses": null
+          },
+          {
+            "name": "Tempestuous Waters",
+            "level": 17,
+            "text_uk": "At 17th level, when you spend any number of ki points, you can also choose to gain an equal number of Turbulence dice, up to your proficiency bonus.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_way-of-the-still-waters"
+      }
+    },
+    {
+      "source_key": "toh_path-of-the-herald",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Path of the Herald",
+        "name_en": "Path of the Herald",
+        "text_uk": "In northern lands, the savage warriors charge into battle behind chanting warrior-poets. These wise men and women collect the histories, traditions, and accumulated knowledge of the people to preserve and pass on. Barbarians who follow the Path of the Herald lead their people into battle, chanting the tribe's sagas and spurring them on to new victories while honoring the glory of the past.",
+        "data": {
+          "class": "barbarian",
+          "level": 3
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Battle Fervor",
+            "level": 3,
+            "text_uk": "Starting when you choose this path at 3rd level, when you enter a rage, you can expend one additional daily use of rage to allow a number of willing creatures equal to half your proficiency bonus (minimum of 1) within 30 feet of you to enter a rage as well. A target must be able to see and hear you to enter this rage. Each target gains the benefits and restrictions of the barbarian Rage class feature. In addition, the rage ends early on a target if it can no longer see or hear you.",
+            "uses": null
+          },
+          {
+            "name": "Oral Tradition",
+            "level": 3,
+            "text_uk": "When you adopt this path at 3rd level, you gain proficiency in History and Performance. If you already have proficiency in one of these skills, your proficiency bonus is doubled for ability checks you make using that skill.",
+            "uses": null
+          },
+          {
+            "name": "Lorekeeper",
+            "level": 6,
+            "text_uk": "As a historian, you know how much impact the past has on the present. At 6th level, you can enter a trance and explore your people's sagas to cast the augury, comprehend languages, or identify spell, but only as a ritual. After you cast a spell in this way, you can't use this feature again until you finish a short or long rest.",
+            "uses": null
+          },
+          {
+            "name": "Bolstering Chant",
+            "level": 10,
+            "text_uk": "At 10th level, when you end your rage as a bonus action, you regain a number of hit points equal to your barbarian level *x* 3. Alternatively, if you end your rage and other creatures are also raging due to your Battle Fervor feature, you and each creature affected by your Battle Fervor regains a number of hit points equal to your barbarian level + your Charisma modifier.",
+            "uses": null
+          },
+          {
+            "name": "Thunderous Oratory",
+            "level": 14,
+            "text_uk": "At 14th level, while you are raging, your attacks deal an extra 2d6 thunder damage. If a creature is raging due to your Battle Fervor feature, its weapon attacks deal an extra 1d6 thunder damage. In addition, when you or a creature affected by your Battle Fervor scores a critical hit with a melee weapon attack, the target must succeed on a Strength saving throw (DC equal to 8 + your proficiency bonus + your Charisma modifier) or be pushed up to 10 feet away and knocked prone in addition to any extra damage from the critical hit.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_path-of-the-herald"
+      }
+    },
+    {
+      "source_key": "toh_courser-mage",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Courser Mage",
+        "name_en": "Courser Mage",
+        "text_uk": "A tradition more focused on stalking prey than reading dozens of books, courser mages generally choose more subtle spells that aid in finding or hiding from their enemies. They learn to imbue their arrows with spell energy to deliver more deadly shots.",
+        "data": {
+          "class": "wizard",
+          "level": 2
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Stalking Savant",
+            "level": 2,
+            "text_uk": "At 2nd level, you gain proficiency with longbows and shortbows, and you gain proficiency in the Stealth skill. In addition, you can still perform the somatic components of wizard spells even when you have a longbow or shortbow in one or both hands.",
+            "uses": null
+          },
+          {
+            "name": "Unseen Assailant",
+            "level": 2,
+            "text_uk": "Starting at 2nd level, as a bonus action, you can choose a target you can see within 60 feet of you and become invisible to that target until the start of your next turn. Once the effect ends, you can't use this feature on that target again until you finish a long rest.",
+            "uses": null
+          },
+          {
+            "name": "Spell Arrow",
+            "level": 6,
+            "text_uk": "Beginning at 6th level, you can imbue an arrow you fire from a longbow or shortbow with magical energy. As a bonus action, you can expend a 1st-level spell slot to cause the next arrow you fire to magically deal an extra 2d4 force damage to the target on a hit. If you expend a spell slot of 2nd level or higher, the extra damage increases by 1d4 for each slot level above 1st.",
+            "uses": null
+          },
+          {
+            "name": "Pinpoint Weakness",
+            "level": 10,
+            "text_uk": "At 10th level, when you hit a creature with an arrow imbued by your Spell Arrow feature, your next ranged weapon attack against that creature has advantage.",
+            "uses": null
+          },
+          {
+            "name": "Multitudinous Arrows",
+            "level": 14,
+            "text_uk": "Starting at 14th level, you can attack twice, instead of once, whenever you take the Attack action with a longbow or shortbow on your turn. If you use your Spell Arrow feature, you can imbue both arrows with arcane power by expending one spell slot. If you imbue two arrows with this feature, you can't cast spells other than cantrips until the end of your next turn.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_courser-mage"
+      }
+    },
+    {
+      "source_key": "toh_old-wood",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Old Wood",
+        "name_en": "Old Wood",
+        "text_uk": "You have made a pact with the ancient intelligence of a primeval forest. Before the rise of human civilization, before the time of the elves, before even the dragons, there were the forests. Empires rise and fall around them, but the forests remain as a testament to nature's endurance.\n\nHowever, times are changing, and the unchecked growth of civilization threatens the green. The intelligences that imbue the antediluvian forests seek emissaries in the world that can act beyond their boughs, and one has heard your call for power. You are a guardian of the Old Wood, a questing branch issuing from a vast, slumbering intelligence sent to act on its behalf, perhaps even to excise these lesser beings from its borders.\n\n### Expanded Spell List\n\nYour connection to the forest allows you to choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you.\n\n**Old Wood Expanded Spells (table)**\n| Spell Level   | Spells                                      |\n|---------------|---------------------------------------------|\n| 1st           | *animal friendship*, *faerie fire*          |\n| 2nd           | *animal messenger*, *spike growth*          |\n| 3rd           | *conjure animals*, *protection from energy* |\n| 4th           | *conjure woodland beings*, *giant insect*   |\n| 5th           | *greater restoration*, *tree stride*        |",
+        "data": {
+          "class": "warlock",
+          "level": 1,
+          "subclass_spells": {
+            "mode": "expanded",
+            "by_level": {
+              "1": [
+                {
+                  "name_en": "Animal Friendship"
+                },
+                {
+                  "name_en": "Faerie Fire"
+                }
+              ],
+              "3": [
+                {
+                  "name_en": "Animal Messenger"
+                },
+                {
+                  "name_en": "Spike Growth"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Conjure Animals"
+                },
+                {
+                  "name_en": "Protection from Energy"
+                }
+              ],
+              "7": [
+                {
+                  "name_en": "Conjure Woodland Beings"
+                },
+                {
+                  "name_en": "Giant Insect"
+                }
+              ],
+              "9": [
+                {
+                  "name_en": "Greater Restoration"
+                },
+                {
+                  "name_en": "Tree Stride"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Forest's Defender",
+            "level": 1,
+            "text_uk": "At 1st level, your patron gifts you with the skills necessary to defend it. You gain proficiency with shields, and you learn the *shillelagh* cantrip. *Shillelagh* counts as a warlock cantrip for you, but it doesn't count against your number of cantrips known.",
+            "uses": null
+          },
+          {
+            "name": "Sap Magic",
+            "level": 1,
+            "text_uk": "At 1st level, your patron bestows upon you the ability to absorb magic from nearby spellcasting. When a creature casts a spell of a level you can cast or lower within 30 feet of you, you can use your reaction to synthesize the magic. The spell resolves as normal, but you have a 25% chance of regaining hit points equal to your warlock level + your Charisma modifier (minimum of 1 hit point).",
+            "uses": null
+          },
+          {
+            "name": "The Old Wood and Your Pact Boons",
+            "level": 3,
+            "text_uk": "When you select your pact boon at 3rd level, it is altered by your patron in the following ways:\n\n***Pact of the Chain.*** When you conjure your familiar or change its form, you can choose the form of an awakened shrub or child of the briar (see *Tome of Beasts*) in addition to the usual familiar choices.\n\n***Pact of the Blade.*** The blade of the Old Wood is a weapon made of wood and thorns and grows out of your palm. When you cast *shillelagh*, your Pact Blade is affected by the spell, regardless of the form your Pact Blade takes.\n\n***Pact of the Tome.*** The Old Wood grows a tome for you. The tome's cover is hardened bark from the forest's native trees, and its pages are leaves whose color changes with the seasons. If you want to add a new spell to your book, you must first plant it in the ground. After 1 hour, the book emerges from the soil with the new spell inscribed on its leaves. If your tome is lost or destroyed, you must return to your patron forest for it to grow you a new one.",
+            "uses": null
+          },
+          {
+            "name": "Predatory Grace",
+            "level": 6,
+            "text_uk": "Starting at 6th level, you are able to cast *pass without trace* without expending a spell slot. Once you use this feature, you can't use it again until you finish a short or long rest. In addition, difficult terrain caused by roots, underbrush, and other natural forest terrain costs you no extra movement. You can pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          },
+          {
+            "name": "Nature's Endurance",
+            "level": 10,
+            "text_uk": "At 10th level, your patron has suffused your body with a portion of its ability to withstand harmful magic. You gain resistance to damage from spells of a level you can cast or lower.",
+            "uses": null
+          },
+          {
+            "name": "Avatar of the Wood",
+            "level": 14,
+            "text_uk": "Starting at 14th level, you can channel the power of the forest to physically transform, taking on many of its aspects. Your legs, arms, and torso elongate, your body becomes covered in thick, dark bark, and branches sprout from your head as your hair recedes. You can transform as a bonus action and the transformation lasts 1 minute. While transformed, you gain the following benefits:\n* Your Armor Class is 16 plus your Dexterity modifier.\n* You gain tremorsense with a radius of 30 feet, and your attacks can reach 5 feet further.\n* Your hands become branch-like claws, and you can use the Attack action to attack with the claws. You are proficient with the claws, and the claws count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage. You add your Charisma modifier to your attack and damage rolls with the claws. The damage is slashing and the damage die is a d6. If you have the Pact of the Blade feature, your claw attack benefits from your invocations as if it was a pact weapon.\n* Your Sap Magic feature changes to Arcasynthesis: When a spell of 5th level or lower is cast within 60 feet of you, you can use your reaction to synthesize the magic. The spell resolves as normal, but you have a 50 percent chance of regaining 1d10 hp per level of the spell cast.\nOnce you use this feature, you can't use it again until you finish a short or long rest.",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_old-wood"
+      }
     }
   ]
 }

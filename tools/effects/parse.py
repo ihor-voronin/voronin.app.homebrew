@@ -73,8 +73,13 @@ _BENIGN = re.compile(
     r"|\bif\s+you\s+(?:aren't|are\s+not)\s+already\s+proficient(?:\s+with\s+it)?"
     r"|\bcan\s+be\s+(?:wielded|used)\s+as\s+a\s+magic\s+[\w-]+(?:\s+[\w-]+)?"
     r"|\bfunctions\s+as\s+a\s+magic\s+[\w-]+(?:\s+[\w-]+)?"
-    r"|\b(?:starting|beginning)\s+at\s+\d+(?:st|nd|rd|th)\s+level"
     r"|\byou\s+gain\s+the\s+following\s+benefits",
+    _I,
+)
+#: A sentence's level intro («Beginning at 11th level, …»): the feature's own level is no condition, another one is.
+_LEVEL_INTRO = re.compile(
+    r"\W*(?:also\s+)?(?:(?:starting|beginning)\s+)?at\s+(?P<n>\d+)(?:st|nd|rd|th)\s+level(?:\s+in\s+this\s+class)?"
+    r"\s*,?\s*",
     _I,
 )
 #: What makes a numeric effect conditional or not the character's own (owner's decision 9: a note, never a number).
@@ -86,6 +91,10 @@ _CONDITION = re.compile(
     r"familiar|mount|companion|enem(?:y|ies)|foes?|temporar(?:y|ily))\b",
     _I,
 )
+#: What makes it conditional when it comes after the match, in its own clause («damage dealt by the breath weapons
+#: of dragons», «possessed by undead», «damage that originates from a plant»); before the match «by» is no condition
+#: («Favored by those with ties to nature», «your hit point maximum is reduced by 5»).
+_TAIL_CONDITION = re.compile(r"\b(?:by|dealt\s+by|caused\s+by|originat\w*)\b", _I)
 #: The same for a spell an entry lets you cast: casting is an action and may cost charges, but not «if»/«when».
 _SPELL_CONDITION = re.compile(
     r"\b(?:against|if|when|whenever|unless|while|during|after|before|as\s+long\s+as|as\s+if|instead|except|"
@@ -100,14 +109,20 @@ _ALTERNATIVES = re.compile(
 )
 #: Several versions of an item in one text (`Spearbiter (Uncommon). … (Rare).`).
 _VERSION = re.compile(r"\((?:Common|Uncommon|Rare|Very Rare|Legendary)\)\.")
-_CLAUSE_END = re.compile(r";|,\s*(?:and|but|or|which|so)\b|\.(?:\s|$)|\n")
+#: Where the match's clause ends: another clause with its own subject («…, and you have …»), not the rest of a list
+#: («charmed, frightened, or possessed by undead» goes on).
+_CLAUSE_END = re.compile(
+    r";|,\s*(?:but|which)\b|,\s*and,|,\s*(?:(?:and|or|so),?\s+)?(?:you|your|it|its|the|this|each|if|when|whenever|while|"
+    r"in\s+addition)\b|\.(?:\s|$)|\n",
+    _I,
+)
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[\"'(*\-•A-Z])|\n+")
 _BULLET = re.compile(r"\s*[-•*]\s")
 _NUMBER = re.compile(r"\d+")
 #: Numbers that are no mechanics: book titles.
 _NOT_MECHANICS = re.compile(r"Deep Magic for 5th Edition|5th Edition|Tome of Beasts \d|Creature Codex", _I)
 
-_BONUS = re.compile(r"\+(\d+) bonus to\s+", _I)
+_BONUS = re.compile(r"\+\s?(\d+) bonus to\s+", _I)
 _LIST_JOIN = re.compile(r"\s*(?:,\s*and|,\s*or|,|\band\b|\bor\b)\s*(?:to\s+)?", _I)
 _UNARMORED = re.compile(
     r"\b(?:if|while)\s+you\s+(?:are\s+|aren't\s+|are\s+not\s+)?(?:wearing|wear|using|use|wielding|wield)\s+"
@@ -183,6 +198,8 @@ class Sentence:
     end: int
     #: The list header a bullet line is under (`… you gain the following benefits:`), else "".
     header: str = ""
+    #: A bullet line under no header (the sentence before it doesn't end with «:»): what it is a list of is unknown.
+    orphan: bool = False
 
 
 @dataclass
@@ -241,27 +258,45 @@ class Text:
         of the sentence («…, and you have …») is not the match's condition."""
         sentence = self.sentence(start)
         before = self.text[sentence.start : start]
+        intro = _LEVEL_INTRO.match(before)
+        if intro and self.level is not None and int(intro["n"]) == self.level:
+            before = before[intro.end() :]
         cuts = list(_CLAUSE_JOIN.finditer(before))
         lead = ""
         if cuts:
             opening = _OPENING.match(before)
             lead = before[: before.index(",")] if opening and "," in before else ""
             before = before[cuts[-1].end() :]
-        after = ""
-        if tail:
-            clause = _CLAUSE_END.search(self.text, end, sentence.end)
-            after = self.text[end : clause.start() if clause else sentence.end]
+        after = self.tail(start, end) if tail else ""
         context = f"{sentence.header} {lead} {before} {after}"
         return _BENIGN.sub(" ", _ITEM_STATE.sub(" ", context))
 
+    def tail(self, start: int, end: int) -> str:
+        """The rest of the match's clause after it."""
+        sentence = self.sentence(start)
+        clause = _CLAUSE_END.search(self.text, end, sentence.end)
+        return self.text[end : clause.start() if clause else sentence.end]
+
     def conditional(self, start: int, end: int, *, tail: bool = True) -> bool:
-        return start > self.alternatives_from or bool(_CONDITION.search(self.window(start, end, tail=tail)))
+        if start > self.alternatives_from or self.unanchored(start):
+            return True
+        after = _ITEM_STATE.sub(" ", self.tail(start, end)) if tail else ""
+        return bool(_TAIL_CONDITION.search(after) or _CONDITION.search(self.window(start, end, tail=tail)))
+
+    def unanchored(self, position: int) -> bool:
+        """Whether the sentence at `position` is a bullet under no header, or opens at another level than the
+        feature's («At 6th level, …» in a 1st-level feature): what it says holds then is not known."""
+        sentence = self.sentence(position)
+        intro = _LEVEL_INTRO.match(self.text, sentence.start, sentence.end)
+        other_level = intro is not None and self.level is not None and int(intro["n"]) != self.level
+        # A feat's bullets are the feat's benefits, whatever the sentence before them says.
+        return (sentence.orphan and self.kind != "feat") or other_level
 
     def start_conditional_spell(self, position: int) -> bool:
         """Whether a spell cast at `position` has a condition before it, or is no cast of yours."""
         sentence = self.sentence(position)
         before = _BENIGN.sub(" ", _ITEM_STATE.sub(" ", f"{sentence.header} {self.text[sentence.start : position]}"))
-        if position > self.alternatives_from or _SPELL_CONDITION.search(before):
+        if position > self.alternatives_from or self.unanchored(position) or _SPELL_CONDITION.search(before):
             return True
         return not re.search(r"\byou\b", before, _I)
 
@@ -270,15 +305,23 @@ def _sentences(text: str) -> list[Sentence]:
     sentences: list[Sentence] = []
     start = 0
     header = ""
+    in_bullet = False
+    separator = ""
     for match in [*_SENTENCE_END.finditer(text), None]:
         end = match.start() if match else len(text)
         if end > start:
             body = text[start:end]
-            if _BULLET.match(body):
-                sentences.append(Sentence(start, end, header))
+            if _BULLET.match(body) or (in_bullet and "\n" not in separator):
+                # A bullet, or a sentence of the bullet's own line (its item goes on): under the same header.
+                sentences.append(Sentence(start, end, header, orphan=not header))
+                in_bullet = True
             else:
-                header = body if body.rstrip().endswith(":") else ""
+                # A header ends with «:», or has its first bullet inline («… benefits: - You have …»).
+                inline = re.search(r":\s*[-•*]\s", body)
+                header = body if body.rstrip().endswith(":") else body[: inline.start() + 1] if inline else ""
                 sentences.append(Sentence(start, end))
+                in_bullet = False
+        separator = match.group(0) if match else ""
         start = match.end() if match else len(text)
     return sentences
 
@@ -553,6 +596,8 @@ def _senses(text: Text) -> None:
                 window = window.replace("can", " ")
             if (
                 match.start() > text.alternatives_from
+                or text.unanchored(match.start())
+                or _TAIL_CONDITION.search(_ITEM_STATE.sub(" ", text.tail(match.start(), match.end())))
                 or _CONDITION.search(window)
                 or not re.search(r"\byou", window + match[0], _I)
             ):
@@ -602,9 +647,10 @@ def _speeds(text: Text) -> None:
 # ---------------------------------------------------------------------------------------------------- proficiency
 
 _PROFICIENCY = re.compile(
-    r"\byou\s+(?:also\s+)?(?:gain|have)\s+proficiency\s+(?:with|in)\s+(?P<list>[^.;:]+)"
-    r"|\byou\s+are\s+(?:also\s+)?proficient\s+(?:with|in)\s+(?P<list2>[^.;:]+)"
-    r"|\byou\s+can\s+speak,\s+read,\s+and\s+write\s+(?P<languages>[^.;:]+)",
+    # The lists are looked ahead, not consumed: «… with longbows, and you gain proficiency in Stealth» is two.
+    r"\byou\s+(?:also\s+)?(?:gain|have)\s+proficiency\s+(?:with|in)\s+(?=(?P<list>[^.;:]+))"
+    r"|\byou\s+are\s+(?:also\s+)?proficient\s+(?:with|in)\s+(?=(?P<list2>[^.;:]+))"
+    r"|\byou\s+can\s+speak,\s+read,\s+and\s+write\s+(?=(?P<languages>[^.;:]+))",
     _I,
 )
 _LIST_STOP = re.compile(
@@ -624,7 +670,8 @@ def _proficiencies(text: Text) -> None:
         raw = match["list"] or match["list2"] or match["languages"]
         stop = _LIST_STOP.search(raw)
         listed = raw[: stop.start()] if stop else raw
-        end = match.start() + match.group(0).index(raw) + len(listed)
+        group = "list" if match["list"] else "list2" if match["list2"] else "languages"
+        end = match.start(group) + len(listed)
         if text.conditional(match.start(), end):
             text.note(match.start(), "proficiency with a condition")
             continue
@@ -747,12 +794,7 @@ def item_base(data: dict, name: str) -> tuple[dict | None, str | None]:
         return {"kind": "shield", "key": "shield"}, None
     base = data.get("base_item")
     if isinstance(base, str) and base.strip():
-        key = _base_key(base)
-        group = (data.get("group") or "").lower()
-        kind = "armor" if "armor" in group else "weapon" if "weapon" in group else None
-        if kind and key in item_base_keys(kind):
-            return {"kind": kind, "key": key}, None
-        return None, f"base item «{base}» is not one of dnd's"
+        return _open5e_base(base, (data.get("group") or "").lower(), name)
     if item_type in ("armor", "ammunition"):
         words = re.sub(r"[^a-z ]+", " ", name.lower().replace("-", " "))
         keys = item_base_keys(item_type)
@@ -764,6 +806,28 @@ def item_base(data: dict, name: str) -> tuple[dict | None, str | None]:
             return {"kind": item_type, "key": key}, f"item_base {item_type} «{key}» taken from the name"
         return None, f"{item_type} without a base item dnd knows"
     return None, None
+
+
+def _open5e_base(base: str, group: str, name: str) -> tuple[dict | None, str | None]:
+    """The item base Open5e's `base_item` and `group` say, unless dnd has no such key or the name says another."""
+    key = _base_key(base)
+    kind = "armor" if "armor" in group else "weapon" if "weapon" in group else None
+    if not (kind and key in item_base_keys(kind)):
+        return None, f"base item «{base}» is not one of dnd's"
+    named = _named_bases(name)
+    if named and key not in named:
+        # «Trident of the Vortex» whose Open5e base is a whip: which one it is, is for review.
+        return None, f"the name says {', '.join(sorted(named))}, Open5e's base item is «{base}»: left for review"
+    return {"kind": kind, "key": key}, None
+
+
+def _named_bases(name: str) -> set[str]:
+    """dnd's weapon and armor keys a name says (`Trident of the Vortex` → trident), each the longest one that
+    matches (`Half Plate` is half plate, not plate)."""
+    words = re.sub(r"[^a-z ]+", " ", name.lower().replace("-", " "))
+    keys = {*item_base_keys("weapon"), *item_base_keys("armor")}
+    found = {key for key in keys if re.search(rf"\b{re.escape(key)}(?:s|es)?\b", words)}
+    return {key for key in found if not any(key != other and key in other for other in found)}
 
 
 def _base_key(base: str) -> str:
@@ -942,7 +1006,7 @@ def _spell_list(text: Text, match: re.Match) -> None:
     expressed = not unclear
     for item in items:
         parsed = _LIST_ITEM.match(item.strip())
-        ref = text.spells.ref(parsed["name"].strip()) if parsed else None
+        ref = text.spells.ref(parsed["name"].strip(), starred=_starred(item.split("(")[0])) if parsed else None
         if parsed is None or ref is None:
             text.note(match.start(), f"spell dnd and the wave-1 spells don't have («{item.strip()}»)")
             expressed = False
@@ -984,6 +1048,12 @@ def _split_list(items: str) -> list[str]:
     return [re.sub(r"^\s*(?:or|and)\s+", "", part) for part in split]
 
 
+def _starred(name: str) -> bool:
+    """«frostbite*»: the books' mark of a Deep Magic spell (not «*alarm*», which is italics)."""
+    name = name.strip()
+    return name.endswith("*") and not re.sub(r"^(?:or|and)\s+", "", name).startswith("*")
+
+
 def _known_spell(text: Text, start: int) -> tuple[dict, int, int | None] | None:
     """The spell named at `start` (after «cast »): its ref, where its name ends, and the level a «2nd-level version
     of» casts it at."""
@@ -999,7 +1069,7 @@ def _known_spell(text: Text, start: int) -> tuple[dict, int, int | None] | None:
         between = text.text[position : position + last.end()]
         if re.search(r"[.,;:()\n]", between):
             continue
-        ref = text.spells.ref(between.rstrip("*"))
+        ref = text.spells.ref(between.strip("*"), starred=_starred(between))
         if ref is not None:
             return ref, position + last.end(), level
     return None
@@ -1014,14 +1084,16 @@ def _named_spells(text: Text, start: int) -> tuple[list[dict], int, int | None, 
     ref, end, level = known
     refs = [ref]
     choice = False
-    while joined := re.match(r"\s*,?\s*(and|or)\s+", text.text[end:]):
+    # «X, Y, or Z» / «X and Y»: a bare comma joins too; any «or» in the chain makes it a choice.
+    while joined := re.match(r"\s*,\s*(?:(and|or)\s+)?|\s+(and|or)\s+", text.text[end:]):
+        word = (joined[1] or joined[2] or "").lower()
         more = _known_spell(text, end + joined.end())
         if more is None:
             # «cast X or <something else>»: an option, whatever the other one is.
-            choice |= joined[1].lower() == "or"
+            choice |= word == "or"
             break
         refs.append(more[0])
-        choice |= joined[1].lower() == "or"
+        choice |= word == "or"
         end = more[1]
     return refs, end, level, choice
 
@@ -1067,9 +1139,12 @@ def _one_spell(text: Text, match: re.Match) -> None:
     if choice:
         text.note(match.start(), "a spell to choose among several")
         return
+    if re.search(r"\britual\b", text.text[end : sentence.end], _I):
+        text.note(match.start(), "a spell cast only as a ritual")
+        return
     rest = text.text[end : sentence.end]
     grant: dict = {}
-    spans = [(match.end(), end)]  # the names, with a «2nd-level version of» before them
+    spans = [(match.start(), end)]  # «cast» and the names, a «2nd-level version of» among them
     later = re.search(rf"^\s*(?:\([^)]*\)\s*)?(?:spells?\s+)?(?:at|as\s+an?)\s+{_ORDINAL}[- ]level\b", rest, _I)
     if level is None and later:
         level = int(later["lvl"])
@@ -1126,8 +1201,23 @@ def parse_text(text: Text) -> Found:
     return text.found
 
 
-def _numbers_left(text: str, spans: Sequence[tuple[int, int]], level: int | None = None) -> bool:
-    """Whether a number of the text is outside every span an expressed effect says (then coverage is partial)."""
+#: Mechanics the rules express when they can: a proficiency, a spell, a sense, a defense, a speed. One of them
+#: outside every expressed effect means something stayed text (coverage partial), number or not.
+_MECHANICS = re.compile(
+    r"\bproficien(?:cy|t)\b(?!\s+bonus)"
+    r"|\blearn\s+(?:the\s+)?\*?[\w' ]{1,40}?\*?\s+(?:cantrip|spell)s?\b|\bcantrips?\b|\bcan\s+cast\b|\bto\s+cast\b"
+    r"|\balways\s+(?:have|has)\b[^.]*\bprepared\b"
+    r"|\b(?:darkvision|blindsight|tremorsense|truesight)\b"
+    r"|\b(?:resistance|resistant|immunity|immune|vulnerability|vulnerable)\b"
+    r"|\b(?:flying|swimming|climbing|burrowing)\s+speed\b|\bspeed\s+increases\b",
+    _I,
+)
+
+
+def _unexpressed(text: str, spans: Sequence[tuple[int, int]], level: int | None = None) -> bool:
+    """Whether the text says something no expressed effect says (then coverage is partial): a number outside every
+    span an expressed effect covers, or a proficiency, spell, sense, defense or speed phrase no expressed effect
+    touches."""
     ignored = [match.span() for match in _NOT_MECHANICS.finditer(text)]
     if level is not None:
         intro = re.compile(
@@ -1135,9 +1225,13 @@ def _numbers_left(text: str, spans: Sequence[tuple[int, int]], level: int | None
         )
         ignored += [match.span() for match in intro.finditer(text)]
     covered = [*spans, *ignored]
-    return any(
+    numbers = any(
         not any(start <= m.start() and m.end() <= end for start, end in covered) for m in _NUMBER.finditer(text)
     )
+    phrases = any(
+        not any(m.start() < end and start < m.end() for start, end in spans) for m in _MECHANICS.finditer(text)
+    )
+    return numbers or phrases
 
 
 def _grants(found: Found) -> list[dict]:
@@ -1210,8 +1304,8 @@ def _item(record: dict, draft: dict, spells: SpellIndex) -> dict | None:
     ids = Ids()
     granted = [ids(grant) for grant in grants]
     spends = any("cost" in grant for grant in granted)
-    numbers_left = _numbers_left(text.text, found.spans)
-    full = not unexpressed and not numbers_left and (found.charges is None or spends) and not temporary
+    left = _unexpressed(text.text, found.spans)
+    full = not unexpressed and not left and (found.charges is None or spends) and not temporary
     coverage = "full" if full else "partial"
     result: dict = {"source_key": record["source_key"]}
     if base:
@@ -1249,7 +1343,7 @@ def _feat(record: dict, draft: dict, spells: SpellIndex) -> dict | None:
     ids = Ids()
     granted = [ids(grant) for grant in grants]
     notes = list(found.notes)
-    full = not notes and not _numbers_left(text.text, found.spans)
+    full = not notes and not _unexpressed(text.text, found.spans)
     coverage = "full" if full else "partial"
     if not granted and not notes:
         return None
@@ -1274,7 +1368,7 @@ def _featured(record: dict, draft: dict, spells: SpellIndex) -> dict | None:
         text = Text(feature.get("text_uk") or "", "feature", spells, level=level)
         found = parse_text(text)
         grants = [grant for grant in _grants(found) if "cost" not in grant]
-        feature_full = not found.notes and not _numbers_left(text.text, found.spans, level)
+        feature_full = not found.notes and not _unexpressed(text.text, found.spans, level)
         full = full and feature_full
         notes += [f"{feature['name']} ({level}): {note}" for note in found.notes]
         open5e |= found.open5e_spells

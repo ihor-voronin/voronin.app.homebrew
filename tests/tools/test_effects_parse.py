@@ -472,6 +472,91 @@ def test_species_without_features_have_nothing(parsed):
     assert parsed["toh_pantheran"] is None
 
 
+# ---------------------------------------------------------------------------------------- review round 1 (real texts)
+
+
+def feature_grants(result: dict, name: str) -> list[dict]:
+    return [grant for feature in result.get("features", []) if feature["name"] == name for grant in grants(feature)]
+
+
+def test_damage_dealt_by_something_is_a_condition(parsed):
+    """«resistance to … damage dealt by the breath weapons of dragons», «can't be charmed, frightened, or possessed
+    by undead», «can't be restrained or petrified by cold or ice»: notes."""
+    tarian = parsed["vom_tarian-graddfeydd-ddraig"]
+    assert [grant for grant in grants(tarian) if grant["type"] == "defense"] == []
+    assert any("resistance with a condition" in note for note in tarian["notes"])
+    comfort = parsed["vom_ring-of-lights-comfort"]
+    assert "effects" not in comfort
+    assert any("condition immunity with a condition" in note for note in comfort["notes"])
+    icewalker = feature_grants(parsed["toh_oath-of-the-hearth"], "Icewalker")
+    assert icewalker == [{"id": "defense-1", "type": "defense", "mode": "resistance", "damage": ["cold"]}]
+
+
+def test_the_opening_after_a_level_intro_is_a_condition(parsed):
+    """«Beginning at 11th level, when you have no Turbulence dice, …, and you have resistance to fire damage»."""
+    still = parsed["toh_way-of-the-still-waters"]
+    assert feature_grants(still, "Duality of Water") == []
+    assert any("Duality of Water (11): resistance with a condition" in note for note in still["notes"])
+
+
+def test_bullets_under_no_header_are_notes(parsed):
+    """Retribution Armor's bullets follow a sentence that is no «…:» header: what they are a list of is lost."""
+    armor = parsed["vom_retribution-armor"]
+    assert "effects" not in armor
+    assert armor["magic_bonus"] == 1
+    assert any("darkvision with a condition" in note for note in armor["notes"])
+
+
+def test_a_comma_separated_choice_of_spells_is_a_note(parsed):
+    """«cast the augury, comprehend languages, or identify spell, but only as a ritual» (one use for all three)."""
+    herald = parsed["toh_path-of-the-herald"]
+    assert feature_grants(herald, "Lorekeeper") == []
+    assert any("Lorekeeper (6): a spell to choose among several" in note for note in herald["notes"])
+
+
+def test_a_starred_spell_is_only_a_wave1_spell(parsed):
+    """«frostbite*» is Deep Magic's Frostbite, not dnd's: no wave-1 spell of that name, so a note."""
+    staff = parsed["vom_staff-of-winter-and-ice"]
+    spells = [grant["spell"] for grant in grants(staff) if grant["type"] == "spell"]
+    assert {"name_en": "Frostbite"} not in spells
+    assert {"open5e": "deepm_boreass-breath"} in spells
+    assert any("(«frostbite* (5 charges)»)" in note for note in staff["notes"])
+    # «the chill touch or ray of frost spell»: a choice.
+    assert any("a spell to choose among several" in note for note in staff["notes"])
+
+
+def test_a_name_that_says_another_base_item_is_left_for_review(parsed):
+    trident = parsed["vom_trident-of-the-vortex"]
+    assert "item_base" not in trident
+    assert "magic_bonus" not in trident
+    assert trident["notes"][0] == "the name says trident, Open5e's base item is «Whip»: left for review"
+
+
+def test_a_spaced_plus_is_a_bonus(parsed):
+    """«You gain a + 1 bonus to attack and damage rolls made with this magic weapon»."""
+    assert parsed["vom_shepherds-flail"]["magic_bonus"] == 1
+
+
+def test_an_unexpressed_proficiency_or_spell_makes_a_feature_partial(parsed):
+    """Stalking Savant's second proficiency (Stealth) is read now; Forest's Defender's «you learn the shillelagh
+    cantrip» stays text, so the block is partial."""
+    savant = parsed["toh_courser-mage"]["features"][0]
+    assert savant["name"] == "Stalking Savant"
+    assert [grant["keys"] for grant in grants(savant)] == [["longbow", "shortbow"], ["stealth"]]
+    [defender] = [feature for feature in parsed["toh_old-wood"]["features"] if feature["name"] == "Forest's Defender"]
+    assert grants(defender) == [
+        {"id": "proficiency-1", "type": "proficiency", "category": "armor", "keys": ["shield"]}
+    ]
+    assert defender["effects"]["coverage"] == "partial"
+
+
+def test_an_unexpressed_resistance_makes_an_item_partial():
+    text = "You gain a +1 bonus to AC. You are immune to the effects of high altitude."
+    result = parse_record(item("Cloak", text))
+    assert grants(result) == [{"id": "armor-class-1", "type": "armor_class", "mode": "bonus", "value": 1}]
+    assert result["coverage"] == "partial"
+
+
 # ---------------------------------------------------------------------------------------------------- the file
 
 
