@@ -1,0 +1,764 @@
+{
+  "records": [
+    {
+      "source_key": "toh_primordial",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Primordial",
+        "name_en": "Primordial",
+        "text_uk": "Some who search for power settle on lesser gods or demon lords, others delve into deeper mysteries until they touch elder entities. These great entities build worlds, crafting mountains and species as if sculpting clay, or annihilate them utterly. Embodying creation, destruction, and the land itself, your patron is an ancient power beyond mortal understanding.\n\nPrimordials stand in opposition to the Great Old Ones, the other side of the scale that maintains the balance of reality. Your primordial patron speaks to you in the language of omens, dreams, or intuition, and may call upon you to defend the natural world, to root out the forces of the Void, or even to manipulate seemingly random people or locations for reasons known only to their unfathomable purpose. While you can't grasp the full measure of your patron's designs, as long as your bond is strong, there is nothing that can stand in your way.\n\n### Expanded Spell List\n\nThe Primordial lets you choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you.\n\n**Primordial Expanded Spells (table)**\n| Spell Level   | Spells                           |\n|---------------|----------------------------------|\n| 1st           | *command*, *healing word*        |\n| 2nd           | *lesser restoration*, *mud*      |\n| 3rd           | *power word fling*, *revivify*   |\n| 4th           | *power word rend*, *stone shape* |\n| 5th           | *conjure elemental*, *creation*  |",
+        "data": {
+          "class": "warlock",
+          "level": 1,
+          "subclass_spells": {
+            "mode": "expanded",
+            "by_level": {
+              "1": [
+                {
+                  "name_en": "Command"
+                },
+                {
+                  "name_en": "Healing Word"
+                }
+              ],
+              "3": [
+                {
+                  "name_en": "Lesser Restoration"
+                },
+                {
+                  "open5e": "toh_mud"
+                }
+              ],
+              "5": [
+                {
+                  "open5e": "toh_power-word-fling"
+                },
+                {
+                  "name_en": "Revivify"
+                }
+              ],
+              "7": [
+                {
+                  "open5e": "toh_power-word-rend"
+                },
+                {
+                  "name_en": "Stone Shape"
+                }
+              ],
+              "9": [
+                {
+                  "name_en": "Conjure Elemental"
+                },
+                {
+                  "name_en": "Creation"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Convulsion of the Worldbuilder",
+            "level": 1,
+            "text_uk": "At 1st level, you can use an action to call upon the bond between your primordial patron and the world it created to ripple shockwaves through the ground. Choose a point you can see within 60 feet of you, then choose if the ripples happen in a 30-foot cone, a 30-foot line that is 5 feet wide, or a 20-foot-radius burst. The ripples originate from or are centered on the point you chose, depending on the form the ripples take. Each creature in the cone, line, or burst must succeed on a Dexterity saving throw or take 1d8 bludgeoning damage and be knocked prone. If the ground in the area is loose earth or stone, it becomes difficult terrain until the rubble is cleared. Each 5-foot-diameter portion of the area requires at least 1 minute to clear by hand.\n  Once you use this feature, you can't use it again until you finish a short or long rest. When you reach certain levels in this class, the damage increases: at 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          },
+          {
+            "name": "Redirection",
+            "level": 6,
+            "text_uk": "At 6th level, you learn to channel the reality-bending powers of your patron to avoid attacks. When a creature you can see attacks only you, you can use your reaction to redirect the attack to a target of your choice within range of the attacker's weapon or spell. If no other target is within range, you can't redirect the attack.\n  If the attack is from a spell of 4th level or higher, you must succeed on an ability check using your spellcasting ability to redirect it. The DC equals 12 + the spell's level.\n  Once you use this feature, you can't use it again until you finish a short or long rest.",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          },
+          {
+            "name": "Adaptive Shroud",
+            "level": 10,
+            "text_uk": "At 10th level, your bond with your patron protects you by adapting itself when you are injured. When you take damage, you can use your reaction to gain resistance to the triggering damage type until the start of your next turn. If you expend a spell slot as part of this reaction, the resistance lasts for a number of rounds equal to your proficiency bonus. Once you use this feature, you can't use it again until you finish a short or long rest.",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          },
+          {
+            "name": "Crushing Regard of the Primordial One",
+            "level": 14,
+            "text_uk": "At 14th level, you learn to direct the weight of your patron's infinite gaze onto the unworthy. You can use an action to cause of the following effects. Once you use this feature, you can't use it again until you finish a long rest.\n\n***One Creature.*** One creature you can see within 60 feet of you must make a Wisdom saving throw. On a failed save, the creature takes 10d10 force damage and is paralyzed for 1 minute. On a successful save, the creature takes half as much damage and isn't paralyzed. At the end of each of its turns, a paralyzed target can make another Wisdom saving throw. On a success, the condition ends on the target.\n\n***Multiple Creatures.*** Each creature in a 20-footradius sphere centered on a point you can see within 100 feet of you must make a Constitution saving throw. On a failed save, a creature takes 5d10 force damage and is knocked prone. On a successful save, the creature takes half as much damage and isn't knocked prone.",
+            "uses": {
+              "count": 1,
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_primordial"
+      }
+    },
+    {
+      "source_key": "toh_pugilist",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Pugilist",
+        "name_en": "Pugilist",
+        "text_uk": "Pugilists live by their fists, bare-knuckle warriors who do not hesitate to throw hands if the situation demands it. They know the intense, close, violent intimacy of melee, and they operate unapologetically in that space. Whether in fighting pits by the docks to make some extra coin, in the king's grand arena as champions of quarreling nobles, or in the employ of local merchants in need of seemingly weaponless guards, pugilists can be found in all rungs of society. Pugilists take pleasure in a battle hard won and thrill in the energy of the fight rather than in a kill. They can often be found celebrating or having drinks with a former opponent hours after the fight, regardless of the bout's winner.",
+        "data": {
+          "class": "fighter",
+          "level": 3
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Resilient Fighter",
+            "level": 3,
+            "text_uk": "Starting at 3rd level, you learn to endure great amounts of physical punishment. You add your Constitution modifier (minimum of 1) to any death saving throw you make. In addition, you can use Second Wind a number of times equal to your proficiency bonus. You regain all expended uses when you finish a short or long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "short"
+            }
+          },
+          {
+            "name": "Unarmed Warrior",
+            "level": 3,
+            "text_uk": "When you choose this archetype at 3rd level, you learn to use your fists, knees, elbows, head, and feet to attack your opponents. You gain the following benefits while you are not wearing heavy armor and while you are not wielding weapons or a shield:\n* Your unarmed strikes deal bludgeoning damage equal to 1d6 + your Strength modifier on a hit. Your unarmed strike damage increases as you reach higher levels. The d6 becomes a d8 at 10th level and a d10 at 18th level.\n* When you use the Attack action to make one or more unarmed strikes, you can make one unarmed strike as a bonus action.",
+            "uses": null
+          },
+          {
+            "name": "Uncanny Fortitude",
+            "level": 7,
+            "text_uk": "Beginning at 7th level, if damage reduces you to 0 hit points, you can make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is from a critical hit. On a success, you drop to 1 hit point instead. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.\n  In addition, when you use Second Wind, you now regain hit points equal to 1d10 + your fighter level + your Constitution modifier.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Debilitating Blow",
+            "level": 10,
+            "text_uk": "At 10th level, when you hit one target with two unarmed strikes in the same turn, you can use a bonus action to force the target to make a Constitution saving throw (DC equals 8 + your proficiency bonus + your Strength modifier). On a failure, the target has disadvantage on the next attack roll, ability check, or saving throw it makes before the start of your next turn.",
+            "uses": null
+          },
+          {
+            "name": "Withstand Death",
+            "level": 15,
+            "text_uk": "At 15th level, when you are reduced to 0 hit points, you can use Second Wind as a reaction, provided you have uses of Second Wind remaining. You can decide to use this reaction before or after your Uncanny Fortitude feature triggers.\n  In addition, when you make a death saving throw and roll a 1 on the d20, it counts as one failure instead of two.",
+            "uses": null
+          },
+          {
+            "name": "Opportunistic Brawler",
+            "level": 18,
+            "text_uk": "Starting at 18th level, you might not look for a fight around every corner, but you're ready in case one happens. You have advantage on initiative rolls.\n  In addition, when a creature you can see enters a space within 5 feet of you, you can make one opportunity attack against the creature. This opportunity attack must be made with an unarmed strike. You have a number of reactions each turn equal to your proficiency bonus, but these reactions can be used only to perform opportunity attacks.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_pugilist"
+      }
+    },
+    {
+      "source_key": "toh_radiant-pikeman",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Radiant Pikeman",
+        "name_en": "Radiant Pikeman",
+        "text_uk": "You were a member of an order of knights dedicated to a deity of sun and light. You know that next to your deity's favor, a soldier's greatest strength is their comrades. You wield a spear, glaive, halberd, or other polearm as a piercing ray of sunlight against your enemies.",
+        "data": {
+          "class": "fighter",
+          "level": 3
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Harassing Strike",
+            "level": 3,
+            "text_uk": "Beginning when you choose this archetype at 3rd level, when a creature you can see enters your reach, you can use your reaction to Shove the creature. To use this feature, you must be wielding a glaive, halberd, lance, pike, or spear.",
+            "uses": null
+          },
+          {
+            "name": "Radiant Fighting",
+            "level": 3,
+            "text_uk": "Starting at 3rd level, when you deal damage with a glaive, halberd, lance, pike, or spear, you can choose for the damage to be radiant instead of its normal damage type.",
+            "uses": null
+          },
+          {
+            "name": "Formation Tactics",
+            "level": 7,
+            "text_uk": "At 7th level, you bolster your allies when fighting shoulder to shoulder. While you have an ally within 5 feet of you who isn't incapacitated, you can use a bonus action to take the Help action to assist that ally's attack roll or their next Strength (Athletics) or Dexterity (Acrobatics) check.",
+            "uses": null
+          },
+          {
+            "name": "Foe of Darkness",
+            "level": 10,
+            "text_uk": "Beginning at 10th level, your faith and training make you a daunting foe of dark creatures. Once per turn, you can have advantage on an attack roll or ability check made against a fiend, undead, or creature of shadow.",
+            "uses": null
+          },
+          {
+            "name": "Give Ground",
+            "level": 15,
+            "text_uk": "Starting at 15th level, once per turn when you are hit by a melee attack, you can choose to move 5 feet away from the attacker without provoking opportunity attacks. If you do, the attacker takes 1d6 radiant damage. To use this feature, you must be wielding a glaive, halberd, lance, pike, or spear.",
+            "uses": null
+          },
+          {
+            "name": "The Sun's Protection",
+            "level": 18,
+            "text_uk": "At 18th level, you have advantage on saving throws against spells. If you fail a saving throw against being charmed or frightened, you can choose to succeed instead. You can use this feature a number of times equal to half your proficiency bonus. You regain all expended uses when you finish a long rest.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_radiant-pikeman"
+      }
+    },
+    {
+      "source_key": "toh_resonant-body",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Resonant Body",
+        "name_en": "Resonant Body",
+        "text_uk": "You are a conduit for the power that exists in sounds and vibrations, your body a living tuning fork capable of emitting, focusing, muting, and transmuting sound and sonic forms of magic. Perhaps you endured overexposure to transmutation magic, arcane thunder, or the ear-splitting cries of an androsphinx, bukavac (see *Tome of Beasts*), or avalanche screamer (see *Tome of Beasts 2*). Maybe you can trace your lineage to an ancestor who spent an extended period on a plane dominated by elemental lightning and thunder or by unceasing screams of madness; you yourself may have been born on such a cacophonous plane. Alternately, you or a forebear may have suffered prolonged exposure to the deafening thunderclaps of a bronze dragon's lair. Or you may even have been experimented on by aboleths or other maniacal spellcasters, escaping before the transformation was complete.…\n\nWhatever its source, resonant magic infuses your very existence, causing you to manifest one or more unusual characteristics. At your option, you can create a quirk or roll a d6 and consult the Resonant Body Quirks table to determine a quirk for your character.\n\n**Resonant Body Quirks (table)**\n\n| d6  | Quirk  |\n|---|---------|\n| 1 | You emit a faint hum, audible to any creature within 5 feet of you. |\n| 2 | In response to natural or magical thunder, your body flickers into brief transparency with the sound of each thunderclap |\n| 3 | Beasts with the Keen Hearing trait initially respond aggressively when you come within 30 feet of them. |\n| 4 | If you hold a delicate, nonmagical glass object such as a crystal wine glass for longer than one round, the object shatters. |\n| 5 | Every time you speak, your voice randomly changes in pitch, tone, and/or resonance, so that you never sound quite the same. |\n| 6 | When another living creature touches you, you emit a brief, faint tone like a chime, the volume of which increases with the force of the touch. |",
+        "data": {
+          "class": "sorcerer",
+          "level": 1
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Reverberating Quintessence",
+            "level": 1,
+            "text_uk": "At 1st level, you harbor sonic vibrations within you. You are immune to the deafened condition, and you have tremorsense out to a range of 10 feet. In addition, you have advantage on saving throws against effects that deal thunder damage.\n  When you reach 3rd level in this class, you have resistance to thunder damage, and at 6th level, your tremorsense extends to 20 feet.",
+            "uses": null
+          },
+          {
+            "name": "Signature Sound",
+            "level": 1,
+            "text_uk": "Starting at 1st level, you can cast the *alarm* spell (audible option only) once without expending a spell slot or requiring material components. Once you cast *alarm* in this way, you can't do so again until you finish a long rest.\nWhen you reach 3rd level in this class, you can expend 3 sorcery points to cast the *shatter* or *silence* spell without expending a spell slot or requiring material components.",
+            "uses": null
+          },
+          {
+            "name": "Sonic Savant",
+            "level": 6,
+            "text_uk": "Beginning at 6th level, whenever you use a Metamagic option on a spell that deals thunder damage, deafens creatures, or silences or magnifies sounds, you expend only a fraction of your effort to do so. With these sorts of spells, Metamagic options that normally cost only 1 sorcery point instead cost 0 sorcery points; all other Metamagic options cost half the normal number of sorcery points (rounded up).\n  You can use your Sonic Savant feature to reduce the cost of a number of Metamagic options equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+            "uses": null
+          },
+          {
+            "name": "Sound and Fury",
+            "level": 14,
+            "text_uk": "At 14th level, your resistance to thunder damage becomes immunity. In addition, when you cast a spell that deals damage, you can change the damage type to thunder. If the spell also imposes a condition on a creature damaged by the spell, you can choose to impose the deafened condition instead. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Resounding Spellcasting",
+            "level": 18,
+            "text_uk": "Beginning when you reach 18th level, any of your cantrips that deal thunder damage affect even those creatures that avoid the brunt of the effect. When a creature succeeds on a saving throw against a cantrip that deals thunder damage, the creature takes half the cantrip's damage but suffers no additional effect from the cantrip.\n  Moreover, you can increase the power of some of your spells. When you cast a sorcerer spell of 1st through 5th level that deals thunder damage, you can cause the spell to maximize its damage dice. Once you use this feature, you shouldn't use it again until you finish a long rest. Each time you use it again, you take 2d12 force damage for each level of the spell you cast. This force damage ignores any resistance or immunity to force damage you might have.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_resonant-body"
+      }
+    },
+    {
+      "source_key": "toh_rifthopper",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Rifthopper",
+        "name_en": "Rifthopper",
+        "text_uk": "Rifthoppers are the living embodiment of wanderlust. The yearn to travel and witness unseen vistas burns in them and manifests in their ability to move nearly at the speed of thought. The origin of the rifthoppers' powers remains a mystery, as they refuse to stay in one place long enough to be studied extensively. Given the lack of empirical evidence, many scholars have hypothesized that rifthoppers absorb energy from the world itself, typically through an innate connection with ley lines or with areas where the borders between planes are thin, and can use it to alter their own magic.\n  Adventuring rifthoppers often concern themselves with investigating mysterious portals to unknown locations, researching ley lines and other mystic phenomena, or seeking out and stopping spatial and temporal disturbances.",
+        "data": {
+          "class": "sorcerer",
+          "level": 1
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Shift Space",
+            "level": 1,
+            "text_uk": "At 1st level, once on each of your turns, you can spend an amount of movement equal to up to half your speed and teleport to an unoccupied space you can see within a number of feet equal to the movement you spent. If your speed is 0, such as from being grappled or restrained, you can't use this feature.\n\nWhen you reach 3rd level in this class, you can spend movement equal to your full speed, reducing your speed to 0 for the turn, and expend a spell slot of 2nd level or higher to teleport yourself to a destination within range. The range you can travel is dependent on the level of the spell slot expended as detailed in the Rifthopper Teleportation Distance table. You bring any objects you are wearing or carrying with you when you teleport, as long as their weight doesn't exceed your carrying capacity. If you teleport into an occupied space, you take 4d6 force damage and are pushed to the nearest unoccupied space.\n\n **Rifthopper Teleportation Distance (table)**\n| Spell Slot Level | Distance Teleported |\n|------------------|---------------------|\n| 2nd              | 30 feet             |\n| 3rd              | 60 feet             |\n| 4th              | 120 feet            |\n| 5th              | 240 feet            |\n| 6th              | 480 feet            |\n| 7th or higher    | 960 feet            |",
+            "uses": null
+          },
+          {
+            "name": "Teleport Object",
+            "level": 1,
+            "text_uk": "Starting at 1st level, you can use an action to teleport a small object that isn't being worn or carried and that you can see within 30 feet of you into your hand. Alternatively, you can teleport an object from your hand to a space you can see within 30 feet of you. The object can weigh no more than 5 pounds and must be able to fit into a 1-foot cube.\n  The weight of the object you can teleport increases when you reach certain levels in this class: at 6th (10 pounds), 14th level (15 pounds), and 18th level (20 pounds).",
+            "uses": null
+          },
+          {
+            "name": "Tactical Swap",
+            "level": 6,
+            "text_uk": "At 6th level, when a creature you can see within 60 feet of you starts its turn or when you or a creature you can see within 60 feet of you is attacked, you can use your reaction to swap positions with the creature. The target must be willing.\n  If you use this feature when you or another creature is attacked, the attack's target becomes the creature that now occupies the space being attacked, not the original target.\n  You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Familiar Locations",
+            "level": 14,
+            "text_uk": "Starting at 14th level, if you spend an hour in a location, familiarizing yourself with its features and noting its peculiarities, you can use an action to teleport yourself and a number of willing creatures equal to your Charisma modifier (minimum of 1) within 30 feet of you and that you can see to the location. You can teleport to this location over any distance as long as both you and it are on the same plane of existence. If the location is mobile, such as a boat or wagon, you can't familiarize yourself with it enough to use this feature.\n  You can be familiar with a number of locations equal to your Charisma modifier (minimum of 1). You can choose to forget a location (no action required) to make room for familiarizing yourself with a new location.\n  You can teleport creatures with this feature a number of times per day equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Dimensional Ambler",
+            "level": 18,
+            "text_uk": "Starting at 18th level, you can use an action to transport yourself and a number of willing creatures equal to your Charisma modifier (minimum of 1) within 30 feet of you and that you can see to the Astral Plane or to the Ethereal Plane. While you are on these planes, you and the creatures you transported can move normally, but each transported creature must stay within 60 feet of you. You can choose to return all of you to the Material Plane at any time as a bonus action. Once you use this feature, you can't use it again until you finish a long rest.",
+            "uses": {
+              "count": 1,
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_rifthopper"
+      }
+    },
+    {
+      "source_key": "toh_sapper",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Sapper",
+        "name_en": "Sapper",
+        "text_uk": "You focus as much on identifying the weak points of structures as on the weak points of creatures. Sappers are deployed with the soldiery to dig trenches, build bridges, and breach defenses. When troops move into a heavily defended area, it's your job to make it happen as efficiently as possible.",
+        "data": {
+          "class": "rogue",
+          "level": 3
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Combat Engineer",
+            "level": 3,
+            "text_uk": "When you select this archetype at 3rd level, you gain proficiency in alchemist's supplies, carpenter's tools, mason's tools, and tinker's tools. Using these tools, you can do or create the following.\n\n***Alchemical Bomb.*** As an action, you can mix together volatile chemicals into an explosive compound and throw it at a point you can see within 30 feet of you. Each creature within 10 feet of that point must make a Dexterity saving throw (DC equals 8 + your proficiency bonus + your Intelligence modifier), taking 1d6 force damage on a failed save, or half as much damage on a successful one. Alchemical bombs lose their potency and become inert 1 minute after they are created.\n  If a construct fails the saving throw or if you throw the bomb at a structure or an object that isn't being worn or carried, your bomb also deals your Sneak Attack damage to the target.\n  When you reach certain levels in this class, the bomb's damage increases: at 5th level (2d6), 11th level (3d6), and 17th level (4d6).\n\n***Jury Rig Fortification.*** You are adept at creating fortifications with whatever materials are at hand. With 1 minute of work, you can create one of the following. Your ability to use this option might be limited by the available building materials or if the ground is too hard to work, at the GM's discretion.\n* Create a low wall that is large enough to provide half cover to a Medium creature.\n* Dig a 5-foot-long, 3-foot-wide trench to a depth of 3 feet.\n* Build a 5-foot-long, 3-foot-wide ladder. Each additional minute spent on this option increases the length of the ladder by 5 feet. The ladder is sturdy enough to be used as a bridge.\n\n***Hastily Trap an Area.*** You can create and set some types of traps quickly. The Creating Traps table indicates the timeframes required to build and deploy commonly used traps. At the GM's discretion, you can use this feature to make and use other types of traps.\n\n**Creating Traps (table)**\n| Type of Trap        | Time Required to Build Trap                             | Time Required to Set Trap              |\n|---------------------|---------------------------------------------------------|----------------------------------------|\n| **Collapsing Roof** | 5 minutes for each 5-foot-by-5-foot section             | When you finish building this trap, it is considered set. |\n| **Falling Net**     | 1 minute                                                | 1 action                               |\n| **Hunting Trap**    | 1 minute                                                | 1 bonus action                         |\n| **Pit**             | 5 minutes for a 5-foot-wide, 10-foot-deep simple pit\n15 minutes for a 5-foot-wide, 10-foot-deep hidden pit\n1 hour for a 5-foot-wide, 10-foot-deep locking pit;\nto add spikes to a pit, increase the time by 1 minute.     | When you finish building this trap, it is considered set.\nIt requires 1 bonus action to reset a simple pit or locking pit\n1 action to reset a hidden pit.|",
+            "uses": null
+          },
+          {
+            "name": "Sculpt Terrain",
+            "level": 3,
+            "text_uk": "At 3rd level, when you throw your alchemical bomb, you can choose for the bomb to not deal damage. If you do so, the area within 10 feet of the point of impact becomes difficult terrain. You don't need advantage on the attack roll to use your Sneak Attack against a creature, if the creature is within the difficult terrain created by your alchemical bomb.",
+            "uses": null
+          },
+          {
+            "name": "Breach Defenses",
+            "level": 9,
+            "text_uk": "Starting at 9th level, when you hit a structure or an object that isn't being worn or carried, your attack treats the structure or object as if its damage threshold is 5 lower. For example, if you hit a door that has a damage threshold of 10, its damage threshold is considered 5 when determining if your attack's damage meets or exceeds its threshold. If a structure or object doesn't have a damage threshold or if this feature would allow you to treat its damage threshold as 0 or lower, your attack also deals your Sneak Attack damage to the target.\n  When you reach certain levels in this class, the damage threshold your attacks can ignore increases: at 13th level (10) and 17th level (15).",
+            "uses": null
+          },
+          {
+            "name": "Clear the Path",
+            "level": 13,
+            "text_uk": "At 13th level, you have advantage on checks to disarm traps. If you fail a check made to disarm a trap, the trap doesn't trigger even if its description states otherwise. In addition, you can disarm a trap as a bonus action.",
+            "uses": null
+          },
+          {
+            "name": "All Clear",
+            "level": 17,
+            "text_uk": "Beginning at 17th level, you can use an action to declare a 50-foot-square area safe for travel for 1 minute. Mechanical and magical traps in the area don't trigger for the duration. In addition, difficult terrain in the area doesn't cost you or any creatures you designate who can see or hear you extra movement when moving through it. Once you use this feature, you can't use it again until you finish a short or long rest.",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_sapper"
+      }
+    },
+    {
+      "source_key": "toh_school-of-liminality",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "School of Liminality",
+        "name_en": "School of Liminality",
+        "text_uk": "Liminal spaces are spaces on the boundary, at the edge between what's real and what's unreal. A liminal space can be neither here nor there, and yet be both *here and there* at the same time. Stories of liminal spaces are common across cultures, though their true nature often isn't recognized by the uninitiated: the stranger who appears suddenly at a lonely crossroads, the troll that snatches at unwary travelers from a hiding spot beneath a bridge where no such hiding spot exists, the strangely familiar yet unsettlingly different scene that's sometimes glimpsed in a looking glass.\n\nThese are only the most obvious encounters with liminal spaces! Most liminalities are more easily overlooked, being as unconscious as the heartbeat between waking and sleeping, as fleeting as drawing in breath as an apprentice and exhaling it as a master, or as unassumingly familiar—and as fraught with potential—as a doorway that's crossed a hundred times without incident.\n\nThose who specialize in liminal magic are known as liminists. They've learned to tap into the mysticism at the heart of spaces between spaces and to bend the possibilities inherent in transitional moments to their own ends. Like filaments of a dream, strands of liminality can be woven into forms new and wondrous—or strange and terrifying.",
+        "data": {
+          "class": "wizard",
+          "level": 2
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Liminal Savant",
+            "level": 2,
+            "text_uk": "Beginning when you select this school at 2nd level, the gold and time you must spend to copy a liminal spell (see the Magic and Spells chapter) into your spellbook is halved.",
+            "uses": null
+          },
+          {
+            "name": "Mulligan",
+            "level": 2,
+            "text_uk": "At 2nd level, you can control the moment between an attempt at something and the result of that attempt to shift the flow of battle in your favor. When a creature you can see within 30 feet of you misses with an attack, you can use your reaction to allow that creature to reroll the attack. Similarly, when a creature within 30 feet of you that you can see hits with an attack but hasn't yet rolled damage, you can use your reaction to force that creature to reroll the attack and use the lower result. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.\n  When you reach 10th level in this class, you can use this feature when a creature you can see within 30 feet of you makes an ability check or saving throw.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Otherworldly Sense",
+            "level": 6,
+            "text_uk": "At 6th level, if you spend 1 minute meditating and expanding your senses outward, you can sense those not of this world—those who slip through the cracks of the in-between to wreak havoc on the unsuspecting. For 10 minutes, you can sense whether the following types of creatures are present within 1 mile of you: aberrations, celestials, dragons, elementals, fey, fiends, and undead. As long as you maintain your concentration, you can use an action to change the type of creature you sense. You know the direction to each lone creature or group, but not the distance or the exact number in a group. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Liminal Adept",
+            "level": 10,
+            "text_uk": "At 10th level, you add the *threshold slip* spell (see the Magic and Spells chapter) to your spellbook, if it isn't there already. You can cast *threshold slip* without expending a spell slot. When you do so, you can bring up to two willing creatures of your size or smaller that you're touching with you. The target junction must have unoccupied spaces for all of you to enter when you reappear, or the spell fails.\n  You can use this feature twice. You regain all expended uses when you finish a short or long rest. When you reach 14th level in this class, you can use this feature three times between rests.",
+            "uses": null
+          },
+          {
+            "name": "Forced Transition",
+            "level": 14,
+            "text_uk": "At 14th level, your mastery over moments of change is unequivocal. You can use an action to touch a willing creature or make a melee spell attack against an unwilling creature, choosing one of the following effects. The effect lasts for 1 minute. Once you use this feature, you can't use it again until you finish a long rest.\n\n***Rapid Advancement.*** The target's ability scores are each increased by 2. An ability score can exceed 20 but can't exceed 24.\n\n***Regression.*** The target's ability scores are each reduced by 2. This effect can't reduce an ability score below 1.\n\n***True Self.*** The target can't change its shape through any means, including spells, such as *polymorph*, and traits, such as the werewolf 's Shapechanger trait. The target immediately reverts to its true form if it is currently in a different form. This option has no effect on illusion spells, such as *disguise self*, or a creature that appears changed from the effects of an illusion, such as a hag's Illusory Appearance.",
+            "uses": {
+              "count": 1,
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_school-of-liminality"
+      }
+    },
+    {
+      "source_key": "toh_serpent-domain",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Serpent Domain",
+        "name_en": "Serpent Domain",
+        "text_uk": "You embody the deadly, secretive, and mesmerizing nature of serpents. Others tremble at your majesty. You practice the stealth and envenomed attacks that give serpents their dreaded reputation, but you also learn the shedding of skin that has made snakes into symbols of medicine.",
+        "data": {
+          "class": "cleric",
+          "level": 1,
+          "subclass_spells": {
+            "mode": "prepared",
+            "by_level": {
+              "1": [
+                {
+                  "name_en": "Charm Person"
+                },
+                {
+                  "name_en": "Find Familiar"
+                }
+              ],
+              "3": [
+                {
+                  "name_en": "Enthrall"
+                },
+                {
+                  "name_en": "Protection from Poison"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Conjure Animals"
+                },
+                {
+                  "name_en": "Hypnotic Pattern"
+                }
+              ],
+              "7": [
+                {
+                  "name_en": "Freedom of Movement"
+                },
+                {
+                  "name_en": "Polymorph"
+                }
+              ],
+              "9": [
+                {
+                  "name_en": "Dominate Person"
+                },
+                {
+                  "name_en": "Mislead"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Envenomed",
+            "level": 1,
+            "text_uk": "When you choose this domain at 1st level, you learn the *poison spray* cantrip. In addition, you gain proficiency in the Deception skill, with a poisoner's kit, and with martial weapons that have the Finesse property. You can apply poison to a melee weapon or three pieces of ammunition as a bonus action.",
+            "uses": null
+          },
+          {
+            "name": "Ophidian Tongue",
+            "level": 1,
+            "text_uk": "Also at 1st level, you can communicate telepathically with serpents, snakes, and reptiles within 100 feet of you. A creature's responses, if any, are limited by its intelligence and typically convey the creature's current or most recent state, such as “hungry” or “in danger.”",
+            "uses": null
+          },
+          {
+            "name": "Serpent Domain Spells",
+            "level": 1,
+            "text_uk": "Cleric Level | Spells                                              |\n|--------------|-----------------------------------------------------|\n| 1st          | *charm person*, *find familiar* (snakes only)       |\n| 3rd          | *enthrall*, *protection from poison*                |\n| 5th          | *conjure animals* (snakes only), *hypnotic pattern* |\n| 7th          | *freedom of movement*, *polymorph* (snakes only)    |\n| 9th          | *dominate person*, *mislead*                        |",
+            "uses": null
+          },
+          {
+            "name": "Channel Divinity: Serpent Stealth",
+            "level": 2,
+            "text_uk": "Beginning at 2nd level, you can use your Channel Divinity to help your allies move undetected. As an action, choose up to five creatures you can see within 30 feet of you. You and each target have advantage on Dexterity (Stealth) checks for 10 minutes.",
+            "uses": null
+          },
+          {
+            "name": "Serpent's Blood",
+            "level": 6,
+            "text_uk": "Starting at 6th level, you are immune to the poisoned condition and have resistance to poison damage.",
+            "uses": null
+          },
+          {
+            "name": "Divine Strike",
+            "level": 8,
+            "text_uk": "Beginning at 8th level, you can infuse your weapon strikes with venom. Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 poison damage. When you reach 14th level, the extra damage increases to 2d8.",
+            "uses": null
+          },
+          {
+            "name": "Transformative Molt",
+            "level": 17,
+            "text_uk": "Beginning at 17th level, as part of a short or long rest, you can assume a new form, your old skin crumbling to dust. You decide what your new form looks like, including height, weight, facial features, vocal tone, coloration, and distinguishing characteristics, if any. This feature works like the Change Appearance aspect of the *alter self* spell, except it lasts until you finish a short or long rest.\n  In addition, when you are reduced to less than half your hit point maximum, you can end this transformation as a reaction to regain hit points equal to 3 times your cleric level. Once you end the transformation in this way, you can't use this feature to change your appearance again until you finish a long rest.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_serpent-domain"
+      }
+    },
+    {
+      "source_key": "toh_shadow-domain",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Shadow Domain",
+        "name_en": "Shadow Domain",
+        "text_uk": "The shadow domain embraces the darkness that surrounds all things and manipulates the transitory gray that separates light from dark. Shadow domain clerics walk a subtle path, frequently changing allegiances and preferring to operate unseen.",
+        "data": {
+          "class": "cleric",
+          "level": 1,
+          "subclass_spells": {
+            "mode": "prepared",
+            "by_level": {
+              "1": [
+                {
+                  "name_en": "Bane"
+                },
+                {
+                  "name_en": "False Life"
+                }
+              ],
+              "3": [
+                {
+                  "name_en": "Blindness/Deafness"
+                },
+                {
+                  "name_en": "Darkness"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Blink"
+                },
+                {
+                  "name_en": "Fear"
+                }
+              ],
+              "7": [
+                {
+                  "name_en": "Evard’s Black Tentacles"
+                },
+                {
+                  "name_en": "Greater Invisibility"
+                }
+              ],
+              "9": [
+                {
+                  "name_en": "Cone of Cold"
+                },
+                {
+                  "name_en": "Dream"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Cover of Night",
+            "level": 1,
+            "text_uk": "When you choose this domain at 1st level, you gain proficiency in the Stealth skill and darkvision out to a range of 60 feet. If you already have darkvision, its range increases by 30 feet. In addition, when you are in dim light or darkness, you can use a bonus action to Hide.",
+            "uses": null
+          },
+          {
+            "name": "Lengthen Shadow",
+            "level": 1,
+            "text_uk": "Starting at 1st level, you can manipulate your own shadow to extend your reach. When you cast a cleric spell with a range of touch, your shadow can deliver the spell as if you had cast the spell. Your target must be within 15 feet of you, and you must be able to see the target. You can use this feature even if you are in an area where you cast no shadow.\n  When you reach 10th level in this class, your shadow can affect any target you can see within 30 feet of you.",
+            "uses": null
+          },
+          {
+            "name": "Shadow Domain Spells",
+            "level": 1,
+            "text_uk": "Cleric Level | Spells                                    |\n|--------------|-------------------------------------------|\n| 1st          | *bane*, *false life*                      |\n| 3rd          | *blindness/deafness*, *darkness*          |\n| 5th          | *blink*, *fear*                           |\n| 7th          | *black tentacles*, *greater invisibility* |\n| 9th          | *cone of cold*, *dream*                   |",
+            "uses": null
+          },
+          {
+            "name": "Channel Divinity: Shadow Grasp",
+            "level": 2,
+            "text_uk": "Starting at 2nd level, you can use your Channel Divinity to turn a creature's shadow against them. As an action, choose one creature that you can see within 30 feet of you. That creature must make a Strength saving throw. If the creature fails the saving throw, it is restrained by its shadow until the end of your next turn. If the creature succeeds, it is grappled by its shadow until the end of your next turn. You can use this feature even if the target is in an area where it casts no shadow.",
+            "uses": null
+          },
+          {
+            "name": "Fade to Black",
+            "level": 6,
+            "text_uk": "At 6th level, you can conceal yourself in shadow. As a bonus action when you are in dim light or darkness, you can magically become invisible for 1 minute. This effect ends early if you attack or cast a spell. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Potent Spellcasting",
+            "level": 8,
+            "text_uk": "Starting at 8th level, you add your Wisdom modifier to the damage you deal with any cleric cantrip.",
+            "uses": null
+          },
+          {
+            "name": "Army of Shadow",
+            "level": 17,
+            "text_uk": "At 17th level, you can manipulate multiple shadows simultaneously. When you use Shadow Grasp, you can affect a number of creatures equal to your proficiency bonus.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_shadow-domain"
+      }
+    },
+    {
+      "source_key": "toh_smuggler",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Smuggler",
+        "name_en": "Smuggler",
+        "text_uk": "The transport of goods, creatures, and even people can be a lucrative business, particularly if you know how to avoid expensive import and export taxes, bridge, highway, and port tolls, and other legal requirements. Exotic poisons from far-off locales, banned or cursed magic items, and illicit drugs or bootleg liquor all fetch a high price on the black market. Thieves-guilds, pirates, and criminal kingpins pay well to those who can avoid law enforcement when moving stolen goods, provide safe channels of communication, break associates free from jail cells or dungeons, or deliver supplies past guards. You've become adept at all of these things, perhaps even having developed a network of contacts as a criminal, noble, con artist, or sailor during an earlier part of your life.",
+        "data": {
+          "class": "rogue",
+          "level": 3
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Dab-handed Dealer",
+            "level": 3,
+            "text_uk": "When you choose this archetype at 3rd level, you gain proficiency with vehicles (land and water) and with your choice of either the disguise kit or navigator-s tools. Moreover, when determining your carrying capacity, you are considered one size category larger than your actual size.\n  Starting at this level, you also have advantage on Dexterity (Sleight of Hand) checks to hide objects on vehicles, and you can use the bonus action granted by your Cunning Action to make a check to control a vehicle, or to make a Dexterity (Sleight of Hand) check to conceal a light weapon on yourself, opposed by the Wisdom (Perception) checks of creatures within 5 feet of you; if you succeed on a check to conceal a weapon in this way, then you have advantage on your next attack against one of those creatures using that weapon, including on ranged attacks even if the target is within 5 feet of you.",
+            "uses": null
+          },
+          {
+            "name": "Smuggler-s Legerdemain",
+            "level": 3,
+            "text_uk": "Also at 3rd level, having made a careful study of laws and those who enforce them, you-ve become adept at avoiding both, even mastering a handful of arcane techniques that aid your smuggling activities. You learn two cantrips at this level and, when you reach 7th level in this class, one 1st-level spell of your choice. The cantrips and spell must be from among the illusion or transmutation spells on the wizard spell list, all of which are ideally suited for manipulating goods, duping guards, communicating with covert contacts, or escaping from a failed heist. Having learned these forms of magic through research and rote memorization, Intelligence is your spellcasting ability for these spells.\n  You can cast the cantrips at will and the spell once at its lowest level; you must finish a long rest before casting the spell again in this way. You can also cast the spell using any spell slots you have.\n  Whenever you gain a level in this class, you can replace the 1st-level spell with another 1st-level spell of your choice from among the illusion or transmutation spells on the wizard spell list.",
+            "uses": null
+          },
+          {
+            "name": "Hypervigilance",
+            "level": 9,
+            "text_uk": "Starting at 9th level, you have advantage on Wisdom (Perception) checks that rely on sight or hearing, and you can-t be surprised while you are conscious. In addition, you have developed an awareness for avoiding social or legal entrapment, and you have advantage on Intelligence (Investigation) checks to discern loopholes and traps in legal documents and on Wisdom (Insight) checks to discern when you are being manipulated into a bad social or legal situation.",
+            "uses": null
+          },
+          {
+            "name": "Improved Smuggler-s Legerdemain",
+            "level": 13,
+            "text_uk": "At 13th level, to further facilitate your extralegal activities, you learn a second illusion or transmutation spell, which must be one of the following: *arcanist-s magic aura*, *blur*, *darkvision*, *enlarge/reduce*, *invisibility*, *knock*, *levitate*, *magic mouth*, *mirror image*, *rope trick*, or *spider climb*. Intelligence is again your spellcasting ability for this spell. You can cast this spell once at its lowest level and must finish a long rest before you can cast it again in this way. You can also cast the spell using any spell slots you have of 2nd-level or higher. Whenever you gain a level in this class, you can replace a spell from this list with another from this list.\n  In addition, beginning at 13th level, whenever you cast one of your 1st-level Smuggler-s Legerdemain spells, you always cast it as if using a 2nd-level spell slot unless you choose to cast it using a spell slot you have of a different level.",
+            "uses": null
+          },
+          {
+            "name": "Slippery as an Eel",
+            "level": 17,
+            "text_uk": "Starting at 17th level, you have become especially adept at slipping away from the authorities and getting a jump on foes, even when encumbered by illicit goods. Your speed increases by 10 feet, you ignore difficult terrain, and you have advantage on initiative rolls.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_smuggler"
+      }
+    }
+  ]
+}

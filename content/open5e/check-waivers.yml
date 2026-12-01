@@ -10,4 +10,13 @@
 #
 # A waiver no batch needs any more fails the test too: remove it with the fix.
 
-waivers: []
+waivers:
+  - source_key: toh_cat-burglar
+    problem: "draft.features.4.text_uk: загублено число 118"
+    reason: Open5e's English text carries a stray page number («each of your turns 118 that»); the translation drops it.
+  - source_key: toh_familiar-master
+    problem: "draft.features.1.text_uk: зайва кістка d4"
+    reason: The English pluralises the die («Hit Dice (d4s)»), which the checker does not count as a die; the translation writes «(d4)».
+  - source_key: toh_wyrdweaver
+    problem: "draft.features.1.text_uk: зайва кістка d6"
+    reason: The English pluralises the die («a pool of d6s»), which the checker does not count as a die; the translation writes «кісток d6».

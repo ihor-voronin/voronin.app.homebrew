@@ -937,7 +937,7 @@ def test_source_names_the_commit_and_every_pinned_file():
         for path in TRANSLATION.rglob("*")
         if path.is_file() and path.parent != TRANSLATION / "licenses"
     )
-    ours = {"SOURCE", "avoid-homebrew.yml", "names-override.yml", "BRIEF.md", "terms-homebrew.yml"}
+    ours = {"SOURCE", "avoid-homebrew.yml", "names-override.yml", "BRIEF.md", "BRIEF-wave2.md", "terms-homebrew.yml"}
     assert sorted(files) == [path for path in pinned if path not in ours]
     assert {"translation-rules.md", "glossary.uk.yml", "names/spells.json"} <= set(files)
 

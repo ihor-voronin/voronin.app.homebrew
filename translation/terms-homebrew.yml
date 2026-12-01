@@ -570,7 +570,10 @@ terms:
   variants:
   - використання божественного каналу
   - Канал божества
-  note: dnd content/translations/classes/names.json
+  context: 'Назва вміння — з великої («Канал божественності», «Канал божественності: Кривава лялька» — назва варіанта
+    після двокрапки теж з великої); у тексті посеред речення — з малої, як у dnd («використати свій канал
+    божественності», «варіанти каналу божественності»).'
+  note: dnd content/translations/classes/names.json; регістр у тексті — dnd classes/texts-*.json (хвиля 2)
 - id: class_features.divine-smite
   group: class_features
   en: Divine Smite
@@ -759,6 +762,156 @@ terms:
   uk: Мультиатака
   variants: []
   note: dnd content/translations/subclasses/names.json
+- id: class_features.bonus-proficiencies
+  group: class_features
+  en: Bonus Proficiencies; Bonus Proficiency (subclass feature)
+  uk: Бонусні володіння; Бонусне володіння
+  variants:
+  - Додаткові володіння
+  - Додаткове володіння
+  - Додаткові майстерності
+  - Додаткова майстерність
+  context: Лише назва вміння підкласу. Proficiency у тексті — «володіння» («ви отримуєте володіння навичкою Релігія»,
+    «ви володієте кожним рятівним кидком, яким володієте ви»), не «майстерність» (майстерність — лише в «бонус
+    майстерності»).
+  note: dnd content/translations/subclasses/names.json (хвиля 2, 8 назв)
+- id: class_features.bonus-cantrip
+  group: class_features
+  en: Bonus Cantrip
+  uk: Бонусний заговір
+  variants:
+  - Додатковий заговір
+  note: dnd subclasses/names.json має «Бонусний заговор» (описка) — іменник за глосарієм (cantrip — заговір)
+- id: class_features.domain-spells
+  group: class_features
+  en: <Name> Domain Spells; Circle Spells; Oath Spells; Expanded Spell List
+  uk: Закляття домену <Назви>; Закляття кола; Закляття клятви; Розширений список заклять
+  variants:
+  - Закляття Вітру
+  context: Назва домену — у родовому відмінку, як назва підкласу («Закляття домену Змія», «Закляття домену Тіні»,
+    «Закляття домену Шкідників», «Закляття домену Вітру»), не в називному («домену Змій», «домену Тінь»). Підпис
+    таблиці — без «(таблиця)»/«(table)» з Open5e. У таблиці заклять підкласу назва закляття — точно як у dnd чи в
+    name_uk хвилі 1, з великої літери («*Крихітний намет Леомунда*», «*Сон*»); у тексті — з малої, у потрібному
+    відмінку.
+  note: dnd subclasses/names.json (Circle Spells, Oath Spells), dnd subclasses texts («Закляття домену сутінків»);
+    хвиля 2
+- id: class_features.divine-strike
+  group: class_features
+  en: Divine Strike; Potent Spellcasting
+  uk: Божественний удар; Потужне чарування
+  variants: []
+  note: dnd content/translations/subclasses/names.json
+- id: class_features.sacred-oath
+  group: class_features
+  en: Sacred Oath
+  uk: Священна клятва
+  variants: []
+  note: dnd scripts/classes_uk_names.py
+- id: class_features.roguish-archetype
+  group: class_features
+  en: Roguish Archetype
+  uk: Злодійський архетип
+  variants:
+  - плутівський архетип
+  context: Клас rogue — «плут» (translation/names/terms.json), але його архетип — «злодійський архетип», як у dnd.
+  note: dnd scripts/classes_uk_names.py (хвиля 2)
+- id: class_features.monk
+  group: class_features
+  en: monk (class)
+  uk: монах
+  variants:
+  - чернець
+  context: Клас — «монах» («монахи Шляху тихих вод»), як у translation/names/terms.json. Wizard — «маг» (не
+    «чарівник»), rogue — «плут», ranger — «слідопит».
+  note: translation/names/terms.json (хвиля 2 — 9 «ченці/ченців» → «монахи/монахів»)
+- id: class_features.martial-arts
+  group: class_features
+  en: Martial Arts; Martial Arts die
+  uk: Бойові мистецтва; кістка бойових мистецтв
+  variants: []
+  note: dnd scripts/classes_uk_names.py; хвиля 2
+- id: class_features.monk-ki-features
+  group: class_features
+  en: Patient Defense; Step of the Wind; Stunning Strike; Deflect Missiles; Ki-Empowered Strikes
+  uk: Терпляча оборона; Крок вітру; Приголомшливий удар; Відбивання снарядів; Удари, наділені кі
+  variants: []
+  note: dnd scripts/classes_uk_names.py; хвиля 2
+- id: class_features.bardic-inspiration-die
+  group: class_features
+  en: Bardic Inspiration die
+  uk: кість Бардівського натхнення
+  variants: []
+  note: dnd classes texts («кістку Бардівського натхнення — d6»)
+- id: class_features.cunning-action
+  group: class_features
+  en: Cunning Action
+  uk: Хитра дія
+  variants: []
+  note: dnd scripts/classes_uk_names.py
+- id: class_features.metamagic-options
+  group: class_features
+  en: Careful Spell; Distant Spell; Empowered Spell; Extended Spell; Heightened Spell; Quickened Spell; Subtle Spell;
+    Twinned Spell; Seeking Spell; Transmuted Spell
+  uk: Обережне закляття; Далеке закляття; Посилене закляття; Подовжене закляття; Піднесене закляття; Пришвидшене
+    закляття; Непомітне закляття; Подвоєне закляття; Самонавідне закляття; Перетворене закляття
+  variants:
+  - Віддалене закляття
+  - Здвоєне закляття
+  context: Варіанти Метамагії (Metamagic option — «варіант Метамагії»). Варіанти Deep Magic, яких dnd не має (хвиля 2) —
+    Hungry Spell — «Ненаситне закляття», Lingering Spell — «Затяжне закляття», Shared Hunger Spell — «Спільне
+    ненаситне закляття».
+  note: dnd content/translations/optional-features/names.json
+- id: class_features.pact-boons
+  group: class_features
+  en: Pact of the Blade; Pact of the Chain; Pact of the Tome; Pact of the Talisman; pact weapon
+  uk: Угода клинка; Угода ланцюга; Угода фоліанта; Угода талісмана; зброя угоди
+  variants: []
+  note: dnd optional-features/names.json; glossary warlock.pact_boon
+- id: class_features.eldritch-adj
+  group: class_features
+  en: eldritch (adj.)
+  uk: містичний
+  variants:
+  - чаклунський
+  context: «Eldritch power» — «містична сила», як Eldritch Blast — «Містичний розряд». «Чаклунський» — лише про
+    чаклуна (warlock).
+  note: glossary (Eldritch Blast, Eldritch Invocations); хвиля 2
+- id: class_features.patron
+  group: class_features
+  en: patron (warlock)
+  uk: покровитель
+  variants: []
+  context: Назва вміння dnd — «Потойбічний патрон» (Otherworldly Patron); у тексті dnd і хвилі 2 — «покровитель».
+  note: хвиля 2 (усі 5 підкласів чаклуна); dnd вживає обидва
+- id: class_features.familiar
+  group: class_features
+  en: familiar; spellbook
+  uk: фамільяр; книга заклять
+  variants: []
+  note: хвиля 2 (одностайно)
+- id: rules.stat-block
+  group: rules
+  en: stat block
+  uk: блок характеристик
+  variants: []
+  note: хвиля 1 і хвиля 2 (одностайно)
+- id: rules.breath-weapon
+  group: rules
+  en: breath weapon
+  uk: зброя подиху
+  variants:
+  - дихання дракона
+  - атака подихом
+  context: «дихання» лишається для breath/breathe («затримують дихання»).
+  note: dnd content/translations/species (драконороджений, «зброї подиху»)
+- id: rules.spell-slots-plural
+  group: rules
+  en: spell slots (gen. pl.)
+  uk: комірок заклять (мн. «комірки заклять»)
+  variants:
+  - закляттів
+  context: Род. мн. від «закляття» — «заклять» («комірки заклять», «чарування заклять»).
+  note: dnd classes/subclasses texts (69:8)
 - id: rules.spellcasting-focus
   group: rules
   en: spellcasting focus
@@ -1188,6 +1341,38 @@ terms:
   uk: дія Сховатися
   variants: []
   note: majority
+- id: rules.search-action
+  group: rules
+  en: Search action
+  uk: дія Пошук
+  variants: []
+  note: хвиля 2 (одностайно; «Атака, Ривок, Відхід, Допомога, Сховатися чи Пошук»)
+- id: rules.ready-action
+  group: rules
+  en: Ready action
+  uk: дія Підготовка
+  variants: []
+  note: хвиля 2
+- id: rules.use-an-object-action
+  group: rules
+  en: Use an Object action
+  uk: дія Використати предмет
+  variants:
+  - дія Використання предмета
+  note: dnd content/translations/classes («виконати дію «Використати предмет»»)
+- id: rules.attack-action
+  group: rules
+  en: Attack action
+  uk: дія Атака
+  variants: []
+  note: хвиля 2
+- id: rules.shove
+  group: rules
+  en: shove (a creature)
+  uk: штовхнути; поштовх
+  variants: []
+  context: «вас не можна відштовхнути» (can't be shoved), «реакцією штовхнути істоту».
+  note: хвиля 2
 - id: rules.opportunity-attack
   group: rules
   en: opportunity attack
@@ -2106,6 +2291,15 @@ terms:
   variants:
   - заводний
   note: dnd content/translations/subclasses (Clockwork Soul — «Механічна душа»); пакети 21:18
+- id: monsters.werewolf
+  group: monsters
+  en: werewolf; wererat; lycanthrope
+  uk: вовк-перевертень; щур-перевертень; перевертень
+  variants:
+  - вовкулака
+  context: Лікантроп загалом — «перевертень» (як shapechanger і хвиля 1), окремі види — «вовк-перевертень» («особливість
+    «Перевертень» вовка-перевертня»), «щур-перевертень».
+  note: dnd «перевертень» (species, items «Кров перевертня»); хвиля 2
 spells:
 - en: Abhorrent Apparition
   uk: Огидне видіння
