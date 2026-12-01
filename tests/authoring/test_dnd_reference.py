@@ -1,3 +1,5 @@
+import pytest
+
 from homebrew.authoring.domain.dnd_reference import (
     dnd_class,
     dnd_shown_names,
@@ -25,25 +27,21 @@ def test_normalise_name():
 def test_spells_and_classes():
     assert dnd_spell("Bless")
     assert not dnd_spell("Not A Spell")
-    assert ("Bless" in {en for _, en in dnd_spells()})
+    assert "Bless" in {en for _, en in dnd_spells()}
     assert dnd_class("cleric")
     assert not dnd_class("marshal")
 
 
 def test_shown_names():
     species = dnd_shown_names("species")
-    assert normalise_name("Halfling") in species or normalise_name("Напіврослик") in species
+    assert normalise_name("Напіврослик") in species  # shown in Ukrainian, not as "Halfling"
+    assert normalise_name("Halfling") not in species
     assert dnd_shown_names("subclass")
-    try:
+    with pytest.raises(ValueError):
         dnd_shown_names("feat")
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("expected ValueError")
 
 
 def test_ukrainian_names_come_from_translations():
     assert normalise_name("Мінотавр") in dnd_shown_names("species")
     assert ("Благословення", "Bless") in dnd_spells()
-    assert normalise_name('Аберантний розум') in dnd_shown_names("subclass")
-
+    assert normalise_name("Аберантний розум") in dnd_shown_names("subclass")

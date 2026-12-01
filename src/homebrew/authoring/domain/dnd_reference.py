@@ -32,7 +32,7 @@ def dnd_shown_names(category: str) -> frozenset[str]:
 
 
 def dnd_spell(name_en: str) -> bool:
-    return any(en == name_en for _, en in _reference()["spells"])
+    return name_en in _spell_names()
 
 
 def dnd_spells() -> list[tuple[str | None, str]]:
@@ -47,3 +47,8 @@ def dnd_class(key: str) -> bool:
 def _reference() -> dict:
     text = resources.files(__package__).joinpath("dnd_reference.json").read_text(encoding="utf-8")
     return json.loads(text)
+
+
+@functools.cache
+def _spell_names() -> frozenset[str]:
+    return frozenset(en for _, en in _reference()["spells"])
