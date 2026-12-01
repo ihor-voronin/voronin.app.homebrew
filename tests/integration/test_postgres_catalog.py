@@ -804,9 +804,10 @@ def test_effect_facets_are_written_on_refresh_and_kept_by_a_batch_of_the_same_ve
     store.upsert(replace(cloak, facets=cloak.facets | WAND_FACETS, text_uk="Опис."))  # read whole
     assert names(store, effect="spell") == ["Плащ тіней"]
 
-    store.upsert(replace(cloak, facets={"rarity": "very rare", "type": "wondrous"}))  # a batch, the same version
+    batch = {"rarity": "very rare", "type": "wondrous", "base": "weapon"}  # `base` overlaps a read key
+    store.upsert(replace(cloak, facets=batch))  # a batch, the same version
     [kept] = store.search(CatalogQuery(effect="spell"), PAGE_SIZE).items
-    assert kept.facets == {"rarity": "very rare", "type": "wondrous"} | WAND_FACETS  # the batch's own keys win
+    assert kept.facets == WAND_FACETS | batch  # the batch's own keys win
     assert store.unread() == {SPARK, PRISONER}  # upserted by the fixture without a text
 
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:

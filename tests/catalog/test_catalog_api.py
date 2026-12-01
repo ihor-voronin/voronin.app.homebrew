@@ -602,3 +602,26 @@ def test_an_unknown_effect_filter_or_one_the_kind_does_not_take_is_422(params: d
 def test_the_facets_index_is_in_migration_0008() -> None:
     migration = (migrations_directory() / "0008_catalog_effect_facets.sql").read_text(encoding="utf-8")
     assert "USING gin (facets jsonb_path_ops)" in migration
+
+
+@pytest.mark.parametrize(
+    ("charges", "expected"),
+    [
+        ({"max": "seven", "on": "dawn"}, {"max": None, "on": "dawn"}),
+        ({"max": 3, "on": 5}, {"max": 3, "on": None}),
+        ({"max": True, "on": None}, None),
+        ("7", None),
+        ([7], None),
+    ],
+)
+def test_bad_stored_charges_are_left_out_never_a_500(charges: object, expected: object) -> None:
+    site = Site(count=0)
+    bad = WAND | {"gives": WAND["gives"] | {"charges": charges, "more": "1"}, "magic_bonus": "1", "base_key": 3}
+    site.store.upsert(entry(1, category="item", name_uk="Жезл", facets=bad))
+
+    response = site.get()
+
+    assert response.status_code == 200
+    [item] = response.json()["items"]
+    assert item["gives"]["charges"] == expected
+    assert (item["gives"]["more"], item["gives"]["magic_bonus"], item["gives"]["base_key"]) == (0, None, None)

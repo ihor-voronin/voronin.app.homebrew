@@ -354,9 +354,9 @@ def test_the_bulk_list_keeps_the_effect_facets_of_the_same_version_only(world: W
     world.source.public[item.entry_id] = replace(item, facets=item.facets | EFFECTS, text_uk="Окуляри.")
     world.service.refresh(item.entry_id)
 
-    world.store.upsert(replace(item, facets={"rarity": "uncommon"}))  # the same version, from a batch
+    world.store.upsert(replace(item, facets={"rarity": "uncommon", "tags": ["batch"]}))  # the same version, a batch
     [kept] = world.service.search(CatalogQuery(kind="item", effect="sense"), signed_in=False).items
-    assert kept.facets == {"rarity": "uncommon"} | EFFECTS  # the batch's own keys win
+    assert kept.facets == EFFECTS | {"rarity": "uncommon", "tags": ["batch"]}  # the batch's own keys win
 
     world.store.upsert(replace(item, latest_version=2))  # a newer version, from a batch
     assert world.service.search(CatalogQuery(effect="sense"), signed_in=False).items == []

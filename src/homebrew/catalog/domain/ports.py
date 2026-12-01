@@ -15,7 +15,8 @@ class CatalogStore(Protocol):
         nor rolls a row back to an older version.
         An entry read whole (`text_uk` not `None`) writes its description and `facets` as they are, and the row is
         read at `READ_REVISION`. Without (`None`, a reconcile batch) the row keeps, for this same version, the
-        description, the read revision and the facets it has beyond the entry's (the effect facets); for another
+        description, the read revision and its effect facets (`READ_KEYS`; a key the entry has too takes the
+        entry's value); for another
         version it has none of them until `unread` hands it to a refresh. The row's `library_count` is counted from
         the library, never taken from `entry`."""
         ...

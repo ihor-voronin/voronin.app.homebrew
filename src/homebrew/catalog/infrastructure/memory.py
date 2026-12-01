@@ -61,7 +61,7 @@ class InMemoryCatalogStore:
             same = current is not None and current.latest_version == entry.latest_version
             text = current.text_uk if same else None
             kept = {key: value for key, value in current.facets.items() if key in READ_KEYS} if same else {}
-            facets = entry.facets | kept
+            facets = kept | entry.facets  # the batch's own keys win
             read = self._read.get(entry.entry_id) if same else None
         self._read[entry.entry_id] = read
         self._rows[entry.entry_id] = replace(entry, text_uk=text, facets=facets, library_count=self._count(entry))

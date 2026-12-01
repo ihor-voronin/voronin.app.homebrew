@@ -86,7 +86,8 @@ DELETE FROM catalog_entries c WHERE c.entry_id = %s AND NOT EXISTS (
 )
 """
 #: What a full read makes (the description's lemmas, the effect facets, `read_rev`): written when the caller read the
-#: version whole (`has_text`); else kept while the version stays (of the facets: the row's `READ_KEYS`),
+#: version whole (`has_text`); else kept while the version stays (of the facets: the row's `READ_KEYS`, under the
+#: caller's own keys, which win),
 #: and none for another version (NULL lemmas and revision: not searchable, no effect facets until a refresh, see
 #: `unread`). The library count is the library's now, whatever the caller passed.
 UPSERT = f"""
@@ -113,10 +114,10 @@ ON CONFLICT (entry_id) DO UPDATE SET
     category = EXCLUDED.category, name_uk = EXCLUDED.name_uk, name_en = EXCLUDED.name_en,
     facets = CASE
         WHEN NOT %(has_text)s AND catalog_entries.latest_version = EXCLUDED.latest_version
-        THEN EXCLUDED.facets || (
+        THEN (
             SELECT coalesce(jsonb_object_agg(f.key, f.value), '{{}}') FROM jsonb_each(catalog_entries.facets) AS f
             WHERE f.key = ANY(%(read_keys)s)
-        )
+        ) || EXCLUDED.facets
         ELSE EXCLUDED.facets
     END,
     author_sub = EXCLUDED.author_sub, show_author = EXCLUDED.show_author, latest_version = EXCLUDED.latest_version,

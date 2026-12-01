@@ -1,13 +1,14 @@
 """The effect facets of a catalog row (`effect_facets`): from dnd's effects fixture through authoring's
 `record_effects`, as the catalog's source makes them."""
 
+import hashlib
 import json
 
 import pytest
 
 from homebrew.authoring.domain.effects import effects_slice, record_effects
 from homebrew.authoring.infrastructure.json_contract import repo_contract_dir
-from homebrew.catalog.domain.catalog import CatalogQuery
+from homebrew.catalog.domain.catalog import READ_REVISION, CatalogQuery
 from homebrew.catalog.domain.effect_facets import (
     CHIP_KEYS,
     COMMON_FILTERS,
@@ -196,3 +197,45 @@ def test_query_facets_are_contained_like_jsonb() -> None:
         "magic_bonus": 1,
         "base": "armor",
     }
+
+
+#: `READ_REVISION` → the hash of `effect_facets` over `PINNED`. Rows keep their facets until a reconcile reads them
+#: again, and it reads them again only when the revision changes: a change of the output without a new revision would
+#: leave every stored row with the old facets.
+PINNED_FACETS = {1: "5fb7a20bd4e8ceee5337a0edc9a9d48b48da379be65b1b2d8811d82cadb27dd6"}
+
+
+def pinned_records() -> list[dict]:
+    """dnd's effects fixture and records that reach every tag, a base alone, text only and a spell."""
+    return [
+        *records().values(),
+        {"category": "item", "data": {"item_type": "potion"}},
+        {"category": "item", "data": {"item_base": {"kind": "weapon", "key": "longsword"}, "magic_bonus": 2}},
+        {"category": "feat", "data": {"prerequisite": "Сила 13"}},
+        {"category": "spell", "data": {"level": 1}},
+        {
+            "category": "item",
+            "data": {
+                "attunement": True,
+                "effects": block(
+                    grant(1, "speed", movement="fly", mode="equal_walk"),
+                    grant(2, "armor_class", mode="bonus", value=1),
+                    grant(3, "spell_list", **{"class": "wizard", "by_level": {"1": [{"homebrew": "hb-aaaaaaaaaa"}]}}),
+                    grant(4, "note", place="speed", text="т"),
+                    grant(5, "spell", choose={"count": 1, "from": [{"name_en": "Shield"}]}),
+                    charges={"max": 3, "recharge": {"on": "never"}},
+                ),
+            },
+        },
+    ]
+
+
+def test_a_change_of_the_facets_needs_a_new_read_revision() -> None:
+    found = [facets_of(record) for record in pinned_records()]
+    digest = hashlib.sha256(json.dumps(found, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+    assert digest == PINNED_FACETS.get(READ_REVISION), (
+        "effect_facets gives other facets than READ_REVISION was pinned with: bump READ_REVISION in "
+        "catalog/domain/catalog.py (the next start reads every row again) and pin the new hash here "
+        f"({digest}). A re-pinned dnd fixture alone changes it too: then pin the hash without a bump."
+    )

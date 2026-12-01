@@ -61,13 +61,30 @@ def gives_of(facets: dict[str, Any]) -> CatalogGives | None:
     coverage = facets.get("coverage")
     if not isinstance(gives, dict) or coverage not in {"full", "partial"}:
         return None
-    charges = gives.get("charges")
+    grants = gives.get("grants")
     return CatalogGives(
         coverage=coverage,
-        grants=[grant for grant in gives.get("grants", []) if isinstance(grant, dict)],
-        more=gives.get("more") if isinstance(gives.get("more"), int) else 0,
-        charges=CatalogCharges(**charges) if isinstance(charges, dict) else None,
-        base=facets.get("base"),
-        base_key=facets.get("base_key"),
-        magic_bonus=facets.get("magic_bonus"),
+        grants=[grant for grant in grants if isinstance(grant, dict)] if isinstance(grants, list) else [],
+        more=_int(gives.get("more")) or 0,
+        charges=_charges(gives.get("charges")),
+        base=_str(facets.get("base")),
+        base_key=_str(facets.get("base_key")),
+        magic_bonus=_int(facets.get("magic_bonus")),
     )
+
+
+def _charges(found: Any) -> CatalogCharges | None:
+    """Stored charges as the API sends them: a value of the wrong type is left out (a row is never a 500), and
+    charges with nothing usable are none."""
+    if not isinstance(found, dict):
+        return None
+    max_, on = _int(found.get("max")), _str(found.get("on"))
+    return CatalogCharges(max=max_, on=on) if max_ is not None or on is not None else None
+
+
+def _int(value: Any) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def _str(value: Any) -> str | None:
+    return value if isinstance(value, str) else None
