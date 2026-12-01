@@ -17,7 +17,7 @@ from starlette.concurrency import run_in_threadpool
 
 from homebrew.authoring.domain.entry import source_json
 from homebrew.publishing.application.service import CatalogItem, DndEntry, PublishingService
-from homebrew.publishing.domain.errors import InvalidDndToken
+from homebrew.publishing.domain.errors import InvalidDndQuery, InvalidDndToken
 from homebrew.web.errors import report_unhandled
 
 router = APIRouter(prefix="/api/v1", tags=["dnd-sheet"])
@@ -26,8 +26,9 @@ logger = logging.getLogger("homebrew.publishing")
 #: The library may be cached by dnd-sheet, but revalidated every time (ETag).
 LIBRARY_CACHE = "private, no-cache"
 NO_STORE = "no-store"
-#: A published version never changes, and only public entries are served: anyone may keep it for good.
-IMMUTABLE = "public, max-age=31536000, immutable"
+#: A version's records never change: dnd may keep them for good. `private`: an answer to a bearer request never sits
+#: in a shared cache (Cloudflare fronts the site).
+IMMUTABLE = "private, max-age=31536000, immutable"
 
 
 def _service(request: Request) -> PublishingService:
@@ -147,11 +148,15 @@ def _catalog_item(item: CatalogItem) -> dict:
 def dnd_entry(
     request: Request,
     entry_id: str,
-    version: Annotated[int, Query(ge=1)],
+    version: str = "",
     sub: str = Depends(dnd_reader),
 ) -> Response:
-    """Version `version` of a public entry (any category), as a library item; 404 when it is not served."""
-    entry = _service(request).entry(sub, entry_id, version)
+    """Version `version` (an integer >= 1) of a public entry (any category), as a library item; 404 when it is not
+    served. `version` is read here rather than by FastAPI so that its 422 is ours (`no-store`, with `problems`)."""
+    n = int(version) if version.isascii() and version.isdigit() else 0
+    if n < 1:
+        raise InvalidDndQuery("version", "version має бути цілим числом від 1")
+    entry = _service(request).entry(sub, entry_id, n)
     return JSONResponse(_entry_item(entry), headers={"Cache-Control": IMMUTABLE})
 
 

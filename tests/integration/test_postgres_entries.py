@@ -23,11 +23,12 @@ from homebrew.authoring.domain.entry import (
     Visibility,
     source_entry_id,
 )
-from homebrew.authoring.domain.errors import NameTaken, NotFound, StaleDraft, VersionConflict
+from homebrew.authoring.domain.errors import NameTaken, StaleDraft, VersionConflict
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.authoring.infrastructure.postgres_entries import NAME_LOCK, PostgresEntryStore
 from homebrew.db import migrate as migrations
 from homebrew.publishing.application.service import PublishingService
+from homebrew.publishing.domain.errors import NotServed
 from homebrew.shared.clock import SystemClock
 from homebrew.shared.events import EventBus
 from homebrew.shared.system_authors import OPEN_MATERIALS_SUB
@@ -257,7 +258,7 @@ def test_dnd_catalog_and_record_on_postgres(store: PostgresEntryStore) -> None:
     assert record.compendium["data"]["homebrew"]["format"] == 2
     authoring.set_sharing(ALICE, parent.id, Visibility.LINK, True)
     assert [item.id for item in publishing.catalog("species", None).items] == []
-    with pytest.raises(NotFound):
+    with pytest.raises(NotServed):
         publishing.entry("dnd-catalog", parent.id, 1)
 
 

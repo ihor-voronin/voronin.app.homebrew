@@ -60,12 +60,12 @@
         },
         "class": {
           "type": "string",
-          "description": "Subclass only: the class asked for, dnd's class key or homebrew/class/hb-….",
+          "description": "Subclass only: the class asked for, dnd's class key or homebrew/class/hb-… of a homebrew class that is public, published and not archived when the item is listed, readable with the record endpoint (never in the list).",
           "pattern": "^([a-z][a-z0-9_-]{0,63}|homebrew/class/hb-[a-z2-7]{10})$"
         },
         "subrace_of": {
           "type": "string",
-          "description": "Subspecies only (absent for a base species): dnd's species key, or homebrew/species/hb-… of a public homebrew species (itself listed in the same answer).",
+          "description": "Subspecies only (absent for a base species): dnd's species key, or homebrew/species/hb-… of a homebrew species that is public, published and not archived when the item is listed, readable with the record endpoint (not necessarily in the same list answer).",
           "minLength": 1
         },
         "game_system": {
@@ -73,7 +73,7 @@
             "string",
             "null"
           ],
-          "description": "Open5e's game system of an open material (5e-2014, a5e, 5e-2024, …); null for a user's entry (read as 5e-2014)."
+          "description": "Open5e's game system of an open material (5e-2014, a5e, 5e-2024, …). null for a user's entry: read based_on.game_system when based_on is present (a fork of an open material), else 5e-2014."
         },
         "source": {
           "$ref": "#/$defs/credit",

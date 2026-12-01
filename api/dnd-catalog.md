@@ -45,13 +45,21 @@ An item has names and the parent only. There is no text and no mechanics; fetch 
 {"id": "hb-…", "category": "species|subclass", "version": 3, "name_uk": "…", "name_en": "…",
  "class": "fighter",                              // subclass only
  "subrace_of": "halfling | homebrew/species/hb-…", // subspecies only (absent for a base species)
- "game_system": "5e-2014 | a5e | … | null",       // null: a user's entry (read as 5e-2014)
+ "game_system": "5e-2014 | a5e | … | null",       // null: a user's entry, see below
  "source": {credit}, "based_on": {credit}}        // only where there is one
 ```
 
 `source` appears on an open material, and `based_on` on a user's fork of one. A credit is `{document_key,
 document_title, publisher, authors, game_system, license, url}`, all strings (`authors` is one string, not a
 list); `document_key` anchors `https://homebrew.voronin.app/licenses`.
+
+A homebrew parent (`subrace_of: "homebrew/species/hb-…"`, `class: "homebrew/class/hb-…"`) is public, published
+and not archived when the item is listed, so its records can be read with the record endpoint. It is not
+necessarily in the same list answer: a `class` parent never is, and a species parent built in an older format is
+not.
+
+`game_system` is set on an open material only. `null` means a user's entry. For a fork of an open material
+(`based_on` present), read `based_on.game_system`; otherwise read it as `5e-2014`.
 
 Caching: `ETag` and `Cache-Control: private, no-cache`. Send `If-None-Match` to get `304` with no body while the
 list is unchanged. The tag is the SHA-256 of the sorted `<id>@<version>` list plus credit marks, like the
@@ -81,14 +89,21 @@ A well-formed `class` nobody uses is an empty list, not an error.
   (`data.subclass_spells…{"homebrew": "hb-…"}`).
 - **Every** published version is served, not only the latest, while the entry is public. So a pinned pick and a
   subspecies' `data.homebrew.parent_version` stay readable after the author publishes again.
-- `Cache-Control: public, max-age=31536000, immutable`. A version never changes.
+- `Cache-Control: private, max-age=31536000, immutable`. `compendium` and `mechanics` never change for a version.
+  The answer is `private` because it answers a bearer request: no shared cache (Cloudflare fronts the site) may
+  keep it.
+- The credit (`source`/`based_on`) can be corrected without a new version, for example a fixed publisher or URL.
+  dnd keeps the credit it validated when the player picked the version. Current credits come from the list or
+  from `GET /api/v1/library`; both are ETagged, so a corrected credit changes their tag.
 
 Errors:
 
 - `404` (`code: not_found`): the entry is unknown, not public now (private, link-only), archived (withdrawn), or
   has no such version. dnd asks the player to pick again. A version that was readable can turn 404 later, when the
-  entry stops being public. Only a 200 is immutable.
-- `422` (`code: invalid`): `version` is missing, not an integer, or < 1.
+  entry stops being public. Only a 200 is cacheable.
+- `422` (`code: invalid`, `problems: [{"path": "version", "message": "…"}]`): `version` is missing, not a
+  whole number, or < 1.
+- Every error answer (401, 404, 422, 503) is `Cache-Control: no-store`, on the list too.
 
 ## Problem codes elsewhere that dnd may meet
 

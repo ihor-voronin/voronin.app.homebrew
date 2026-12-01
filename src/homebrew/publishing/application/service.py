@@ -14,9 +14,8 @@ from dataclasses import dataclass, field
 from homebrew.authoring.application.service import PARENT_FIELDS, AuthoringService, Credit
 from homebrew.authoring.domain.build import ENTRY_ID_PATTERN, FORMAT
 from homebrew.authoring.domain.entry import EntrySource, PublicEntry, Visibility, source_json
-from homebrew.authoring.domain.errors import NotFound
 from homebrew.library.application.service import LibraryItem, LibraryService
-from homebrew.publishing.domain.errors import DndKeysUnavailable, InvalidDndQuery, TooManyIds
+from homebrew.publishing.domain.errors import DndKeysUnavailable, InvalidDndQuery, NotServed, TooManyIds
 from homebrew.publishing.domain.ports import DndTokenVerifier
 
 #: Ids one `latest_versions` call may ask about.
@@ -27,6 +26,8 @@ CATALOG_KINDS = {"species": ("species",), "subclass": ("subclass", "class")}
 #: homebrew class's compendium id.
 DND_CLASS_KEY = re.compile(r"[a-z][a-z0-9_-]{0,63}")
 HOMEBREW_CLASS = re.compile(rf"homebrew/class/{ENTRY_ID_PATTERN}")
+#: The largest version number the database can hold (PostgreSQL `integer`): a larger one is no version.
+MAX_VERSION = 2**31 - 1
 
 
 @dataclass(frozen=True)
@@ -169,21 +170,14 @@ class PublishingService:
     def entry(self, sub: str, entry_id: str, n: int) -> DndEntry:
         """Version `n` of an entry that is public now and not archived, whatever its category (dnd reads subspecies'
         parents, picked species and subclasses, and the homebrew spells subclasses name). Every published version is
-        served, not only the latest, so a pinned pick stays readable; `NotFound` when the entry is unknown, not
+        served, not only the latest, so a pinned pick stays readable; `NotServed` when the entry is unknown, not
         public, archived, or has no version `n`. `sub` (a player or dnd's catalog subject) reads public entries
-        only, the same for everyone."""
-        summary = next(iter(self._authoring.summaries([entry_id])), None)
-        if (
-            summary is None
-            or summary.visibility is not Visibility.PUBLIC
-            or summary.archived_at is not None
-            or not 1 <= n <= summary.latest_version
-        ):
-            raise NotFound(f"{entry_id}@{n}")
-        found = next(self._authoring.published_versions(sub, [(entry_id, n)]), None)
-        if found is None:
-            raise NotFound(f"{entry_id}@{n}")
-        _, version = found
+        only, the same for everyone. One summary read and one version read (`published_versions`), then the
+        credit."""
+        found = next(self._authoring.published_versions(sub, [(entry_id, n)]), None) if 1 <= n <= MAX_VERSION else None
+        summary, version = found if found is not None else (None, None)
+        if summary is None or summary.visibility is not Visibility.PUBLIC or summary.archived_at is not None:
+            raise NotServed(entry_id, n)
         credit = self._authoring.credits([entry_id]).get(entry_id)
         return DndEntry(
             summary.id, summary.category, version.n, version.compendium, version.mechanics, *_credit(credit)

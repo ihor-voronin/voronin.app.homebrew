@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://homebrew.voronin.app/api/entry.schema.json",
   "title": "dnd entry record",
-  "description": "GET /api/v1/dnd/entries/{id}?version=n: one published version of a public entry, any category; exactly an item of GET /api/v1/library. The records themselves follow dnd's contract (compendium-entry and mechanics formats, pinned in this repo's contract/).",
+  "description": "GET /api/v1/dnd/entries/{id}?version=n: one published version of a public entry, any category; exactly an item of GET /api/v1/library. The records themselves follow dnd's contract (compendium-entry and mechanics formats, pinned in this repo's contract/). compendium and mechanics never change for a version (Cache-Control: private, max-age=31536000, immutable); source/based_on can be corrected without a new version: keep the credit validated at pick time, take current credits from the list or /library.",
   "type": "object",
   "required": [
     "id",

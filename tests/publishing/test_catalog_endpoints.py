@@ -29,7 +29,7 @@ FIXTURES = REPO / "tests" / "authoring" / "fixtures"
 KEY = DndKey("k1")
 NOW = at(2026, 12, 1, 12, 0)
 CATALOG = "dnd-catalog"
-IMMUTABLE = "public, max-age=31536000, immutable"
+IMMUTABLE = "private, max-age=31536000, immutable"
 #: Tome of Heroes' Alseid as the import would store it (an open material: public, credited).
 ALSEID_SOURCE = EntrySource(
     source_key="species/toh/alseid",
@@ -334,7 +334,10 @@ def test_an_open_material_carries_its_credit() -> None:
     jsonschema.validate(body, schema("entry.schema.json"))
 
 
-@pytest.mark.parametrize(("query", "status"), [("version=0", 422), ("version=x", 422), ("", 422), ("version=2", 404)])
+@pytest.mark.parametrize(
+    ("query", "status"),
+    [("version=0", 422), ("version=x", 422), ("version=-1", 422), ("version=1.0", 422), ("", 422), ("version=2", 404)],
+)
 def test_a_version_out_of_range_is_refused(query: str, status: int) -> None:
     w = World()
     entry_id = w.entry("species", species("Інеєрод", "Frostborn"))
@@ -342,15 +345,21 @@ def test_a_version_out_of_range_is_refused(query: str, status: int) -> None:
     response = w.record(entry_id, query)
 
     assert response.status_code == status
+    assert response.headers["content-type"].startswith(PROBLEM)
     assert response.json()["code"] == ("invalid" if status == 422 else "not_found")
-    assert response.headers.get("cache-control") != IMMUTABLE
+    assert response.headers["cache-control"] == "no-store"
+    if status == 422:
+        assert [problem["path"] for problem in response.json()["problems"]] == ["version"]
 
 
 def test_a_huge_version_is_404_not_500() -> None:
     w = World()
     entry_id = w.entry("species", species("Інеєрод", "Frostborn"))
 
-    assert w.record(entry_id, f"version={10**30}").status_code == 404
+    response = w.record(entry_id, f"version={10**30}")
+
+    assert response.status_code == 404
+    assert response.headers["cache-control"] == "no-store"
 
 
 @pytest.mark.parametrize("hidden_as", ["private", "link", "archived"])
@@ -368,11 +377,26 @@ def test_an_entry_no_longer_public_is_404_for_every_version(hidden_as: str) -> N
         response = w.record(entry_id, "version=1", sub=sub)
         assert response.status_code == 404
         assert response.json()["code"] == "not_found"
+        assert response.headers["cache-control"] == "no-store"
 
 
 @pytest.mark.parametrize("entry_id", ["hb-zzzzzzzzzz", "nope", "HB-AAAAAAAAAA"])
 def test_an_unknown_entry_is_404(entry_id: str) -> None:
-    assert World().record(entry_id, "version=1").status_code == 404
+    response = World().record(entry_id, "version=1")
+
+    assert response.status_code == 404
+    assert response.headers["cache-control"] == "no-store"
+
+
+def test_a_record_reads_one_summary_and_one_version() -> None:
+    w = World()
+    entry_id = w.entry("species", species("Інеєрод", "Frostborn"))
+    counting = Counting(w.deps.entries)
+    w.app.state.authoring._store = counting
+
+    assert w.record(entry_id, "version=1").status_code == 200
+
+    assert dict(counting.calls) == {"summaries": 1, "versions_of": 1, "credits": 1}
 
 
 # --- what dnd pins (api/) ----------------------------------------------------------------
