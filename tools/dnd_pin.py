@@ -2,7 +2,7 @@
 
 Reads a dnd-sheet checkout (read-only) and writes `src/homebrew/authoring/domain/dnd_reference.json`: the species of
 `content/index/origin-mechanics.json`, the class keys of `class-mechanics.json`, and the distinct
-`[name_uk | null, name_en]` of species, subclasses and spells across `content/compendium/*/`, with the dnd-sheet
+`[name_uk | null, name_en]` (name_uk from `content/translations/`) of species, subclasses and spells across `content/compendium/*/`, with the dnd-sheet
 commit. Sorted throughout, so the same commit gives the same file. A checkout with uncommitted `content/` changes is
 refused (the commit would not say what the data is).
 """
@@ -22,17 +22,37 @@ OUTPUT = REPO / "src" / "homebrew" / "authoring" / "domain" / "dnd_reference.jso
 CONTENT = Path("content")
 
 
-def compendium_names(compendium: Path, category: str) -> list[list[str | None]]:
-    """The distinct `[name_uk | None, name_en]` of the category across every book, sorted (uk-less first)."""
+def translations(path: Path, *, key_of_en=lambda en: en) -> dict[str, str]:
+    """`{key: name_uk}` of a translation file (a list of `{id, en, name_uk}`); empty translations are left out."""
+    found: dict[str, str] = {}
+    for item in json.loads(path.read_text(encoding="utf-8")):
+        uk = item.get("name_uk")
+        if isinstance(uk, str) and uk.strip() and isinstance(item.get("en"), str):
+            found[key_of_en(item["en"])] = uk.strip()
+    return found
+
+
+def term_key(en: str) -> str:
+    """A terms key: the last line of `en` (a leading `// comment` block is dropped), stripped."""
+    return en.strip().splitlines()[-1].strip()
+
+
+def compendium_names(
+    compendium: Path, category: str, uk_names: dict[str, str], key_of
+) -> list[list[str | None]]:
+    """The distinct `[name_uk | None, name_en]` of the category across every book, sorted (uk-less first).
+
+    `name_uk` comes from dnd's translation files (the compendium's own `name_uk` is null), looked up by
+    `key_of(record)`; None where there is no translation."""
     found: set[tuple[str | None, str]] = set()
     for path in sorted(compendium.glob(f"*/{category}.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             record = json.loads(line)
-            en, uk = record.get("name_en"), record.get("name_uk")
+            en = record.get("name_en")
             if isinstance(en, str) and en.strip():
-                found.add((uk.strip() if isinstance(uk, str) and uk.strip() else None, en.strip()))
+                found.add((uk_names.get(key_of(record)), en.strip()))
     return [[uk, en] for uk, en in sorted(found, key=lambda pair: (pair[0] or "", pair[1]))]
 
 
@@ -44,14 +64,18 @@ def build(dnd_sheet: Path, commit: str) -> dict:
     index = dnd_sheet / CONTENT / "index"
     compendium = dnd_sheet / CONTENT / "compendium"
     species = read_index(index / "origin-mechanics.json")["species"]
+    terms = translations(dnd_sheet / CONTENT / "translations" / "terms" / "names.json", key_of_en=term_key)
+    spell_names = translations(dnd_sheet / CONTENT / "translations" / "spells" / "names.json")
+    by_name = lambda record: str(record.get("name_en", "")).strip().lower()  # noqa: E731
+    by_slug = lambda record: str(record.get("id", "")).rsplit("/", 1)[-1]  # noqa: E731
     return {
         "dnd_sheet_commit": commit,
         "species": {key: species[key] for key in sorted(species)},
         "names": {
-            "species": compendium_names(compendium, "species"),
-            "subclass": compendium_names(compendium, "subclass"),
+            "species": compendium_names(compendium, "species", terms, by_name),
+            "subclass": compendium_names(compendium, "subclass", terms, by_slug),
         },
-        "spells": compendium_names(compendium, "spell"),
+        "spells": compendium_names(compendium, "spell", spell_names, lambda record: str(record.get("name_en", "")).strip()),
         "classes": sorted(key.lower() for key in read_index(index / "class-mechanics.json")["classes"]),
     }
 

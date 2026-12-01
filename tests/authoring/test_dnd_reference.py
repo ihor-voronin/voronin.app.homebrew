@@ -40,3 +40,10 @@ def test_shown_names():
         pass
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_ukrainian_names_come_from_translations():
+    assert normalise_name("Мінотавр") in dnd_shown_names("species")
+    assert ("Благословення", "Bless") in dnd_spells()
+    assert normalise_name('Аберантний розум') in dnd_shown_names("subclass")
+
