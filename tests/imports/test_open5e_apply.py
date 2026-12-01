@@ -695,3 +695,282 @@ def test_a_run_with_duplicates_and_rejections_reports_no_record_not_reached(w: W
     assert f"{spells}: created 1, updated 0, unchanged 0, rejected 2\n" in out
     assert f"{species}: created 1, updated 0, unchanged 0, rejected 1\n" in out
     assert "not reached" not in out
+
+
+# ------------------------------------------------------------------------------------------- the effects overlay
+
+ITEMS = ("magicitems/deepm/ring", "magicitems/deepm/cloak")
+
+
+def sense(range_: int, grant_id: str = "sense-1") -> dict:
+    grant = {"id": grant_id, "type": "sense", "sense": "darkvision", "range": range_}
+    return {"format": 1, "grants": [grant], "coverage": "full"}
+
+
+def overlay(path: Path, records: list, **extra) -> Path:
+    """The effects overlay of the batch at `path` (`<doc>.uk.json` → `<doc>.effects.json`)."""
+    out = path.with_name(path.name.removesuffix(".uk.json") + ".effects.json")
+    out.write_text(json.dumps({"records": records, **extra}, ensure_ascii=False), encoding="utf-8")
+    return out
+
+
+def effects_of(w: World, key: str) -> object:
+    return latest(w, key).get("effects")
+
+
+def test_the_overlay_is_merged_a_rerun_is_unchanged_and_only_a_changed_record_gets_a_version(
+    w: World, tmp_path: Path
+) -> None:
+    batch = write(tmp_path / "deepm-001.uk.json", [record(key, "item") for key in ITEMS])
+    overlay(batch, [{"source_key": key, "effects": sense(60), "coverage": "full", "notes": []} for key in ITEMS])
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(batch, dry_run=dry_run)
+
+        assert code == EXIT_OK, out
+        assert "total: created 2, updated 0, unchanged 0, rejected 0" in out
+    assert effects_of(w, ITEMS[0]) == sense(60)
+    assert w.authoring.record(source_entry_id(ITEMS[0])).entry.draft.data["effects"] == sense(60)
+
+    # The same files again: nothing changes (Global Constraints).
+    for dry_run in (True, False):
+        code, out, _ = w.run(batch, dry_run=dry_run)
+
+        assert code == EXIT_OK, out
+        assert "total: created 0, updated 0, unchanged 2, rejected 0" in out
+
+    # One record's overlay changed: that record only gets a new version.
+    overlay(
+        batch,
+        [
+            {"source_key": ITEMS[0], "effects": sense(120), "coverage": "full", "notes": []},
+            {"source_key": ITEMS[1], "effects": sense(60), "coverage": "full", "notes": []},
+        ],
+    )
+    for dry_run in (True, False):
+        code, out, _ = w.run(batch, dry_run=dry_run)
+
+        assert code == EXIT_OK, out
+        assert "total: created 0, updated 1, unchanged 1, rejected 0" in out
+    assert [w.authoring.record(source_entry_id(key)).entry.latest_version for key in ITEMS] == [2, 1]
+    assert effects_of(w, ITEMS[0]) == sense(120)
+
+
+def test_the_run_says_how_many_overlay_files_it_read_and_records_it_merged(w: World, tmp_path: Path) -> None:
+    """A run whose overlays were not copied is visible (final review M8); the dry run reports what the run does."""
+    batch = write(tmp_path / "a.uk.json", [record(key, "item") for key in ITEMS])
+    plain = write(tmp_path / "b.uk.json", [record("magicitems/deepm/plain", "item")])
+
+    code, out, _ = w.run(batch, plain, dry_run=True)
+
+    assert code == EXIT_OK, out
+    assert out.splitlines()[-3:-1] == [
+        "effects overlays: 0 files, 0 records merged",
+        "total: created 3, updated 0, unchanged 0, rejected 0",
+    ]
+
+    merged = {"source_key": ITEMS[0], "effects": sense(60), "coverage": "full", "notes": []}
+    notes_only = {"source_key": ITEMS[1], "coverage": "partial", "notes": ["text only"]}
+    overlay(batch, [merged, notes_only])
+    reports = {dry_run: w.run(batch, plain, dry_run=dry_run) for dry_run in (True, False)}
+
+    for code, out, _ in reports.values():
+        assert code == EXIT_OK, out
+        assert out.splitlines()[-3:-1] == [
+            "effects overlays: 1 files, 1 records merged",
+            "total: created 3, updated 0, unchanged 0, rejected 0",
+        ]
+    # The same lines but the last (`dry run: nothing was written` / `catalog reconciled: N rows`).
+    assert reports[True][1].splitlines()[:-1] == reports[False][1].splitlines()[:-1]
+
+    # A re-run merges the same records (into versions that stay `unchanged`); a rejected record counts for nothing.
+    bad = {**merged, "source_key": ITEMS[1], "effects": {"format": 1, "grants": [], "coverage": "full"}}
+    overlay(batch, [merged, bad])
+    code, out, _ = w.run(batch, plain)
+    assert code == EXIT_REJECTED, out
+    assert "effects overlays: 1 files, 1 records merged" in out
+    assert "total: created 0, updated 0, unchanged 2, rejected 1" in out
+
+
+def test_a_record_with_only_notes_merges_nothing(w: World, tmp_path: Path) -> None:
+    batch = write(tmp_path / "deepm-001.uk.json", [record(ITEMS[0], "item")])
+    w.run(batch)
+    notes = {"source_key": ITEMS[0], "coverage": "partial", "notes": ["a resistance only against undead"]}
+    overlay(batch, [notes], notes=["a note of the file"])
+
+    code, out, _ = w.run(batch)
+
+    assert code == EXIT_OK, out
+    assert "total: created 0, updated 0, unchanged 1, rejected 0" in out
+    assert effects_of(w, ITEMS[0]) is None
+
+
+def test_a_wave1_spell_in_an_effect_is_resolved_and_an_unknown_one_rejected(w: World, tmp_path: Path) -> None:
+    spells = write(tmp_path / "a-spells.uk.json", [record(SPELL)])
+    batch = write(tmp_path / "b-items.uk.json", [record(key, "item") for key in ITEMS])
+    grant = {"id": "spell-1", "type": "spell", "spell": {"open5e": SPELL}}
+    unknown = {**grant, "spell": {"open5e": "spells/deepm/nothing"}}
+    overlay(
+        batch,
+        [
+            {"source_key": ITEMS[0], "effects": {"format": 1, "grants": [grant], "coverage": "full"}},
+            {"source_key": ITEMS[1], "effects": {"format": 1, "grants": [unknown], "coverage": "full"}},
+        ],
+    )
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(spells, batch, dry_run=dry_run)
+
+        assert code == EXIT_REJECTED, out
+        assert f"{batch}: created 1, updated 0, unchanged 0, rejected 1" in out
+        assert (
+            f"  rejected {ITEMS[1]}: data.effects.grants.0.spell: запису spells/deepm/nothing немає ні на сайті, "
+            "ні серед прийнятих записів цього запуску"
+        ) in out
+    assert effects_of(w, ITEMS[0])["grants"][0]["spell"] == {"homebrew": source_entry_id(SPELL)}
+
+
+def subclass_run(tmp_path: Path, features: list) -> tuple[Path, Path]:
+    """A subclass (its features: «Стіна щитів» of level 3, «Таран» of level 7) with its class and spell, and the
+    overlay of its batch with `features`."""
+    spells = write(tmp_path / "a-spells.uk.json", [record(SPELL)])
+    batch = write(tmp_path / "b-subclass.uk.json", [class_record(), subclass_record()])
+    overlay(batch, [{"source_key": SUBCLASS, "features": features, "coverage": "partial", "notes": []}])
+    return spells, batch
+
+
+PROFICIENCY = {
+    "format": 1,
+    "grants": [{"id": "proficiency-1", "type": "proficiency", "category": "skill", "keys": ["athletics"]}],
+    "coverage": "full",
+}
+
+
+def test_feature_effects_go_to_the_feature_at_its_index_of_its_level(w: World, tmp_path: Path) -> None:
+    """Two features; the English name (`Battering Ram`) is not the Ukrainian one: the index and level say which."""
+    feature = {"name": "Battering Ram", "level": 7, "index": 1, "effects": PROFICIENCY}
+    files = subclass_run(tmp_path, [feature])
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(*files, dry_run=dry_run)
+
+        assert code == EXIT_OK, out
+        assert "total: created 3, updated 0, unchanged 0, rejected 0" in out
+    features = w.authoring.record(source_entry_id(SUBCLASS)).entry.draft.features
+    assert [(item.name, item.effects is not None) for item in features] == [("Стіна щитів", False), ("Таран", True)]
+    assert features[1].effects.to_json() == PROFICIENCY
+
+    code, out, _ = w.run(*files)
+
+    assert "total: created 0, updated 0, unchanged 3, rejected 0" in out
+
+
+@pytest.mark.parametrize(
+    ("index", "level", "reason"),
+    [
+        (5, 7, "оверлей ефектів: features.0: у чернетки немає риси #5 ('Battering Ram', рівень 7)"),
+        (0, 7, "оверлей ефектів: features.0: риса #0 ('Battering Ram') має рівень 7, а в чернетці 3"),
+    ],
+)
+def test_a_feature_that_is_not_the_drafts_rejects_the_record_with_its_key(
+    w: World, tmp_path: Path, index: int, level: int, reason: str
+) -> None:
+    """Review Focus 3."""
+    files = subclass_run(tmp_path, [{"name": "Battering Ram", "level": level, "index": index, "effects": PROFICIENCY}])
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(*files, dry_run=dry_run)
+
+        assert code == EXIT_REJECTED, out
+        assert "total: created 2, updated 0, unchanged 0, rejected 1" in out
+        assert f"  rejected {SUBCLASS}: {reason}" in out
+    assert w.deps.entries.get(source_entry_id(SUBCLASS)) is None
+
+
+def test_an_overlay_for_a_key_not_in_the_batch_is_rejected_with_the_key(w: World, tmp_path: Path) -> None:
+    """Review Focus 3: the batch's own records are applied."""
+    batch = write(tmp_path / "deepm-001.uk.json", [record(ITEMS[0], "item")])
+    overlay(
+        batch,
+        [
+            {"source_key": ITEMS[0], "effects": sense(60)},
+            {"source_key": "magicitems/deepm/elsewhere", "effects": sense(60)},
+        ],
+    )
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(batch, dry_run=dry_run)
+
+        assert code == EXIT_REJECTED, out
+        assert f"{batch}: created 1, updated 0, unchanged 0, rejected 1" in out
+        assert (
+            "  rejected magicitems/deepm/elsewhere: оверлей ефектів: запису з таким source_key немає в пакеті"
+        ) in out
+
+
+def test_an_overlay_record_that_does_not_fit_is_rejected_with_the_key(w: World, tmp_path: Path) -> None:
+    """A key twice, an unknown field, a value the translation already has differently: rejected, never applied
+    without its effects."""
+    keys = (*ITEMS, "magicitems/deepm/boots")
+    already = record(keys[2], "item")
+    already["draft"]["data"]["effects"] = sense(30)
+    batch = write(tmp_path / "deepm-001.uk.json", [record(ITEMS[0], "item"), record(ITEMS[1], "item"), already])
+    overlay(
+        batch,
+        [
+            {"source_key": ITEMS[0], "effects": sense(60)},
+            {"source_key": ITEMS[0], "effects": sense(120)},
+            {"source_key": ITEMS[1], "effects": sense(60), "efects": {}},
+            {"source_key": keys[2], "effects": sense(60)},
+        ],
+    )
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(batch, dry_run=dry_run)
+
+        assert code == EXIT_REJECTED, out
+        assert "total: created 0, updated 0, unchanged 0, rejected 3" in out
+        assert f"  rejected {ITEMS[0]}: оверлей ефектів: source_key {ITEMS[0]} повторюється" in out
+        assert f"  rejected {ITEMS[1]}: оверлей ефектів: невідомі поля efects" in out
+        assert f"  rejected {keys[2]}: оверлей ефектів: data.effects: чернетка вже має інше значення" in out
+
+
+def test_an_overlay_that_is_no_overlay_leaves_its_batch_unapplied(w: World, tmp_path: Path) -> None:
+    broken = write(tmp_path / "a.uk.json", [record(ITEMS[0], "item")])
+    (tmp_path / "a.effects.json").write_text("{not json", encoding="utf-8")
+    fine = write(tmp_path / "b.uk.json", [record(ITEMS[1], "item")])
+
+    code, out, _ = w.run(broken, fine)
+
+    assert code == EXIT_REJECTED
+    assert f"{broken}: not applied, its effects overlay a.effects.json: " in out
+    assert f"{fine}: created 1, updated 0, unchanged 0, rejected 0" in out
+    assert "total: created 1, updated 0, unchanged 0, rejected 1" in out
+    assert w.deps.entries.get(source_entry_id(ITEMS[0])) is None
+
+
+def test_a_wave1_ref_to_an_entry_that_is_no_spell_is_rejected_with_the_key(w: World, tmp_path: Path) -> None:
+    """In the run (a feat accepted before) or imported before (an item of an earlier run): no spell, no effect."""
+    feat, item = "feats/deepm/brave", "magicitems/deepm/earlier"
+    w.run(write(tmp_path / "earlier.uk.json", [record(item, "item")]))
+    feats = write(tmp_path / "a-feats.uk.json", [record(feat, "feat")])
+    batch = write(tmp_path / "b-items.uk.json", [record(key, "item") for key in ITEMS])
+    grant = {"id": "spell-1", "type": "spell"}
+    overlay(
+        batch,
+        [
+            {
+                "source_key": key,
+                "effects": {"format": 1, "grants": [{**grant, "spell": {"open5e": ref}}], "coverage": "full"},
+            }
+            for key, ref in zip(ITEMS, (feat, item), strict=True)
+        ],
+    )
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(feats, batch, dry_run=dry_run)
+
+        assert code == EXIT_REJECTED, out
+        assert f"{batch}: created 0, updated 0, unchanged 0, rejected 2" in out
+        assert f"  rejected {ITEMS[0]}: data.effects.grants.0.spell: запис {feat} не заклинання, а feat" in out
+        assert f"  rejected {ITEMS[1]}: data.effects.grants.0.spell: запис {item} не заклинання, а item" in out

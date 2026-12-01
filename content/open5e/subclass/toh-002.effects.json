@@ -1,0 +1,613 @@
+{
+  "records": [
+    {
+      "source_key": "toh_circle-of-wind",
+      "features": [
+        {
+          "name": "Bonus Cantrip",
+          "level": 2,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-2",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Message"
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Vizier of the Winds",
+          "level": 10,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Commune"
+                },
+                "uses": 1,
+                "per": "long"
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Hunger of Storm's Fury",
+          "level": 14,
+          "index": 6,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "defenses",
+                "text": "Голод люті бурі: коли ви успішно проходите рятівний кидок проти закляття чи ефекту, що завдає урону блискавкою, ви не отримуєте урону й натомість відновлюєте кількість хітів, що дорівнює завданому урону блискавкою."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Feathered Form (2): flying speed of a Wild Shape beast form, nothing to put on the sheet's own speed"
+      ]
+    },
+    {
+      "source_key": "toh_cold-blooded",
+      "features": [
+        {
+          "name": "Ophidian Metabolism",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "проти отрути й хвороб"
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Spirit Venom",
+          "level": 14,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Отрута духу",
+                "activation": "reaction",
+                "range": "30 футів",
+                "damage": {
+                  "dice": "6d4",
+                  "type": "psychic"
+                },
+                "text": "Якщо на початку вашого ходу принаймні одна істота в межах 30 футів від вас зараз зачарована, перелякана, паралізована, стримана чи приголомшена закляттям, яке ви чарували, або магічним ефектом, який ви створили, наприклад від магічного предмета, ви можете реакцією змусити кожну таку істоту отримати 6d4 психічного урону. Якщо ви витратили всі використання цього вміння, ви можете витратити 5 очок чарів на початку свого ходу, щоб використати його знову."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Patterned Scales (1): advantage on Deception/Persuasion checks only while an illusion spell lasts and for 10 minutes after (temporary, conditional): left as text"
+      ]
+    },
+    {
+      "source_key": "toh_college-of-echoes",
+      "features": [
+        {
+          "name": "Echolocation",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "senses",
+                "text": "Ехолокація: доки ви чуєте, ви маєте сліпе чуття в межах 10 футів і маєте заваду на рятівні кидки проти ефектів, які зробили б вас оглухлими. На 14-му рівні ваше сліпе чуття діє в межах 15 футів, і ви більше не маєте завади на рятівні кидки проти ефектів, які зробили б вас оглухлими."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Resounding Strikes",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Гучні удари: коли ви влучаєте по істоті атакою зброєю ближнього бою, ви можете витратити одну комірку закляття, щоб завдати цілі громового урону на додачу до урону зброї. Додатковий урон становить 1d6 за комірку закляття 1-го рівня плюс 1d6 за кожен рівень закляття вище 1-го, максимум 6d6. Урон збільшується на 1d6, якщо ціль зроблена з неорганічного матеріалу, як-от камінь, кришталь чи метал."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_college-of-investigation",
+      "features": [
+        {
+          "name": "Bonus Proficiencies",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "insight"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "skill",
+                "choose": {
+                  "count": 2,
+                  "from": [
+                    "acrobatics",
+                    "deception",
+                    "investigation",
+                    "performance",
+                    "sleight_of_hand",
+                    "stealth"
+                  ]
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_college-of-shadows",
+      "features": [
+        {
+          "name": "Bonus Proficiencies",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "stealth"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "skill",
+                "choose": {
+                  "count": 2,
+                  "from": "any"
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Mantle of Shadows",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Мантія тіней",
+                "activation": "action",
+                "text": "Поки ви перебуваєте в тьмяному світлі або темряві, ви можете дією скрутити тіні навколо себе на 1 хвилину або доки не завершиться ваша концентрація. Протягом цього часу ви маєте перевагу на перевірки Спритності (Скритність) і можете виконувати дію Ривок бонусною дією в кожному своєму ході."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Cunning Insight",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Хитра проникливість",
+                "activation": "action",
+                "range": "60 футів",
+                "save": {
+                  "ability": "wis",
+                  "dc": "own"
+                },
+                "text": "Ви можете дією зосередитися на істоті, яку бачите в межах 60 футів від вас. Ціль мусить зробити рятівний кидок Мудрості проти КС рятівного кидка від вашого закляття. Ви можете використати це вміння бонусною дією, якщо витратите кість Бардівського натхнення. Якщо ви це робите, киньте кість і відніміть випале число від рятівного кидка цілі. Якщо ціль провалює рятівний кидок, оберіть одне з такого: ви маєте перевагу на наступний кидок атаки проти цілі; ви знаєте вразливості цілі до урону; ви знаєте опір цілі до урону та імунітети цілі до урону; ви знаєте імунітети цілі до станів; ви бачите крізь будь-які ілюзії, що приховують ціль або впливають на неї, протягом 1 хвилини."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Shadowed Performance",
+          "level": 14,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-3",
+                "type": "action",
+                "name": "Тіньовий виступ",
+                "activation": "minute",
+                "uses": 1,
+                "per": "short",
+                "save": {
+                  "ability": "wis",
+                  "dc": "own"
+                },
+                "text": "Якщо ви виступаєте щонайменше 1 хвилину, ви можете спробувати створити або зруйнувати репутацію істоти, розповідаючи оповідь слухачам піснею, поезією, виставою чи іншим засобом. Наприкінці виступу оберіть кількість гуманоїдів, які бачили весь виступ, не більше ніж 1 + ваш модифікатор Харизми. Кожна ціль мусить зробити рятівний кидок Мудрості проти КС рятівного кидка від вашого закляття. У разі провалу ціль зазнає одного з таких наслідків (на ваш вибір): протягом 24 годин ціль вірить, що розказана вами історія правдива, і розповідатиме її іншим як істину; протягом 1 години ціль вірить, що хтось поблизу знає її найтемнішу таємницю, і має заваду на перевірки характеристик і рятівні кидки Харизми, Мудрості та Інтелекту, бо відволікається й охоплена параноєю; ціль переконується, що ви (або один з ваших союзників) грізний супротивник, і протягом 1 хвилини перелякана вами (або вашим союзником), а ви (або ваш союзник) маєте перевагу на кидки атаки проти цілі. Закляття зняття прокляття або вище відновлення достроково припиняє цей ефект. Ви не можете використати це вміння знову, доки не завершите короткий чи тривалий відпочинок."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_college-of-tactics",
+      "features": [
+        {
+          "name": "Combat Tactician",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "armor",
+                "keys": [
+                  "medium",
+                  "shield"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "weapon",
+                "choose": {
+                  "count": 1,
+                  "from": [
+                    "battleaxe",
+                    "flail",
+                    "glaive",
+                    "greataxe",
+                    "greatsword",
+                    "halberd",
+                    "lance",
+                    "longsword",
+                    "maul",
+                    "morningstar",
+                    "pike",
+                    "rapier",
+                    "scimitar",
+                    "shortsword",
+                    "trident",
+                    "war pick",
+                    "warhammer",
+                    "whip",
+                    "blowgun",
+                    "hand crossbow",
+                    "heavy crossbow",
+                    "longbow",
+                    "net"
+                  ]
+                }
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Combat Tactician (3): Bardic Inspiration uses = Charisma modifier (minimum 1) + proficiency bonus, a change to a class feature's uses: left as text"
+      ]
+    },
+    {
+      "source_key": "toh_college-of-the-cat",
+      "features": [
+        {
+          "name": "Bonus Proficiencies",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "acrobatics",
+                  "stealth"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "tool",
+                "keys": [
+                  "thieves' tools"
+                ]
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "spells",
+                "text": "Якщо ви володієте простою чи військовою зброєю ближнього бою, ви можете використовувати її як осередок чарування для своїх бардівських заклять."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Inspired Pounce",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "speed-1",
+                "type": "speed",
+                "movement": "climb",
+                "mode": "equal_walk",
+                "level": 6
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Catlike Tread",
+          "level": 14,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "skill:stealth",
+                "against": "коли у вас не лишається використань Бардівського натхнення"
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "My Claws Are Sharp (6): a second attack with the Attack action: no form for extra attacks, left as text"
+      ]
+    },
+    {
+      "source_key": "toh_courser-mage",
+      "features": [
+        {
+          "name": "Stalking Savant",
+          "level": 2,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "weapon",
+                "keys": [
+                  "longbow",
+                  "shortbow"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "stealth"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Spell Arrow",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Стріла закляття",
+                "activation": "bonus",
+                "damage": {
+                  "dice": "2d4",
+                  "type": "force"
+                },
+                "text": "Ви можете наповнити стрілу, випущену з довгого чи короткого лука, магічною енергією. Бонусною дією ви можете витратити комірку закляття 1-го рівня, щоб наступна випущена вами стріла магічно завдала цілі додаткових 2d4 силового урону в разі влучання. Якщо ви витрачаєте комірку закляття 2-го рівня або вище, додатковий урон збільшується на 1d4 за кожен рівень комірки вище 1-го."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Multitudinous Arrows (14): two attacks with the Attack action with a longbow or shortbow: no form for extra attacks, left as text"
+      ]
+    },
+    {
+      "source_key": "toh_dawn-blade",
+      "features": [
+        {
+          "name": "Dawn Strike",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Удар світанку: коли ви завдаєте урону вмінням «Підступна атака», ви можете магічно змінити додатковий урон на променистий. Коли ви влучаєте по нежиті або істоті тіні такою Підступною атакою, ви завдаєте додаткових 1d6 променистого урону."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Eyes of the Dawn",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "sense-1",
+                "type": "sense",
+                "sense": "darkvision",
+                "range": 60
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "senses",
+                "text": "Якщо у вас уже є темний зір, його дистанція збільшується на 30 футів."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Radiant Beam",
+          "level": 3,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "text": "Променистий промінь: коли ви завдаєте істоті променистого урону атакою зброєю ближнього бою, ви можете бонусною дією метнути частину цієї енергії в іншу істоту в межах 30 футів: зробіть атаку зброєю дальнього бою. Ви володієте цим променем і не маєте завади на кидок через перебування в межах 5 футів від першої істоти. У разі влучання — 1d6 променистого урону. Коли ви досягаєте 10-го рівня в цьому класі, урон променя зростає до 2d6."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Sudden Illumination",
+          "level": 13,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Раптове осяяння",
+                "activation": "special",
+                "save": {
+                  "ability": "con",
+                  "dc": "8+prof+wis"
+                },
+                "text": "Коли ви влучаєте по істоті своїм Променистим променем, вона мусить успішно пройти рятівний кидок Статури (КС дорівнює 8 + ваш бонус майстерності + ваш модифікатор Мудрості), інакше буде засліплена до кінця свого наступного ходу."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Dawn Flare",
+          "level": 17,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Спалах світанку",
+                "activation": "special",
+                "save": {
+                  "ability": "con",
+                  "dc": "8+prof+wis"
+                },
+                "damage": {
+                  "dice": "10d6",
+                  "type": "radiant"
+                },
+                "text": "Коли ви використовуєте вміння «Удар світанку», щоб завдати променистого урону істоті, яка вас не бачить, істота мусить зробити рятівний кидок Статури (КС дорівнює 8 + ваш бонус майстерності + ваш модифікатор Мудрості). У разі провалу істота отримує 10d6 променистого урону й не може відновлювати хіти до початку вашого наступного ходу. Щойно істота отримає урон від цього вміння, вона має імунітет до вашого Спалаху світанку протягом 24 годин."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Radiant Beam (3): proficiency with the beam, dnd has no key: stays in a note"
+      ]
+    }
+  ]
+}

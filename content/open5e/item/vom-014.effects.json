@@ -1,0 +1,882 @@
+{
+  "records": [
+    {
+      "source_key": "vom_iceblink-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним мечем, ціль отримує додатково 1d6 урону холодом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_iceblink-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним мечем, ціль отримує додатково 1d6 урону холодом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_iceblink-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним мечем, ціль отримує додатково 1d6 урону холодом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_iceblink-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним мечем, ціль отримує додатково 1d6 урону холодом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_iceblink-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним мечем, ціль отримує додатково 1d6 урону холодом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impact-club",
+      "item_base": {
+        "kind": "weapon",
+        "key": "club"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Штовхнути ціль",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Коли ви влучаєте по цілі у свій хід, ви можете бонусною дією витратити 1 заряд і спробувати штовхнути ціль. Палиця дає вам бонус +1 до перевірки Сили (Атлетика), щоб штовхнути ціль. Якщо ви викидаєте 20 на кидку атаки палицею, ви маєте перевагу на перевірку Сили (Атлетика), щоб штовхнути ціль, і можете відштовхнути ціль на відстань до 10 футів."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impaling-lance",
+      "item_base": {
+        "kind": "weapon",
+        "key": "lance"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Застромлення зброї",
+            "text": "Коли ви атакуєте істоту цією магічною зброєю й викидаєте 20 на кидку атаки, ви застромлюєте зброю в ціль. Якщо ціль має розмір Середній чи менший і перебуває в межах 5 футів від стіни чи іншого твердого предмета, коли ви влучаєте цією зброєю, вона також стає стриманою, поки зброя застромлена. Наприкінці ходу цілі, поки зброя застромлена в неї, ціль отримує урон, що дорівнює урону зброї, без жодних додаткових модифікаторів. Істота, зокрема й ціль, може дією зробити перевірку Сили проти КС 13, у разі успіху виймаючи зброю з цілі. Ви можете витягти застромлену зброю з цілі, вимовивши командне слово зброї."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impaling-morningstar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "morningstar"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Застромлення зброї",
+            "text": "Коли ви атакуєте істоту цією магічною зброєю й викидаєте 20 на кидку атаки, ви застромлюєте зброю в ціль. Якщо ціль має розмір Середній чи менший і перебуває в межах 5 футів від стіни чи іншого твердого предмета, коли ви влучаєте цією зброєю, вона також стає стриманою, поки зброя застромлена. Наприкінці ходу цілі, поки зброя застромлена в неї, ціль отримує урон, що дорівнює урону зброї, без жодних додаткових модифікаторів. Істота, зокрема й ціль, може дією зробити перевірку Сили проти КС 13, у разі успіху виймаючи зброю з цілі. Ви можете витягти застромлену зброю з цілі, вимовивши командне слово зброї."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impaling-pike",
+      "item_base": {
+        "kind": "weapon",
+        "key": "pike"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Застромлення зброї",
+            "text": "Коли ви атакуєте істоту цією магічною зброєю й викидаєте 20 на кидку атаки, ви застромлюєте зброю в ціль. Якщо ціль має розмір Середній чи менший і перебуває в межах 5 футів від стіни чи іншого твердого предмета, коли ви влучаєте цією зброєю, вона також стає стриманою, поки зброя застромлена. Наприкінці ходу цілі, поки зброя застромлена в неї, ціль отримує урон, що дорівнює урону зброї, без жодних додаткових модифікаторів. Істота, зокрема й ціль, може дією зробити перевірку Сили проти КС 13, у разі успіху виймаючи зброю з цілі. Ви можете витягти застромлену зброю з цілі, вимовивши командне слово зброї."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impaling-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Застромлення зброї",
+            "text": "Коли ви атакуєте істоту цією магічною зброєю й викидаєте 20 на кидку атаки, ви застромлюєте зброю в ціль. Якщо ціль має розмір Середній чи менший і перебуває в межах 5 футів від стіни чи іншого твердого предмета, коли ви влучаєте цією зброєю, вона також стає стриманою, поки зброя застромлена. Наприкінці ходу цілі, поки зброя застромлена в неї, ціль отримує урон, що дорівнює урону зброї, без жодних додаткових модифікаторів. Істота, зокрема й ціль, може дією зробити перевірку Сили проти КС 13, у разі успіху виймаючи зброю з цілі. Ви можете витягти застромлену зброю з цілі, вимовивши командне слово зброї."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impaling-warpick",
+      "item_base": {
+        "kind": "weapon",
+        "key": "war pick"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Застромлення зброї",
+            "text": "Коли ви атакуєте істоту цією магічною зброєю й викидаєте 20 на кидку атаки, ви застромлюєте зброю в ціль. Якщо ціль має розмір Середній чи менший і перебуває в межах 5 футів від стіни чи іншого твердого предмета, коли ви влучаєте цією зброєю, вона також стає стриманою, поки зброя застромлена. Наприкінці ходу цілі, поки зброя застромлена в неї, ціль отримує урон, що дорівнює урону зброї, без жодних додаткових модифікаторів. Істота, зокрема й ціль, може дією зробити перевірку Сили проти КС 13, у разі успіху виймаючи зброю з цілі. Ви можете витягти застромлену зброю з цілі, вимовивши командне слово зброї."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ivy-crown-of-prophecy",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Divination"
+            },
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_jewelers-anvil",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Ковадло ювеліра",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією вимовити його командне слово й активувати його, через що воно нагріває будь-які кольорові метали (зокрема їхні сплави, як-от латунь чи бронзу). Поки ви лишаєтеся в межах 5 футів від ковадла, ви можете усно наказувати йому підвищувати чи знижувати температуру, що дозволяє розм’якшувати або плавити будь-який вид кольорового металу. Ви можете бонусною дією повторити командне слово, щоб деактивувати ковадло. Якщо ви користуєтеся ковадлом, виконуючи будь-яку перевірку з інструментами ювеліра чи інструментами бляхаря, ви можете подвоїти свій бонус майстерності. Якщо ваш бонус майстерності вже подвоєно, ви натомість маєте перевагу на перевірку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_justicars-mask",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Прикувальний погляд",
+            "activation": "reaction",
+            "range": "30 футів",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "text": "Коли істота, що бачить маску, починає свій хід у межах 30 футів від вас, ви можете реакцією змусити її зробити рятівний кидок Мудрості проти КС 15, якщо ви бачите істоту й не недієздатні. У разі провалу істота стає стриманою. Істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи цей ефект на собі. Інакше стан триває, доки його не зніме закляття розвіювання магії або доки ви його не припините (дія не потрібна)."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_keffiyeh-of-serendipitous-escape",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Килим польоту",
+            "activation": "action",
+            "text": "Дією ви можете зняти головний убір, розстелити його на землі й вимовити командне слово. Куфія перетворюється на килим польоту розміром 3 на 5 футів, який рухається за вашими усними вказівками, якщо ви в межах 30 футів від нього. Повторне вимовляння командного слова перетворює килим назад на головний убір."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_knockabout-billet",
+      "item_base": {
+        "kind": "weapon",
+        "key": "club"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Збивання",
+            "activation": "special",
+            "text": "Коли ви влучаєте цією магічною зброєю по істоті, ви можете штовхнути ціль у межах тієї самої атаки, використовуючи свій кидок атаки замість перевірки Сили (Атлетика). Зброя завдає урону як зазвичай, незалежно від результату штовхання. Цю властивість палиці можна використовувати не частіше ніж раз на годину."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "once per hour limit: \"per\" has no hour value, left in the action text"
+      ]
+    },
+    {
+      "source_key": "vom_kobold-firework",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_kraken-clutch-ring",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "special",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Evard’s Black Tentacles"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Call Lightning"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Control Weather"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": 15
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Якщо перстень має щонайменше 1 заряд, ви маєте перевагу на перевірки захоплення."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "spells",
+            "text": "Перстень відновлює заряди щодня на світанку, якщо він принаймні 1 годину був занурений у воду від попереднього світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_kyshaarths-fang",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цією магічною зброєю, ціль отримує додатково 2d6 некротичного урону. Якщо ви перебуваєте в тьмяному світлі чи темряві, ви відновлюєте кількість хітів, що дорівнює половині завданого некротичного урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_labrys-of-the-raging-bull-battleaxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "battleaxe"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "щоб штовхнути істоту"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Поки ви тримаєте сокиру, ви можете штовхнути істоту, що більша за вас до двох розмірів."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_labrys-of-the-raging-bull-greataxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greataxe"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "щоб штовхнути істоту"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Поки ви тримаєте сокиру, ви можете штовхнути істоту, що більша за вас до двох розмірів."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_language-pyramid",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Розуміння мов",
+            "text": "Поки ви тримаєте чи несете піраміду, ви розумієте буквальне значення будь-якої усної мови, яку чуєте. Крім того, ви розумієте будь-яку писемну мову, яку бачите, але мусите торкатися поверхні, на якій написано слова. На прочитання однієї сторінки тексту потрібна 1 хвилина."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Магічна мова",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Ви можете дією витратити 1 її заряд, щоб наділити себе магічною мовою на 1 годину. Протягом цього часу будь-яка істота, що знає щонайменше одну мову й може вас чути, розуміє будь-які слова, які ви говорите."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Магічне розуміння",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "30 футів",
+            "text": "Ви можете дією витратити 1 заряд піраміди, щоб наділити до шести істот у межах 30 футів від вас магічним розумінням на 1 годину. Протягом цього часу кожна ціль може розуміти будь-яку усну мову, яку чує."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_lantern-of-judgment",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:insight"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:investigation"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово ліхтаря",
+            "activation": "bonus",
+            "text": "Бонусною дією ви можете вимовити командне слово, щоб викликати один із таких ефектів: ліхтар проливає яскраве світло в конусі 60 футів і тьмяне світло ще на 60 футів; ліхтар проливає яскраве світло в радіусі 30 футів і тьмяне світло ще на 30 футів; ліхтар проливає тьмяне світло в радіусі 5 футів; погасити світло ліхтаря."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Сонячне світло",
+            "activation": "free",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Коли ви змушуєте ліхтар проливати яскраве світло, ви можете вимовити додаткове командне слово, щоб світло стало сонячним. Сонячне світло триває 1 хвилину, після чого ліхтар темніє й не може бути використаний знову до наступного світанку. Протягом цього часу ліхтар може діяти як стандартний ліхтар із заслінкою, якщо в нього налити олії."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_larkmail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:performance",
+            "against": "зроблені з інструментом"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зачарування піснею",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "range": "30 футів",
+            "save": {
+              "ability": "cha",
+              "dc": 15
+            },
+            "text": "Граючи на інструменті, ви можете бонусною дією вибрати будь-яку кількість істот у межах 30 футів від вас, які чують вашу пісню. Кожна ціль мусить досягти успіху в рятівному кидку Харизми проти КС 15, інакше буде зачарована вами на 1 хвилину."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leaf-bladed-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте нею по аберації чи нежиті, ця ціль отримує додатково 1d8 урону типу зброї."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дубова шкіра",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією чарувати на себе закляття дубова шкіра на 1 годину, не потребуючи концентрації."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leaf-bladed-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте нею по аберації чи нежиті, ця ціль отримує додатково 1d8 урону типу зброї."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дубова шкіра",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією чарувати на себе закляття дубова шкіра на 1 годину, не потребуючи концентрації."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leaf-bladed-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте нею по аберації чи нежиті, ця ціль отримує додатково 1d8 урону типу зброї."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дубова шкіра",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією чарувати на себе закляття дубова шкіра на 1 годину, не потребуючи концентрації."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leaf-bladed-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте нею по аберації чи нежиті, ця ціль отримує додатково 1d8 урону типу зброї."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дубова шкіра",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією чарувати на себе закляття дубова шкіра на 1 годину, не потребуючи концентрації."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leaf-bladed-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте нею по аберації чи нежиті, ця ціль отримує додатково 1d8 урону типу зброї."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дубова шкіра",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією чарувати на себе закляття дубова шкіра на 1 годину, не потребуючи концентрації."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leather-armor-of-the-leaf",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "поки ви носите цю броню на лісовій місцевості"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:stealth",
+            "against": "поки ви носите цю броню на лісовій місцевості"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Хмара листя",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "10 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 13
+            },
+            "damage": {
+              "dice": "2d8",
+              "type": "slashing"
+            },
+            "text": "Ви можете дією перетворити броню на хмару закручених гострих як бритва листків, і кожна істота в межах 10 футів від вас мусить досягти успіху в рятівному кидку Спритності проти КС 13 або отримати 2d8 рубаного урону. Протягом 1 хвилини хмара листя розповсюджується в радіусі 10 футів від вас, роблячи область слабко затемненою для істот, окрім вас. Хмара рухається разом із вами, лишаючись із центром на вас. Вітер щонайменше 10 миль на годину розвіює хмару й припиняє ефект. Поки броня перетворена, ви не отримуєте від неї базового класу захисту."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leather-armor-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the name says the bonus, the text gives no number and the creature type is chosen: a note, no magic_bonus"
+      ]
+    },
+    {
+      "source_key": "vom_leather-armor-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the name says the bonus, the text gives no number and the creature type is chosen: a note, no magic_bonus"
+      ]
+    }
+  ]
+}

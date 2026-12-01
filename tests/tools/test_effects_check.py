@@ -1,0 +1,534 @@
+"""`tools.effects.check`: an overlay held to the contract, homebrew's rules and the record's English text. The
+records are the parser's fixtures (`fixtures/effects/`, real records of the committed batches) and a few synthetic
+ones."""
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from homebrew.authoring.domain.entry import source_entry_id
+from homebrew.imports.effects import merge, parse_overlay
+from tools.effects.check import (
+    Batches,
+    check_file,
+    check_overlay,
+    check_record,
+    dice_of,
+    main,
+    numbers_of,
+    shipped_coverage,
+)
+from tools.effects.common import KINDS, overlay_path, wave1_spell_keys
+from tools.effects.parse import parse_batch, parse_record
+from tools.open5e.common import read_json, write_json
+
+FIXTURES = Path(__file__).parent / "fixtures" / "effects"
+
+
+def fixture(kind: str) -> dict:
+    return read_json(FIXTURES / f"{kind}.en.json")
+
+
+def record_of(kind: str, key: str) -> dict:
+    [found] = [record for record in fixture(kind)["records"] if record["source_key"] == key]
+    return found
+
+
+def proposal(record: dict) -> dict:
+    """The parser's overlay record, as its file has it."""
+    found = parse_record(record)
+    assert found is not None
+    found.pop("_open5e")
+    return found
+
+
+def item(text: str, **data) -> dict:
+    base = {"item_type": "wondrous item", "attunement": False, "base_item": None, "group": None}
+    return {
+        "source_key": "test_item",
+        "kind": "item",
+        "draft": {"name_uk": "Річ", "name_en": "Thing", "text_uk": text, "data": {**base, **data}, "features": []},
+    }
+
+
+def ukrainian(record: dict) -> dict:
+    """The record as its translation has it: other names and texts, the same features in the same order."""
+    translated = copy.deepcopy(record)
+    draft = translated["draft"]
+    draft["name_uk"] = f"Укр {draft['name_en']}"
+    draft["text_uk"] = "Текст українською."
+    for n, feature in enumerate(draft.get("features") or []):
+        feature["name"] = f"Риса {n}"
+        feature["text_uk"] = "Текст риси."
+    return translated
+
+
+def problems(overlay: dict, english: dict, ukrainian_record: dict | None = None) -> list[str]:
+    return [reason for reason, warning in check_record(overlay, english, ukrainian_record) if not warning]
+
+
+def warnings(overlay: dict, english: dict) -> list[str]:
+    return [reason for reason, warning in check_record(overlay, english) if warning]
+
+
+def unfinished(record: dict) -> bool:
+    """A proposal only the agents can finish: `partial` with a base item (or bonus) and no block to say so."""
+    merges = {"item_base", "magic_bonus"} & set(record)
+    return bool(merges) and record.get("coverage") == "partial" and not {"effects", "features"} & set(record)
+
+
+def finished(overlay: dict) -> dict:
+    """The parser's overlay with what `unfinished` finished as an agent may: the base item left out (text only)."""
+    done = copy.deepcopy(overlay)
+    for record in done["records"]:
+        if unfinished(record):
+            record.pop("item_base", None), record.pop("magic_bonus", None)
+    return done
+
+
+# --------------------------------------------------------------------------------------------- the parser's files
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_the_parsers_proposals_are_clean_but_what_the_agents_must_finish(kind):
+    """A proposal marked `partial` that ships only a base item would show «full»: the checker refuses it until an
+    agent gives what is left a block marked partial, or leaves the base out (final review I1)."""
+    batch = fixture(kind)
+    english = {record["source_key"]: record for record in batch["records"]}
+    translated = {key: ukrainian(record) for key, record in english.items()}
+    proposed = parse_batch(batch)
+    overlay = parse_overlay(proposed)
+    assert overlay.records
+    refused = {record["source_key"] for record in proposed["records"] if unfinished(record)}
+    findings = check_overlay(overlay, Batches(english, translated))
+    assert {finding.key for finding in findings} == refused
+    refusal = "coverage is partial, but the catalog would show it full"
+    assert all(finding.reason.startswith(refusal) for finding in findings)
+    assert bool(refused) is (kind == "item")
+    assert check_overlay(parse_overlay(finished(proposed)), Batches(english, translated)) == []
+
+
+# ------------------------------------------------------------------------------------- numbers (Review Focus 1)
+
+
+def test_a_number_not_in_the_english_text_is_refused():
+    """Review Focus 1: darkvision 60 where the text says 120."""
+    record = item("While you wear this ring, you have darkvision out to a range of 120 feet.")
+    overlay = proposal(record)
+    [sense] = overlay["effects"]["grants"]
+    assert (sense["sense"], sense["range"]) == ("darkvision", 120)
+    assert problems(overlay, record) == []
+    sense["range"] = 60
+    assert problems(overlay, record) == ["data.effects.grants.0.range: 60 is not in the English text"]
+
+
+def test_dice_are_in_the_text_as_written_there_with_or_without_spaces():
+    record = record_of("item", "vom_wand-of-harrowing")
+    assert "1d6 + 1" in record["draft"]["text_uk"]
+    overlay = proposal(record)
+    assert overlay["effects"]["charges"]["recharge"]["amount"] == "1d6+1"
+    assert problems(overlay, record) == []
+    overlay["effects"]["charges"]["recharge"]["amount"] = "1d8+1"
+    assert problems(overlay, record) == ["data.effects.charges.recharge.amount: 1d8+1 is not in the English text"]
+
+
+def test_charges_dc_and_bonuses_are_numbers_of_the_text():
+    record = record_of("item", "vom_rod-of-the-infernal-realms")
+    overlay = proposal(record)
+    overlay["effects"]["grants"][1]["value"] = 3
+    assert problems(overlay, record) == ["data.effects.grants.1.value: 3 is not in the English text"]
+
+
+def test_a_ukrainian_text_is_held_to_its_numbers_only():
+    record = item("You can cast it once. Creatures within 30 feet of you have disadvantage on Wisdom saving throws.")
+    overlay = {"source_key": "test_item", "coverage": "partial", "notes": []}
+    note = {"id": "note-1", "type": "note", "place": "saving_throws", "text": "Істоти в межах 30 футів від вас."}
+    overlay["effects"] = {"format": 1, "grants": [note], "coverage": "partial"}
+    assert problems(overlay, record) == []
+    note["text"] = "Істоти в межах 35 футів від вас."
+    assert problems(overlay, record) == ["data.effects.grants.0.text: 35 is not in the English text"]
+
+
+def test_a_count_may_be_a_word_and_a_level_a_feature_level():
+    record = record_of("subclass", "toh_ancient-dragons")
+    overlay = proposal(record)
+    grant = overlay["features"][0]["effects"]["grants"][0]
+    grant["level"] = 1  # the feature's own level: «At 1st level» is not needed in its text
+    assert problems(overlay, record) == []
+    grant["level"] = 7
+    assert problems(overlay, record) == ["features.0.effects.grants.0.level: 7 is not in the English text"]
+
+
+def wand(text: str, *, most: int = 3, amount: object = 1, cost: int = 2) -> tuple[dict, dict]:
+    """A wand with charges and a spell for some of them: its record and its overlay record."""
+    record = item(text)
+    spell = {"id": "spell-1", "type": "spell", "spell": {"name_en": "Fireball"}, "cost": {"charges": cost}}
+    charges = {"max": most, "recharge": {"on": "dawn", "amount": amount}}
+    effects = {"format": 1, "charges": charges, "grants": [spell], "coverage": "partial"}
+    return record, {"source_key": "test_item", "effects": effects, "coverage": "partial", "notes": []}
+
+
+def test_charges_costs_and_recharges_may_be_words():
+    text = "This wand has three charges. You can expend two charges to cast fireball. It regains one charge at dawn."
+    assert problems(*reversed(wand(text))) == []
+    record, overlay = wand(text, most=4)
+    assert problems(overlay, record) == ["data.effects.charges.max: 4 is not in the English text"]
+    # 1 needs a word or a digit here: only a count or uses may go without.
+    record, overlay = wand("This wand has 3 charges. You can expend 2 charges to cast fireball.", amount=1)
+    assert problems(overlay, record) == ["data.effects.charges.recharge.amount: 1 is not in the English text"]
+
+
+def test_a_value_is_never_a_word():
+    record = item("While wearing this cloak, you gain a bonus of two to your saving throws.")
+    bonus = {"id": "bonus-1", "type": "bonus", "target": "saving_throws", "value": 2}
+    overlay = {"source_key": "test_item", "effects": {"format": 1, "grants": [bonus], "coverage": "partial"}}
+    overlay |= {"coverage": "partial", "notes": []}
+    assert problems(overlay, record) == ["data.effects.grants.0.value: 2 is not in the English text"]
+
+
+def test_dice_of_a_text_are_whole_dice():
+    text = "11d6 fire, 1d6 + 1 and 1d10, then 2d4 − 1 or 1d8 + 1d4 (3d6)."
+    assert dice_of(text) == ["11d6", "1d6+1", "1d10", "2d4-1", "1d8", "1d4", "3d6"]  # no 1d6, 1d1, 1d8+1
+
+
+@pytest.mark.parametrize(
+    ("words", "amount", "found"),
+    [
+        ("11d6", "1d6", False),
+        ("1d6 + 1", "1d6", False),
+        ("1d6 + 1", "1d6+1", True),
+        ("1d6+1", "1d6+1", True),
+        ("1d10", "1d10", True),
+        ("1d8 + 1d4", "1d8+1", False),
+    ],
+)
+def test_a_dice_recharge_is_whole_dice_of_the_text(words, amount, found):
+    record, overlay = wand(f"This wand has 30 charges. Expend 2 charges to cast fireball. It regains {words} at dawn.")
+    overlay["effects"]["charges"]["recharge"]["amount"] = amount
+    overlay["effects"]["charges"]["max"] = 30
+    missing = f"data.effects.charges.recharge.amount: {amount} is not in the English text"
+    assert (missing not in problems(overlay, record)) is found
+
+
+def test_a_number_with_thousands_separators_is_one_number():
+    assert numbers_of("1,000 gp, 1 000 feet, 12, 2,5 and 1234") == [1000, 1000, 12, 2, 5, 1234]
+    record = item("The ring lets you hear a whisper up to 1,000 feet away.")
+    note = {"id": "note-1", "type": "note", "place": "senses", "text": "Чуєте шепіт на 1 000 футів."}
+    overlay = {"source_key": "test_item", "effects": {"format": 1, "grants": [note], "coverage": "partial"}}
+    overlay |= {"coverage": "partial", "notes": []}
+    assert problems(overlay, record) == []
+    note["text"] = "Чуєте шепіт на 1 фут."
+    assert problems(overlay, record) == ["data.effects.grants.0.text: 1 is not in the English text"]
+
+
+@pytest.mark.parametrize(
+    ("text", "found"),
+    [
+        ("While wearing it, you have a −2 penalty to Dexterity saving throws.", True),
+        ("While wearing it, you have a -2 to Dexterity saving throws.", True),
+        ("While wearing it, Dexterity saving throws take a penalty equal to 2.", True),
+        ("While wearing it, you have 2 fewer on Dexterity saving throws.", False),
+        ("While wearing it, you have a +2 bonus to Dexterity saving throws.", False),
+    ],
+)
+def test_a_negative_value_needs_its_minus_or_a_penalty(text, found):
+    record = item(text)
+    bonus = {"id": "bonus-1", "type": "bonus", "target": "saving_throws:dex", "value": -2}
+    overlay = {"source_key": "test_item", "effects": {"format": 1, "grants": [bonus], "coverage": "partial"}}
+    overlay |= {"coverage": "partial", "notes": []}
+    assert (problems(overlay, record) == []) is found
+
+
+# ------------------------------------------------------------------------------------------------------ spells
+
+
+def test_spells_must_be_known():
+    record = record_of("item", "vom_wand-of-resistance")
+    overlay = proposal(record)
+    grant = overlay["effects"]["grants"][0]
+    assert grant["spell"] == {"name_en": "Resistance"}
+    grant["spell"] = {"name_en": "Resistence"}
+    assert problems(overlay, record) == [
+        "data.effects.grants.0.spell: 'Resistence' is no dnd spell (its English name, as dnd spells it)"
+    ]
+    grant["spell"] = {"open5e": "deepm_no-such-spell"}
+    assert problems(overlay, record) == [
+        "data.effects.grants.0.spell: deepm_no-such-spell is no wave-1 spell (content/open5e/spell)"
+    ]
+    grant["spell"] = {"homebrew": "hb-abcdefgh23"}
+    assert problems(overlay, record) == [
+        'data.effects.grants.0.spell: a homebrew spell is named by its Open5e key, {"open5e": <source_key>}'
+    ]
+    key = sorted(wave1_spell_keys())[0]
+    for ref in ({"open5e": key}, {"homebrew": source_entry_id(key)}):
+        grant["spell"] = ref
+        assert problems(overlay, record) == []
+
+
+def test_a_wave1_spell_without_a_ukrainian_record_is_refused(monkeypatch):
+    """An English-only wave-1 spell is never imported, so the import would refuse a ref to it (final review M10)."""
+    record = record_of("item", "vom_wand-of-resistance")
+    overlay = proposal(record)
+    key = sorted(wave1_spell_keys())[0]
+    overlay["effects"]["grants"][0]["spell"] = {"open5e": key}
+    assert problems(overlay, record) == []
+    monkeypatch.setattr("tools.effects.check.translated_spell_keys", frozenset)
+    assert problems(overlay, record) == [
+        f"data.effects.grants.0.spell: {key} has no Ukrainian record (content/open5e/spell/*.uk.json): never "
+        "imported, so the import would refuse it"
+    ]
+
+
+def test_a_wave1_spell_in_a_choice_is_checked_too():
+    record = record_of("item", "vom_ebon-shards")
+    overlay = proposal(record)
+    key = overlay["effects"]["grants"][0]["spell"]["open5e"]
+    grant = overlay["effects"]["grants"][0]
+    del grant["spell"]
+    grant["choose"] = {"count": 1, "from": [{"open5e": key}, {"open5e": "deepm_nope"}]}
+    assert problems(overlay, record) == [
+        "data.effects.grants.0.choose.from.1: deepm_nope is no wave-1 spell (content/open5e/spell)"
+    ]
+
+
+# ------------------------------------------------------------------------------------------------ the gate
+
+
+def test_the_contract_and_the_rules_refuse_a_broken_proposal():
+    record = record_of("item", "vom_ebon-shards")
+    overlay = proposal(record)
+    overlay["effects"]["grants"][1]["dc"] = 99
+    schema, text = problems(overlay, record)
+    assert schema.startswith("data.effects.grants.1.dc: ")
+    assert schema.endswith("(contract/effects.schema.json)")
+    assert text == "data.effects.grants.1.dc: 99 is not in the English text"
+    overlay = proposal(record)
+    overlay["effects"]["active"] = "equipped"  # weaker than the item's attunement: homebrew's rules
+    overlay["effects"]["grants"][0]["cost"]["charges"] = 10
+    assert [problem.split(":")[0] for problem in problems(overlay, record)] == ["data.effects.active"]
+
+
+def test_an_item_base_out_of_the_contract_is_refused():
+    record = record_of("item", "vom_crystal-staff")
+    overlay = proposal(record)
+    overlay["item_base"] = {"kind": "weapon", "key": "lightsaber"}
+    [found] = problems(overlay, record)
+    assert found.startswith("data.item_base")
+
+
+def test_coverage_and_notes_are_checked():
+    record = record_of("item", "vom_wand-of-resistance")
+    overlay = proposal(record)
+    overlay["coverage"] = "most"
+    overlay["notes"] = "a note"
+    assert problems(overlay, record) == ["coverage: one of full, partial, not 'most'", "notes: a list of strings"]
+
+
+def test_a_full_coverage_with_a_number_left_in_the_text_is_a_warning():
+    record = item("While you wear this ring, you have darkvision out to a range of 120 feet and a +2 bonus to AC.")
+    overlay = proposal(record)
+    overlay["effects"]["grants"] = [grant for grant in overlay["effects"]["grants"] if grant["type"] == "sense"]
+    overlay["effects"]["coverage"] = overlay["coverage"] = "full"
+    assert problems(overlay, record) == []
+    assert warnings(overlay, record) == ["coverage is full, but no effect states 2 of the English text"]
+    overlay["coverage"] = "partial"
+    assert warnings(overlay, record) == []
+
+
+# ------------------------------------------------------------------------- coverage as the catalog shows it (I1)
+
+NOTE = {"id": "note-1", "type": "note", "place": "attacks", "text": "Текст біля атак."}
+
+
+def note_block(coverage: str) -> dict:
+    return {"format": 1, "grants": [dict(NOTE)], "coverage": coverage}
+
+
+def test_a_partial_record_that_would_ship_as_full_is_refused():
+    """The record's `coverage` never merges: what the catalog shows is made of the blocks the record ships."""
+    record = item("A dagger. On a hit the target is cursed until dawn.", item_type="weapon")
+    dagger = {"source_key": "test_item", "item_base": {"kind": "weapon", "key": "dagger"}, "notes": []}
+    only_base = {**dagger, "coverage": "partial"}
+    [found] = problems(only_base, record)
+    assert found.startswith("coverage is partial, but the catalog would show it full (automatic on the sheet): ")
+    assert "no effects block to say partial" in found
+    assert problems({**dagger, "coverage": "full"}, record) == []
+    text_only = {"source_key": "test_item", "coverage": "partial", "notes": ["the curse stays text"]}
+    assert problems(text_only, record) == []  # it merges nothing: the catalog shows «лише текст», no claim
+    other = {**only_base, "item_base": {"kind": "other"}}
+    assert problems(other, record) == []  # an `other` base applies nothing either
+
+    full_block = {**only_base, "effects": note_block("full")}
+    [found] = problems(full_block, record)
+    assert found.endswith("every effects block it ships is full: mark the block whose text is left partial")
+    assert problems({**only_base, "effects": note_block("partial")}, record) == []
+
+
+def test_a_full_record_with_a_partial_block_is_refused():
+    record = item("On a hit the target is cursed until dawn.")
+    overlay = {"source_key": "test_item", "effects": note_block("partial"), "coverage": "full", "notes": []}
+    assert problems(overlay, record) == ["coverage is full, but data.effects is partial"]
+
+
+def test_a_subspecies_with_text_outside_its_features_says_partial_on_a_feature_block():
+    record = record_of("species", "toh_pantheran")
+    feature = {"name": "Hunter's Charge", "level": 1, "index": 0, "effects": note_block("full")}
+    overlay = {"source_key": "toh_pantheran", "features": [feature], "coverage": "partial", "notes": []}
+    [found] = problems(overlay, record, ukrainian(record))
+    assert found.startswith("coverage is partial, but the catalog would show it full")
+    feature["effects"]["coverage"] = "partial"
+    assert problems(overlay, record, ukrainian(record)) == []
+    assert shipped_coverage("species", merge_of(overlay, ukrainian(record))) == "partial"
+
+
+def test_a_full_record_the_catalog_shows_partial_for_a_feature_without_a_block_is_a_warning():
+    """The catalog's conservative rule (owner's ruling): a feature with text and no block leaves the entry partial."""
+    record = record_of("subclass", "toh_ancient-dragons")
+    feature = {"name": "Dragon Tongue", "level": 1, "index": 0, "effects": note_block("full")}
+    overlay = {"source_key": "toh_ancient-dragons", "features": [feature], "coverage": "full", "notes": []}
+    assert problems(overlay, record) == []
+    assert "coverage is full, but the catalog would show it partial: a feature with text has no effects block" in (
+        warnings(overlay, record)
+    )
+
+
+def merge_of(overlay: dict, record: dict) -> dict:
+    return merge(record, overlay)["draft"]  # type: ignore[index]
+
+
+# ------------------------------------------------------------------------------------------------- features
+
+
+def test_a_feature_is_the_english_batchs_by_index_name_and_level():
+    record = record_of("subclass", "toh_ancient-dragons")
+    names = [(feature["name"], feature["level"]) for feature in record["draft"]["features"]]
+    assert names[:2] == [("Dragon Tongue", 1), ("Wyrmling Blessing", 1)]  # two of level 1: the name says which
+    overlay = proposal(record)
+    assert problems(overlay, record, ukrainian(record)) == []
+
+    wrong_name = copy.deepcopy(overlay)
+    wrong_name["features"][0]["index"] = 1
+    assert problems(wrong_name, record) == [
+        "features.0: the English feature #1 is 'Wyrmling Blessing', not 'Dragon Tongue'"
+    ]
+    wrong_level = copy.deepcopy(overlay)
+    wrong_level["features"][0]["level"] = 6
+    [found] = problems(wrong_level, record)
+    assert found.startswith("оверлей ефектів: features.0: риса #0 ('Dragon Tongue') має рівень 6, а в чернетці 1")
+    out_of_range = copy.deepcopy(overlay)
+    out_of_range["features"][0]["index"] = 9
+    [found] = problems(out_of_range, record)
+    assert "немає риси #9" in found
+    no_index = copy.deepcopy(overlay)
+    del no_index["features"][0]["index"]
+    assert problems(no_index, record) == ["оверлей ефектів: features.0: бракує полів index"]
+
+
+def test_the_ukrainian_batch_has_the_english_features_in_their_order():
+    record = record_of("subclass", "toh_ancient-dragons")
+    overlay = proposal(record)
+    translated = ukrainian(record)
+    translated["draft"]["features"].reverse()
+    levels = [feature["level"] for feature in record["draft"]["features"]]
+    [found] = problems(overlay, record, translated)
+    assert found.startswith("the Ukrainian batch: оверлей ефектів: features.0: ")
+    assert "має рівень 1, а в чернетці" in found  # its feature #0 is no longer of level 1
+    translated["draft"]["features"] = [*translated["draft"]["features"][::-1], {"name": "Зайва", "level": 20}]
+    assert problems(overlay, record, translated) == [
+        f"the Ukrainian features (levels {[*levels, 20]}) are not the English ones (levels {levels})"
+    ]
+
+
+# ------------------------------------------------------------------------------------------------- the files
+
+
+def write_batch(directory: Path, name: str, kind: str, *, uk: bool = True) -> tuple[Path, Path]:
+    english = directory / f"{name}.en.json"
+    write_json(english, fixture(kind))
+    if uk:
+        translated = {"records": [ukrainian(record) for record in fixture(kind)["records"]]}
+        write_json(directory / f"{name}.uk.json", translated)
+    out = overlay_path(english)
+    write_json(out, finished(parse_batch(fixture(kind))))
+    return english, out
+
+
+def test_the_command_is_quiet_and_0_for_clean_files(tmp_path, capsys):
+    for kind in KINDS:
+        write_batch(tmp_path / kind, f"{kind}-001", kind)
+    assert main([str(tmp_path)]) == 0
+    assert capsys.readouterr().out == ""
+
+
+def test_the_command_prints_key_and_reason_and_exits_1(tmp_path, capsys):
+    _, out = write_batch(tmp_path, "vom-001", "item")
+    overlay = read_json(out)
+    [ring] = [record for record in overlay["records"] if record["source_key"] == "vom_slatelight-ring"]
+    ring["effects"]["grants"][0]["range"] = 120
+    overlay["records"].append({"source_key": "vom_no-such-item", "coverage": "partial", "notes": []})
+    overlay["records"].append(copy.deepcopy(overlay["records"][0]))
+    write_json(out, overlay)
+    assert main([str(out)]) == 1
+    lines = capsys.readouterr().out.splitlines()
+    first = overlay["records"][0]["source_key"]
+    assert lines == [
+        f"{first}: оверлей ефектів: source_key {first} повторюється",
+        "vom_slatelight-ring: data.effects.grants.0.range: 120 is not in the English text",
+        "vom_no-such-item: not a record of the English batch",
+    ]
+
+
+def test_a_file_without_its_english_batch_or_no_overlay_is_a_problem(tmp_path, capsys):
+    english, out = write_batch(tmp_path, "vom-001", "item", uk=False)
+    assert check_file(out) == []  # no Ukrainian batch: checked against the English one only
+    assert [finding.line() for finding in check_file(english)] == [
+        f"{english}: not an effects overlay (*.effects.json)"
+    ]
+    english.unlink()
+    assert [finding.line() for finding in check_file(out)] == [f"{out}: no English batch vom-001.en.json next to it"]
+    write_json(english, fixture("item"))
+    out.write_text(json.dumps({"records": {}}), encoding="utf-8")
+    assert main([str(out)]) == 1
+    assert capsys.readouterr().out.startswith(f"{out}: not an effects overlay: ")
+
+
+@pytest.mark.parametrize("which", ["en", "uk"])
+@pytest.mark.parametrize(
+    ("content", "reason"),
+    [
+        ("{not json", "not a batch: "),
+        ('{"records": {}}', 'not a batch: expected {"records": [...]}'),
+        ('{"records": [{"source_key": "a"}]}', "not a batch: records.0: not a record with a source_key, a kind"),
+    ],
+)
+def test_a_malformed_batch_is_a_line_and_exit_1_not_a_traceback(tmp_path, capsys, which, content, reason):
+    """Final review M9."""
+    english, out = write_batch(tmp_path, "vom-001", "item")
+    batch = english.with_name(f"vom-001.{which}.json")
+    batch.write_text(content, encoding="utf-8")
+    assert main([str(out)]) == 1
+    [line] = capsys.readouterr().out.splitlines()
+    assert line.startswith(f"{batch}: {reason}")
+
+
+def test_a_record_missing_from_the_ukrainian_batch_is_a_problem(tmp_path):
+    english, out = write_batch(tmp_path, "vom-001", "item")
+    translated = read_json(english.with_name("vom-001.uk.json"))
+    key = read_json(out)["records"][0]["source_key"]
+    translated["records"] = [record for record in translated["records"] if record["source_key"] != key]
+    write_json(english.with_name("vom-001.uk.json"), translated)
+    assert [finding.line() for finding in check_file(out)] == [f"{key}: not a record of the Ukrainian batch"]
+
+
+def test_a_subspecies_without_its_parent_is_still_held_to_the_rules():
+    """The builder stops at a subspecies whose parent it is not given; homebrew's rules on effects still run."""
+    record = copy.deepcopy(record_of("species", "toh_pantheran"))
+    record["draft"]["data"]["subrace_of"] = "homebrew/species/hb-abcdefgh23"
+    proficiency = {"id": "proficiency-1", "type": "proficiency", "category": "skill", "keys": ["stealth"]}
+    effects = {"format": 1, "grants": [proficiency, {**proficiency, "keys": ["perception"]}], "coverage": "partial"}
+    feature = {"name": "Hunter's Charge", "level": 1, "index": 0, "effects": effects}
+    overlay = {"source_key": "toh_pantheran", "features": [feature], "coverage": "partial", "notes": []}
+    [found] = problems(overlay, record)
+    assert found.startswith("features.0.effects.grants.1.id: ")

@@ -1,0 +1,742 @@
+{
+  "records": [
+    {
+      "source_key": "toh_oath-of-the-guardian",
+      "features": [
+        {
+          "name": "Aura of Awareness",
+          "level": 7,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "initiative"
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Aura of Awareness (7): can't be surprised while not incapacitated and the 18th-level range increase stay text; the aura's allies are not on the sheet"
+      ]
+    },
+    {
+      "source_key": "toh_oath-of-the-hearth",
+      "features": [
+        {
+          "name": "Aura of the Hearth",
+          "level": 7,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "проти заклять і ефектів, що завдають урону холодом"
+              },
+              {
+                "id": "advantage-2",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "проти довготривалих наслідків перебування на холоді"
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Icewalker",
+          "level": 15,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "defense-1",
+                "type": "defense",
+                "mode": "resistance",
+                "damage": [
+                  "cold"
+                ]
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "defenses",
+                "text": "Льодоход: вас не можна стримати чи скам’янити холодом або кригою."
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Aura of the Hearth (7): no damage on a successful save against half cold damage, allies and the 18th-level range stay text",
+        "Icewalker (15): moving across and climbing icy surfaces and ice/snow difficult terrain stay text"
+      ]
+    },
+    {
+      "source_key": "toh_oath-of-the-plaguetouched",
+      "features": [
+        {
+          "name": "Aura of Radiant Energy",
+          "level": 7,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "defense-1",
+                "type": "defense",
+                "mode": "resistance",
+                "damage": [
+                  "necrotic"
+                ]
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Аура променистої енергії: коли ви або дружня істота влучаєте атакою зброєю ближнього бою по нежиті в межах 10 футів від вас, той, хто атакує, може обрати, чи завдасть атака променистого урону, чи урону свого звичайного типу. На 18-му рівні дистанція цієї аури збільшується до 30 футів."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Bulwark Against Death and Disease",
+          "level": 15,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "проти ефектів нежиті, що зменшують ваші показники характеристик"
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Bulwark Against Death and Disease (15): lay on hands cost of 1 hit point to cure a disease and the unreducible hit point maximum stay text"
+      ]
+    },
+    {
+      "source_key": "toh_old-wood",
+      "features": [
+        {
+          "name": "Forest's Defender",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "armor",
+                "keys": [
+                  "shield"
+                ]
+              },
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Shillelagh"
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "The Old Wood and Your Pact Boons",
+          "level": 3,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "spells",
+                "text": "Коли ви чаруєте дубинку, на ваш клинок угоди діє закляття незалежно від форми, якої він набуває."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Predatory Grace",
+          "level": 6,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-2",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Pass without Trace"
+                },
+                "uses": 1,
+                "per": "short",
+                "consumes_slot": false
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Nature's Endurance",
+          "level": 10,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "defenses",
+                "text": "Витривалість природи: ви отримуєте опір до урону від заклять рівня, який ви можете чарувати, або нижчого."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Avatar of the Wood",
+          "level": 14,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Аватар Лісу",
+                "activation": "bonus",
+                "text": "Ви можете перетворитися бонусною дією, і перетворення триває 1 хвилину. Під час перетворення: ваш клас захисту дорівнює 16 плюс ваш модифікатор Спритності; ви отримуєте чуття вібрацій з радіусом 30 футів, а ваші атаки досягають ще на 5 футів далі; ваші руки стають кігтями, подібними до гілок, і ви можете використовувати дію Атака, щоб атакувати кігтями. Ви володієте кігтями, і вони вважаються магічними для подолання опору й імунітету до немагічних атак і урону. Ви додаєте свій модифікатор Харизми до кидків атаки й урону кігтями. Урон рубаний, а кістка урону — d6. Якщо ви маєте вміння «Угода клинка», ваша атака кігтями отримує користь від ваших викликів, наче це зброя угоди; ваше вміння «Магія соку» змінюється на «Арканосинтез»: коли закляття 5-го рівня або нижчого чарують у межах 60 футів від вас, ви можете використати свою реакцію, щоб синтезувати магію. Закляття спрацьовує як зазвичай, але ви маєте 50-відсоткову імовірність відновити 1d10 хітів за кожен рівень закляття, що його начаровано."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Forest's Defender (1) cantrip does not count against cantrips known: the sheet may not model it",
+        "Predatory Grace (6): difficult-terrain and plant movement stay text"
+      ]
+    },
+    {
+      "source_key": "toh_path-of-booming-magnificence",
+      "features": [
+        {
+          "name": "Roar of Defiance",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Рик непокори",
+                "activation": "reaction",
+                "save": {
+                  "ability": "con",
+                  "dc": "8+prof+cha"
+                },
+                "text": "Доки лють не закінчиться, якщо істота в межах 5 футів від вас, що чула ваш «Рик непокори», завдає вам урону, ви можете використати реакцію, щоб проревіти на неї. Ваш нападник мусить досягти успіху в рятівному кидку Статури, інакше отримає 1d6 громового урону. КС дорівнює 8 + ваш бонус майстерності + ваш модифікатор Харизми. Урон, який ви завдаєте цим умінням, зростає до 2d6 на 10-му рівні. Коли істота отримала урон від цього вміння, ви не можете знову використати його проти цієї істоти під час цієї люті."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Running Leap",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "speed",
+                "text": "Стрибок з розбігу: доки ви в люті, коли ви робите стрибок у довжину з місця, ви можете стрибнути на кількість футів, що дорівнює вашому значенню Сили. З розбігом 10 футів ви можете стрибнути в довжину на кількість футів, що дорівнює подвоєному значенню вашої Сили."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Resonant Bellow",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Гучний рев",
+                "activation": "bonus",
+                "uses": 1,
+                "per": "short",
+                "text": "Бонусною дією ви можете видати могутній рик, що припиняє стан переляканого на вас і на кожній обраній вами істоті в межах 60 футів від вас, що може вас чути. Кожна істота, яка перестає бути переляканою, отримує 1d12 + ваш модифікатор Харизми (мінімум +1) тимчасових хітів на 1 годину."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Victorious Roar",
+          "level": 14,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-3",
+                "type": "action",
+                "name": "Тріумфальний рик",
+                "activation": "bonus",
+                "range": "30 футів",
+                "save": {
+                  "ability": "wis",
+                  "dc": "8+prof+cha"
+                },
+                "text": "Коли ви влучаєте щонайменше двома атаками за один хід, ви можете бонусною дією видати тріумфальний рик. Одна істота, яку ви бачите в межах 30 футів від себе, мусить зробити рятівний кидок Мудрості з КС, що дорівнює 8 + ваш бонус майстерності + ваш модифікатор Харизми. У разі провалу істота отримує психічний урон, що дорівнює вашому рівню варвара, і стає переляканою до кінця свого наступного ходу. У разі успіху вона отримує половину урону й не стає переляканою."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_path-of-mistwood",
+      "features": [
+        {
+          "name": "Bonus Proficiency",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "stealth"
+                ]
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "skills",
+                "text": "Бонусне володіння: якщо ви вже володієте Скритністю, ви отримуєте володіння іншою навичкою класу варвара на ваш вибір."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "From the Mist",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Misty Step"
+                },
+                "uses": "proficiency_bonus",
+                "per": "long"
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "From the Mist (6): mist and fog not hindering vision and the thrown-weapon attack in the same bonus action stay text",
+        "War Band's Passage (14): bringing up to two willing creatures along with misty step stays text"
+      ]
+    },
+    {
+      "source_key": "toh_path-of-the-dragon",
+      "features": [
+        {
+          "name": "Totem Dragon",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "language",
+                "keys": [
+                  "draconic"
+                ]
+              },
+              {
+                "id": "defense-1",
+                "type": "defense",
+                "mode": "resistance",
+                "choose": {
+                  "count": 1,
+                  "from": [
+                    "acid",
+                    "lightning",
+                    "fire",
+                    "poison",
+                    "cold"
+                  ]
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Wyrm Teeth",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Зуби змія",
+                "activation": "bonus",
+                "range": "5 футів",
+                "damage": {
+                  "dice": "1d8",
+                  "type": "piercing",
+                  "add": "str"
+                },
+                "text": "Доки ви в люті, ви можете бонусною дією зробити атаку своїм укусом ближнього бою проти однієї істоти, яку ви бачите в межах 5 футів від себе. Ви володієте укусом. Коли ви влучаєте ним, ваш укус завдає колотого урону, що дорівнює 1d8 + ваш модифікатор Сили, плюс урон типу, пов’язаного з вашим драконом-тотемом, що дорівнює вашому бонусу майстерності."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Aspect of the Dragon",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "armor_class",
+                "text": "Шкура дракона: клас захисту збільшується на 2 (образ обирають, коли входять в лють)."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "senses",
+                "text": "Зір дракона: ви маєте сліпе чуття на дистанції 60 футів (образ обирають, коли входять в лють)."
+              },
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "speed",
+                "text": "Крила дракона: доки крила є, ви маєте швидкість польоту 30 футів (образ обирають, коли входять в лють)."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Wyrm Lungs",
+          "level": 14,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Легені змія",
+                "activation": "action",
+                "range": "конус 60 футів",
+                "save": {
+                  "ability": "dex",
+                  "dc": "8+prof+con"
+                },
+                "text": "Доки ви в люті, ви можете дією зробити атаку зброєю подиху. Ви видихаєте свій подих конусом 60 футів. Кожна істота в зоні мусить зробити рятівний кидок Спритності (КС дорівнює 8 + ваш бонус майстерності + ваш модифікатор Статури), отримуючи 12d8 урону типу, пов’язаного з вашим драконом-тотемом, у разі провалу або половину цього урону в разі успіху."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Wyrm Teeth (3): proficiency with the bite has no dnd key; the extra damage of the totem dragon's type stays text",
+        "Aspect of the Dragon (10): Dragon Heart temporary hit points stay text"
+      ]
+    },
+    {
+      "source_key": "toh_path-of-the-herald",
+      "features": [
+        {
+          "name": "Oral Tradition",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "history",
+                  "performance"
+                ]
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "skills",
+                "text": "Усна традиція: якщо ви вже володієте однією з цих навичок, ваш бонус майстерності подвоюється для перевірок характеристики, які ви робите, використовуючи цю навичку."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Lorekeeper",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "spells",
+                "text": "Хранитель переказів: ви можете чарувати закляття ворожба, розуміння мов чи розпізнавання, але лише як ритуал. Після того як ви начаруєте закляття так, ви не можете використати це вміння знову, доки не завершите короткий або тривалий відпочинок."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Thunderous Oratory",
+          "level": 14,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "text": "Громове красномовство: доки ви в люті, ваші атаки завдають додаткових 2d6 громового урону. Якщо істота в люті завдяки вашому вмінню «Бойовий запал», її атаки зброєю завдають додаткових 1d6 громового урону."
+              },
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Громове красномовство",
+                "activation": "special",
+                "save": {
+                  "ability": "str",
+                  "dc": "8+prof+cha"
+                },
+                "text": "Коли ви або істота, на яку діє ваш «Бойовий запал», завдаєте критичного удару атакою зброєю ближнього бою, ціль мусить досягти успіху в рятівному кидку Сили (КС дорівнює 8 + ваш бонус майстерності + ваш модифікатор Харизми), інакше її відштовхне на відстань до 10 футів і збиє з ніг на додачу до будь-якого додаткового урону від критичного удару."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Lorekeeper (6): the three ritual spells share one use per rest and are ritual-only: a note, no spell effects"
+      ]
+    },
+    {
+      "source_key": "toh_path-of-the-inner-eye",
+      "features": [
+        {
+          "name": "Anticipatory Stance",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "armor_class",
+                "text": "Передбачлива стійка: вас не можна заскочити зненацька, якщо ви не недієздатні, а атаки проти вас до вашого першого ходу мають заваду."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "defenses",
+                "text": "Передбачлива стійка: якщо ви отримуєте урон до свого першого ходу, ви можете реакцією увійти в лють, отримавши опір до дробильного, колотого й рубаного урону від атаки, що це спричинила."
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Anticipatory Stance (3): the extra reactions at 8th and 18th level stay text"
+      ]
+    },
+    {
+      "source_key": "toh_path-of-thorns",
+      "features": [
+        {
+          "name": "Blossoming Thorns",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Квітучі шипи: коли ви влучаєте беззбройним ударом у люті, він завдає колотого урону 1d4 + ваш модифікатор Сили замість дробильного. Доки ви в люті, коли ви використовуєте дію Атака з беззбройним ударом, ви можете бонусною дією зробити один беззбройний удар. Урон зростає до 1d6 на 8-му рівні й до 1d8 на 14-му."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Thorned Grasp",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Колючий хват: коли ви використовуєте дію Атака, щоб схопити істоту, доки ви в люті, ціль отримує 1d4 колотого урону, якщо ваша перевірка захоплення успішна, і отримує 1d4 колотого урону на початку кожного вашого ходу, поки ви й далі тримаєте істоту схопленою й залишаєтеся в люті. На 10-му рівні цей урон збільшується до 2d4."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Nature's Blessing",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "text": "Благословення природи: шипи, які ви вирощуєте в люті, вважаються магічними для подолання опору й імунітету до немагічних атак і урону. Коли по вас влучає атака зброєю ближнього бою істоти в межах 5 футів від вас, доки ви в люті, ця істота отримує 1d4 колотого урону. На 10-му рівні цей урон збільшується до 2d4."
+              },
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Благословення природи: роззброєння",
+                "activation": "reaction",
+                "range": "5 футів",
+                "save": {
+                  "ability": "str",
+                  "dc": "8+prof+con"
+                },
+                "text": "Доки ви в люті, ви можете використати реакцію, щоб роззброїти істоту, яка влучає по вас зброєю ближнього бою в межах 5 футів від вас, піймавши її зброю у свої шипи замість того, щоб нападник отримував урон від ваших шипів. Нападник мусить досягти успіху в рятівному кидку Сили (КС дорівнює 8 + ваш модифікатор Статури + ваш бонус майстерності), інакше впустить зброю, якою атакував вас. Зброя падає до його ніг. Щоб ви могли використати цю реакцію, нападник мусить тримати зброю."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Toxic Infusion",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Отруйний настій",
+                "activation": "bonus",
+                "save": {
+                  "ability": "con",
+                  "dc": "8+prof+con"
+                },
+                "text": "Коли ви входите в лють або бонусною дією, доки ви в люті, ви можете просочити свої шипи токсинами на 1 хвилину. Доки ваші шипи просочені токсинами, перша істота, по якій ви влучаєте беззбройним ударом у кожному вашому ході, мусить досягти успіху в рятівному кидку Статури (КС дорівнює 8 + ваш модифікатор Статури + ваш бонус майстерності), інакше стає отруєною до кінця свого наступного ходу."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Thorn Barrage",
+          "level": 14,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-3",
+                "type": "action",
+                "name": "Шквал шипів",
+                "activation": "action",
+                "range": "10 футів",
+                "save": {
+                  "ability": "dex",
+                  "dc": "8+prof+con"
+                },
+                "damage": {
+                  "dice": "4d6",
+                  "type": "piercing"
+                },
+                "text": "Ви можете дією вистрілити шипами зі свого тіла, доки ви в люті. Кожна істота в межах 10 футів від вас мусить зробити рятівний кидок Спритності (КС дорівнює 8 + ваш модифікатор Статури + ваш бонус майстерності), отримуючи 4d6 колотого урону в разі провалу або половину цього урону в разі успіху."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

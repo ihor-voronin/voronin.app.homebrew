@@ -1,0 +1,1077 @@
+{
+  "notes": [
+    "Spells {\"open5e\": <source_key>} are wave-1 homebrew spells (content/open5e/spell): the import resolves each to {\"homebrew\": <entry id>} before building, as it does for subclass spells."
+  ],
+  "records": [
+    {
+      "source_key": "vom_saddle-of-the-cavalry-casters",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "concentration",
+            "against": "поки ви сидите верхи в цьому сідлі"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Поки ви сидите верхи в цьому сідлі, ви маєте перевагу на будь-які перевірки, щоб утриматися верхи."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "disadvantage on opportunity attacks against the mount or its rider is an effect on others while the mount wears the saddle: text only"
+      ]
+    },
+    {
+      "source_key": "vom_sand-arrow",
+      "coverage": "partial",
+      "notes": [
+        "on-hit speed reduction and the DC 11 Constitution save are effects on the target: text only",
+        "item_base (arrow) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
+      ]
+    },
+    {
+      "source_key": "vom_sand-suit",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "language",
+            "keys": [
+              "abyssal"
+            ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Ви можете рухатися крізь немагічну необроблену землю й камінь зі своєю швидкістю. Роблячи це, ви не порушуєте матеріал, крізь який рухаєтеся."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "defenses",
+            "text": "Оскільки душі, що колись наповнювали апаксрусла, залишаються всередині броні, ви вразливі до ефектів, які відчувають дияволів, обирають їх за ціль або завдають їм шкоди, як-от Божественна кара паладина чи Первісна обізнаність слідопита."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Піщаний потік",
+            "text": "Реакцією, коли по вас влучає атака, ви можете витратити 1 заряд і змусити броню текти, мов пісок. Киньте 1d12 і зменште отриманий вами урон на випале число.",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sandals-of-sand-skating",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Поки ви носите ці сандалі в пустелі, на пляжі чи в іншому піщаному середовищі, ваша швидкість ходьби стає 30 футів, якщо вона не вища, а ваша швидкість не зменшується в немагічній складній місцевості з піску. Крім того, коли ви виконуєте дію Ривок по піску, додатковий рух, який ви отримуєте, удвічі більший за вашу швидкість замість рівного їй. Наприклад, зі швидкістю 30 футів ви можете пройти до 90 футів за свій хід, якщо робите ривок по піску."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sandals-of-the-desert-wanderer",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "fire"
+            ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Ви ігноруєте складну місцевість, створену пухким або глибоким піском, і можете витримувати температуру до 150 градусів за Фаренгейтом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sanguine-lance",
+      "item_base": {
+        "kind": "weapon",
+        "key": "lance"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте цим списом по істоті, що має кров, ціль отримує додатково 1d6 некротичного урону, а ви відновлюєте хіти в кількості, що дорівнює половині завданого некротичного урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_satchel-of-seawalking",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Жменя солі",
+            "text": "Ви можете дією жбурнути жменю цієї солі на поверхню вільної ділянки води. Вода в кубі зі стороною 5 футів твердне на 1 хвилину, нагадуючи зеленувато-блакитне скло. Цей куб плаває й витримує до 750 фунтів. Коли тривалість спливає, затверділа вода зловісно тріскається й повертається до рідкого стану. Якщо ви жбурнете сіль у зайняту ділянку, вода ненадовго згущується, а потім безслідно розтікається. Якщо торбу відкрити під водою, вона руйнується, бо її вміст назавжди твердне. Щойно з торби дістали п’ять жменьок солі, нею не можна користуватися до наступного світанку.",
+            "activation": "action",
+            "uses": 5,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scale-mail-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня оберігає. Бонус визначається її рідкісністю. Броня захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the AC bonus against one creature type is \"determined by its rarity\" and the text gives no number: note only, no magic_bonus",
+        "item_base «scale mail» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_scale-mail-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня оберігає. Бонус визначається її рідкісністю. Броня захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the AC bonus against one creature type is \"determined by its rarity\" and the text gives no number: note only, no magic_bonus",
+        "item_base «scale mail» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_scale-mail-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня оберігає. Бонус визначається її рідкісністю. Броня захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the AC bonus against one creature type is \"determined by its rarity\" and the text gives no number: note only, no magic_bonus",
+        "item_base «scale mail» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_scarab-of-rebirth",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Скарабей відродження",
+            "text": "Коли ви промовляєте командне слово скарабея, він вгризається у вашу плоть; ви можете промовити командне слово ще раз, щоб вийняти скарабея. Поки скарабей закріплений у вашій плоті, ви отримуєте таке:\n- Вам більше не потрібно їсти й пити.\n- Ви можете магічно відчувати присутність нежиті та визначати місцезнаходження будь-якої нежиті в межах 30 футів від вас.\n- Ваш максимум хітів зменшується на 10.\n- Якщо ви помираєте, ви повертаєтеся до життя з половиною свого максимуму хітів на початку свого наступного ходу. Скарабей не може повернути вас до життя, якщо вам відтяли голову, вас дезінтегрували, розчавили чи вас спіткало подібне знищення всього тіла. Після цього скарабей виходить із вашого тіла й завмирає. Його не можна використати знову, доки не спливе 14 днів.",
+            "activation": "special"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scent-sponge",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Увібрати запах",
+            "text": "Ви можете дією торкнутися губкою істоти чи предмета, і запах цілі увіллється в губку. Непокірна ціль може зробити рятівний кидок Спритності з КС 13, і в разі успіху губка на неї не діє. Протягом 1 години після поглинання запаху ціль не видає жодного запаху, і її не можуть виявити чи вистежити істоти, закляття чи інші ефекти, що покладаються на нюх, щоб виявити чи вистежити ціль.",
+            "activation": "action",
+            "save": {
+              "ability": "dex",
+              "dc": 13
+            }
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Приховати запах",
+            "text": "Ви можете дією провести губкою по істоті чи предмету, приховавши її природний запах запахом, що зберігається в губці. Непокірна ціль може зробити рятівний кидок Спритності з КС 13, і в разі успіху губка на неї не діє. Протягом 1 години після того, як її запах приховано, ціль видає запах істоти чи предмета, що був збережений у губці. Ефект закінчується раніше, якщо запах цілі замінено іншим запахом із губки або якщо запах змито, що вимагає ретельного миття протягом 10 хвилин з милом і водою чи подібними матеріалами. Губка може зберігати запах необмежено довго, але лише один запах одночасно.",
+            "activation": "action",
+            "save": {
+              "ability": "dex",
+              "dc": 13
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scepter-of-majesty",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Enthrall"
+            },
+            "dc": 15,
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the follow-up (1d6 creatures dominated, charmed subjects get advantage after a Headdress of Majesty) changes the spell and stays text"
+      ]
+    },
+    {
+      "source_key": "vom_scimitar-of-fallen-saints",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо ви помираєте, будучи настроєним на меч, ви отримуєте ефект закляття тихий спочинок. Цей ефект триває, доки на меч не настроїться інша істота."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scimitar-of-the-desert-winds",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Тримаючи цю шаблю або носячи її з собою, ви можете витримувати температуру від –50 до 150 градусів за Фаренгейтом без додаткового захисту."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scorpion-feet",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Ваша швидкість не зменшується в магічній чи немагічній складній місцевості з піску. Ви не залишаєте слідів чи інших ознак свого проходу піщаною місцевістю."
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "проти природних небезпек, де піщана стихія є загрозою"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти природних небезпек, де піщана стихія є загрозою"
+          },
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "damage": [
+              "poison"
+            ]
+          },
+          {
+            "id": "advantage-3",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти отруєння"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scoundrels-gambit",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Magic Missile"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Після використання трубку не можна використати для чарування магічної стріли знову, доки не спливе 12 годин."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the 12-hour limit has no per value in the contract (short/long/dawn/dusk): a note, the spell has no use limit on the sheet"
+      ]
+    },
+    {
+      "source_key": "vom_scourge-of-devotion",
+      "item_base": {
+        "kind": "weapon",
+        "key": "flail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Зброя завдає рубаного урону замість дробильного."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Ритуал самобичування",
+            "text": "Ви можете витратити 10 хвилин, користуючись батогом у ритуалі самобичування, що можна робити під час короткого відпочинку. Якщо ви це робите, ваш максимум хітів зменшується на 2d8. Це зменшення максимуму хітів не можна зняти закляттям вище відновлення чи подібною магією, і воно триває, доки ви не завершите тривалий відпочинок.",
+            "activation": "minute"
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "concentration",
+            "against": "поки ваш максимум хітів зменшено"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scouts-coat",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите це пальто, ви можете витримувати температуру до –100 градусів за Фаренгейтом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_screaming-skull",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Череп-крикун",
+            "text": "Ви можете дією покласти череп на землю, стіл чи іншу поверхню й активувати його командним словом. Магія черепа спрацьовує, коли істота підходить до нього на 5 футів, не промовивши цього командного слова. Череп випромінює зелене сяйво з очних ямок, яке створює тьмяне світло в радіусі 15 футів, левітує на висоті до 3 футів і видає пронизливий крик упродовж 1 хвилини, що чутно на відстані до 600 футів. Череп має КЗ 13 і 5 хітів. Якщо його знищено, поки він активний, він вивільняє спалах некромантичної енергії. Кожна істота в межах 5 футів від черепа мусить успішно пройти рятівний кидок Мудрості з КС 11, інакше вона буде переляканою до кінця свого наступного ходу.",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scrimshaw-comb",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Invisibility"
+            },
+            "cost": {
+              "charges": 1
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "На відміну від стандартної версії закляття невидимість, ви невидимі лише для істот-нежиті. Однак ви можете атакувати істот, які не є нежиттю (а отже, не зазнають впливу закляття), не припиняючи ефекту. Чарування закляття, як зазвичай, перериває ефект."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the comb casts a changed invisibility (only to undead): the sheet casts the standard spell, the change is a note"
+      ]
+    },
+    {
+      "source_key": "vom_scrimshaw-parrot",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:perception",
+            "against": "що покладаються на зір"
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Comprehend Languages"
+            }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Запис звуків",
+            "text": "Ви можете дією промовити командне слово й активувати папугу. Він записує до 2 хвилин звуків у межах 30 футів від себе. Ви можете торкнутися папуги будь-коли (дія не потрібна), зупинивши запис. Наказ папузі записувати нові звуки перезаписує попередній запис. Ви можете бонусною дією промовити інше командне слово, і папуга повторить звуки, які почув. Ефекти, що обмежують чи блокують звук, як-от зачинені двері чи закляття тиша, так само обмежують чи блокують звуки, які записує папуга.",
+            "activation": "action"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scroll-of-fabrication",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Малювання предмета",
+            "text": "Ви можете намалювати на поверхні цього чистого сувою зображення будь-якого предмета розміру Великий або менше. Коли малюнок завершено, він стає справжнім немагічним тривимірним предметом. Так, малюнок наплічника стає справжнім наплічником, який ви можете використовувати для зберігання й перенесення предметів. Будь-який предмет, створений сувоєм, можна знищити закляттям розвіювання магії, піднісши його в зону поля антимагії або за подібних обставин. Ніщо, створене сувоєм, не може коштувати більше ніж 25 зм. Якщо ви намалюєте предмет більшої вартості, як-от діамант, предмет виглядатиме справжнім, але ближчий огляд покаже, що він зроблений зі скла, пасти, кістки чи іншого поширеного або безцінного матеріалу. Предмет лишається на 24 години або доки ви не розвієте його бонусною дією. Сувій не можна використати так знову до наступного світанку.",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sea-witchs-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово «пам’ять»",
+            "text": "Ви можете бонусною дією промовити командне слово цього магічного меча («пам’ять»), через що повітря навколо клинка починає мерехтіти блідим фіолетовим сяйвом. Це сяйво створює яскраве світло в радіусі 20 футів і тьмяне світло ще на 20 футів. Поки меч світиться, він завдає додатково 2d6 психічного урону будь-якій цілі, по якій влучає. Сяйво триває, доки ви знову не промовите командне слово бонусною дією або доки ви не впустите чи не заховаєте меч у піхви.",
+            "activation": "bonus"
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Психічний відгук",
+            "text": "Коли істота отримує від меча психічний урон, ви можете вирішити, щоб вона зробила рятівний кидок Мудрості з КС 15. У разі провалу ви отримуєте 2d6 психічного урону, а істота приголомшена до кінця свого наступного ходу. Після використання цією властивістю меча не слід користуватися знову до наступного світанку. Щоразу, коли її використано раніше, психічний урон, який ви отримуєте, зростає на 2d6.",
+            "activation": "special",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_searing-whip",
+      "item_base": {
+        "kind": "weapon",
+        "key": "whip"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте по істоті цією зброєю, істота отримує додатково 1d4 променистого урону. Коли ви викидаєте 20 на кидку атаки цією зброєю, ціль засліплена до кінця свого наступного ходу."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Пекучий промінь",
+            "text": "Тримаючи батіг, ви можете дією витратити 1 його заряд, щоб перетворити батіг на пекучий промінь світла. Оберіть одну істоту, яку бачите в межах 30 футів від себе, і зробіть проти неї один кидок атаки цим батогом. Якщо атака влучає, ця істота та кожна істота на лінії завширшки 5 футів між вами й ціллю отримує урон, ніби по ній влучив цей батіг. Увесь цей урон променистий. Якщо ціль є нежиттю, ви маєте перевагу на кидок атаки.",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "charges also regain after 1 minute under a daylight spell: the contract has no such trigger, text only"
+      ]
+    },
+    {
+      "source_key": "vom_second-wind",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Друге дихання",
+            "text": "Коли вам бракує дихання або ви задихаєтеся, ви можете реакцією активувати кільце. Кристал розбивається, і повітря наповнює ваші легені, дозволяючи вам і далі затримувати дихання на кількість хвилин, що дорівнює 1 + ваш модифікатор Статури (мінімум 30 секунд). Розбитий кристал магічно відновлюється на наступному світанку.",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_seelie-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох розсипається дощем пахучих пелюсток квітів, які розносить раптовий вітер."
+        },
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks:cha",
+            "against": "зроблені, щоб вплинути на фей чи взаємодіяти з ними"
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Charm Person"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Conjure Woodland Beings"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Disguise Self"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Pass without Trace"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Tree Stride"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Vicious Mockery"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Відсіч феям: коли ви влучаєте по феї атакою ближнього бою цим посохом, ви можете витратити 1 заряд, щоб завдати цілі додатково 2d6 променистого урону. Якщо фея має злий світогляд, додатковий урон зростає до 4d6, а ціль мусить успішно пройти рятівний кидок Мудрості з КС 15, інакше вона буде переляканою вами до початку вашого наступного ходу."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Rebuke Fey is on a hit and spends 1 charge: a note, the sheet does not deduct the charge",
+        "magic quarterstaff without a +N: no magic_bonus"
+      ]
+    },
+    {
+      "source_key": "vom_selkets-bracer",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 4,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4"
+          }
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "poisoned"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Чуття вібрацій",
+            "text": "Ви можете бонусною дією витратити 1 заряд, щоб отримати чуття вібрацій на дистанції 30 футів на 1 хвилину.",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            }
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Отруйна зброя",
+            "text": "Ви можете бонусною дією витратити 2 заряди, щоб вкрити зброю, якої торкаєтеся, отрутою. Отрута лишається 1 хвилину або доки атака цією зброєю не влучить по істоті. Ця істота мусить успішно пройти рятівний кидок Статури з КС 15, інакше вона буде отруєна до кінця свого наступного ходу.",
+            "activation": "bonus",
+            "cost": {
+              "charges": 2
+            },
+            "save": {
+              "ability": "con",
+              "dc": 15
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_seneschals-gloves",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Відмикання й нечутні двері",
+            "text": "Рукавиці мають бути настроєні на певне придатне для життя місце зі стінами, дахом і дверима, перш ніж ви зможете настроїтися на них. Щоб настроїти рукавиці на місце, ви мусите залишити їх у цьому місці на 24 години. Поки ви носите рукавиці, ви можете відімкнути будь-який немагічний замок у настроєному місці, торкнувшись замка, а будь-який звичайний прохід, який ви відчиняєте в цьому місці, носячи ці рукавиці, відчиняється нечутно."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Клацання пальцями",
+            "text": "Дією ви можете клацнути пальцями, і кожен немагічний прохід у межах 30 футів від вас негайно зачиняється й замикається (якщо можливо), доки його ніщо не перегороджує. (Перегороджені проходи лишаються відчиненими.) Після використання цю властивість рукавиць не можна використати знову до наступного світанку.",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sentinel-portrait",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Ступити в картину",
+            "text": "Ви можете витратити 5 футів руху, щоб ступити в картину. Тоді картина здається портретом вас на тлі того, що там уже було. Перебуваючи в картині, ви нерухомі, якщо не використаєте бонусну дію, щоб вийти з неї. Ваші відчуття все одно працюють, і ви можете користуватися ними, ніби були в просторі портрета. Ви лишаєтеся неушкодженим, якщо картину пошкоджено, але якщо її знищено, вас негайно викидає в найближчий вільний простір.",
+            "activation": "special"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_serpent-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, вирізьблена голова змії звивається й магічно пожирає решту посоха, знищуючи його."
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "poison"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Cloudkill"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Detect Poison and Disease"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_poisoned-volley"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Protection from Poison"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Poison Spray"
+            }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Змієва подоба",
+            "text": "Тримаючи посох, ви можете дією зачарувати на собі перевтілення, обернувшись на змію чи вужа з показником небезпеки 2 або нижче. Перебуваючи в подобі змії, ви зберігаєте значення Інтелекту, Мудрості й Харизми. Ви можете лишатися в подобі змії до 1 хвилини й можете повернутися до своєї звичайної форми дією. Після використання цю властивість не можна використати знову до наступного світанку.",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_serpentine-bracers",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "armor_class-1",
+            "type": "armor_class",
+            "mode": "bonus",
+            "value": 1,
+            "when": [
+              "unarmored",
+              "no_shield"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Змії-наручі",
+            "text": "Ви можете дією промовити командне слово наручів і кинути їх на землю у двох вільних просторах у межах 10 футів від вас. Наручі стають двома удавами під вашим керуванням і діють у власні значення ініціативи. Використавши бонусну дію, щоб знову промовити командне слово, ви повертаєте наруч до звичайної форми в просторі, який раніше займала змія. У свій хід ви можете подумки наказувати кожній змії, якщо вона в межах 60 футів від вас і ви не недієздатні. Ви вирішуєте, яку дію виконають змії та куди рушать у свої наступні ходи, або можете віддати їм загальний наказ, як-от атакувати ваших ворогів чи охороняти місце. Якщо хіти змії опускаються до 0, вона гине, повертається до форми наруча й не може отримати наказ знову стати змією, доки не спливе 2 дні. Якщо змія повертається до форми наруча, не втративши всіх своїх хітів, вона відновлює їх усі й не може отримати наказ знову стати змією до наступного світанку.",
+            "activation": "action"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_serpents-scales",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "poison"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Подоба змії",
+            "text": "Носячи броню, ви можете дією зачарувати на собі перевтілення, обернувшись на гігантську отруйну змію. Перебуваючи в подобі змії, ви зберігаєте значення Інтелекту, Мудрості й Харизми. Крім того, вам не потрібно підтримувати концентрацію на закляття, а перетворення триває 1 годину, доки ви не повернетеся до звичайної форми бонусною дією або доки ваші хіти не впадуть до 0 чи ви не помрете. Броню не можна використати так знову до наступного світанку.",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_serpents-tooth",
+      "item_base": {
+        "kind": "weapon",
+        "key": "spear"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним списом, ціль отримує додатково 1d6 отруйного урону."
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:acrobatics"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

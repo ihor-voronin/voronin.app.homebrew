@@ -1,0 +1,1930 @@
+{
+  "notes": [
+    "Spells {\"open5e\": <source_key>} are wave-1 homebrew spells (content/open5e/spell): the import resolves each to {\"homebrew\": <entry id>} before building, as it does for subclass spells."
+  ],
+  "records": [
+    {
+      "source_key": "vom_staff-of-the-four-winds",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох розсипається на попіл, який розносить вітерець."
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_circle-of-wind"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Feather Fall"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Gust of Wind"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_wind-tunnel"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Wind Walk"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Wind Wall"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_wresting-wind"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-8",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_wind-lash"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "storm god's doom* (3 charges): no such spell in dnd or wave 1, left as text"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-the-lantern-bearer",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Light"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Ви можете дією за бажанням зачарувати з нього закляття світло, але світло може виходити лише з гака посоха."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо на гаку посоха висить ліхтар і ви заклинач, ви можете використовувати посох як осередок чарування. Коли ви чаруєте закляття, що завдає вогняного чи променистого урону, використовуючи цей посох як свій осередок чарування, ви отримуєте бонус +1 до кидка атаки закляття або КС рятівного кидка від закляття зростає на 1 (на ваш вибір)."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "lantern benefits (control of the light, flame can't be extinguished) stay text: no form for them"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-the-peaks",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох розбивається на дрібні кам’яні уламки й знищується."
+        },
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "attack:spell",
+            "value": 2
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Control Weather"
+            },
+            "cost": {
+              "charges": 8
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_fault-line"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Gust of Wind"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Ice Storm"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Jump"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_snow-boulder"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "name_en": "Wall of Stone"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Ви маєте імунітет до дії великої висоти й лютих морозів, як-от переохолодження й обмороження."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Кам’яний удар",
+            "activation": "special",
+            "cost": {
+              "charges": 5
+            },
+            "save": {
+              "ability": "con",
+              "dc": 17
+            },
+            "damage": {
+              "dice": "10d6",
+              "type": "force"
+            },
+            "text": "Коли ви влучаєте цим посохом по істоті чи предмету, зробленому з каменю чи землі, ви можете витратити 5 його зарядів, щоб розтрощити ціль. Ціль мусить зробити рятівний кидок Статури з КС 17, отримуючи додатково 10d6 силового урону в разі провалу або половину цього урону в разі успіху. Якщо ціль є предметом, який хтось носить чи тримає, рятівний кидок мусить зробити істота, що його носить чи тримає, але урон отримує лише предмет. Якщо цей урон опускає хіти цілі до 0, вона розбивається й знищується."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_staff-of-the-scion",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, око розріджується, а посох зморщується й скручується в почорнілу димну руїну та знищується."
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "fire"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Augury"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Barkskin"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Confusion"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Entangle"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Wall of Fire"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Хмара жару",
+            "activation": "action",
+            "cost": {
+              "charges": 2
+            },
+            "range": "10 футів",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "6d6",
+              "type": "fire"
+            },
+            "text": "Тримаючи посох, ви можете дією витратити 2 заряди, щоб випустити з посоха хмару розпечених жарин. Кожна істота в межах 10 футів від вас мусить зробити рятівний кидок Статури з КС 15, отримуючи 21 (6d6) вогняного урону в разі провалу або половину цього урону в разі успіху. Хмара жару лишається до початку вашого наступного ходу, роблячи зону слабко затемненою для істот, окрім вас. Вітер зі швидкістю щонайменше 10 миль на годину розвіює хмару й закінчує ефект."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Вогненний удар",
+            "activation": "special",
+            "cost": {
+              "charges": 1
+            },
+            "damage": {
+              "dice": "2d6",
+              "type": "fire"
+            },
+            "text": "Коли ви влучаєте атакою ближнього бою посохом, ви можете витратити 1 заряд, щоб завдати цілі додатково 2d6 вогняного урону."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Вогненний удар: якщо ви отримуєте вогняний урон, володіючи посохом, ви маєте перевагу на кидки атаки ним до кінця свого наступного ходу."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_staff-of-the-treant",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold",
+              "necrotic"
+            ]
+          },
+          {
+            "id": "defense-2",
+            "type": "defense",
+            "mode": "vulnerability",
+            "damage": [
+              "fire",
+              "radiant"
+            ]
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "attack:weapon",
+            "against": "проти аберацій і нежиті"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "attack:spell",
+            "against": "проти аберацій і нежиті"
+          },
+          {
+            "id": "advantage-3",
+            "type": "advantage",
+            "on": "saving_throws",
+            "disadvantage": true,
+            "against": "проти закляттів та інших магічних ефектів від фей і рослин"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Єдність із лісом: тримаючи цей посох, ваш КЗ не може бути меншим за 16, хоч би яку броню ви носили, і вас не можна вистежити, коли ви мандруєте місцевістю з надмірною рослинністю, як-от ліс чи луки."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Друг дерев",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "60 футів",
+            "text": "Тримаючи цей посох, ви можете дією оживити дерево, яке бачите в межах 60 футів від себе. Дерево використовує статистику ожилого дерева й дружнє до вас і ваших супутників. Киньте ініціативу для дерева, яке має власні ходи. Воно виконує будь-які словесні накази, які ви йому віддаєте (ваша дія не потрібна), якщо вони не завдають прямої шкоди іншим деревам чи природному світові. Якщо ви не віддаєте дереву наказів, воно захищається від ворожих істот, а в іншому не виконує жодних дій. Після використання цю властивість не можна використати знову до наступного світанку."
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Шановане дерево",
+            "text": "Якщо ви витрачаєте 1 годину в мовчазній шані біля підніжжя дерева розміру Величезний або більшого, ви можете дією встромити цей посох у ґрунт над корінням дерева й пробудити дерево як трента. Трент не підпорядковується вам, але вважає вас другом, доки ви не шкодите йому чи природі навколо нього. Киньте d20. Якщо випаде 1, посох пускає коріння в землю, виростаючи в саджанець і втрачаючи свою магію. В іншому разі, пробудивши трента цим посохом, ви не можете зробити це знову, доки не мине 30 днів."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "AC floor of 16 is a note: the model has no minimum-AC form"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-the-unhatched",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d4+1"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох розсипається на порох і знищується."
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Chill Touch"
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Minor Illusion"
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Bane"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Protection from Evil and Good"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Некротичний удар",
+            "activation": "special",
+            "cost": {
+              "charges": 1
+            },
+            "damage": {
+              "dice": "1d8",
+              "type": "necrotic"
+            },
+            "text": "Коли ви влучаєте атакою ближнього бою посохом, ви можете витратити 1 заряд, щоб завдати цілі додатково 1d8 некротичного урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_staff-of-the-white-necromancer",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, кістяний посох розсипається на порох."
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "False Life"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Gentle Repose"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_heartstop"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Death Ward"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Raise Dead"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Revivify"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_shared-sacrifice"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-8",
+            "type": "spell",
+            "spell": {
+              "name_en": "Speak with Dead"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-9",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_bless-the-dead"
+            }
+          },
+          {
+            "id": "spell-10",
+            "type": "spell",
+            "spell": {
+              "name_en": "Spare the Dying"
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_staff-of-thorns",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, шипи негайно опадають з посоха, і він стає немагічною бойовою жердиною."
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Barkskin"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Entangle"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Speak with Plants"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Spike Growth"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Wall of Thorns"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Шипастий удар: коли ви влучаєте атакою ближнього бою посохом, ви можете витратити до 3 його зарядів. За кожен витрачений заряд ціль отримує додатково 1d6 колотого урону."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Thorned Strike spends a variable number of charges (up to 3): a note, the sheet does not deduct them"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-voices",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, вирізьблені на посоху вуста спільно зітхають і зачиняються, а посох стає немагічною бойовою жердиною."
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "deafened"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Divine Word"
+            },
+            "cost": {
+              "charges": 7
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Magic Mouth"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Speak with Animals"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Speak with Dead"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Speak with Plants"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Word of Recall"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "name_en": "Vicious Mockery"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Тримаючи цей посох, ви можете діяти нормально в зонах, де звук неможливий, як-от у зоні закляття тиша."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Громовий крик",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "конус 15 футів",
+            "damage": {
+              "dice": "2d8",
+              "type": "thunder"
+            },
+            "text": "Тримаючи посох, ви можете дією витратити 1 заряд і випустити з нього хор могутніх криків конусом 15 футів. Кожна істота в зоні мусить зробити рятівний кидок Статури. У разі провалу істота отримує 2d8 громового урону й оглухла на 1 хвилину. У разі успіху істота отримує половину урону й оглухла до кінця свого наступного ходу. Оглухла істота може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху завершуючи ефект на собі."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "voice carried up to 1,000 feet stays text: no form",
+        "Thunderous Shout gives no save DC in the text: the action has no save field"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-winter-and-ice",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 20,
+          "recharge": {
+            "on": "dawn",
+            "amount": "2d8+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох зберігає опір урону холодом, але втрачає всі інші властивості. Якщо випаде 20, посох відновлює 1d8 + 2 заряди."
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_boreass-breath"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Cone of Cold"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_curse-of-boreas"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Ice Storm"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_flurry"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_freezing-fog"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "name_en": "Otiluke’s Freezing Sphere"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-8",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_frozen-razors"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-9",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_gliding-step"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-10",
+            "type": "spell",
+            "spell": {
+              "name_en": "Sleet Storm"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-11",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_snow-boulder"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-12",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_triumph-of-ice"
+            },
+            "cost": {
+              "charges": 7
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-13",
+            "type": "spell",
+            "spell": {
+              "name_en": "Wall of Ice"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-14",
+            "type": "spell",
+            "spell": {
+              "name_en": "Chill Touch"
+            }
+          },
+          {
+            "id": "spell-15",
+            "type": "spell",
+            "spell": {
+              "name_en": "Ray of Frost"
+            }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відплатний удар",
+            "activation": "action",
+            "range": "сфера радіусом 30 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 17
+            },
+            "text": "Ви можете дією зламати посох об коліно чи об тверду поверхню, виконавши відплатний удар. Посох знищується й вивільняє решту своєї магії у вибуху, що розширюється, заповнюючи сферу радіусом 30 футів із центром на ньому. Ви маєте 50-відсоткову ймовірність миттєво перенестися на випадковий план існування, уникнувши вибуху. Якщо вам не вдається уникнути ефекту, ви отримуєте урон холодом, що дорівнює 16 × кількість зарядів у посоху. Кожна інша істота в зоні мусить зробити рятівний кидок Спритності з КС 17. У разі провалу істота отримує кількість урону холодом залежно від того, як далеко вона від точки початку, як показано в такій таблиці. У разі успіху істота отримує половину цього урону. Відстань від початку / урон: 10 фт. або ближче — 8 × кількість зарядів у посоху; 11–20 фт. — 6 × кількість зарядів у посоху; 21–30 фт. — 4 × кількість зарядів у посоху."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "frostbite* (5 charges): no such spell in wave 1 (dnd's Frostbite is another spell), left as text"
+      ]
+    },
+    {
+      "source_key": "vom_standard-of-divinity-glaive",
+      "item_base": {
+        "kind": "weapon",
+        "key": "glaive"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_standard-of-divinity-halberd",
+      "item_base": {
+        "kind": "weapon",
+        "key": "halberd"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_standard-of-divinity-lance",
+      "item_base": {
+        "kind": "weapon",
+        "key": "lance"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_standard-of-divinity-pike",
+      "item_base": {
+        "kind": "weapon",
+        "key": "pike"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_steadfast-splint",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти зачарування чи переляку"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "проти закляттів та ефектів, що переміщують вас супроти вашої волі"
+          },
+          {
+            "id": "advantage-3",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти закляттів та ефектів, що переміщують вас супроти вашої волі"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_stinger",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Паралізувальна отрута",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "text": "Коли ви влучаєте по істоті атакою цією зброєю, ви можете бонусною дією впорснути в ціль паралізувальну отруту. Ціль мусить успішно пройти рятівний кидок Статури з КС 15, інакше буде паралізована на 1 хвилину. Вона може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху завершуючи ефект на собі. Істоти з імунітетом до отрути мають імунітет і до паралізувальної отрути цього кинджала. Кинджал не можна використати так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_stolen-thunder",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте 1d20. Якщо випаде 1, він стає немагічним барабаном. Однак якщо ви робите перевірку Харизми (Виступ), граючи на немагічному барабані, і викидаєте 20, пристрасть вашого виступу відновлює силу предмета, повертаючи його властивості й даючи йому 1 заряд."
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "damage": [
+              "thunder"
+            ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки цей барабан при вас, але не в руках, ви маєте опір громовому урону."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Громова відсіч",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "save": {
+              "ability": "con",
+              "dc": 17
+            },
+            "damage": {
+              "dice": "2d8",
+              "type": "thunder"
+            },
+            "text": "Якщо по вас влучає атака ближнього бою, поки ви використовуєте барабан як щит, ви можете реакцією витратити 1 заряд, щоб викликати громову відсіч. Нападник мусить зробити рятівний кидок Статури з КС 17. У разі провалу нападник отримує 2d8 громового урону й відштовхується від вас на відстань до 10 футів. У разі успіху нападник отримує половину урону й не відштовхується. Барабан видає громовий гуркіт, чутний на відстані до 300 футів."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "extra recharge of 1 charge per 10 thunder damage ignored stays text: the model has one recharge rule"
+      ]
+    },
+    {
+      "source_key": "vom_stone-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, на поверхні посоха з’являються сотні тріщин, і він розсипається на крихітні шматочки каменю."
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_earthskimmer"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_entomb"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Flesh to Stone"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Meld into Stone"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Stone Shape"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Stoneskin"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "name_en": "Wall of Stone"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-8",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_pummelstone"
+            }
+          },
+          {
+            "id": "spell-9",
+            "type": "spell",
+            "spell": {
+              "name_en": "True Strike"
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_stonechewer-gauntlets",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Поки ви носите ці рукавиці, ви не можете тримати зброю чи предмет і не можете лазити чи виконувати інші точні дії, що потребують використання ваших рук."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте по істоті беззбройною атакою, носячи ці рукавиці, беззбройна атака завдає додатково 1d4 колотого урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_stonedrift-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох розсипається на порох і знищується."
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Animate Objects"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Earthquake"
+            },
+            "cost": {
+              "charges": 8
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Passwall"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Stone Shape"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Оживлення предметів — лише кам’яні предмети; прохід у стіні — лише кам’яні поверхні."
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "language",
+            "keys": [
+              "primordial"
+            ]
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks:cha",
+            "against": "зроблені, щоб вплинути на земних елементалів чи інших мешканців Плану Землі"
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "speed",
+            "text": "Кам’яне ковзання: якщо в посоху є принаймні 1 заряд, ви маєте швидкість риття, що дорівнює вашій швидкості ходьби, і можете рити землю й камінь, тримаючи цей посох. Роблячи це, ви не порушуєте матеріал, крізь який рухаєтеся."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_storytellers-pipe",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Димові образи",
+            "activation": "action",
+            "text": "Ви можете дією видихнути дим і сформувати його в туманні образи на 10 хвилин. Цей ефект діє як закляття безмовний образ, за винятком того, що його дистанція обмежена конусом 10 футів перед вами, а образи не можуть бути більшими за куб з ребром 5 футів. Димні образи тримаються 3 раунди, перш ніж розвіятися, але ви можете й далі видихати дим, щоб створювати більше образів протягом тривалості або доки люлька не вигорить, залежно від того, що станеться раніше."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_studded-leather-armor-of-the-leaf",
+      "item_base": {
+        "kind": "armor",
+        "key": "studded leather"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "у лісовій місцевості"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:stealth",
+            "against": "у лісовій місцевості"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Хмара листя",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "10 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 13
+            },
+            "damage": {
+              "dice": "2d8",
+              "type": "slashing"
+            },
+            "text": "Ви можете дією перетворити броню на хмару листя, що кружляє й гостре, як бритва, і кожна істота в межах 10 футів від вас мусить успішно пройти рятівний кидок Спритності з КС 13, інакше отримає 2d8 рубаного урону. Упродовж 1 хвилини хмара листя розходиться в радіусі 10 футів від вас, роблячи зону слабко затемненою для істот, окрім вас. Хмара рухається разом із вами, лишаючись зосередженою на вас. Вітер зі швидкістю щонайменше 10 миль на годину розвіює хмару й закінчує ефект. Поки броню перетворено, ви не отримуєте базового класу захисту від броні. Броню не можна використати так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_studded-leather-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "studded leather"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня оберігає. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the name says +1 but the text gives no number: the bonus is not set"
+      ]
+    },
+    {
+      "source_key": "vom_studded-leather-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "studded leather"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня оберігає. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the name says +2 but the text gives no number: the bonus is not set"
+      ]
+    },
+    {
+      "source_key": "vom_studded-leather-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "studded leather"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня оберігає. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the name says +3 but the text gives no number: the bonus is not set"
+      ]
+    },
+    {
+      "source_key": "vom_sturdy-crawling-cloak",
+      "coverage": "partial",
+      "notes": [
+        "the text describes two versions (Common, Uncommon) with a different climbing speed: left as text"
+      ]
+    },
+    {
+      "source_key": "vom_stygian-crook",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох перетворюється на живих личинок і знищується."
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Bestow Curse"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Blight"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Contagion"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "False Life"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Hallow"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_survival-knife",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Перетворення ножа",
+            "activation": "action",
+            "text": "Тримаючи цей міцний ніж, ви можете дією перетворити його на лом, вудку, мисливську пастку чи сокирку (передусім рубальний інструмент; якщо нею володіють як зброєю, вона використовує ту саму статистику, що й цей кинджал, окрім того, що завдає рубаного урону). Тримаючи перетворений ніж або торкаючись його, ви можете дією перетворити його на іншу форму чи назад на початкову форму."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_swarmfoe-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви можете використовувати луску як зброю ближнього бою, поки носите броню. Ви володієте лускою й завдаєте 1d4 рубаного урону в разі влучання (ваш модифікатор Сили застосовується до кидків атаки й урону як зазвичай). Рої не мають опору до урону, завданого лускою. Крім того, якщо рій займає ваш простір, ви можете атакувати лускою бонусною дією."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency with the scales has no dnd key: a note"
+      ]
+    },
+    {
+      "source_key": "vom_swarmfoe-leather",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви можете використовувати луску як зброю ближнього бою, поки носите броню. Ви володієте лускою й завдаєте 1d4 рубаного урону в разі влучання (ваш модифікатор Сили застосовується до кидків атаки й урону як зазвичай). Рої не мають опору до урону, завданого лускою. Крім того, якщо рій займає ваш простір, ви можете атакувати лускою бонусною дією."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency with the scales has no dnd key: a note"
+      ]
+    },
+    {
+      "source_key": "vom_swashing-plumage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Через показний вигляд пір’я, що відволікає, ворожі до вас істоти мають заваду на атаки нагоди проти вас."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sweet-nature",
+      "item_base": {
+        "kind": "weapon",
+        "key": "battleaxe"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте цією зброєю по гуманоїду, гуманоїд отримує додатково 1d6 рубаного урону."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the blade turning to honey after damaging a plant creature or wooden object is the item changing itself: text"
+      ]
+    },
+    {
+      "source_key": "vom_swolbold-wraps",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви отримуєте бонус +1 до кидків атаки й урону беззбройними ударами, поки носите ці обмотки. Крім того, ваш беззбройний удар використовує d4 для урону й вважається магічним для цілей подолання опору та імунітету до немагічних атак і урону."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Автоматичне захоплення",
+            "activation": "bonus",
+            "uses": 3,
+            "per": "dawn",
+            "text": "Коли ви влучаєте по цілі беззбройним ударом, а ціль не більша за вас більш ніж на один розмір, ви можете бонусною дією автоматично схопити ціль. Щойно цю особливу бонусну дію використано тричі, її не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 to attack and damage with unarmed strikes: no base item, a note"
+      ]
+    },
+    {
+      "source_key": "vom_tailors-clasp",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Лагодження тканини",
+            "activation": "action",
+            "text": "Поки вона прикріплена до шматка тканини, її можна активувати дією. Після активації вона шастає по тканині, лагодячи будь-які розриви, виправляючи обтріпані краї й зміцнюючи шви. Цей предмет діє лише на немагічні предмети, зроблені з волокнистого матеріалу, як-от одяг, мотузки й килими. Вона продовжує лагодити тканину до 10 хвилин або доки ремонт не завершено. Після використання її не можна використати знову, доки не мине 1 година."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_talisman-of-the-snow-queen",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Ray of Frost"
+            }
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks:cha",
+            "against": "під час соціальної взаємодії з істотами, що живуть у холодному середовищі, як-от крижані велетні, зимові вовки та фраугашари"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Ви можете дією за бажанням зачарувати з нього заговір морозний промінь, використовуючи свій рівень і Інтелект як здібність чарування."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Сліпучий сніг",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "15 футів",
+            "save": {
+              "ability": "con",
+              "dc": 17
+            },
+            "text": "Носячи талісман, ви можете дією створити вихор снігу, що розходиться від вас і потрапляє в очі істотам поблизу. Кожна істота в межах 15 футів від вас мусить успішно пройти рятівний кидок Статури з КС 17, інакше буде засліплена до кінця свого наступного ходу. Після використання цю властивість не можна використати знову до наступного світанку."
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Очі королеви",
+            "text": "Поки ви носите талісман, Снігова королева може бонусною дією бачити вашими очима, якщо ви обоє на одному плані існування. Цей ефект триває, доки вона не закінчить його бонусною дією або доки ви не помрете. Ви не можете зробити рятівний кидок, щоб перешкодити Сніговій королеві бачити вашими очима. Однак перебування далі ніж за 5 футів від талісмана закінчує ефект, а засліплення не дає їй бачити нічого далі ніж за 10 футів від вас. Коли Снігова королева дивиться вашими очима, талісман випромінює ледь помітне бліде блакитне сяйво, яке ви або будь-яка істота в межах 10 футів від вас помічаєте після успішної перевірки Мудрості (Спостережливість) з КС 20. Закляття розпізнавання не виявляє цієї властивості талісмана, і цю властивість не можна зняти з талісмана, окрім як самою Сніговою королевою."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,1107 @@
+{
+  "notes": [
+    "Spells {\"open5e\": <source_key>} are wave-1 homebrew spells (content/open5e/spell): the import resolves each to {\"homebrew\": <entry id>} before building, as it does for subclass spells."
+  ],
+  "records": [
+    {
+      "source_key": "vom_shadowhounds-muzzle",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Тіньовий пес",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете накинути цей намордник на морду схопленого, непритомного чи згодного пса з Інтелектом 3 або нижче, як-от мастиф чи вовк. Пес перетворюється на свою тіньову версію на 1 годину. Він використовує статистику тіні, окрім того, що зберігає свій розмір. Він має власні ходи й діє у власне значення ініціативи. Він виконує будь-які словесні накази, які ви йому віддаєте (ваша дія не потрібна). Якщо ви не віддаєте йому наказів, він захищається від ворожих істот, а в іншому не виконує жодних дій. Якщо хіти тіньового пса опускаються до 0, пес повертається до початкової форми, а намордник знищується. Наприкінці тривалості або якщо ви знімаєте намордник (погладивши морду пса), пес повертається до початкової форми, а намордник лишається цілим. Якщо ви перестаєте бути настроєним на цей предмет, поки намордник на псові, його перетворення стає постійним, а істота стає незалежною й отримує власну волю."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shark-tooth-crown",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:survival",
+            "against": "щоб знайти дорогу у великій солоній водоймі або вести судно по ній"
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Command"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": 15
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо ціль є звіром з Інтелектом 3 або нижче, який може дихати водою, вона автоматично провалює рятівний кидок."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sharkskin-vest",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "зроблені для плавання"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Акуляча подоба",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Носячи цю броню під водою, ви можете дією зачарувати на собі перевтілення, обернувшись на рифову акулу. Перебуваючи в подобі рифової акули, ви зберігаєте значення Інтелекту, Мудрості й Харизми. Крім того, вам не потрібно підтримувати концентрацію на закляття, а перетворення триває 1 годину, доки ви не повернетеся до звичайної форми бонусною дією або доки ваші хіти не впадуть до 0 чи ви не помрете."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sheeshah-of-revelations",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Кальян одкровень",
+            "activation": "minute",
+            "text": "Коли ви витрачаєте 1 хвилину, куривши в кальяні звичайний чи ароматизований тютюн, ви впадаєте в мрійливий стан і отримуєте загадкове чи сюрреалістичне видіння, що дає вам прозріння про ваш поточний квест або про значну подію у вашому недалекому майбутньому. Цей ефект діє як закляття ворожіння. Після використання ви не можете використати кальян так знову, доки не мине 7 днів або доки не збудуться події, на які натякало ваше видіння, залежно від того, що станеться раніше."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shepherds-flail",
+      "item_base": {
+        "kind": "weapon",
+        "key": "flail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Справжня влада",
+            "text": "Ви мусите бути настроєні на пастуший посох отари (див. сторінку 72), щоб настроїтися на цю зброю. Настроювання закінчується, якщо ви більше не настроєні на посох. Поки ви настроєні на цю зброю й тримаєте її, ваше значення Харизми зростає на 4 і може перевищувати 20, але не 30."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте цією зброєю по звіру, звір отримує додатково 3d6 дробильного урону."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Довірений ватажок",
+            "activation": "special",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Коли ви опускаєте гуманоїда до 0 хітів атакою цією зброєю, ви можете витратити 1 заряд. Якщо ви це робите, гуманоїд стабілізується, відновлює 1 хіт і стає зачарованим вами на 24 години. Поки гуманоїд зачарований так, він вважає вас своїм довіреним ватажком, але в іншому зберігає свою статистику й відновлює хіти як зазвичай. Якщо йому шкодите ви чи ваші супутники або якщо йому наказують зробити щось супроти його природи, ціль перестає бути зачарованою таким чином."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "data.attunement is false although the text requires attunement to a crook of the flock («You must be attuned to a crook of the flock … to attune to this weapon»); the +4 Charisma bonus is therefore text only (a feature), as an ability grant gated on attunement is refused for an item that needs none"
+      ]
+    },
+    {
+      "source_key": "vom_shield-of-gnawing",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви можете виконувати дію Штовхання бонусною дією, поки перебуваєте в люті."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shield-of-missile-reversal",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відбиття снарядів",
+            "activation": "reaction",
+            "text": "Коли по вас має влучити атака дальнього бою, ви можете реакцією змусити зовнішню поверхню щита видати спалах магічної енергії, що відправляє снаряд назад в атакувальника. Зробіть кидок атаки зброєю дальнього бою проти свого атакувальника, використовуючи бонуси атакувальника до кидка. Якщо атака влучає, киньте урон як зазвичай, використовуючи бонуси атакувальника."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shield-of-the-fallen",
+      "coverage": "partial",
+      "notes": [
+        "ally-triggered transport (floating disk) with a 1d12-hour cooldown: text only, no sheet mechanic",
+        "item_base (shield) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
+      ]
+    },
+    {
+      "source_key": "vom_shimmer-ring",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 6,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6"
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло кільця",
+            "activation": "action",
+            "text": "Поки ви носите кільце, ви можете дією промовити командне слово й змусити кільце випромінювати біле іскристе яскраве світло в радіусі 20 футів і тьмяне світло ще на 20 футів. Світло триває, доки ви не повторите командне слово бонусною дією."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Дарування мерехтіння",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Носячи кільце, ви можете бонусною дією витратити 1 його заряд, щоб наповнити зброю, якою володієте, сріблястою енергією до початку свого наступного ходу. Коли ви влучаєте атакою зарядженою зброєю, ціль отримує додатково 1d6 променистого урону."
+          },
+          {
+            "id": "action-3",
+            "type": "action",
+            "name": "Мерехтлива аура",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Носячи кільце, ви можете дією витратити 1 його заряд, щоб оточити себе сріблястою мерехтливою аурою світла на 1 хвилину. Це яскраве світло поширюється від вас у радіусі 5 футів і є сонячним світлом. Поки вас оточує це світло, ви маєте опір променистому урону."
+          },
+          {
+            "id": "action-4",
+            "type": "action",
+            "name": "Мерехтливий болт",
+            "activation": "action",
+            "attack": {
+              "bonus": 7
+            },
+            "damage": {
+              "dice": "2d6",
+              "type": "radiant"
+            },
+            "range": "60 футів",
+            "text": "Носячи кільце, ви можете дією витратити від 1 до 3 його зарядів, щоб атакувати одну істоту, яку бачите в межах 60 футів від себе. Кільце створює болт сріблястого світла й здійснює кидок атаки з бонусом +7. У разі влучання ціль отримує 2d6 променистого урону за кожен витрачений вами заряд."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Shimmering Bolt spends a variable number of charges (1 to 3): no cost on the action, the sheet does not deduct them"
+      ]
+    },
+    {
+      "source_key": "vom_shoes-of-the-shingled-canopy",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "keys": [
+              "acrobatics"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Feather Fall"
+            },
+            "uses": 1,
+            "per": "dusk"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Під час падіння ви можете реакцією зачарувати закляття легкість пір’їнки, затиснувши ніс."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shortbow-of-accuracy",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortbow"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Звичайна дистанція цього лука подвоєна, але його гранична дистанція лишається тією самою."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shortsword-of-fallen-saints",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо ви помираєте, будучи настроєним на меч, ви отримуєте ефект закляття тихий спочинок. Цей ефект триває, доки на меч не настроїться інша істота."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shrutinandan-sitar",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Create Food and Water"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Fly"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Insect Plague"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Invisibility"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Levitate"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Protection from Evil and Good"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": "own"
+          },
+          {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "name_en": "Reincarnate"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": "own"
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Вимога володіння",
+            "text": "Щоб користуватися цим інструментом, ви мусите володіти струнними інструментами. Істота, що грає на інструменті, не володіючи струнними інструментами, мусить успішно пройти рятівний кидок Мудрості з КС 17, інакше вона отримує 2d6 психічного урону."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Кожна істота, що чує вашу гру на цій ситарі, має перевагу на рятівні кидки проти заклять і особливих здібностей демонів."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Прикликання",
+            "activation": "minute",
+            "text": "Якщо ви витрачаєте 1 хвилину на гру на ситарі, ви можете прикликати тварин, щоб вони билися на вашому боці. Це діє як закляття виклик тварин, за винятком того, що ви можете прикликати лише 1 слона, 1d2 тигрів або 2d4 вовків."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sickle-of-thorns",
+      "item_base": {
+        "kind": "weapon",
+        "key": "sickle"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте по істоті-рослині атакою ближнього бою цією зброєю, ця ціль отримує додатково 1d6 рубаного урону."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зрізання рослинності",
+            "activation": "action",
+            "text": "Дією ви можете змахнути серпом, щоб зрізати немагічну рослинність на відстані до 60 футів від вас. Кожне зрізання є окремою дією, і одна дія дорівнює одному змаху вашої руки. Ним не можна зрізати стовбури саджанців завтовшки понад 1 дюйм. Він також не може розрізати неживу деревину (як-от двері чи стіну)."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_siege-arrow",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ця стріла влучає в предмет чи споруду, вона завдає подвійного урону, а потім стає немагічною стрілою."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_signaling-compass",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Сліпучий промінь",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "60 футів",
+            "save": {
+              "ability": "con",
+              "dc": 13
+            },
+            "text": "Тримаючи компас, ви можете дією спрямувати вузький промінь світла на істоту, яку бачите в межах 60 футів від себе. Ціль мусить успішно пройти рятівний кидок Статури з КС 13, інакше вона засліплена на 1 хвилину. Ціль може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху завершуючи ефект на собі."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_signet-of-the-magister",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти закляттів і ефектів зачарування"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Тавро печатки",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "2d6",
+              "type": "psychic"
+            },
+            "text": "Ви можете дією торкнутися перснем істоти (це вимагає кидка атаки ближнього бою, якщо істота не згодна чи не недієздатна) й магічно поставити на ній тавро з гербом персня. Коли позначена тавром істота завдає вам шкоди, вона отримує 2d6 психічного урону й мусить успішно пройти рятівний кидок Мудрості з КС 15, інакше буде приголомшена до кінця свого наступного ходу. У разі успіху істота має імунітет до цієї властивості персня протягом наступних 24 годин, але тавро лишається, доки його не зняти. Ви можете зняти тавро дією. Закляття зняття прокляття також знімає тавро."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Знаряддя закону: якщо ви також настроєні на маску юстиціара (див. сторінку 149) і носите її, ви можете за бажанням зачарувати з персня пошук істоти, щоб виявити позначену тавром істоту. Якщо ви також настроєні на жезл дисциплінарника (див. сторінку 83) і носите його, психічний урон від тавра зростає до 3d6, а КС рятівного кидка зростає до 16."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_silver-skeleton-key",
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "зроблені, щоб знешкодити пастки чи відімкнути замки"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item (Bone, Copper, Crystal, Silver): only the advantage common to all is an effect; charges, spells and the Silver key's knock stay text"
+      ]
+    },
+    {
+      "source_key": "vom_silver-string",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:performance",
+            "against": "зроблені під час гри на інструменті"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_skalds-harp",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Пісня відпочинку",
+            "text": "Коли ви граєте на цій арфі як частину виконання Пісні відпочинку, кожна істота, що витрачає одну чи більше кісток хітів під час короткого відпочинку, отримує 10 тимчасових хітів наприкінці короткого відпочинку. Тимчасові хіти тривають 1 годину."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Протичари: коли ви граєте на цій арфі під час виконання Протичарів, ви та будь-які дружні істоти в межах 30 футів від вас також маєте опір громовому урону й перевагу на рятівні кидки проти паралічу. Коли цю властивість використано загалом 10 хвилин, її не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_skullcap-of-deep-wisdom",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 9,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d8+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_destructive-resonance"
+            },
+            "cost": {
+              "charges": 2
+            }
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_nether-weapon"
+            },
+            "cost": {
+              "charges": 4
+            }
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_protection-from-the-void"
+            },
+            "cost": {
+              "charges": 1
+            }
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_void-strike"
+            },
+            "cost": {
+              "charges": 3
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Закляття із шапочки використовують ваш КС рятівного кидка від закляття або КС рятівного кидка 15, залежно від того, що вище."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Dangers of the Void and Void Calls to Void (DC 12 Intelligence save rising per charge, glowing eyes, blood) stay text",
+        "regains charges at midnight: recorded as dawn"
+      ]
+    },
+    {
+      "source_key": "vom_slatelight-ring",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "sense-1",
+            "type": "sense",
+            "sense": "darkvision",
+            "range": 60
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Faerie Fire"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": 15
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "senses",
+            "text": "Якщо ви вже маєте темний зір, носіння цього кільця збільшує його дистанцію на 60 футів."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_slick-cuirass",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "зроблені, щоб вирватися із захоплення"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "зроблені, щоб вирватися із захоплення"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви протискуєтеся крізь менший простір, ви не маєте завади на кидки атаки й рятівні кидки Спритності."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_slimeblade-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:deception",
+            "against": "проти слизів"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:intimidation",
+            "against": "проти слизів"
+          },
+          {
+            "id": "advantage-3",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "проти слизів"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Жбурляння слизу",
+            "activation": "action",
+            "range": "30 футів",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "2d4",
+              "type": "poison"
+            },
+            "text": "Ви можете дією жбурнути трохи слизу з меча в істоту, яку бачите в межах 30 футів від себе. Ціль мусить зробити рятівний кидок Статури з КС 15. У разі провалу ціль отримує 2d4 отруйного урону й отруєна до кінця свого наступного ходу. У разі успіху ціль отримує половину урону й не отруєна. Меч не можна використати так знову, доки не мине 1 година."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_slimeblade-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:deception",
+            "against": "проти слизів"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:intimidation",
+            "against": "проти слизів"
+          },
+          {
+            "id": "advantage-3",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "проти слизів"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Жбурляння слизу",
+            "activation": "action",
+            "range": "30 футів",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "2d4",
+              "type": "poison"
+            },
+            "text": "Ви можете дією жбурнути трохи слизу з меча в істоту, яку бачите в межах 30 футів від себе. Ціль мусить зробити рятівний кидок Статури з КС 15. У разі провалу ціль отримує 2d4 отруйного урону й отруєна до кінця свого наступного ходу. У разі успіху ціль отримує половину урону й не отруєна. Меч не можна використати так знову, доки не мине 1 година."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_slimeblade-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:deception",
+            "against": "проти слизів"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:intimidation",
+            "against": "проти слизів"
+          },
+          {
+            "id": "advantage-3",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "проти слизів"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Жбурляння слизу",
+            "activation": "action",
+            "range": "30 футів",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "2d4",
+              "type": "poison"
+            },
+            "text": "Ви можете дією жбурнути трохи слизу з меча в істоту, яку бачите в межах 30 футів від себе. Ціль мусить зробити рятівний кидок Статури з КС 15. У разі провалу ціль отримує 2d4 отруйного урону й отруєна до кінця свого наступного ходу. У разі успіху ціль отримує половину урону й не отруєна. Меч не можна використати так знову, доки не мине 1 година."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_slimeblade-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:deception",
+            "against": "проти слизів"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:intimidation",
+            "against": "проти слизів"
+          },
+          {
+            "id": "advantage-3",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "проти слизів"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Жбурляння слизу",
+            "activation": "action",
+            "range": "30 футів",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "2d4",
+              "type": "poison"
+            },
+            "text": "Ви можете дією жбурнути трохи слизу з меча в істоту, яку бачите в межах 30 футів від себе. Ціль мусить зробити рятівний кидок Статури з КС 15. У разі провалу ціль отримує 2d4 отруйного урону й отруєна до кінця свого наступного ходу. У разі успіху ціль отримує половину урону й не отруєна. Меч не можна використати так знову, доки не мине 1 година."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_slimeblade-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:deception",
+            "against": "проти слизів"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:intimidation",
+            "against": "проти слизів"
+          },
+          {
+            "id": "advantage-3",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "проти слизів"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Жбурляння слизу",
+            "activation": "action",
+            "range": "30 футів",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "2d4",
+              "type": "poison"
+            },
+            "text": "Ви можете дією жбурнути трохи слизу з меча в істоту, яку бачите в межах 30 футів від себе. Ціль мусить зробити рятівний кидок Статури з КС 15. У разі провалу ціль отримує 2d4 отруйного урону й отруєна до кінця свого наступного ходу. У разі успіху ціль отримує половину урону й не отруєна. Меч не можна використати так знову, доки не мине 1 година."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_slippers-of-the-cat",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:acrobatics",
+            "against": "щоб зберігати рівновагу"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Коли ви падаєте в цих капцях, ви приземляєтеся на ноги, а якщо успішно проходите рятівний кидок Спритності з КС 13, ви отримуєте лише половину урону від падіння."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_slipshod-hammer",
+      "item_base": {
+        "kind": "weapon",
+        "key": "light hammer"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією магічною зброєю по цілі в металевій броні, броня цілі частково пошкоджується й отримує постійний кумулятивний штраф –2 до КЗ, який вона надає. Броня руйнується, якщо через штраф її КЗ опускається до 10."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "repairing metal items in half the time with smith's tools: text only, no sheet mechanic"
+      ]
+    },
+    {
+      "source_key": "vom_smoking-plate-of-heithmir",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "magic_bonus": 3,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Густий дим",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "dawn",
+            "range": "конус 30 футів",
+            "save": {
+              "ability": "con",
+              "dc": 17
+            },
+            "text": "Коли по вас влучає атака, поки ви носите цю броню, ви можете реакцією заповнити густим димом конус 30 футів перед собою. Дим поширюється за кути, а його зона сильно затемнена. Кожна істота в диму, коли він з’являється, і кожна істота, що закінчує свій хід у диму, мусить успішно пройти рятівний кидок Статури з КС 17, інакше буде отруєна на 1 хвилину. Вітер зі швидкістю щонайменше 20 миль на годину розвіює дим. Інакше дим тримається 5 хвилин."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

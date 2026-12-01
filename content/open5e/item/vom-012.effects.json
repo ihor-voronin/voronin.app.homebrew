@@ -1,0 +1,1031 @@
+{
+  "records": [
+    {
+      "source_key": "vom_glazed-handaxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "handaxe"
+      },
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "зроблені для взаємодії з гуманоїдами та феями"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_glazed-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "зроблені для взаємодії з гуманоїдами та феями"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_glazed-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "зроблені для взаємодії з гуманоїдами та феями"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_glazed-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "зроблені для взаємодії з гуманоїдами та феями"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_glazed-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "зроблені для взаємодії з гуманоїдами та феями"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_gloomflower-corsage",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти засліплення, оглухлості та переляку"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Перше командне слово",
+            "activation": "action",
+            "text": "Коли ви вимовляєте перше командне слово, ви отримуєте сліпе чуття на відстань 120 футів на 1 годину."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Друге командне слово",
+            "activation": "action",
+            "attack": {
+              "bonus": 7
+            },
+            "damage": {
+              "dice": "3d6",
+              "type": "psychic"
+            },
+            "range": "120 футів",
+            "text": "Коли ви вимовляєте друге командне слово, виберіть ціль у межах 120 футів від вас і зробіть дальню атаку з бонусом +7. У разі влучання ціль отримує 3d6 психічного урону."
+          },
+          {
+            "id": "action-3",
+            "type": "action",
+            "name": "Третє командне слово",
+            "activation": "action",
+            "text": "Коли ви вимовляєте третє командне слово, ваша постать змінюється й мерехтить. Протягом 1 хвилини будь-яка істота має заваду на кидки атаки проти вас. Нападник має імунітет до цього ефекту, якщо не покладається на зір, як-от сліпе чуття, або бачить крізь ілюзії, як-от істинний зір."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "The flower's petals (uses of its powers) have no stated count; they uncurl 1d6 daily at dusk. Left as text."
+      ]
+    },
+    {
+      "source_key": "vom_gloves-of-the-magister",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Mage Hand"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Affixing an ioun stone and transferring its benefits to a creature left as text."
+      ]
+    },
+    {
+      "source_key": "vom_gloves-of-the-walking-shade",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "necrotic"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Жива тінь",
+            "activation": "action",
+            "uses": 1,
+            "per": "dusk",
+            "text": "Ви можете дією стати живою тінню на 1 хвилину. Протягом цього часу ви можете проходити крізь простір завширшки лише 1 дюйм, не протискуючись, і можете виконувати дію Сховатися бонусною дією, перебуваючи в тьмяному світлі або темряві."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Spending a Hit Die in a short rest to remove one level of exhaustion left as text.",
+        "Living shadow reusable \"until the next nightfall\" modelled as per dusk."
+      ]
+    },
+    {
+      "source_key": "vom_gnawing-spear",
+      "item_base": {
+        "kind": "weapon",
+        "key": "spear"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цим списом, його вістря оживає, обростає зазубреними зубами й застрягає в цілі. Поки спис застряг у цілі, а ви тримаєте спис, ціль схоплена вами. На початку кожного вашого ходу спис скручується й терзає, завдаючи схопленій цілі 2d6 колотого урону."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо ви відпустите спис, він лишається застряглим у цілі, завдаючи урону щораунду як зазвичай, але ціль більше не схоплена вами. Поки спис застряг у цілі, ви не можете робити ним атаки."
+          },
+          {
+            "id": "note-3",
+            "type": "note",
+            "place": "attacks",
+            "text": "Істота, зокрема й стримана ціль, може своєю дією витягти спис, досягнувши успіху в перевірці Сили проти КС 15. Коли спис витягують, ціль отримує 1d6 колотого урону."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово списа",
+            "activation": "action",
+            "text": "Ви можете дією вимовити командне слово списа, через що він вивільняється й падає у вільний простір у межах 5 футів від цілі."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_goblin-shield",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Укус голови гобліна",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "damage": {
+              "dice": "2d4",
+              "type": "piercing"
+            },
+            "range": "5 футів",
+            "text": "Тримаючи цей щит, ви можете бонусною дією витратити 1 заряд і наказати голові гобліна вкусити істоту в межах 5 футів від вас. Зробіть атаку зброєю ближнього бою щитом. Ви володієте цією атакою, якщо володієте щитами. У разі влучання ціль отримує 2d4 колотого урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_goggles-of-firesight",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Захист від засліплення",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Коли ви провалюєте рятівний кидок проти засліплення, ви можете реакцією закликати силу всередині окулярів. Якщо ви це робите, ви натомість досягаєте успіху в рятівному кидку."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Seeing through areas obscured by fire, smoke or fog left as text."
+      ]
+    },
+    {
+      "source_key": "vom_goggles-of-shade",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:deception"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "senses",
+            "text": "Якщо ви маєте особливість «Чутливість до сонячного світла» й носите ці окуляри, ви більше не страждаєте від штрафів Чутливості до сонячного світла, перебуваючи під сонячним світлом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_golden-bolt",
+      "item_base": {
+        "kind": "weapon",
+        "key": "heavy crossbow"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Цей арбалет не має властивості «зарядна» й не потребує боєприпасів. Одразу після пострілу болтом із цієї зброї замість нього формується інший золотий болт."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_gorgon-scale",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "petrified"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Скам’яніюча магія",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "text": "Якщо ви перемістилися щонайменше на 20 футів по прямій до істоти, а потім влучили по ній атакою зброєю ближнього бою в той самий хід, ви можете бонусною дією наповнити влучання частиною скам’яніючої магії броні. Ціль мусить зробити рятівний кидок Статури проти КС 15. У разі провалу ціль починає перетворюватися на камінь і стає стриманою. Стримана ціль мусить повторити рятівний кидок наприкінці свого наступного ходу. У разі успіху ефект на цілі закінчується. У разі провалу ціль стає скам’янілою, доки її не звільнить закляття вище відновлення або інша магія."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grasping-cap",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "зроблені для лазіння"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Шапка відхиляє першу атаку зброєю дальнього бою, зроблену проти вас кожного раунду."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "defenses",
+            "text": "Коли істота, що перебуває в межах 30 футів від вас, атакує вас, вона освітлюється й випромінює червонувате тьмяне світло в радіусі 50 футів до кінця свого наступного ходу. Будь-який кидок атаки проти освітленої істоти має перевагу, якщо нападник її бачить."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grasping-cloak",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Захоплення плащем",
+            "activation": "bonus",
+            "attack": {
+              "bonus": 7
+            },
+            "range": "5 футів",
+            "text": "Ви можете бонусною дією наказати смужкам схопити істоту, не більшу за вас більш ніж на один розмір, у межах 5 футів від вас. Смужки роблять кидок атаки для захоплення з бонусом +7. У разі влучання ціль схоплена плащем, і ваші руки лишаються вільними для інших завдань чи дій, що потребують обох рук. Проте ви все одно вважаєтеся такими, що схопили істоту, що, як зазвичай, обмежує ваш рух. Плащ може схопити лише одну істоту за раз."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Допомога у захопленні",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією наказати смужкам допомогти вам у захопленні. Якщо ви це робите, ви маєте перевагу на свій наступний кидок атаки для захоплення істоти."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Поки ви так тримаєте істоту, ви маєте перевагу на протиборчу перевірку, якщо істота намагається вирватися з вашого захоплення."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grasping-shield",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-breastplate",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-chain-shirt",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-half-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-leather",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-padded",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-ring-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-scale-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-splint",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-studded-leather",
+      "item_base": {
+        "kind": "armor",
+        "key": "studded leather"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите цю броню, ваш максимум хітів не може бути зменшений."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете вимовити командне слово, щоб отримати ефект закляття захист від зла та добра на 1 хвилину (концентрація не потрібна). Поки закляття активне, якщо ваші хіти опускаються до 0, ви натомість лишаєтеся з 1 хітом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_greatsword-of-fallen-saints",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо ви помрете, будучи настроєними на меч, ви отримуєте ефект закляття тихий спочинок. Цей ефект триває, доки інша істота не настроїться на меч."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_greatsword-of-volsung",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте по дракону атакою цим мечем, ця істота отримує додатково 1d6 рубаного урону."
+          },
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "frightened"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Пробуджений уламок Ґрама",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією пробудити уламок духу великого змія, що живе в цьому клинку. Протягом 24 годин ви отримуєте бонус +3 до кидків атаки й урону цим магічним мечем, а коли ви влучаєте по дракону атакою цим мечем, ця істота отримує додатково 3d6 рубаного урону. Щойно використану, цю властивість не можна використати знову, доки не мине 3 дні. Якщо ви виконали Ритуал драконячого серця, ви можете бонусною дією витратити 2 заряди меча, щоб активувати цю властивість, і можете використовувати її скільки завгодно, доки маєте заряди для цього."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Sword charges (from the Dragon Heart Ritual, regained on slaying a dragon) have no stated maximum; ritual and locket effects left as text."
+      ]
+    },
+    {
+      "source_key": "vom_green-mantle",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви носите мантію, ваш максимум хітів зменшується на 5."
+          },
+          {
+            "id": "armor_class-1",
+            "type": "armor_class",
+            "mode": "base",
+            "value": 13,
+            "add": [
+              "dex"
+            ],
+            "when": [
+              "unarmored"
+            ]
+          },
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "radiant"
+            ]
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "defenses",
+            "text": "Ви маєте імунітет до стану «отруєний» та до отруйного урону, що походить від рослини, моху, гриба або рослинної істоти."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Ягоди мантії",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви змушуєте мантію виростити 6 ягід. На ній може бути не більш ніж 12 ягід одночасно. Ягоди мають такий самий ефект, як ягоди, створені закляттям чарівна ягода. На відміну від закляття чарівна ягода, ягоди зберігають свою силу, доки їх не зірвано з мантії."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_gremlins-paw",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d4+1"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 20, ви мусите досягти успіху в рятівному кидку Мудрості проти КС 15, інакше вас вразить короткочасне божевілля. Якщо випаде 1, паличка розсипається на попіл і руйнується."
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Bane"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Bestow Curse"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Tasha’s Hideous Laughter"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grim-escutcheon",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Fear"
+            },
+            "uses": 1,
+            "per": "dusk",
+            "dc": 13
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

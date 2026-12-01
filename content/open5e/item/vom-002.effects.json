@@ -1,0 +1,871 @@
+{
+  "records": [
+    {
+      "source_key": "vom_baba-yagas-cinderskull",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Ви автоматично досягаєте успіху в рятівних кидках проти екстремальних температур."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "half food and water, withstanding extreme temperatures and the skull's light stay text"
+      ]
+    },
+    {
+      "source_key": "vom_badger-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "burrow",
+            "mode": "set",
+            "value": 20
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:perception",
+            "against": "що спираються на нюх"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bag-of-bramble-beasts",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Тернистий звір",
+            "activation": "action",
+            "uses": 3,
+            "per": "dawn",
+            "text": "Ви можете дією дістати колючий предмет із сумки й кинути його на відстань до 20 футів. Коли предмет приземляється, він перетворюється на істоту, яку ви визначаєте, кидаючи 1d8 і звіряючись із таблицею нижче. Істота зникає наступного світанку або коли її хіти зменшуються до 0. Істота дружня до вас і ваших супутників і діє у ваш хід. Ви можете бонусною дією наказати, як істота рухається й яку дію виконує у свій наступний хід, або віддати їй загальні накази, як-от атакувати ваших ворогів. Щойно з сумки дістали три колючі предмети, сумку не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the animal companion or familiar mode (1 week in the bag, bramble creature) stays text"
+      ]
+    },
+    {
+      "source_key": "vom_bagpipes-of-battle",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Грізна й натхненна мелодія",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "text": "Щоб користуватися цією волинкою, ви маєте володіти духовими інструментами. Ви можете дією зіграти на ній і створити грізну, але натхненну мелодію. Кожен союзник у межах 60 футів від вас, що чує мелодію, отримує кість Бардівського натхнення d12 на 10 хвилин. Кожна істота в межах 60 футів від вас, що чує мелодію й ворожа до вас, мусить досягти успіху в рятівному кидку Мудрості з КС 15, інакше стає переляканою вас на 1 хвилину. Ворожа істота має заваду на цей рятівний кидок, якщо перебуває в межах 5 футів від вас чи вашого союзника. Перелякана істота мусить виконати дію Ривок і віддалитися від вас найбезпечнішим доступним шляхом у кожен свій хід, хіба що їй нікуди рухатися. Перелякана істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи ефект на собі. Щойно волинку використано, її не можна використати так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_baleful-wardrums",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зловісний гуркіт",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "save": {
+              "ability": "wis",
+              "dc": 13
+            },
+            "text": "Щоб користуватися цими барабанами, ви маєте володіти ударними інструментами. Ви можете дією зіграти на них і витратити 1 заряд, щоб створити зловісний гуркіт. Кожна істота на ваш вибір у межах 60 футів від вас, що чує вашу гру, мусить досягти успіху в рятівному кидку Мудрості з КС 13, інакше має заваду на свій наступний кидок атаки зброєю чи закляттям. Істота, що досягла успіху в рятівному кидку, має імунітет до ефекту цих барабанів на 24 години."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_band-of-iron-thorns",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Кістка хітів до рятівного кидка",
+            "activation": "reaction",
+            "text": "Доки ви носите браслет, після того як ви кинули рятівний кидок, але до того, як Майстер оголосить, успішний він чи провалений, ви можете реакцією витратити одну кістку хітів. Киньте кістку й додайте випале число до свого рятівного кидка."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_band-of-restraint",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зв’язати істоту",
+            "activation": "minute",
+            "text": "Якщо ви витрачаєте 1 хвилину на зв’язування кінцівок істоти Малого чи Середнього розміру цими ременями, істота стає стриманою (КС вивільнення 17), доки не вирветься або доки ви не промовите командне слово, щоб звільнити ремені. Доки ціль стримана цими ременями, вона має заваду на перевірки Сили."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bandana-of-brachiation",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "climb",
+            "mode": "set",
+            "value": 30
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Бонус +5 до перевірок Сили (Атлетика) та Спритності (Акробатика), щоб перестрибувати перешкоди, приземлятися на ноги та безпечно приземлятися на ламку чи нестійку поверхню, як-от гілку дерева чи гнилі дерев’яні крокви."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bandana-of-bravado",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:intimidation"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти стану переляканого"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_banner-of-the-fortunate",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Надихнути істот поблизу",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Тримаючи цей прапор угорі однією рукою, ви можете дією надихнути істот поблизу. Кожна істота на ваш вибір у межах 60 футів від вас, що бачить прапор, має перевагу на свій наступний кидок атаки. Прапор не можна використати так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_battle-standard-of-passage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Встромити штандарт",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією встромити жердину в землю, через що штандарт ляскає й майорить, ніби на вітрі. Оберіть до шести істот у межах 30 футів від штандарта, до яких можете належати й ви. Немагічна складна місцевість не коштує обраним вами істотам додаткового руху. До того ж кожна обрана вами істота може проходити крізь немагічні рослини, не сповільнюючись від них і не отримуючи від них урону, навіть якщо вони мають колючки, шипи чи подібну небезпеку. Штандарт перестає майоріти, а ефект закінчується через 10 хвилин або коли істота дією висмикне жердину із землі. Штандарт не можна використати так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bear-paws",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "на перевірки захоплення"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Істоти, схоплені вами, мають заваду на будь-які перевірки, зроблені, щоб вирватися з вашого захоплення."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bed-of-spikes",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відпочинок на ложі",
+            "activation": "special",
+            "uses": 1,
+            "per": "dusk",
+            "text": "Коли ви завершуєте тривалий відпочинок на ложі, ви маєте опір колотому урону й перевагу на рятівні кидки Статури, щоб підтримувати концентрацію на закляттях, які ви чарували, протягом 8 годин або доки не завершите короткий чи тривалий відпочинок. Щойно ложе використано, його не можна використати знову до наступного присмерку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_belt-of-the-wilds",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:survival",
+            "against": "щоб йти слідами, залишеними звірами, велетнями та гуманоїдами"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Сліди обраної тварини",
+            "activation": "bonus",
+            "text": "Доки ви носите пояс, ви можете бонусною дією промовити командне слово пояса. Якщо ви це робите, ви залишаєте сліди обраної вами тварини замість своїх звичайних слідів. Це можуть бути сліди звіра Великого чи меншого розміру з ПН 1 або нижче, як-от поні, кролика чи лева. Якщо ви повторюєте командне слово, ви припиняєте ефект."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_berserkers-kilt-bear",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите цей кілт, ваша Оборона без броні збільшується на 1."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item (Bear/Elk/Wolf Fur): only the shared +1 to Unarmored Defense is in effects, the version benefits while raging stay text"
+      ]
+    },
+    {
+      "source_key": "vom_berserkers-kilt-elk",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите цей кілт, ваша Оборона без броні збільшується на 1."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item (Bear/Elk/Wolf Fur): only the shared +1 to Unarmored Defense is in effects, the version benefits while raging stay text"
+      ]
+    },
+    {
+      "source_key": "vom_berserkers-kilt-wolf",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите цей кілт, ваша Оборона без броні збільшується на 1."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item (Bear/Elk/Wolf Fur): only the shared +1 to Unarmored Defense is in effects, the version benefits while raging stay text"
+      ]
+    },
+    {
+      "source_key": "vom_big-dipper",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, жезл розтане калюжею немагічного меду й буде знищений."
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text says the 7 charges serve «the following properties» but lists none that cost charges"
+      ]
+    },
+    {
+      "source_key": "vom_binding-oath",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зв’язувальна клятва",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "30 футів",
+            "text": "Ви можете дією жбурнути сувій у істоту Величезного чи меншого розміру, яку ви бачите в межах 30 футів від себе. Зробіть кидок дальньої атаки. У разі влучання сувій розгортається й обвиває істоту. Ціль стримана, доки ви не витратите бонусну дію, щоб наказати сувою відпустити істоту. Якщо ви наказуєте відпустити істоту або якщо ваша атака схибила, сувій знову скручується в сувій. Якщо світогляд стриманої цілі протилежний вашому за віссю закон/хаос чи добро/зло, ви можете бонусною дією змусити напис спалахнути світлом, завдавши цілі 2d6 променистого урону. Істота, зокрема стримана ціль, може дією зробити перевірку Сили з КС 17, щоб розірвати сувій. У разі успіху сувій знищується. Така спроба змушує напис спалахнути світлом, завдаючи 2d6 променистого урону і істоті, що робить спробу, і стриманій цілі, незалежно від того, успішна спроба чи ні. Також стримана істота може дією зробити перевірку Спритності з КС 17, щоб вислизнути з сувою. Ця дія також запускає ефект урону, але не знищує сувій. Щойно сувій використано, його не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bituminous-orb",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 6,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6"
+          }
+        },
+        "grants": [
+          {
+            "id": "sense-1",
+            "type": "sense",
+            "sense": "darkvision",
+            "range": 60
+          },
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "damage": [
+              "necrotic"
+            ]
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти заклять та ефектів, що завдають променистого урону"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Жбурнути в’язку темряву",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "60 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 15
+            },
+            "text": "Ви можете дією витратити 1 заряд, щоб жбурнути частину в’язкої темряви сфери в істоту, яку ви бачите в межах 60 футів від себе. Ціль мусить досягти успіху в рятівному кидку Спритності з КС 15, інакше стає схопленою (КС вивільнення 15). Доки це захоплення не закінчиться, істота засліплена й отримує 2d8 некротичного урону на початку кожного свого ходу, а ви можете бонусною дією перемістити схоплену істоту на відстань до 20 футів у будь-якому напрямку. Ви не можете перемістити істоту більш ніж на 60 футів від сфери. Ви можете припинити захоплення будь-коли (дія не потрібна). Сила сфери може схопити лише одну істоту водночас."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Розчавити схоплену істоту",
+            "activation": "action",
+            "cost": {
+              "charges": 2
+            },
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "6d8",
+              "type": "bludgeoning"
+            },
+            "text": "Ви можете дією витратити 2 заряди й розчавити схоплену істоту. Істота мусить зробити рятівний кидок Статури з КС 15, отримуючи 6d8 дробильного урону в разі провалу або половину цього урону в разі успіху."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_black-and-white-daggers",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Бонус збільшується до +3, коли ви атакуєте білим кинджалом чудовисько, і збільшується до +3, коли ви атакуєте чорним кинджалом нежить. Коли ви влучаєте по чудовиську чи нежиті обома кинджалами в одному ході, ця істота отримує додаткові 1d6 колотого урону від другої атаки."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_black-honey-buckle",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Перевтілення на ведмедя",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Доки ви носите цю пряжку для пояса у формі ведмежої голови, ви можете дією зачарувати на себе перевтілення, перетворившись на тип ведмедя, визначений типом пряжки, яку ви носите. Доки ви у формі ведмедя, ви зберігаєте свої значення Інтелекту, Мудрості та Харизми. До того ж вам не потрібно підтримувати концентрацію на закляття, а перетворення триває 1 годину, доки ви не повернетеся до звичайної форми бонусною дією або доки ваші хіти не впадуть до 0 чи доки ви не помрете. Пряжку не можна використати так знову до наступного світанку."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item (black/brown/white bear buckles): the shared action is in effects, the bear type per version stays text"
+      ]
+    },
+    {
+      "source_key": "vom_black-phial",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, фіала розсипається на порох і знищується."
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Кров на зілля",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "save": {
+              "ability": "con",
+              "dc": 12
+            },
+            "text": "Ви можете дією наповнити фіалу кров’ю, взятою в живого або нещодавно померлого (мертвого не довше 1 хвилини) гуманоїда, і витратити 1 заряд. Коли ви це робите, чорна фіала перетворює кров на зілля більшого зцілення. Істота, яка випиває це зілля, мусить досягти успіху в рятівному кидку Статури з КС 12, інакше стає отруєною на 1 годину."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blackguards-dagger",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "attack:weapon",
+            "against": "цією зброєю по цілі, якщо інший ворог цілі перебуває в межах 5 футів від неї, а в самої цілі немає союзників у межах 5 футів від неї"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blackguards-handaxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "handaxe"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Thaumaturgy"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви виймаєте цю зброю, ви можете бонусною дією зачарувати з неї закляття чудотворство. Коли ви чаруєте закляття так, водночас може діяти лише один його ефект."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blackguards-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "attack:weapon",
+            "against": "цією зброєю по цілі, якщо інший ворог цілі перебуває в межах 5 футів від неї, а в самої цілі немає союзників у межах 5 футів від неї"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blacktooth",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Guiding Bolt"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "attack": 7,
+            "cast_level": 1
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "За 1 заряд ви чаруєте версію закляття 1-го рівня. Ви можете збільшити рівень комірки закляття на один за кожен додатковий витрачений заряд."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "extra charges raise the spell slot level: a variable charge cost, a note, the sheet does not deduct them"
+      ]
+    },
+    {
+      "source_key": "vom_blade-of-petals",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Квітчастий туман",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією викликати квітчастий туман, що наповнює область у 20 футів навколо вас приємно пахучими парфумами. Запах розсіюється через 1 хвилину."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Істота, що отримала урон від клинка, мусить досягти успіху в рятівному кидку Харизми з КС 15, інакше стає зачарованою вами до кінця свого наступного ходу. Істоту не можна зачарувати так більше ніж раз на 24 години."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blade-of-the-dervish",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "За кожні 10 футів, які ви пройшли перед здійсненням атаки, ви отримуєте бонус +1 до кидків атаки й урону цієї атаки, а шабля завдає додаткових 1d6 рубаного урону, якщо атака влучає (максимум +3 і 3d6)."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо ви виконуєте дію Ривок і підходите на 5 футів до істоти, ви можете атакувати цю істоту бонусною дією. У разі влучання ціль отримує додаткові 2d6 рубаного урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blade-of-the-temple-guardian",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви володієте ним і використовуєте вміння класу Шквал ударів, ви можете робити свої бонусні атаки мечем замість беззбройних ударів. Якщо ви завдаєте цією зброєю урон істоті й зменшуєте її хіти до 0, ви поглинаєте частину її енергії й відновлюєте 1 витрачене очко кі."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blinding-lantern",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Сліпучий спалах",
+            "activation": "action",
+            "range": "30 футів",
+            "save": {
+              "ability": "wis",
+              "dc": 11
+            },
+            "text": "Ривком важеля, дією, пластини підіймаються й випускають сліпучий набір світла в одну ціль у межах 30 футів. Ви маєте використати обидві руки, щоб точно спрямувати світло в очі ворога. Ціль мусить досягти успіху в рятівному кидку Мудрості з КС 11, інакше стає засліпленою до кінця свого наступного ходу. Істота, засліплена ліхтарем, після цього має імунітет до його ефектів на 1 хвилину. Цю властивість не можна використати в яскраво освітленій місцевості."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blood-mark",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 1,
+          "recharge": {
+            "on": "special"
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відновити хіти кров’ю",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Тримаючи монету, ви можете дією витратити 1 заряд і відновити 1d3 хітів. Водночас гуманоїд, який присягнув монеті своєю кров’ю, отримує некротичний урон і зменшує свій максимум хітів на таку саму величину. Це зменшення триває, доки істота не завершить тривалий відпочинок. Вона помирає, якщо це зменшує її максимум хітів до 0. Ви можете витратити заряди до 5 кривавих марок в межах тієї самої дії. Щоб поновити витрачений заряд кривавої марки, гуманоїд мусить присягнути пінтою своєї крові в 10-хвилинному ритуалі, що передбачає, щоб крапля його крові впала крізь центр монети."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blood-soaked-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Крововтрата",
+            "activation": "special",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "text": "Істота, що починає свій хід у вашому просторі, мусить досягти успіху в рятівному кидку Статури з КС 15, інакше втрачає 3d6 хітів через крововтрату, а ви відновлюєте кількість хітів, що дорівнює половині кількості хітів, які втратила істота. Конструкти й нежить, що не є вампірами, мають імунітет до цього ефекту. Щойно цю властивість броні використано, її не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bloodbow",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longbow"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви робите кидок дальньої атаки цією магічною зброєю по істоті цього типу, ви маєте бонус +1 до кидків атаки й урону. Якщо атака влучає, ціль мусить досягти успіху в рятівному кидку Мудрості з КС 15, інакше впадає в гнів до кінця вашого наступного ходу. Перебуваючи в гніві, ціль зазнає випадкового короткочасного божевілля."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

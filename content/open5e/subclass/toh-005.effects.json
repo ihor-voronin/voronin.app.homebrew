@@ -1,0 +1,671 @@
+{
+  "records": [
+    {
+      "source_key": "toh_primordial",
+      "features": [
+        {
+          "name": "Convulsion of the Worldbuilder",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Струс Світотворця",
+                "activation": "action",
+                "uses": 1,
+                "per": "short",
+                "range": "60 футів",
+                "damage": {
+                  "dice": "1d8",
+                  "type": "bludgeoning"
+                },
+                "text": "Ви можете дією звернутися до зв’язку між вашим первісним покровителем і створеним ним світом, щоб пустити по землі ударні хвилі. Виберіть точку, яку ви бачите в межах 60 футів від вас, а тоді виберіть, чи хвилі поширюватимуться конусом 30 футів, лінією 30 футів завдовжки й 5 футів завширшки, чи вибухом радіусом 20 футів. Кожна істота в конусі, лінії чи вибуху мусить пройти рятівний кидок Спритності, інакше отримає 1d8 дробильного урону й буде збита з ніг. Якщо ґрунт у зоні — пухка земля чи камінь, він стає складною місцевістю, доки уламки не розчистять. Кожна ділянка діаметром 5 футів потребує щонайменше 1 хвилини, щоб розчистити її вручну. Коли ви досягаєте певних рівнів у цьому класі, урон зростає: на 5-му рівні (2d8), 11-му рівні (3d8) та 17-му рівні (4d8)."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Crushing Regard of the Primordial One",
+          "level": 14,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Нищівний погляд Первісного",
+                "activation": "action",
+                "uses": 1,
+                "per": "long",
+                "text": "Ви можете дією викликати один із таких ефектів. Одна істота: Одна істота, яку ви бачите в межах 60 футів від вас, мусить пройти рятівний кидок Мудрості. У разі провалу істота отримує 10d10 силового урону й стає паралізованою на 1 хвилину. У разі успіху істота отримує половину урону й не стає паралізованою. Наприкінці кожного свого ходу паралізована ціль може пройти ще один рятівний кидок Мудрості. У разі успіху стан із цілі спадає. Кілька істот: Кожна істота в сфері радіусом 20 футів із центром у точці, яку ви бачите в межах 100 футів від вас, мусить пройти рятівний кидок Статури. У разі провалу істота отримує 5d10 силового урону й стає збитою з ніг. У разі успіху істота отримує половину урону й не стає збитою з ніг."
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Redirection (6), Adaptive Shroud (10): reaction effects stay text",
+        "Crushing Regard (14): one action holds both options (10d10 at 60 feet, 5d10 at 100 feet) because the use is shared; no damage object, no save DC in the text"
+      ]
+    },
+    {
+      "source_key": "toh_pugilist",
+      "features": [
+        {
+          "name": "Resilient Fighter",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "saving_throws",
+                "text": "Витривалий боєць: ви додаєте ваш модифікатор Статури (мінімум 1) до будь-якого рятівного кидка від смерті."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Unarmed Warrior",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Беззбройний воїн: поки ви не носите важкої броні й не тримаєте зброї чи щита, ваші беззбройні удари завдають дробильного урону, що дорівнює 1d6 + ваш модифікатор Сили. d6 стає d8 на 10-му рівні й d10 на 18-му рівні. Коли ви використовуєте дію Атака, щоб зробити один чи кілька беззбройних ударів, ви можете зробити один беззбройний удар бонусною дією."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Debilitating Blow",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Виснажливий удар",
+                "activation": "bonus",
+                "save": {
+                  "ability": "con",
+                  "dc": "8+prof+str"
+                },
+                "text": "Коли ви влучаєте по одній цілі двома беззбройними ударами за один хід, ви можете бонусною дією змусити ціль пройти рятівний кидок Статури (КС дорівнює 8 + ваш бонус майстерності + ваш модифікатор Сили). У разі провалу ціль має заваду на наступний кидок атаки, перевірку характеристики чи рятівний кидок, який вона робить до початку вашого наступного ходу."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Withstand Death",
+          "level": 15,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "saving_throws",
+                "text": "Витримати смерть: коли ви робите рятівний кидок від смерті й викидаєте 1 на d20, це вважається однією невдачею замість двох."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Opportunistic Brawler",
+          "level": 18,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "initiative"
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Uncanny Fortitude (7): Constitution save to drop to 1 hit point and the changed Second Wind healing stay text",
+        "Opportunistic Brawler (18): opportunity attacks with unarmed strikes and reactions equal to proficiency bonus stay text"
+      ]
+    },
+    {
+      "source_key": "toh_radiant-pikeman",
+      "features": [
+        {
+          "name": "Radiant Fighting",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Променистий бій: коли ви завдаєте урону глефою, алебардою, списом-лансом, пікою чи списом, ви можете вирішити, що урон буде променистим замість звичайного типу урону."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Foe of Darkness",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Ворог темряви: раз на хід ви можете мати перевагу на кидок атаки чи перевірку характеристики проти диявола, нежиті чи істоти тіні."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Give Ground",
+          "level": 15,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Відступ",
+                "activation": "special",
+                "damage": {
+                  "dice": "1d6",
+                  "type": "radiant"
+                },
+                "text": "Раз на хід, коли по вас влучає атака ближнього бою, ви можете вирішити відійти на 5 футів від нападника, не провокуючи атак нагоди. Якщо ви так робите, нападник отримує 1d6 променистого урону. Щоб використати це вміння, ви мусите тримати глефу, алебарду, спис-ланс, піку чи спис."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "The Sun's Protection",
+          "level": 18,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "проти заклять"
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "The Sun's Protection (18): choosing to succeed against charmed or frightened, with uses equal to half the proficiency bonus, stays text"
+      ]
+    },
+    {
+      "source_key": "toh_resonant-body",
+      "features": [
+        {
+          "name": "Reverberating Quintessence",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "defense-1",
+                "type": "defense",
+                "mode": "immunity",
+                "conditions": [
+                  "deafened"
+                ]
+              },
+              {
+                "id": "sense-1",
+                "type": "sense",
+                "sense": "tremorsense",
+                "range": 10
+              },
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "проти ефектів, що завдають громового урону"
+              },
+              {
+                "id": "defense-2",
+                "type": "defense",
+                "mode": "resistance",
+                "damage": [
+                  "thunder"
+                ],
+                "level": 3
+              },
+              {
+                "id": "sense-2",
+                "type": "sense",
+                "sense": "tremorsense",
+                "range": 20,
+                "level": 6
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Signature Sound",
+          "level": 1,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Alarm"
+                },
+                "uses": 1,
+                "per": "long",
+                "consumes_slot": false
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "spells",
+                "text": "Фірмовий звук: закляття «Тривога» — лише звуковий варіант."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "spells",
+                "text": "Коли ви досягаєте 3-го рівня в цьому класі, ви можете витратити 3 очки чарів, щоб зачарувати закляття «розтрощення» чи «тиша», не витрачаючи комірку закляття й не потребуючи матеріальних компонентів.",
+                "level": 3
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Sound and Fury",
+          "level": 14,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "defense-3",
+                "type": "defense",
+                "mode": "immunity",
+                "damage": [
+                  "thunder"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Signature Sound (1): shatter or silence cast for 3 sorcery points has no cost form (charges only): a note",
+        "Sonic Savant (6), Resounding Spellcasting (18): Metamagic costs and cantrip effects stay text"
+      ]
+    },
+    {
+      "source_key": "toh_sapper",
+      "features": [
+        {
+          "name": "Combat Engineer",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "tool",
+                "keys": [
+                  "alchemist's supplies",
+                  "carpenter's tools",
+                  "mason's tools",
+                  "tinker's tools"
+                ]
+              },
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Алхімічна бомба",
+                "activation": "action",
+                "range": "30 футів",
+                "save": {
+                  "ability": "dex",
+                  "dc": "8+prof+int"
+                },
+                "damage": {
+                  "dice": "1d6",
+                  "type": "force"
+                },
+                "text": "Дією ви можете змішати летючі хімікати у вибухову суміш і метнути її в точку, яку ви бачите в межах 30 футів від вас. Кожна істота в межах 10 футів від цієї точки мусить пройти рятівний кидок Спритності (КС дорівнює 8 + ваш бонус майстерності + ваш модифікатор Інтелекту) і в разі провалу отримує 1d6 силового урону, а в разі успіху — половину цього урону. Алхімічні бомби втрачають силу й стають інертними через 1 хвилину після створення. Якщо конструкт провалює рятівний кидок або якщо ви кидаєте бомбу в споруду чи предмет, який ніхто не носить і не несе, ваша бомба також завдає цілі урон вашої Підступної атаки. Коли ви досягаєте певних рівнів у цьому класі, урон бомби зростає: на 5-му рівні (2d6), 11-му рівні (3d6) та 17-му рівні (4d6)."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Clear the Path",
+          "level": 13,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "ability_checks",
+                "against": "на перевірки знешкодження пасток"
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Breach Defenses (9): lowering a structure's damage threshold by 5, 10 or 15 has no form: text"
+      ]
+    },
+    {
+      "source_key": "toh_serpent-domain",
+      "features": [
+        {
+          "name": "Envenomed",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "deception"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "tool",
+                "keys": [
+                  "poisoner's kit"
+                ]
+              },
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Poison Spray"
+                }
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Напоєний отрутою: володіння військовою зброєю з властивістю «Спритна»."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Serpent's Blood",
+          "level": 6,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "defense-1",
+                "type": "defense",
+                "mode": "immunity",
+                "conditions": [
+                  "poisoned"
+                ]
+              },
+              {
+                "id": "defense-2",
+                "type": "defense",
+                "mode": "resistance",
+                "damage": [
+                  "poison"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Divine Strike",
+          "level": 8,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Божественний удар: раз на кожному вашому ході, коли ви влучаєте по істоті атакою зброєю, ви можете змусити атаку завдати додатково 1d8 отруйного урону. Коли ви досягаєте 14-го рівня, додатковий урон зростає до 2d8."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Envenomed (1): proficiency with martial weapons that have the Finesse property has no dnd key: a note"
+      ]
+    },
+    {
+      "source_key": "toh_shadow-domain",
+      "features": [
+        {
+          "name": "Cover of Night",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "stealth"
+                ]
+              },
+              {
+                "id": "sense-1",
+                "type": "sense",
+                "sense": "darkvision",
+                "range": 60
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "senses",
+                "text": "Покрив ночі: якщо ви вже маєте темний зір, його дистанція збільшується на 30 футів."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Potent Spellcasting",
+          "level": 8,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "spells",
+                "text": "Потужне чарування: ви додаєте ваш модифікатор Мудрості до урону, який завдаєте будь-яким заговором жерця."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Lengthen Shadow (1): delivering touch spells through your shadow at 15 and 30 feet has no form: text"
+      ]
+    },
+    {
+      "source_key": "toh_smuggler",
+      "features": [
+        {
+          "name": "Dab-handed Dealer",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "tool",
+                "keys": [
+                  "vehicles (land)",
+                  "vehicles (water)"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "tool",
+                "choose": {
+                  "count": 1,
+                  "from": [
+                    "disguise kit",
+                    "navigator's tools"
+                  ]
+                }
+              },
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "skill:sleight_of_hand",
+                "against": "щоб ховати предмети на транспорті"
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Hypervigilance",
+          "level": 9,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-2",
+                "type": "advantage",
+                "on": "skill:perception",
+                "against": "що покладаються на зір чи слух"
+              },
+              {
+                "id": "advantage-3",
+                "type": "advantage",
+                "on": "skill:investigation",
+                "against": "щоб розрізняти лазівки й пастки в юридичних документах"
+              },
+              {
+                "id": "advantage-4",
+                "type": "advantage",
+                "on": "skill:insight",
+                "against": "щоб розпізнавати, коли вами маніпулюють, затягуючи в погану соціальну чи юридичну ситуацію"
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Slippery as an Eel",
+          "level": 17,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "speed-1",
+                "type": "speed",
+                "movement": "walk",
+                "mode": "bonus",
+                "value": 10
+              },
+              {
+                "id": "advantage-5",
+                "type": "advantage",
+                "on": "initiative"
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "speed",
+                "text": "Слизький, як вугор: ви ігноруєте складну місцевість."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Dab-handed Dealer (3): size category for carrying capacity and the Cunning Action checks stay text",
+        "Hypervigilance (9): not being surprised while conscious stays text",
+        "Smuggler's Legerdemain (3), Improved Smuggler's Legerdemain (13): cantrips and spells chosen from the wizard list, cast with Intelligence, stay text"
+      ]
+    }
+  ]
+}

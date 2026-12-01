@@ -1,0 +1,839 @@
+{
+  "records": [
+    {
+      "source_key": "vom_accursed-idol",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "language",
+            "keys": [
+              "deep speech"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Потойбічний шепіт",
+            "activation": "action",
+            "uses": 1,
+            "per": "dusk",
+            "range": "30 футів",
+            "save": {
+              "ability": "cha",
+              "dc": 13
+            },
+            "damage": {
+              "dice": "2d6",
+              "type": "psychic"
+            },
+            "text": "Ви можете дією промовити командне слово ідола й послати потойбічних духів шепотіти в розумах до трьох істот, яких ви бачите в межах 30 футів від вас. Кожна ціль мусить зробити рятівний кидок Харизми з КС 13. У разі провалу істота отримує 2d6 психічного урону й стає переляканою вас на 1 хвилину. У разі успіху істота отримує половину урону й не стає переляканою. Якщо ціль гине від цього урону або перебуваючи переляканою, потойбічні духи в ідолі тимчасово насичуються, і ви не зазнаєте наслідків властивості ідола «Потойбічний шепіт» наступного присмерку. Щойно цю властивість ідола використано, її не можна використати знову до наступного присмерку."
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Augury"
+            },
+            "uses": 1,
+            "per": "dusk"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_adamantine-spearbiter",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review",
+        "item_base (shield) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
+      ]
+    },
+    {
+      "source_key": "vom_agile-breastplate",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "max Dexterity modifier change has no effect form: kept as a note"
+      ],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2."
+          }
+        ],
+        "coverage": "partial"
+      }
+    },
+    {
+      "source_key": "vom_agile-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "max Dexterity modifier change has no effect form: kept as a note"
+      ],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0."
+          }
+        ],
+        "coverage": "partial"
+      }
+    },
+    {
+      "source_key": "vom_agile-chain-shirt",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "coverage": "partial",
+      "notes": [
+        "max Dexterity modifier change has no effect form: kept as a note"
+      ],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2."
+          }
+        ],
+        "coverage": "partial"
+      }
+    },
+    {
+      "source_key": "vom_agile-half-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "max Dexterity modifier change has no effect form: kept as a note"
+      ],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2."
+          }
+        ],
+        "coverage": "partial"
+      }
+    },
+    {
+      "source_key": "vom_agile-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "coverage": "partial",
+      "notes": [
+        "max Dexterity modifier change has no effect form: kept as a note"
+      ],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2."
+          }
+        ],
+        "coverage": "partial"
+      }
+    },
+    {
+      "source_key": "vom_agile-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "max Dexterity modifier change has no effect form: kept as a note"
+      ],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0."
+          }
+        ],
+        "coverage": "partial"
+      }
+    },
+    {
+      "source_key": "vom_agile-ring-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "max Dexterity modifier change has no effect form: kept as a note"
+      ],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0."
+          }
+        ],
+        "coverage": "partial"
+      }
+    },
+    {
+      "source_key": "vom_agile-scale-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "max Dexterity modifier change has no effect form: kept as a note"
+      ],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите комплект середньої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 3 замість 2."
+          }
+        ],
+        "coverage": "partial"
+      }
+    },
+    {
+      "source_key": "vom_agile-splint",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "coverage": "partial",
+      "notes": [
+        "max Dexterity modifier change has no effect form: kept as a note"
+      ],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите комплект важкої проворної броні, максимальний модифікатор Спритності, який ви можете додати до свого класу захисту, дорівнює 1 замість 0."
+          }
+        ],
+        "coverage": "partial"
+      }
+    },
+    {
+      "source_key": "vom_akaasit-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дещиця передбачення",
+            "activation": "action",
+            "text": "Ви можете дією активувати в кинджалі дещицю передбачення на 1 хвилину. Якщо поки цей ефект діє, вас атакує істота, яку ви бачите в межах 5 футів від себе, ви можете реакцією зробити один кидок атаки цим кинджалом по нападнику. Якщо ваша атака влучає, кинджал втрачає передбачення, і його не можна активувати знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_alchemical-lantern",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dusk",
+            "amount": "all"
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Алхімічний вогонь",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "attack": {
+              "bonus": 5
+            },
+            "damage": {
+              "dice": "2d6",
+              "type": "fire"
+            },
+            "text": "Доки ліхтар світить, ви можете дією витратити 1 заряд, щоб ліхтар виплюнув липкий алхімічний вогонь в істоту, яку ви бачите в яскравому світлі ліхтаря. Ліхтар робить свій кидок атаки з бонусом +5. У разі влучання ціль отримує 2d6 вогняного урону й спалахує. Доки істота не витратить дію, щоб загасити вогонь, ціль отримує 1d6 вогняного урону на початку кожного свого ходу."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_amulet-of-memory",
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "пов’язані з деталями чи знаннями збереженого спогаду"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Збережений спогад",
+            "activation": "action",
+            "text": "Доки ви носите цей амулет, ви можете дією промовити командне слово й відкрити медальйон. Відкритий медальйон зберігає те, що ви бачите й переживаєте, до 10 хвилин. Ви можете закрити медальйон будь-коли (дія не потрібна), зупинивши запис спогаду. Повторне відкриття медальйона командним словом перезаписує збережений спогад. Доки спогад збережено, ви або інша істота можете торкнутися медальйона, щоб пережити спогад із початку. Розрив дотику достроково припиняє спогад. Настроювання на амулет пам’яті стирає всі попередні спогади, збережені в ньому."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо ви помираєте, носячи амулет, він зберігає вас. На ваше тіло діє закляття тихий спочинок, доки амулет не знімуть або доки вас не повернуть до життя."
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_amulet-of-sustaining-health",
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти ефектів, що змусили б вас отримати рівень виснаження"
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Їжа й питво раз на 7 днів",
+            "text": "Доки ви носите цей амулет, вам потрібно їсти й пити лише раз на 7 днів."
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_amulet-of-the-oracle",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви завершуєте тривалий відпочинок, носячи цей амулет, ви можете обрати один заговір зі списку заклять жерця. Ви можете чарувати цей заговір з амулета за бажанням, використовуючи Мудрість як свою здібність чарування для нього."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the cleric cantrip is chosen after each long rest: a spell cannot be modelled with a choice of this kind, kept as a note"
+      ]
+    },
+    {
+      "source_key": "vom_amulet-of-whirlwinds",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 9,
+          "recharge": {
+            "on": "never"
+          },
+          "on_empty": "Коли всі заряди амулета витрачено, амулет стає немагічною прикрасою вартістю 50 зм."
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Вихор",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "60 футів",
+            "save": {
+              "ability": "str",
+              "dc": 15
+            },
+            "text": "Ви можете дією витратити 1 його заряд, щоб створити вихор у точці, яку ви бачите в межах 60 футів від себе. Вихор — це циліндр завихреного повітря радіусом 5 футів і заввишки 30 футів, що існує, доки ви підтримуєте концентрацію (так, ніби концентруєтеся на закляття). Будь-яка істота, крім вас, що входить у вихор, мусить досягти успіху в рятівному кидку Сили з КС 15, інакше вихор її стримає. Ви можете дією перемістити вихор на відстань до 60 футів, а істоти, яких стримує вихор, рухаються разом із ним. Вихор закінчується, якщо ви втрачаєте його з поля зору. Істота в межах 5 футів від вихору може витягти з нього іншу істоту, витративши дію на перевірку Сили з КС 15 і досягнувши успіху. Стримана істота може спробувати вибратися, витративши дію на перевірку Сили з КС 15. У разі успіху істота вибирається й опиняється в просторі на її вибір у межах 5 футів від вихору."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_anchor-of-striking",
+      "item_base": {
+        "kind": "weapon",
+        "key": "war pick"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією зброєю, ціль обплітають ефірні золоті ланцюги, що тягнуться від низу якоря. Скована ціль може дією зробити перевірку Сили чи Спритності з КС 15, звільнившись від ланцюгів у разі успіху. Також ви можете бонусною дією наказати ланцюгам зникнути, звільнивши ціль."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Доки ціль обплетено цими ланцюгами, ви та ціль не можете віддалятися одне від одного більш ніж на 50 футів."
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_angelic-earrings",
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:insight",
+            "against": "щоб визначити, чи бреше істота або чи має вона злий світогляд"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо ви чаруєте виявлення зла та добра, носячи ці сережки, дистанція збільшується до 60 футів, а закляття діє 10 хвилин без потреби в концентрації."
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_animated-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Оживлені ланцюги",
+            "activation": "action",
+            "text": "Ви можете дією змусити частини броні розплестися на довгі оживлені ланцюги. Доки ланцюги активні, ви маєте швидкість лазіння, що дорівнює вашій швидкості ходьби, а ваш КЗ зменшується на 2. Ви можете бонусною дією деактивувати ланцюги, повернувши броню до звичайного вигляду."
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_ankh-of-aten",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Промінь сонячного світла",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "лінія 60 футів",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "5d8",
+              "type": "radiant"
+            },
+            "text": "Тримаючи анх за петлю, ви можете дією витратити 1 заряд, щоб випустити з його кінця промінь сліпучого сонячного світла лінією завширшки 5 футів і завдовжки 60 футів. Кожна істота на лінії мусить зробити рятівний кидок Статури з КС 15. У разі провалу істота отримує 5d8 променистого урону й засліплюється до кінця вашого наступного ходу. У разі успіху вона отримує половину урону й не засліплюється. Нежить має завади на цей рятівний кидок."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_anointing-mace",
+      "item_base": {
+        "kind": "weapon",
+        "key": "mace"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Резервуар булави",
+            "text": "Пишно оздоблена голівка булави містить резервуар, пробитий дрібними отворами. Ви можете дією наповнити резервуар єдиним зіллям чи флаконом рідини, як-от святою водою чи вогнем алхіміка. Ви можете бонусною дією натиснути кнопку на руків’ї зброї, що відкриває отвори. Якщо ви влучаєте по цілі зброєю, поки отвори відкриті, зброя завдає звичайного урону, а ціль зазнає ефектів рідини. Наприклад, булава помазання, наповнена святою водою, завдає додаткових 2d6 променистого урону, якщо влучає по дияволу чи нежиті. Після того як ви натиснули кнопку й зробили кидок атаки, рідина витрачається незалежно від того, влучила ваша атака чи ні."
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_arcanaphage-stone",
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти заклять"
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_armor-of-cushioning",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "bludgeoning"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зменшення урону від падіння",
+            "activation": "reaction",
+            "text": "Ви можете реакцією, коли падаєте, зменшити будь-який урон від падіння на величину, що вдвічі більша за ваш рівень."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_armor-of-the-ngobou",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:perception",
+            "against": "щоб знайти слонів"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:survival",
+            "against": "щоб знайти слонів"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "senses",
+            "text": "Магічне чуття на слонів: ви автоматично виявляєте, чи проходив слон у межах 90 футів від вашого місцеперебування за останні 24 години."
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_arrow-of-grabbing",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Хапальна стріла",
+            "text": "Якщо істота отримує урон від стріли, вона мусить досягти успіху в рятівному кидку Статури з КС 17, інакше отримує 4d6 урону, а наконечник застрягає в її плоті. Істота, схоплена цією стрілою, не може віддалятися від вас. Наприкінці свого ходу істота може спробувати рятівний кидок Статури з КС 17; у разі успіху вона отримує 4d6 колотого урону й звільняється від стріли."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Підтягування істоти",
+            "activation": "action",
+            "range": "10 футів",
+            "save": {
+              "ability": "con",
+              "dc": 17
+            },
+            "damage": {
+              "dice": "4d6",
+              "type": "piercing"
+            },
+            "text": "Ви можете дією спробувати підтягти схоплену істоту на відстань до 10 футів по прямій до себе, змусивши істоту повторити рятівний кидок. Якщо істота провалює його, вона наближається до вас на відстань до 10 футів. Якщо вона досягає успіху, вона отримує 4d6 колотого урону, а стріла вивільняється."
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_arrow-of-unpleasant-herbs",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли істота отримує урон від стріли, наконечник ламається, вивільняючи трави. Істота мусить досягти успіху в рятівному кидку Статури з КС 15, інакше стає недієздатною до кінця свого наступного ходу, поки її рве й хитає від отрути."
+          }
+        ],
+        "coverage": "full"
+      }
+    },
+    {
+      "source_key": "vom_ashes-of-the-fallen",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Проклятий прах",
+            "activation": "action",
+            "range": "конус 15 футів",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "text": "Ви можете дією розвіяти порох конусом 15 футів. Кожен заклинач у конусі мусить досягти успіху в рятівному кидку Мудрості з КС 15, інакше стає проклятим на 1 годину або доки прокляття не буде знято закляттям зняття прокляття чи подібною магією. Істоти, що не чарують закляття, не зазнають дії. Проклятий заклинач мусить робити рятівний кидок Мудрості з КС 15 щоразу, коли чарує закляття. У разі успіху закляття чарується як завжди. У разі провалу заклинач чарує інше, випадково обране закляття того самого або нижчого рівня серед своїх підготовлених чи відомих заклять. Якщо в заклинача немає відповідних заклять, жодне закляття не чарується."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ashwood-wand",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви чаруєте закляття, що завдає вогняного урону, використовуючи цю паличку як свій осередок чарування, закляття завдає 1 додаткової одиниці вогняного урону. Якщо ви витрачаєте 1 заряд палички під час чарування, закляття натомість завдає 1d4 + 1 додаткового вогняного урону."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the wand's extra fire damage may cost 1 charge while casting: a note, the sheet does not deduct the charge"
+      ]
+    },
+    {
+      "source_key": "vom_asps-kiss",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "damage": [
+              "poison"
+            ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Коли ви виконуєте дію Ривок, додатковий рух, який ви отримуєте, вдвічі більший за вашу швидкість замість дорівнювати їй."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви виконуєте дію Атака цим мечем, ви можете бонусною дією зробити одну атаку шипом його гарди (вважайте його кинджалом)."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Індигова отрута",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "con",
+              "dc": 17
+            },
+            "damage": {
+              "dice": "2d10",
+              "type": "poison"
+            },
+            "text": "Ви можете дією змусити індигову отруту вкрити клинки цього меча. Отрута лишається 1 хвилину або доки дві атаки клинком цієї зброї не влучать по одній чи кількох істотах. Ціль мусить досягти успіху в рятівному кидку Статури з КС 17, інакше отримує 2d10 отруйного урону, а її максимум хітів зменшується на величину, що дорівнює отриманому отруйному урону. Це зменшення триває, доки ціль не завершить тривалий відпочинок. Ціль помирає, якщо цей ефект зменшує її максимум хітів до 0. Меч не можна використати так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_aurochs-bracers",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "set",
+            "value": 19
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "коли ви використовуєте дію Атака, щоб штовхнути істоту"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}
