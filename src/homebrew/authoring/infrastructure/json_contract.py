@@ -493,7 +493,11 @@ class _Effects:
         return found
 
     def _problems(self, key: str, path: str, value: Any) -> list[Problem]:
-        errors = sorted(self._validators[key].iter_errors(value), key=lambda error: [str(p) for p in error.path])
+        # by path, the indexes as numbers: grants.2 before grants.10
+        errors = sorted(
+            self._validators[key].iter_errors(value),
+            key=lambda error: [(isinstance(part, str), part) for part in error.path],
+        )
         found: list[Problem] = []
         for error in errors:
             for problem in _schema_problems(error, path, EFFECT_INVALID):

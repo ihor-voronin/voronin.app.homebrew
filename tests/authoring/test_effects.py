@@ -192,6 +192,10 @@ def test_a_feature_keeps_its_effects_and_a_feature_without_stays_as_stored():
     assert Feature.from_json(with_effects).to_record()["effects"] == block(SENSE)
     with pytest.raises(ValueError, match=r"features\.effects"):
         Feature.from_json({**plain, "effects": "темний зір"})
+    raw = {**fixture("subclass").to_json()}
+    raw["features"] = [raw["features"][0], {**raw["features"][1], "effects": ["темний зір"]}]
+    with pytest.raises(ValueError, match=r"^features\.1\.effects: "):
+        Draft.from_json(raw)
 
 
 # --- old entries build exactly as before (Review Focus 4) ----------------------------------
@@ -400,6 +404,15 @@ def test_a_schema_problem_in_a_feature_is_at_the_drafts_path(contract):
     assert problems("subclass", draft, contract) == [("features.0.effects.grants.0.range", EFFECT_INVALID)]
 
 
+def test_schema_problems_come_in_the_grants_order(contract):
+    grants = [{**SENSE, "id": f"s{index}", "range": 30 + 5 * index} for index in range(11)]
+    grants[2]["range"], grants[10]["range"] = 7, 9
+
+    found = build_records(ENTRY_ID, "item", item(block(*grants)), contract)
+
+    assert [problem.path for problem in found] == ["data.effects.grants.2.range", "data.effects.grants.10.range"]
+
+
 def test_schema_problems_say_what_is_wrong(contract):
     draft = item(block({"id": "Bad Id", "type": "speed", "movement": "fly", "mode": "bonus"}))
 
@@ -553,6 +566,8 @@ def test_record_effects_lists_the_records_and_the_features_grants():
         ("sense", {"name": "Нічний дозор", "level": 3}),
     ]
     assert record_effects({"data": {"item_type": "wand"}}) == []
+    assert wand_grants[0]["block"] == {"active": "attuned", "coverage": "full", "charges": True, "attunement": True}
+    assert watch[0]["block"] == {"active": None, "coverage": "full", "charges": False}
 
 
 def test_record_effects_copies():

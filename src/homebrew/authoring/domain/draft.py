@@ -140,7 +140,7 @@ class Draft:
             text_uk=obj.get("text_uk", ""),
             data=copy.deepcopy(obj.get("data", {})),
             mechanics=copy.deepcopy(obj.get("mechanics")),
-            features=tuple(Feature.from_json(feature) for feature in features),
+            features=tuple(_feature(index, feature) for index, feature in enumerate(features)),
         )
 
     def to_json(self) -> dict:
@@ -152,6 +152,13 @@ class Draft:
             "mechanics": copy.deepcopy(self.mechanics),
             "features": [feature.to_json() for feature in self.features],
         }
+
+
+def _feature(index: int, obj: Any) -> Feature:
+    """The draft's feature at `index`; effects that are no object are named at their place (`features.<i>.effects`)."""
+    if isinstance(obj, dict) and obj.get("effects") is not None and not isinstance(obj["effects"], dict):
+        raise ValueError(f"features.{index}.effects: має бути обʼєктом {{format, grants, coverage}}")
+    return Feature.from_json(obj)
 
 
 def is_int(value: Any) -> bool:

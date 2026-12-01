@@ -42,6 +42,9 @@ ITEM_BASE_KEYS = ("kind", "key")
 #: Every grant starts with these and ends with `choose` (where a player picks), the type's own keys between.
 COMMON_KEYS = ("id", "type", "level", "level_max", "active")
 CHOOSE_KEYS = ("count", "from")
+#: The type's own keys in the schema's property order, except `choose`: the schema lists it before the key it
+#: replaces (`choose, ability, mode…`), but dnd's fixtures (`effects-library.json`, the binding example) write it last,
+#: and the fixtures' order wins.
 GRANT_KEYS: dict[str, tuple[str, ...]] = {
     "ability": ("ability", "mode", "value", "cap"),
     "armor_class": ("mode", "value", "add", "max_dex", "when"),
@@ -406,8 +409,9 @@ def homebrew_spell_refs(
 
 def record_effects(compendium: Mapping) -> list[dict]:
     """Every grant of a built record, the record's own (`data.effects`) and its features'
-    (`data.homebrew.features[].effects`), in order: `{"grant": {...}, "feature": None | {"name", "level"}}`. What
-    the catalog makes its facets of."""
+    (`data.homebrew.features[].effects`), in order: `{"grant": {...}, "feature": None | {"name", "level"}, "block":
+    {"active", "coverage", "charges": bool, "attunement"?}}` (the block's condition, coverage and whether it has
+    charges; `attunement` when the record's `data` says it, an item's). What the catalog makes its facets of."""
     data = compendium.get("data") if isinstance(compendium.get("data"), dict) else {}
     blocks: list[tuple[Any, dict | None]] = [(data.get("effects"), None)]
     homebrew = data.get("homebrew")
@@ -417,10 +421,19 @@ def record_effects(compendium: Mapping) -> list[dict]:
             blocks.append((item.get("effects"), {"name": item.get("name"), "level": item.get("level")}))
     found = []
     for block, feature in blocks:
-        grants = block.get("grants") if isinstance(block, dict) else None
+        if not isinstance(block, dict):
+            continue
+        about = {
+            "active": block.get("active"),
+            "coverage": block.get("coverage"),
+            "charges": isinstance(block.get("charges"), dict),
+        }
+        if "attunement" in data:
+            about["attunement"] = data["attunement"]
+        grants = block.get("grants")
         for grant in grants if isinstance(grants, list) else ():
             if isinstance(grant, dict):
-                found.append({"grant": copy.deepcopy(grant), "feature": copy.deepcopy(feature)})
+                found.append({"grant": copy.deepcopy(grant), "feature": copy.deepcopy(feature), "block": dict(about)})
     return found
 
 
