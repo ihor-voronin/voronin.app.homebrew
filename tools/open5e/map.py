@@ -19,6 +19,7 @@ English `*.en.json` batches no run writes any more are deleted; translations (`*
 """
 
 import argparse
+import copy
 import difflib
 import functools
 import json
@@ -506,6 +507,41 @@ _SENTENCE = re.compile(r"(?<=[.!?])\s+")
 _AND = re.compile(r",\s*(?:and\s+)?|\s+and\s+")
 
 
+@dataclass(frozen=True)
+class SpeciesDefaults:
+    """What a species takes where its traits leave a number to subraces that never state it in Open5e."""
+
+    #: Open5e's own fields (API v1 `size_raw`, `speed.walk`), taken only where the traits state no size or speed.
+    size: str | None = None
+    speed: int | None = None
+    #: Language fragments that stay text (a language dnd has no key for, one left to the subrace).
+    language_text: tuple[str, ...] = ()
+    #: Standard languages of the player's choice in place of the one left to the subrace.
+    languages_any: int = 0
+
+
+#: Owner decision 2026-12-01: Tome of Heroes' Darakhul, Gearforged and Mushroomfolk leave size, speed and a language
+#: to their Heritage Subrace / Race Chassis / subrace («determined by …»), which Open5e's subraces never state (API
+#: v1 and v2 and its source data alike). The base species takes Open5e's own fields (`size_raw: Medium`,
+#: `speed.walk: 30`), the language left to the subrace becomes one standard language of the player's choice, and
+#: Machine Speech (no dnd key) stays text.
+SPECIES_DEFAULTS = {
+    "toh_darakhul": SpeciesDefaults(
+        "medium", 30, ("a language associated with your Heritage Subrace",), languages_any=1
+    ),
+    "toh_gearforged": SpeciesDefaults("medium", 30, ("Machine Speech",), languages_any=1),
+    "toh_mushroomfolk": SpeciesDefaults("medium"),
+}
+
+
+#: Hand fixes over the reader, each checked against the species' English traits (wave 2, PR #32): numbers its
+#: phrases do not anchor. Keyed by the Open5e key, merged into `mechanics`.
+SPECIES_FIXES: dict[str, dict] = {
+    "toh_alseid": {"weapon_proficiencies": ["spear", "shortbow"]},  # «proficiency with spears and shortbows»
+    "toh_far-touched": {"shared_cantrips": ["vicious mockery"]},  # «You know the vicious mockery cantrip»
+}
+
+
 def map_species(record: dict) -> tuple[dict, str | None]:
     """The species' draft with its own numbers, and the Open5e key of its parent species (a subspecies of a book
     species; its numbers are merged with the parent's when it is built). A base species must have a size and a
@@ -532,6 +568,7 @@ def read_species(record: dict) -> dict:
     traits = [(_str(trait.get("name")) or "", _trait_text(trait)) for trait in record.get("traits") or []]
     if not traits:
         raise Unmappable("no traits in Open5e's data")
+    defaults = SPECIES_DEFAULTS.get(_str(record.get("key")) or "", SpeciesDefaults())
     fixed: dict[str, int] = {}
     choice = None
     found: dict[str, set] = defaultdict(set)
@@ -546,7 +583,7 @@ def read_species(record: dict) -> dict:
         else:
             _read_trait(trait_name, plain(text), found)
             skills += _skills(plain(text))
-            named, extra = _languages(trait_name, plain(text))
+            named, extra = _languages(trait_name, plain(text), defaults.language_text)
             languages += named
             any_language += extra
             resistances += _resistances(plain(text))
@@ -560,6 +597,11 @@ def read_species(record: dict) -> dict:
             raise Unmappable(f"{what}: " + " or ".join(str(value) for value in sorted(values)))
     size = next(iter(found["size"]), None)
     speed = next(iter(found["walking speed"]), None)
+    if not found["size"] and defaults.size:
+        size = defaults.size
+    if speed is None:
+        speed = defaults.speed
+    any_language += defaults.languages_any
     mechanics = {
         "subrace_of": None,
         "size": [size] if size else [],
@@ -578,6 +620,7 @@ def read_species(record: dict) -> dict:
         "cantrip_choice": None,
         "granted_spells": [],
     }
+    mechanics |= copy.deepcopy(SPECIES_FIXES.get(_str(record.get("key")) or "", {}))
     assert tuple(mechanics) == SPECIES_FIELDS
     data = {
         "ability_increases": {long: fixed.get(short, 0) for long, short in ABILITY_KEYS.items()},
@@ -605,8 +648,13 @@ def _trait_text(trait: dict) -> str:
     return text
 
 
+#: Misspelt ability names in Open5e's text, each confirmed by the record's own `asi` data (Tome of Heroes' Dwarf
+#: Heritage: «Your Wisdon score increases by 2», its `asi` Wisdom 2).
+ABILITY_TYPOS = {"wisdon": "wisdom"}
+
+
 def _ability(word: str, text: str) -> str:
-    key = ABILITY_KEYS.get(word.lower())
+    key = ABILITY_KEYS.get(ABILITY_TYPOS.get(word.lower(), word.lower()))
     if key is None:
         raise Unmappable(f"ability score increase not read: «{text}» (no ability {word!r})")
     return key
@@ -666,7 +714,7 @@ def _skills(text: str) -> list[str]:
     return found
 
 
-def _languages(name: str, text: str) -> tuple[list[str], int]:
+def _languages(name: str, text: str, left_as_text: tuple[str, ...] = ()) -> tuple[list[str], int]:
     """The languages named one word each (`Common and Elvish`) and how many standard languages of the player's choice
     (`one other language of your choice`); a choice among named ones (`your choice of Common or Undercommon`, `either
     Common or Sylvan`, `one of the following: …`) stays text. Any other fragment, or a «Languages» trait without the
@@ -679,6 +727,8 @@ def _languages(name: str, text: str) -> tuple[list[str], int]:
         raise Unmappable(f"languages not read: «{text}»")
     for match in matches:
         for fragment in (part.strip() for part in _AND.split(match[1].strip())):
+            if fragment in left_as_text:
+                continue
             if re.fullmatch(r"[A-Z][a-z]+", fragment):
                 named.append(fragment.lower())
             elif LANGUAGE_ANY.fullmatch(fragment):
