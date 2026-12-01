@@ -1,0 +1,195 @@
+{
+  "records": [
+    {
+      "source_key": "toh_alseid",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Alseid",
+        "name_en": "Alseid",
+        "text_uk": "Your alseid character has certain characteristics in common with all other alseid.\n\n**Ability Score Increase.** Your Dexterity score increases by 2, and your Wisdom score increases by 1.\n\n**Speed.** Alseid are fast for their size, with a base walking speed of 40 feet.\n\n**Darkvision.** Accustomed to the limited light beneath the forest canopy, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n**Age.** Alseid reach maturity by the age of 20. They can live well beyond 100 years, but it is unknown just how old they can become.\n\n**Alignment.** Alseid are generally chaotic, flowing with the unpredictable whims of nature, though variations are common, particularly among those rare few who leave their people.\n\n**Size.** Alseid stand over 6 feet tall and weigh around 300 pounds. Your size is Medium.\n\n**Languages.** You can speak, read, and write Common and Elvish.\n\n**Alseid Weapon Training.** You have proficiency with spears and shortbows.\n\n**Light Hooves.** You have proficiency in the Stealth skill.\n\n**Quadruped.** The mundane details of the structures of humanoids can present considerable obstacles for you. You have to squeeze when moving through trapdoors, manholes, and similar structures even when a Medium humanoid wouldn't have to squeeze. In addition, ladders, stairs, and similar structures are difficult terrain for you.\n\n**Woodfriend.** When in a forest, you leave no tracks and can automatically discern true north.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 2,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 1,
+            "charisma": 0
+          },
+          "size": "medium",
+          "speed": 40,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [
+            "medium"
+          ],
+          "speed": 40,
+          "ability_fixed": {
+            "dex": 2,
+            "wis": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [
+            "stealth"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [
+            "spear",
+            "shortbow"
+          ],
+          "tool_proficiencies": [],
+          "languages": [
+            "common",
+            "elvish"
+          ],
+          "languages_any_standard": 0,
+          "darkvision": 60,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_alseid"
+      }
+    },
+    {
+      "source_key": "toh_mutated",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Mutated",
+        "name_en": "Mutated",
+        "text_uk": "Most derro go through the process of indoctrination into their society and come out of it with visions and delusion, paranoia and mania. You, on the other hand, were not affected as much mentally as you were physically. The connection to the dark deities of your people made you stronger and gave you a physical manifestation of their gift that other derro look upon with envy and awe.\n\n**Ability Score Increase.** Your Strength score increases by 1.\n\n**Athletic Training.** You have proficiency in the Athletics skill, and you are proficient with two martial weapons of your choice.",
+        "data": {
+          "ability_increases": {
+            "strength": 1,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "str": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [
+            "athletics"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": [
+          {
+            "name": "Otherworldly Influence",
+            "level": 1,
+            "text_uk": "Your close connection to the strange powers that your people worship has mutated your form. Choose one of the following:\n\n**Alien Appendage.** You have a tentacle-like growth on your body. This tentacle is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your tentacle deals bludgeoning damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. This tentacle has a reach of 5 feet and can lift a number of pounds equal to double your Strength score. The tentacle can't wield weapons or shields or perform tasks that require manual precision, such as performing the somatic components of a spell, but it can perform simple tasks, such as opening an unlocked door or container, stowing or retrieving an object, or pouring the contents out of a vial.\n**Tainted Blood.** Your blood is tainted by your connection with otherworldly entities. When you take piercing or slashing damage, you can use your reaction to force your blood to spray out of the wound. You and each creature within 5 feet of you take necrotic damage equal to your level. Once you use this trait, you can't use it again until you finish a short or long rest.\n**Tenebrous Flesh.** Your skin is rubbery and tenebrous, granting you a +1 bonus to your Armor Class.",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_mutated"
+      },
+      "parent_key": "toh_derro"
+    },
+    {
+      "source_key": "toh_pantheran",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Pantheran",
+        "name_en": "Pantheran",
+        "text_uk": "Pantheran catfolk are a wise, observant, and patient people who pride themselves on being resourceful and self-sufficient. Less social than many others of their kind, these catfolk typically dwell in small, close-knit family groups in the forests, jungles, and grasslands of the world, away from larger population centers or cities. Their family clans teach the importance of living off of and protecting the natural world, and pantherans act swiftly and mercilessly when their forest homes are threatened by outside forces. Conversely, pantherans can be the most fierce and loyal of neighbors to villages who respect nature and who take from the land and forest no more than they need. As a pantheran, you value nature and kinship, and your allies know they can count on your wisdom and, when necessary, your claws.\n\n**Ability Score Increase.** Your Wisdom score increases by 1.\n\n**One With the Wilds.** You have proficiency in one of the following skills of your choice: Insight, Medicine, Nature, or Survival.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 1,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "wis": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": [
+          {
+            "name": "Hunter's Charge",
+            "level": 1,
+            "text_uk": "Once per turn, if you move at least 10 feet toward a target and hit it with a melee weapon attack in the same turn, you can use a bonus action to attack that creature with your Cat's Claws. You can use this trait a number of times per day equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_pantheran"
+      },
+      "parent_key": "toh_catfolk"
+    }
+  ]
+}
