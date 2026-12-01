@@ -24,6 +24,11 @@ def dnd_species(key: str) -> dict | None:
     return copy.deepcopy(found) if found is not None else None
 
 
+def dnd_species_keys() -> list[str]:
+    """The keys of dnd's species (`dnd_species`), in the pinned order."""
+    return list(_reference()["species"])
+
+
 def dnd_shown_names(category: str) -> frozenset[str]:
     """The normalised names dnd shows for `species` (subspecies included) or `subclass`: `name_uk`, else `name_en`."""
     if category not in SHOWN_CATEGORIES:
