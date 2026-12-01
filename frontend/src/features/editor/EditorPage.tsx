@@ -172,13 +172,18 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
         latestVersion={state.latest_version}
         prepare={autosave.flush}
         onClose={() => setPublishing(false)}
-        onPublished={() => {
+        onPublished={(n, stay) => {
           clearMirror(id);
           // The card must not show the previous version from the cache: drop it (refetched on the card page);
           // the lists' states («Опубліковано», «Є зміни») are stale too.
           void queryClient.resetQueries({ queryKey: ["entry", id], exact: true });
           void queryClient.invalidateQueries({ queryKey: ["mine"] });
           void queryClient.invalidateQueries({ queryKey: ["library"] });
+          if (stay) {
+            // Published, but not made public: the editor stays (to fix what the dialog names) with the new version.
+            queryClient.setQueryData<DraftState>(["draft", id], (old) => (old ? { ...old, latest_version: n } : old));
+            return;
+          }
           navigate(`/e/${id}`);
         }}
         onProblems={setProblems}

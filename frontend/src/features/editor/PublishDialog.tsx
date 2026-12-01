@@ -24,7 +24,9 @@ export interface PublishDialogProps {
   /** Saves what is still waiting in the editor; `false` stops the publishing. */
   prepare?: () => Promise<boolean>;
   onClose: () => void;
-  onPublished: (n: number) => void;
+  /** Version `n` is published. `stay`: it is, but making it «Публічний» failed (the dialog stays open and says why;
+   * a field's problems also go to `onProblems`), so the editor refreshes without leaving. */
+  onPublished: (n: number, stay?: boolean) => void;
   /** The server found the entry not ready (a publish's 422 `invalid`, whose problems may carry the code
    * `parent_not_public`), or not fit to be public as it is (409 `name_taken`: the name a player already sees; a
    * sharing's 409 `parent_not_public`): the problems by field. */
@@ -41,6 +43,20 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, latestVe
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  /** Version `n` is published, but making it public failed: the editor refreshes and stays, the dialog says why (a
+   * field's problems go to the fields too). */
+  function notPublic(n: number, failure: unknown) {
+    onPublished(n, true);
+    if (failure instanceof ApiError && failure.status === 401) return; // the client has already sent the browser to sign-in
+    let reason = "спробуйте ще раз за хвилину.";
+    if (failure instanceof ApiError) {
+      const fields = failure.status === 409 && FIELD_CONFLICTS.has(failure.code) ? failure.problems : [];
+      if (fields.length > 0) onProblems(fields);
+      reason = fields.length > 0 ? fields.map((problem) => problem.message).join("; ") : `${failure.title}. ${failure.detail}`.trim();
+    }
+    setError(`Версію ${n} опубліковано, але публічною вона не стала: ${reason}`);
+  }
+
   async function confirm() {
     setBusy(true);
     setError(null);
@@ -55,12 +71,18 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, latestVe
       let n: number;
       if (visibility === "public") {
         ({ n } = await publish(id));
-        await setSharing(id, visibility, showAuthor);
+        track("entry_publish", { kind });
+        try {
+          await setSharing(id, visibility, showAuthor);
+        } catch (failure) {
+          notPublic(n, failure);
+          return;
+        }
       } else {
         await setSharing(id, visibility, showAuthor);
         ({ n } = await publish(id));
+        track("entry_publish", { kind });
       }
-      track("entry_publish", { kind });
       onPublished(n);
     } catch (failure) {
       if (failure instanceof ApiError && (failure.status === 422 || (failure.status === 409 && FIELD_CONFLICTS.has(failure.code)))) {

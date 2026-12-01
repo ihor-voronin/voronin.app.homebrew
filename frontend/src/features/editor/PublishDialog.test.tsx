@@ -221,6 +221,45 @@ describe("PublishDialog", () => {
     await waitFor(() => expect(onProblems).toHaveBeenCalledWith(problems));
   });
 
+  it("a version published whose sharing then fails still refreshes the editor, and says it did not become public", async () => {
+    const problems = [{ path: "name_uk", message: "Назва «Напіврослик» уже є у книзі гравця: змініть назву", code: "name_taken" }];
+    const { fetchMock, onProblems, onPublished } = setup({
+      [`PUT /api/v1/entries/${ID}/sharing`]: {
+        status: 409,
+        contentType: PROBLEM,
+        body: problemBody(409, "name_taken", "Назва «Напіврослик» уже зайнята", { problems, name: "Напіврослик", clash: "dnd" }),
+      },
+    });
+
+    await userEvent.click(screen.getByRole("radio", { name: /Публічний \(у каталозі\)/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+
+    expect(
+      await screen.findByText("Версію 1 опубліковано, але публічною вона не стала: Назва «Напіврослик» уже є у книзі гравця: змініть назву"),
+    ).toBeInTheDocument();
+    expect(onPublished).toHaveBeenCalledWith(1, true);
+    expect(onProblems).toHaveBeenCalledWith(problems);
+    expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith("/publish"))).toHaveLength(1);
+    expect(screen.getByRole("dialog")).toBeInTheDocument(); // stays open: the message is read here
+  });
+
+  it("a sharing that fails on the server after the publish says so too", async () => {
+    const { onProblems, onPublished } = setup({
+      [`PUT /api/v1/entries/${ID}/sharing`]: {
+        status: 503,
+        contentType: PROBLEM,
+        body: problemBody(503, "unavailable", "Сервіс тимчасово недоступний"),
+      },
+    });
+
+    await userEvent.click(screen.getByRole("radio", { name: /Публічний \(у каталозі\)/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+
+    expect(await screen.findByText(/^Версію 1 опубліковано, але публічною вона не стала: Сервіс тимчасово недоступний/)).toBeInTheDocument();
+    expect(onPublished).toHaveBeenCalledWith(1, true);
+    expect(onProblems).not.toHaveBeenCalled();
+  });
+
   it("keeps another 409 in the dialog", async () => {
     const { onProblems } = setup({
       [`POST /api/v1/entries/${ID}/publish`]: {
