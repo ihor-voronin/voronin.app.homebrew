@@ -679,3 +679,19 @@ def test_an_abort_marks_what_the_run_never_reached(w: World, tmp_path: Path, mon
     assert f"{second}: created 0, updated 0, unchanged 0, rejected 0; 1 records not reached (the run stopped)" in out
     assert f"{third}: not reached (the run stopped before it)" in out
     assert "total so far: created 1, updated 0, unchanged 0, rejected 0" in out
+
+
+def test_a_run_with_duplicates_and_rejections_reports_no_record_not_reached(w: World, tmp_path: Path) -> None:
+    """Every way a record ends but an abort counts it as reached: applied, rejected, or a key the run already has
+    (in a file of other kinds and in one of species, which are applied after all the files are read)."""
+    spells = write(
+        tmp_path / "a.uk.json", [record("spells/deepm/a"), record("spells/deepm/a"), record("x", "monster")]
+    )
+    species = write(tmp_path / "b.uk.json", [species_record(PARENT, "Catfolk"), species_record(PARENT, "Catfolk")])
+
+    code, out, _ = w.run(spells, species)
+
+    assert code == EXIT_REJECTED
+    assert f"{spells}: created 1, updated 0, unchanged 0, rejected 2\n" in out
+    assert f"{species}: created 1, updated 0, unchanged 0, rejected 1\n" in out
+    assert "not reached" not in out

@@ -291,12 +291,21 @@ def apply_order(items: Sequence[Item]) -> list[Item]:
 
 
 def apply_record(target: Target, item: Item, state: RunState, *, dry_run: bool) -> None:
-    """Applies one record into its file's tally: its references resolved (`resolve`: to a record of this run
-    accepted before it, else to an entry imported before), parsed, its license checked, then `import_entry`. A key
-    the run has already accepted, or anything `REJECTED`, is a rejection with its key."""
+    """Applies one record into its file's tally (`_apply_one`), then counts it off its file's `pending`: every way a
+    record ends counts but an abort (an exception that is not the record's own), which leaves it not reached."""
+    _apply_one(target, item, state, dry_run=dry_run)
+    if item.file.pending:
+        item.file.pending -= 1
+
+
+def _apply_one(target: Target, item: Item, state: RunState, *, dry_run: bool) -> None:
+    """Its references resolved (`resolve`: to a record of this run accepted before it, else to an entry imported
+    before), parsed, its license checked, then `import_entry`. A key the run has already accepted, or anything
+    `REJECTED`, is a rejection with its key."""
+    tally = item.file.tally
     key = record_key(item.raw, item.index)
     if key in state.seen:
-        item.file.tally.rejected.append((key, f"повторюється (уже в {state.seen[key]})"))
+        tally.rejected.append((key, f"повторюється (уже в {state.seen[key]})"))
         return
     try:
         record = parse_record(resolve(item.raw, lambda ref: state.ids.get(ref) or target.authoring.imported_id(ref)))
@@ -306,18 +315,11 @@ def apply_record(target: Target, item: Item, state: RunState, *, dry_run: bool) 
         run = state.dry if dry_run else None
         result = target.authoring.import_entry(record.source, record.category, record.draft, dry_run=dry_run, run=run)
     except REJECTED as error:
-        item.file.tally.rejected.append((key, _reason(error)))
-        _done(item)
+        tally.rejected.append((key, _reason(error)))
         return
     state.seen[key] = item.path
     state.ids[key] = result.entry_id
-    setattr(item.file.tally, result.status, getattr(item.file.tally, result.status) + 1)
-    _done(item)
-
-
-def _done(item: Item) -> None:
-    if item.file.pending:
-        item.file.pending -= 1
+    setattr(tally, result.status, getattr(tally, result.status) + 1)
 
 
 def run(target: Target, paths: Sequence[Path], *, dry_run: bool, streams: Streams | None = None) -> int:
