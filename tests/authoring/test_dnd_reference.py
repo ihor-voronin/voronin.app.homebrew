@@ -1,5 +1,6 @@
 import pytest
 
+from homebrew.authoring.domain import dnd_reference
 from homebrew.authoring.domain.dnd_reference import (
     dnd_class,
     dnd_names,
@@ -53,3 +54,9 @@ def test_ukrainian_names_come_from_translations():
     assert normalise_name("Мінотавр") in dnd_shown_names("species")
     assert ("Благословення", "Bless") in dnd_spells()
     assert normalise_name("Аберантний розум") in dnd_shown_names("subclass")
+
+
+def test_subclass_names_come_from_the_subclass_layer():
+    names = {en: uk for uk, en in dnd_reference._reference()["names"]["subclass"]}
+    assert names["Arcane Trickster"] == "Містичний шахрай"
+    assert all(uk is not None for uk in names.values())
