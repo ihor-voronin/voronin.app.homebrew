@@ -2,13 +2,10 @@
   "records": [
     {
       "source_key": "vom_leather-armor-of-warding-3",
-      "item_base": {
-        "kind": "armor",
-        "key": "leather"
-      },
       "coverage": "partial",
       "notes": [
-        "AC bonus against attacks from one creature type, set by rarity: no number in the text (the +3 is only in the name), left as text"
+        "AC bonus against attacks from one creature type, set by rarity: no number in the text (the +3 is only in the name), left as text",
+        "item_base (leather armor) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
       ]
     },
     {

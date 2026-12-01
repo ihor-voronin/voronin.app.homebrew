@@ -201,13 +201,10 @@
     },
     {
       "source_key": "vom_shield-of-the-fallen",
-      "item_base": {
-        "kind": "shield",
-        "key": "shield"
-      },
       "coverage": "partial",
       "notes": [
-        "ally-triggered transport (floating disk) with a 1d12-hour cooldown: text only, no sheet mechanic"
+        "ally-triggered transport (floating disk) with a 1d12-hour cooldown: text only, no sheet mechanic",
+        "item_base (shield) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
       ]
     },
     {

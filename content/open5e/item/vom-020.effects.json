@@ -1210,13 +1210,10 @@
     },
     {
       "source_key": "vom_sacrificial-knife",
-      "item_base": {
-        "kind": "weapon",
-        "key": "dagger"
-      },
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
+        "the text describes several versions of the item: effects left for review",
+        "item_base (dagger) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
       ]
     }
   ]

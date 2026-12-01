@@ -30,13 +30,10 @@
     },
     {
       "source_key": "vom_sand-arrow",
-      "item_base": {
-        "kind": "ammunition",
-        "key": "arrow"
-      },
       "coverage": "partial",
       "notes": [
-        "on-hit speed reduction and the DC 11 Constitution save are effects on the target: text only"
+        "on-hit speed reduction and the DC 11 Constitution save are effects on the target: text only",
+        "item_base (arrow) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
       ]
     },
     {
