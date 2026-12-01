@@ -2,10 +2,27 @@
   "records": [
     {
       "source_key": "tdcs_rapid-drinker",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «- You have advantage on any saving throws triggered by ingesting an alcoholic or dangerous substance.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Випити зілля бонусною дією",
+            "activation": "bonus",
+            "text": "Ви можете випити зілля бонусною дією замість дії."
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "спричинені вживанням алкогольної або небезпечної речовини"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     }
   ]
 }

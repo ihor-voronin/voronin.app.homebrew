@@ -2,58 +2,793 @@
   "records": [
     {
       "source_key": "toh_wastelander",
+      "features": [
+        {
+          "name": "Aberrant Physiology",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Аберантна фізіологія",
+                "activation": "reaction",
+                "uses": "proficiency_bonus",
+                "per": "long",
+                "text": "Коли істота завдає вам критичного удару, ви можете реакцією змістити положення своїх життєво важливих органів і перетворити критичний удар на звичайне влучання. Усі ефекти, які запускає критичний удар, скасовуються. Ви можете використати це уміння кількість разів, що дорівнює вашому бонусу майстерності. Ви відновлюєте всі витрачені використання, коли завершуєте тривалий відпочинок."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Alien Alteration",
+          "level": 1,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "speed",
+                "text": "Пальцехідні ноги: ваша швидкість руху збільшується на 10 футів, і ви можете підвестися з положення «збитий з ніг», витративши 5 футів руху замість половини своєї швидкості."
+              },
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Чіпке щупальце",
+                "activation": "action",
+                "attack": {
+                  "ability": "cha"
+                },
+                "damage": {
+                  "dice": "1d6",
+                  "type": "bludgeoning",
+                  "add": "cha"
+                },
+                "text": "Ви можете дією перетворити одну зі своїх рук на огидне щупальце. Щупальце є природною зброєю ближнього бою з властивістю «Досяжність», якою ви можете завдавати беззбройних ударів. Коли ви влучаєте ним, ви можете використати Харизму замість Сили для атаки, і щупальце завдає дробильного урону, що дорівнює 1d6 + ваш модифікатор Харизми. На початку вашого ходу, якщо ви схопили істоту щупальцем, ви можете завдати їй 1d6 дробильного урону. Ви не маєте тонкого контролю над своїм щупальцем і не можете володіти зброєю чи щитами або робити будь-що, що потребує ручної точності, як-от користуватися інструментами чи магічними предметами або виконувати соматичні компоненти заклять. Ви можете бонусною дією повернути щупальце до вигляду руки."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Advanced Transformation",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Їдке щупальце (чіпке щупальце): ви можете бонусною дією припинити виділення слизу до початку свого наступного ходу. Поки щупальце виділяє кислотний слиз, воно завдає додаткових 2d6 кислотного урону будь-якій цілі, у яку влучає. Істота, схоплена вашим щупальцем на початку вашого ходу, отримує додатковий кислотний урон, коли отримує дробильний урон."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Spontaneous Transformation",
+          "level": 18,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-3",
+                "type": "action",
+                "name": "Спонтанна трансформація",
+                "activation": "bonus",
+                "uses": 1,
+                "per": "short",
+                "text": "Ви можете бонусною дією на 1 хвилину отримати другий варіант із уміння «Чужорідна зміна» та його розвинену форму з уміння «Розвинена трансформація». Використавши це уміння, ви не можете використати його знову, доки не завершите короткий або тривалий відпочинок."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
       "coverage": "partial",
       "notes": [
-        "Alien Alteration (1): speed increase with a condition: «Your movement speed increases by 10 feet, and you can stand up from prone by spending 5 feet of movement rather than half your speed.»"
+        "Alien Alteration (1) and Advanced Transformation (6): the chosen options are separate choices; only Digitigrade Legs speed (note), Grasping Tentacle (action) and Caustic Tentacle (note) are on the sheet; Binary Mind, Prehensile Tail and the other evolved forms stay text"
       ]
+    },
+    {
+      "source_key": "toh_way-of-concordant-motion",
+      "features": [
+        {
+          "name": "Concordant Mind",
+          "level": 17,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Злагоджений розум",
+                "activation": "action",
+                "uses": 1,
+                "per": "long",
+                "range": "30 футів",
+                "text": "Дією ви можете витратити 5 очок кі й наділити силою кожного союзника на ваш вибір у межах 30 футів від себе. Кожен наділений силою союзник негайно отримує вигоди від усіх трьох ваших умінь «Спільне кі». Це дає змогу кожному такому союзнику і пересунутися, і виконати дію Ухилення реакцією. Використавши це уміння, ви не можете використати його знову, доки не завершите тривалий відпочинок."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "toh_way-of-the-dragon",
+      "features": [
+        {
+          "name": "Draconic Affiliation",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "skills",
+                "text": "Драконяча приналежність: коли ви робите свій вибір, ви отримуєте володіння пов’язаною навичкою дракона й опір вказаному типу урону. Якщо ви вже володієте цією навичкою, ви подвоюєте свій бонус майстерності з нею."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "defenses",
+                "text": "Драконяча приналежність: коли ви робите свій вибір, ви отримуєте володіння пов’язаною навичкою дракона й опір вказаному типу урону. Якщо ви вже володієте цією навичкою, ви подвоюєте свій бонус майстерності з нею."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Draconic Onslaught",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "text": "Драконячий натиск: коли ви використовуєте Крок вітру, а потім влучаєте атакою, атака завдає додаткових 2d6 урону типу, пов’язаного з вашою драконячою приналежністю."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Conquering Wyrm",
+          "level": 11,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Дракон-завойовник",
+                "activation": "special",
+                "text": "Коли ви виконуєте дію Атака після використання Кроку вітру в тому самому ході, ви можете витратити додаткові 2 очки кі, щоб замінити свою першу атаку одним беззбройним ударом по кожній істоті в межах 5 футів від простору, де ви завершуєте свій рух. У разі влучання ваш беззбройний удар завдає додаткових 4d6 урону типу, пов’язаного з вашою драконячою приналежністю. Ви не можете використати це уміння та своє уміння «Драконячий натиск» в одному раунді."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Scales of the Wyrm",
+          "level": 17,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Луска дракона",
+                "activation": "free",
+                "text": "У свій хід ви можете витратити 4 очки кі, щоб збільшити свій клас захисту на 2, отримати тимчасові хіти, що дорівнюють вашому рівню монаха, і отримати імунітет до стану «переляканий» на 10 хвилин. Протягом цього часу, коли ви отримуєте урон типу, пов’язаного з вашою драконячою приналежністю, ви можете реакцією зменшити урон, який ви отримуєте з цього джерела, до 0."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
       "coverage": "partial",
       "notes": [
-        "Draconic Affiliation (3): proficiency with a condition: «When you make your selection, you gain proficiency in the dragon's associated skill, and you gain resistance to the listed damage type.»"
+        "Draconic Affiliation (3): the skill and damage type depend on the chosen dragon, so they are notes, not fixed grants",
+        "Draconic Onslaught, Conquering Wyrm, Scales of the Wyrm: damage type follows the chosen affiliation, so no damage field; Take Flight stays text"
       ]
+    },
+    {
+      "source_key": "toh_way-of-the-humble-elephant",
+      "features": [
+        {
+          "name": "Slow to Anger",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Повільний на гнів",
+                "activation": "reaction",
+                "text": "Коли ви використовуєте Терплячу оборону й атака влучає по вас, ви можете реакцією вдвічі зменшити урон, який ви отримуєте. Коли ви використовуєте Терплячу оборону й атака ближнього бою, зроблена істотою в межах вашої досяжності, схибила по вас, ви можете реакцією змусити ціль зробити рятівний кидок Сили. У разі провалу ціль стає збитою з ніг.\nКоли ви використовуєте будь-яку з цих реакцій, ви можете витратити 1 очко кі. Якщо ви це робите, ваша перша атака зброєю ближнього бою, що влучить до кінця вашого наступного ходу, завдає додаткового урону, що дорівнює одному кидку вашої кістки бойових мистецтв + ваш модифікатор Мудрості."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Unyielding Step",
+          "level": 6,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Непохитний крок",
+                "activation": "free",
+                "text": "Ви можете в свій хід витратити 1 очко кі, щоб ігнорувати складну місцевість протягом 1 хвилини або доки ви не станете недієздатним. Протягом цього часу вашу швидкість не можна зменшити нижче 15 футів. Якщо ви використовуєте це уміння, будучи схопленим, істота може реакцією рухатися разом із вами щоразу, коли ви рухаєтеся; інакше захоплення закінчується. Якщо ви використовуєте це уміння, будучи стриманим, але не схопленим, наприклад павутинням павука, ви вивільняєтеся від стримувального матеріалу, якщо він не здатен рухатися разом із вами."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Decisive in Wrath",
+          "level": 11,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Рішучий у гніві: коли ви витрачаєте 1 очко кі в межах свого уміння «Повільний на гнів», усі ваші атаки зброєю ближнього бою, що влучають до кінця вашого наступного ходу, завдають додаткового урону, що дорівнює одному кидку вашої кістки бойових мистецтв + ваш модифікатор Мудрості."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Thick Hide",
+          "level": 17,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-3",
+                "type": "action",
+                "name": "Товста шкіра",
+                "activation": "bonus",
+                "text": "Ви можете витратити 5 очок кі бонусною дією, щоб отримати опір дробильному, колотому й рубаному урону на 10 хвилин."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "toh_way-of-the-still-waters",
-      "coverage": "partial",
-      "notes": [
-        "Duality of Water (11): resistance with a condition: «Beginning at 11th level, when you have no Turbulence dice, you have advantage on saving throws against being frightened, and you have resistance to fire damage.»",
-        "Duality of Water (11): resistance with a condition: «When you have at least one Turbulence die, you have advantage on saving throws against being charmed, and you have resistance to cold damage.»",
-        "Duality of Water (11): advantage or disadvantage (left to the agents): «Beginning at 11th level, when you have no Turbulence dice, you have advantage on saving throws against being frightened, and you have resistance to fire damage.»",
-        "Duality of Water (11): advantage or disadvantage (left to the agents): «When you have at least one Turbulence die, you have advantage on saving throws against being charmed, and you have resistance to cold damage.»"
-      ]
+      "features": [
+        {
+          "name": "Turbulent Waters",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Бурхливі води: коли ви влучаєте атакою, ви можете кинути будь-яку кількість кісток бурхливості й додати загальний результат до урону, який ви завдаєте. Кістки бурхливості, на яких випало 1 або 2, витрачаються, а в іншому разі ви не витрачаєте кістки бурхливості, коли додаєте їх до урону, який завдаєте."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Duality of Water",
+          "level": 11,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "від стану «переляканий», коли у вас немає кісток бурхливості"
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "defenses",
+                "text": "Подвійність води: коли у вас немає кісток бурхливості, ви маєте опір вогняному урону."
+              },
+              {
+                "id": "advantage-2",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "від стану «зачарований», коли у вас є принаймні одна кістка бурхливості"
+              },
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "defenses",
+                "text": "Подвійність води: коли у вас є принаймні одна кістка бурхливості, ви маєте опір урону холодом."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "toh_way-of-the-tipsy-monkey",
+      "features": [
+        {
+          "name": "Adaptive Fighting",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Пристосовний бій: ви володієте імпровізованою зброєю й можете вважати її зброєю монаха. Коли ви використовуєте магічний предмет як імпровізовану зброю, ви отримуєте бонус до кидків атаки й урону цією імпровізованою зброєю залежно від рідкісності магічного предмета: +1 для незвичайного, +2 для рідкісного або +3 для дуже рідкісного."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Jester Style",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Блазнівський стиль: коли ви збиті з ніг, ви не маєте заваду на кидки атаки, а вороги в межах 5 футів від вас не мають переваги на кидки атаки проти вас."
+              },
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "ability_checks",
+                "against": "щоб вирватися із захоплення"
+              },
+              {
+                "id": "advantage-2",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "щоб вирватися із захоплення"
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Fortune Favors the Fool",
+          "level": 11,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "text": "Доля прихильна до дурня: коли ви схибили атакою у свій хід, наступна ваша атака, що влучить по цілі до кінця вашого ходу, завдає додаткових 1d6 урону типу зброї. Якщо ви зробите цю атаку імпровізованою зброєю, вона натомість завдасть додаткових 1d10 урону типу зброї."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Stumbling Stance",
+          "level": 17,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-4",
+                "type": "note",
+                "place": "attacks",
+                "text": "Хитка стійка: якщо ваша швидкість не дорівнює 0, ваша досяжність збільшується на 5 футів, і ви маєте перевагу на атаки нагоди."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
       "coverage": "partial",
       "notes": [
-        "Adaptive Fighting (3): proficiency with a condition: «Starting when you choose this tradition at 3rd level, you are proficient with improvised weapons, and you can treat them as monk weapons.»",
-        "Jester Style (6): advantage or disadvantage (left to the agents): «You have advantage on any ability check or saving throw you make to escape from a grapple.»",
-        "Stumbling Stance (17): advantage or disadvantage (left to the agents): «If your speed is not 0, your reach is extended by 5 feet, and you have advantage on opportunity attacks.»"
+        "Adaptive Fighting (3): proficiency with improvised weapons has no dnd key and the +1/+2/+3 depends on the item: a note"
+      ]
+    },
+    {
+      "source_key": "toh_way-of-the-unerring-arrow",
+      "features": [
+        {
+          "name": "Archery Training",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Короткий і довгий луки є для вас зброєю монаха. Перебування в межах 5 футів від ворожої істоти не накладає заваду на ваші кидки атаки зброєю дальнього бою з коротких чи довгих луків."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Коли ви завдаєте беззбройного удару бонусною дією в межах свого уміння «Бойові мистецтва» або в межах Шквалу ударів, ви можете обрати, щоб беззбройний удар завдавав колотого урону, коли ви штовхаєте ціль стрілою."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Needle Eye of Insight",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "text": "Ваші атаки з коротких і довгих луків вважаються магічними для подолання опору й імунітету до немагічних атак та урону. Крім того, коли ви робите атаку дальнього бою з короткого чи довгого лука, ви можете витратити 1 очко кі, щоб ваші атаки дальнього бою ігнорували укриття на половину й укриття на три чверті до початку вашого наступного ходу."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Steel Rain Blossom",
+          "level": 11,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Цвіт сталевого дощу",
+                "activation": "action",
+                "range": "15 футів",
+                "text": "Тримаючи короткий чи довгий лук, ви можете дією випустити стрілу дугою в точку, яку ви бачите, у межах звичайної дистанції вашої зброї. Коли стріла спускається на цю точку, вона магічно розмножується на десятки стріл. Кожна істота в межах 15 футів від цієї точки мусить успішно виконати рятівний кидок Спритності, інакше отримає колотий урон, що дорівнює двом кидкам вашої кістки бойових мистецтв. Істота за повним укриттям автоматично досягає успіху в цьому рятівному кидку. Ви можете збільшити урон сталевого дощу, витрачаючи очки кі. Кожне витрачене очко, до максимуму 3, збільшує урон на одну кістку бойових мистецтв."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Improbable Shot",
+          "level": 17,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Неймовірний постріл",
+                "activation": "special",
+                "uses": 1,
+                "per": "long",
+                "text": "Ви можете витратити 5 очок кі, щоб вразити ціль, яку ви бачили протягом останньої хвилини і яка тепер перебуває на іншому плані або в позавимірному просторі, наприклад через закляття переміщення між планами чи мотузковий трюк або особливість «Ефірна прогулянка» фазового павука. Якщо ви це робите, ви не можете використати це уміння таким чином знову, доки не завершите тривалий відпочинок."
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Improbable Shot (17): only the 5 ki option is once per long rest; the 3 ki option to ignore all cover is unlimited and stays on the card, so the action holds only the limited option",
+        "Flurry of Deflection (3): extra reactions equal to proficiency bonus only for Deflect Missiles, no rest-based use: text"
       ]
     },
     {
       "source_key": "toh_way-of-the-wildcat",
-      "coverage": "partial",
-      "notes": [
-        "Enhanced Agility (3): proficiency with a condition: «When you choose this tradition at 3rd level, you gain proficiency in the Acrobatics skill if you don't already have it.»",
-        "Enhanced Agility (3): advantage or disadvantage (left to the agents): «When you move at least 10 feet on your turn, you have advantage on the next Dexterity (Acrobatics) check you make before the start of your next turn.»",
-        "Improved Feline Reflexes (11): spell cast with a condition: «Starting at 11th level, when you take no damage after succeeding on a Dexterity saving throw as a result of the Evasion monk class feature, you can use your reaction to move up to half your speed t...»"
-      ]
+      "features": [
+        {
+          "name": "Enhanced Agility",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "acrobatics"
+                ]
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "skills",
+                "text": "Коли ви пересуваєтеся щонайменше на 10 футів у свій хід, ви маєте перевагу на наступну перевірку Спритності (Акробатика), яку ви робите до початку свого наступного ходу."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Springing Pounce",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Пружний стрибок",
+                "activation": "special",
+                "text": "Коли ви пересуваєтеся щонайменше на 10 футів по прямій до істоти й влучаєте по ній атакою в той самий хід, ви можете витратити 1 очко кі, щоб спрямувати свій імпульс в атаку, завдаючи додаткового урону або відштовхуючи ціль (на ваш вибір). Якщо ви завдаєте додаткового урону, атака завдає додаткового урону типу зброї, що дорівнює одному кидку вашої кістки бойових мистецтв + ваш модифікатор Мудрості. Якщо ви відштовхуєте ціль, вона мусить успішно виконати рятівний кидок Сили, інакше буде відштовхнута на відстань до 10 футів від вас. Якщо ви використали Крок вітру для Ривка перед атакою, ціль має заваду на рятівний кидок. Ви можете використовувати це уміння лише раз за хід."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "toh_wind-domain",
-      "coverage": "partial",
-      "notes": [
-        "Wind's Chosen (1): spell cast with a condition: «When you cast *mage hand*, you can make the hand invisible, and you can control the hand as a bonus action.»"
-      ]
+      "features": [
+        {
+          "name": "Wind's Chosen",
+          "level": 1,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Mage Hand"
+                }
+              },
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "nature"
+                ]
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "spells",
+                "text": "Коли ви чаруєте магічну руку, ви можете зробити руку невидимою й керувати нею бонусною дією."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Stormshield",
+          "level": 6,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Штормовий щит",
+                "activation": "reaction",
+                "uses": "wis_mod",
+                "per": "long",
+                "text": "Коли ви отримуєте урон блискавкою або громовий урон, ви можете реакцією отримати опір урону блискавкою й громовому урону, зокрема від атаки, що його спричинила, до початку свого наступного ходу. Ви можете використовувати це уміння кількість разів, що дорівнює вашому модифікатору Мудрості (мінімум один раз). Ви відновлюєте всі витрачені використання, коли завершуєте тривалий відпочинок."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Divine Strike",
+          "level": 8,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Божественний удар: один раз у кожен ваш хід, коли ви влучаєте по істоті атакою зброєю, ви можете змусити атаку завдати цілі додаткових 1d8 громового урону. Коли ви досягаєте 14-го рівня, додатковий урон збільшується до 2d8."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Dire Tempest",
+          "level": 17,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Жахлива буря",
+                "activation": "action",
+                "uses": 1,
+                "per": "long",
+                "range": "120 футів",
+                "save": {
+                  "ability": "str",
+                  "dc": "own"
+                },
+                "damage": {
+                  "dice": "8d6",
+                  "type": "bludgeoning"
+                },
+                "text": "Ви можете створити торнадо радіусом 20 футів із вітру та уламків, що вирують, у точці, яку ви бачите, у межах 120 футів. Буря триває до початку вашого наступного ходу. Усі Величезні або менші істоти в області мусять зробити рятівний кидок Сили проти КС рятівного кидка від вашого закляття. У разі провалу істота отримує 8d6 дробильного урону й підкидається на 1d4 × 10 футів у повітря. У разі успіху істота отримує половину урону й не підкидається в повітря. Істоти, підкинуті в повітря, отримують урон від падіння як зазвичай і приземляються збитими з ніг.\nКрім того, кожна істота, яка починає свій хід у межах 15 футів від торнадо, мусить успішно виконати рятівний кидок Сили проти КС рятівного кидка від вашого закляття, інакше її затягне в область торнадо. Істота, яка входить в область торнадо, підкидається на 1d4 × 10 футів у повітря, отримує урон від падіння як зазвичай і приземляється збитою з ніг.\nВикориставши це уміння, ви не можете використати його знову, доки не завершите тривалий відпочинок."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "toh_wyrdweaver",
+      "features": [
+        {
+          "name": "Appropriate Advantage",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Доречна перевага",
+                "activation": "reaction",
+                "range": "60 футів",
+                "text": "Коли істота, яку ви бачите, у межах 60 футів від вас робить кидок атаки, перевірку характеристики або рятівний кидок з перевагою, ви можете реакцією витратити одну кістку ймовірності й змусити цю істоту зробити рятівний кидок Харизми проти КС рятівного кидка від вашого закляття, додавши кістку ймовірності до КС. У разі провалу істота втрачає перевагу на цей кидок, а одна дружня істота, яку ви бачите, у межах 60 футів має перевагу на свій наступний кидок d20 того самого типу, який використала ця істота (кидок атаки, перевірка характеристики або рятівний кидок)."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Probability Wellspring",
+          "level": 1,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Джерело ймовірності",
+                "activation": "reaction",
+                "text": "У вас є запас кісток d6, які ви витрачаєте, щоб живити здібності вашого покровителя. Кількість кісток ймовірності в запасі дорівнює 1 + ваш рівень чаклуна.\nВи можете використовувати ці кістки, щоб повернути шанси на вашу чи вашого союзника користь. Коли ви або дружня істота, яку ви бачите, у межах 30 футів від вас робите кидок атаки, перевірку характеристики або рятівний кидок, ви можете реакцією витратити кістки ймовірності із запасу, кинувши їх і додавши загальний результат до цього кидка. Максимальна кількість кісток, яку можна витратити одночасно, дорівнює вашому модифікатору Харизми (мінімум одна кістка). Ваш запас відновлює всі витрачені кістки, коли ви завершуєте тривалий відпочинок.\nКоли ви досягаєте певних рівнів у цьому класі, розмір ваших кісток ймовірності збільшується: на 5-му рівні (d8), 11-му рівні (d10) і 17-му рівні (d12)."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Improbable Duplicate",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Неймовірне подвоєння: один раз у кожен ваш хід, коли ви влучаєте по істоті атакою, ви можете витратити одну або більше кісток ймовірності, не більше половини вашого модифікатора Харизми (мінімум 1), і додати кістки ймовірності до кидка урону атаки."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Inconceivable Channeling",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-3",
+                "type": "action",
+                "name": "Незбагненне спрямування",
+                "activation": "reaction",
+                "uses": 1,
+                "per": "short",
+                "range": "30 футів",
+                "text": "Коли дружня істота, яку ви бачите, у межах 30 футів від вас отримує кислотний урон, урон холодом, вогнем, блискавкою чи громовий урон, ви можете реакцією отримати цей урон замість неї. Ви вдвічі зменшуєте урон, який отримуєте, оскільки ваше джерело ймовірності поглинає частину магічної енергії. За кожні 10 запобіжених таким чином одиниць урону ви відновлюєте одну витрачену кістку ймовірності. Ви не можете відновити за допомогою цього уміння більше половини свого максимуму кісток ймовірності. Використавши це уміння, ви не можете використати його знову, доки не завершите короткий або тривалий відпочинок."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Favored Soul",
+          "level": 14,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-4",
+                "type": "action",
+                "name": "Улюблена душа",
+                "activation": "reaction",
+                "uses": 1,
+                "per": "short",
+                "range": "60 футів",
+                "save": {
+                  "ability": "cha",
+                  "dc": "own"
+                },
+                "text": "Коли істота, яку ви бачите, у межах 60 футів від вас робить кидок атаки, перевірку характеристики або рятівний кидок з перевагою, ви можете реакцією змусити її зробити рятівний кидок Харизми проти КС рятівного кидка від вашого закляття. У разі провалу істота втрачає перевагу на цей кидок і має на ньому заваду, а ви маєте перевагу на один кидок d20 на ваш вибір протягом наступної хвилини. Використавши це уміння, ви не можете використати його знову, доки не завершите короткий або тривалий відпочинок."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
       "coverage": "partial",
       "notes": [
-        "Favored Soul (14): advantage or disadvantage (left to the agents): «On a failed save, the creature loses advantage on the roll and has disadvantage on it, and you have advantage on one d20 roll of your choice within the next minute.»"
+        "Probability Wellspring (1): the pool is 1 + warlock level d6s, regained on a long rest; the sheet has no form for a variable pool, so the action has no uses"
       ]
     }
   ]

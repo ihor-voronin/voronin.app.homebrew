@@ -2,9 +2,78 @@
   "records": [
     {
       "source_key": "toh_mutated",
+      "features": [
+        {
+          "name": "Otherworldly Influence",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Чужий придаток: на вашому тілі є щупальцеподібний нарост. Це щупальце є природною зброєю ближнього бою, якою ви можете завдавати беззбройних ударів. Коли ви влучаєте ним, щупальце завдає дробильного урону, що дорівнює 1d4 + ваш модифікатор Сили, так само як звичайний беззбройний удар. Це щупальце має досяжність 5 футів і може підняти стільки фунтів, скільки становить подвоєне значення вашої Сили."
+              },
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Зіпсована кров",
+                "activation": "reaction",
+                "uses": 1,
+                "per": "short",
+                "text": "Коли ви отримуєте колотий або рубаний урон, ви можете реакцією змусити свою кров бризнути з рани. Ви та кожна істота в межах 5 футів від вас отримуєте некротичний урон, що дорівнює вашому рівню. Щойно ви використаєте цю особливість, ви не можете використати її знову, доки не завершите короткий або тривалий відпочинок."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "armor_class",
+                "text": "Морочна плоть: ваша шкіра гумоподібна й темна, що дає вам бонус +1 до класу захисту."
+              },
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "text": "Чужий придаток: щупальце не може володіти зброєю чи щитами й виконувати завдання, що потребують точності рухів, як-от виконувати соматичні компоненти закляття, але може виконувати прості завдання, як-от відчиняти незамкнені двері чи контейнер, ховати чи діставати предмет або виливати вміст флакона."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
       "coverage": "partial",
       "notes": [
-        "Otherworldly Influence (1): +1 bonus with a condition (note, not a number): «**Tenebrous Flesh.** Your skin is rubbery and tenebrous, granting you a +1 bonus to your Armor Class.»"
+        "Athletic Training: proficiency with two martial weapons of your choice has no dnd key and sits outside any feature, so it stays text"
+      ]
+    },
+    {
+      "source_key": "toh_pantheran",
+      "features": [
+        {
+          "name": "Hunter's Charge",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Натиск мисливця",
+                "activation": "bonus",
+                "uses": "proficiency_bonus",
+                "per": "long",
+                "text": "Раз за хід, якщо ви переміщуєтеся щонайменше на 10 футів у бік цілі й того самого ходу влучаєте по ній атакою зброєю ближнього бою, ви можете бонусною дією атакувати цю істоту своїми котячими кігтями. Ви можете використовувати цю особливість стільки разів на день, скільки становить ваш бонус майстерності, і відновлюєте всі витрачені використання, коли завершуєте тривалий відпочинок."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "One With the Wilds: a choice of one of four skills sits outside any feature, so it stays text"
       ]
     }
   ]

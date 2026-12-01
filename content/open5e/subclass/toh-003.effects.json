@@ -4,10 +4,54 @@
       "source_key": "toh_familiar-master",
       "coverage": "partial",
       "notes": [
-        "Familiar Savant (2): spell cast with a condition: «When you cast *find familiar*, the casting time is 1 action, and it requires no material components.»",
-        "Familiar Savant (2): spell cast without a cost or limit the parser could read: «You can cast *find familiar* without expending a spell slot.»",
-        "Familiar Savant (2): spell cast with a condition: «In addition, when you cast the *find familiar* spell, you can choose for your familiar to take the form of any Small or smaller beast that is CR 1/4 or lower, such as a flying snake, giant moth (se...»",
-        "Greater Familiar (2): spell cast with a condition: «Also at 2nd level, when you cast *find familiar*, your familiar gains the following additional benefits:»"
+        "Familiar Savant (2): the familiar's forms and the 6th-level forms stay text on the card",
+        "Greater Familiar (2), Strengthened Bond (6), Arcane Amplification (10): the familiar's own statistics, saving throws and advantage stay text"
+      ],
+      "features": [
+        {
+          "name": "Familiar Savant",
+          "level": 2,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Find Familiar"
+                },
+                "uses": "proficiency_bonus",
+                "per": "long",
+                "consumes_slot": false
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "spells",
+                "text": "Знавець фамільярів: коли ви чаруєте «знайти фамільяра», час чарування становить 1 дію, а матеріальні компоненти не потрібні."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Arcane Amplification",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "spells",
+                "text": "Арканне посилення: ви можете додати свій модифікатор Інтелекту до одного кидка урону будь-якого закляття мага, яке ви чаруєте через свого фамільяра."
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
       ]
     },
     {
@@ -27,34 +71,262 @@
                 "keys": [
                   "religion"
                 ]
+              },
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "skill:religion",
+                "against": "зроблені, щоб пригадати знання про божества смерті, поховальні звичаї та потойбіччя"
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Hunter of the Dead",
+          "level": 2,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "open5e": "deepm_heart-to-heart"
+                },
+                "level": 2,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-2",
+                "type": "spell",
+                "spell": {
+                  "open5e": "deepm_dead-walking"
+                },
+                "level": 3,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-3",
+                "type": "spell",
+                "spell": {
+                  "open5e": "deepm_gird-the-spirit"
+                },
+                "level": 3,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-4",
+                "type": "spell",
+                "spell": {
+                  "open5e": "deepm_life-from-death"
+                },
+                "level": 5,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-5",
+                "type": "spell",
+                "spell": {
+                  "open5e": "deepm_lay-to-rest"
+                },
+                "level": 9,
+                "always_prepared": true
               }
             ],
             "coverage": "partial"
+          }
+        },
+        {
+          "name": "Disruptive Touch",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "spells",
+                "text": "Руйнівний дотик: коли істота-нежить отримує урон від закляття 1-го рівня або вище, яке ви чарували, вона отримує додатково 4d6 променистого урону."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Radiant Nimbus",
+          "level": 14,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Променистий німб",
+                "activation": "action",
+                "uses": 1,
+                "per": "long",
+                "text": "Ви можете дією огорнути себе покровом золотого полум’я на 1 хвилину. Доки ви огорнуті: коли ви закликаєте полум’я та дією на кожному зі своїх ходів, ви можете налякати нежить у межах 30 футів від себе. Кожна істота-нежить у зоні мусить успішно пройти рятівний кидок Мудрості, інакше стає переляканою вами, доки полум’я не згасне або доки вона не отримає урон. Нежить із чутливістю до сонячного світла (або надчутливістю, у випадку вампірів) також отримує 4d6 променистого урону, якщо провалює рятівний кидок. Ви випромінюєте яскраве світло в радіусі 30 футів і тьмяне світло ще на 30 футів; це світло є сонячним. Коли істота-нежить влучає по вас атакою зброєю ближнього бою, вона отримує 2d10 променистого урону."
+              }
+            ],
+            "coverage": "full"
           }
         }
       ],
       "coverage": "partial",
       "notes": [
-        "Gravebinder Lore (2): advantage or disadvantage (left to the agents): «In addition, you have proficiency in the Religion skill if you don't already have it, and you have advantage on Intelligence (Religion) checks made to recall lore about deities of death, burial pra...»"
+        "Hunter of the Dead (2): the 1-mile undead sense (1 minute per spell slot level) stays text; the spells are added to the wizard's spellbook at the stated levels, modelled as always-prepared spells",
+        "Ward Against the Risen (6): reaction with a use counter, already on the card"
       ]
     },
     {
       "source_key": "toh_grove-warden",
       "coverage": "partial",
       "notes": [
-        "Wrath of the Forest (11): proficiency dnd has no key for (the attack, it counts as magical): «You are proficient with the attack, it counts as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage, and you add your Dexterity modifier to the attack an...»"
+        "Forest's Will (3): one-off advantage on the next weapon attack against a chosen creature and a speed reduction of the target, left as text",
+        "Wrath of the Forest (11): damage die d8 with a type depending on the object, no damage block possible, left in the action text"
+      ],
+      "features": [
+        {
+          "name": "Whispers of the Forest",
+          "level": 3,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "senses",
+                "text": "Шепіт лісу: коли ви використовуєте уміння «Первісне чуття», перебуваючи в лісі, ви додаєте гуманоїдів до переліку типів істот, яких можете відчувати. Відчуваючи гуманоїдів, ви знаєте загальний напрямок до істот і знаєте, чи гуманоїд самотній, чи є в малій групі до 5 гуманоїдів, чи в зграї понад 5 гуманоїдів."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Intruder's Bane",
+          "level": 7,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Погибель зловмисника",
+                "activation": "bonus",
+                "uses": 1,
+                "per": "short",
+                "range": "60 футів",
+                "save": {
+                  "ability": "dex",
+                  "dc": "own"
+                },
+                "text": "Бонусною дією оберіть точку на землі в межах 60 футів, яку ви бачите. Ви змушуєте зону в межах 15 футів від цієї точки здійматися й викривлюватися. Кожна істота в зоні мусить зробити рятівний кидок Спритності проти КС рятівного кидка від вашого закляття. У разі провалу істоту відштовхує до 15 футів у напрямку на ваш вибір, і вона стає збитою з ніг."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Wrath of the Forest",
+          "level": 11,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Гнів лісу",
+                "activation": "bonus",
+                "range": "30 футів",
+                "attack": {
+                  "ability": "dex"
+                },
+                "text": "Коли ви виконуєте дію Атака, ви можете бонусною дією змусити камінь, гілку, корінь чи інший малий природний предмет атакувати істоту в межах 30 футів від вас. Ви володієте цією атакою, вона вважається магічною для подолання опору й імунітету до немагічних атак та урону, і ви додаєте свій модифікатор Спритності до кидків атаки й урону. Тип урону відповідає предмету, наприклад колотий для шипуватої гілки чи дробильний для каменя, а кість урону — d8."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Living Bulwark",
+          "level": 15,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "armor_class",
+                "text": "Живий бастіон: коли істота, яку ви бачите, обирає вас ціллю атаки, ви можете реакцією кинути d8 і додати результат до вашого КЗ проти цієї атаки."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
       ]
     },
     {
       "source_key": "toh_haunted-warden",
       "coverage": "partial",
       "notes": [
-        "Guardian Geist (11): advantage or disadvantage (left to the agents): «In addition, when your spirit usher dies, you have advantage on attack rolls until the end of your next turn.»"
+        "Guardian Geist (11): advantage on attack rolls until the end of your next turn after the spirit usher dies is temporary, left as text",
+        "Beyond the Pale (3), Merge Spirit (7): temporary effects and the spirit usher's own statistics, left as text"
+      ]
+    },
+    {
+      "source_key": "toh_hungering",
+      "features": [
+        {
+          "name": "Hungry Eyes",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "spells",
+                "text": "Голодні очі: ви знаєте, чи істота, яку ви бачите в межах 30 футів від себе і яка не є нежиттю чи конструктом, має менше половини свого максимуму хітів. Ваші атаки закляттями ігнорують укриття наполовину й укриття на три чверті, коли ціллю є істоти, яких ви відчуваєте за допомогою цього уміння."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Thirsty Soul (1), Feast of Arcana (6), Glutton for Punishment (14), Greedy Heart (18): hit point and sorcery point recovery on a trigger, no sheet form, left as text"
       ]
     },
     {
       "source_key": "toh_hunter-in-darkness",
       "features": [
+        {
+          "name": "Step Into Shadow",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Крок у тінь: якщо істота в межах 30 футів від вас, поруч з якою ви з’явилися, перелякана й ви її атакуєте, ви маєте перевагу на кидок атаки."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
         {
           "name": "Strike from the Dark",
           "level": 10,
@@ -69,6 +341,141 @@
                 "conditions": [
                   "frightened"
                 ]
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Удар із темряви: коли ви перебуваєте в тьмяному світлі чи темряві й влучаєте по істоті атакою зброєю, вона мусить успішно пройти рятівний кидок Мудрості проти КС рятівного кидка від закляття чаклуна, інакше стає переляканою вами на 1 хвилину або доки не отримає будь-який урон."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Savage Hunter (1), Avatar of Death (14): on-kill saving throws forcing fear or stun on a target's allies, left as text; pact boon changes (3) are text"
+      ]
+    },
+    {
+      "source_key": "toh_legionary",
+      "coverage": "partial",
+      "notes": [
+        "Massed Fighting (7): the +2 to AC and Dexterity saving throws for allies within 15 feet for 1 minute when you use Action Surge is temporary and for others, left as text"
+      ],
+      "features": [
+        {
+          "name": "Bonus Proficiency",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "choose": {
+                  "count": 1,
+                  "from": [
+                    "insight",
+                    "nature",
+                    "survival"
+                  ]
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Coordinated Fighting",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Узгоджений бій: під час першої атаки в кожному раунді ви отримуєте бонус +1 до кидків атаки й урону, якщо принаймні одна дружня істота перебуває в межах 5 футів від вас."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Massed Fighting",
+          "level": 7,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Масовий бій: під час першої атаки в кожному раунді ви отримуєте бонус +1 до кидків атаки й урону за кожну дружню істоту в межах 5 футів від вас, до максимального бонусу, що дорівнює вашому бонусу майстерності."
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ]
+    },
+    {
+      "source_key": "toh_oath-of-justice",
+      "coverage": "partial",
+      "notes": [
+        "Channel Divinity (3): Tether of Righteousness and Justicar's Celerity have no fixed save DC and are left as text",
+        "Disciplined Pursuant (7), Shackles of Light (15): saving throws forced on a target after dealing radiant damage, no DC in the text, left as text"
+      ],
+      "features": [
+        {
+          "name": "Avatar of Perfect Order",
+          "level": 20,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Аватар досконалого порядку",
+                "activation": "action",
+                "uses": 1,
+                "per": "long",
+                "text": "Дією ви огортаєтеся шатою холодного світла. Протягом 1 хвилини ви отримуєте такі ефекти: ви маєте імунітет до дробильного, колотого й рубаного урону; ви можете використовувати своє уміння «Прудкість юстициара», не витрачаючи використання каналу божественності; коли істота, яку ви бачите, виконує дію Атака або Чарування закляття, ви можете реакцією змусити її зробити рятівний кидок Мудрості. У разі провалу вона мусить натомість виконати іншу дію на ваш вибір."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ]
+    },
+    {
+      "source_key": "toh_oath-of-safeguarding",
+      "features": [
+        {
+          "name": "Aura of Preservation",
+          "level": 7,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "defenses",
+                "text": "Аура збереження: поки ви не недієздатні, коли вперше за період від кінця вашого попереднього ходу до початку вашого наступного ходу ви чи дружня істота в аурі (10 футів) мали б отримати урон від атаки зброєю, ціль атаки має опір до дробильного, колотого й рубаного урону від немагічних атак."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "defenses",
+                "text": "Коли ви досягаєте 18-го рівня, радіус аури збільшується до 30 футів, а дружні істоти в межах 10 футів від вас мають опір до всього дробильного, колотого й рубаного урону."
               }
             ],
             "coverage": "partial"
@@ -77,31 +484,73 @@
       ],
       "coverage": "partial",
       "notes": [
-        "Step Into Shadow (6): advantage or disadvantage (left to the agents): «If that creature is frightened and you attack it, you have advantage on the attack roll.»"
-      ]
-    },
-    {
-      "source_key": "toh_legionary",
-      "coverage": "partial",
-      "notes": [
-        "Bonus Proficiency (3): proficiency with a condition: «When you choose this archetype at 3rd level, you gain proficiency in the Insight, Nature, or Survival skill (your choice).»",
-        "Coordinated Fighting (3): +1: a bonus to attack and damage rolls not of this item: «On your first attack each round, you gain a +1 bonus to the attack and damage rolls if at least one friendly creature is within 5 feet of you.»",
-        "Massed Fighting (7): +1: a bonus to attack and damage rolls not of this item: «On your first attack each round, you gain a +1 bonus to the attack and damage rolls for each friendly creature within 5 feet of you, up to a maximum bonus equal to your proficiency bonus.»",
-        "Massed Fighting (7): +2 bonus with a condition (note, not a number): «In addition, when you use your Action Surge feature, each friendly creature within 15 feet of you (except you) gains a +2 bonus to AC and to Dexterity saving throws for 1 minute.»"
-      ]
-    },
-    {
-      "source_key": "toh_oath-of-justice",
-      "coverage": "partial",
-      "notes": [
-        "Avatar of Perfect Order (20): immunity with a condition: «* You are immune to bludgeoning, piercing, and slashing damage.»"
+        "Aura of Preservation (7): advantage on death saving throws for friendly creatures in the aura, left as text",
+        "Channel Divinity (3), Battlefield Controller (15), Redoubtable Defender (20): temporary or reaction effects with no sheet form, left as text"
       ]
     },
     {
       "source_key": "toh_oath-of-the-elements",
       "coverage": "partial",
       "notes": [
-        "Elemental Champion (20): resistance with a condition: «* You have resistance to acid, cold, fire, lightning, and thunder damage.»"
+        "Channel Divinity (3), Elemental Companion (15): turning and a summoned elemental, left as text"
+      ],
+      "features": [
+        {
+          "name": "Elemental Language",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "language",
+                "keys": [
+                  "primordial"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Aura of Resistance",
+          "level": 7,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "defenses",
+                "text": "Аура опору: оберіть тип урону — кислотний, холодом, вогняний, блискавкою чи громовий — коли завершуєте короткий або тривалий відпочинок. Ви та дружні істоти в межах 10 футів від вас маєте опір до урону цього типу. На 18-му рівні радіус аури збільшується до 30 футів."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Elemental Champion",
+          "level": 20,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Стихійний чемпіон",
+                "activation": "bonus",
+                "uses": 1,
+                "per": "long",
+                "text": "Ви можете бонусною дією проявити невгамовну силу стихій. Протягом 1 хвилини ви отримуєте швидкість польоту повітряного елементаля (90 футів, може ширяти), рису «Ковзання землею» та швидкість риття земляного елементаля (30 футів) або швидкість плавання водяного елементаля (90 футів); ви маєте опір до кислотного, холодом, вогняного, блискавкою та громового урону. Будь-яка зброя, яку ви тримаєте, наділена силою стихій: оберіть стихію, як зі «Стихійним ударом». Ваша зброя завдає додаткових 3d6 урону будь-якій істоті, по якій ви влучаєте. Тип урону залежить від обраної стихії: блискавкою чи громовий (повітря), кислотний (земля), вогняний (вогонь) або холодом (вода). Доки ваша зброя наділена стихією, ви можете обрати завдання урону її типу замість променистого під час використання Божественної кари."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
       ]
     }
   ]

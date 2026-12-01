@@ -23,7 +23,9 @@
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "standing from prone, climbing speed and running jumps stay as text (no model form)"
+      ]
     },
     {
       "source_key": "a5e-ag_attentive",
@@ -37,39 +39,115 @@
             "value": 5
           }
         ],
-        "coverage": "full"
+        "coverage": "partial"
       },
-      "coverage": "full",
-      "notes": []
+      "coverage": "partial",
+      "notes": [
+        "only surprised when unconscious / no advantage to hidden attackers stays as text"
+      ]
     },
     {
       "source_key": "a5e-ag_combat-thievery",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви здобуваєте володіння маневрами «Облудна стійка» та «Болісна кишенькова крадіжка» й не мусите витрачати напруження, щоб їх активувати."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «- You gain proficiency with the Deceptive Stance and Painful Pickpocket maneuvers, and do not have to spend exertion to activate them.»"
+        "expertise die on Sleight of Hand checks stays as text (no model form)"
       ]
     },
     {
       "source_key": "a5e-ag_covert-training",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Ви здобуваєте володіння злодійськими інструментами, набором отруйника або рідкісною зброєю з властивістю «скритна»."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency to choose among things of different kinds: «- You gain proficiency with thieves' tools, the poisoner's kit, or a rare weapon with the stealthy property.»"
+        "choice among tools and a rare weapon is a note, not a proficiency",
+        "two rogue skill tricks stay as text"
       ]
     },
     {
       "source_key": "a5e-ag_crafting-expert",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 2,
+              "from": "any"
+            }
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "зроблені для виготовлення, обслуговування й ремонту предметів цього типу"
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «- You gain proficiency with two tools of your choice.»",
-        "advantage or disadvantage (left to the agents): «- You gain advantage on checks made to craft, maintain, and repair that type of item.»"
+        "choice of crafted item type and the expertise die on crafting checks stay as text"
       ]
     },
     {
       "source_key": "a5e-ag_deadeye",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви здобуваєте володіння маневрами «Стійка далекого пострілу» та «Рикошет» і не мусите витрачати напруження, щоб їх активувати."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «- You gain proficiency with the Farshot Stance and Ricochet maneuvers, and do not have to spend exertion to activate them.»"
+        "optional penalty for extra damage and ignoring half and three-quarters cover stay as text"
       ]
+    },
+    {
+      "source_key": "a5e-ag_deflector",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Коли ви тримаєте спритну зброю, якою володієте, і по вас мала б влучити атака ближнього бою, ви можете реакцією додати свій бонус майстерності до класу захисту проти цієї атаки."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "a5e-ag_destinys-call",
@@ -90,22 +168,69 @@
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "inspiring a party member (once per member until a long rest) stays as text"
+      ]
     },
     {
       "source_key": "a5e-ag_dual-wielding-expert",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Тримаючи в кожній руці окрему зброю ближнього бою, ви отримуєте бонус +1 до класу захисту."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «- While wielding a separate melee weapon in each hand, you gain a +1 bonus to Armor Class.»"
+        "two-weapon fighting with non-light weapons and drawing two weapons stay as text"
       ]
     },
     {
       "source_key": "a5e-ag_dungeoneer",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «- You have advantage on Investigation and Perception checks made to detect secret doors.»",
-        "advantage or disadvantage (left to the agents): «- You have advantage on saving throws made against traps.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:investigation",
+            "against": "зроблені для виявлення таємних дверей"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:perception",
+            "against": "зроблені для виявлення таємних дверей"
+          },
+          {
+            "id": "advantage-3",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти пасток"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Ви маєте опір до урону від пасток."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "skills",
+            "text": "Ви не отримуєте штрафу −5 до пасивної Спостережливості від подорожі швидким темпом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "a5e-ag_empathic",
@@ -129,20 +254,85 @@
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
-    },
-    {
-      "source_key": "a5e-ag_fear-breaker",
-      "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «- You gain proficiency with the Victory Pose maneuver and do not have to spend exertion to activate it.»"
+        "expertise die on Insight against creatures and the critical success on 19–20 stay as text"
       ]
     },
     {
-      "source_key": "a5e-ag_guarded-warrior",
+      "source_key": "a5e-ag_fear-breaker",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви здобуваєте володіння маневром «Поза переможця» й не мусите витрачати напруження, щоб його активувати."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «- You gain proficiency with the Warning Strike maneuver and do not have to spend exertion to activate it.»"
+        "Victory Pose extension (three weapons, allies within 60 feet) and the ally's expertise die stay as text"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_fortunate",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Очки долі",
+            "text": "Ви отримуєте 3 очки долі. Щоразу, коли ви робите кидок атаки, перевірку характеристики чи рятівний кидок і не маєте завади, ви можете витратити очко долі, щоб кинути додатковий d20 і обрати будь-який результат на свій розсуд. Ви повертаєте всі витрачені очки долі, коли завершуєте тривалий відпочинок.",
+            "uses": 3,
+            "per": "long"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_guarded-warrior",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви здобуваєте володіння маневром «Попереджувальний удар» і не мусите витрачати напруження, щоб його активувати."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Disengage still provokes and the reaction attack stay as text"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_hardy-adventurer",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "hp_per_level",
+            "value": 2
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "extra hit point per hit die spent on a short rest stays as text",
+        "twice your level on taking the feat is modelled as 2 per level"
       ]
     },
     {
@@ -184,18 +374,37 @@
             "mode": "bonus",
             "value": 1,
             "cap": 20
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Вдягнувши важку броню, ви зменшуєте на 3 увесь дробильний, колотий і рубаний урон від немагічної зброї."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_heraldic-training",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви здобуваєте володіння на ваш вибір: одним видом військової зброї, одним видом рідкісної зброї або щитами."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
-    },
-    {
-      "source_key": "a5e-ag_heraldic-training",
-      "coverage": "partial",
       "notes": [
-        "proficiency to choose among things of different kinds: «- You gain proficiency in your choice of one martial weapon, one rare weapon, or shields.»"
+        "choice among martial weapon, rare weapon or shields is a note",
+        "two divine lessons stay as text"
       ]
     },
     {
@@ -299,19 +508,65 @@
             "mode": "bonus",
             "value": 1,
             "cap": 20
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "language",
+            "choose": {
+              "count": 3,
+              "from": "any"
+            }
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "inventing and teaching ciphers (detection DC) stays as text"
+      ]
     },
     {
       "source_key": "a5e-ag_martial-scholar",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви здобуваєте володіння бойовою традицією на ваш вибір."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency dnd has no key for (a combat tradition): «- You gain proficiency in a combat tradition of your choice.»"
+        "two combat maneuvers and the exertion pool increase stay as text"
       ]
+    },
+    {
+      "source_key": "a5e-ag_medium-armor-expert",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Середня броня не накладає завади на ваші перевірки Спритності (Скритності)."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Вдягнувши середню броню, ви можете додавати до класу захисту модифікатор Спритності до максимуму 3."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "a5e-ag_moderately-outfitted",
@@ -349,16 +604,47 @@
     },
     {
       "source_key": "a5e-ag_monster-hunter",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви здобуваєте володіння маневром «Гасіння» і не мусите витрачати напруження, щоб його активувати."
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "open5e": "a5e-ag_altered-strike"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «- You gain proficiency with the Douse maneuver and do not have to spend exertion to activate it.»"
+        "expertise die on lore checks and the tracking skill specialty stay as text"
       ]
     },
     {
       "source_key": "a5e-ag_mounted-warrior",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви здобуваєте володіння маневром «Удар списника» і не мусите витрачати напруження, щоб його активувати."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «- You gain proficiency with the Lancer Strike maneuver and do not have to spend exertion to activate it.»"
+        "redirecting attacks from the mount and the mount's Dexterity saves stay as text"
       ]
     },
     {
@@ -372,21 +658,69 @@
             "movement": "walk",
             "mode": "bonus",
             "value": 5
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви здобуваєте володіння маневром «Стрибковий удар» і не мусите витрачати напруження, щоб його активувати."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «- You gain proficiency with the Bounding Strike maneuver and do not have to spend exertion to activate it.»"
+        "Strength or Dexterity for Acrobatics and Athletics in combat and the 1d4 unarmed strike stay as text"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_polearm-savant",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Атака протилежним кінцем",
+            "activation": "bonus",
+            "damage": {
+              "dice": "1d4",
+              "type": "bludgeoning"
+            },
+            "text": "Коли ви атакуєте глефою, алебардою, бойовою жердиною або списом і жодною іншою зброєю дією Атака, ви можете бонусною дією зробити атаку ближнього бою протилежним кінцем зброї. Ця атака використовує той самий модифікатор характеристики, що й основна, і в разі влучання завдає 1d4 дробильного урону."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "opportunity attack when a creature enters reach stays as text"
       ]
     },
     {
       "source_key": "a5e-ag_powerful-attacker",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви здобуваєте володіння маневром «Розтинний змах» і не мусите витрачати напруження, щоб його активувати."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Потужна атака",
+            "activation": "special",
+            "text": "Перш ніж зробити атаку ближнього бою дворучною зброєю або універсальною зброєю, яку тримаєте двома руками, ви можете оголосити потужну атаку, якщо володієте цією зброєю й не маєте завади. Потужна атака має заваду, але в разі влучання завдає 10 додаткового урону."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «- You gain proficiency with the Cleaving Swing maneuver and do not have to spend exertion to activate it.»",
-        "proficiency with a condition: «- Before you make a melee attack with a two-handed weapon or versatile weapon wielded with two hands, if you are proficient with the weapon and do not have disadvantage you can declare a powerful a...»"
+        "Cleaving Swing with a versatile weapon stays as text"
       ]
     }
   ]

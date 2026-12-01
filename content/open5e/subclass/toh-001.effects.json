@@ -21,18 +21,90 @@
             ],
             "coverage": "full"
           }
+        },
+        {
+          "name": "Wyrmling Blessing",
+          "level": 1,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "speed",
+                "text": "Водна спорідненість: ви отримуєте швидкість плавання, що дорівнює вашій швидкості ходьби, і можете дихати під водою."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "senses",
+                "text": "Драконячий зір: ви отримуєте темний зір на дистанцію 60 футів. Якщо ви вже маєте темний зір, це благословення збільшує його дистанцію на 30 футів."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Draconic Mien",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "defenses",
+                "text": "Драконяча подоба: коли ви завершуєте тривалий відпочинок, оберіть один із таких типів урону: кислота, холод, вогонь, блискавка або отрута. Ви маєте опір до обраного типу урону. Цей опір триває, доки ви не завершите тривалий відпочинок."
+              },
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Примарна подоба",
+                "activation": "action",
+                "uses": 1,
+                "per": "short",
+                "range": "30 футів",
+                "save": {
+                  "ability": "wis",
+                  "dc": "own"
+                },
+                "text": "Дією ви можете скористатися часткою могутньої присутності своїх покровителів, через що над вашою головою з’являється примарна подоба обличчя вашого драконячого покровителя. Оберіть до трьох істот, яких ви бачите в межах 30 футів від вас. Кожна ціль мусить успішно пройти рятівний кидок Мудрості проти вашого КС рятівного кидка від закляття чаклуна, інакше стає зачарованою чи переляканою (на ваш вибір) до кінця вашого наступного ходу. Використавши цю дію, ви не можете використати її знову, доки не завершите короткий чи тривалий відпочинок."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Ascended Blessing",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-4",
+                "type": "note",
+                "place": "spells",
+                "text": "Водне повеління: ви можете чарувати закляття керування водою та панування над звіром без витрати комірок закляття. Коли ви чаруєте закляття панування над звіром, ви можете обирати ціллю лише звірів, які вміють дихати водою. Ви можете чарувати кожне закляття так один раз і відновлюєте таку можливість, коли завершуєте тривалий відпочинок."
+              },
+              {
+                "id": "note-5",
+                "type": "note",
+                "place": "senses",
+                "text": "Драконячі чуття: ви маєте сліпе чуття на дистанцію 15 футів і перевагу на перевірки Мудрості (Спостережливість)."
+              }
+            ],
+            "coverage": "partial"
+          }
         }
       ],
       "coverage": "partial",
       "notes": [
-        "Wyrmling Blessing (1): darkvision with a condition or not yours: «***Draconic Sight.*** You gain darkvision out to a range of 60 feet.»",
-        "Wyrmling Blessing (1): a sense's range increased: «If you already have darkvision, this blessing increases its range by 30 feet.»",
-        "Wyrmling Blessing (1): swim speed with a condition: «***Aquatic Affinity.*** You gain a swimming speed equal to your walking speed, and you can breathe underwater.»",
-        "Wyrmling Blessing (1): spell cast with a condition: «In addition, you can communicate with beasts that can breathe water as if you had cast the *speak with animals* spell.»",
-        "Ascended Blessing (10): blindsight with a condition or not yours: «You have blindsight out to a range of 15 feet, and you have advantage on Wisdom (Perception) checks.»",
-        "Ascended Blessing (10): spell cast with a condition: «You can cast the *control water* and *dominate beast* spells without expending spell slots.»",
-        "Ascended Blessing (10): spell cast with a condition: «When you cast the *dominate beast* spell, you can target only beasts that can breathe water.»",
-        "Ascended Blessing (10): advantage or disadvantage (left to the agents): «You have blindsight out to a range of 15 feet, and you have advantage on Wisdom (Perception) checks.»"
+        "Wyrmling Blessing (1): the blessing is chosen after each long rest, so Aquatic Affinity and Draconic Sight are notes; Draconic Hunger, Elemental Versatility and the sensor stay text",
+        "Ascended Blessing (10): Crystallized Hunger, Elemental Expertise and the other options stay text; blessings are chosen per long rest, so the water spells and blindsight are notes",
+        "Draconic Manifestation (14): polymorph into a dragon for 1 minute, text only"
       ]
     },
     {
@@ -52,74 +124,710 @@
                 "keys": [
                   "animal_handling"
                 ]
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "skills",
+                "text": "Шепіт до звірів: якщо ви вже володієте навичкою Поводження з тваринами, ваш бонус майстерності подвоюється для будь-якої перевірки характеристики, яку ви робите з нею."
               }
             ],
-            "coverage": "partial"
+            "coverage": "full"
           }
         }
       ],
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "Trained Animals (3), Bestial Flanker (7), Bred for Battle (11), Primal Whirlwind (15): companion mechanics (advantage and bonuses for trained animals, attacks) have no sheet form, they stay text"
+      ]
+    },
+    {
+      "source_key": "toh_cantrip-adept",
+      "features": [
+        {
+          "name": "Potent Spellcasting",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "spells",
+                "text": "Потужне чарування: ви можете додати свій модифікатор Інтелекту до одного кидка урону будь-якого заговору мага, який ви можете чарувати."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Cantrip Polymath (2): two cantrips from any spell list, a choice from any list the contract cannot express: text",
+        "Arcane Alacrity (2), Adroit Caster (10): casting time and duration changes, text"
+      ]
     },
     {
       "source_key": "toh_cat-burglar",
       "coverage": "partial",
       "notes": [
-        "Artful Dodger (3): advantage or disadvantage (left to the agents): «At 3rd level, alert to the dangers posed by hidden traps and wards, you have advantage on saving throws made to avoid or resist a trap or a magic effect with a trigger, such as the *glyph of wardin...»",
-        "Up, Over, and In (3): climb speed with a condition: «Beginning when you choose this archetype at 3rd level, you have a climbing speed equal to your walking speed.»",
-        "Cat's Eye (9): advantage or disadvantage (left to the agents): «Starting at 9th level, you have advantage on Wisdom (Perception) or Intelligence (Investigation) checks made to find or disarm traps, locate secret or hidden doors, discern the existence of an illu...»",
-        "Breaking and Entering (13): advantage or disadvantage (left to the agents): «At 13th level, when you make an attack against a door, gate, window, shutters, bars, or similar object or structure that is blocking or barring an egress, you have advantage on the attack roll, and...»",
-        "Breaking and Entering (13): advantage or disadvantage (left to the agents): «As normal, you can't use Sneak Attack if you have disadvantage on the attack roll.»"
+        "Up, Over, and In (3): reducing falling damage by a reaction stays text",
+        "Cat's Eye (9): searching for traps at a normal pace stays text",
+        "Master Burglar (17): not triggering traps, temporary for 1 hour, text"
+      ],
+      "features": [
+        {
+          "name": "Artful Dodger",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "щоб уникнути чи протистояти пастці або магічному ефекту зі спусковим механізмом"
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "defenses",
+                "text": "Вправний ухильник: ви маєте опір до урону від пастки або магічного ефекту зі спусковим механізмом, як-от закляття гліф захисту."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Up, Over, and In",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "speed-1",
+                "type": "speed",
+                "movement": "climb",
+                "mode": "equal_walk"
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "speed",
+                "text": "Угору, через і всередину: якщо ви вже маєте швидкість лазіння, не меншу за швидкість ходьби, вона збільшується на 5 футів."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Cat's Eye",
+          "level": 9,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-2",
+                "type": "advantage",
+                "on": "skill:perception",
+                "against": "щоб знайти чи знешкодити пастки, виявити потайні чи приховані двері, розпізнати існування ілюзії або помітити гліф захисту"
+              },
+              {
+                "id": "advantage-3",
+                "type": "advantage",
+                "on": "skill:investigation",
+                "against": "щоб знайти чи знешкодити пастки, виявити потайні чи приховані двері, розпізнати існування ілюзії або помітити гліф захисту"
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Breaking and Entering",
+          "level": 13,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "text": "Злам і проникнення: коли ви атакуєте двері, ворота, вікно, віконниці, ґрати чи подібний предмет або споруду, що перекриває чи замикає вихід, ви маєте перевагу на кидок атаки й можете додати урон від Підступної атаки у разі влучання."
+              },
+              {
+                "id": "note-4",
+                "type": "note",
+                "place": "attacks",
+                "text": "Злам і проникнення: вам не потрібна перевага на кидок атаки, щоб використати вміння Підступна атака проти конструктів і нежиті. Як і зазвичай, ви не можете використати Підступну атаку, якщо маєте заваду на кидок атаки."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
       ]
     },
     {
       "source_key": "toh_chaplain",
       "coverage": "partial",
       "notes": [
-        "Student of Faith (3): proficiency with a condition: «When you choose this archetype at 3rd level, you gain proficiency in the Insight, Medicine, or Religion skill (your choice).»"
+        "Field Medic (3), Tend the Injured (10), Hospitaler (18): Hit Dice mechanics have no sheet form, text",
+        "Rally the Troops (7), Rally Point (15): temporary or reaction effects, text"
+      ],
+      "features": [
+        {
+          "name": "Student of Faith",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "choose": {
+                  "count": 1,
+                  "from": [
+                    "insight",
+                    "medicine",
+                    "religion"
+                  ]
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        }
       ]
     },
     {
       "source_key": "toh_circle-of-ash",
       "coverage": "partial",
       "notes": [
-        "Firesight (2): advantage or disadvantage (left to the agents): «In addition, you have advantage on saving throws against gas or cloud-based effects, such as from the *cloudkill* or *stinking cloud* spells, a gorgon's petrifying breath, or a kraken's ink cloud.»"
+        "Firesight (2): sight not obscured by ash and fire stays text; Covered in Ash (6), part of the same feature: temporary hit points and teleport, text"
+      ],
+      "features": [
+        {
+          "name": "Ash Cloud",
+          "level": 2,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Попеляна хмара",
+                "activation": "action",
+                "range": "30 футів",
+                "save": {
+                  "ability": "dex",
+                  "dc": "own"
+                },
+                "damage": {
+                  "dice": "2d8",
+                  "type": "bludgeoning"
+                },
+                "text": "Ви можете витратити одне використання вашої Дикої форми й, замість того щоб набути форми звіра, створити невелике короткочасне вулканічне виверження під землею, через яке виривається хмара попелу. Дією оберіть точку в межах 30 футів від вас, яку ви бачите. Кожна істота в межах 5 футів від цієї точки мусить зробити рятівний кидок Спритності проти вашого КС рятівного кидка від закляття, отримуючи 2d8 дробильного урону в разі провалу або половину цього урону в разі успіху. Це виверження створює сферу попелу радіусом 20 футів із центром у точці виверження. Хмара поширюється за кути, а її область сильно затемнена. Коли істота вперше за хід входить у хмару або починає там свій хід, вона мусить успішно пройти рятівний кидок Статури проти вашого КС рятівного кидка від закляття, інакше має заваду на перевірки характеристик і рятівні кидки до початку свого наступного ходу. Істоти, яким не потрібно дихати або які мають імунітет до отрути, автоматично проходять цей рятівний кидок. Ви автоматично проходите цей рятівний кидок, перебуваючи в області вашої попеляної хмари, але не проходите автоматично, якщо перебуваєте в попеляній хмарі іншого друїда Кола попелу. Хмара тримається 1 хвилину, доки ви не розвієте її бонусною дією або доки її не розвіє вітер помірної чи більшої швидкості (щонайменше 10 миль на годину)."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Firesight",
+          "level": 2,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "advantage-1",
+                "type": "advantage",
+                "on": "saving_throws",
+                "against": "проти газових чи хмарних ефектів"
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Feed the Earth",
+          "level": 10,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Живлення землі",
+                "activation": "action",
+                "save": {
+                  "ability": "dex",
+                  "dc": "own"
+                },
+                "text": "Ваше вміння «Попеляна хмара» стає потужнішим. Замість звичайного ефекту виверження, коли ви вперше створюєте попеляну хмару, кожна істота в межах 10 футів від обраної вами точки мусить зробити рятівний кидок Спритності проти вашого КС рятівного кидка від закляття, отримуючи 2d8 дробильного урону й 2d8 вогняного урону в разі провалу або половину цього урону в разі успіху. Крім того, коли істота вперше за хід входить у цю потужнішу попеляну хмару або починає там свій хід, вона має заваду на перевірки характеристик і рятівні кидки, доки перебуває в хмарі. Істоти зазнають впливу, навіть якщо затримують дихання або їм не потрібно дихати, але істоти з імунітетом до отрути мають імунітет до цього ефекту. Якщо щонайменше одна істота зазнає урону від виверження попеляної хмари, ви можете реакцією спрямувати цю руйнівну енергію на швидкий ріст рослинності. Область у межах хмари стає складною місцевістю, що триває, доки існує хмара. Ви не можете викликати цей ріст у місці, де не може рости природна рослинність, наприклад на палубі корабля чи всередині будівлі. Тепер попеляна хмара триває 10 хвилин, доки ви не розвієте її бонусною дією або доки її не розвіє вітер помірної чи більшої швидкості (щонайменше 10 миль на годину)."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "From the Ashes",
+          "level": 14,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-3",
+                "type": "action",
+                "name": "Із попелу",
+                "activation": "special",
+                "range": "30 футів",
+                "save": {
+                  "ability": "dex",
+                  "dc": "own"
+                },
+                "damage": {
+                  "dice": "6d6",
+                  "type": "fire"
+                },
+                "text": "Коли ви опускаєтеся до 0 хітів, ваше тіло знищується у вогняному вибуху. Кожна істота на ваш вибір у межах 30 футів від вас мусить зробити рятівний кидок Спритності проти вашого КС рятівного кидка від закляття, отримуючи 6d6 вогняного урону в разі провалу або половину цього урону в разі успіху. Після вибуху ваше тіло стає купкою попелу. Наприкінці вашого наступного ходу ви відновлюєте форму з попелу з усім своїм спорядженням і половиною вашого максимуму хітів. Ви можете обрати, чи відновитеся збитим з ніг. Якщо ваш попіл перемістять до того, як ви відновите форму, ви відновите її в просторі з найбільшою купкою вашого попелу або в найближчому вільному просторі. Після відновлення ви отримуєте один рівень виснаження."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
       ]
     },
     {
       "source_key": "toh_circle-of-crystals",
       "coverage": "partial",
       "notes": [
-        "Resonant Crystal (2): resistance with a condition: «* **Cleansing.** You have advantage on saving throws against being poisoned, and you have resistance to poison damage.»",
-        "Resonant Crystal (2): advantage or disadvantage (left to the agents): «* **Clarity.** You have advantage on saving throws against being frightened or charmed.»",
-        "Resonant Crystal (2): advantage or disadvantage (left to the agents): «* **Cleansing.** You have advantage on saving throws against being poisoned, and you have resistance to poison damage.»",
-        "Resonant Crystal (2): advantage or disadvantage (left to the agents): «* **Focus.** You have advantage on Constitution saving throws that you make to maintain concentration on a spell when you take damage.»",
-        "Crystalline Skin (6): resistance with a condition: «While your skin is crystalline, you have resistance to cold damage, radiant damage and bludgeoning, piercing, and slashing damage from nonmagical attacks, including to the triggering damage if it i...»",
-        "Crystalline Form (14): resistance with a condition: «* You have resistance to cold damage, radiant damage, and bludgeoning, piercing, and slashing damage from nonmagical attacks.»",
-        "Crystalline Form (14): advantage or disadvantage (left to the agents): «* You have advantage on saving throws against spells and other magical effects.»"
+        "Magical Resonance (10): recovering an expended spell slot has no sheet form, text"
+      ],
+      "features": [
+        {
+          "name": "Resonant Crystal",
+          "level": 2,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "saving_throws",
+                "text": "Ясність: ви маєте перевагу на рятівні кидки проти того, щоб стати переляканим чи зачарованим."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "saving_throws",
+                "text": "Очищення: ви маєте перевагу на рятівні кидки проти того, щоб стати отруєним."
+              },
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "defenses",
+                "text": "Очищення: ви маєте опір до отруйного урону."
+              },
+              {
+                "id": "note-4",
+                "type": "note",
+                "place": "saving_throws",
+                "text": "Зосередженість: ви маєте перевагу на рятівні кидки Статури, які робите, щоб зберегти концентрацію на закляттях, коли отримуєте урон."
+              },
+              {
+                "id": "note-5",
+                "type": "note",
+                "place": "spells",
+                "text": "Зцілення: коли ви чаруєте закляття 1-го рівня або вище, що відновлює хіти істоті, ця істота відновлює додаткові хіти, що дорівнюють вашому бонусу майстерності."
+              },
+              {
+                "id": "note-6",
+                "type": "note",
+                "place": "spells",
+                "text": "Життєвість: щоразу, коли ви чаруєте закляття 1-го рівня або вище, використовуючи резонансний кристал як осередок, одна істота на ваш вибір, яку ви бачите в межах 30 футів від вас, отримує тимчасові хіти, що дорівнюють подвоєному вашому бонусу майстерності. Тимчасові хіти тривають 1 хвилину."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Crystalline Skin",
+          "level": 6,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Кристалічна шкіра",
+                "activation": "reaction",
+                "text": "Коли ви отримуєте урон, ви можете реакцією зробити свою шкіру кристалічною до кінця вашого наступного ходу. Поки ваша шкіра кристалічна, ви маєте опір до урону холодом, променистого урону та дробильного, колотого й рубаного урону від немагічних атак, зокрема до урону, що спричинив реакцію, якщо він має відповідний тип."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Crystalline Form",
+          "level": 14,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Кристалічна форма",
+                "activation": "bonus",
+                "text": "Бонусною дією, носячи резонансний кристал або тримаючи його при собі, ви можете витратити одне використання вміння Дика форма, щоб набути кристалічної форми замість перетворення на звіра. У цій формі ви маєте опір до урону холодом, променистого урону та дробильного, колотого й рубаного урону від немагічних атак. Ви маєте перевагу на рятівні кидки проти заклять та інших магічних ефектів. Ваш резонансний кристал пульсує силою, даючи вам вигоди всіх п’яти гармонійних частот. Коли ви чаруєте закляття 1-го рівня або вище, ви можете обрати активацію лише гармонійних частот Зцілення чи Життєвість або обох. Якщо ви активуєте обидві, ви можете обрати дві різні цілі або ту саму ціль. Це вміння триває 1 хвилину або доки ви не розвієте його бонусною дією."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
       ]
     },
     {
       "source_key": "toh_circle-of-sand",
       "coverage": "partial",
       "notes": [
-        "Sand Form (2): advantage or disadvantage (left to the agents): «Because your body is mostly sand, you can move through a space as narrow as 1 inch wide without squeezing, and you have advantage on ability checks and saving throws to escape a grapple or the rest...»",
-        "Echo of the Dunes (10): condition immunity with a condition: «While in whirlwind form, you have resistance to all damage, and you can't be grappled, petrified, knocked prone, restrained, or stunned, but you also can't cast spells, can't make attacks, and can'...»"
+        "Sand Form (2): moving through a 1-inch space stays text",
+        "Echo of the Dunes (10): one shared use per short or long rest across both options is not expressible (uses on each action would give two): left in the text"
+      ],
+      "features": [
+        {
+          "name": "Diffuse Form",
+          "level": 2,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Розсіяна форма",
+                "activation": "reaction",
+                "text": "Коли по вас влучає атака зброєю, поки ви у своїй піщаній формі, ви можете реакцією отримати опір до немагічного дробильного, колотого й рубаного урону до початку вашого наступного ходу."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Sand Form",
+          "level": 2,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "saving_throws",
+                "text": "Піщана форма: ви маєте перевагу на перевірки характеристик і рятівні кидки, щоб звільнитися від захоплення чи стану стриманого."
+              },
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Абразивний порив",
+                "activation": "bonus",
+                "range": "30 футів",
+                "attack": {
+                  "ability": "wis"
+                },
+                "damage": {
+                  "dice": "1d8",
+                  "type": "slashing",
+                  "add": "wis"
+                },
+                "text": "Перебуваючи в піщаній формі, ви можете бонусною дією запустити порив абразивного піску в істоту, яку бачите в межах 30 футів від вас. Зробіть атаку закляттям дальнього бою. У разі влучання істота отримує рубаний урон, що дорівнює 1d8 + ваш модифікатор Мудрості. Коли ви досягаєте 10-го рівня в цьому класі, урон Абразивного пориву збільшується до 2d8."
+              },
+              {
+                "id": "action-3",
+                "type": "action",
+                "name": "Колюча хмара",
+                "activation": "bonus",
+                "range": "5 футів",
+                "save": {
+                  "ability": "con",
+                  "dc": "own"
+                },
+                "text": "Перебуваючи в піщаній формі, ви можете бонусною дією випустити хмару дрібного піску в істоту, яку бачите в межах 5 футів від вас. Ціль мусить успішно пройти рятівний кидок Статури проти вашого КС рятівного кидка від закляття, інакше стає засліпленою до кінця свого наступного ходу. Коли ви досягаєте 10-го рівня в цьому класі, дистанція Колючої хмари збільшується до 10 футів."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Sand Dervish",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-4",
+                "type": "action",
+                "name": "Піщаний дервіш",
+                "activation": "bonus",
+                "range": "30 футів",
+                "save": {
+                  "ability": "str",
+                  "dc": "own"
+                },
+                "damage": {
+                  "dice": "1d8",
+                  "type": "slashing"
+                },
+                "text": "Ви можете бонусною дією створити піщаного дервіша у вільному просторі, який ви бачите в межах 30 футів від вас. Піщаний дервіш — це циліндр піску, що вирує заввишки 10 футів і завширшки 5 футів. Істота, яка завершує свій хід у межах 5 футів від піщаного дервіша, мусить зробити рятівний кидок Сили проти вашого КС рятівного кидка від закляття. У разі провалу істота отримує 1d8 рубаного урону й відштовхується на 10 футів від дервіша. У разі успіху істота отримує половину цього урону й не відштовхується. Бонусною дією у свій хід ви можете перемістити піщаного дервіша до 30 футів у будь-якому напрямку. Якщо ви врізаєте дервіша в істоту, ця істота мусить зробити рятівний кидок проти урону дервіша, а дервіш цього ходу припиняє рух. Піщаний дервіш триває 1 хвилину або доки ви не розвієте його бонусною дією. Коли ви досягаєте 10-го рівня в цьому класі, урон дервіша збільшується до 2d8."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Echo of the Dunes",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-5",
+                "type": "action",
+                "name": "Піщана сфера",
+                "activation": "action",
+                "range": "90 футів",
+                "text": "Ви можете дією викликати сферу густого піску, що вирує радіусом 20 футів у точці, яку бачите в межах 90 футів. Сфера поширюється за кути, а її область сильно затемнена. Істота, що рухається цією областю, мусить витрачати 3 фути руху за кожен 1 фут, який долає. Сфера триває 1 хвилину або доки ви не розвієте її (дії не потрібно)."
+              },
+              {
+                "id": "action-6",
+                "type": "action",
+                "name": "Вихор",
+                "activation": "action",
+                "text": "Ви можете дією перетворитися на піщаний вихор до початку вашого наступного ходу. У цій формі ваша швидкість руху подвоюється, а ваше переміщення не провокує атак нагоди. У формі вихору ви маєте опір до всього урону й не можете бути схопленими, скам’янілими, збитими з ніг, стриманими чи приголомшеними, але також не можете чарувати закляття, не можете атакувати й не можете маніпулювати предметами, що потребують тонкої спритності."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Sandstorm",
+          "level": 14,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-7",
+                "type": "action",
+                "name": "Піщана буря",
+                "activation": "action",
+                "range": "120 футів",
+                "save": {
+                  "ability": "str",
+                  "dc": "own"
+                },
+                "damage": {
+                  "dice": "2d8",
+                  "type": "slashing"
+                },
+                "text": "Ви можете дією створити піщану бурю з вітру, що вирує, і колючого піску. Буря лютує в циліндрі заввишки 10 футів із радіусом 30 футів із центром у точці, яку ви бачите в межах 120 футів. Буря поширюється за кути, її область сильно затемнена, а відкритий вогонь у ній гаситься. Поривчастий вітер і пісок роблять область складною місцевістю. Буря триває 1 хвилину або доки ви не розвієте її бонусною дією. Коли істота вперше за хід входить в область або починає там свій хід, вона мусить зробити рятівний кидок Сили проти вашого КС рятівного кидка від закляття. У разі провалу вона отримує 2d8 рубаного урону й стає збитою з ніг. У разі успіху вона отримує половину цього урону й не стає збитою з ніг. Ви маєте імунітет до ефектів бурі, і ви можете поширити цей імунітет на кількість істот, яких ви бачите в межах 120 футів від вас, що дорівнює вашому бонусу майстерності."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
       ]
     },
     {
       "source_key": "toh_circle-of-the-green",
       "coverage": "partial",
       "notes": [
-        "Spirit Symbiosis (14): climb speed with a condition: «* You gain a climbing speed of 30 feet.»",
-        "Spirit Symbiosis (14): advantage or disadvantage (left to the agents): «* You have advantage on Constitution saving throws.»"
+        "Spirit Symbiosis (14): temporary hit points and difficult terrain stay text",
+        "Gift of the Green (6): one of four spells once per summoning, no per-summon use in the contract: text; Verdant Interference (10): reaction, temporary, text"
+      ],
+      "features": [
+        {
+          "name": "Spirit Symbiosis",
+          "level": 14,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "speed",
+                "text": "Симбіоз із духом: поки ви з’єднані з духом Зелені, ви отримуєте швидкість лазіння 30 футів."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "saving_throws",
+                "text": "Симбіоз із духом: поки ви з’єднані з духом Зелені, ви маєте перевагу на рятівні кидки Статури."
+              },
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Атака вусиком",
+                "activation": "bonus",
+                "range": "10 футів",
+                "attack": {
+                  "ability": "wis"
+                },
+                "damage": {
+                  "dice": "2d8",
+                  "type": "bludgeoning",
+                  "add": "wis"
+                },
+                "text": "Поки ви з’єднані з духом Зелені, ви можете бонусною дією в кожен свій хід зробити атаку вусиком по одній істоті, яку ви бачите в межах 10 футів від вас. Зробіть атаку закляттям ближнього бою. У разі влучання ціль отримує дробильний урон, що дорівнює 2d8 + ваш модифікатор Мудрості."
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
       ]
     },
     {
       "source_key": "toh_circle-of-the-shapeless",
       "coverage": "partial",
       "notes": [
-        "Ooze Form (2): climb speed with a condition: «* **Climber.** You have a climbing speed of 20 feet.»"
+        "Ooze Form (2): Amorphous (moving through a 1-inch space) stays text"
+      ],
+      "features": [
+        {
+          "name": "Circle Spells",
+          "level": 2,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Acid Splash"
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Ooze Form",
+          "level": 2,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Кислотна зброя: поки ви в слизовій формі, ваші атаки зброєю ближнього бою завдають додаткових 1d6 кислотного урону в разі влучання."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "speed",
+                "text": "Верхолаз: поки ви в слизовій формі, ви маєте швидкість лазіння 20 футів."
+              },
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Слизисте тіло",
+                "activation": "reaction",
+                "range": "5 футів",
+                "damage": {
+                  "dice": "1d6",
+                  "type": "acid"
+                },
+                "text": "Коли істота торкається вас або влучає по вас атакою ближнього бою, перебуваючи в межах 5 футів від вас, ви можете реакцією завдати цій істоті 1d6 кислотного урону."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Slimy Pseudopod",
+          "level": 6,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Слизиста псевдоподія",
+                "activation": "bonus",
+                "range": "5 футів",
+                "damage": {
+                  "dice": "1d6",
+                  "type": "acid"
+                },
+                "text": "Ви можете бонусною дією змусити слизисту псевдоподію вирватися з вашого тіла на 1 хвилину або доки ви не розвієте її бонусною дією. У хід, коли ви активуєте це вміння, і бонусною дією в кожен ваш наступний хід ви можете зробити атаку закляттям ближнього бою псевдоподією по істоті в межах 5 футів від вас. У разі влучання ціль отримує 1d6 кислотного урону. Коли ви досягаєте 10-го рівня в цьому класі, кислотний урон від вашої псевдоподії збільшується до 2d6."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Improved Ooze Form",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "text": "Покращена слизова форма: кислотний урон від вашої Кислотної зброї та Слизистого тіла збільшується до 2d6."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Engulfing Embrace",
+          "level": 14,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-3",
+                "type": "action",
+                "name": "Поглинальні обійми",
+                "activation": "action",
+                "range": "5 футів",
+                "save": {
+                  "ability": "dex",
+                  "dc": "own"
+                },
+                "damage": {
+                  "dice": "2d6",
+                  "type": "acid"
+                },
+                "text": "Перебуваючи в слизовій формі, ви можете дією увійти в простір істоти в межах 5 футів від вас, розмір якої дорівнює вашому або менший, і спробувати її поглинути. Істота-ціль мусить зробити рятівний кидок Спритності проти вашого КС рятівного кидка від закляття. У разі успіху істота може обрати, щоб її відштовхнуло на 5 футів від вас або у вільний простір у межах 5 футів від вас. Істота, яка обирає не відштовхуватися, зазнає наслідків проваленого рятівного кидка. У разі провалу ви входите в простір істоти, і вона отримує 2d6 кислотного урону й поглинається. Поглинена істота стає стриманою й має повне укриття від атак та інших ефектів поза вашим тілом. Поглинена істота отримує 4d6 кислотного урону на початку кожного вашого наступного ходу. Коли ви рухаєтеся, поглинена істота рухається разом із вами. Поглинена істота може спробувати вибратися, дією зробивши перевірку Сили (Атлетика) проти вашого КС рятівного кидка від закляття. У разі успіху істота вибирається й входить у вільний простір на свій вибір у межах 5 футів від вас. Використавши це вміння, ви не можете використати його знову, доки не завершите тривалий відпочинок, якщо тільки ви не витратите комірку закляття 5-го рівня або вище, щоб спробувати поглинути іншу істоту."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
       ]
     }
   ]

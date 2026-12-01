@@ -12,11 +12,18 @@
             "mode": "bonus",
             "value": 1,
             "cap": 20
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Безмежні запаси",
+            "activation": "reaction",
+            "text": "Коли ви починаєте свій хід і не маєте жодних очок кі, ви можете реакцією витратити одну кість хітів. Киньте кістку й додайте до результату ваш модифікатор Статури. Ви відновлюєте витрачені очки кі в кількості до половини суми (мінімум 1). Ви ніколи не можете мати більше очок кі, ніж максимум для вашого рівня. Кості хітів, витрачені за допомогою цієї риси, не можна використати для відновлення хітів під час короткого відпочинку. Витрачені кості хітів ви відновлюєте як зазвичай."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -31,15 +38,23 @@
             "mode": "bonus",
             "value": 1,
             "cap": 20
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти ефектів, що змушують вас зазнати рівня виснаження"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "death_saves"
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «- You have advantage on saving throws against effects that cause you to suffer a level of exhaustion.»",
-        "advantage or disadvantage (left to the agents): «- You have advantage on death saving throws.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "toh_floriographer",
@@ -59,13 +74,31 @@
                 "wis"
               ]
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Ви вивчаєте флорографію — мову квітів."
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:investigation",
+            "against": "щоб помічати й розрізняти приховані повідомлення візуального характеру, як-от руни магічної пастки або непомітні знаки руками, якими обмінюються двоє осіб"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:insight",
+            "against": "щоб помічати й розрізняти приховані повідомлення візуального характеру, як-от руни магічної пастки або непомітні знаки руками, якими обмінюються двоє осіб"
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «You have advantage on Intelligence (Investigation) and Wisdom (Insight) checks to notice and discern hidden messages of a visual nature, such as the runes of a magic trap or the subtle hand signals...»"
+        "Floriography: language dnd has no key for, kept as a note"
       ]
     },
     {
@@ -80,13 +113,61 @@
             "mode": "bonus",
             "value": 1,
             "cap": 20
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "language",
+            "keys": [
+              "sylvan"
+            ]
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "щоб вирватися зі схоплення або стримання, доки вас схопила чи стримала немагічна рослинність або дія звіра, наприклад укус гігантської жаби чи павутиння павука"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:acrobatics",
+            "against": "щоб вирватися зі схоплення або стримання, доки вас схопила чи стримала немагічна рослинність або дія звіра, наприклад укус гігантської жаби чи павутиння павука"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_friend-of-the-forest",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Speak with Animals"
+            },
+            "uses": 1,
+            "per": "short",
+            "consumes_slot": false
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Ви вивчаєте заговір *зцілення дерев* (див. розділ «Магія та закляття») і ще два друїдські заговори на ваш вибір. Ваша здібність чарування для цих заклять — Мудрість."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «- You have advantage on Strength (Athletics) and Dexterity (Acrobatics) checks you make to escape from being grappled or restrained as long as you are being grappled or restrained by nonmagical veg...»"
+        "treeheal cantrip: not in dnd or wave 1, kept in the note",
+        "two druid cantrips of your choice: text only"
       ]
     },
     {
@@ -101,11 +182,29 @@
             "mode": "bonus",
             "value": 1,
             "cap": 20
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо ви зазвичай маєте заваду на кидки атаки зброєю з властивістю «важка» через свій розмір, ви не маєте завади на ці кидки атаки."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "defenses",
+            "text": "Коли велетень атакує вас, будь-який його критичний удар по вас стає звичайним влученням."
+          },
+          {
+            "id": "note-3",
+            "type": "note",
+            "place": "skills",
+            "text": "Щоразу, коли ви робите перевірку Інтелекту (Історії), пов’язану з культурою або походженням велетня, вважається, що ви володієте навичкою Історія, і ви додаєте до перевірки подвоєний бонус майстерності замість звичайного бонусу майстерності."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -126,15 +225,18 @@
                 "dex"
               ]
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви використовуєте свою особливість «Тіньовий мандрівник» або чаруєте закляття туманний крок, ви маєте перевагу на наступну атаку, яку здійснюєте до кінця свого ходу."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "spell cast with a condition: «- When you use your Shadow Traveler trait or cast misty step, you have advantage on the next attack you make before the end of your turn.»",
-        "advantage or disadvantage (left to the agents): «- When you use your Shadow Traveler trait or cast misty step, you have advantage on the next attack you make before the end of your turn.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "toh_inner-resilience",
@@ -148,27 +250,71 @@
             "mode": "bonus",
             "value": 1,
             "cap": 20
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Внутрішня стійкість",
+            "uses": 3,
+            "per": "short",
+            "text": "Ви маєте 3 очки кі, які можете витрачати для вмінь «Терпляча оборона» або «Крок вітру» класу ченця. Коли ви витрачаєте очко кі, воно недоступне, доки ви не завершите короткий або тривалий відпочинок, наприкінці якого ви втягуєте всю свою витрачену кі назад у себе. Щоб відновити очки кі, ви мусите провести в медитації принаймні 30 хвилин відпочинку. Якщо ви вже маєте очки кі, ваш максимум очок кі натомість зростає на 3."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "The 3 ki points merge with existing ki (max +3 instead): the feature's 3 uses per rest is right only for a character without ki"
+      ]
     },
     {
       "source_key": "toh_part-of-the-pack",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While at least one wolf is with you, you have advantage on Wisdom (Survival) checks to hunt for food or to find shelter.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Виття",
+            "activation": "action",
+            "uses": 1,
+            "per": "long",
+            "text": "Дією ви можете завити, щоб прикликати вовка вам на допомогу. Вовк з’являється за 1d4 раунди й лишається в межах 50 футів від вас, доки не мине 1 година або доки він не загине, залежно від того, що станеться раніше. Ви не можете керувати вовком, але він не атакує ні вас, ні ваших супутників. Він діє у свою власну ініціативу й атакує істот, що атакують вас або ваших супутників. Якщо ви маєте 5-й рівень або вище, ваше виття прикликає кількість вовків, що дорівнює вашому бонусу майстерності. Коли ваше виття прикликає кількох вовків, з імовірністю 50 відсотків один із них замість цього є лютим вовком. Ваша прикликана зграя може мати не більше одного лютого вовка. На розсуд майстра ви можете не змогти прикликати вовка чи кількох вовків, якщо перебуваєте в приміщенні або в краї, де вовки не водяться, наприклад посеред моря. Прикликавши вовка чи вовків цією рисою, ви мусите завершити тривалий відпочинок, перш ніж зможете зробити це знову."
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:survival",
+            "against": "поки з вами є принаймні один вовк, щоб полювати на їжу або шукати прихисток"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "toh_rimecaster",
-      "coverage": "partial",
-      "notes": [
-        "resistance with a condition: «- When you cast a spell that deals cold damage, you gain resistance to cold damage until the start of your next turn.»",
-        "immunity with a condition: «If you already have resistance to cold damage, you are immune to cold damage until the start of your next turn instead.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви чаруєте закляття, що завдає урону, ви можете реакцією змінити тип урону цього закляття на урон холодом."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "defenses",
+            "text": "Коли ви чаруєте закляття, що завдає урону холодом, ви отримуєте опір до урону холодом до початку вашого наступного ходу. Якщо ви вже маєте опір до урону холодом, ви натомість маєте імунітет до урону холодом до початку вашого наступного ходу."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "toh_sorcerous-vigor",
@@ -182,11 +328,18 @@
             "mode": "bonus",
             "value": 1,
             "cap": 20
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Чародійська життєва сила",
+            "activation": "reaction",
+            "text": "Коли ви починаєте свій хід і не маєте жодних очок чарів, ви можете реакцією витратити одну кість хітів. Киньте кістку й додайте до результату ваш модифікатор Статури. Ви відновлюєте витрачені очки чарів в кількості до половини суми (мінімум 1). Ви ніколи не можете мати більше очок чарів, ніж максимум для вашого рівня. Кості хітів, витрачені за допомогою цієї риси, не можна використати для відновлення хітів під час короткого відпочинку. Витрачені кості хітів ви відновлюєте як зазвичай."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -202,14 +355,35 @@
               "stealth",
               "survival"
             ]
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:survival",
+            "against": "зроблені для вистежування істоти, яку ви бачили протягом останніх 24 годин"
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «- You have advantage on Wisdom (Survival) checks made to track a creature you have seen in the past 24 hours.»"
-      ]
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_stunning-sniper",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте критичного удару кидком дальньої атаки, ви можете приголомшити ціль до початку вашого наступного ходу замість подвоєння урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     }
   ]
 }

@@ -1,11 +1,86 @@
 {
   "records": [
     {
+      "source_key": "a5e-ag_rallying-speaker",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Надихальна промова",
+            "activation": "minute",
+            "text": "Коли ви 10 хвилин виголошуєте надихальну промову, ви можете обрати до 6 дружніх істот (включно з вами) у межах 30 футів, які можуть вас чути й розуміти. Кожна істота отримує тимчасові хіти, що дорівнюють вашому рівню + вашому модифікатору Харизми. Істота не може знову отримувати тимчасові хіти від цієї риси, доки не завершить відпочинок."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
       "source_key": "a5e-ag_resonant-bond",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks:cha",
+            "against": "зроблені для розв’язання конфлікту з розумним резонансним предметом"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "saving_throws:cha",
+            "against": "зроблені для розв’язання конфлікту з розумним резонансним предметом"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Прикликання резонансного предмета",
+            "activation": "bonus",
+            "text": "Один раз за відпочинок ви можете бонусною дією прикликати резонансний предмет, який миттєво з’являється у вашій руці, якщо він перебуває на тому самому плані існування. Для цього вміння ви маєте мати вільну руку й бути здатними тримати предмет."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «- If the resonant item is sentient, you have advantage on Charisma checks and saving throws made when resolving a conflict with the item.»"
+        "resonance, attunement that does not count toward the limit and ignoring a detrimental property of an artifact: no form in the model, text only"
       ]
+    },
+    {
+      "source_key": "a5e-ag_shield-focus",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Поштовх щитом",
+            "activation": "bonus",
+            "range": "5 футів",
+            "text": "Поки ви тримаєте щит: коли ви виконуєте дію Атака у свій хід, ви можете бонусною дією виконати маневр «Поштовх» проти істоти в межах 5 футів від вас."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Поки ви тримаєте щит: рятівний кидок Спритності проти закляття або шкідливого ефекту, що має ціллю лише вас, якщо ви не недієздатні: бонус, що дорівнює бонусу до класу захисту від вашого щита."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Захист щитом",
+            "activation": "reaction",
+            "text": "Поки ви тримаєте щит: коли ви успішно робите рятівний кидок Спритності проти ефекту, що завдає половину урону в разі успіху, ви можете реакцією не отримати жодного урону, захистившись щитом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "a5e-ag_skillful",
@@ -27,17 +102,30 @@
             "value": 10
           }
         ],
-        "coverage": "full"
+        "coverage": "partial"
       },
-      "coverage": "full",
-      "notes": []
+      "coverage": "partial",
+      "notes": [
+        "Dash through difficult terrain without extra movement and no opportunity attacks from a creature you attacked: text only"
+      ]
     },
     {
       "source_key": "a5e-ag_spellbreaker",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти заклять, начарованих у межах 30 футів від вас"
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «- You gain proficiency with the Purge Magic maneuver and do not have to spend exertion to activate it.»",
-        "advantage or disadvantage (left to the agents): «- You have advantage on saving throws made against spells cast within 30 feet of you.»"
+        "proficiency with a condition: «- You gain proficiency with the Purge Magic maneuver and do not have to spend exertion to activate it.»"
       ]
     },
     {
@@ -57,7 +145,28 @@
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "extra hit points on a hit die roll (double the Constitution modifier): no form in the model, text only"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_stealth-expert",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Тьмяне світло не накладає завади, коли ви робите перевірки Спостережливості."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "hiding while only lightly obscured and position not revealed on a missed ranged attack: text only"
+      ]
     },
     {
       "source_key": "a5e-ag_street-fighter",
@@ -77,6 +186,18 @@
                 "con"
               ]
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Замість звичайного урону беззбройних ударів ви можете кидати 1d4."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви володієте саморобною зброєю."
           }
         ],
         "coverage": "partial"
@@ -98,6 +219,12 @@
             "keys": [
               "medicine"
             ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Ви отримуєте кість експертизи на перевірки Медицини, зроблені для встановлення причини поранень або їх лікування."
           }
         ],
         "coverage": "partial"
@@ -105,6 +232,47 @@
       "coverage": "partial",
       "notes": [
         "proficiency with a condition: «- You gain proficiency with the Dangerous Strikes maneuver and do not have to spend exertion to activate it.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_survivor",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Рух перед непритомністю",
+            "activation": "reaction",
+            "text": "Коли ваші хіти знижуються до 0 або менше, ви можете реакцією пересунутися на відстань до вашої Швидкості, перш ніж упасти непритомним. Такий рух не провокує атак нагоди."
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "death_saves",
+            "against": "у перший хід, який ви починаєте з 0 хітів і мусите зробити рятівний кидок від смерті"
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Масивний урон",
+            "activation": "reaction",
+            "text": "Коли ви отримуєте масивний урон, що миттєво вбив би вас, ви можете реакцією зробити рятівний кидок від смерті. Якщо рятівний кидок успішний, ви натомість падаєте непритомним і помираєте."
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Відновлення після стабілізації",
+            "uses": 1,
+            "per": "long",
+            "text": "Один раз між тривалими відпочинками, коли істота успішно стабілізує вас, на початку вашого наступного ходу ви відновлюєте 1 хіт."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Medicine checks made to stabilize you have advantage: made by another creature, text only"
       ]
     },
     {
@@ -128,11 +296,59 @@
       ]
     },
     {
-      "source_key": "a5e-ag_tenacious",
+      "source_key": "a5e-ag_tactical-support",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Використовуючи дію Допомога, щоб допомогти союзникові атакувати істоту, ця ціль може бути на відстані до 30 футів замість 5 футів."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Контратака після допомоги",
+            "activation": "reaction",
+            "text": "Якщо союзник, який скористався вашою дією Допомога, завдає критичного удару по цій цілі, ви можете реакцією зробити одну атаку зброєю по цій істоті. Ваша атака завдає критичного удару, коли випадає 19–20. Якщо ви вже маєте уміння, що збільшує діапазон ваших критичних ударів, діапазон критичних ударів для цієї атаки збільшується на 1 (максимум 17–20)."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "ability increase tied to an earlier choice: «The chosen ability score increases by 1, to a maximum of 20, and you gain proficiency in saving throws using it.»",
-        "proficiency dnd has no key for (saving throws using it): «The chosen ability score increases by 1, to a maximum of 20, and you gain proficiency in saving throws using it.»"
+        "not provoking opportunity attacks after an aided attack deals damage: text only"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_tenacious",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20,
+            "choose": {
+              "count": 1,
+              "from": "any"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Ви здобуваєте володіння рятівними кидками з обраною характеристикою."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency in saving throws tied to the chosen ability: only a note, the choice is not linked"
       ]
     },
     {
@@ -147,14 +363,30 @@
             "mode": "bonus",
             "value": 1,
             "cap": 20
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:deception",
+            "against": "зроблені під час спроби наслідувати зовнішність, манери чи мовлення іншої істоти"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:performance",
+            "against": "зроблені під час спроби наслідувати зовнішність, манери чи мовлення іншої істоти"
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Ідеальне наслідування",
+            "text": "Ви маєте природний талант до ідеального наслідування звуків інших істот, які ви чули принаймні 1 хвилину. Підозріливий слухач може розгледіти ваше ідеальне наслідування, досягнувши успіху в перевірці Мудрості (Проникливості), протиставленій вашій перевірці Харизми (Обману)."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «- You have advantage on Deception and Performance checks made when attempting to mimic another creature’s looks, mannerisms, or speech.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "a5e-ag_weapons-specialist",
@@ -185,10 +417,12 @@
             }
           }
         ],
-        "coverage": "full"
+        "coverage": "partial"
       },
-      "coverage": "full",
-      "notes": []
+      "coverage": "partial",
+      "notes": [
+        "three of four weapons must be simple or martial, the fourth may be rare: restriction and rare weapons not expressible"
+      ]
     },
     {
       "source_key": "a5e-ag_woodcraft-training",
