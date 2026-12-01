@@ -29,8 +29,16 @@ export function withAttunement(draft: Draft, on: boolean): Draft {
   return withDataKeys(draft, { attunement: on, effects: block });
 }
 
-/** `data.effects` of an item, feat, optional feature or background: what the entry grants the character. */
-export function RecordEffects({ draft, onChange, errors, category, header }: FormProps & { category: Category; header?: ReactNode }) {
+/** `data.effects` of an item, feat, optional feature, background or species (its traits written as text, with no
+ * feature of their own): what the entry grants the character. `takenIds` are the ids of the record's other blocks. */
+export function RecordEffects({
+  draft,
+  onChange,
+  errors,
+  category,
+  header,
+  takenIds,
+}: FormProps & { category: Category; header?: ReactNode; takenIds?: string[] }) {
   const data = dataOf(draft);
   return (
     <EffectsBlock
@@ -40,6 +48,7 @@ export function RecordEffects({ draft, onChange, errors, category, header }: For
       errors={errors}
       source={sourceLabel(category, draft.name_uk)}
       item={category === "item" ? { attunement: data.attunement === true } : null}
+      takenIds={takenIds}
       header={header}
     />
   );

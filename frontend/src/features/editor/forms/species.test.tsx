@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { stubApi } from "../../../test/api";
 import { mine } from "../../../test/fixtures";
 import { renderForm } from "../../../test/form";
+import { REFERENCE_KEYS } from "../../../test/referenceKeys";
 import { emptyDraft } from "../draft";
 import { sharedFixture } from "../../../test/repo";
 
@@ -85,10 +86,27 @@ beforeEach(() => {
     [`GET /api/v1/entries/${PARENT}`]: { status: 200, body: { id: PARENT, category: "species", latest_version: 2 } },
     [`GET /api/v1/entries/${PARENT}/versions/2`]: { status: 200, body: PARENT_VERSION },
     "GET /api/v1/reference/species": { status: 200, body: [HALFLING] },
+    "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+    "GET /api/v1/reference/spells": { status: 200, body: [] },
   });
 });
 
 describe("SpeciesForm", () => {
+  it("puts the effects of traits written as text in data.effects, from the species (dnd 42ce73b)", async () => {
+    const form = renderForm("species", { ...emptyDraft("species"), name_uk: "Ерина" });
+
+    await userEvent.click(screen.getByRole("button", { name: "+ Додати ефект" }));
+    await userEvent.click(within(screen.getByRole("list", { name: "Який ефект додати" })).getByRole("button", { name: "Клас захисту" }));
+
+    expect(data(form.last()).effects).toMatchObject({
+      format: 1,
+      grants: [{ id: expect.stringMatching(/^armor-class-[a-z0-9]{4}$/), type: "armor_class" }],
+      coverage: "full",
+    });
+    expect(screen.getByText("КЗ +1 — від виду «Ерина»")).toBeInTheDocument();
+    expect(form.last().features).toEqual([]);
+  });
+
   it("Species form refuses speed 130 with the contract message", async () => {
     const form = renderForm("species");
 

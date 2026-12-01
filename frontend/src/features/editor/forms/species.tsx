@@ -6,6 +6,8 @@ import { Tag } from "../../../brand";
 import { AbilityChips } from "../AbilityChips";
 import { dataOf, errorAt, type FormProps, mechanicsOf } from "../draft";
 import { sourceLabel } from "../../effects/effectsPreview";
+import { effectsOf, idsOf } from "../../effects/model";
+import { RecordEffects } from "../effects/RecordEffects";
 import { featuresOf, FeatureList } from "../FeatureList";
 import { AbilityIncreasesField, BoolField, BoundedIntField } from "../fields";
 import { TOOL_HINT } from "../Multiclass";
@@ -250,11 +252,24 @@ export function SpeciesForm(props: FormProps) {
       <LowerField label="Зброя" hint="Англійською, як у довіднику: longsword, light hammer." {...mech.lower("weapon_proficiencies")} />
       <LowerField label="Інструменти" hint={TOOL_HINT} {...mech.lower("tool_proficiencies")} />
 
+      <RecordEffects
+        {...props}
+        category="species"
+        takenIds={featuresOf(draft).flatMap((feature) => idsOf(effectsOf(feature.effects)))}
+        header={
+          <p className="vo-hint">
+            Для рис, описаних в описі виду, а не окремим умінням: перевага на рятівні кидки, швидкість копання, мова на вибір.
+            Швидкість, темний зір, опори, навички й мови з полів вище лист уже застосовує: не повторюйте їх тут.
+          </p>
+        }
+      />
+
       <FeatureList
         value={featuresOf(draft)}
         onChange={(next) => onChange({ ...draft, features: next })}
         errors={props.errors}
         source={sourceLabel("species", draft.name_uk)}
+        takenIds={idsOf(effectsOf(data.effects))}
         hint="Риси виду: подих, вроджена магія, витривалість. Обмежені лист рахуватиме за відпочинками."
       />
 

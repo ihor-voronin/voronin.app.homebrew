@@ -413,6 +413,25 @@ def test_effects_where_the_contract_has_none(contract):
     assert problems("feat", base_on_feat, contract) == [("data.item_base", EFFECT_INVALID)]
 
 
+def test_a_species_may_carry_effects_of_its_own(contract):
+    """dnd 42ce73b: an open-material species writes its traits as text with no feature list, so its effects are the
+    record's (`data.effects`, character level)."""
+    species = fixture("species")
+    draft = replace(species, data={**species.data, "effects": block(SENSE)})
+
+    built = build_records(ENTRY_ID, "species", draft, contract)
+
+    assert not isinstance(built, list), built
+    assert built[0]["data"]["effects"] == block(SENSE)
+
+
+def test_a_species_effect_id_is_unique_with_its_features(contract):
+    species = with_feature_effects(fixture("species"), block(SENSE))
+    draft = replace(species, data={**species.data, "effects": block({**SENSE, "range": 120})})
+
+    assert problems("species", draft, contract) == [("features.0.effects.grants.0.id", EFFECT_INVALID)]
+
+
 def test_a_dnd_spell_must_be_dnds(contract):
     named = item(block({**SPELL, "spell": {"name_en": "Fireballl"}}))
     chosen = item(block({"id": "pick", "type": "spell", "choose": {"count": 1, "from": [{"name_en": "Nope"}]}}))

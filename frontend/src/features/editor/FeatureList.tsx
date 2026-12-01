@@ -81,11 +81,13 @@ export interface FeatureListProps {
   errors?: Errors;
   /** Where the sheet says a feature's effects come from: «від підкласу «X»». */
   source?: string;
+  /** The ids of the record's own block (a species' `data.effects`): an id is unique in the whole record. */
+  takenIds?: string[];
 }
 
 /** The leveled features: name, level, text and, if the feature is limited, how many uses (a number, the proficiency
  * bonus or an ability modifier) per short or long rest. The sheet tracks the uses (`data.homebrew.features` of the published record). */
-export function FeatureList({ value, onChange, firstLevel, hint, errors = {}, source = "від уміння" }: FeatureListProps) {
+export function FeatureList({ value, onChange, firstLevel, hint, errors = {}, source = "від уміння", takenIds = [] }: FeatureListProps) {
   const change = (index: number, patch: Partial<Feature>) =>
     onChange(value.map((feature, at) => (at === index ? { ...feature, ...patch } : feature)));
   /** A feature's effects; `null` takes the key out (a feature without effects stays as it was stored). */
@@ -97,8 +99,11 @@ export function FeatureList({ value, onChange, firstLevel, hint, errors = {}, so
         return effects ? { ...rest, effects } : rest;
       }),
     );
-  /** The ids of the other features' effects: an id is unique in the whole record. */
-  const idsBesides = (index: number) => value.flatMap((feature, at) => (at === index ? [] : idsOf(effectsOf(feature.effects))));
+  /** The ids of the other features' effects and of the record's own block: an id is unique in the whole record. */
+  const idsBesides = (index: number) => [
+    ...takenIds,
+    ...value.flatMap((feature, at) => (at === index ? [] : idsOf(effectsOf(feature.effects)))),
+  ];
   const titleId = useId();
   // The features have no id: each fieldset keeps a key of its own across removals (a card's typed text and focus stay
   // with its feature). A list changed from outside (a restored draft) gets new keys.
