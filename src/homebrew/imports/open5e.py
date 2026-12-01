@@ -16,6 +16,13 @@ that is not a translation batch is a usage error. A batch file (UTF-8, a BOM is 
   `homebrew/class/<id>` in `data.class`), and a subclass spell `{"open5e": "<source_key>"}` becomes
   `{"homebrew": "<id>"}` (`resolve`). The key must be a record this run accepted before, or one imported before:
   else the record is rejected.
+An effects overlay `<doc>-NNN.effects.json` next to a batch `<doc>-NNN.uk.json` is merged into its records first
+(`homebrew.imports.effects`: `data.effects`, `data.item_base`, `data.magic_bonus`, a feature's `effects` by its
+`index` and level; a wave-1 spell `{"open5e": key}` in an effect resolved as a subclass spell is). An overlay record
+whose `source_key` is not in its batch, or that does not fit its record (a feature that is not there, a value the
+draft already has differently), is a rejection with its key; an overlay file that is no overlay leaves its batch
+file unapplied. Merging is deterministic, so a re-run is `unchanged` and only a record whose overlay changed gets
+a new version.
 A record or a `source` with any other key is rejected (a misspelt field is never silently dropped), and so is a
 record whose document has no license text (`<document_key>.md` with the heading of its license, and the OGL's own
 text for an OGL record, in `HOMEBREW_LICENSES_DIR`): no verifiable notice, no import.
@@ -69,6 +76,15 @@ from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import EntrySource
 from homebrew.authoring.domain.errors import AuthoringError, ImportRejected
 from homebrew.db.postgres import advisory_lock
+from homebrew.imports.effects import (
+    NOT_IN_BATCH,
+    Overlay,
+    merge,
+    overlay_path,
+    read_overlay,
+    require_entry,
+    resolve_spells,
+)
 from homebrew.main import build_deps, wire
 from homebrew.settings import Settings
 from homebrew.shared.licenses import OGL_KEY, license_texts, missing_license, repo_licenses_dir
@@ -199,23 +215,28 @@ def record_key(raw: object, index: int) -> str:
 
 @dataclass
 class BatchFile:
-    """A file of the run: its tally, why it is not a batch file (`error`), and how many of its records are still to
-    apply (`pending`; None while it has not been read)."""
+    """A file of the run: its tally, why none of it is applied (`error`: it is not a batch file, or its effects
+    overlay is no overlay; `what` says which), and how many of its records are still to apply (`pending`; None while
+    it has not been read)."""
 
     path: Path
     tally: Tally = field(default_factory=Tally)
     error: str | None = None
+    what: str = "not a batch file"
     pending: int | None = None
 
 
 @dataclass(frozen=True)
 class Item:
-    """One record as its file has it: the file, its position there (from 0), the record, and the file's state."""
+    """One record as its file has it: the file, its position there (from 0), the record, the file's state, and its
+    effects overlay record (`overlay`; `overlay_problem` when the overlay names its key twice)."""
 
     path: Path
     index: int
     raw: object
     file: BatchFile = field(compare=False)
+    overlay: dict | None = field(default=None, compare=False)
+    overlay_problem: str | None = field(default=None, compare=False)
 
 
 @dataclass
@@ -244,14 +265,16 @@ def resolve(raw: object, entry_of: Callable[[str], str | None]) -> object:
     """A copy of the batch record with what the import resolves resolved, by `entry_of` (an Open5e source key → the
     id of its entry, None when there is none): `parent_key` becomes the parent's entry (`homebrew/species/<id>` in a
     subspecies' `data.subrace_of` and `mechanics.subrace_of`, `homebrew/class/<id>` in a subclass's `data.class`)
-    and a subclass spell ref `{"open5e": key}` becomes `{"homebrew": <id>}`. `ValueError` for a key `entry_of`
-    does not know, a `parent_key` that is not a non-empty string or on another kind, or a draft already naming
-    another parent. Anything not a record is given back as it is (`parse_record` says what is wrong with it)."""
+    and a subclass spell ref `{"open5e": key}` becomes `{"homebrew": <id>}`, as does a wave-1 spell in an effect
+    (`resolve_spells`: `data.effects`, a feature's `effects`). `ValueError` for a key `entry_of` does not know, a
+    `parent_key` that is not a non-empty string or on another kind, or a draft already naming another parent.
+    Anything not a record is given back as it is (`parse_record` says what is wrong with it)."""
     if not isinstance(raw, dict):
         return raw
     record = copy.deepcopy(raw)
     parent = record.pop("parent_key", None)
     draft = record.get("draft")
+    resolve_spells(draft, entry_of)
     data = draft.get("data") if isinstance(draft, dict) else None
     if not isinstance(data, dict):
         if parent is not None:
@@ -264,7 +287,7 @@ def resolve(raw: object, entry_of: Callable[[str], str | None]) -> object:
         if not isinstance(parent, str) or not parent.strip():
             raise ValueError("parent_key: має бути непорожнім рядком")
         name, category = PARENT_KEY_FIELDS[kind]
-        ref = f"homebrew/{category}/{_entry_of(entry_of, parent, 'parent_key')}"
+        ref = f"homebrew/{category}/{require_entry(entry_of, parent, 'parent_key')}"
         if data.get(name) not in (None, ref):
             raise ValueError(f"parent_key: data.{name} уже називає {data[name]!r}")
         data[name] = ref
@@ -277,7 +300,7 @@ def resolve(raw: object, entry_of: Callable[[str], str | None]) -> object:
         if isinstance(refs, list):
             where = f"data.subclass_spells.by_level.{level}"
             refs[:] = [
-                {"homebrew": _entry_of(entry_of, ref["open5e"], where)}
+                {"homebrew": require_entry(entry_of, ref["open5e"], where)}
                 if isinstance(ref, dict) and set(ref) == {"open5e"} and isinstance(ref["open5e"], str)
                 else ref
                 for ref in refs
@@ -301,16 +324,19 @@ def apply_record(target: Target, item: Item, state: RunState, *, dry_run: bool) 
 
 
 def _apply_one(target: Target, item: Item, state: RunState, *, dry_run: bool) -> None:
-    """Its references resolved (`resolve`: to a record of this run accepted before it, else to an entry imported
-    before), parsed, its license checked, then `import_entry`. A key the run has already accepted, or anything
-    `REJECTED`, is a rejection with its key."""
+    """Its effects overlay merged (`merge`), its references resolved (`resolve`: to a record of this run accepted
+    before it, else to an entry imported before), parsed, its license checked, then `import_entry`. A key the run
+    has already accepted, or anything `REJECTED`, is a rejection with its key."""
     tally = item.file.tally
     key = record_key(item.raw, item.index)
     if key in state.seen:
         tally.rejected.append((key, f"повторюється (уже в {state.seen[key]})"))
         return
     try:
-        record = parse_record(resolve(item.raw, lambda ref: state.ids.get(ref) or target.authoring.imported_id(ref)))
+        if item.overlay_problem is not None:
+            raise ValueError(item.overlay_problem)
+        raw = item.raw if item.overlay is None else merge(item.raw, item.overlay)
+        record = parse_record(resolve(raw, lambda ref: state.ids.get(ref) or target.authoring.imported_id(ref)))
         unlicensed = missing_license(target.licenses, record.source.document_key, record.source.license)
         if unlicensed is not None:
             raise ValueError(unlicensed)
@@ -411,14 +437,20 @@ def _apply_all(target: Target, paths: Sequence[Path], total: Tally, out: TextIO,
             except ValueError as error:
                 file.error = str(error)
                 continue
+            try:
+                overlay = _overlay_of(file.path, records, file.tally)
+            except ValueError as error:
+                file.error, file.what = str(error), f"not applied, its effects overlay {overlay_path(file.path).name}"
+                continue
             file.pending = len(records)
             for index, raw in enumerate(records):
-                item = Item(file.path, index, raw, file)
+                key = record_key(raw, index)
+                item = Item(file.path, index, raw, file, overlay.records.get(key), overlay.broken.get(key))
                 if _stage(raw):
                     later.append(item)
                 else:
                     apply_record(target, item, state, dry_run=dry_run)
-            del records
+            del records, overlay
         queue = deque(apply_order(later))
         later.clear()
         while queue:
@@ -428,10 +460,21 @@ def _apply_all(target: Target, paths: Sequence[Path], total: Tally, out: TextIO,
             _report_file(file, total, out)
 
 
+def _overlay_of(path: Path, records: list, tally: Tally) -> Overlay:
+    """The effects overlay of the batch file at `path` (an empty one when it has none); every overlay record whose
+    key is not one of the batch's `records` is a rejection with its key. `ValueError` when the overlay file is no
+    overlay."""
+    named = path.name.endswith(BATCH_SUFFIX)  # what `batch_files` gives; a file named otherwise has no overlay
+    overlay = (read_overlay(overlay_path(path)) if named else None) or Overlay()
+    keys = {record_key(raw, index) for index, raw in enumerate(records)}
+    tally.rejected += [(key, NOT_IN_BATCH) for key in [*overlay.records, *overlay.broken] if key not in keys]
+    return overlay
+
+
 def _report_file(file: BatchFile, total: Tally, out: TextIO) -> None:
     if file.error is not None:
-        print(f"{file.path}: not a batch file: {file.error}", file=out)
-        total.rejected.append((str(file.path), "not a batch file"))
+        print(f"{file.path}: {file.what}: {file.error}", file=out)
+        total.rejected.append((str(file.path), file.what))
         return
     if file.pending is None:
         print(f"{file.path}: not reached (the run stopped before it)", file=out)
@@ -495,13 +538,6 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
     except Exception as error:
         sys.stderr.write(f"aborted: {type(error).__name__}: {error}\n")
         return EXIT_ABORTED
-
-
-def _entry_of(entry_of: Callable[[str], str | None], key: str, where: str) -> str:
-    found = entry_of(key)
-    if found is None:
-        raise ValueError(f"{where}: запису {key} немає ні на сайті, ні серед прийнятих записів цього запуску")
-    return found
 
 
 def _stage(raw: object) -> int:

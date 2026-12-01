@@ -255,3 +255,39 @@ def test_wave2_a_name_clash_is_rejected_with_the_key(
         assert "total: created 1, updated 0, unchanged 0, rejected 1" in out
         assert f"  rejected {CHILD}: name_uk: " in out
     assert rows(pg, "SELECT count(*) FROM entries") == [(1,)]
+
+
+def test_an_effects_overlay_is_merged_dry_run_alike_and_a_rerun_is_unchanged(
+    env: dict[str, str], pg: Postgres, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The overlay next to a batch: its effects in the item's data (spell resolved to the run's wave-1 spell), a
+    key not in the batch rejected with the key, a re-run all unchanged, a changed overlay one new version."""
+    write(tmp_path / "deepm-001.uk.json", [record("spell"), record("item")])
+    spell = {"id": "spell-1", "type": "spell", "spell": {"open5e": KEYS["spell"]}}
+
+    def overlay(range_: int) -> None:
+        sense = {"id": "sense-1", "type": "sense", "sense": "darkvision", "range": range_}
+        effects = {"format": 1, "grants": [sense, spell], "coverage": "full"}
+        records = [{"source_key": KEYS["item"], "effects": effects, "coverage": "full", "notes": []}]
+        records.append({"source_key": "magicitems/deepm/elsewhere", "coverage": "partial", "notes": []})
+        (tmp_path / "deepm-001.effects.json").write_text(json.dumps({"records": records}), encoding="utf-8")
+
+    overlay(60)
+    for args in (["apply", "--dry-run", str(tmp_path)], ["apply", str(tmp_path)]):
+        assert main(args, env) == EXIT_REJECTED
+        out = capsys.readouterr().out
+        assert "total: created 2, updated 0, unchanged 0, rejected 1" in out
+        assert "  rejected magicitems/deepm/elsewhere: оверлей ефектів: запису з таким source_key немає" in out
+    item = source_entry_id(KEYS["item"])
+    [(effects,)] = rows(pg, f"SELECT compendium->'data'->'effects' FROM entry_versions WHERE entry_id = '{item}'")
+    assert effects["grants"][0]["range"] == 60
+    assert effects["grants"][1]["spell"] == {"homebrew": source_entry_id(KEYS["spell"])}
+
+    assert main(["apply", str(tmp_path)], env) == EXIT_REJECTED
+    assert "total: created 0, updated 0, unchanged 2, rejected 1" in capsys.readouterr().out
+
+    overlay(120)
+    for args in (["apply", "--dry-run", str(tmp_path)], ["apply", str(tmp_path)]):
+        assert main(args, env) == EXIT_REJECTED
+        assert "total: created 0, updated 1, unchanged 1, rejected 1" in capsys.readouterr().out
+    assert rows(pg, "SELECT entry_id, max(n) FROM entry_versions GROUP BY 1 HAVING max(n) > 1") == [(item, 2)]
