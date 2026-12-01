@@ -2,7 +2,7 @@ import { Field } from "../../../brand";
 import { BoolField, BoundedIntField } from "../fields";
 import { PickedSpell, sameRef, SpellSearch, type SpellRef, useReferenceSpells } from "../SubclassSpells";
 import { type CardProps, ChooseToggle, EMPTY_CHOICE, errorOf, UsesFields } from "./controls";
-import { isObject } from "./model";
+import { isObject } from "../../effects/model";
 
 const isRef = (value: unknown): value is SpellRef =>
   isObject(value) && (typeof value.name_en === "string" || typeof value.homebrew === "string");

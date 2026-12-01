@@ -2,8 +2,8 @@ import type { ReferenceKeys } from "../../../api/client";
 import { Field } from "../../../brand";
 import { SKILLS } from "../skills";
 import { abilityOptions, type CardProps, ChooseFields, ChooseToggle, errorOf, KeyList } from "./controls";
-import { isObject } from "./model";
-import { optionsOf } from "./useReferenceKeys";
+import { isObject } from "../../effects/model";
+import { optionsOf } from "../../effects/useReferenceKeys";
 
 const CATEGORIES = [
   { value: "skill", label: "Навички", what: "навичок" },

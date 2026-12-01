@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "../../../brand";
-import { type GrantType, GROUPS, MAX_GRANTS } from "./model";
+import { type GrantType, GROUPS, MAX_GRANTS } from "../../effects/model";
 
 /** «+ Додати ефект»: the groups of effects. Opening moves the focus to the first group; a pick adds a card of the
  * group's first type; Escape anywhere in the menu closes it with the focus back on the button; leaving the menu (a

@@ -1,4 +1,4 @@
-import type { Category, ReferenceKey, ReferenceKeys } from "../../../api/client";
+import type { Category, ReferenceKey, ReferenceKeys } from "../../api/client";
 import {
   ABILITY_LABELS,
   ACTIVATION_OPTIONS,

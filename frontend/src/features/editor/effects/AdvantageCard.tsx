@@ -1,6 +1,6 @@
 import { BoolField, TextField } from "../fields";
 import { type CardProps, errorOf, KeySelect } from "./controls";
-import { optionsOf } from "./useReferenceKeys";
+import { optionsOf } from "../../effects/useReferenceKeys";
 
 /** `advantage` (or, flagged, disadvantage) on rolls of one kind; a conditional one says against what. */
 export function AdvantageCard(props: CardProps) {

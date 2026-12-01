@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { getReferenceKeys, type ReferenceKey, type ReferenceKeys } from "../../../api/client";
+import { getReferenceKeys, type ReferenceKey, type ReferenceKeys } from "../../api/client";
 
 /** The keys an effect may name with dnd's labels (`GET /reference/keys`), and whether they could not be loaded. */
 export function useReferenceKeys(): { keys: ReferenceKeys | null; failed: boolean } {

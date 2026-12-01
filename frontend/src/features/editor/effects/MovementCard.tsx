@@ -1,7 +1,7 @@
 import { Field } from "../../../brand";
 import { BoundedIntField } from "../fields";
 import { type CardProps, errorOf, KeySelect } from "./controls";
-import { optionsOf } from "./useReferenceKeys";
+import { optionsOf } from "../../effects/useReferenceKeys";
 
 const MOVEMENTS = [
   { value: "walk", label: "ходьба" },

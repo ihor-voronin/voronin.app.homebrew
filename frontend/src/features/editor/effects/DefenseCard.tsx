@@ -1,7 +1,7 @@
 import { Field } from "../../../brand";
 import { type CardProps, ChooseFields, ChooseToggle, errorOf, KeyList } from "./controls";
-import { isObject } from "./model";
-import { optionsOf } from "./useReferenceKeys";
+import { isObject } from "../../effects/model";
+import { optionsOf } from "../../effects/useReferenceKeys";
 
 const MODES = [
   { value: "resistance", label: "опір" },

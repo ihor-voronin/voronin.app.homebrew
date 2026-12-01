@@ -3,8 +3,8 @@
 // `data.item_base`, `data.magic_bonus`).
 
 import type { ReferenceKeys } from "../../api/client";
-import { effectsPreview, chargesWord, sourceLabel, type PreviewLabels } from "../editor/effects/effectsPreview";
-import { diceText, effectsOf, type Effects, isObject, RECHARGE_OPTIONS } from "../editor/effects/model";
+import { effectsPreview, chargesWord, sourceLabel, type PreviewLabels } from "../effects/effectsPreview";
+import { diceText, effectsOf, type Effects, isObject, RECHARGE_OPTIONS } from "../effects/model";
 
 export interface GiveGroup {
   /** The feature's name and level for a class, a subclass or a species; none for the record's own block. */
@@ -73,11 +73,15 @@ function featureGroups(data: Record<string, unknown>, source: string, labels: Pr
 }
 
 /** What the record gives on the sheet, or `null` for an entry with nothing the sheet applies. */
-export function givesOf(compendium: Record<string, unknown>, keys: ReferenceKeys | null): Gives | null {
+export function givesOf(
+  compendium: Record<string, unknown>,
+  keys: ReferenceKeys | null,
+  spellName?: (ref: unknown) => string,
+): Gives | null {
   const category = typeof compendium.category === "string" ? compendium.category : "";
   const data = isObject(compendium.data) ? compendium.data : {};
   const source = sourceLabel(category as Parameters<typeof sourceLabel>[0], compendium.name_uk);
-  const labels: PreviewLabels = { keys };
+  const labels: PreviewLabels = { keys, spellName };
 
   let groups: GiveGroup[] = [];
   let blocks: Effects[] = [];

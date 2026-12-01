@@ -1,7 +1,7 @@
 import { Field } from "../../../brand";
 import { BoundedIntField } from "../fields";
 import { abilityOptions, type CardProps, ChooseFields, ChooseToggle, errorOf, KeySelect } from "./controls";
-import { isObject } from "./model";
+import { isObject } from "../../effects/model";
 
 const MODES = [
   { value: "bonus", label: "додати до значення" },

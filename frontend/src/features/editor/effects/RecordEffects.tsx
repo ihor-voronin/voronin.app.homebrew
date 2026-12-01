@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import type { Category, Draft } from "../../../api/client";
 import { dataOf, type FormProps } from "../draft";
 import { EffectsBlock } from "./EffectsBlock";
-import { sourceLabel } from "./effectsPreview";
+import { sourceLabel } from "../../effects/effectsPreview";
 import { ItemBaseField } from "./ItemBaseField";
-import { effectsOf, patchEffects, patchGrant } from "./model";
+import { effectsOf, patchEffects, patchGrant } from "../../effects/model";
 
 /** The draft with `data`'s keys set, a key given `undefined` taken out (the effects keys are optional: an entry
  * without them is «лише текст», never `null`). */

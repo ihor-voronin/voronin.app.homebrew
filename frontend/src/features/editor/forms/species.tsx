@@ -5,7 +5,7 @@ import { getEntry, getReferenceSpecies, getVersion } from "../../../api/client";
 import { Tag } from "../../../brand";
 import { AbilityChips } from "../AbilityChips";
 import { dataOf, errorAt, type FormProps, mechanicsOf } from "../draft";
-import { sourceLabel } from "../effects/effectsPreview";
+import { sourceLabel } from "../../effects/effectsPreview";
 import { featuresOf, FeatureList } from "../FeatureList";
 import { AbilityIncreasesField, BoolField, BoundedIntField } from "../fields";
 import { TOOL_HINT } from "../Multiclass";

@@ -1,5 +1,5 @@
 import type { Draft, FieldProblem } from "../../../api/client";
-import { isObject } from "./model";
+import { isObject } from "../../effects/model";
 
 /** A path into a format-2 record's feature (`data.homebrew.features.<index>…`): the record lists the features by level. */
 const RECORD_FEATURE = /^data\.homebrew\.features\.(\d+)(\..*)?$/;

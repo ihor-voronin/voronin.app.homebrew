@@ -152,6 +152,7 @@ def facts(card: CardContent) -> list[Fact]:
 
 
 #: What an item made from a book item gives, in a word: «Обладунок +1 · 7 зарядів» (the rest is on the card page).
+#: Mirrors `KIND_WORDS` of the card page (`frontend/src/features/card/gives.ts`): change both together.
 BASE_KINDS = {"armor": "Обладунок", "shield": "Щит", "weapon": "Зброя", "ammunition": "Боєприпаси"}
 
 

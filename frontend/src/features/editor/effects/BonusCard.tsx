@@ -1,5 +1,5 @@
 import { type CardProps, errorOf, KeySelect, ScalingField } from "./controls";
-import { optionsOf } from "./useReferenceKeys";
+import { optionsOf } from "../../effects/useReferenceKeys";
 
 /** `bonus`: +N (or a value that grows: the proficiency bonus, the level, a modifier) to a number of the sheet. */
 export function BonusCard(props: CardProps) {

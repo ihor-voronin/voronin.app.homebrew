@@ -8,7 +8,7 @@ import { REFERENCE_KEYS } from "../../../test/referenceKeys";
 import { renderAt } from "../../../test/render";
 import type { Errors } from "../draft";
 import { EffectsBlock } from "./EffectsBlock";
-import type { Effects, Grant } from "./model";
+import type { Effects, Grant } from "../../effects/model";
 
 const REFERENCE_SPELLS = [
   { name_uk: "Вогняна куля", name_en: "Fireball" },

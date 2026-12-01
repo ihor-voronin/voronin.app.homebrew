@@ -10,7 +10,7 @@ import { ArmorClassCard } from "./ArmorClassCard";
 import { BonusCard } from "./BonusCard";
 import { type CardProps, errorOf } from "./controls";
 import { DefenseCard } from "./DefenseCard";
-import { grantText } from "./effectsPreview";
+import { grantText } from "../../effects/effectsPreview";
 import { FeatureCard } from "./FeatureCard";
 import {
   type Active,
@@ -24,7 +24,7 @@ import {
   notePlaceOf,
   patchGrant,
   TYPE_LABELS,
-} from "./model";
+} from "../../effects/model";
 import { MovementCard } from "./MovementCard";
 import { NoteCard } from "./NoteCard";
 import { ProficiencyCard } from "./ProficiencyCard";

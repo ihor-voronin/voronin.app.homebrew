@@ -1,13 +1,15 @@
 import { Tag } from "../../brand";
-import { useReferenceKeys } from "../editor/effects/useReferenceKeys";
+import { useReferenceKeys } from "../effects/useReferenceKeys";
 import { givesOf } from "./gives";
+import { useSpellNames } from "./useSpellNames";
 
 /** «Що дає на листі»: what the sheet takes from the entry by itself, in the editor preview's words. Nothing for an
  * entry without effects. The keys' labels are public (`/reference/keys`), so it works for a guest; without them the
  * rows show the keys as they are. */
 export function Gives({ compendium }: { compendium: Record<string, unknown> }) {
   const { keys } = useReferenceKeys();
-  const gives = givesOf(compendium, keys);
+  const spellName = useSpellNames(compendium.data);
+  const gives = givesOf(compendium, keys, spellName);
   if (!gives) return null;
   return (
     <section className="app-gives vo-stack" aria-labelledby="gives-title">

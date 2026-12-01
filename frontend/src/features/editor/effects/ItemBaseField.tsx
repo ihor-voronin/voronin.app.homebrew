@@ -3,8 +3,8 @@ import { useId } from "react";
 import { Field } from "../../../brand";
 import { type Errors, errorAt } from "../draft";
 import { KeySelect } from "./controls";
-import { isObject } from "./model";
-import { optionsOf, useReferenceKeys } from "./useReferenceKeys";
+import { isObject } from "../../effects/model";
+import { optionsOf, useReferenceKeys } from "../../effects/useReferenceKeys";
 
 type Kind = "armor" | "shield" | "weapon" | "ammunition";
 /** `data.item_base` of an item: what book item it is made from (`other`: none, as no `item_base`). */

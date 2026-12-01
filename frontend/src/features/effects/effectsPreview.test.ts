@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { REFERENCE_KEYS } from "../../../test/referenceKeys";
+import { REFERENCE_KEYS } from "../../test/referenceKeys";
 import { chargesWord, effectsPreview, grantText, sourceLabel } from "./effectsPreview";
 import type { Effects } from "./model";
 

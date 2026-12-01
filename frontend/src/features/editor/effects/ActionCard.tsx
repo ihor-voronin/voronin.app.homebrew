@@ -1,8 +1,8 @@
 import { Field } from "../../../brand";
 import { BoolField, BoundedIntField, TextField } from "../fields";
 import { abilityOptions, type CardProps, DiceField, errorOf, KeySelect, UsesFields } from "./controls";
-import { ABILITY_KEYS, ACTIVATION_OPTIONS, isObject } from "./model";
-import { optionsOf } from "./useReferenceKeys";
+import { ABILITY_KEYS, ACTIVATION_OPTIONS, isObject } from "../../effects/model";
+import { optionsOf } from "../../effects/useReferenceKeys";
 
 const ROLLS = [
   { value: "none", label: "без кидка" },

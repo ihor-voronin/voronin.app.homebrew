@@ -4,7 +4,7 @@ import type { Draft } from "../../api/client";
 import { Button, Field } from "../../brand";
 import type { Errors } from "./draft";
 import { EffectsBlock } from "./effects/EffectsBlock";
-import { type Effects, effectsOf, idsOf } from "./effects/model";
+import { type Effects, effectsOf, idsOf } from "../effects/model";
 import { BoolField, BoundedIntField } from "./fields";
 import { RULES } from "./rules";
 

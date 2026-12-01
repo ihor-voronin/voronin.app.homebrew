@@ -4,7 +4,7 @@ import type { ReferenceKeys } from "../../../api/client";
 import { Checkbox, Field } from "../../../brand";
 import { type Errors, errorAt } from "../draft";
 import { BoundedIntField, TextField } from "../fields";
-import { ABILITY_LABELS, type Active, diceText, type Grant, isObject, isScaling, parseDice, PER_OPTIONS, SCALING_OPTIONS } from "./model";
+import { ABILITY_LABELS, type Active, diceText, type Grant, isObject, isScaling, parseDice, PER_OPTIONS, SCALING_OPTIONS } from "../../effects/model";
 
 type Option = { value: string; label: string };
 

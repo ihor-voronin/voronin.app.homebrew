@@ -4,7 +4,7 @@ import { Field } from "../../../brand";
 import { type Errors, errorAt } from "../draft";
 import { BoolField, BoundedIntField, TextField } from "../fields";
 import { DiceField } from "./controls";
-import { type Charges, isObject, RECHARGE_OPTIONS, type RechargeOn } from "./model";
+import { type Charges, isObject, RECHARGE_OPTIONS, type RechargeOn } from "../../effects/model";
 
 type AmountMode = "all" | "number" | "dice" | "none";
 

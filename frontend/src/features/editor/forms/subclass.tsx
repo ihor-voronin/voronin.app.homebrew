@@ -1,6 +1,6 @@
 import { CLASSES } from "../../card/facts";
 import { dataOf, type FormProps } from "../draft";
-import { sourceLabel } from "../effects/effectsPreview";
+import { sourceLabel } from "../../effects/effectsPreview";
 import { featuresOf, FeatureList } from "../FeatureList";
 import { BoundedIntField } from "../fields";
 import { compendiumId, useOwnPublished } from "../ownEntries";

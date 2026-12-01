@@ -5,7 +5,7 @@ import { type Errors, errorAt } from "../draft";
 import { dndLabel, useReferenceSpells } from "../SubclassSpells";
 import { AddEffectMenu } from "./AddEffectMenu";
 import { ChargesField } from "./ChargesField";
-import { effectsPreview } from "./effectsPreview";
+import { effectsPreview } from "../../effects/effectsPreview";
 import { GrantCard, NO_ATTUNEMENT, ONLY_ATTUNED } from "./GrantCard";
 import {
   type Active,
@@ -20,8 +20,8 @@ import {
   newGrant,
   nextId,
   patchEffects,
-} from "./model";
-import { useReferenceKeys } from "./useReferenceKeys";
+} from "../../effects/model";
+import { useReferenceKeys } from "../../effects/useReferenceKeys";
 
 const COVERAGE = [
   { value: "full", label: "усе з тексту виражено", hint: "Усе, що в тексті має число, лист застосує сам." },

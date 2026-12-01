@@ -1,7 +1,7 @@
 import { TextField } from "../fields";
 import { type CardProps, errorOf, KeySelect } from "./controls";
-import { NOTE_PLACE_FALLBACK } from "./model";
-import { optionsOf } from "./useReferenceKeys";
+import { NOTE_PLACE_FALLBACK } from "../../effects/model";
+import { optionsOf } from "../../effects/useReferenceKeys";
 
 const PLACES = Object.entries(NOTE_PLACE_FALLBACK).map(([value, label]) => ({ value, label }));
 

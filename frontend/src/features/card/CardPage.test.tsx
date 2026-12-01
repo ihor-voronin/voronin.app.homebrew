@@ -516,4 +516,41 @@ describe("CardPage: what the entry gives", () => {
     expect(await screen.findByText("Що дає на листі")).toBeInTheDocument();
     expect(await screen.findByText("Обладунок +1")).toBeInTheDocument();
   });
+
+  it("names spells in Ukrainian: dnd's name for a book spell, the entry's name_uk for a homebrew one, never an id", async () => {
+    const SPELL_ID = "hb-ccccccccc1";
+    const GONE_ID = "hb-ddddddddd2";
+    const wand = {
+      compendium: {
+        category: "feat",
+        name_uk: "Дар",
+        text_uk: "Дар.",
+        data: {
+          effects: {
+            format: 1,
+            grants: [
+              { id: "a", type: "spell", spell: { name_en: "Fireball" } },
+              { id: "b", type: "spell", spell: { homebrew: SPELL_ID } },
+              { id: "c", type: "spell", spell: { homebrew: GONE_ID } },
+            ],
+            coverage: "full",
+          },
+        },
+      },
+      mechanics: null,
+    };
+    open({
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("feat") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: wand },
+      "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+      "GET /api/v1/reference/spells": { status: 200, body: [{ name_uk: "Вогняна куля", name_en: "Fireball" }] },
+      [`GET /api/v1/entries/${SPELL_ID}`]: { status: 200, body: entry("spell", { id: SPELL_ID }) },
+      [`GET /api/v1/entries/${SPELL_ID}/versions/3`]: { status: 200, body: SPELL },
+    });
+
+    expect(await screen.findByText(/^Закляття: Вогняна куля — /)).toBeInTheDocument();
+    expect(await screen.findByText(/^Закляття: Іскристий ланцюг — /)).toBeInTheDocument();
+    expect(await screen.findByText(/^Закляття: закляття — /)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/hb-/);
+  });
 });
