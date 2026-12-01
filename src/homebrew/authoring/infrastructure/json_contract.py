@@ -1,7 +1,8 @@
 """`FormatContract` from dnd-sheet's contract files (`<repo>/contract`): the entry JSON schema, the `homebrew` block
 (format 1 and 2 of `data.homebrew`, `data.subclass_spells`, parents) and the category `data` types of
-`compendium-format.json`, the mechanics fields, skills and `rules` bounds of `mechanics-format.json`. Messages are for
-the author, in Ukrainian."""
+`compendium-format.json`, the mechanics fields, skills and `rules` bounds of `mechanics-format.json`, and the effects
+(`data.effects`, `data.item_base`, `data.magic_bonus`, the features' `effects`) against `effects.schema.json` where
+`compendium-format.json` → `effects.where` allows them. Messages are for the author, in Ukrainian."""
 
 import hashlib
 import json
@@ -11,15 +12,20 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
-from jsonschema import Draft7Validator, ValidationError
+from jsonschema import Draft7Validator, Draft202012Validator, ValidationError
+from jsonschema.exceptions import best_match
 
 from homebrew.authoring.domain.build import CATEGORIES, MECHANICS_CONSTANTS
 from homebrew.authoring.domain.contract import Problem
 from homebrew.authoring.domain.draft import USES_SCALING, is_int
+from homebrew.authoring.domain.effects import EFFECT_INVALID
 
 SCHEMA_FILE = "compendium-entry.schema.json"
 FORMAT_FILE = "compendium-format.json"
 MECHANICS_FILE = "mechanics-format.json"
+EFFECTS_FILE = "effects.schema.json"
+#: Where `compendium-format.json` → `effects.where` puts the effects of a format-2 feature.
+FEATURE_EFFECTS = "data.homebrew.features[].effects"
 
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 #: The `data` keys that name a record's parent (`compendium-format.json` → `homebrew.parents`), checked on format 2,
@@ -36,6 +42,23 @@ _TYPE_NAMES = {
     "object": "обʼєкт",
     "array": "список",
     "null": "null",
+}
+_FIXED_MESSAGES = {
+    "minLength": "Не може бути порожнім",
+    "pattern": "Неправильний формат",
+    "uniqueItems": "Значення не мають повторюватися",
+    "oneOf": "Оберіть щось одне з варіантів, не кілька разом",
+    "not": "Таке поєднання полів неможливе",
+}
+_BOUNDS = {
+    "minimum": "Має бути не менше {}",
+    "maximum": "Має бути не більше {}",
+    "minItems": "Має мати щонайменше {} значення",
+    "maxItems": "Має мати не більше {} значень",
+    "maxLength": "Має бути не довше {} символів",
+    "multipleOf": "Має ділитися на {}",
+    "minProperties": "Має мати щонайменше {} значення",
+    "maxProperties": "Має мати не більше {} значення",
 }
 
 Check = Callable[[str, Any], list[Problem]]
@@ -58,9 +81,11 @@ def repo_contract_dir() -> Path:
 
 
 class JsonFormatContract:
-    def __init__(self, schema: dict, format_spec: dict, mechanics_spec: dict) -> None:
-        self.fingerprint = fingerprint((schema, format_spec, mechanics_spec), Path(__file__).read_bytes())
+    def __init__(self, schema: dict, format_spec: dict, mechanics_spec: dict, effects_schema: dict) -> None:
+        specs = (schema, format_spec, mechanics_spec, effects_schema)
+        self.fingerprint = fingerprint(specs, Path(__file__).read_bytes())
         self._validator = Draft7Validator(schema)
+        self._effects = _Effects(format_spec["effects"], effects_schema)
         self._data_kinds: dict[str, dict[str, str]] = {
             category: format_spec["categories"][category]["data"] for category in CATEGORIES
         }
@@ -83,7 +108,7 @@ class JsonFormatContract:
         def read(name: str) -> dict:
             return json.loads((directory / name).read_text(encoding="utf-8"))
 
-        return cls(read(SCHEMA_FILE), read(FORMAT_FILE), read(MECHANICS_FILE))
+        return cls(read(SCHEMA_FILE), read(FORMAT_FILE), read(MECHANICS_FILE), read(EFFECTS_FILE))
 
     def data_keys(self, category: str) -> tuple[str, ...]:
         return tuple(self._data_kinds[category])
@@ -130,15 +155,19 @@ class JsonFormatContract:
             return []  # the schema already says so
         kinds = self._data_kinds[category]
         block = self._homebrew
+        effects = self._effects
         found = [
             Problem(f"data.{key}", "Невідоме поле: у форматі категорії його немає")
             for key in data
-            if key not in kinds and key not in block.extra_keys
+            if key not in kinds and key not in block.extra_keys and key not in effects.data_keys(category)
         ]
+        found += effects.data_problems(category, data)
         homebrew = data.get("homebrew")
         format_2 = block.is_format_2(homebrew)
         if "homebrew" in data:
             found += block.problems("data.homebrew", homebrew, category, data.get("subrace_of"))
+            if format_2:
+                found += effects.feature_problems(category, homebrew.get("features"))
         if "subclass_spells" in data and category == "subclass" and format_2:
             found += block.spells_problems("data.subclass_spells", data["subclass_spells"])
         elif "subclass_spells" in data and not (
@@ -205,23 +234,27 @@ class JsonFormatContract:
         return found
 
 
-def _schema_problems(error: ValidationError) -> list[Problem]:
-    path = ".".join(str(part) for part in error.absolute_path)
+def _schema_problems(error: ValidationError, prefix: str = "", code: str | None = None) -> list[Problem]:
+    """The author's problems of one schema error, at its path (after `prefix`). A `oneOf` / `anyOf` that no option
+    fits says what is wrong with the option that came closest."""
+    if error.validator in ("oneOf", "anyOf") and error.context:
+        return _schema_problems(best_match(error.context), prefix, code)
+    path = _join(prefix, ".".join(str(part) for part in error.absolute_path))
     instance = error.instance
     if error.validator == "required":
         return [
-            Problem(_join(path, key), "Немає обовʼязкового поля")
+            Problem(_join(path, key), "Немає обовʼязкового поля", code)
             for key in error.validator_value
             if key not in instance
         ]
     if error.validator == "additionalProperties":
         known = error.schema.get("properties", {})
         return [
-            Problem(_join(path, key), "Зайве поле: формат dnd-sheet його не знає")
+            Problem(_join(path, key), "Зайве поле: формат dnd-sheet його не знає", code)
             for key in instance
             if key not in known
         ]
-    return [Problem(path, _schema_message(error))]
+    return [Problem(path, _schema_message(error), code)]
 
 
 def _schema_message(error: ValidationError) -> str:
@@ -233,15 +266,15 @@ def _schema_message(error: ValidationError) -> str:
         return "Недопустиме значення; можна: " + ", ".join(str(item) for item in value)
     if error.validator == "const":
         return f"Має бути «{value}»"
-    if error.validator == "minLength":
-        return "Не може бути порожнім"
-    if error.validator == "pattern":
-        return "Неправильний формат"
-    return f"Не відповідає формату ({error.validator})"
+    if error.validator in _BOUNDS:
+        return _BOUNDS[error.validator].format(value)
+    if error.validator == "dependentRequired":
+        return "Ці поля пишуть разом: " + "; ".join(" і ".join([key, *needs]) for key, needs in value.items())
+    return _FIXED_MESSAGES.get(error.validator, f"Не відповідає формату ({error.validator})")
 
 
 def _join(path: str, key: str) -> str:
-    return f"{path}.{key}" if path else key
+    return f"{path}.{key}" if path and key else path or key
 
 
 # --- the `homebrew` block of compendium-format.json -----------------------------
@@ -329,8 +362,12 @@ class _HomebrewBlock:
     def _item_problems(self, path: str, item: Any) -> list[Problem]:
         allowed = {*self._item_keys, *self._item_optional}
         if not isinstance(item, dict) or not set(self._item_keys) <= set(item) <= allowed:
-            together = " та ".join(self._item_optional)
-            return [Problem(path, f"Має мати {', '.join(self._item_keys)} і, разом, {together} (або жодного)")]
+            together = " та ".join(key for key in self._item_optional if key != "effects")
+            return [
+                Problem(
+                    path, f"Має мати {', '.join(self._item_keys)}, можна effects і, разом, {together} (або жодного)"
+                )
+            ]
         found = self._name_level_problems(path, item)
         if not isinstance(item["text"], str):
             found.append(Problem(f"{path}.text", "Текст уміння має бути рядком"))
@@ -402,6 +439,67 @@ class _HomebrewBlock:
         if self._dnd_parent.fullmatch(value):
             return True
         return bool(self._homebrew_parent.fullmatch(value)) and value.split("/")[1] == PARENT_KEYS[key]
+
+
+# --- effects: compendium-format.json → effects, effects.schema.json ------------
+
+
+class _Effects:
+    """Where `compendium-format.json` → `effects.where` allows the effects keys (`data.effects`, `data.item_base`,
+    `data.magic_bonus` by category, a format-2 feature's `effects`), each checked against its `$defs` of
+    `effects.schema.json` (JSON Schema 2020-12). Their problems are `EFFECT_INVALID`; the rules the schema can't say
+    are the domain's (`effects.effects_problems`)."""
+
+    def __init__(self, spec: dict, schema: dict) -> None:
+        where: dict[str, list[str]] = spec["where"]
+        self._data_keys = {
+            category: tuple(
+                path.removeprefix("data.") for path in where if path != FEATURE_EFFECTS and category in where[path]
+            )
+            for category in CATEGORIES
+        }
+        self._feature_categories = tuple(where[FEATURE_EFFECTS])
+        unknown = {path for path in where if path != FEATURE_EFFECTS and not re.fullmatch(r"data\.[a-z_]+", path)}
+        if unknown:
+            raise ValueError(f"{FORMAT_FILE}: effects in places homebrew cannot check: {sorted(unknown)}")
+        Draft202012Validator.check_schema(schema)
+        self._validators = {
+            key: Draft202012Validator({**schema, "$ref": f"#/$defs/{key}"})
+            for key in {key for keys in self._data_keys.values() for key in keys}
+        }
+
+    def data_keys(self, category: str) -> tuple[str, ...]:
+        return self._data_keys.get(category, ())
+
+    def data_problems(self, category: str, data: dict) -> list[Problem]:
+        return [
+            problem
+            for key in self.data_keys(category)
+            if key in data
+            for problem in self._problems(key, f"data.{key}", data[key])
+        ]
+
+    def feature_problems(self, category: str, features: Any) -> list[Problem]:
+        """The `effects` of a format-2 record's features (`data.homebrew.features.<i>.effects`)."""
+        found = []
+        for index, feature in enumerate(features if isinstance(features, list) else ()):
+            if not isinstance(feature, dict) or "effects" not in feature:
+                continue
+            path = f"data.homebrew.features.{index}.effects"
+            if category not in self._feature_categories:
+                found.append(Problem(path, "Ефекти вмінь є лише в класу, підкласу й виду", EFFECT_INVALID))
+            else:
+                found += self._problems("effects", path, feature["effects"])
+        return found
+
+    def _problems(self, key: str, path: str, value: Any) -> list[Problem]:
+        errors = sorted(self._validators[key].iter_errors(value), key=lambda error: [str(p) for p in error.path])
+        found: list[Problem] = []
+        for error in errors:
+            for problem in _schema_problems(error, path, EFFECT_INVALID):
+                if problem not in found:
+                    found.append(problem)
+        return found
 
 
 # --- data types of compendium-format.json -------------------------------------

@@ -16,6 +16,8 @@ from homebrew.authoring.domain.completeness import HOMEBREW_SPECIES, blank, comp
 from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.dnd_reference import dnd_species
 from homebrew.authoring.domain.draft import Draft, Feature, is_int
+from homebrew.authoring.domain.effects import DATA_KEYS as EFFECT_DATA_KEYS
+from homebrew.authoring.domain.effects import item_base, parse_effects
 
 CATEGORIES = ("class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item")
 MECHANICS_CATEGORIES = ("class", "species", "background")
@@ -132,9 +134,23 @@ def build_records(
     built_draft = species_draft(draft, parent) if category == "species" else draft
     problems += [problem for problem in completeness_problems(category, built_draft) if problem.path not in lone]
     named = {problem.path for problem in problems}  # the contract would only say the same again
-    refused = contract.problems(category, compendium, mechanics)
+    refused = [_in_draft(problem, draft) for problem in contract.problems(category, compendium, mechanics)]
     problems += [problem for problem in refused if problem.path not in named]
     return problems if problems else (compendium, mechanics)
+
+
+#: A path into a feature's effects in the record (`data.homebrew.features.<index>.effects…`).
+_RECORD_FEATURE_EFFECTS = re.compile(r"data\.homebrew\.features\.(\d+)(\.effects(?:\..*)?)")
+
+
+def _in_draft(problem: Problem, draft: Draft) -> Problem:
+    """A problem of a feature's effects at the draft's path (`features.<i>.effects…`, the record lists the features
+    by level), as the domain names its own effects problems; any other problem as the contract says it."""
+    match = _RECORD_FEATURE_EFFECTS.fullmatch(problem.path)
+    order = sorted(range(len(draft.features)), key=lambda index: draft.features[index].level)
+    if match is None or int(match[1]) >= len(order):
+        return problem
+    return replace(problem, path=f"features.{order[int(match[1])]}{match[2]}")
 
 
 def build_compendium(entry_id: str, category: str, draft: Draft, parent: ParentSpecies | None = None) -> dict:
@@ -258,12 +274,14 @@ ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", 
 
 
 def normalize_data(data: dict, key_order: tuple[str, ...] | list[str]) -> dict:
-    """`data` with its keys in the category's order (`compendium-format.json`), then any others, `homebrew` last,
-    so the same content always serializes (and is stored) the same way."""
+    """`data` with its keys in the category's order (`compendium-format.json`), then the effects keys
+    (`item_base`, `magic_bonus`, `effects`), then any others, `homebrew` last, so the same content always serializes
+    (and is stored) the same way."""
     known = [key for key in key_order if key in data]
-    other = [key for key in data if key not in key_order and key != "homebrew"]
+    effects = [key for key in EFFECT_DATA_KEYS if key in data and key not in key_order]
+    other = [key for key in data if key not in key_order and key not in EFFECT_DATA_KEYS and key != "homebrew"]
     last = ["homebrew"] if "homebrew" in data else []
-    return {key: copy.deepcopy(data[key]) for key in (*known, *other, *last)}
+    return {key: copy.deepcopy(data[key]) for key in (*known, *effects, *other, *last)}
 
 
 def slot_tables() -> dict:
@@ -413,6 +431,11 @@ def _data(category: str, data: dict, features: tuple[Feature, ...], parent_versi
         result["ability_increases"] = _in_order(result["ability_increases"], ABILITIES)
     if isinstance(result.get("subclass_spells"), dict):
         result["subclass_spells"] = _spells_in_order(result["subclass_spells"])
+    # The effects as the author wrote them, in the contract's key order (the schema names what is wrong).
+    if isinstance(result.get("effects"), dict):
+        result["effects"] = parse_effects(result["effects"]).to_json()
+    if "item_base" in result:
+        result["item_base"] = item_base(result["item_base"])
     if category in FEATURE_CATEGORIES:
         block: dict = {"format": FORMAT}
         if parent_version is not None:

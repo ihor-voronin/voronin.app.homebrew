@@ -4,6 +4,8 @@ import copy
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
+from homebrew.authoring.domain.effects import Effects, parse_effects
+
 MAX_LEVEL = 20
 RESTS = ("short", "long")
 #: How many uses scale with the character (dnd applies at least 1): the proficiency bonus or an ability modifier.
@@ -44,12 +46,14 @@ class Uses:
 
 @dataclass(frozen=True)
 class Feature:
-    """A class, subclass or species feature that appears at a level."""
+    """A class, subclass or species feature that appears at a level, with what it grants from that level
+    (`effects`, optional)."""
 
     name: str
     level: int
     text_uk: str
     uses: Uses | None = None
+    effects: Effects | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name.strip():
@@ -63,27 +67,38 @@ class Feature:
     def from_json(cls, obj: Any) -> "Feature":
         if not isinstance(obj, dict):
             raise ValueError("features: кожне вміння має бути обʼєктом")
-        uses = obj.get("uses")
+        uses, effects = obj.get("uses"), obj.get("effects")
+        try:
+            parsed = None if effects is None else parse_effects(effects)
+        except ValueError as error:
+            raise ValueError(f"features.{error}") from None
         return cls(
             name=obj.get("name"),
             level=obj.get("level"),
             text_uk=obj.get("text_uk", ""),
             uses=None if uses is None else Uses.from_json(uses),
+            effects=parsed,
         )
 
     def to_json(self) -> dict:
-        return {
+        """The draft's feature; `effects` only when it has any (a feature without stays as it was stored)."""
+        result = {
             "name": self.name,
             "level": self.level,
             "text_uk": self.text_uk,
             "uses": None if self.uses is None else self.uses.to_json(),
         }
+        return result if self.effects is None else {**result, "effects": self.effects.to_json()}
 
     def to_record(self) -> dict:
         """The feature in `data.homebrew.features` of a format-2 record: its own text, `uses` and `per` when
-        limited."""
+        limited, `effects` when it grants anything."""
         record = {"name": self.name, "level": self.level, "text": self.text_uk.strip()}
-        return record if self.uses is None else {**record, **self.uses.to_record()}
+        if self.uses is not None:
+            record.update(self.uses.to_record())
+        if self.effects is not None:
+            record["effects"] = self.effects.to_json()
+        return record
 
 
 @dataclass(frozen=True)

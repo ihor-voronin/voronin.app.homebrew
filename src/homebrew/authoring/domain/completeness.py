@@ -4,8 +4,9 @@ dnd-sheet's contract allows `null` for an unknown value; a card or a character c
 the fields below must be filled. A feat or an optional feature needs only its name and text (checked by the
 contract). A subclass names a class dnd has (or a homebrew class), a subspecies a species dnd has (or a homebrew
 species), and a subclass's spells are dnd's spells or homebrew ids
-(whether such a homebrew spell may be named is the service's: it depends on what is published). Pure rules over the
-draft and dnd's pinned reference; the format's own checks stay in `FormatContract`."""
+(whether such a homebrew spell may be named is the service's: it depends on what is published). The entry's effects
+follow the rules the schema can't say and have what they need to be applied (`effects.effects_problems`). Pure rules
+over the draft and dnd's pinned reference; the format's own checks stay in `FormatContract`."""
 
 import re
 from typing import Any
@@ -13,6 +14,7 @@ from typing import Any
 from homebrew.authoring.domain.contract import Problem
 from homebrew.authoring.domain.dnd_reference import dnd_class, dnd_species, dnd_spell
 from homebrew.authoring.domain.draft import MAX_LEVEL, Draft
+from homebrew.authoring.domain.effects import effects_problems
 
 #: Per category: (where the field lives in the draft, key, the author's name for it), in the order listed.
 REQUIRED_FIELDS: dict[str, tuple[tuple[str, str, str], ...]] = {
@@ -40,7 +42,7 @@ SPELLS = "data.subclass_spells"
 
 def completeness_problems(category: str, draft: Draft) -> list[Problem]:
     """`Заповніть поле «…»` for every required field of the category that is missing, null or blank; then what a
-    subclass's class and spells, or a subspecies' parent, name that dnd does not have."""
+    subclass's class and spells, or a subspecies' parent, name that dnd does not have; then what the effects break."""
     found = []
     for part, key, label in REQUIRED_FIELDS.get(category, ()):
         source = getattr(draft, part) or {}
@@ -52,6 +54,7 @@ def completeness_problems(category: str, draft: Draft) -> list[Problem]:
             found += subclass_spells_problems(draft.data["subclass_spells"])
     if category == "species":
         found += _species_parent_problems(draft.data.get("subrace_of"))
+    found += effects_problems(category, draft.data, draft.features)
     return found
 
 

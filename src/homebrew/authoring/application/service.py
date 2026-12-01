@@ -21,6 +21,7 @@ from homebrew.authoring.domain.build import (
 from homebrew.authoring.domain.completeness import HOMEBREW_SPECIES
 from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.effects import homebrew_spell_refs
 from homebrew.authoring.domain.entry import (
     NO_BUILD,
     DraftHash,
@@ -77,6 +78,9 @@ MAX_ID_ATTEMPTS = 16
 MAX_FORK_HOPS = 20
 #: The problem code of a subclass spell ref to a homebrew spell that is not a published, public, live spell.
 SPELL_UNAVAILABLE = "subclass_spell_unavailable"
+#: The problem code of a spell an effect names (`spell`, `choose.from`, `spell_list`) that is a homebrew spell but not
+#: a published, public, live one.
+EFFECT_SPELL_UNAVAILABLE = "effect_spell_unavailable"
 #: The problem code of a species or subclass made public on a homebrew parent that is not public, published and
 #: live: dnd reads the parent through the public record endpoint.
 PARENT_NOT_PUBLIC = "parent_not_public"
@@ -611,30 +615,34 @@ class AuthoringService:
             raise ImportRejected(source.source_key, problems)
 
     def _unavailable_spells(self, entry: HomebrewEntry) -> list[Problem]:
-        """The homebrew spells a subclass's `subclass_spells` names that dnd could not fetch: each must be a published,
-        public, not archived spell (dnd reads it with the record endpoint, which serves public entries only). Checked
+        """The homebrew spells a subclass's `subclass_spells` (`SPELL_UNAVAILABLE`) or the entry's effects
+        (`EFFECT_SPELL_UNAVAILABLE`) name that dnd could not fetch: each must be a published, public, not archived
+        spell (dnd reads it with the record endpoint, which serves public entries only). Checked
         when publishing, not in the draft hash: it depends on other entries, which change without this one."""
         spells = entry.draft.data.get("subclass_spells") if entry.category == "subclass" else None
         by_level = spells.get("by_level") if isinstance(spells, dict) else None
-        if not isinstance(by_level, dict):
-            return []
-        found = []
-        for level, refs in by_level.items():
+        named: list[tuple[str, str, str]] = []
+        for level, refs in by_level.items() if isinstance(by_level, dict) else ():
             for ref in refs if isinstance(refs, list) else ():
                 spell_id = ref.get("homebrew") if isinstance(ref, dict) else None
-                if not isinstance(spell_id, str):
-                    continue
-                public = self.public_entry(spell_id)
-                if public is not None and public.category != "spell":
-                    message = f"Запис {spell_id} — не закляття: оберіть закляття"
-                elif public is None:
-                    message = (
-                        f"Закляття {spell_id} не опубліковане для всіх: лист персонажа не зможе його взяти. "
-                        "Опублікуйте його й відкрийте всім або оберіть інше"
-                    )
-                else:
-                    continue
-                found.append(Problem(f"data.subclass_spells.by_level.{level}", message, SPELL_UNAVAILABLE))
+                if isinstance(spell_id, str):
+                    named.append((f"data.subclass_spells.by_level.{level}", spell_id, SPELL_UNAVAILABLE))
+        # The spells the entry's effects name (`spell`, `choose.from`, `spell_list`), dnd fetches them the same way.
+        refs = homebrew_spell_refs(entry.category, entry.draft.data, entry.draft.features)
+        named += [(path, spell_id, EFFECT_SPELL_UNAVAILABLE) for path, spell_id in refs]
+        found = []
+        for path, spell_id, code in named:
+            public = self.public_entry(spell_id)
+            if public is not None and public.category != "spell":
+                message = f"Запис {spell_id} — не закляття: оберіть закляття"
+            elif public is None:
+                message = (
+                    f"Закляття {spell_id} не опубліковане для всіх: лист персонажа не зможе його взяти. "
+                    "Опублікуйте його й відкрийте всім або оберіть інше"
+                )
+            else:
+                continue
+            found.append(Problem(path, message, code))
         return found
 
     def _free_source_id(self, source_key: str) -> str:

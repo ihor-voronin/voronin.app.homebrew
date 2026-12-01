@@ -21,12 +21,13 @@ from homebrew.authoring.domain.contract import FormatContract
 
 #: What a draft's records come from, in `homebrew.authoring.domain`: `build` (`build_records` and the builders,
 #: and its `slot_tables.json`), `completeness` and `dnd_reference` with its pinned `dnd_reference.json` (the dnd
-#: classes and spells a subclass may name, the dnd species a subspecies is merged with), `draft` (parsing) and
-#: `entry` (`content_hash`).
+#: classes and spells a subclass may name, the dnd species a subspecies is merged with), `draft` (parsing),
+#: `effects` (the effects' key order and rules) and `entry` (`content_hash`).
 BUILDER_FILES = (
     "build.py",
     "slot_tables.json",
     "completeness.py",
+    "effects.py",
     "dnd_reference.py",
     "dnd_reference.json",
     "draft.py",

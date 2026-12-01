@@ -281,12 +281,17 @@ def test_the_build_key_follows_the_contract_and_ignores_line_endings(contract) -
     other["rules"]["levels"] = 21
     schema = json.loads((repo_contract_dir() / "compendium-entry.schema.json").read_text(encoding="utf-8"))
     format_spec = json.loads((repo_contract_dir() / "compendium-format.json").read_text(encoding="utf-8"))
-    changed = JsonFormatContract(schema, format_spec, other)
+    effects = json.loads((repo_contract_dir() / "effects.schema.json").read_text(encoding="utf-8"))
+    changed = JsonFormatContract(schema, format_spec, other, effects)
     assert build_key(changed) != key
     # The same content however the files are formatted: canonical JSON.
-    assert JsonFormatContract(schema, format_spec, json.loads(json.dumps(other, indent=4))).fingerprint == (
+    assert JsonFormatContract(schema, format_spec, json.loads(json.dumps(other, indent=4)), effects).fingerprint == (
         changed.fingerprint
     )
+    # The effects schema counts too.
+    fewer = json.loads(json.dumps(effects))
+    fewer["$defs"]["magic_bonus"]["maximum"] = 2
+    assert JsonFormatContract(schema, format_spec, other, fewer).fingerprint != changed.fingerprint
 
 
 def test_the_build_key_reads_crlf_files_as_lf(contract) -> None:
@@ -302,7 +307,12 @@ def test_the_build_key_reads_crlf_files_as_lf(contract) -> None:
     source = Path(json_contract.__file__).read_bytes().replace(b"\r\n", b"\n")
     specs = tuple(
         json.loads((repo_contract_dir() / name).read_text(encoding="utf-8"))
-        for name in (json_contract.SCHEMA_FILE, json_contract.FORMAT_FILE, json_contract.MECHANICS_FILE)
+        for name in (
+            json_contract.SCHEMA_FILE,
+            json_contract.FORMAT_FILE,
+            json_contract.MECHANICS_FILE,
+            json_contract.EFFECTS_FILE,
+        )
     )
     assert (
         json_contract.fingerprint(specs, source.replace(b"\n", b"\r\n"))
