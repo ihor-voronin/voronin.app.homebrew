@@ -1,0 +1,414 @@
+"""The checker: an effects overlay is held to the contract, homebrew's rules and the record's English text.
+
+    uv run python -m tools.effects.check content/open5e/item/vom-001.effects.json [... or directories]
+
+prints a `<source_key>: <reason>` line for every problem (a problem of the file itself: `<path>: <reason>`) and a
+`<source_key>: warning: <reason>` line for what a person should look at; exits 1 when there is a problem, else 0.
+Each overlay is read next to its English batch (`<doc>-NNN.en.json`, which must be there) and, when there is one,
+its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
+
+- the overlay is shaped as the import takes it, and merges into the English draft and into the Ukrainian one the
+  way the import merges it (`homebrew.imports.effects.merge`): its `source_key` is in the batches, every feature
+  is the English batch's feature at `index` (the same name and level), and the Ukrainian batch has the same features
+  in the same order (their levels);
+- `effects`, `item_base` and `magic_bonus` (spells resolved as the import resolves them) are valid by the pinned
+  contract (`contract/effects.schema.json`), and the merged draft (the Ukrainian one when there is one) builds with
+  the real builder and homebrew's `effects_problems` with no problem the draft did not have already;
+- every spell is known: dnd's by its `name_en`, or a wave-1 homebrew spell by its Open5e key `{"open5e": key}`;
+- every number in an effect is in the English text of the record (its text and its features'), as digits or, for a
+  count, as a word («two»): values, ranges, dice (`1d6+1` for «1d6 + 1»), DCs, charges, costs, levels (a level may
+  also be one of the record's feature levels), and every number written in a text the sheet shows (`note`,
+  `action`, ... in Ukrainian: their words are never compared, only their numbers). The Review Focus 1 rule: darkvision
+  60 where the text says 120 is refused;
+- a record marked `full` whose English text has a number that no effect states (but a feature's level) is a
+  warning: the coverage may be dishonest."""
+
+import argparse
+import copy
+import functools
+import re
+import sys
+from collections.abc import Iterator, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+from homebrew.authoring.domain.build import build_records
+from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.effects import effects_problems
+from homebrew.authoring.domain.entry import source_entry_id
+from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
+from homebrew.imports.effects import (
+    DATA_FIELDS,
+    OVERLAY_SUFFIX,
+    Overlay,
+    is_open5e_ref,
+    merge,
+    read_overlay,
+    resolve_spells,
+)
+from tools.effects.common import EN_SUFFIX, NUMBER_WORDS, dice, dnd_spell_names, schema, wave1_spell_keys
+from tools.open5e.common import read_json
+
+UK_SUFFIX = ".uk.json"
+#: The id the checker builds a record under (any valid id: the builder only checks its shape).
+ENTRY_ID = "hb-checker23"
+#: The keys whose numbers are no claim of the text: the format's version, a grant's id, a spell's name or key, a base
+#: item's key (`item_base` is named by dnd's keys, `arrows-20`).
+NOT_NUMBERS = frozenset({"format", "id", "name_en", "open5e", "homebrew", "kind", "key"})
+#: Counts: 1 needs no word in the text («once a day», «a creature», «can't … again»).
+COUNTS = frozenset({"uses", "count"})
+#: Levels: one of the record's feature levels needs no number in the text («At 6th level» is the feature's level).
+LEVELS = frozenset({"level", "level_max"})
+#: Words for numbers beyond `NUMBER_WORDS` («a»/«an» are not: they are in every text).
+MORE_WORDS = {"once": 1, "twice": 2, "thrice": 3, "eleven": 11, "twelve": 12}
+_DIGITS = re.compile(r"\d+")
+_WORD = re.compile(r"[a-z]+")
+_COVERAGE = ("full", "partial")
+
+
+@dataclass(frozen=True)
+class Finding:
+    """A problem (or a warning) of one record (`key`: its source key) or of the file (`key`: its path)."""
+
+    key: str
+    reason: str
+    warning: bool = False
+
+    def line(self) -> str:
+        return f"{self.key}: {'warning: ' if self.warning else ''}{self.reason}"
+
+
+@dataclass(frozen=True)
+class Batches:
+    """The record of a `source_key` in the English batch and, when there is a Ukrainian batch, in it."""
+
+    english: dict[str, dict]
+    ukrainian: dict[str, dict] | None
+
+
+def english_path(overlay: Path) -> Path:
+    return _sibling(overlay, EN_SUFFIX)
+
+
+def ukrainian_path(overlay: Path) -> Path:
+    return _sibling(overlay, UK_SUFFIX)
+
+
+def check_file(path: Path) -> list[Finding]:
+    """Everything wrong with the overlay at `path` (warnings too)."""
+    if not path.name.endswith(OVERLAY_SUFFIX):
+        return [Finding(str(path), f"not an effects overlay (*{OVERLAY_SUFFIX})")]
+    english = english_path(path)
+    if not english.exists():
+        return [Finding(str(path), f"no English batch {english.name} next to it")]
+    try:
+        overlay = read_overlay(path)
+    except ValueError as error:
+        return [Finding(str(path), f"not an effects overlay: {error}")]
+    if overlay is None:
+        return [Finding(str(path), "no such file")]
+    ukrainian = ukrainian_path(path)
+    batches = Batches(_by_key(read_json(english)), _by_key(read_json(ukrainian)) if ukrainian.exists() else None)
+    return check_overlay(overlay, batches)
+
+
+def check_overlay(overlay: Overlay, batches: Batches) -> list[Finding]:
+    findings = [Finding(key, reason) for key, reason in overlay.broken.items()]
+    for key, record in overlay.records.items():
+        if key not in batches.english:
+            findings.append(Finding(key, "not a record of the English batch"))
+            continue
+        ukrainian = None
+        if batches.ukrainian is not None:
+            ukrainian = batches.ukrainian.get(key)
+            if ukrainian is None:
+                findings.append(Finding(key, "not a record of the Ukrainian batch"))
+                continue
+        findings += [
+            Finding(key, reason, warning) for reason, warning in check_record(record, batches.english[key], ukrainian)
+        ]
+    return findings
+
+
+def check_record(overlay: dict, english: dict, ukrainian: dict | None = None) -> list[tuple[str, bool]]:
+    """What is wrong with one overlay record (`(reason, is_warning)`), given its English batch record and, when there
+    is a Ukrainian batch, its Ukrainian one."""
+    try:
+        target = merge(english, overlay)
+    except ValueError as error:
+        return [(str(error), False)]
+    if ukrainian is not None:
+        try:
+            target = merge(ukrainian, overlay)
+        except ValueError as error:
+            return [(f"the Ukrainian batch: {error}", False)]
+    problems = _shape_problems(overlay, english, ukrainian)
+    if problems:
+        return [(problem, False) for problem in problems]
+    problems = _spell_problems(overlay)
+    problems += _schema_problems(overlay)
+    if not problems and _effect_values(overlay):
+        base = ukrainian if ukrainian is not None else english
+        problems += _build_problems(english["kind"], base["draft"], target["draft"])  # type: ignore[index]
+    texts = _texts(english["draft"])
+    problems += _number_problems(overlay, texts)
+    findings = [(problem, False) for problem in problems]
+    findings += [(warning, True) for warning in _coverage_warnings(overlay, texts)]
+    return findings
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m tools.effects.check", description=__doc__.split("\n\n")[0])
+    parser.add_argument("paths", nargs="+", help=f"effects overlays (*{OVERLAY_SUFFIX}) or directories of them")
+    args = parser.parse_args(argv)
+    failed = False
+    for path in overlays(args.paths):
+        for finding in check_file(path):
+            failed |= not finding.warning
+            sys.stdout.write(finding.line() + "\n")
+    return 1 if failed else 0
+
+
+def overlays(paths: Sequence[str]) -> Iterator[Path]:
+    for raw in paths:
+        path = Path(raw)
+        if path.is_dir():
+            yield from sorted(file for file in path.rglob(f"*{OVERLAY_SUFFIX}") if "_excluded" not in file.parts)
+        else:
+            yield path
+
+
+# --------------------------------------------------------------------------------------------------- the shape
+
+
+def _shape_problems(overlay: dict, english: dict, ukrainian: dict | None) -> list[str]:
+    """What `merge` does not hold the record to: the coverage and notes, the English feature names, the Ukrainian
+    batch's features being the English ones."""
+    problems = []
+    if overlay.get("coverage") not in _COVERAGE:
+        problems.append(f"coverage: one of {', '.join(_COVERAGE)}, not {overlay.get('coverage')!r}")
+    notes = overlay.get("notes", [])
+    if not isinstance(notes, list) or not all(isinstance(note, str) for note in notes):
+        problems.append("notes: a list of strings")
+    features = english["draft"].get("features") or []
+    for n, feature in enumerate(overlay.get("features", [])):
+        found = features[feature["index"]]
+        if found.get("name") != feature["name"]:
+            named = f"the English feature #{feature['index']} is {found.get('name')!r}"
+            problems.append(f"features.{n}: {named}, not {feature['name']!r}")
+    if ukrainian is not None:
+        levels = [feature.get("level") for feature in features]
+        theirs = [feature.get("level") for feature in ukrainian["draft"].get("features") or []]
+        if theirs != levels:
+            problems.append(f"the Ukrainian features (levels {theirs}) are not the English ones (levels {levels})")
+    return problems
+
+
+# --------------------------------------------------------------------------------------------------- spells
+
+
+def _spell_problems(overlay: dict) -> list[str]:
+    problems = []
+    for where, ref in _spell_refs(_effect_values(overlay)):
+        if is_open5e_ref(ref):
+            if ref["open5e"] not in wave1_spell_keys():
+                problems.append(f"{where}: {ref['open5e']} is no wave-1 spell (content/open5e/spell)")
+        elif "name_en" in ref:
+            if ref["name_en"] not in dnd_spell_names():
+                problems.append(f"{where}: {ref['name_en']!r} is no dnd spell (its English name, as dnd spells it)")
+        elif ref.get("homebrew") not in _wave1_ids():
+            problems.append(f'{where}: a homebrew spell is named by its Open5e key, {{"open5e": <source_key>}}')
+    return problems
+
+
+def _spell_refs(values: dict) -> Iterator[tuple[str, dict]]:
+    """Every spell an effect names, with its place: a `spell`, the items of a `choose.from`, of a `by_level` list."""
+    for where, value in _walk(values):
+        if isinstance(value, dict) and len(value) == 1 and set(value) & {"name_en", "open5e", "homebrew"}:
+            yield where, value
+
+
+@functools.cache
+def _wave1_ids() -> frozenset[str]:
+    return frozenset(source_entry_id(key) for key in wave1_spell_keys())
+
+
+# --------------------------------------------------------------------------------------------------- the gate
+
+
+def _effect_values(overlay: dict) -> dict:
+    """What the record merges, by the draft's path: `data.effects`, `data.item_base`, `data.magic_bonus`,
+    `features.<index>.effects`."""
+    values = {f"data.{name}": overlay[name] for name in DATA_FIELDS if name in overlay}
+    for feature in overlay.get("features", []):
+        values[f"features.{feature['index']}.effects"] = feature["effects"]
+    return values
+
+
+def _schema_problems(overlay: dict) -> list[str]:
+    """The pinned contract's word on each merged value, every wave-1 spell as the id its entry has."""
+    draft = {"data": {name: overlay[name] for name in DATA_FIELDS if name in overlay}, "features": []}
+    for feature in overlay.get("features", []):
+        draft["features"].append({"effects": feature["effects"]})
+    resolve_spells(draft, source_entry_id)
+    problems = []
+    values = {f"data.{name}": value for name, value in draft["data"].items()}
+    for feature, original in zip(draft["features"], overlay.get("features", []), strict=True):
+        values[f"features.{original['index']}.effects"] = feature["effects"]
+    for where, value in values.items():
+        definition = "effects" if where.endswith("effects") else where.removeprefix("data.")
+        for error in sorted(_validator(definition).iter_errors(value), key=lambda error: list(error.absolute_path)):
+            path = ".".join([where, *map(str, error.absolute_path)])
+            problems.append(f"{path}: {error.message} (contract/effects.schema.json)")
+    return problems
+
+
+@functools.cache
+def _validator(definition: str) -> Draft202012Validator:
+    return Draft202012Validator({"$defs": schema()["$defs"], "$ref": f"#/$defs/{definition}"})
+
+
+@functools.cache
+def _contract() -> JsonFormatContract:
+    return JsonFormatContract.load(repo_contract_dir())
+
+
+def _build_problems(kind: str, before: dict, after: dict) -> list[str]:
+    """The problems the merged draft has and the draft did not: the builder's (the contract and the rules) and,
+    since the builder stops at a subspecies without its parent, homebrew's `effects_problems` on their own."""
+    resolved = _with_spells(after)
+    try:
+        merged = Draft.from_json(resolved)
+    except ValueError as error:
+        return [f"the merged draft: {error}"]
+    found = _problems(kind, merged) - _problems(kind, Draft.from_json(_with_spells(before)))
+    return [f"{path}: {message}" for path, message in sorted(found)]
+
+
+def _with_spells(draft: dict) -> dict:
+    resolved = copy.deepcopy(draft)
+    resolve_spells(resolved, source_entry_id)
+    return resolved
+
+
+def _problems(kind: str, draft: Draft) -> set[tuple[str, str]]:
+    built = build_records(ENTRY_ID, kind, draft, _contract())
+    found = {(problem.path, problem.message_uk) for problem in built} if isinstance(built, list) else set()
+    data = draft.data if isinstance(draft.data, dict) else {}
+    return found | {(problem.path, problem.message_uk) for problem in effects_problems(kind, data, draft.features)}
+
+
+# --------------------------------------------------------------------------------------------------- numbers
+
+
+@dataclass(frozen=True)
+class Texts:
+    """The record's English text, as the numbers check reads it: its digits, its words for numbers, its text without
+    spaces (for dice), and its feature levels."""
+
+    digits: frozenset[int]
+    words: frozenset[int]
+    flat: str
+    levels: frozenset[int]
+
+    def has(self, number: int) -> bool:
+        return abs(number) in self.digits
+
+
+def _texts(draft: dict) -> Texts:
+    features = draft.get("features") or []
+    text = " ".join([draft.get("text_uk") or "", *(feature.get("text_uk") or "" for feature in features)])
+    words = {**NUMBER_WORDS, **MORE_WORDS}
+    words.pop("a"), words.pop("an")
+    return Texts(
+        digits=frozenset(int(digits) for digits in _DIGITS.findall(text)),
+        words=frozenset(words[word] for word in _WORD.findall(text.lower()) if word in words),
+        flat=re.sub(r"\s+", "", text).lower(),
+        levels=frozenset(feature["level"] for feature in features if isinstance(feature.get("level"), int)),
+    )
+
+
+def _number_problems(overlay: dict, texts: Texts) -> list[str]:
+    problems = []
+    for where, value in _walk(_effect_values(overlay)):
+        key = where.rsplit(".", 1)[-1]
+        for number in _stated(value, key):
+            if not _in_text(number, key, texts):
+                problems.append(f"{where}: {number} is not in the English text")
+    return problems
+
+
+def _stated(value: object, key: str) -> list[int | str]:
+    """The numbers a leaf of an effect states: an integer, dice (as written), every number in a text."""
+    if key in NOT_NUMBERS or isinstance(value, bool):
+        return []
+    if isinstance(value, int):
+        return [value]
+    if isinstance(value, str):
+        if dice(value) is not None:
+            return [value]
+        return [int(digits) for digits in _DIGITS.findall(value)]
+    return []
+
+
+def _in_text(number: int | str, key: str, texts: Texts) -> bool:
+    if isinstance(number, str):
+        return dice(number) == number and number.lower() in texts.flat
+    if key in COUNTS and number == 1:
+        return True
+    if key in LEVELS and number in texts.levels:
+        return True
+    return texts.has(number) or (key in COUNTS and number in texts.words)
+
+
+def _walk(value: object, where: str = "") -> Iterator[tuple[str, object]]:
+    """Every value under `value` with its path (a `by_level` key is a number too: its level)."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            path = f"{where}.{key}" if where else str(key)
+            if where.endswith("by_level"):
+                yield f"{path}.level", int(key) if str(key).isdecimal() else key
+            yield path, item
+            yield from _walk(item, path)
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            path = f"{where}.{index}"
+            yield path, item
+            yield from _walk(item, path)
+
+
+# --------------------------------------------------------------------------------------------------- coverage
+
+
+def _coverage_warnings(overlay: dict, texts: Texts) -> list[str]:
+    """A record marked `full` whose English text has numbers no effect states (but a feature's level)."""
+    if overlay.get("coverage") != "full":
+        return []
+    stated: set[int] = set()
+    for where, value in _walk(_effect_values(overlay)):
+        for number in _stated(value, where.rsplit(".", 1)[-1]):
+            stated |= {abs(number)} if isinstance(number, int) else set(map(int, _DIGITS.findall(number)))
+    left = sorted(texts.digits - stated - texts.levels)
+    if not left:
+        return []
+    return [f"coverage is full, but no effect states {', '.join(map(str, left))} of the English text"]
+
+
+# --------------------------------------------------------------------------------------------------- files
+
+
+def _sibling(overlay: Path, suffix: str) -> Path:
+    if not overlay.name.endswith(OVERLAY_SUFFIX):
+        raise ValueError(f"{overlay}: not an effects overlay (*{OVERLAY_SUFFIX})")
+    return overlay.with_name(overlay.name[: -len(OVERLAY_SUFFIX)] + suffix)
+
+
+def _by_key(batch: object) -> dict[str, dict]:
+    records = batch.get("records", []) if isinstance(batch, dict) else []
+    return {record["source_key"]: record for record in records if isinstance(record, dict) and "source_key" in record}
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

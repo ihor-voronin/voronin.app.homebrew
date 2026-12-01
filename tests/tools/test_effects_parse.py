@@ -1,7 +1,6 @@
 """`tools.effects.parse`: proposals of what an Open5e record grants, read from its English text. The fixtures in
 `fixtures/effects/` are real records of the committed batches, recorded as they are."""
 
-import copy
 import json
 import re
 from pathlib import Path
@@ -11,6 +10,7 @@ import pytest
 from homebrew.authoring.domain.build import build_records
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
+from homebrew.imports.effects import merge, resolve_spells
 from tools.effects.common import KINDS, dice, overlay_path, spell_index
 from tools.effects.parse import OPEN5E_SPELLS_NOTE, item_base, main, parse_batch, parse_file, parse_record
 from tools.open5e.common import OUT_DIR, read_json
@@ -434,6 +434,7 @@ def test_subclass_features(parsed):
         {
             "name": "Dragon Tongue",
             "level": 1,
+            "index": 0,
             "effects": {
                 "format": 1,
                 "grants": [
@@ -618,25 +619,11 @@ def test_an_overlay_path_needs_an_english_batch():
 
 
 def merged(record: dict, overlay: dict) -> dict:
-    """The batch record's draft with the overlay merged as the import merges it, a wave-1 spell resolved."""
-    draft = copy.deepcopy(record["draft"])
-    for key in ("item_base", "magic_bonus", "effects"):
-        if key in overlay:
-            draft["data"][key] = resolve(overlay[key])
-    for feature in overlay.get("features", []):
-        [target] = [
-            each for each in draft["features"] if (each["name"], each["level"]) == (feature["name"], feature["level"])
-        ]
-        target["effects"] = resolve(feature["effects"])
+    """The batch record's draft with the overlay merged as the import merges it (`homebrew.imports.effects`), a
+    wave-1 spell resolved."""
+    draft = merge(record, overlay)["draft"]
+    resolve_spells(draft, lambda key: RESOLVED_SPELL["homebrew"])
     return draft
-
-
-def resolve(value):
-    if isinstance(value, dict):
-        return RESOLVED_SPELL if set(value) == {"open5e"} else {key: resolve(item) for key, item in value.items()}
-    if isinstance(value, list):
-        return [resolve(item) for item in value]
-    return value
 
 
 def problems(kind: str, draft: dict, contract) -> set[tuple[str, str]]:
@@ -671,6 +658,7 @@ def test_the_build_gate_refuses_a_broken_proposal(contract):
     the contract's bounds."""
     [record] = [record for record in fixture("item")["records"] if record["source_key"] == "vom_ebon-shards"]
     overlay = parse_record(record)
+    overlay.pop("_open5e")
     overlay["effects"]["active"] = "equipped"
     overlay["effects"]["grants"][0]["cost"]["charges"] = 50
     overlay["effects"]["grants"][1]["dc"] = 99
@@ -696,7 +684,7 @@ def numbers(value, key: str = "") -> list:
     """The numbers an overlay record states: values, ranges, caps, costs, DCs, levels, charges, dice. Not the
     format, the uses of a once-a-day spell (the text says «once» or «can't … again») and the count of a choice."""
     if isinstance(value, dict):
-        skip = {"format", "uses", "count", "level", "id"}
+        skip = {"format", "uses", "count", "level", "id", "index"}
         return [
             number for item_key, item in value.items() if item_key not in skip for number in numbers(item, item_key)
         ]

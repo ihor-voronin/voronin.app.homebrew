@@ -156,3 +156,16 @@ def spell_index(spell_dir: Path = SPELL_DIR) -> SpellIndex:
         for record in read_json(path)["records"]:
             open5e.setdefault(normalise_name(record["draft"]["name_en"]), record["source_key"])
     return SpellIndex(dnd, open5e)
+
+
+@functools.cache
+def wave1_spell_keys(spell_dir: Path = SPELL_DIR) -> frozenset[str]:
+    """The source keys of the wave-1 homebrew spells (`content/open5e/spell`): what `{"open5e": key}` may name."""
+    paths = sorted(spell_dir.glob(f"*{EN_SUFFIX}"))
+    return frozenset(record["source_key"] for path in paths for record in read_json(path)["records"])
+
+
+@functools.cache
+def dnd_spell_names() -> frozenset[str]:
+    """dnd's spells by their English name, as dnd spells it: what `{"name_en": …}` may name."""
+    return frozenset(name_en for _, name_en in dnd_spells())

@@ -5,13 +5,16 @@
 writes `content/open5e/item/vom-001.effects.json` next to each batch (a directory: every `*.en.json` in it):
 
     {"notes": [...]?, "records": [{"source_key", "item_base"?, "magic_bonus"?, "effects"?,
-                                   "features"?: [{"name", "level", "effects"}], "coverage", "notes": [...]}]}
+                                   "features"?: [{"name", "level", "index", "effects"}], "coverage", "notes": [...]}]}
 
 Only records where a rule matched are there; `notes` are what the parser saw but could not express (for the agents
 that complete the overlay). The parser is conservative: a number only goes into an effect when an unconditional
 sentence says it; a conditional one («against undead», «while raging», «for 1 hour», an option to choose) is a note,
 never a numeric effect. Every number in an effect is in the record's English text. Grant ids are `<type>-<n>`,
 numbered per record in text order (the record's text, then its features'), so the same text gives the same file.
+A feature is named by its English name, its level and its `index`, its position in the record's `features` (the
+same in the Ukrainian batch): the import matches it by `index` and level, since the Ukrainian name differs
+(`homebrew.imports.effects`), and `tools.effects.check` matches all three against the English batch.
 
 The effects texts the sheet shows (`note`, `action`, `feature`, `on_empty`) are Ukrainian, so the parser writes none
 of them: those are the agents' (`translation/BRIEF-effects.md`). A wave-1 homebrew spell is named
@@ -1363,7 +1366,7 @@ def _featured(record: dict, draft: dict, spells: SpellIndex) -> dict | None:
     notes: list[str] = []
     full = True
     open5e = False
-    for feature in draft.get("features") or []:
+    for index, feature in enumerate(draft.get("features") or []):
         level = feature.get("level")
         text = Text(feature.get("text_uk") or "", "feature", spells, level=level)
         found = parse_text(text)
@@ -1374,7 +1377,7 @@ def _featured(record: dict, draft: dict, spells: SpellIndex) -> dict | None:
         open5e |= found.open5e_spells
         if grants:
             block = _block([ids(grant) for grant in grants], "full" if feature_full else "partial")
-            features.append({"name": feature["name"], "level": level, "effects": block})
+            features.append({"name": feature["name"], "level": level, "index": index, "effects": block})
     if not features and not notes:
         return None
     result: dict = {"source_key": record["source_key"]}
