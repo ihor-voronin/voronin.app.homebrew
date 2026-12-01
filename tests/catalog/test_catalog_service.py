@@ -281,7 +281,7 @@ def test_reconcile_counts_every_row_and_fills_the_missing_descriptions(world: Wo
     assert world.service.reconcile() == 2
 
     assert counts(world) == {"hb-aaaaaaaaaa": 0, "hb-bbbbbbbbbb": 1}
-    assert world.store.without_text() == set()
+    assert world.store.unread() == set()
     found = world.service.search(CatalogQuery(q="отрути", in_text=True), signed_in=False).items
     assert [e.entry_id for e in found] == ["hb-aaaaaaaaaa"]
 
@@ -291,10 +291,10 @@ def test_the_bulk_list_keeps_a_description_of_the_same_version_only(world: World
     world.service.refresh("hb-aaaaaaaaaa")
 
     world.store.upsert(replace(row("hb-aaaaaaaaaa"), text_uk=None))  # the same version without the text
-    assert world.store.without_text() == set()
+    assert world.store.unread() == set()
 
     world.store.upsert(replace(row("hb-aaaaaaaaaa"), latest_version=2, text_uk=None))  # a newer one
-    assert world.store.without_text() == {"hb-aaaaaaaaaa"}
+    assert world.store.unread() == {"hb-aaaaaaaaaa"}
 
 
 def test_popular_orders_fewer_than_five_players_as_none(world: World) -> None:
@@ -339,6 +339,60 @@ def test_one_failing_description_does_not_stop_the_others(world: World) -> None:
 
     assert service.reconcile() == 3
 
-    assert world.store.without_text() == {"hb-bbbbbbbbbb"}  # the others were read; it waits for the next start
+    assert world.store.unread() == {"hb-bbbbbbbbbb"}  # the others were read; it waits for the next start
     assert [str(error) for error in world.reported] == ["one bad record"]
     assert sorted(world.ids()) == ["hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-cccccccccc"]
+
+
+EFFECTS = {"coverage": "full", "effects": ["sense"], "tags": ["senses"], "spells": []}
+
+
+def test_the_bulk_list_keeps_the_effect_facets_of_the_same_version_only(world: World) -> None:
+    """A batch has only the category's own facets (no body): the row keeps the effect facets its version was read
+    with, and a newer version has none until it is read whole."""
+    item = replace(row("hb-aaaaaaaaaa", rarity="rare"), category="item")
+    world.source.public[item.entry_id] = replace(item, facets=item.facets | EFFECTS, text_uk="Окуляри.")
+    world.service.refresh(item.entry_id)
+
+    world.store.upsert(replace(item, facets={"rarity": "uncommon"}))  # the same version, from a batch
+    [kept] = world.service.search(CatalogQuery(kind="item", effect="sense"), signed_in=False).items
+    assert kept.facets == {"rarity": "uncommon"} | EFFECTS  # the batch's own keys win
+
+    world.store.upsert(replace(item, latest_version=2))  # a newer version, from a batch
+    assert world.service.search(CatalogQuery(effect="sense"), signed_in=False).items == []
+    assert world.store.unread() == {item.entry_id}
+
+    world.source.public[item.entry_id] = replace(world.source.public[item.entry_id], latest_version=2)
+    world.service.reconcile()
+    assert [e.entry_id for e in world.service.search(CatalogQuery(effect="sense"), signed_in=False).items] == [
+        item.entry_id
+    ]
+
+
+def test_a_newer_read_revision_reads_every_row_again(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    world.source.public["hb-aaaaaaaaaa"] = replace(row("hb-aaaaaaaaaa"), text_uk="Опис.")
+    world.service.reconcile()
+    assert world.store.unread() == set()
+
+    monkeypatch.setattr("homebrew.catalog.infrastructure.memory.READ_REVISION", 99)
+
+    assert world.store.unread() == {"hb-aaaaaaaaaa"}
+    world.service.reconcile()
+    assert world.store.unread() == set()
+
+
+def test_effect_filters_search_the_facets(world: World) -> None:
+    world.source.public["hb-aaaaaaaaaa"] = replace(row("hb-aaaaaaaaaa"), category="feat", facets=dict(EFFECTS))
+    world.source.public["hb-bbbbbbbbbb"] = replace(
+        row("hb-bbbbbbbbbb"), category="item", facets={"coverage": "none", "effects": [], "charges": False}
+    )
+    world.service.reconcile()
+
+    def found(**query: object) -> list[str]:
+        return [e.entry_id for e in world.service.search(CatalogQuery(**query), signed_in=False).items]
+
+    assert found(effect="sense") == ["hb-aaaaaaaaaa"]
+    assert found(tag="senses", coverage="full") == ["hb-aaaaaaaaaa"]
+    assert found(coverage="none") == ["hb-bbbbbbbbbb"]
+    assert found(kind="item", charges=False) == ["hb-bbbbbbbbbb"]
+    assert found(kind="item", charges=True) == []

@@ -8,19 +8,25 @@ import {
   catalogQuery,
   type CatalogParams,
   type CatalogSort,
+  EFFECT_FILTERS,
   SIGN_IN_REQUIRED,
   SORTS,
   searchCatalog,
 } from "../../api/catalog";
-import { ApiError } from "../../api/client";
+import { ApiError, getReferenceSpells } from "../../api/client";
 import { loginUrl } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
 import { Button, EmptyState, Field, Notice, Row, Rows, Spinner, Switch, Tag } from "../../brand";
 import { useMe } from "../../session";
+import type { PreviewLabels } from "../effects/effectsPreview";
+import { isObject } from "../effects/model";
+import { useReferenceKeys } from "../effects/useReferenceKeys";
 import { isCategory, KINDS } from "../kinds";
 import { systemMarker } from "../systems";
 import "./catalog.css";
+import { activeFilters, EffectFilters, filterValue } from "./EffectFilters";
 import { KindIcon } from "./KindIcon";
+import { CoverageBadge, RowDetail } from "./RowGives";
 
 const DEBOUNCE_MS = 300;
 const MAX_Q = 100;
@@ -64,11 +70,13 @@ function rowText(item: CatalogItem): string {
 }
 
 /**
- * What the address says, made safe: an unknown kind, a level outside a spell search, a stray rarity or an unknown sort
- * is dropped.
+ * What the address says, made safe: an unknown kind, a level outside a spell search, a stray rarity, an unknown sort
+ * or an effect filter the kind does not take (or with a value the server does not know) is dropped.
  */
 export function paramsOf(search: URLSearchParams): CatalogParams {
   const kind = search.get("kind");
+  const category = isCategory(kind) ? kind : null;
+  const filters = Object.fromEntries(EFFECT_FILTERS.map((name) => [name, filterValue(name, search.get(name), category)]));
   const level = Number(search.get("level"));
   const rarity = search.get("rarity");
   const page = Number(search.get("page"));
@@ -81,7 +89,38 @@ export function paramsOf(search: URLSearchParams): CatalogParams {
     page: Number.isInteger(page) && page >= 1 && page <= 1000 ? page : 1,
     in_text: search.get("in_text") === "1",
     sort: isSort(sort) ? sort : "new",
+    ...(filters as Partial<CatalogParams>),
   };
+}
+
+/** The chips' words: dnd's labels and the book spells' Ukrainian names, asked for only when a result needs them. */
+function useChipLabels(items: CatalogItem[] | undefined): PreviewLabels {
+  const gives = (items ?? []).map((item) => item.gives).filter((found) => found != null);
+  const { keys } = useReferenceKeys(gives.length > 0);
+  const named = gives.some((found) => found.grants.some((grant) => isObject(grant.spell) && typeof grant.spell.name_en === "string"));
+  const book = useQuery({ queryKey: ["reference-spells"], queryFn: getReferenceSpells, staleTime: Infinity, retry: 1, enabled: named });
+  return {
+    keys,
+    spellName: (ref) => {
+      if (isObject(ref) && typeof ref.name_en === "string") {
+        const name = ref.name_en;
+        return book.data?.find((spell) => spell.name_en === name)?.name_uk || name;
+      }
+      return "закляття"; // a homebrew spell: its name is on its own card
+    },
+  };
+}
+
+/** The row's end: the badge of what the sheet applies, and an open material's system other than 5e 2014. */
+function rowEnd(item: CatalogItem) {
+  const system = systemMarker(item.game_system);
+  if (!item.gives && !system) return undefined;
+  return (
+    <span className="app-row-tags">
+      {item.gives ? <CoverageBadge gives={item.gives} /> : null}
+      {system ? <Tag tone="warn">{system}</Tag> : null}
+    </span>
+  );
 }
 
 function Pager({ page, pages, go }: { page: number; pages: number; go: (page: number) => void }) {
@@ -100,7 +139,8 @@ function Pager({ page, pages, go }: { page: number; pages: number; go: (page: nu
   );
 }
 
-/** «Каталог»: the public entries, searchable by text, kind, spell level and item rarity. The address holds the state. */
+/** «Каталог»: the public entries, searchable by text, kind, spell level, item rarity and what they give on the sheet.
+ * The address holds the state. */
 export function CatalogPage() {
   useTitle("Каталог");
   const [search, setSearch] = useSearchParams();
@@ -152,6 +192,7 @@ export function CatalogPage() {
     placeholderData: keepPreviousData,
     retry: false,
   });
+  const labels = useChipLabels(result.data?.items);
   const here = `/catalog${catalogQuery(params)}`;
   const guest = !me.isPending && !me.data;
 
@@ -187,7 +228,7 @@ export function CatalogPage() {
   } else if (!result.data) {
     body = <Spinner label="Завантажуємо каталог" />;
   } else if (result.data.items.length === 0) {
-    const filtered = Boolean(params.q || params.kind);
+    const filtered = Boolean(params.q || params.kind || activeFilters(params) > 0);
     body = filtered ? (
       <EmptyState title="Нічого не знайдено" text="Спробуйте інші слова або зніміть фільтри." />
     ) : (
@@ -211,9 +252,9 @@ export function CatalogPage() {
               key={item.id}
               title={item.name_uk}
               text={rowText(item)}
-              detail={item.name_en ?? undefined}
+              detail={item.name_en || item.gives ? <RowDetail nameEn={item.name_en} gives={item.gives} labels={labels} /> : undefined}
               href={`/e/${encodeURIComponent(item.id)}`}
-              end={systemMarker(item.game_system) ? <Tag tone="warn">{systemMarker(item.game_system)}</Tag> : undefined}
+              end={rowEnd(item)}
             />
           ))}
         </Rows>
@@ -311,6 +352,7 @@ export function CatalogPage() {
           onChange={(event: { target: { value: string } }) => update({ rarity: event.target.value || null })}
         />
       ) : null}
+      <EffectFilters key={params.kind ?? "all"} params={params} update={update} />
       <div aria-live="polite">{body}</div>
     </main>
   );

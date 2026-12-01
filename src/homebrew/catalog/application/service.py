@@ -90,8 +90,9 @@ class CatalogService:
         """Makes the store equal to the source, lean on memory (the app has 160 MB): upserts every public entry a
         batch of `RECONCILE_BATCH` at a time (nothing but the ids kept between batches; the lock taken per batch,
         so events go on meanwhile), deletes rows the source no longer has and counts every row's players again;
-        then refreshes, one entry at a time, the rows whose description is not searchable yet (the batches carry no
-        descriptions: the rows from before migration 0007, a version a batch moved). A refresh that fails is logged
+        then refreshes, one entry at a time, the rows not read whole (`unread`; the batches carry no descriptions or
+        effect facets: the rows from before migrations 0007 and 0008, a version a batch moved, a row an older
+        `READ_REVISION` wrote). A refresh that fails is logged
         and reported, and the others go on. Returns the number of public entries. Run at startup, so any stale row
         is repaired on the next deploy. (The Postgres store's writes check the entries table themselves, so a
         batch read before an event cannot undo it.)"""
@@ -105,12 +106,12 @@ class CatalogService:
             for entry_id in self._store.ids() - keep:
                 self._store.delete(entry_id)
             self._store.recount_all()
-            missing = self._store.without_text()
+            missing = self._store.unread()
         for entry_id in sorted(missing):
             try:
                 self.refresh(entry_id)
             except Exception as error:
-                logger.exception("catalog row of %s: its description was not read", entry_id)
+                logger.exception("catalog row of %s was not read whole", entry_id)
                 self._report(error)
         return len(keep)
 

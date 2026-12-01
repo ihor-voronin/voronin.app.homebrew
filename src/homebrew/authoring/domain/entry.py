@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
+from typing import Any
 
 from homebrew.authoring.domain.build import ENTRY_ID
 from homebrew.authoring.domain.draft import Draft
@@ -118,7 +119,8 @@ class EntrySummary:
 class PublicEntry:
     """A public, published, not archived entry as the catalog shows it: names and facets of the latest version,
     picked out of its jsonb in SQL (never a whole body). `facets` has only the keys the category has: spell
-    `level` and `school`, item `rarity` and `type`."""
+    `level` and `school`, item `rarity` and `type`. One entry (`public_entry`) also carries its description and the
+    slice of its record the catalog's effect facets are made of."""
 
     id: str
     author_sub: str
@@ -128,12 +130,16 @@ class PublicEntry:
     published_at: datetime
     name_uk: str
     name_en: str | None
-    facets: dict[str, str | int]
+    facets: dict[str, Any]
     #: Open5e's game system of an open material (`5e-2014`, `a5e`, `5e-2024`...); `None` for a user's entry.
     game_system: str | None = None
     #: The latest version's description (`text_uk`): read for one entry (`public_entry`, the catalog searches it),
     #: `None` in the list of all of them (`public_entries` loads no bodies).
     text_uk: str | None = None
+    #: The latest version's record cut down to what the catalog's effect facets read (`effects.effects_slice`):
+    #: `{"data": {effects, item_base, magic_bonus, attunement, homebrew: {features: [{effects}]}}}`, each key only when
+    #: the record has it. Read for one entry like `text_uk`; `None` in the lists.
+    effects_record: dict[str, Any] | None = None
 
 
 #: The licenses an open material may be under (the card names it; `/licenses` has the texts).

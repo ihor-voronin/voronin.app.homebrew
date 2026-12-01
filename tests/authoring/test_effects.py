@@ -18,6 +18,7 @@ from homebrew.authoring.domain.effects import (
     EFFECT_INVALID,
     GRANT_KEYS,
     effects_problems,
+    effects_slice,
     homebrew_spell_refs,
     parse_effects,
     record_effects,
@@ -595,3 +596,19 @@ def test_record_effects_copies():
     found[0]["grant"]["id"] = "changed"
 
     assert compendium["data"]["effects"]["grants"][0]["id"] == "lightning-bolt"
+
+
+def test_effects_slice_gives_the_same_grants_without_the_texts():
+    for record in library():
+        compendium = record["compendium"]
+
+        sliced = effects_slice(compendium)
+
+        assert [(item["grant"], item["block"]) for item in record_effects(sliced)] == [
+            (item["grant"], item["block"]) for item in record_effects(compendium)
+        ]
+        assert "text_uk" not in json.dumps(sliced)
+        features = sliced["data"].get("homebrew", {}).get("features", [])
+        assert all(set(feature) == {"effects"} for feature in features)  # no feature name or text
+    assert effects_slice({"data": {"item_type": "wand", "attunement": None}}) == {"data": {}}
+    assert effects_slice({}) == {"data": {}}

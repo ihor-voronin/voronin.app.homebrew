@@ -142,7 +142,8 @@ def test_public_entries(store: PostgresEntryStore) -> None:
     assert e.facets == {"level": 2, "school": "evocation"}
     assert (f.name_uk, f.name_en) == ("Назва", "Name")
     assert (g.name_en, g.facets) == (None, {"rarity": "rare", "type": "wondrous item"})
-    assert store.public_entry(ids["e"]) == e
+    one = store.public_entry(ids["e"])  # one entry: its description and effects' slice too
+    assert one == replace(e, text_uk="", effects_record={"data": {}})
     for hidden in "abcd":
         assert store.public_entry(ids[hidden]) is None
 

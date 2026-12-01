@@ -136,10 +136,11 @@ def test_public_entries_only_public_published_unarchived() -> None:
     assert (found.category, found.latest_version, found.show_author) == ("spell", 1, True)
     assert (found.name_uk, found.name_en) == (SPELL["name_uk"], SPELL["name_en"])
     assert found.facets == {"level": 2, "school": "evocation"}
-    assert found.text_uk is None  # the list loads no bodies
+    assert (found.text_uk, found.effects_record) == (None, None)  # the list loads no bodies
     one = service.public_entry(wanted)
-    assert one == replace(found, text_uk=one.text_uk)
+    assert one == replace(found, text_uk=one.text_uk, effects_record=one.effects_record)
     assert one.text_uk  # one entry: its description too (the catalog searches it)
+    assert one.effects_record == {"data": {}}  # and what its effect facets read (a spell: nothing)
     assert service.public_entry("hb-aaaaaaaaaa") is None
     assert service.public_entry("not-an-id") is None
 

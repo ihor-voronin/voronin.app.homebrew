@@ -306,3 +306,76 @@ export function effectsPreview(effects: Effects | null, source: string, labels: 
   }
   return rows;
 }
+
+/** At most `limit` names, «…» for the rest. */
+function some(names: string[], limit = 2): string {
+  return names.length > limit ? `${names.slice(0, limit).join(", ")}…` : names.join(", ");
+}
+
+/**
+ * One grant as a short chip of a catalog result: «КЗ +1», «Темний зір 60 фт», «Опір: вогонь», «Вогняна куля». The
+ * catalog sends a grant cut down to these keys (no texts, at most three keys of a list, `choose` as its count only).
+ */
+export function chipText(grant: Grant, labels: PreviewLabels = {}): string {
+  const words = new Words(labels);
+  const value = int(grant.value);
+  switch (grant.type) {
+    case "ability": {
+      const subject = grant.choose !== undefined ? "Характеристика" : words.ability(grant.ability);
+      if (grant.mode === "set") return `${subject} ${value ?? "?"}`;
+      if (grant.mode === "max") return `${subject}: максимум ${value ?? "?"}`;
+      return `${subject} ${value !== null ? signed(value) : "?"}`;
+    }
+    case "armor_class": {
+      if (grant.mode !== "base") return `КЗ ${value !== null ? signed(value) : "?"}`;
+      const add = listOf(grant.add).map((key) => ` + ${words.ability(key)}`).join("");
+      return `КЗ ${value ?? "?"}${add}`;
+    }
+    case "speed": {
+      const movement = capital(words.of("movements", grant.movement));
+      if (grant.mode === "equal_walk") return `${movement} = ходьба`;
+      return `${movement} ${grant.mode === "set" ? (value ?? "?") : value !== null ? signed(value) : "?"} фт`;
+    }
+    case "sense": {
+      const range = int(grant.range);
+      return `${capital(words.of("senses", grant.sense))} ${grant.mode === "bonus" ? "+" : ""}${range ?? "?"} фт`;
+    }
+    case "proficiency": {
+      const category = typeof grant.category === "string" ? grant.category : "";
+      const degree = grant.degree === "expertise" ? "Компетентність" : "Володіння";
+      const list = PROFICIENCY_LIST[category];
+      const keys = listOf(grant.keys).map((key) => (list ? words.of(list, key) : key));
+      const what = grant.choose !== undefined || keys.length === 0 ? (PROFICIENCY_CATEGORY[category] ?? category) : some(keys);
+      return `${degree}: ${what}`;
+    }
+    case "defense": {
+      const mode = DEFENSE[typeof grant.mode === "string" ? grant.mode : ""] ?? "Захист";
+      const damage = listOf(grant.damage).map((key) => words.of("damage_types", key));
+      const conditions = listOf(grant.conditions).map((key) => words.of("conditions", key));
+      const what = some([...damage, ...conditions]);
+      return what ? `${mode}: ${what}` : mode;
+    }
+    case "bonus":
+      return `${words.of("bonus_targets", grant.target)} ${scalingText(grant.value)}`;
+    case "advantage":
+      return `${grant.disadvantage === true ? "Завада" : "Перевага"}: ${words.of("advantage_targets", grant.on)}`;
+    case "spell":
+      return grant.choose !== undefined ? "Закляття на вибір" : capital(words.spell(grant.spell));
+    case "spell_list":
+      return "Список заклять";
+    case "action":
+    case "feature":
+      return str(grant.name) ?? (grant.type === "action" ? "Дія" : "Уміння");
+    default:
+      return String(grant.type);
+  }
+}
+
+/** «7 зарядів · світанок» (витратні: «3 заряди · витратні»). */
+export function chargesChip(max: unknown, on: unknown): string | null {
+  const n = int(max);
+  if (n === null) return null;
+  if (on === "never") return `${chargesWord(n)} · витратні`;
+  const when = typeof on === "string" ? PER_SHORT[on] : undefined;
+  return when ? `${chargesWord(n)} · ${when}` : chargesWord(n);
+}

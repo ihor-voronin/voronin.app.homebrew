@@ -11,6 +11,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.effects import SLICE_KEYS
 from homebrew.authoring.domain.entry import (
     DraftHash,
     EntrySource,
@@ -52,8 +53,16 @@ PUBLIC = (
     "LEFT JOIN entry_sources s ON s.entry_id = e.id "
     "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
 )
-#: `PUBLIC` and the latest version's description last: one entry only (`public_entry`), never the whole list.
-PUBLIC_WITH_TEXT = PUBLIC.replace(" FROM entries e ", ", v.compendium->>'text_uk' FROM entries e ", 1)
+#: What the catalog's effect facets read of a record (`effects.effects_slice`, built here in SQL): the `data` keys
+#: `SLICE_KEYS` (JSON null when missing) and every feature's block (`features`), never the features' texts.
+EFFECTS_SLICE = (
+    "jsonb_build_object("
+    + ", ".join(f"'{key}', v.compendium->'data'->'{key}'" for key in SLICE_KEYS)
+    + ", 'features', jsonb_path_query_array(v.compendium, '$.data.homebrew.features[*].effects ? (@ != null)'))"
+)
+#: `PUBLIC`, then the latest version's description and its effects' slice: one entry only (`public_entry`), never the
+#: whole list.
+PUBLIC_ONE = PUBLIC.replace(" FROM entries e ", f", v.compendium->>'text_uk', {EFFECTS_SLICE} FROM entries e ", 1)
 #: The names of the latest version of the public, published, live entries of one category (`public_names`).
 PUBLIC_NAMES = (
     "SELECT e.id, v.compendium->>'name_uk', v.compendium->>'name_en' "
@@ -201,8 +210,10 @@ class PostgresEntryStore:
 
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         with self._connection() as conn:
-            row = conn.execute(PUBLIC_WITH_TEXT + "AND e.id = %s", (str(entry_id),)).fetchone()
-        return replace(_public(row[:-1]), text_uk=row[-1] or "") if row else None
+            row = conn.execute(PUBLIC_ONE + "AND e.id = %s", (str(entry_id),)).fetchone()
+        if row is None:
+            return None
+        return replace(_public(row[:-2]), text_uk=row[-2] or "", effects_record=_effects_record(row[-1]))
 
     def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
         with self._connection() as conn:
@@ -400,6 +411,15 @@ def _public(row: tuple) -> PublicEntry:
     return PublicEntry(
         id_, author_sub, category, show_author, latest, published, name_uk, name_en, facets, game_system
     )
+
+
+def _effects_record(found: dict) -> dict:
+    """`EFFECTS_SLICE`'s object as `effects_slice` gives it: the keys that are there, the features' blocks under
+    `homebrew.features`."""
+    data = {key: found[key] for key in SLICE_KEYS if found.get(key) is not None}
+    if found.get("features"):
+        data["homebrew"] = {"features": [{"effects": block} for block in found["features"]]}
+    return {"data": data}
 
 
 def _entry(row: tuple) -> HomebrewEntry:

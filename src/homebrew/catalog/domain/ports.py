@@ -13,9 +13,11 @@ class CatalogStore(Protocol):
         The Postgres store is guarded by the entries table: it writes only while the entry is public, published at
         this very version and not archived (else it drops the row), so a stale upsert never lists a non-public entry
         nor rolls a row back to an older version.
-        The description is searched as `entry.text_uk` says; without one (`None`) the row keeps the one it has for
-        this same version, and for another version has none until `without_text` hands it to a refresh. The row's
-        `library_count` is counted from the library, never taken from `entry`."""
+        An entry read whole (`text_uk` not `None`) writes its description and `facets` as they are, and the row is
+        read at `READ_REVISION`. Without (`None`, a reconcile batch) the row keeps, for this same version, the
+        description, the read revision and the facets it has beyond the entry's (the effect facets); for another
+        version it has none of them until `unread` hands it to a refresh. The row's `library_count` is counted from
+        the library, never taken from `entry`."""
         ...
 
     def recount(self, entry_id: str) -> None:
@@ -27,8 +29,9 @@ class CatalogStore(Protocol):
         """`recount` of every row (the reconcile, an account merge)."""
         ...
 
-    def without_text(self) -> set[str]:
-        """The ids of the rows whose description is not searchable yet (see `upsert`)."""
+    def unread(self) -> set[str]:
+        """The ids of the rows not read whole at `READ_REVISION`: no searchable description or effect facets yet, or
+        made by an older revision (see `upsert`)."""
         ...
 
     def delete(self, entry_id: str) -> None:
@@ -53,7 +56,8 @@ class CatalogStore(Protocol):
         (Postgres: word-form hits, then word similarity); `name` is the Ukrainian alphabet, then `entry_id`;
         `popular` is `library_count` DESC with every number below `ADDED_SHOWN_FROM` as 0, then as `new` without
         relevance. With `in_text` and `q` a description match counts too, every name match before it whatever the
-        sort (`in_text` without `q` changes nothing). `kind`, `level`, `rarity` match exactly. `total`
+        sort (`in_text` without `q` changes nothing). `kind` matches exactly, and `query.facets()` must be contained
+        in the row's `facets` (a list facet holds the value; a row not read whole yet has no effect facets). `total`
         counts every match (a store may stop counting at `MAX_PAGE` pages: Postgres does), `pages` = max(1,
         ceil(total / page_size)); a page past the last has empty `items` and the real `total`. `page` is already
         validated (1..MAX_PAGE) by the service."""

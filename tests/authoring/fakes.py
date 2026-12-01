@@ -9,6 +9,7 @@ from dataclasses import replace
 from datetime import UTC, datetime
 
 from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.effects import effects_slice
 from homebrew.authoring.domain.entry import (
     DraftHash,
     EntrySource,
@@ -222,7 +223,8 @@ class InMemoryEntryStore:
         found = next((p for p in self.public_entries() if p.id == entry_id), None)
         if found is None:
             return None
-        return replace(found, text_uk=self.version(entry_id, found.latest_version).compendium.get("text_uk") or "")
+        compendium = self.version(entry_id, found.latest_version).compendium
+        return replace(found, text_uk=compendium.get("text_uk") or "", effects_record=effects_slice(compendium))
 
     def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
         return sorted((p.id, p.name_uk, p.name_en) for p in self.public_entries() if p.category == category)

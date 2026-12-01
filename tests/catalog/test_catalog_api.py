@@ -73,10 +73,22 @@ def test_anonymous_first_page_has_items_total_and_pages() -> None:
     body = response.json()
     assert (body["page"], body["pages"], body["total"], len(body["items"])) == (1, 2, PAGE_SIZE + 1, PAGE_SIZE)
     first = body["items"][0]
-    assert set(first) == {"id", "kind", "name_uk", "name_en", "line", "author", "version", "game_system", "added"}
+    assert set(first) == {
+        "id",
+        "kind",
+        "name_uk",
+        "name_en",
+        "line",
+        "author",
+        "version",
+        "game_system",
+        "added",
+        "gives",
+    }
     assert (first["kind"], first["version"], first["author"]) == ("spell", 2, "Аліса")
     assert first["game_system"] is None  # a user's entry has no system marker
     assert first["added"] is None  # nobody holds it
+    assert first["gives"] is None  # a spell grants nothing
 
 
 def test_an_open_material_result_names_its_game_system() -> None:
@@ -472,3 +484,121 @@ def test_the_api_sorts_are_the_domains() -> None:
 def test_the_popular_index_is_on_the_very_expression_the_query_orders_by() -> None:
     migration = (migrations_directory() / "0007_catalog_search_popular.sql").read_text(encoding="utf-8")
     assert f"{POPULAR} DESC, published_at DESC, entry_id DESC" in migration
+
+
+# --- effect facets (spec 2026-12-02-granted-effects §5.1, §5.3) ------------------------------------------------------
+
+WAND = {
+    "rarity": "rare",
+    "type": "wand",
+    "coverage": "full",
+    "effects": ["action", "spell"],
+    "tags": ["charges", "spells"],
+    "spells": ["fireball"],
+    "attunement": True,
+    "charges": True,
+    "base": "other",
+    "gives": {
+        "grants": [{"type": "spell", "spell": {"name_en": "Fireball"}}, {"type": "action", "name": "Іскра"}],
+        "more": 1,
+        "charges": {"max": 7, "on": "dawn"},
+    },
+}
+PLATE = {
+    "rarity": "uncommon",
+    "type": "armor",
+    "coverage": "partial",
+    "effects": ["defense"],
+    "tags": ["protection"],
+    "spells": [],
+    "attunement": False,
+    "charges": False,
+    "magic_bonus": 1,
+    "base": "armor",
+    "base_key": "plate",
+    "gives": {"grants": [{"type": "defense", "mode": "resistance", "damage": ["fire"]}], "more": 0},
+}
+TOUGH = {"coverage": "none", "effects": [], "tags": [], "spells": []}
+
+
+def effect_site() -> Site:
+    site = Site(count=1)  # a spell: no effect facets
+    site.store.upsert(entry(1, category="item", name_uk="Жезл", facets=WAND))
+    site.store.upsert(entry(2, category="item", name_uk="Лати", facets=PLATE))
+    site.store.upsert(entry(3, category="feat", name_uk="Витривалий", facets=TOUGH))
+    return site
+
+
+def found(site: Site, **params: object) -> list[str]:
+    response = site.get(**params)
+    assert response.status_code == 200, response.json()
+    return [item["name_uk"] for item in response.json()["items"]]
+
+
+def test_effect_filters_per_kind() -> None:
+    site = effect_site()
+
+    assert found(site, effect="spell") == ["Жезл"]
+    assert found(site, coverage="none") == ["Витривалий"]  # «лише текст»; a spell never matches
+    assert found(site, tag="protection") == ["Лати"]
+    assert found(site, spell="Fireball") == ["Жезл"]  # a book spell by its English name, any case
+    assert found(site, kind="item", attunement=1) == ["Жезл"]
+    assert found(site, kind="item", attunement=0, charges=0) == ["Лати"]
+    assert found(site, kind="item", magic_bonus=1, base="armor") == ["Лати"]
+    assert found(site, kind="item", charges=1, coverage="partial") == []
+    assert found(site, kind="feat", effect="spell") == []
+    assert found(site, kind="item", effect="") == ["Лати", "Жезл"]  # blank: no filter
+
+
+def test_a_row_says_what_it_gives() -> None:
+    items = {item["name_uk"]: item for item in effect_site().get().json()["items"]}
+
+    assert items["Жезл"]["gives"] == {
+        "coverage": "full",
+        "grants": WAND["gives"]["grants"],
+        "more": 1,
+        "charges": {"max": 7, "on": "dawn"},
+        "base": "other",
+        "base_key": None,
+        "magic_bonus": None,
+    }
+    assert items["Лати"]["gives"]["coverage"] == "partial"
+    assert (items["Лати"]["gives"]["base_key"], items["Лати"]["gives"]["magic_bonus"]) == ("plate", 1)
+    assert items["Витривалий"]["gives"] is None  # «лише текст»: no badge, no chips
+    assert items["Закляття 0"]["gives"] is None
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"effect": "flight"},
+        {"coverage": "maybe"},
+        {"tag": "curse"},
+        {"tag": "рух"},
+        {"kind": "item", "attunement": "yes"},
+        {"kind": "item", "charges": "2"},
+        {"kind": "item", "magic_bonus": "4"},
+        {"kind": "item", "magic_bonus": "+1"},
+        {"kind": "item", "base": "boots"},
+        {"spell": "hb-short"},
+        {"spell": "<script>"},
+        {"spell": "x" * 81},  # FastAPI's own 422, the same problem
+        {"kind": "spell", "effect": "sense"},  # a spell grants nothing
+        {"kind": "spell", "coverage": "none"},
+        {"kind": "feat", "attunement": "1"},  # an item's filter on another kind
+        {"kind": "species", "magic_bonus": "1"},
+        {"attunement": "1"},  # an item's filter without a kind
+        {"base": "armor"},
+    ],
+)
+def test_an_unknown_effect_filter_or_one_the_kind_does_not_take_is_422(params: dict) -> None:
+    response = effect_site().get(**params)
+
+    assert response.status_code == 422
+    assert response.json()["code"] == "invalid"
+    assert response.headers["cache-control"] == "private, no-store"
+
+
+def test_the_facets_index_is_in_migration_0008() -> None:
+    migration = (migrations_directory() / "0008_catalog_effect_facets.sql").read_text(encoding="utf-8")
+    assert "USING gin (facets jsonb_path_ops)" in migration

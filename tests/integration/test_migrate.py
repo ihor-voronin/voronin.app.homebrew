@@ -25,6 +25,7 @@ ALL = [
     "0005_entry_sources",
     "0006_catalog_game_system",
     "0007_catalog_search_popular",
+    "0008_catalog_effect_facets",
 ]
 TABLES = ["catalog_entries", "entries", "entry_sources", "entry_versions", "library_saves", "sessions", "users"]
 SOURCE_ROW = (

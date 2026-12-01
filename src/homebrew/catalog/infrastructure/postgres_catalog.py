@@ -6,6 +6,8 @@ Search (see the spec, «Search»): with a query, a row matches when
     prefix (typing), lemma or word as typed — word forms («іскрою» → «іскра»);
   - or its words are similar: `q <% search_text` (pg_trgm word similarity ≥ `WORD_SIMILARITY`) — typos («іскар»);
   - or it contains the query: `search_text ILIKE '%q%'`, with `%`, `_` and `\\` escaped — substrings.
+Filters: `kind` exactly, and every other one as `facets @> {…}` (the spell level, the rarity, the effect facets:
+`CatalogQuery.facets`), served by the GIN index `catalog_entries_facets_idx` (migration 0008).
 With `in_text` a row also matches when its description's lemmas match the same tsquery (`text_lemmas`; no trigrams:
 a description is long), and every name match comes before every description-only match.
 Order (`sort`): `new` is `ts_rank` (word-form hits first), then `word_similarity`, then newest first (without a
@@ -32,7 +34,15 @@ from typing import Any
 import psycopg
 from psycopg.types.json import Jsonb
 
-from homebrew.catalog.domain.catalog import ADDED_SHOWN_FROM, MAX_PAGE, CatalogEntry, CatalogPage, CatalogQuery
+from homebrew.catalog.domain.catalog import (
+    ADDED_SHOWN_FROM,
+    MAX_PAGE,
+    READ_REVISION,
+    CatalogEntry,
+    CatalogPage,
+    CatalogQuery,
+)
+from homebrew.catalog.domain.effect_facets import READ_KEYS
 from homebrew.catalog.infrastructure.lemmas import normalize
 
 Lemmas = Callable[[str], list[str]]
@@ -75,9 +85,10 @@ DELETE FROM catalog_entries c WHERE c.entry_id = %s AND NOT EXISTS (
     WHERE e.id = c.entry_id AND e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL
 )
 """
-#: The description's lemmas: written when the caller read the text (`has_text`); else kept while the version stays,
-#: and NULL (not searchable until a refresh, see `without_text`) for another version. The library count is the
-#: library's now, whatever the caller passed.
+#: What a full read makes (the description's lemmas, the effect facets, `read_rev`): written when the caller read the
+#: version whole (`has_text`); else kept while the version stays (of the facets: the row's `READ_KEYS`),
+#: and none for another version (NULL lemmas and revision: not searchable, no effect facets until a refresh, see
+#: `unread`). The library count is the library's now, whatever the caller passed.
 UPSERT = f"""
 WITH live AS (
     SELECT e.latest_version, e.author_sub, e.show_author, e.category FROM entries e
@@ -88,17 +99,26 @@ WITH live AS (
 )
 INSERT INTO catalog_entries (
     entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at,
-    game_system, search_text, search_lemmas, text_lemmas, library_count, updated_at
+    game_system, search_text, search_lemmas, text_lemmas, read_rev, library_count, updated_at
 )
 SELECT %(id)s, live.category, %(name_uk)s, %(name_en)s, %(facets)s, live.author_sub, live.show_author,
        %(latest_version)s, %(published_at)s, %(game_system)s, %(search_text)s,
        setweight(to_tsvector('simple', %(lemmas)s), 'A') || setweight(to_tsvector('english', %(english)s), 'B'),
        CASE WHEN %(has_text)s THEN strip(to_tsvector('simple', %(text_lemmas)s)) END,
+       CASE WHEN %(has_text)s THEN %(read_rev)s::smallint END,
        {COUNT.format(id="%(id)s", author="live.author_sub")},
        now()
 FROM live WHERE live.latest_version = %(latest_version)s
 ON CONFLICT (entry_id) DO UPDATE SET
-    category = EXCLUDED.category, name_uk = EXCLUDED.name_uk, name_en = EXCLUDED.name_en, facets = EXCLUDED.facets,
+    category = EXCLUDED.category, name_uk = EXCLUDED.name_uk, name_en = EXCLUDED.name_en,
+    facets = CASE
+        WHEN NOT %(has_text)s AND catalog_entries.latest_version = EXCLUDED.latest_version
+        THEN EXCLUDED.facets || (
+            SELECT coalesce(jsonb_object_agg(f.key, f.value), '{{}}') FROM jsonb_each(catalog_entries.facets) AS f
+            WHERE f.key = ANY(%(read_keys)s)
+        )
+        ELSE EXCLUDED.facets
+    END,
     author_sub = EXCLUDED.author_sub, show_author = EXCLUDED.show_author, latest_version = EXCLUDED.latest_version,
     published_at = EXCLUDED.published_at, game_system = EXCLUDED.game_system, search_text = EXCLUDED.search_text,
     search_lemmas = EXCLUDED.search_lemmas,
@@ -106,9 +126,15 @@ ON CONFLICT (entry_id) DO UPDATE SET
         WHEN %(has_text)s THEN EXCLUDED.text_lemmas
         WHEN catalog_entries.latest_version = EXCLUDED.latest_version THEN catalog_entries.text_lemmas
     END,
+    read_rev = CASE
+        WHEN %(has_text)s THEN EXCLUDED.read_rev
+        WHEN catalog_entries.latest_version = EXCLUDED.latest_version THEN catalog_entries.read_rev
+    END,
     library_count = EXCLUDED.library_count, updated_at = now()
 WHERE catalog_entries.latest_version <= EXCLUDED.latest_version
 """
+#: The rows not read whole at this `READ_REVISION` (`text_lemmas` and `read_rev` are written together).
+UNREAD = "SELECT entry_id FROM catalog_entries WHERE text_lemmas IS NULL OR read_rev IS DISTINCT FROM %s"
 RECOUNT = (
     f"UPDATE catalog_entries c SET library_count = {COUNT.format(id='c.entry_id', author='c.author_sub')} "
     "WHERE c.entry_id = %s"
@@ -147,6 +173,8 @@ class PostgresCatalogStore:
             "lemmas": " ".join(_lexeme(lemma) for lemma in self._lemmas(" ".join(names))),
             "english": entry.name_en or "",
             "has_text": entry.text_uk is not None,
+            "read_rev": READ_REVISION,
+            "read_keys": list(READ_KEYS),
             "text_lemmas": self._text_lemmas(entry.text_uk or ""),
         }
         with self._connection() as conn:
@@ -164,9 +192,9 @@ class PostgresCatalogStore:
         with self._connection() as conn:
             conn.execute(RECOUNT_ALL)
 
-    def without_text(self) -> set[str]:
+    def unread(self) -> set[str]:
         with self._connection() as conn:
-            return {row[0] for row in conn.execute("SELECT entry_id FROM catalog_entries WHERE text_lemmas IS NULL")}
+            return {row[0] for row in conn.execute(UNREAD, (READ_REVISION,))}
 
     def _text_lemmas(self, text: str) -> str:
         """Each lemma of the description once (a tsvector without positions needs no repeats). The words are made
@@ -243,11 +271,7 @@ def _match(query: CatalogQuery, lemmas: Lemmas) -> tuple[str, str | None, list[s
     if query.kind:
         conditions.append("category = %(kind)s")
         params["kind"] = query.kind
-    facets: dict[str, str | int] = {}
-    if query.level is not None:
-        facets["level"] = query.level
-    if query.rarity:
-        facets["rarity"] = query.rarity
+    facets = query.facets()
     if facets:
         conditions.append("facets @> %(facets)s")
         params["facets"] = Jsonb(facets)

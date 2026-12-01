@@ -74,3 +74,34 @@ def test_library_saves_reach_the_catalog_count_and_the_description_is_searchable
     word = SPELL["text_uk"].split()[-1].strip(".")
     assert deps.catalog_store.search(CatalogQuery(q=word), 24).total == 0
     assert deps.catalog_store.search(CatalogQuery(q=word, in_text=True), 24).total == 1
+
+
+ITEM = json.loads((Path(__file__).parents[1] / "authoring" / "fixtures" / "item.json").read_text("utf-8"))
+
+
+def test_a_published_item_is_filtered_by_what_it_gives() -> None:
+    """Authoring's real record, read through the adapter's `record_effects`: the facets, the chips, the filters."""
+    deps = fake_deps(FixedClock(at(2026, 11, 30)))
+    deps.catalog_store = InMemoryCatalogStore()
+    app = create_app(make_settings(), deps=deps)
+    client = TestClient(app, base_url="https://testserver")
+    client.cookies.set("homebrew_session", app.state.auth.sign_in(IdProfile("sub-alice", "Аліса", None, "s"), "t"))
+    goggles = {
+        "format": 1,
+        "grants": [{"id": "dark", "type": "sense", "sense": "darkvision", "range": 60}],
+        "coverage": "full",
+    }
+    draft = ITEM | {"data": ITEM["data"] | {"effects": goggles}}
+    entry_id = client.post("/api/v1/entries", json={"category": "item", "draft": draft}).json()["id"]
+    assert client.post(f"/api/v1/entries/{entry_id}/publish").status_code == 200
+    client.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "public", "show_author": True})
+
+    [item] = client.get("/api/v1/catalog", params={"kind": "item", "effect": "sense", "attunement": "0"}).json()[
+        "items"
+    ]
+
+    assert item["id"] == entry_id
+    assert item["gives"]["coverage"] == "full"
+    assert item["gives"]["grants"] == [{"type": "sense", "sense": "darkvision", "range": 60}]
+    assert client.get("/api/v1/catalog", params={"tag": "senses"}).json()["total"] == 1
+    assert client.get("/api/v1/catalog", params={"coverage": "none"}).json()["total"] == 0

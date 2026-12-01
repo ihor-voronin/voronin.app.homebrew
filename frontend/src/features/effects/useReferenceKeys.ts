@@ -2,9 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 
 import { getReferenceKeys, type ReferenceKey, type ReferenceKeys } from "../../api/client";
 
-/** The keys an effect may name with dnd's labels (`GET /reference/keys`), and whether they could not be loaded. */
-export function useReferenceKeys(): { keys: ReferenceKeys | null; failed: boolean } {
-  const keys = useQuery({ queryKey: ["reference-keys"], queryFn: getReferenceKeys, staleTime: Infinity, retry: 1 });
+/** The keys an effect may name with dnd's labels (`GET /reference/keys`), and whether they could not be loaded; asked
+ * for only while `enabled`. */
+export function useReferenceKeys(enabled = true): { keys: ReferenceKeys | null; failed: boolean } {
+  const keys = useQuery({ queryKey: ["reference-keys"], queryFn: getReferenceKeys, staleTime: Infinity, retry: 1, enabled });
   return { keys: keys.data ?? null, failed: keys.isError };
 }
 
