@@ -9,6 +9,7 @@ import { Button, EmptyState, Notice, Spinner, Tag } from "../../brand";
 import { Card } from "../card/Card";
 import { kindOf } from "../kinds";
 import { dataOf, errorsOf, mechanicsOf } from "./draft";
+import { inDraftPaths, shownInFeatures } from "./effects/problems";
 import { EditorNotices, STATUS_TEXT } from "./EditorNotices";
 import { FORM_ACTION } from "./formAction";
 import { FORMS } from "./forms";
@@ -23,10 +24,11 @@ const PANES = [
   ["preview", "Перегляд"],
 ] as const;
 
-/** The paths a form's fields show a problem under (the rest go into the summary). */
+/** The paths a form's fields show a problem under (the rest go into the summary): a feature's effects show theirs. */
 function shownBy(draft: Draft): (path: string) => boolean {
   return (path) => {
     if (path === "name_uk" || path === "name_en" || path === "text_uk") return true;
+    if (shownInFeatures(draft, path)) return true;
     const [root, key] = path.split(".");
     if (root === "data") return key in dataOf(draft);
     if (root === "mechanics") return key in mechanicsOf(draft);
@@ -186,7 +188,7 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
           }
           navigate(`/e/${id}`);
         }}
-        onProblems={setProblems}
+        onProblems={(found) => setProblems(inDraftPaths(found, draft))}
       />
     </main>
   );

@@ -5,6 +5,7 @@ import { getEntry, getReferenceSpecies, getVersion } from "../../../api/client";
 import { Tag } from "../../../brand";
 import { AbilityChips } from "../AbilityChips";
 import { dataOf, errorAt, type FormProps, mechanicsOf } from "../draft";
+import { sourceLabel } from "../effects/effectsPreview";
 import { featuresOf, FeatureList } from "../FeatureList";
 import { AbilityIncreasesField, BoolField, BoundedIntField } from "../fields";
 import { TOOL_HINT } from "../Multiclass";
@@ -252,6 +253,8 @@ export function SpeciesForm(props: FormProps) {
       <FeatureList
         value={featuresOf(draft)}
         onChange={(next) => onChange({ ...draft, features: next })}
+        errors={props.errors}
+        source={sourceLabel("species", draft.name_uk)}
         hint="Риси виду: подих, вроджена магія, витривалість. Обмежені лист рахуватиме за відпочинками."
       />
 

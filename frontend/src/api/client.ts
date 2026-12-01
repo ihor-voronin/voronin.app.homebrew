@@ -111,6 +111,30 @@ export interface ReferenceSpecies {
   [field: string]: unknown;
 }
 
+/** One key an effect may name and its Ukrainian label, as dnd-sheet shows it. */
+export interface ReferenceKey {
+  key: string;
+  label: string;
+}
+
+/** The keys an effect may name (`GET /reference/keys`), from the pinned effects schema: the editor's pickers. */
+export interface ReferenceKeys {
+  abilities: ReferenceKey[];
+  skills: ReferenceKey[];
+  damage_types: ReferenceKey[];
+  conditions: ReferenceKey[];
+  senses: ReferenceKey[];
+  movements: ReferenceKey[];
+  armor: ReferenceKey[];
+  weapons: ReferenceKey[];
+  tools: ReferenceKey[];
+  languages: ReferenceKey[];
+  item_base: Record<"armor" | "shield" | "weapon" | "ammunition", ReferenceKey[]>;
+  note_places: ReferenceKey[];
+  bonus_targets: ReferenceKey[];
+  advantage_targets: ReferenceKey[];
+}
+
 /** What the server said went wrong (or `status` 0, `code` `network`: it could not be reached). */
 export class ApiError extends Error {
   readonly status: number;
@@ -260,6 +284,11 @@ export function getSlotTables(): Promise<SlotTables> {
 /** dnd's spells, for the subclass spell picker (public, cached a day). */
 export function getReferenceSpells(): Promise<ReferenceSpell[]> {
   return request("GET", "/reference/spells");
+}
+
+/** The keys an effect may name with their labels, for the effects editor (public, cached a day). */
+export function getReferenceKeys(): Promise<ReferenceKeys> {
+  return request("GET", "/reference/keys");
 }
 
 /** dnd's species with their numbers, for a subspecies' parent (public, cached a day). */

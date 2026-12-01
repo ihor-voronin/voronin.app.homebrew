@@ -1,5 +1,6 @@
 import { CLASSES } from "../../card/facts";
 import { dataOf, type FormProps } from "../draft";
+import { sourceLabel } from "../effects/effectsPreview";
 import { featuresOf, FeatureList } from "../FeatureList";
 import { BoundedIntField } from "../fields";
 import { compendiumId, useOwnPublished } from "../ownEntries";
@@ -47,6 +48,8 @@ export function SubclassForm(props: FormProps) {
         value={featuresOf(draft)}
         firstLevel={level.value}
         onChange={(next) => onChange({ ...draft, features: next })}
+        errors={props.errors}
+        source={sourceLabel("subclass", draft.name_uk)}
         hint="Що підклас дає і на якому рівні класу."
       />
       <SubclassSpells

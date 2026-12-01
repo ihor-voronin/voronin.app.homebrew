@@ -1,5 +1,6 @@
 import { ITEM_TYPES, RARITIES } from "../../card/facts";
 import type { FormProps } from "../draft";
+import { ItemEffects } from "../effects/RecordEffects";
 import { BoolField, dataBinding, NameFields, StrLowerField, TextBody, TextField } from "./common";
 
 const TYPE_OPTIONS = Object.entries(ITEM_TYPES).map(([value, label]) => ({ value, label }));
@@ -34,6 +35,7 @@ export function ItemForm(props: FormProps) {
           <TextField label="Група" {...data.text("group")} />
         </div>
       </details>
+      <ItemEffects {...props} />
     </>
   );
 }

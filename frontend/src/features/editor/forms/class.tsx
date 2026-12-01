@@ -1,6 +1,7 @@
 import { Tag } from "../../../brand";
 import { AbilityChips } from "../AbilityChips";
 import { type FormProps, mechanicsOf } from "../draft";
+import { sourceLabel } from "../effects/effectsPreview";
 import { featuresOf, FeatureList } from "../FeatureList";
 import { BoundedIntField } from "../fields";
 import { ARMOR_OPTIONS, Multiclass, TOOL_HINT, WEAPON_HINT, WEAPON_WORDS } from "../Multiclass";
@@ -96,6 +97,8 @@ export function ClassForm(props: FormProps) {
       <FeatureList
         value={features}
         onChange={(next) => onChange({ ...draft, features: next })}
+        errors={props.errors}
+        source={sourceLabel("class", draft.name_uk)}
         hint="Що клас дає на кожному рівні. Обмежені вміння лист рахуватиме за відпочинками."
       />
 
