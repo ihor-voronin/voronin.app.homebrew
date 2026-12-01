@@ -189,6 +189,17 @@ describe("CatalogPage", () => {
     expect(paramsOf(new URLSearchParams("in_text=yes")).in_text).toBe(false);
   });
 
+  it("with a query the default sort says «Найкращі збіги»", async () => {
+    open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?q=вогонь");
+    await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+    const select = screen.getByLabelText("Сортування") as HTMLSelectElement;
+    expect(select).toHaveValue("new");
+    expect(Array.from(select.options).map((option) => option.text)).toEqual([
+      "Найкращі збіги", "За назвою", "Найчастіше додають",
+    ]);
+  });
+
   it("«додали N» shows from five players up", async () => {
     const held = { ...ITEM, id: "hb-cccccccccc", name_uk: "Улюблене", added: 42 };
     const few = { ...OTHER, id: "hb-dddddddddd", name_uk: "Рідкісне", added: 4 };

@@ -42,11 +42,14 @@ const LEVELS = [
   ...Array.from({ length: 9 }, (_, index) => ({ value: String(index + 1), label: `${index + 1}-й рівень` })),
 ];
 const ANY_RARITY = [{ value: "", label: "Будь-яка" }, ...RARITIES];
-const SORT_OPTIONS: { value: CatalogSort; label: string }[] = [
-  { value: "new", label: "Нові" },
-  { value: "name", label: "За назвою" },
-  { value: "popular", label: "Найчастіше додають" },
-];
+/** The sorts; `new` with a query is the best matches first (then the newest), so it says so. */
+function sortOptions(searching: boolean): { value: CatalogSort; label: string }[] {
+  return [
+    { value: "new", label: searching ? "Найкращі збіги" : "Нові" },
+    { value: "name", label: "За назвою" },
+    { value: "popular", label: "Найчастіше додають" },
+  ];
+}
 /** «додали N» from this many players up (the server sends nothing smaller: one player's library stays private). */
 const ADDED_SHOWN_FROM = 5;
 
@@ -264,7 +267,7 @@ export function CatalogPage() {
           as="select"
           label="Сортування"
           className="app-catalog-select"
-          options={SORT_OPTIONS}
+          options={sortOptions(Boolean(params.q))}
           value={params.sort ?? "new"}
           onChange={(event: { target: { value: string } }) =>
             update({ sort: isSort(event.target.value) ? event.target.value : "new" })

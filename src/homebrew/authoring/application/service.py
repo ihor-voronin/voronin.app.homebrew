@@ -752,6 +752,10 @@ class AuthoringService:
         in one query."""
         return self._store.public_entries(categories)
 
+    def public_entries_after(self, after: str | None, limit: int) -> list[PublicEntry]:
+        """A page of those entries by id (after `after`; `limit` at most), for readers that must not hold all."""
+        return self._store.public_entries_after(after, limit)
+
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         """One such entry; `None` if it is unknown, not public, unpublished or archived."""
         if not ENTRY_ID.fullmatch(entry_id):

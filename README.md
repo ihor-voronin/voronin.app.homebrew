@@ -118,7 +118,9 @@ again, with the credit, on the next request.
 (the startup reconcile) repairs it. A failed recount after a library save («catalog row of … was not recounted»)
 leaves that row's «додали N» stale until the next save of it or a restart. The first start after migration 0007 reads
 every public entry's description once, one entry at a time, in the background reconcile (a few seconds of CPU for
-~2 000 entries); later starts read only rows a bulk pass moved to a new version.
+~2 000 entries; a failing entry is reported and skipped, the next start tries it again); later starts read only rows
+a batch moved to a new version. Until that reconcile's recount (seconds after the first start with 0007), every
+«додали N» is 0, so «Найчастіше додають» is newest first.
 
 The edge (`deploy/site.caddy`): HSTS, `nosniff`, no frames, a Content-Security-Policy (the app's own scripts, gtag
 after consent, the brand status pages' one inline script by its sha256: `python scripts/csp_hashes.py`; a test fails

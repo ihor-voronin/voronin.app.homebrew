@@ -1,5 +1,6 @@
 """`PublicEntrySource` over authoring's application service (wired in `homebrew.main`)."""
 
+from collections.abc import Iterator
 from dataclasses import replace
 
 from homebrew.authoring.application.service import AuthoringService
@@ -16,9 +17,12 @@ class AuthoringCatalogSource:
         public = self._authoring.public_entry(entry_id)
         return replace(_row(public), text_uk=public.text_uk or "") if public is not None else None
 
-    def all(self) -> list[CatalogEntry]:
-        """Without descriptions: authoring's list of every public entry loads no version body."""
-        return [_row(public) for public in self._authoring.public_entries()]
+    def batches(self, size: int) -> Iterator[list[CatalogEntry]]:
+        """Without descriptions (authoring's pages load no version body), a page of `size` by id at a time."""
+        after: str | None = None
+        while page := self._authoring.public_entries_after(after, size):
+            yield [_row(public) for public in page]
+            after = page[-1].id
 
 
 def _row(public: PublicEntry) -> CatalogEntry:

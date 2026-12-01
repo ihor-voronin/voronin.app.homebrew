@@ -1,5 +1,6 @@
 """What the catalog needs from outside: its own store and the source of public entries."""
 
+from collections.abc import Iterator
 from datetime import datetime
 from typing import Protocol
 
@@ -50,8 +51,9 @@ class CatalogStore(Protocol):
     def search(self, query: CatalogQuery, page_size: int) -> CatalogPage:
         """Order (`sort`): `new` is `published_at` DESC, then `entry_id` DESC, and with `q` relevance may come first
         (Postgres: word-form hits, then word similarity); `name` is the Ukrainian alphabet, then `entry_id`;
-        `popular` is `library_count` DESC, then as `new` without relevance. With `in_text` a description match
-        counts too, every name match before it whatever the sort. `kind`, `level`, `rarity` match exactly. `total`
+        `popular` is `library_count` DESC with every number below `ADDED_SHOWN_FROM` as 0, then as `new` without
+        relevance. With `in_text` and `q` a description match counts too, every name match before it whatever the
+        sort (`in_text` without `q` changes nothing). `kind`, `level`, `rarity` match exactly. `total`
         counts every match (a store may stop counting at `MAX_PAGE` pages: Postgres does), `pages` = max(1,
         ceil(total / page_size)); a page past the last has empty `items` and the real `total`. `page` is already
         validated (1..MAX_PAGE) by the service."""
@@ -70,6 +72,7 @@ class PublicEntrySource(Protocol):
         unknown."""
         ...
 
-    def all(self) -> list[CatalogEntry]:
-        """Every row, in one read; descriptions may be left out (`text_uk` `None`)."""
+    def batches(self, size: int) -> Iterator[list[CatalogEntry]]:
+        """Every row, `size` at a time (one read each, nothing kept between them); descriptions may be left out
+        (`text_uk` `None`)."""
         ...

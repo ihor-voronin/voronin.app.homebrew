@@ -1,6 +1,7 @@
 // `GET /api/v1/catalog`: the public catalog. Anyone gets page 1 (search and filters over everything); the next pages
 // need a session and answer 401 `sign_in_required` without one, which the page shows as a prompt, not an error.
-// `in_text=1` searches the descriptions too (name matches first); `sort` is `new` (the default), `name` or `popular`.
+// `in_text=1` searches the descriptions too (name matches first; without `q` the server ignores it); `sort` is `new`
+// (the default: with `q` the best matches first), `name` or `popular` (fewer than 5 players count as none).
 
 import { type Category, request } from "./client";
 

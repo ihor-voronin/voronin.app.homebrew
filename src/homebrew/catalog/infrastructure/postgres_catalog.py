@@ -10,8 +10,9 @@ With `in_text` a row also matches when its description's lemmas match the same t
 a description is long), and every name match comes before every description-only match.
 Order (`sort`): `new` is `ts_rank` (word-form hits first), then `word_similarity`, then newest first (without a
 query: newest first, `published_at` DESC, then `entry_id` DESC); `name` is the Ukrainian alphabet (`NAME_ORDER`), then
-`entry_id`; `popular` is `library_count` DESC, then newest first. Every search is two statements (the page, then a
-count capped at `MAX_PAGE` pages) after `SET LOCAL statement_timeout`, so no query can hold a connection for long.
+`entry_id`; `popular` is `POPULAR` DESC (fewer than 5 players: 0), then newest first. Every search is two statements
+(the page, then a count capped at `MAX_PAGE` pages) after `SET LOCAL statement_timeout`, so no query can hold a
+connection for long. `in_text` without a query changes nothing.
 
 `library_count` is counted from the library's table `library_saves` (read only, as the guard reads `entries`): its
 rows of anyone but the entry's author. The library never saves an author's own entry, but an account merge can leave
@@ -31,7 +32,7 @@ from typing import Any
 import psycopg
 from psycopg.types.json import Jsonb
 
-from homebrew.catalog.domain.catalog import MAX_PAGE, CatalogEntry, CatalogPage, CatalogQuery
+from homebrew.catalog.domain.catalog import ADDED_SHOWN_FROM, MAX_PAGE, CatalogEntry, CatalogPage, CatalogQuery
 from homebrew.catalog.infrastructure.lemmas import normalize
 
 Lemmas = Callable[[str], list[str]]
@@ -54,6 +55,10 @@ NAME_ORDER = (
     "replace(replace(replace(replace(translate(lower(name_uk), 'ʼ’''', ''), "
     "'ґ', 'гӿ'), 'є', 'еӿ'), 'ї', 'иӿӿ'), 'і', 'иӿ'), entry_id"
 )
+#: «Найчастіше додають»: the number of players, a number below `ADDED_SHOWN_FROM` as 0 (the order must not tell one
+#: player's save). Migration 0007's index `catalog_entries_popular_idx` is on this very expression (a test keeps
+#: them equal).
+POPULAR = f"(CASE WHEN library_count >= {ADDED_SHOWN_FROM} THEN library_count ELSE 0 END)"
 #: How many players other than the author hold an entry: `{id}` and `{author}` are its id and author's columns.
 COUNT = "(SELECT count(*) FROM library_saves s WHERE s.entry_id = {id} AND s.sub <> {author})"
 
@@ -218,7 +223,7 @@ def search_sql(query: CatalogQuery, page_size: int, lemmas: Lemmas) -> tuple[str
     if query.sort == "name":
         order.append(NAME_ORDER)
     elif query.sort == "popular":
-        order += ["library_count DESC", "published_at DESC", "entry_id DESC"]
+        order += [f"{POPULAR} DESC", "published_at DESC", "entry_id DESC"]
     else:
         order += [*relevance, "published_at DESC", "entry_id DESC"]
     page = (

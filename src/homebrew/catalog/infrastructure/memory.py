@@ -9,7 +9,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import replace
 from datetime import datetime
 
-from homebrew.catalog.domain.catalog import CatalogEntry, CatalogPage, CatalogQuery
+from homebrew.catalog.domain.catalog import ADDED_SHOWN_FROM, CatalogEntry, CatalogPage, CatalogQuery
 
 #: «ґ», «є», «і», «ї» right after «г», «е», «и», «і» on a code-point order (the Postgres store's `NAME_ORDER`).
 _ALPHABET = str.maketrans({"ʼ": "", "’": "", "'": "", "ґ": "гӿ", "є": "еӿ", "і": "иӿ", "ї": "иӿӿ"})
@@ -18,6 +18,11 @@ _ALPHABET = str.maketrans({"ʼ": "", "’": "", "'": "", "ґ": "гӿ", "є": "е
 def name_key(name: str) -> str:
     """The Ukrainian alphabetical key of a name."""
     return name.lower().translate(_ALPHABET)
+
+
+def popular(row: CatalogEntry) -> int:
+    """The «Найчастіше додають» key: the number of players, below `ADDED_SHOWN_FROM` 0 (the Postgres `POPULAR`)."""
+    return row.library_count if row.library_count >= ADDED_SHOWN_FROM else 0
 
 
 class InMemoryCatalogStore:
@@ -93,7 +98,7 @@ class InMemoryCatalogStore:
         if sort == "name":
             rows.sort(key=lambda row: (name_key(row.name_uk), row.entry_id))
         elif sort == "popular":
-            rows.sort(key=lambda row: row.library_count, reverse=True)  # stable: ties stay newest first
+            rows.sort(key=popular, reverse=True)  # stable: ties stay newest first
         return rows
 
     def _count(self, row: CatalogEntry) -> int:

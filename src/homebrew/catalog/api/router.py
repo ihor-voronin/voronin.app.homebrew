@@ -1,6 +1,7 @@
 """`GET /api/v1/catalog`: the public catalog. Anyone gets the first page (search and filters over the whole
-catalog); more pages need a session. `in_text=1` searches the descriptions too (name matches first); `sort` is `new`
-(the default), `name` or `popular` («Найчастіше додають»). Author names are joined here, at query time, through an
+catalog); more pages need a session. `in_text=1` searches the descriptions too (name matches first; without `q` it
+is ignored); `sort` is `new` (the default: with `q` the best matches first), `name` or `popular` («Найчастіше
+додають», fewer than 5 players count as none). Author names are joined here, at query time, through an
 injected callable (`app.state.catalog_names`, identity's batched `names`), so a rename or a hidden name shows at
 once."""
 

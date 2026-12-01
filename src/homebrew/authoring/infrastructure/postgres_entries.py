@@ -194,6 +194,11 @@ class PostgresEntryStore:
             rows = conn.execute(PUBLIC + where + "ORDER BY v.published_at DESC, e.id", params).fetchall()
         return [_public(row) for row in rows]
 
+    def public_entries_after(self, after: str | None, limit: int) -> list[PublicEntry]:
+        with self._connection() as conn:
+            rows = conn.execute(PUBLIC + "AND e.id > %s ORDER BY e.id LIMIT %s", (after or "", limit)).fetchall()
+        return [_public(row) for row in rows]
+
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         with self._connection() as conn:
             row = conn.execute(PUBLIC_WITH_TEXT + "AND e.id = %s", (str(entry_id),)).fetchone()

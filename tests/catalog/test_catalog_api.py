@@ -16,6 +16,8 @@ from homebrew.catalog.api.router import Sort
 from homebrew.catalog.application.service import PAGE_SIZE
 from homebrew.catalog.domain.catalog import SORTS, CatalogEntry
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
+from homebrew.catalog.infrastructure.postgres_catalog import POPULAR
+from homebrew.db.migrate import default_directory as migrations_directory
 from homebrew.identity.domain.user import IdProfile
 from homebrew.main import create_app
 
@@ -429,7 +431,7 @@ def test_popular_sort_puts_the_most_held_first_and_ties_newest_first() -> None:
 
     names = [item["name_uk"] for item in site.get(sort="popular").json()["items"]]
 
-    assert names == ["Закляття 1", "Закляття 2", "Закляття 3", "Закляття 0"]
+    assert names == ["Закляття 1", "Закляття 3", "Закляття 2", "Закляття 0"]  # 2 players: as none
     assert [item["added"] for item in site.get(sort="popular").json()["items"]] == [7, None, None, None]
 
 
@@ -465,3 +467,8 @@ def test_unknown_sort_or_toggle_is_422(params: dict) -> None:
 
 def test_the_api_sorts_are_the_domains() -> None:
     assert get_args(Sort) == SORTS
+
+
+def test_the_popular_index_is_on_the_very_expression_the_query_orders_by() -> None:
+    migration = (migrations_directory() / "0007_catalog_search_popular.sql").read_text(encoding="utf-8")
+    assert f"{POPULAR} DESC, published_at DESC, entry_id DESC" in migration

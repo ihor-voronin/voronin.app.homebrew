@@ -66,4 +66,11 @@
   .app-catalog-select {
     max-width: none;
   }
+
+  /* The kinds row runs off the right edge: it fades there, so a phone shows there is more to swipe to */
+  .app-kinds {
+    padding-right: var(--space-6);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-6)), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--space-6)), transparent);
+  }
 }

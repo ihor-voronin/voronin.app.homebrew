@@ -215,6 +215,9 @@ class InMemoryEntryStore:
             )
         return sorted(found, key=lambda p: (-p.published_at.timestamp(), p.id))
 
+    def public_entries_after(self, after: str | None, limit: int) -> list[PublicEntry]:
+        return sorted((p for p in self.public_entries() if p.id > (after or "")), key=lambda p: p.id)[:limit]
+
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         found = next((p for p in self.public_entries() if p.id == entry_id), None)
         if found is None:

@@ -19,7 +19,10 @@ from homebrew.shared.events import (
 
 logger = logging.getLogger("homebrew.catalog")
 
-__all__ = ["MAX_PAGE", "PAGE_SIZE", "CatalogService", "subscribe"]
+__all__ = ["MAX_PAGE", "PAGE_SIZE", "RECONCILE_BATCH", "CatalogService", "subscribe"]
+
+#: Public entries the reconcile reads and writes at a time.
+RECONCILE_BATCH = 200
 
 
 class CatalogService:
@@ -84,23 +87,32 @@ class CatalogService:
             self._store.recount_all()
 
     def reconcile(self) -> int:
-        """Makes the store equal to the source: upserts every public entry, deletes rows the source no longer has
-        and counts every row's players again; then refreshes, one entry at a time (the lock taken for each, so
-        events go on meanwhile), the rows whose description is not searchable yet (the bulk list has no
-        descriptions: the rows from before migration 0007, a version this reconcile moved). Returns the number of
-        rows written by the bulk pass. Run at startup, so any stale row is repaired on the next deploy."""
+        """Makes the store equal to the source, lean on memory (the app has 160 MB): upserts every public entry a
+        batch of `RECONCILE_BATCH` at a time (nothing but the ids kept between batches; the lock taken per batch,
+        so events go on meanwhile), deletes rows the source no longer has and counts every row's players again;
+        then refreshes, one entry at a time, the rows whose description is not searchable yet (the batches carry no
+        descriptions: the rows from before migration 0007, a version a batch moved). A refresh that fails is logged
+        and reported, and the others go on. Returns the number of public entries. Run at startup, so any stale row
+        is repaired on the next deploy. (The Postgres store's writes check the entries table themselves, so a
+        batch read before an event cannot undo it.)"""
+        keep: set[str] = set()
+        for batch in self._source.batches(RECONCILE_BATCH):
+            with self._lock:
+                for entry in batch:
+                    self._store.upsert(entry)
+            keep.update(entry.entry_id for entry in batch)
         with self._lock:
-            entries = self._source.all()
-            for entry in entries:
-                self._store.upsert(entry)
-            keep = {entry.entry_id for entry in entries}
             for entry_id in self._store.ids() - keep:
                 self._store.delete(entry_id)
             self._store.recount_all()
             missing = self._store.without_text()
         for entry_id in sorted(missing):
-            self.refresh(entry_id)
-        return len(entries)
+            try:
+                self.refresh(entry_id)
+            except Exception as error:
+                logger.exception("catalog row of %s: its description was not read", entry_id)
+                self._report(error)
+        return len(keep)
 
     def rebuild_if_empty(self) -> int:
         """Fills an empty catalog from the source; returns the rows written (0 if it already had rows)."""

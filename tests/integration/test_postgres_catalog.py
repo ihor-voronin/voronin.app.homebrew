@@ -473,8 +473,8 @@ class Snapshot:
     def entry(self, entry_id: str) -> None:
         return None
 
-    def all(self) -> list:
-        return []
+    def batches(self, size: int) -> Iterator[list]:
+        yield from ()
 
 
 def test_a_reconcile_from_an_older_snapshot_keeps_the_rows_of_public_entries(
@@ -533,7 +533,10 @@ def test_0007_on_a_live_0006_database(pg: Postgres, tmp_path: Path) -> None:
         assert migrations.migrate(connection) == ["0007_catalog_search_popular"]
         indexes = dict(connection.execute("SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public'"))
     assert "gin (text_lemmas)" in indexes["catalog_entries_text_lemmas_idx"]
-    assert "(library_count DESC, published_at DESC, entry_id DESC)" in indexes["catalog_entries_popular_idx"]
+    assert (
+        "THEN library_count ELSE 0 END) DESC, published_at DESC, entry_id DESC"
+        in indexes["catalog_entries_popular_idx"]
+    )
     assert "(entry_id)" in indexes["library_saves_entry_id_idx"]
 
     catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)  # the app role
@@ -566,14 +569,29 @@ def test_counts_follow_the_saves_of_players_but_not_the_author(pg: Postgres, sto
     assert counts(store) == {SPARK: 1, PRISONER: 0, CLOAK: 1}
 
 
-def test_popular_sort_most_held_first_ties_newest_first(pg: Postgres, store: PostgresCatalogStore) -> None:
-    users(pg, CAROL)
-    for sub in (BOB, CAROL):
-        library(pg).save(sub, SPARK, DAY)  # the oldest, held by two
+def test_popular_sort_most_held_first_and_below_five_as_none(pg: Postgres, store: PostgresCatalogStore) -> None:
+    players = [f"sub-p{n}" for n in range(5)]
+    users(pg, *players)
+    for sub in players[:4]:
+        library(pg).save(sub, SPARK, DAY)  # the oldest, held by four
+    library(pg).save(players[0], PRISONER, DAY)  # held by one
     store.recount_all()
+    # Four and one both sort as none (the order must not tell one player's save): newest first.
+    assert names(store, sort="popular") == ["Плащ тіней", "Крижаний вʼязень", "Вогняна іскра"]
 
+    library(pg).save(players[4], SPARK, DAY)  # five: it counts
+    store.recount(SPARK)
     assert names(store, sort="popular") == ["Вогняна іскра", "Плащ тіней", "Крижаний вʼязень"]
     assert names(store, sort="popular", kind="spell") == ["Вогняна іскра", "Крижаний вʼязень"]
+
+
+def test_popular_sort_uses_its_index(pg: Postgres, store: PostgresCatalogStore) -> None:
+    sql, _, params = search_sql(CatalogQuery(sort="popular"), PAGE_SIZE, lemmas)
+    with psycopg.connect(pg.app_url) as connection:
+        connection.execute("SET LOCAL enable_seqscan = off; SET LOCAL enable_sort = off")
+        plan = "\n".join(r[0] for r in connection.execute("EXPLAIN " + sql, params).fetchall())
+
+    assert "catalog_entries_popular_idx" in plan, plan
 
 
 def test_name_sort_follows_the_ukrainian_alphabet(pg: Postgres, entries: PostgresEntryStore) -> None:
@@ -680,3 +698,17 @@ def test_public_entry_reads_the_description_and_the_list_does_not(pg: Postgres, 
     assert entries.public_entry(SPARK).text_uk == "Опис."
     public_entry(entries, PRISONER)  # a record without `text_uk`: read, and empty
     assert entries.public_entry(PRISONER).text_uk == ""
+
+
+def test_public_entries_after_pages_by_id(entries: PostgresEntryStore) -> None:
+    """The reconcile's batches: by id, `limit` at a time, after the last id of the page before; no description."""
+    for entry_id in (CLOAK, SPARK, PRISONER):
+        public_entry(entries, entry_id)
+    entries.set_sharing(PRISONER, Visibility.LINK, True)  # not public: never listed
+
+    first = entries.public_entries_after(None, 1)
+    rest = entries.public_entries_after(first[-1].id, 5)
+
+    assert [e.id for e in first + rest] == [SPARK, CLOAK]
+    assert entries.public_entries_after(CLOAK, 5) == []
+    assert all(e.text_uk is None for e in first + rest)

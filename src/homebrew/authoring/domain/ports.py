@@ -83,6 +83,11 @@ class EntryStore(Protocol):
         given), newest publication first, in one query: names and facets of the latest version, no bodies."""
         ...
 
+    def public_entries_after(self, after: str | None, limit: int) -> list[PublicEntry]:
+        """At most `limit` of those entries, by id, the ids after `after` only (from the first when `None`): a list
+        read a page at a time, so the whole list is never in memory at once."""
+        ...
+
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         """One of those, its description (`text_uk`, `""` when the record has none) included, or `None`."""
         ...

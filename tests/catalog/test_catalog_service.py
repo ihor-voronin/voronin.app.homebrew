@@ -1,11 +1,12 @@
 """`CatalogService` and its event handlers on an in-memory store and a fake source."""
 
+from collections.abc import Iterator
 from dataclasses import replace
 from datetime import UTC, datetime
 
 import pytest
 
-from homebrew.catalog.application.service import PAGE_SIZE, CatalogService, subscribe
+from homebrew.catalog.application.service import PAGE_SIZE, RECONCILE_BATCH, CatalogService, subscribe
 from homebrew.catalog.domain.catalog import CatalogEntry, CatalogQuery
 from homebrew.catalog.domain.errors import InvalidPage, SignInRequired
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
@@ -42,13 +43,17 @@ class FakeSource:
 
     def __init__(self) -> None:
         self.public: dict[str, CatalogEntry] = {}
+        self.batch_sizes: list[int] = []
 
     def entry(self, entry_id: str) -> CatalogEntry | None:
         found = self.public.get(entry_id)
         return replace(found, text_uk=found.text_uk or "") if found else None
 
-    def all(self) -> list[CatalogEntry]:
-        return [replace(entry, text_uk=None) for entry in self.public.values()]
+    def batches(self, size: int) -> Iterator[list[CatalogEntry]]:
+        self.batch_sizes.append(size)
+        rows = [replace(entry, text_uk=None) for _, entry in sorted(self.public.items())]
+        for start in range(0, len(rows), size):
+            yield rows[start : start + size]
 
 
 class World:
@@ -290,3 +295,50 @@ def test_the_bulk_list_keeps_a_description_of_the_same_version_only(world: World
 
     world.store.upsert(replace(row("hb-aaaaaaaaaa"), latest_version=2, text_uk=None))  # a newer one
     assert world.store.without_text() == {"hb-aaaaaaaaaa"}
+
+
+def test_popular_orders_fewer_than_five_players_as_none(world: World) -> None:
+    """One save and four saves both sort as none: the order must not tell one player's library; ties newest first."""
+    world.source.public["hb-aaaaaaaaaa"] = row("hb-aaaaaaaaaa", day=1)
+    world.source.public["hb-bbbbbbbbbb"] = row("hb-bbbbbbbbbb", day=2)
+    world.source.public["hb-cccccccccc"] = row("hb-cccccccccc", day=3)  # the newest
+    world.saves["hb-aaaaaaaaaa"] = {f"sub-{n}" for n in range(4)}
+    world.saves["hb-bbbbbbbbbb"] = {"sub-1"}
+    world.service.reconcile()
+
+    popular = world.service.search(CatalogQuery(sort="popular"), signed_in=False).items
+    assert [e.entry_id for e in popular] == ["hb-cccccccccc", "hb-bbbbbbbbbb", "hb-aaaaaaaaaa"]
+
+    world.saves["hb-aaaaaaaaaa"].add("sub-4")  # five: now it counts
+    world.service.recount("hb-aaaaaaaaaa")
+    popular = world.service.search(CatalogQuery(sort="popular"), signed_in=False).items
+    assert [e.entry_id for e in popular] == ["hb-aaaaaaaaaa", "hb-cccccccccc", "hb-bbbbbbbbbb"]
+
+
+def test_reconcile_reads_the_source_in_batches(world: World) -> None:
+    for n in range(RECONCILE_BATCH * 2 + 1):
+        world.source.public[f"hb-{n:010d}"] = row(f"hb-{n:010d}", day=1 + n % 28)
+
+    assert world.service.reconcile() == RECONCILE_BATCH * 2 + 1
+
+    assert world.source.batch_sizes == [RECONCILE_BATCH]
+    assert len(world.ids()) == RECONCILE_BATCH * 2 + 1
+
+
+def test_one_failing_description_does_not_stop_the_others(world: World) -> None:
+    class Flaky(FakeSource):
+        def entry(self, entry_id: str) -> CatalogEntry | None:
+            if entry_id == "hb-bbbbbbbbbb":
+                raise RuntimeError("one bad record")
+            return super().entry(entry_id)
+
+    source = Flaky()
+    for entry_id in ("hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-cccccccccc"):
+        source.public[entry_id] = replace(row(entry_id), text_uk="Опис.")
+    service = CatalogService(world.store, source, world.reported.append)
+
+    assert service.reconcile() == 3
+
+    assert world.store.without_text() == {"hb-bbbbbbbbbb"}  # the others were read; it waits for the next start
+    assert [str(error) for error in world.reported] == ["one bad record"]
+    assert sorted(world.ids()) == ["hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-cccccccccc"]
