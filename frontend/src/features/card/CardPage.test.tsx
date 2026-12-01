@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ME, NOT_SIGNED_IN, stubApi } from "../../test/api";
 import { nav } from "../../app/navigation";
 import { ID, PROBLEM, libraryItem, problemBody } from "../../test/fixtures";
+import { REFERENCE_KEYS } from "../../test/referenceKeys";
 import { renderAt } from "../../test/render";
 import { CardPage } from "./CardPage";
 
@@ -424,5 +425,95 @@ describe("CardPage: the source of an open material", () => {
     expect(alert).toHaveTextContent("Ліміт вичерпано");
     expect(alert).toHaveTextContent("Не більше 200 записів на автора.");
     expect(alert).not.toHaveTextContent("за хвилину");
+  });
+});
+
+describe("CardPage: what the entry gives", () => {
+  const CLOAK = {
+    compendium: {
+      category: "item",
+      name_uk: "Латні обладунки Сходу",
+      text_uk: "Обладунок.",
+      data: {
+        item_type: "armor",
+        rarity: "rare",
+        item_base: { kind: "armor", key: "plate" },
+        magic_bonus: 1,
+        effects: {
+          format: 1,
+          charges: { max: 7, recharge: { on: "dawn", amount: "1d6+1" } },
+          grants: [{ id: "dv", type: "sense", sense: "darkvision", range: 60, mode: "set" }],
+          coverage: "partial",
+        },
+      },
+    },
+    mechanics: null,
+  };
+
+  it("lists the rows, the base with its bonus, the charges and the badge, for a guest", async () => {
+    open({
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("item") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: CLOAK },
+      "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+    });
+
+    expect(await screen.findByRole("heading", { level: 2, name: "Що дає на листі" })).toBeInTheDocument();
+    expect(await screen.findByText("Латна броня +1")).toBeInTheDocument();
+    expect(screen.getByText("7 зарядів · відновлюються на світанку: 1к6+1")).toBeInTheDocument();
+    expect(screen.getByText(/^Темний зір 60 фт — від предмета «Латні обладунки Сходу»$/)).toBeInTheDocument();
+    expect(screen.getByText("Частково автоматично")).toBeInTheDocument();
+  });
+
+  it("groups a class's feature effects under the feature and its level", async () => {
+    const klass = {
+      compendium: {
+        category: "class",
+        name_uk: "Вартовий",
+        text_uk: "Клас.",
+        data: {
+          homebrew: {
+            features: [
+              {
+                name: "Нічний зір",
+                level: 3,
+                text_uk: "…",
+                uses: null,
+                effects: { format: 1, grants: [{ id: "dv", type: "sense", sense: "darkvision", range: 60, mode: "set" }], coverage: "full" },
+              },
+              { name: "Без ефектів", level: 1, text_uk: "…", uses: null },
+            ],
+          },
+        },
+      },
+      mechanics: null,
+    };
+    open({
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("class") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: klass },
+      "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+    });
+
+    expect(await screen.findByRole("heading", { level: 3, name: "Нічний зір · 3-й рівень" })).toBeInTheDocument();
+    expect(screen.getByText("Автоматично на листі")).toBeInTheDocument();
+    expect(screen.queryByText(/Без ефектів/)).not.toBeInTheDocument();
+  });
+
+  it("shows nothing for an entry without effects, and still shows the rows when the labels cannot be loaded", async () => {
+    open({
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("spell") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPELL },
+    });
+    await screen.findByRole("heading", { level: 1, name: "Іскристий ланцюг" });
+    expect(screen.queryByText("Що дає на листі")).not.toBeInTheDocument();
+  });
+
+  it("works without the keys endpoint: the keys stand in for the labels", async () => {
+    open({
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("item") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: CLOAK },
+    });
+
+    expect(await screen.findByText("Що дає на листі")).toBeInTheDocument();
+    expect(await screen.findByText("Обладунок +1")).toBeInTheDocument();
   });
 });

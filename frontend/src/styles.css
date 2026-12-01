@@ -111,12 +111,17 @@
 
 .app-card-page > .hb-card,
 .app-card-meta,
+.app-gives,
 .app-source,
 .app-card-actions {
   justify-self: center;
   width: 100%;
   max-width: 420px;
 }
+
+/* What the entry gives on the sheet (Gives) */
+.app-gives-line { margin: 0; }
+.app-gives-rows { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); }
 
 /* The credit under an open material's card (SourceBlock) */
 .app-source {
