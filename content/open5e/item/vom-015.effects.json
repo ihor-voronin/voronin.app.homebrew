@@ -2,10 +2,25 @@
   "records": [
     {
       "source_key": "vom_leather-armor-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю. Броня захищає від одного з таких типів істот: аберації, звірі, небожителі, конструкти, дракони, елементалі, феї, дияволи, велетні, гуманоїди, чудовиська, слизи, рослини або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "AC bonus against attacks from one creature type, set by rarity: no number in the text (the +3 is only in the name), left as text",
-        "item_base (leather armor) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
+        "the AC bonus against one creature type is \"determined by its rarity\" and the text gives no number: note only, no magic_bonus (as scale mail of warding)"
       ]
     },
     {

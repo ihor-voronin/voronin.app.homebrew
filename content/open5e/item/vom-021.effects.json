@@ -30,10 +30,25 @@
     },
     {
       "source_key": "vom_sand-arrow",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "У разі влучання пісок забивається в металеву броню цілі: її швидкість зменшується на 10 футів, доки вона не очистить або не зніме броню. Крім того, ціль мусить успішно пройти рятівний кидок Статури з КС 11, інакше вона буде засліплена до кінця свого наступного ходу."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "on-hit speed reduction and the DC 11 Constitution save are effects on the target: text only",
-        "item_base (arrow) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
+        "on-hit speed reduction and the DC 11 Constitution save are effects on the target: a note at attacks"
       ]
     },
     {
