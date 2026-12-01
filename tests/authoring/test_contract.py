@@ -16,13 +16,15 @@ ENTRY_ID = "hb-abcdefgh23"
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 
-# SHA-256 of dnd-sheet `git show fa3b66b:contract/<file>`: the copies stay byte for byte.
-DND_SHEET_FA3B66B = {
-    "compendium-format.json": "e2f0d401ea380757688e72bb13b32586c5df312cf54e396959d4f284277a32a9",
+# SHA-256 of dnd-sheet `git show 61ceeaa:contract/<file>`: the copies stay byte for byte.
+DND_SHEET_61CEEAA = {
+    "compendium-format.json": "8e0a956f0735c31fc80862ec51b482845a7d8efe08aea75da087b158139701fe",
     "compendium-entry.schema.json": "482cb4ce31dcb62e1822d58b8be8b241dbb499249e6348ebc0ccc4067a0f99c3",
     "mechanics-format.json": "12a955dee9215bb9cfc29715a13571b64a67013e543e08ff3bd8859a6de59e45",
     "fixtures/homebrew/records.json": "bddb47ca902695e1b59afb6b906b76af02f989414a17d7deda1e29091f4c9c63",
     "fixtures/homebrew/wave2-library.json": "032158da738169b060b295929d76cfef9d7b5c4214155a41bf5f99ace9475bac",
+    "effects.schema.json": "5bc813eff41b7c86228f97727ffc486e1605a8e8f3a671d90e5da010a4cf719a",
+    "fixtures/homebrew/effects-library.json": "d3b7fabbcbbaf8dbec88fd17b99364995151f108fc06e350193c5f655594d85d",
 }
 
 
@@ -43,14 +45,14 @@ def paths(problems: list[Problem]) -> list[str]:
 
 
 def test_contract_files_are_byte_copies_of_dnd_sheet():
-    for name, digest in DND_SHEET_FA3B66B.items():
+    for name, digest in DND_SHEET_61CEEAA.items():
         assert hashlib.sha256((repo_contract_dir() / name).read_bytes()).hexdigest() == digest, name
 
 
 def test_readme_names_the_source_commit():
     first_line = (repo_contract_dir() / "README.md").read_text(encoding="utf-8").splitlines()[0]
 
-    assert "fa3b66b" in first_line
+    assert "61ceeaa" in first_line
     assert "dnd-sheet" in first_line
 
 
