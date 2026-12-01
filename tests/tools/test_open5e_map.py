@@ -13,12 +13,19 @@ from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, 
 from homebrew.imports.open5e import parse_record
 from tools.open5e.common import INCLUDED, KIND_BY_ENDPOINT, write_json
 from tools.open5e.map import (
+    SpellBook,
     Unmappable,
+    check_record,
     load_documents,
+    map_class,
     map_feat,
     map_item,
+    map_species,
     map_spell,
+    map_subclass,
     normalise_prerequisite,
+    read_species,
+    read_uses,
     run_map,
     source_of,
 )
@@ -51,11 +58,12 @@ def variant(record: dict, key: str, document: str, **changes) -> dict:
     return {**copy.deepcopy(record), "key": key, "document": {**record["document"], "key": document}, **changes}
 
 
-def raw_dir(tmp_path: Path, spells=None, items=None, feats=None) -> Path:
+def raw_dir(tmp_path: Path, *, spells=None, items=None, feats=None, species=None, classes=None) -> Path:
     """The fetch's layout (`documents.json`, `<endpoint>/<document>.json`) made of the given records."""
     raw = tmp_path / "raw"
     write_json(raw / "documents.json", json.loads((FIXTURES / "documents.json").read_text(encoding="utf-8")))
-    for endpoint, records in (("spells", spells), ("magicitems", items), ("feats", feats)):
+    kinds = (("spells", spells), ("magicitems", items), ("feats", feats), ("species", species), ("classes", classes))
+    for endpoint, records in kinds:
         by_document: dict[str, list] = {}
         for record in records if records is not None else []:
             by_document.setdefault(record["document"]["key"], []).append(record)
@@ -535,3 +543,507 @@ def test_report_lists_the_cards_authors_and_source_quirks(tmp_path: Path):
     assert "## Authors and source text" in report
     assert "- toh: Kelly Pawlik, Ben McFarland, and Brian Suskind (`AUTHORS`)" in report
     assert "- kp: Various" in report
+
+
+# --- wave 2: species ----------------------------------------------------------
+
+SPECIES, CLASSES = recorded("species"), recorded("classes")
+WAVE2_CONTRACT = pytest.mark.skip(reason="wave-2 contract not pinned yet")
+
+
+def species(key: str, **changes) -> dict:
+    return {**copy.deepcopy(SPECIES[key]), **changes}
+
+
+def with_trait(record: dict, name: str, desc: str) -> dict:
+    """`record` with the trait `name` reading `desc`."""
+    record = copy.deepcopy(record)
+    record["traits"] = [{**trait, "desc": desc} if trait["name"] == name else trait for trait in record["traits"]]
+    return record
+
+
+def test_species_numbers_come_from_the_trait_prose():
+    draft, parent = map_species(SPECIES["toh_alseid"])
+    assert parent is None
+    assert draft["name_en"] == draft["name_uk"] == "Alseid"
+    assert draft["mechanics"] == {
+        "subrace_of": None,
+        "size": ["medium"],
+        "speed": 40,
+        "ability_fixed": {"dex": 2, "wis": 1},
+        "ability_choice": None,
+        "skill_proficiencies": ["stealth"],
+        "skill_any": 0,
+        "weapon_proficiencies": [],
+        "tool_proficiencies": [],
+        "languages": ["common", "elvish"],
+        "languages_any_standard": 0,
+        "darkvision": 60,
+        "resistances": [],
+        "shared_cantrips": [],
+        "cantrip_choice": None,
+        "granted_spells": [],
+    }
+    assert draft["data"] == {
+        "ability_increases": {
+            "strength": 0,
+            "dexterity": 2,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 1,
+            "charisma": 0,
+        },
+        "size": "medium",
+        "speed": 40,
+        "subrace_of": None,
+    }
+    assert draft["features"] == []
+    # Every trait stays in the text, those read into numbers too (the sheet's readers want the whole species).
+    assert draft["text_uk"].startswith("Your alseid character has certain characteristics in common")
+    assert "\n\n**Speed.** Alseid are fast for their size, with a base walking speed of 40 feet." in draft["text_uk"]
+    assert "\n\n**Quadruped.** The mundane details" in draft["text_uk"]
+
+
+def test_species_mechanics_hold_exactly_the_contracts_species_fields():
+    contract = json.loads((repo_contract_dir() / "mechanics-format.json").read_text(encoding="utf-8"))
+    required = contract["files"]["origin"]["required_species"]
+    built_by_homebrew = {"name_en", "source_id", "edition"}  # the builder's own constants
+    assert list(map_species(SPECIES["toh_alseid"])[0]["mechanics"]) == [
+        key for key in required if key not in built_by_homebrew
+    ]
+
+
+def test_species_two_skills_size_without_a_full_stop_and_one_language():
+    mechanics = map_species(SPECIES["toh_catfolk"])[0]["mechanics"]
+    assert mechanics["skill_proficiencies"] == ["perception", "stealth"]
+    assert (mechanics["size"], mechanics["speed"], mechanics["darkvision"]) == (["medium"], 30, 60)
+    assert mechanics["languages"] == ["common"]
+
+
+def test_a_language_choice_and_resistances_and_superior_darkvision():
+    mechanics = map_species(SPECIES["toh_derro"])[0]["mechanics"]
+    assert mechanics["languages"] == ["dwarvish"]  # «your choice of Common or Undercommon» stays text
+    assert (mechanics["size"], mechanics["darkvision"]) == (["small"], 120)
+    fungoid = map_species(SPECIES["toh_acid-cap"])[0]["mechanics"]
+    assert fungoid["resistances"] == ["acid"] and fungoid["skill_proficiencies"] == ["athletics"]
+
+
+def test_a_subspecies_holds_only_its_own_numbers_and_names_its_parent():
+    draft, parent = map_species(SPECIES["toh_malkin"])
+    assert parent == "toh_catfolk"
+    mechanics = draft["mechanics"]
+    assert (mechanics["subrace_of"], mechanics["size"], mechanics["speed"]) == (None, [], None)
+    assert mechanics["ability_fixed"] == {"int": 1}
+    assert mechanics["skill_proficiencies"] == ["investigation"]
+    assert (mechanics["languages"], mechanics["darkvision"]) == ([], 0)
+    assert draft["data"]["subrace_of"] is None
+    assert (draft["data"]["size"], draft["data"]["speed"]) == (None, None)
+    assert draft["data"]["ability_increases"]["intelligence"] == 1
+
+
+@pytest.mark.parametrize(
+    ("key", "fixed", "choice"),
+    [
+        ("toh_erina", {"dex": 2}, {"count": 1, "amount": 1, "from": ["wis", "cha"]}),
+        ("toh_gearforged", {}, {"count": 2, "amount": 1, "from": ["str", "dex", "con", "int", "wis", "cha"]}),
+        ("toh_human-chassis", {}, {"count": 1, "amount": 1, "from": ["str", "dex", "con", "int", "wis", "cha"]}),
+        ("toh_delver", {}, {"count": 1, "amount": 1, "from": ["str", "dex"]}),
+    ],
+)
+def test_ability_score_choices(key: str, fixed: dict, choice: dict):
+    mechanics = read_species(SPECIES[key])["mechanics"]
+    assert (mechanics["ability_fixed"], mechanics["ability_choice"]) == (fixed, choice)
+
+
+def test_an_ability_choice_with_an_exception():
+    record = with_trait(
+        SPECIES["toh_human-chassis"],
+        "Ability Score Increase",
+        "One ability score of your choice, other than Constitution, increases by 2.",
+    )
+    choice = map_species(record)[0]["mechanics"]["ability_choice"]
+    assert choice == {"count": 1, "amount": 2, "from": ["str", "dex", "int", "wis", "cha"]}
+
+
+@pytest.mark.parametrize(
+    "desc",
+    [
+        "Your Wisdon score increases by 2.",  # a typo: an ability the mapper does not know
+        "Your Strength score increases by 1, and one other ability score increases by 1.",
+        "Your Strength score increases by 1 at 5th level.",
+    ],
+)
+def test_an_ability_score_increase_not_read_whole_is_unmappable(desc: str):
+    record = with_trait(SPECIES["toh_malkin"], "Ability Score Increase", desc)
+    with pytest.raises(Unmappable, match="ability score increase not read"):
+        map_species(record)
+
+
+def test_two_different_speeds_are_unmappable():
+    record = copy.deepcopy(SPECIES["toh_catfolk"])
+    record["traits"].append({"name": "Fleet", "desc": "Your base walking speed is 35 feet."})
+    with pytest.raises(Unmappable, match="walking speed: 30 or 35"):
+        map_species(record)
+
+
+def test_a_base_species_without_size_or_speed_is_unmappable():
+    with pytest.raises(Unmappable, match="no size"):
+        map_species(SPECIES["toh_gearforged"])  # «determined by your Race Chassis», which Open5e's chassis never say
+    no_speed = with_trait(SPECIES["toh_catfolk"], "Speed", "You are quick.")
+    with pytest.raises(Unmappable, match="no walking speed"):
+        map_species(no_speed)
+
+
+def test_a_species_without_traits_is_unmappable():
+    with pytest.raises(Unmappable, match="no traits"):
+        map_species(SPECIES["toh_shade"])
+
+
+def test_a_trait_with_anchored_uses_becomes_a_feature():
+    draft = map_species(SPECIES["toh_acid-cap"])[0]
+    assert draft["features"] == [
+        {
+            "name": "Acid Spores",
+            "level": 1,
+            "text_uk": SPECIES["toh_acid-cap"]["traits"][2]["desc"],
+            "uses": {"count": "con_mod", "per": "long"},
+        }
+    ]
+    assert "Acid Spores" not in draft["text_uk"]  # the builder writes the feature into the text itself
+    assert map_species(SPECIES["toh_pantheran"])[0]["features"][0]["uses"] == {
+        "count": "proficiency_bonus",
+        "per": "long",
+    }
+    charge = read_species(SPECIES["toh_minotaur"])["features"][0]
+    assert (charge["name"], charge["uses"]) == ("Charge", {"count": "con_mod", "per": "long"})
+
+
+@pytest.mark.parametrize(
+    ("desc", "uses"),
+    [
+        ("Once you use this feature, you can't use it again until you finish a short or long rest.", (1, "short")),
+        ("Once you use this trait, you can't use it again until you finish a long rest.", (1, "long")),
+        (
+            "You can use it a number of times equal to your proficiency bonus. You regain all expended uses when "
+            "you finish a short or long rest.",
+            ("proficiency_bonus", "short"),
+        ),
+        (
+            "You can use it a number of times equal to your Wisdom modifier (minimum of once), and you regain all "
+            "expended uses when you finish a long rest.",
+            ("wis_mod", "long"),
+        ),
+        ("You can use it a number of times equal to your proficiency bonus.", None),  # no rest given
+        ("You can't use this trait again until you finish a short or long rest.", None),  # not an anchored phrase
+        (
+            "You can use it a number of times equal to your Charisma modifier (a minimum of 1) + your proficiency "
+            "bonus. You regain expended uses when you finish a long rest.",
+            None,
+        ),
+        (
+            "You can use it a number of times equal to your proficiency bonus, and you regain all expended uses of "
+            "it when you finish a long rest. At 10th level, you regain all expended uses of this feature when you "
+            "finish a short or long rest.",
+            None,  # two rests: ambiguous
+        ),
+    ],
+)
+def test_uses_only_from_anchored_phrases(desc: str, uses):
+    expected = None if uses is None else {"count": uses[0], "per": uses[1]}
+    assert read_uses(desc) == expected
+
+
+def run2(tmp_path: Path, spells=None, species=None, classes=None):
+    out = tmp_path / "out"
+    raw = raw_dir(tmp_path, spells=spells, species=species, classes=classes)
+    return run_map(raw, out, FIXTURES / "dnd_names.json"), out
+
+
+def test_species_the_dnd_sheet_offers_are_skipped_with_their_subspecies(tmp_path: Path):
+    keys = ["toh_minotaur", "toh_bhain-kwai", "toh_drow", "toh_delver", "open5e_stoor-halfling"]
+    outcomes, out = run2(tmp_path, species=[SPECIES[key] for key in keys])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert {key: by_key[key].status for key in keys} == dict.fromkeys(keys, "skipped-dnd")
+    assert "Dark Elf (Drow)" in by_key["toh_delver"].reason
+    assert "Stout Halfling" in by_key["open5e_stoor-halfling"].reason
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "- `toh_bhain-kwai` Bhain Kwai:" in report
+
+
+def test_a_subspecies_of_a_species_not_imported_is_not_imported(tmp_path: Path):
+    outcomes, _ = run2(tmp_path, species=[SPECIES["toh_gearforged"], SPECIES["toh_human-chassis"]])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert by_key["toh_gearforged"].status == "unmappable"
+    assert by_key["toh_human-chassis"].status == "unmappable"
+    assert by_key["toh_human-chassis"].reason.startswith("its parent `toh_gearforged` is not imported: no size")
+
+
+def test_species_and_subspecies_go_to_one_batch_with_the_parent_key(tmp_path: Path):
+    keys = ["toh_catfolk", "toh_malkin", "toh_alseid", "toh_shade", "toh_derro", "toh_far-touched"]
+    outcomes, out = run2(tmp_path, species=[SPECIES[key] for key in keys])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert by_key["toh_shade"].status == "unmappable"
+    assert by_key["toh_malkin"].status == "mapped", by_key["toh_malkin"].reason
+    records = batch(out, "species/toh-001.en.json")
+    assert [record["source_key"] for record in records] == [
+        "toh_alseid",
+        "toh_catfolk",
+        "toh_derro",
+        "toh_far-touched",
+        "toh_malkin",
+    ]
+    malkin = next(record for record in records if record["source_key"] == "toh_malkin")
+    assert list(malkin) == ["source_key", "kind", "draft", "source", "parent_key"]
+    assert (malkin["kind"], malkin["parent_key"]) == ("species", "toh_catfolk")
+    assert malkin["source"]["url"] == "https://open5e.com/species/toh_malkin"
+    assert "parent_key" not in records[0]
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "| toh | species | 6 | 5 | 0 | 0 | 1 |" in report
+
+
+def test_species_batches_hold_20_records(tmp_path: Path):
+    many = [variant(SPECIES["toh_catfolk"], f"toh_people-{n:02d}", "toh", name=f"People {n:02d}") for n in range(21)]
+    _, out = run2(tmp_path, species=many)
+    assert len(batch(out, "species/toh-001.en.json")) == 20
+    assert len(batch(out, "species/toh-002.en.json")) == 1
+
+
+def test_a_species_name_dnd_has_is_skipped(tmp_path: Path):
+    halfling = variant(SPECIES["toh_catfolk"], "toh_halfling", "toh", name="Halfling")
+    outcomes, _ = run2(tmp_path, species=[halfling])
+    assert (outcomes[0].status, outcomes[0].reason) == ("skipped-dnd", "dnd-sheet has a species named 'Halfling'")
+
+
+# --- wave 2: subclasses and classes -------------------------------------------
+
+HUNT_SPELLS = {
+    "bloodbound": "deepm_bloodbound",
+    "illuminate spoor": "deepm_illuminate-spoor",
+    "instant snare": "deepm_instant-snare",
+    "mark prey": "deepm_mark-prey",
+    "going in circles": "deepm_going-in-circles",
+    "tracer": "deepm_tracer",
+    "heart seeking arrow": "deepm_heart-seeking-arrow",
+    "hunting stand": "deepm_hunting-stand",
+    "harrying hounds": "deepm_harrying-hounds",
+    "maim": "deepm_maim",
+}
+
+
+def test_subclass_features_by_level_class_and_prepared_spells():
+    draft, parent = map_subclass(CLASSES["toh_hunt-domain"], SpellBook(HUNT_SPELLS))
+    assert parent is None
+    data = draft["data"]
+    assert (data["class"], data["level"]) == ("cleric", 1)
+    assert data["subclass_spells"]["mode"] == "prepared"
+    assert data["subclass_spells"]["by_level"] == {
+        "1": [{"open5e": "deepm_bloodbound"}, {"open5e": "deepm_illuminate-spoor"}],
+        "3": [{"open5e": "deepm_instant-snare"}, {"open5e": "deepm_mark-prey"}],
+        "5": [{"open5e": "deepm_going-in-circles"}, {"open5e": "deepm_tracer"}],
+        "7": [{"open5e": "deepm_heart-seeking-arrow"}, {"open5e": "deepm_hunting-stand"}],
+        "9": [{"open5e": "deepm_harrying-hounds"}, {"open5e": "deepm_maim"}],
+    }
+    assert [(feature["name"], feature["level"]) for feature in draft["features"]] == [
+        ("Blessing of the Hunter", 1),
+        ("Bonus Proficiency", 1),
+        ("Hunt Domain Spells", 1),
+        ("Channel Divinity: Heart Strike", 2),
+        ("Pack Hunter", 6),
+        ("Divine Strike", 8),
+        ("Deadly Stalker", 17),
+    ]
+    assert draft["mechanics"] is None
+    assert draft["text_uk"].startswith("Many terrible creatures prey on the villages")
+
+
+def test_subclass_spells_dnd_has_are_named_by_its_english_name():
+    draft, _ = map_subclass(CLASSES["toh_oath-of-safeguarding"], SpellBook({}))
+    by_level = draft["data"]["subclass_spells"]["by_level"]
+    assert by_level["3"] == [{"name_en": "Longstrider"}, {"name_en": "Shield of Faith"}]  # «*longstrider,*»
+    assert list(by_level) == ["3", "5", "9", "13", "17"]
+    assert draft["data"]["subclass_spells"]["mode"] == "prepared"
+
+
+def test_srd_names_of_subclass_spells_are_dnds_book_names():
+    draft, _ = map_subclass(CLASSES["toh_circle-of-bees"], SpellBook({"bombardment of stings": "toh_stings"}))
+    assert {"name_en": "Rary’s Telepathic Bond"} in draft["data"]["subclass_spells"]["by_level"]["9"]
+
+
+def test_levelless_features_go_to_the_prose():
+    draft, _ = map_subclass(CLASSES["toh_oath-of-safeguarding"], SpellBook({}))
+    names = [feature["name"] for feature in draft["features"]]
+    assert "Oath Spells" not in names and "Tenets of Safeguarding" not in names
+    assert "\n\n### Oath Spells\n\nYou gain oath spells at the paladin levels" in draft["text_uk"]
+    assert "\n\n### Tenets of Safeguarding\n\nPaladins undertaking" in draft["text_uk"]
+    assert draft["data"]["level"] == 3
+
+
+def test_expanded_spells_by_spell_level_are_given_by_warlock_level():
+    draft, _ = map_subclass(CLASSES["toh_old-wood"], SpellBook({}))
+    spells = draft["data"]["subclass_spells"]
+    assert spells["mode"] == "expanded"
+    assert list(spells["by_level"]) == ["1", "3", "5", "7", "9"]  # spell levels 1st–5th
+    assert spells["by_level"]["5"] == [{"name_en": "Conjure Animals"}, {"name_en": "Protection from Energy"}]
+    assert draft["data"]["class"] == "warlock"
+
+
+def test_a_spell_table_without_a_leading_pipe_or_with_a_garbled_separator():
+    blood = map_subclass(CLASSES["tdcs_blood-domain"], SpellBook({}))[0]["data"]["subclass_spells"]["by_level"]
+    assert blood["1"] == [{"name_en": "Sleep"}, {"name_en": "Ray of Sickness"}]
+    storm = next(f for f in CLASSES["open5e_storm-domain"]["features"] if f["name"].startswith("Storm Domain Spells"))
+    record = copy.deepcopy(CLASSES["tdcs_blood-domain"])
+    record["features"] = [f for f in record["features"] if "Spells" not in f["name"]] + [storm]
+    by_level = map_subclass(record, SpellBook({}))[0]["data"]["subclass_spells"]["by_level"]
+    assert by_level["1"] == [{"name_en": "Fog Cloud"}, {"name_en": "Thunderwave"}]
+
+
+def test_a_subclass_spell_neither_dnd_nor_wave_1_has_is_unmappable():
+    hunt = dict(HUNT_SPELLS)
+    del hunt["bloodbound"]
+    with pytest.raises(Unmappable, match="spells neither dnd-sheet nor wave 1 has: bloodbound"):
+        map_subclass(CLASSES["toh_hunt-domain"], SpellBook(hunt))
+
+
+def test_a_spell_table_with_several_spell_columns_is_unmappable():
+    with pytest.raises(Unmappable, match="spell table of 5 columns"):
+        map_subclass(CLASSES["toh_animal-lords"], SpellBook({}))
+
+
+def test_a_subclass_without_features_is_unmappable():
+    with pytest.raises(Unmappable, match="no features"):
+        map_subclass(CLASSES["toh_path-of-hellfire"], SpellBook({}))
+
+
+def test_subclass_feature_uses():
+    features = {f["name"]: f for f in map_subclass(CLASSES["toh_cantrip-adept"], SpellBook({}))[0]["features"]}
+    assert features["Empowered Cantrips"]["uses"] == {"count": "proficiency_bonus", "per": "long"}
+    assert features["Arcane Alacrity"]["uses"] is None  # long, and short or long from 10th level: ambiguous
+    tactics = map_subclass(CLASSES["toh_college-of-tactics"], SpellBook({}))[0]["features"]
+    assert all(feature["uses"] is None or feature["uses"]["count"] != "cha_mod" for feature in tactics)
+
+
+def test_a_subclass_of_an_open5e_class_names_it_as_its_parent():
+    draft, parent = map_subclass(CLASSES["a5e_gambling-general"], SpellBook({}))
+    assert parent == "a5e_marshal"
+    assert draft["data"]["class"] is None
+
+
+def test_a_subclass_of_a_class_dnd_has_not_is_unmappable():
+    record = copy.deepcopy(CLASSES["toh_hunt-domain"])
+    record["subclass_of"] = {"name": "Mystic", "key": "srd_mystic"}
+    with pytest.raises(Unmappable, match="class 'mystic'"):
+        map_subclass(record, SpellBook(HUNT_SPELLS))
+
+
+def test_the_marshal_class_is_unmappable_without_guessing():
+    with pytest.raises(Unmappable) as raised:
+        map_class(CLASSES["a5e_marshal"])
+    reason = str(raised.value)
+    assert "saving throws: Constitution, Wisdom in its data, Wisdom, Charisma in its text" in reason
+    assert "multiclass requirements" in reason
+
+
+def test_originals_are_skipped_and_marshal_takes_its_subclasses_along(tmp_path: Path):
+    keys = [
+        "open5e_storm-domain",
+        "open5e_abjurationist",
+        "open5e_circle-of-the-many",
+        "a5e_marshal",
+        "a5e_gambling-general",
+        "toh_path-of-hellfire",
+        "toh_animal-lords",
+    ]
+    outcomes, out = run2(tmp_path, classes=[CLASSES[key] for key in keys])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    for key in keys[:3]:
+        assert by_key[key].status == "skipped-dnd", key
+        assert "an Open5e Original" in by_key[key].reason
+    assert by_key["a5e_marshal"].category == "class"
+    assert by_key["a5e_marshal"].status == "unmappable"
+    assert by_key["a5e_gambling-general"].status == "unmappable"
+    assert by_key["a5e_gambling-general"].reason.startswith("its class `a5e_marshal` is not imported")
+    assert {by_key[key].status for key in keys[5:]} == {"unmappable"}
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "| a5e-ag | class | 1 | 0 | 0 | 0 | 1 |" in report
+    assert "| open5e | subclass | 3 | 0 | 3 | 0 | 0 |" in report
+    assert "### class (1)" in report
+
+
+def test_a_subclass_whose_spell_is_missing_is_reported(tmp_path: Path):
+    outcomes, out = run2(tmp_path, classes=[CLASSES["toh_hunt-domain"]])
+    assert outcomes[0].status == "unmappable"
+    assert "bloodbound" in outcomes[0].reason
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "`toh_hunt-domain` Hunt Domain: spells neither dnd-sheet nor wave 1 has" in report
+
+
+def wave1_spell(name: str, key: str) -> dict:
+    return variant(SPELLS["deepm_abhorrent-apparition"], key, "deepm", name=name)
+
+
+@WAVE2_CONTRACT
+def test_subclass_spells_resolve_to_this_runs_wave_1_spells(tmp_path: Path):
+    spells = [wave1_spell(name.title(), key) for name, key in HUNT_SPELLS.items()]
+    outcomes, out = run2(tmp_path, spells=spells, classes=[CLASSES["toh_hunt-domain"]])
+    hunt = next(outcome for outcome in outcomes if outcome.key == "toh_hunt-domain")
+    assert hunt.status == "mapped", hunt.reason
+    record = batch(out, "subclass/toh-001.en.json")[0]
+    assert record["draft"]["data"]["subclass_spells"]["by_level"]["1"][0] == {"open5e": "deepm_bloodbound"}
+
+
+def test_subclass_spells_find_this_runs_wave_1_spells(tmp_path: Path):
+    """What the skipped test above checks end to end, short of the contract (it holds after the re-pin too)."""
+    spells = [wave1_spell(name.title(), key) for name, key in HUNT_SPELLS.items()]
+    outcomes, _ = run2(tmp_path, spells=spells, classes=[CLASSES["toh_hunt-domain"]])
+    hunt = next(outcome for outcome in outcomes if outcome.key == "toh_hunt-domain")
+    assert "spells neither" not in hunt.reason
+
+
+@WAVE2_CONTRACT
+def test_every_wave_2_batch_record_builds_once_its_refs_are_resolved(tmp_path: Path):
+    _, out = run2(tmp_path, species=list(SPECIES.values()), classes=list(CLASSES.values()))
+    files = sorted(out.rglob("*.en.json"))
+    assert {path.parent.name for path in files} == {"species", "subclass"}
+    parents = {raw["source_key"]: raw for path in files for raw in json.loads(path.read_text("utf-8"))["records"]}
+    for raw in parents.values():
+        assert check_record(raw, CONTRACT, parents) == [], raw["source_key"]
+
+
+def test_subclass_batches_hold_10_records(tmp_path: Path):
+    blood = CLASSES["tdcs_blood-domain"]
+    many = [variant(blood, f"tdcs_domain-{n:02d}", "tdcs", name=f"Domain {n:02d}") for n in range(11)]
+    for record in many:  # no subclass_spells (the pinned contract does not know them yet)
+        record["features"] = [f for f in record["features"] if "Spells" not in f["name"]]
+    outcomes, out = run2(tmp_path, classes=many)
+    assert {outcome.status for outcome in outcomes} == {"mapped"}, [o.reason for o in outcomes]
+    assert len(batch(out, "subclass/tdcs-001.en.json")) == 10
+    assert [r["source_key"] for r in batch(out, "subclass/tdcs-002.en.json")] == ["tdcs_domain-10"]
+    record = batch(out, "subclass/tdcs-001.en.json")[0]
+    assert "parent_key" not in record and record["draft"]["data"] == {"class": "cleric", "level": 1}
+    assert record["source"]["url"] == "https://open5e.com/classes/tdcs_domain-00"
+
+
+def test_a_subclass_name_dnd_has_is_skipped(tmp_path: Path):
+    tempest = variant(CLASSES["tdcs_blood-domain"], "tdcs_tempest", "tdcs", name="Tempest Domain")
+    outcomes, _ = run2(tmp_path, classes=[tempest])
+    assert outcomes[0].status == "skipped-dnd"
+    assert outcomes[0].reason == "dnd-sheet has a subclass named 'Tempest Domain'"
+
+
+def test_check_resolves_a_subspecies_parent_as_the_import_will():
+    """The parent's size and speed stand in for the merge the builder does (Task 3), so the check sees a whole
+    species; `parent_key` and the refs become the import's ids."""
+    source = {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_malkin",
+    }
+    catfolk = {"source_key": "toh_catfolk", "kind": "species", "draft": map_species(SPECIES["toh_catfolk"])[0]}
+    draft, parent = map_species(SPECIES["toh_malkin"])
+    malkin = {"source_key": "toh_malkin", "kind": "species", "draft": draft, "source": source, "parent_key": parent}
+    assert check_record(malkin, CONTRACT, {"toh_catfolk": catfolk}) == []
+    assert check_record(malkin, CONTRACT, {}) != []  # no parent: no size, no speed

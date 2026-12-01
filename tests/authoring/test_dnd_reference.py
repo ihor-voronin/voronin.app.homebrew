@@ -2,6 +2,7 @@ import pytest
 
 from homebrew.authoring.domain.dnd_reference import (
     dnd_class,
+    dnd_names,
     dnd_shown_names,
     dnd_species,
     dnd_spell,
@@ -39,6 +40,13 @@ def test_shown_names():
     assert dnd_shown_names("subclass")
     with pytest.raises(ValueError):
         dnd_shown_names("feat")
+
+
+def test_english_names_of_species_and_subclasses():
+    assert "Halfling" in {en for _, en in dnd_names("species")}
+    assert "Tempest Domain" in {en for _, en in dnd_names("subclass")}
+    with pytest.raises(ValueError):
+        dnd_names("spell")
 
 
 def test_ukrainian_names_come_from_translations():

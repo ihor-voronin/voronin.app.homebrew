@@ -20,7 +20,13 @@ stricter, with homebrew's own rules:
   characters or more at 60–180% of the English length; and has about as many sentences as the English (`SENTENCES`;
   a Ukrainian abbreviation such as «див.» or «т. д.» never ends one);
 - `name_uk` has no parentheses (the site adds the English) and, for a name dnd-sheet has, is dnd-sheet's
-  (`translation/names/`, corrected by `translation/names-override.yml`), except the records in `SAME_NAME_AS_DND`.
+  (`translation/names/`, corrected by `translation/names-override.yml`), except the records in `SAME_NAME_AS_DND`;
+- a species or subclass `name_uk` is no `name-clash`: not (normalised: case, apostrophes, spaces) a name dnd-sheet
+  shows for its own species or subclasses (the pinned dnd reference), another record's of the batch, or one of the
+  other translated batches of the kind (the `*.uk.json` next to the file);
+- a feature's name and text are translated (its level and uses stay as in the English);
+- every number of a species' `mechanics` (speed, darkvision, ability increases and choice) is in the English text
+  (its traits and features): the mapper read it from there, so a number the text does not have is a mapper bug.
 """
 
 import argparse
@@ -34,6 +40,7 @@ from pathlib import Path
 
 import yaml
 
+from homebrew.authoring.domain.dnd_reference import SHOWN_CATEGORIES, dnd_shown_names, normalise_name
 from tools.open5e.common import REPO, SAME_NAME_AS_DND, compact_name
 
 #: The translation kit: dnd-sheet's pinned rules, glossary and names (`SOURCE`), homebrew's avoid list and name
@@ -352,6 +359,12 @@ def _compare(path: str, en: object, uk: object, prose: dict[str, bool], texts: l
     it is prose) are collected in `texts` for `_check_pair`."""
     if path in prose:
         texts.append((path, en, uk, prose[path]))
+    elif path == "draft.features" and isinstance(en, list) and isinstance(uk, list):
+        if len(en) != len(uk):
+            yield f"змінено {path}: вмінь було {len(en)}, стало {len(uk)}"
+            return
+        for index, (one_en, one_uk) in enumerate(zip(en, uk, strict=True)):
+            yield from _compare(f"{path}.{index}", one_en, one_uk, prose, texts)
     elif isinstance(en, dict) and isinstance(uk, dict):
         prefix = f"{path}." if path else ""
         yield from (f"немає поля {prefix}{name}" for name in en if name not in uk)
@@ -364,8 +377,11 @@ def _compare(path: str, en: object, uk: object, prose: dict[str, bool], texts: l
 
 
 def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
+    yield from _mechanics_in_text(en)
     prose = {"draft.name_uk": False, "draft.text_uk": True}
     prose |= {f"draft.data.{field}": True for field in TEXT_DATA.get(en["kind"], ())}
+    for index, _ in enumerate(en["draft"].get("features") or []):
+        prose |= {f"draft.features.{index}.name": False, f"draft.features.{index}.text_uk": True}
     texts: list[tuple[str, object, object, bool]] = []
     yield from _compare("", en, uk, prose, texts)
     for path, english, translated, is_prose in texts:
@@ -407,6 +423,24 @@ def _check_name(en: dict, name_uk: str, rules: Rules) -> Iterator[str]:
         )
 
 
+def _mechanics_in_text(en: dict) -> Iterator[str]:
+    """A species' mechanics number the English text (and its features' texts) does not have."""
+    mechanics = en["draft"].get("mechanics")
+    if en["kind"] != "species" or not isinstance(mechanics, dict):
+        return
+    features = en["draft"].get("features") or []
+    numbers = _numbers("\n\n".join([en["draft"]["text_uk"], *(f.get("text_uk") or "" for f in features)]))
+    found: list[tuple[str, object]] = [("speed", mechanics.get("speed"))]
+    if mechanics.get("darkvision"):
+        found.append(("darkvision", mechanics["darkvision"]))
+    found += [(f"ability_fixed.{key}", value) for key, value in (mechanics.get("ability_fixed") or {}).items()]
+    if isinstance(mechanics.get("ability_choice"), dict):
+        found.append(("ability_choice.amount", mechanics["ability_choice"].get("amount")))
+    for path, value in found:
+        if isinstance(value, int) and str(value) not in numbers:
+            yield f"mechanics.{path}: числа {value} немає в англійському тексті"
+
+
 # --- a batch ------------------------------------------------------------------
 
 
@@ -415,8 +449,9 @@ def _records(batch: object) -> list | None:
     return records if isinstance(records, list) else None
 
 
-def check_batch(en: object, uk: object, rules: Rules) -> list[Problem]:
-    """Every problem of the translated batch `uk` against the English batch `en` (both as read from JSON)."""
+def check_batch(en: object, uk: object, rules: Rules, taken: dict[str, str] | None = None) -> list[Problem]:
+    """Every problem of the translated batch `uk` against the English batch `en` (both as read from JSON). `taken`:
+    the Ukrainian names of species and subclasses in the other batches of the kind (`taken_names`)."""
     english, translated = _records(en), _records(uk)
     if english is None:
         return [Problem("файл", "англійський файл не є пакетом (немає списку records)")]
@@ -440,10 +475,48 @@ def check_batch(en: object, uk: object, rules: Rules) -> list[Problem]:
             problems.append(Problem(key, "немає запису в перекладі"))
             continue
         problems += [Problem(key, reason) for reason in _check_record(record, by_key[key], rules)]
+    problems += _name_clashes(english, by_key, taken or {})
     problems += [
         Problem(key, "зайвий запис: в англійському файлі його немає") for key in by_key if key not in english_keys
     ]
     return problems
+
+
+def _name_clashes(english: list, by_key: dict[str, dict], taken: dict[str, str]) -> list[Problem]:
+    """`name-clash`: a species or subclass whose Ukrainian name (normalised) dnd-sheet shows for its own of the
+    category, an earlier record of the batch has, or another batch of the kind has (`taken`)."""
+    found: list[Problem] = []
+    seen: dict[str, str] = {}
+    for record in english:
+        kind, translated = record["kind"], by_key.get(record["source_key"])
+        draft = translated.get("draft") if isinstance(translated, dict) else None
+        name = draft.get("name_uk") if isinstance(draft, dict) else None
+        if kind not in SHOWN_CATEGORIES or not isinstance(name, str) or not name.strip():
+            continue
+        key, shown = record["source_key"], normalise_name(name.strip())
+        what = {"species": "вид", "subclass": "підклас"}[kind]
+        if shown in dnd_shown_names(kind):
+            found.append(Problem(key, f"draft.name_uk: name-clash: «{name}» — так називається {what} у dnd-sheet"))
+        elif clash := seen.get(shown) or taken.get(shown):
+            found.append(Problem(key, f"draft.name_uk: name-clash: «{name}» уже має {clash}"))
+        seen.setdefault(shown, key)
+    return found
+
+
+def taken_names(path: Path) -> dict[str, str]:
+    """The Ukrainian names of species and subclasses in the other translated batches next to `path` (normalised →
+    `<file>, <source_key>`)."""
+    found: dict[str, str] = {}
+    for other in sorted(path.parent.glob("*.uk.json")):
+        if other.resolve() == path.resolve():
+            continue
+        content, error = _read(other)
+        for record in (_records(content) or []) if error is None else []:
+            draft = record.get("draft") if isinstance(record, dict) else None
+            name = draft.get("name_uk") if isinstance(draft, dict) else None
+            if record.get("kind") in SHOWN_CATEGORIES and isinstance(name, str) and name.strip():
+                found.setdefault(normalise_name(name.strip()), f"{other.name}, {record.get('source_key')}")
+    return found
 
 
 def english_path(path: Path) -> Path | None:
@@ -479,7 +552,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if en_error or uk_error:
             problems = [Problem("файл", f"невалідний JSON — {en_error or uk_error}")]
         else:
-            problems = check_batch(en, uk, rules)
+            problems = check_batch(en, uk, rules, taken_names(path))
         for problem in problems:
             sys.stdout.write(problem.line() + "\n")
         count = len(_records(uk) or [])

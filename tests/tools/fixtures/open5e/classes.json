@@ -1,0 +1,2725 @@
+[
+  {
+    "key": "toh_hunt-domain",
+    "features": [
+      {
+        "key": "toh_hunt-domain_blessing-of-the-hunter",
+        "name": "Blessing of the Hunter",
+        "desc": "At 1st level, you gain proficiency in Survival. You can use your action to touch a willing creature other than yourself to give it advantage on Wisdom (Survival) checks. This blessing lasts for 1 hour or until you use this feature again.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_hunt-domain_bonus-proficiency",
+        "name": "Bonus Proficiency",
+        "desc": "At 1st level, you gain proficiency with martial weapons.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_hunt-domain_channel-divinity-heart-strike",
+        "name": "Channel Divinity: Heart Strike",
+        "desc": "Starting at 2nd level, you can use your Channel Divinity to inflict grievous wounds. When you hit a creature with a weapon attack, you can use your Channel Divinity to add +5 to the attack's damage. If you score a critical hit with the attack, add +10 to the attack's damage instead.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_hunt-domain_deadly-stalker",
+        "name": "Deadly Stalker",
+        "desc": "At 17th level, you can use an action to describe or name a creature that is familiar to you or that you can see within 120 feet. For 24 hours or until the target is dead, whichever occurs first, you have advantage on Wisdom (Survival) checks to track your target and Wisdom (Perception) checks to detect your target. In addition, you have advantage on weapon attack rolls against the target. You can't use this feature again until you finish a short or long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 17,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_hunt-domain_divine-strike",
+        "name": "Divine Strike",
+        "desc": "At 8th level, you gain the ability to infuse your weapon strikes with divine energy. Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 damage of the same type dealt by the weapon to the target. When you reach 14th level, the extra damage increases to 2d8.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 8,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_hunt-domain_hunt-domain-spells",
+        "name": "Hunt Domain Spells",
+        "desc": "Cleric Level | Spells                                 |\r\n|--------------|----------------------------------------|\r\n| 1st          | *bloodbound*, *illuminate spoor*       |\r\n| 3rd          | *instant snare*, *mark prey*           |\r\n| 5th          | *going in circles*, *tracer*           |\r\n| 7th          | *heart-seeking arrow*, *hunting stand* |\r\n| 9th          | *harrying hounds*, *maim*              |",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_hunt-domain_pack-hunter",
+        "name": "Pack Hunter",
+        "desc": "Starting at 6th level, when an ally within 30 feet of you makes a weapon attack roll against a creature you attacked within this round, you can use your reaction to grant that ally advantage on the attack roll.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Cleric",
+      "key": "srd_cleric"
+    },
+    "name": "Hunt Domain",
+    "desc": "Many terrible creatures prey on the villages, towns, and inns that dot the forests of Midgard. When such creatures become particularly aggressive or can't be dissuaded by local druids, the settlements often call on servants of gods of the hunt to solve the problem.\n  Deities devoted to hunting value champions who aid skillful hunters or who lead hunts themselves. Similarly, deities focused on protecting outlier settlements or who promote strengthening small communities also value such clerics. While these clerics might not have the utmost capability for tracking and killing prey, their gods grant them blessings to ensure successful hunts. These clerics might use their abilities to ensure their friends and communities have sufficient food to survive difficult times, or they might enjoy the sport of pursuing and slaying intelligent prey.",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_mercy-domain",
+    "features": [
+      {
+        "key": "toh_mercy-domain_bolster-the-living",
+        "name": "Bolster the Living",
+        "desc": "At 6th level, you gain the ability to manipulate a portion of the lifeforce that escapes a creature as it perishes. When a creature you can see dies within 30 feet of you, you can use your reaction to channel a portion of that energy into a friendly creature you can see within 30 feet of you. The friendly creature gains a bonus to attack and damage rolls equal to half your proficiency bonus until the end of its next turn.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_mercy-domain_bonus-proficiencies",
+        "name": "Bonus Proficiencies",
+        "desc": "When you choose this domain at 1st level, you take your place on the line between the two aspects of mercy: healing and killing. You gain proficiency in the Medicine skill and with the poisoner's kit. In addition, you gain proficiency with heavy armor and martial weapons.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_mercy-domain_channel-divinity-involuntary-aid",
+        "name": "Channel Divinity: Involuntary Aid",
+        "desc": "Starting at 2nd level, you can use your Channel Divinity to wrest the lifeforce from an injured creature and use it to heal allies. As an action, you present your holy symbol to one creature you can see within 30 feet of you that doesn't have all of its hit points. The target must make a Wisdom saving throw, taking radiant or necrotic damage (your choice) equal to three times your cleric level on a failed save, or half as much damage on a successful one. Then, one friendly creature you can see within 30 feet of you regains a number of hit points equal to the amount of damage dealt to the target.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_mercy-domain_divine-strike-of-mercy",
+        "name": "Divine Strike of Mercy",
+        "desc": "At 8th level, you gain the ability to infuse your weapon strikes with the dual nature of mercy. Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d6 radiant or necrotic damage (your choice) to the target. If the target dies from this attack, a friendly creature you can see within 5 feet of you regains hit points equal to half the damage dealt. If no friendly creature is within 5 feet of you, you regain the hit points instead. When you reach 14th level, the extra damage increases to 2d6.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 8,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_mercy-domain_hand-of-grace-and-execution",
+        "name": "Hand of Grace and Execution",
+        "desc": "At 17th level, you imbue the two sides of mercy into your spellcasting. Once on each of your turns, if you cast a spell that restores hit points to one creature or deals damage to one creature, you can add your proficiency bonus to the amount of hit points restored or damage dealt.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 17,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_mercy-domain_mercy-domain-spells",
+        "name": "Mercy Domain Spells",
+        "desc": "Cleric Level | Spells                              |\r\n|--------------|-------------------------------------|\r\n| 1st          | *divine favor*, *healing word*      |\r\n| 3rd          | *aid*, *ray of enfeeblement*        |\r\n| 5th          | *bardo*, *revivify*                 |\r\n| 7th          | *death ward*, *sacrificial healing* |\r\n| 9th          | *antilife shell*, *raise dead*      |",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_mercy-domain_threshold-guardian",
+        "name": "Threshold Guardian",
+        "desc": "Also at 1st level, when you hit a creature that doesn't have all of its hit points with a melee weapon attack, the weapon deals extra radiant or necrotic damage (your choice) equal to half your proficiency bonus.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Cleric",
+      "key": "srd_cleric"
+    },
+    "name": "Mercy Domain",
+    "desc": "Mercy can mean promoting healing instead of harm, but it can also mean ending suffering with a quick death. These often-contradictory ideals are the two sides of mercy. The tenets of deities who embody mercy promote ways to end bloody conflicts or deliver healing magics to those in need. While mercy for some may be benevolent, for others it is decidedly not so. More pragmatic mercy gods teach the best method to relieve the agony and torment brought on by monsters and the forces of evil is to bring about the end of that evil.",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_oath-of-safeguarding",
+    "features": [
+      {
+        "key": "toh_oath-of-safeguarding_aura-of-preservation",
+        "name": "Aura of Preservation",
+        "desc": "Beginning at 7th level, you emit an aura of safety while you're not incapacitated. The aura extends 10 feet from you in every direction. The first time you or a friendly creature within the aura would take damage from a weapon attack between the end of your previous turn and the start of your next turn, the target of the attack has resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks. In addition, each friendly creature within the aura has advantage on death saving throws.\n  When you reach 18th level in this class, the range of this aura increases to 30 feet, and friendly creatures within 10 feet of you have resistance to all bludgeoning, piercing, and slashing damage.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 7,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_oath-of-safeguarding_battlefield-controller",
+        "name": "Battlefield Controller",
+        "desc": "Starting at 15th level, you can't be shoved. When a hostile creature within 10 feet of you moves more than 10 feet away from you, you can use your reaction to move up to 10 feet and make an attack against that creature.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 15,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_oath-of-safeguarding_channel-divinity",
+        "name": "Channel Divinity",
+        "desc": "When you take this oath at 3rd level, you gain the following two Channel Divinity options. See the Sacred Oath class feature for how Channel Divinity works.\n\n***Insurmountable Passage.*** As an action, you can use your Channel Divinity and stamp one foot on the ground. The ground within 60 feet of you magically becomes difficult terrain for 1 minute. When you use this feature, you can designate up to 10 creatures that can ignore the difficult terrain.\n\n***Protect from Harm.*** As an action, you can use your Channel Divinity and speak reassuring words. For 1 minute, each friendly creature within 30 feet of you that can see or hear you has advantage on saving throws against spells and abilities that deal damage. In addition, each hostile creature within 30 feet of you that can hear you must succeed on a Wisdom saving throw or have disadvantage on its attack rolls until the end of its next turn.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 3,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_oath-of-safeguarding_oath-spells",
+        "name": "Oath Spells",
+        "desc": "You gain oath spells at the paladin levels listed in the Oath of Safeguarding Spells table. See the Sacred Oath class feature for how oath spells work.\n\n **Oath of Safeguarding Spells (table)**\n| Paladin Level  | Spells                                 | \n|----------------|----------------------------------------| \n| 3rd            | *longstrider,*, *shield of faith*      | \n| 5th            | *hold person*, *spike growth*          | \n| 9th            | *beacon of hope*, *spirit guardians*   | \n| 13th           | *dimension door*, *stoneskin*          | \n| 17th           | *greater restoration*, *wall of stone* |",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_oath-of-safeguarding_redoubtable-defender",
+        "name": "Redoubtable Defender",
+        "desc": "At 20th level, as an action, you can touch your charge, typically a creature or structure, and create a magical link between you, which appears as a razor-thin, ghostly silver tether. For 1 hour, you gain the following benefits: \n* You know the general status and well-being of your charge, such as if your charge is wounded or experiencing a particularly strong emotion, or, in the case of an object or structure, if it is damaged. \n* As an action, you can teleport to an unoccupied space within 5 feet of your charge, if it is a person or object. If the charge is a structure, you can choose to teleport to any unoccupied space within the structure. \n* You are immune to spells and effects that cause you to be charmed or might otherwise influence you to harm your charge. \n* If your charge is a creature and within 5 feet of you, the charge is immune to nonmagical bludgeoning, piercing, and slashing damage, and it has advantage on all saving throws. \n* You can use an action to erect a barrier for 1 minute, similar to a *wall of force*, to protect your charge. The wall can be a hemispherical dome or a sphere with a radius of up to 5 feet, or four contiguous 10-foot-by-10-foot panels. If your charge is a structure, the barrier can cut through portions of the structure without harming it.\nOnce you use this feature, you can't use it again until you finish a long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 20,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_oath-of-safeguarding_tenets-of-safeguarding",
+        "name": "Tenets of Safeguarding",
+        "desc": "Paladins undertaking the Oath of Safeguarding take their responsibilities seriously and are most likely to seek atonement should they fail in their duties. However, they have no qualms about terminating their protection when their charges prove nefarious. In these cases, they won't leave people stranded in a hostile environment or situation, but they also focus their efforts on their allies over unworthy, former charges. Even when these paladins serve no charge, they seek opportunities to shield others from harm. In combat, they rush to aid their allies and stand alone to allow others to flee from battle.\n\n***Last Line of Defense.*** When your allies must retreat or regroup, you remain to ensure they have ample time to withdraw before withdrawing yourself. If your mission requires you to guard a building, you are the final obstacle the attackers face before breaching the building.\n\n***Protect the Charge.*** You pledge to preserve the lives of people you protect and the sanctity of all structures you guard, even if it means endangering yourself. When you must rest, you ensure your charge is as safe as possible, turning to trusted allies to aid you.\n\n***Shield All Innocents.*** In the absence of a sacred charge to protect, you endeavor to keep all those who can't defend themselves safe from harm. In cases where your charge must take priority, you do what you can to defend the helpless.\n\n***Uphold the Vow.*** You acknowledge the person you protect may reveal themselves as unworthy, such as by committing nefarious acts or exploiting your protection and fidelity, or the location you guard may become a site of terrible acts. When you witness this, you are free to terminate your guardianship. However, you don't leave your now-former charge in any present danger, if only for the possibility of future atonement.\n\n ***Unwavering.*** Nothing shall distract you from your mission. If you are magically compelled to desert your post, you do your utmost to resume your duty. Failing that, you take out your vengeance on the party responsible for your dereliction.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Paladin",
+      "key": "srd_paladin"
+    },
+    "name": "Oath of Safeguarding",
+    "desc": "Paladins who choose the Oath of Safeguarding spend their lives in service to others, conserving the people and places they vow to protect. They take missions to guard against assassination attempts, safely transport a person or group through treacherous lands, and stand as bastions for locations under attack. These paladins are no mere mercenaries, however, as they view their missions as sacred vows.",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_old-wood",
+    "features": [
+      {
+        "key": "toh_old-wood_avatar-of-the-wood",
+        "name": "Avatar of the Wood",
+        "desc": "Starting at 14th level, you can channel the power of the forest to physically transform, taking on many of its aspects. Your legs, arms, and torso elongate, your body becomes covered in thick, dark bark, and branches sprout from your head as your hair recedes. You can transform as a bonus action and the transformation lasts 1 minute. While transformed, you gain the following benefits: \n* Your Armor Class is 16 plus your Dexterity modifier. \n* You gain tremorsense with a radius of 30 feet, and your attacks can reach 5 feet further. \n* Your hands become branch-like claws, and you can use the Attack action to attack with the claws. You are proficient with the claws, and the claws count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage. You add your Charisma modifier to your attack and damage rolls with the claws. The damage is slashing and the damage die is a d6. If you have the Pact of the Blade feature, your claw attack benefits from your invocations as if it was a pact weapon. \n* Your Sap Magic feature changes to Arcasynthesis: When a spell of 5th level or lower is cast within 60 feet of you, you can use your reaction to synthesize the magic. The spell resolves as normal, but you have a 50 percent chance of regaining 1d10 hp per level of the spell cast.\nOnce you use this feature, you can't use it again until you finish a short or long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 14,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_old-wood_expanded-spell-list",
+        "name": "Expanded Spell List",
+        "desc": "Your connection to the forest allows you to choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you.\n\n**Old Wood Expanded Spells (table)**\n| Spell Level   | Spells                                      | \n|---------------|---------------------------------------------| \n| 1st           | *animal friendship*, *faerie fire*          | \n| 2nd           | *animal messenger*, *spike growth*          | \n| 3rd           | *conjure animals*, *protection from energy* | \n| 4th           | *conjure woodland beings*, *giant insect*   | \n| 5th           | *greater restoration*, *tree stride*        |",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_old-wood_forests-defender",
+        "name": "Forest's Defender",
+        "desc": "At 1st level, your patron gifts you with the skills necessary to defend it. You gain proficiency with shields, and you learn the *shillelagh* cantrip. *Shillelagh* counts as a warlock cantrip for you, but it doesn't count against your number of cantrips known.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_old-wood_natures-endurance",
+        "name": "Nature's Endurance",
+        "desc": "At 10th level, your patron has suffused your body with a portion of its ability to withstand harmful magic. You gain resistance to damage from spells of a level you can cast or lower.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 10,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_old-wood_predatory-grace",
+        "name": "Predatory Grace",
+        "desc": "Starting at 6th level, you are able to cast *pass without trace* without expending a spell slot. Once you use this feature, you can't use it again until you finish a short or long rest. In addition, difficult terrain caused by roots, underbrush, and other natural forest terrain costs you no extra movement. You can pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_old-wood_sap-magic",
+        "name": "Sap Magic",
+        "desc": "At 1st level, your patron bestows upon you the ability to absorb magic from nearby spellcasting. When a creature casts a spell of a level you can cast or lower within 30 feet of you, you can use your reaction to synthesize the magic. The spell resolves as normal, but you have a 25% chance of regaining hit points equal to your warlock level + your Charisma modifier (minimum of 1 hit point).",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_old-wood_the-old-wood-and-your-pact-boons",
+        "name": "The Old Wood and Your Pact Boons",
+        "desc": "When you select your pact boon at 3rd level, it is altered by your patron in the following ways:\n\n***Pact of the Chain.*** When you conjure your familiar or change its form, you can choose the form of an awakened shrub or child of the briar (see *Tome of Beasts*) in addition to the usual familiar choices.\n\n***Pact of the Blade.*** The blade of the Old Wood is a weapon made of wood and thorns and grows out of your palm. When you cast *shillelagh*, your Pact Blade is affected by the spell, regardless of the form your Pact Blade takes.\n\n***Pact of the Tome.*** The Old Wood grows a tome for you. The tome's cover is hardened bark from the forest's native trees, and its pages are leaves whose color changes with the seasons. If you want to add a new spell to your book, you must first plant it in the ground. After 1 hour, the book emerges from the soil with the new spell inscribed on its leaves. If your tome is lost or destroyed, you must return to your patron forest for it to grow you a new one.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 3,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Warlock",
+      "key": "srd_warlock"
+    },
+    "name": "Old Wood",
+    "desc": "You have made a pact with the ancient intelligence of a primeval forest. Before the rise of human civilization, before the time of the elves, before even the dragons, there were the forests. Empires rise and fall around them, but the forests remain as a testament to nature's endurance.\n\nHowever, times are changing, and the unchecked growth of civilization threatens the green. The intelligences that imbue the antediluvian forests seek emissaries in the world that can act beyond their boughs, and one has heard your call for power. You are a guardian of the Old Wood, a questing branch issuing from a vast, slumbering intelligence sent to act on its behalf, perhaps even to excise these lesser beings from its borders.",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_animal-lords",
+    "features": [
+      {
+        "key": "toh_animal-lords_animalistic-insight",
+        "name": "Animalistic Insight",
+        "desc": "At 1st level, your patron bestows upon you the ability to discern your foe's flaws to aid in its downfall. You can use an action to analyze one creature you can see within 30 feet of you and impart this information to your companions. You and a number of creatures within 30 feet of you equal to your proficiency bonus each gain one of the following benefits (your choice). This benefit lasts for 1 minute or until the analyzed creature dies. \n* You gain a +1 bonus to attack rolls against the analyzed creature. \n* You gain a +1 bonus to the damage roll when you hit the analyzed creature with an attack. \n* You have advantage on saving throws against the spells and effects of the analyzed creature. \n* When the analyzed creature attacks you, you gain a +1 bonus to Armor Class.\nOnce you use this feature, you can't use it again until you finish a short or long rest. When you reach 10th level in this class, each +1 bonus increases to +2.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_animal-lords_call-the-legions",
+        "name": "Call the Legions",
+        "desc": "At 14th level, you can summon a horde of beasts to come to your aid. As an action, you call upon your animal lord, and several beasts of your patron's type appear in unoccupied spaces that you can see within 60 feet of you. This works like a 7th-level *conjure* animals spell, except you don't need to maintain concentration. Once you use this feature, you can't use it again until you finish a short or long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 14,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_animal-lords_expanded-spell-list",
+        "name": "Expanded Spell List",
+        "desc": "Animal Lords let you choose from an expanded list of spells when you learn a warlock spell. The Animal Lord Expanded Spells table shows the animal lord spells that are added to the warlock spell list for you, along with the spells associated with your patron's affinity: air, earth, or water.\n\n**Animal Lords Expanded Spells (table)**\n| Spell Level | Animal Lord Spells    | Air Spells       | Earth Spells         | Water Spells      | \n|-------------|-----------------------|------------------|----------------------|-------------------| \n| 1st         | *Speak with Animals*  | *thunderwave*    | *longstrider*        | *fog cloud*       | \n| 2nd         | *mark prey*           | *gust of wind*   | *pass without trace* | *misty step*      | \n| 3rd         | *conjure animals*     | *fly*            | *phantom seed*       | *water breathing* | \n| 4th         | *polymorph*           | *storm of wings* | *sudden stampede*    | *control water*   | \n| 5th         | *commune with nature* | *insect plague*  | *hold monster*       | *cloudkill*       |",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_animal-lords_natural-blessing",
+        "name": "Natural Blessing",
+        "desc": "Starting at 1st level, you learn the *druidcraft* cantrip, and you gain proficiency in the Animal Handling skill.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_animal-lords_patron-companion",
+        "name": "Patron Companion",
+        "desc": "At 6th level, your patron sends you a beast companion that accompanies you on your adventures and is trained to fight alongside you. The companion acts as the animal lord's eyes and ears, allowing your patron to watch over you, and, at times, advise, warn, or otherwise communicate with you.\n  Choose a beast that relates to your patron (as shown in the Beast Type column in the Animal Lords table) that has a challenge rating of 1/4 or lower. If you have the Pact of the Chain Pact Boon, this beast becomes your familiar.\n  Your patron companion is friendly to you and your companions, and you can speak with it as if you shared a language. It obeys your commands and, in combat, it shares your initiative and takes its turn immediately after yours. Your patron companion can move and use its reaction on its own, but, if you don't issue any commands to it, the only action it takes is the Dodge action. You can use a bonus action to direct it to take the Attack, Dash, Disengage, Help, Hide, or Search action or an action listed in its statistics. If you are incapacitated, the companion can take any action of its choice, not just Dodge.\n  If your companion dies, your patron sends a new one to you after 24 hours. If your patron companions die too often, your patron might be reluctant to send a new one or might reprimand you in other ways.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_animal-lords_primal-mastery",
+        "name": "Primal Mastery",
+        "desc": "At 10th level, you can use your bond to your patron to tap into the innate connection between all animals. At the end of each short or long rest, choose one of the following benefits. The benefit lasts until you finish a short or long rest. \n* **Cat Eyes.** You have darkvision out to a range of 60 feet. If you already have darkvision, its range increases by 30 feet. \n* **Chameleonic.** You have advantage on Dexterity (Stealth) checks. \n* **Fangs.** You grow fangs. The fangs are a natural melee weapon, which you can use to make unarmed strikes. When you hit with your fangs, you can use Charisma instead of Strength for the attack, and your fangs deal piercing damage equal to 1d6 + your Charisma modifier, instead of the bludgeoning damage normal for an unarmed strike. \n* **Hold Breath.** You can hold your breath for 10 minutes. \n* **Keen Senses.** You have advantage on Wisdom (Perception) checks that rely on hearing or smell. \n* **Leap.** Your jump distance is doubled. \n* **Spry.** You have advantage on Dexterity (Acrobatics) checks. \n* **Swift.** Your speed increases by 10 feet. \n* **Thick Hide.** You gain a +1 bonus to your Armor Class. \n* **Webbed Limbs.** You have a swimming speed of 20 feet.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 10,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Warlock",
+      "key": "srd_warlock"
+    },
+    "name": "Animal Lords",
+    "desc": "While humanoids have vast pantheons and divine figures of every stripe, the animals of the world have much simpler forms of faith. Among each species there is always one paragon that embodies the animal spirit in a humanoid form, the better to speak to others and represent the animals in the fey courts and the Upper Planes. These timeless entities are connected to every animal of the kind they represent, and their primary concerns are for the well-being of these animals and the natural world as a whole.\n  Your patron is one such animal lord. Animal lords are varied in their motivations and often come into conflict with each other. They each command legions of animal followers and gather information from all of them. Unlike many other patrons, animal lords often have close relationships with those they bind with pacts, some to control, others to guide and advise. You are your animal lord's hand in the affairs of humanoids, and your allies are as numerous as the spiders in the corner or the birds in the sky.\n  You choose a specific animal lord to be your patron using the Animal Lord table. Each type of animal in the world can potentially have an animal lord. If you want to follow a specific type of animal lord, work with your GM to determine the animal lord's affinity and beast type and where that animal lord fits in the world. For a deeper dive on specific animal lords and for their game statistics, see *Creature Codex* and *Tome of Beasts 2*. These books aren't required to choose an animal lord as your patron or to play this class option.\n\n**Animal Lords (table)**\n\n| Animal Lord        | Affinity | Beast Type              |\r\n|--------------------|----------|-------------------------|\r\n| Bat King           | Air      | Bats                    |\r\n| Brother Ox         | Earth    | Hooved mammals          |\r\n| Lord of Vultures   | Air      | Vultures, birds of prey |\r\n| Mouse King         | Earth    | Rodents                 |\r\n| Queen of Birds     | Air      | Birds                   |\r\n| Queen of Cats      | Earth    | Felines                 |\r\n| Queen of Serpents  | Earth    | Reptiles                |\r\n| Queen of Scorpions | Earth    | Arachnids               |\r\n| Toad King          | Water    | Amphibians              |",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_path-of-hellfire",
+    "features": [],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Barbarian",
+      "key": "srd_barbarian"
+    },
+    "name": "Path of Hellfire",
+    "desc": "Devils have long been known to grant power to mortals as part of a pact or bargain. While this may take the form of unique magic or boons, those who follow the Path of Hellfire are gifted with command over the fires of the Lower Planes, which they channel for short periods to become powerful and furious fighting machines.\n\nWhile some of these barbarians are enlisted to support the devils' interests as soldiers or enforcers, some escape their devilish fates, while others still are released after their term of service.",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_cantrip-adept",
+    "features": [
+      {
+        "key": "toh_cantrip-adept_adroit-caster",
+        "name": "Adroit Caster",
+        "desc": "Starting at 10th level, if you cast a cantrip that doesn't deal damage or a cantrip that has an effect in addition to damage, such as the speed reduction of the *ray of frost* spell, that cantrip or effect has twice the normal duration.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 10,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_cantrip-adept_arcane-alacrity",
+        "name": "Arcane Alacrity",
+        "desc": "Also at 2nd level, whenever you cast a wizard cantrip that has a casting time of an action, you can change the casting time to a bonus action for that casting. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses of it when you finish a long rest.\n  When you reach 10th level in this class, you regain all expended uses of this feature when you finish a short or long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_cantrip-adept_cantrip-polymath",
+        "name": "Cantrip Polymath",
+        "desc": "At 2nd level, you gain two cantrips of your choice from any spell list. For you, these cantrips count as wizard cantrips and don't count against the number of cantrips you know. In addition, any cantrip you learn or can cast from any other source, such as from a racial trait or feat, counts as a wizard cantrip for you.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_cantrip-adept_empowered-cantrips",
+        "name": "Empowered Cantrips",
+        "desc": "Starting at 14th level, once per turn, when you cast a wizard cantrip that deals damage, you can deal maximum damage with that spell. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses of it when you finish a long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 14,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_cantrip-adept_potent-spellcasting",
+        "name": "Potent Spellcasting",
+        "desc": "Starting at 6th level, you can add your Intelligence modifier to one damage roll of any wizard cantrip you can cast.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Wizard",
+      "key": "srd_wizard"
+    },
+    "name": "Cantrip Adept",
+    "desc": "It's easy to dismiss the humble cantrip as nothing more than an unsophisticated spell practiced by hedge wizards that proper mages need not focus on. But clever and cautious wizards sometimes specialize in such spells because while other mages fret when they're depleted of arcane resources, Cantrip Adepts hardly even notice … and at their command, the cantrips are not so humble.",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_college-of-tactics",
+    "features": [
+      {
+        "key": "toh_college-of-tactics_ablative-inspiration",
+        "name": "Ablative Inspiration",
+        "desc": "Starting at 14th level, when you take damage from a spell or effect that affects an area, such as the *fireball* spell or a dragon's breath weapon, you can expend one use of your Bardic Inspiration as a reaction to redirect and dissipate some of the spell's power. Roll the Bardic Inspiration die and add the number rolled to your saving throw against the spell. If you succeed on the saving throw, each friendly creature within 10 feet of you is also treated as if it succeeded on the saving throw.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 14,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_college-of-tactics_combat-tactician",
+        "name": "Combat Tactician",
+        "desc": "When you join the College of Tactics at 3rd level, you gain proficiency with medium armor, shields, and one martial weapon of your choice. In addition, you can use Bardic Inspiration a number of times equal to your Charisma modifier (a minimum of 1) + your proficiency bonus. You regain expended uses when you finish a long rest (or short rest if you have the Font of Inspiration feature), as normal.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 3,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_college-of-tactics_setting-the-board",
+        "name": "Setting the Board",
+        "desc": "Also at 3rd level, you can move your allies into more advantageous positions, just as a general moves troop markers on a map. As a bonus action, you can command up to three willing allies who can see or hear you to use a reaction to move. Each target can move up to half its speed. This movement doesn't provoke opportunity attacks.\n  You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 3,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_college-of-tactics_song-of-strategy",
+        "name": "Song of Strategy",
+        "desc": "Beginning at 6th level, you can share your tactical knowledge with your allies in the heat of battle. A creature that has a Bardic Inspiration die from you can roll that die and perform one of the following strategies. For the purpose of these strategies, “you” refers to the creature with the Bardic Inspiration die.\n\n***Bait and Bleed.*** If you take the Dodge action, you can make one melee attack against a creature that is within 5 feet of you, adding the number rolled to your attack roll.\n\n***Counter Offensive.*** If you take damage from a creature, you can use your reaction to make one attack against your attacker, adding the number rolled to your attack roll. You can't use this strategy if the attacker is outside your weapon's normal range or reach.\n\n***Distraction.*** You can take the Disengage action as a bonus action, increasing your speed by 5 feet *x* the number rolled.\n\n***Frightening Charge.*** If you take the Dash action, you can make one melee attack at the end of the movement, adding the number rolled to your attack roll. If the attack is a critical hit, the target is frightened until the start of your next turn.\n\n***Hold Steady.*** If you take the Ready action and the trigger for the readied action doesn't occur, you can make one weapon or spell attack roll after all other creatures have acted in the round, adding the number rolled to the attack roll.\n\n***Indirect Approach.*** If you take the Help action to aid a friendly creature in attacking a creature within 5 feet of you, the friendly creature can add the number rolled to their attack roll against the target, and each other friendly creature within 5 feet of you has advantage on its first attack roll against the target.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Bard",
+      "key": "srd_bard"
+    },
+    "name": "College of Tactics",
+    "desc": "Bards of the College of Tactics are calculating strategists who scour historical records of famous battles for tricks they can use to give their own troops, and those of their patrons, an edge on the battlefield. Members of this college travel from war zone to combat site and interview the veterans of those engagements, trying to discern how the victors won the day and leveraging that information for their personal glory.",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "open5e_storm-domain",
+    "features": [
+      {
+        "key": "open5e_storm-domain_bonus-proficiency",
+        "name": "Bonus Proficiency",
+        "desc": "When you choose this domain at 1st level, you gain proficiency with heavy armor as well as with martial weapons.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_storm-domain_channel-divinity-full-fury",
+        "name": "Channel Divinity: Full Fury",
+        "desc": "Starting at 2nd level, you can use your Channel Divinity to increase the fury of your storm based attacks. Whenever you would deal lightning or thunder damage from an attack, rather than roll damage, you can use the Channel Divinity feature to deal the maximum possible damage.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_storm-domain_divine-strike",
+        "name": "Divine Strike",
+        "desc": "At 8th level, you gain the ability to infuse your weapon strikes with divine energy. Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 thunder damage to the target. When you reach 14th level, the extra damage increases to 2d8.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 8,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_storm-domain_skys-blessing",
+        "name": "Sky’s Blessing",
+        "desc": "Starting at 17th level, you gain a flying speed whenever you are outdoors. Your flying speed is equal to your present walking speed.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 17,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_storm-domain_storm-blast",
+        "name": "Storm Blast",
+        "desc": "Beginning at 6th level, you can choose to push a Large or smaller creature up to 10 feet away from you any time you deal lightning damage to it.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_storm-domain_storm-domain-spells-table",
+        "name": "Storm Domain Spells (table)",
+        "desc": "Cleric Level | Spells                               |\r\n|———————|————————————————|\r\n| 1st          | fog cloud, thunderwave          |\r\n| 3rd          | gust of wind, shatter           |\r\n| 5th          | call lightning, sleet storm     |\r\n| 7th          | control water, ice storm        |\r\n| 9th          | destructive wave, insect plague |",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_storm-domain_tempests-rebuke",
+        "name": "Tempest’s Rebuke",
+        "desc": "Also starting at 1st level, you can strike back at your adversaries with thunder and lightning. If a creature hits you with an attack, you can use your reaction to target it with this ability. The creature must be within 5 feet of you, and you must be able to see it. The creature must make a Dexterity saving throw, taking 2d8 damage on a failure. On a success, the creature takes only half damage. You may choose to deal either lightning or thunder damage with this ability.\n\nYou may use this feature a number of times equal to your Wisdom modifier (at least once). When you finish a long rest, you regain your expended uses.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Open5e Originals",
+      "key": "open5e",
+      "type": "SOURCE",
+      "display_name": "Open5e Originals",
+      "publisher": {
+        "name": "Open5e",
+        "key": "open5e"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://open5e.com/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Cleric",
+      "key": "srd_cleric"
+    },
+    "name": "Storm Domain",
+    "desc": "*Compare to the core book's Tempest Domain*\n\nNothing inspires fear in mortals quite like a raging storm. This domain encompasses deities such as Enlil, Indra, Raijin, Taranis, Zeus, and Zojz. Many of these are the rulers of their respective pantheons, wielding the thunderbolt as a symbol of divine might. Most reside in the sky, but the domain also includes lords of the sea (like Donbettyr) and even the occasional chthonic fire deity (such as Pele). They can be benevolent (like Tlaloc), nourishing crops with life-giving rain; they can also be martial deities (such as Perun and Thor), splitting oaks with axes of lightning or battering their foes with thunderous hammers; and some (like Tiamat) are fearsome destroyers, spoken of only in whispers so as to avoid drawing their malevolent attention. Whatever their character, the awesome power of their wrath cannot be denied.",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "open5e_abjurationist",
+    "features": [
+      {
+        "key": "open5e_abjurationist_aegis-extension",
+        "name": "Aegis Extension",
+        "desc": "You may use your Reaction to have your Arcane Aegis take the damage dealt to a creature up to 30 feet from you that you can see. If the damage sustained exceeds the current Hit Points of the aegis, the creature takes any further damage once the aegis reaches 0 hit points.  If the creature has Vulnerabilities or Resistances to the type of damage being taken, apply these when calculating the damage taken by the aegis.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_abjurationist_anti-magician",
+        "name": "Anti-Magician",
+        "desc": "You always have the spells *Dispel Magic* and *Counterspell* prepared. When you use a spell slot to cast one of these spells, if you fail to stop an opposing spell, then you do not expend the spell slot.\n\nYou can also cast *Dispel Magic* as a Bonus Action, adding your Proficiency Bonus to the spell’s ability check.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 10,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_abjurationist_arcane-aegis",
+        "name": "Arcane Aegis",
+        "desc": "You can use the power of your school’s spells to ward yourself against damage. When you cast an Abjuration spell of at least 1st level, you may siphon a portion of the spell’s magic to create an Arcane Aegis. The aegis lasts until the next time you finish a Long Rest and takes damage that would be directed at you. The aegis has a Hit Point maximum of two times your Wizard level + your Intelligence modifier; if the damage sustained exceeds the current Hit Points of the aegis, then you suffer any further damage once the aegis reaches 0 Hit Points, but the aegis still exists. If you have Vulnerabilities or Resistances to the type of damage being taken, apply these when calculating the damage taken by the aegis.\n\nAny time you use a spell slot to cast another Abjuration spell of at least 1st level, the aegis regains Hit Points equal to the spell’s level times two, up to its Hit Point maximum. You may also use a Bonus Action to expend a spell slot and your aegis regains Hit Points equal to twice the level of the slot, up to its Hit Point maximum.\n\nOnce it has been created, you cannot create a new aegis until after you finish a Long Rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 3,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_abjurationist_expert-abjurer",
+        "name": "Expert Abjurer",
+        "desc": "When you choose this subclass at 3rd level, add two Abjuration spells from the Wizard spell list to your spellbook for free. Both spells must be level 2 or lower.\n\nAt every level thereafter in this class when you gain a new level of spell slots, you may add one more Abjuration spell from the Wizard spell list to your spellbook for free. You may not choose a spell of a level for which you do not have spell slots.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 3,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_abjurationist_resistance-to-magic",
+        "name": "Resistance to Magic",
+        "desc": "You have Resistance to all damage from spells and you gain Advantage on any saving throw to resist a spell’s effects.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 14,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Open5e Originals",
+      "key": "open5e",
+      "type": "SOURCE",
+      "display_name": "Open5e Originals",
+      "publisher": {
+        "name": "Open5e",
+        "key": "open5e"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://open5e.com/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Wizard",
+      "key": "srd-2024_wizard"
+    },
+    "name": "Abjurationist",
+    "desc": "*Defend Allies and Disable Enemy Magic. Compare to the core book’s Abjurer.*\n\nCommon folk often distrust wizards as reckless due to their penchant for exploring matters that mortals should best leave alone. Rogues and warriors may cause trouble now and again, but it takes a spellcaster to summon rampaging fiends from another dimension. Practitioners of the school of abjuring and warding can be called many things, but reckless is not one of them. Known as Abjurationists, these wizards pride themselves on preparing for the worst case in any magical situation, and they wouldn’t dare summon an extraplanar horror until they have triple checked their salt circles and set up various contingencies to banish the beast before it can go on a rampage. When a baleful spirit needs exorcizing or a vault needs protection from sorcerous snooping, an Abjurationist will be at the ready to proclaim: \"But this rough magic I here abjure!\"",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "open5e_circle-of-the-many",
+    "features": [
+      {
+        "key": "open5e_circle-of-the-many_multitude-of-faces",
+        "name": "Multitude of Faces",
+        "desc": "Starting at 14th level, your skinchanging powers have become so potent that you can constantly change your appearance. You gain the at will ability to cast the spell *alter self*.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 14,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_circle-of-the-many_natures-talon",
+        "name": "Nature’s Talon",
+        "desc": "Beginning at 6th level, when you are in beast shape, your attacks are considered magical for determining a target’s immunity or resistance to them.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_circle-of-the-many_resilient-transformation",
+        "name": "Resilient Transformation",
+        "desc": "When you choose this circle at 2nd level, you gain more control over your Wild Shape ability and can use it more effectively in combat. On your turn, you can use the Wild Shape ability as a bonus action instead of as an action. While you are in beast form, you can also expend a spell slot as a bonus action in order to heal the beast shape’s hit points. You can heal 1d8 hit points for each level of the spell slot that you expended in this way.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_circle-of-the-many_shape-of-the-elements",
+        "name": "Shape of the Elements",
+        "desc": "By 10th level, when you use your Wild Shape ability, you may expend an additional use. When you do so, instead of transforming into a beast, you may transform into a CR 5 elemental: choose air, earth, fire, or water.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 10,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "open5e_circle-of-the-many_strengthened-transformation",
+        "name": "Strengthened Transformation",
+        "desc": "Your circle also allows you to transform into more powerful beast forms than other druids. At 2nd level, you can choose a beast with a challenge rating up to 1 when you use your Wild Shape ability, but you must follow the other level limitations for the movement speeds of your beast form. At 3rd level and thereafter, you can choose beasts with a challenge rating of up to one third of your druid level, rounding down.\n\n**Beast Shapes for Circle of the Many (table)**\n\n| Level | Max. CR | Limitations | Example |\r\n|---------|-------------|----------------|--------------|\r\n| 2nd    | 1            | No flying or swimming speed | Brown bear |\r\n| 4th     | 1            | No flying speed | Giant octopus |\r\n| 6th     | 2            | No flying speed | Rhinoceros |\r\n| 8th     | 2            | —               | Giant vampire bat |\r\n| 9th     | 3            | —               | Killer whale |\r\n| 12th   | 4            | —               | Elephant |\r\n| 15th   | 5            | —               | Giant crocodile |\r\n| 18th   | 6            | —               | Mammoth |",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Open5e Originals",
+      "key": "open5e",
+      "type": "SOURCE",
+      "display_name": "Open5e Originals",
+      "publisher": {
+        "name": "Open5e",
+        "key": "open5e"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://open5e.com/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Druid",
+      "key": "srd_druid"
+    },
+    "name": "Circle of the Many",
+    "desc": "*Compare to core book’s Circle of the Moon*\n\nDruids who feel particularly at ease in the beast form of their Wild Shape may join the Circle of the Many. Though they can cast spells like other druids, they often neglect practice of these arts in order to better perfect their shapechanging abilities. They can also channel their spellcasting power directly into increasing the resilience of their alternate guises.\n\nSometimes known as skinchangers, these druids are generally solitary except when gathering under the full moon, and then usually in the forms of various animals. Those within this circle do not merely take the animal shapes, but are more in tune with animal psychology. They are fierce protectors of these kin whether furred or feathered, scaled or slithering.",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "a5e_marshal",
+    "features": [
+      {
+        "key": "a5e_marshal_proficiency-bonus",
+        "name": "Proficiency Bonus",
+        "desc": "",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "PROFICIENCY_BONUS",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": [
+          {
+            "level": 1,
+            "column_value": "+2"
+          },
+          {
+            "level": 10,
+            "column_value": "+4"
+          },
+          {
+            "level": 11,
+            "column_value": "+4"
+          },
+          {
+            "level": 12,
+            "column_value": "+4"
+          },
+          {
+            "level": 13,
+            "column_value": "+5"
+          },
+          {
+            "level": 14,
+            "column_value": "+5"
+          },
+          {
+            "level": 15,
+            "column_value": "+5"
+          },
+          {
+            "level": 16,
+            "column_value": "+5"
+          },
+          {
+            "level": 17,
+            "column_value": "+6"
+          },
+          {
+            "level": 18,
+            "column_value": "+6"
+          },
+          {
+            "level": 19,
+            "column_value": "+6"
+          },
+          {
+            "level": 2,
+            "column_value": "+2"
+          },
+          {
+            "level": 20,
+            "column_value": "+6"
+          },
+          {
+            "level": 3,
+            "column_value": "+2"
+          },
+          {
+            "level": 4,
+            "column_value": "+2"
+          },
+          {
+            "level": 5,
+            "column_value": "+3"
+          },
+          {
+            "level": 6,
+            "column_value": "+3"
+          },
+          {
+            "level": 7,
+            "column_value": "+3"
+          },
+          {
+            "level": 8,
+            "column_value": "+3"
+          },
+          {
+            "level": 9,
+            "column_value": "+4"
+          }
+        ]
+      },
+      {
+        "key": "a5e_marshal_commanding-presence-range",
+        "name": "Commanding Presence",
+        "desc": "",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_TABLE_DATA",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": [
+          {
+            "level": 1,
+            "column_value": "10 feet"
+          },
+          {
+            "level": 10,
+            "column_value": "30 feet"
+          },
+          {
+            "level": 11,
+            "column_value": "30 feet"
+          },
+          {
+            "level": 12,
+            "column_value": "30 feet"
+          },
+          {
+            "level": 13,
+            "column_value": "30 feet"
+          },
+          {
+            "level": 14,
+            "column_value": "10 feet"
+          },
+          {
+            "level": 15,
+            "column_value": "45 feet"
+          },
+          {
+            "level": 16,
+            "column_value": "45 feet"
+          },
+          {
+            "level": 17,
+            "column_value": "45 feet"
+          },
+          {
+            "level": 18,
+            "column_value": "45 feet"
+          },
+          {
+            "level": 19,
+            "column_value": "45 feet"
+          },
+          {
+            "level": 2,
+            "column_value": "10 feet"
+          },
+          {
+            "level": 20,
+            "column_value": "60 feet"
+          },
+          {
+            "level": 3,
+            "column_value": "10 feet"
+          },
+          {
+            "level": 4,
+            "column_value": "10 feet"
+          },
+          {
+            "level": 5,
+            "column_value": "20 feet"
+          },
+          {
+            "level": 6,
+            "column_value": "20 feet"
+          },
+          {
+            "level": 7,
+            "column_value": "20 feet"
+          },
+          {
+            "level": 8,
+            "column_value": "20 feet"
+          },
+          {
+            "level": 9,
+            "column_value": "20 feet"
+          }
+        ]
+      },
+      {
+        "key": "a5e_marshal_follower-count",
+        "name": "Followers",
+        "desc": "",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_TABLE_DATA",
+        "gained_at": [
+          {
+            "level": 5,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": [
+          {
+            "level": 10,
+            "column_value": "2"
+          },
+          {
+            "level": 11,
+            "column_value": "2"
+          },
+          {
+            "level": 12,
+            "column_value": "2"
+          },
+          {
+            "level": 13,
+            "column_value": "2"
+          },
+          {
+            "level": 14,
+            "column_value": "2"
+          },
+          {
+            "level": 15,
+            "column_value": "3"
+          },
+          {
+            "level": 16,
+            "column_value": "3"
+          },
+          {
+            "level": 17,
+            "column_value": "3"
+          },
+          {
+            "level": 18,
+            "column_value": "3"
+          },
+          {
+            "level": 19,
+            "column_value": "3"
+          },
+          {
+            "level": 20,
+            "column_value": "4"
+          },
+          {
+            "level": 5,
+            "column_value": "1"
+          },
+          {
+            "level": 6,
+            "column_value": "1"
+          },
+          {
+            "level": 7,
+            "column_value": "1"
+          },
+          {
+            "level": 8,
+            "column_value": "1"
+          },
+          {
+            "level": 9,
+            "column_value": "1"
+          }
+        ]
+      },
+      {
+        "key": "a5e_marshal_maneuvers-known",
+        "name": "Maneuvers Known",
+        "desc": "",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_TABLE_DATA",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": [
+          {
+            "level": 10,
+            "column_value": "6"
+          },
+          {
+            "level": 11,
+            "column_value": "7"
+          },
+          {
+            "level": 12,
+            "column_value": "7"
+          },
+          {
+            "level": 13,
+            "column_value": "8"
+          },
+          {
+            "level": 14,
+            "column_value": "8"
+          },
+          {
+            "level": 15,
+            "column_value": "9"
+          },
+          {
+            "level": 16,
+            "column_value": "9"
+          },
+          {
+            "level": 17,
+            "column_value": "10"
+          },
+          {
+            "level": 18,
+            "column_value": "10"
+          },
+          {
+            "level": 19,
+            "column_value": "11"
+          },
+          {
+            "level": 2,
+            "column_value": "2"
+          },
+          {
+            "level": 20,
+            "column_value": "11"
+          },
+          {
+            "level": 3,
+            "column_value": "3"
+          },
+          {
+            "level": 4,
+            "column_value": "3"
+          },
+          {
+            "level": 5,
+            "column_value": "4"
+          },
+          {
+            "level": 6,
+            "column_value": "4"
+          },
+          {
+            "level": 7,
+            "column_value": "5"
+          },
+          {
+            "level": 8,
+            "column_value": "5"
+          },
+          {
+            "level": 9,
+            "column_value": "6"
+          }
+        ]
+      },
+      {
+        "key": "a5e_marshal_maneuver-degree",
+        "name": "Maneuver Degree",
+        "desc": "",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_TABLE_DATA",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": [
+          {
+            "level": 10,
+            "column_value": "3rd"
+          },
+          {
+            "level": 11,
+            "column_value": "3rd"
+          },
+          {
+            "level": 12,
+            "column_value": "4th"
+          },
+          {
+            "level": 13,
+            "column_value": "4th"
+          },
+          {
+            "level": 14,
+            "column_value": "4th"
+          },
+          {
+            "level": 15,
+            "column_value": "4th"
+          },
+          {
+            "level": 16,
+            "column_value": "5th"
+          },
+          {
+            "level": 17,
+            "column_value": "5th"
+          },
+          {
+            "level": 18,
+            "column_value": "5th"
+          },
+          {
+            "level": 19,
+            "column_value": "5th"
+          },
+          {
+            "level": 2,
+            "column_value": "1st"
+          },
+          {
+            "level": 20,
+            "column_value": "5th"
+          },
+          {
+            "level": 3,
+            "column_value": "1st"
+          },
+          {
+            "level": 4,
+            "column_value": "2nd"
+          },
+          {
+            "level": 5,
+            "column_value": "2nd"
+          },
+          {
+            "level": 6,
+            "column_value": "2nd"
+          },
+          {
+            "level": 7,
+            "column_value": "2nd"
+          },
+          {
+            "level": 8,
+            "column_value": "3rd"
+          },
+          {
+            "level": 9,
+            "column_value": "3rd"
+          }
+        ]
+      },
+      {
+        "key": "a5e_marshal_lessons-known",
+        "name": "Lessons Known",
+        "desc": "",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_TABLE_DATA",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": [
+          {
+            "level": 10,
+            "column_value": "3"
+          },
+          {
+            "level": 11,
+            "column_value": "3"
+          },
+          {
+            "level": 12,
+            "column_value": "3"
+          },
+          {
+            "level": 13,
+            "column_value": "3"
+          },
+          {
+            "level": 14,
+            "column_value": "4"
+          },
+          {
+            "level": 15,
+            "column_value": "4"
+          },
+          {
+            "level": 16,
+            "column_value": "4"
+          },
+          {
+            "level": 17,
+            "column_value": "4"
+          },
+          {
+            "level": 18,
+            "column_value": "5"
+          },
+          {
+            "level": 19,
+            "column_value": "5"
+          },
+          {
+            "level": 2,
+            "column_value": "1"
+          },
+          {
+            "level": 20,
+            "column_value": "5"
+          },
+          {
+            "level": 3,
+            "column_value": "1"
+          },
+          {
+            "level": 4,
+            "column_value": "1"
+          },
+          {
+            "level": 5,
+            "column_value": "1"
+          },
+          {
+            "level": 6,
+            "column_value": "2"
+          },
+          {
+            "level": 7,
+            "column_value": "2"
+          },
+          {
+            "level": 8,
+            "column_value": "2"
+          },
+          {
+            "level": 9,
+            "column_value": "2"
+          }
+        ]
+      },
+      {
+        "key": "a5e_marshal_ability-score-improvement",
+        "name": "Ability Score Improvement",
+        "desc": "At 4th, 8th, 12th, 16th, and 19th level, you can increase one ability score by 2 or two ability scores by 1, to a maximum of 20.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 12,
+            "detail": null
+          },
+          {
+            "level": 16,
+            "detail": null
+          },
+          {
+            "level": 4,
+            "detail": null
+          },
+          {
+            "level": 8,
+            "detail": null
+          },
+          {
+            "level": 19,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_proficiencies",
+        "name": "Proficiencies",
+        "desc": "**Armor:** Light armor, medium armor, heavy armor, shields\n**Weapons:** Simple weapons, martial weapons\n**Tools:** None\n**Saving Throws:** Wisdom, Charisma\n**Skills:** Choose two from Athletics, History, Insight, Intimidation, Medicine, Perception, and Persuasion",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "PROFICIENCIES",
+        "gained_at": [],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_starting-equipment",
+        "name": "Equipment",
+        "desc": "You begin the game with 200 gp. You can select your own gear or choose one of the following equipment packages. Also consult the Suggested Equipment section of your chosen background.\n\n- **Skirmisher’s Set (Cost 193 gp):** 6 javelins, longsword, hauberk, light shield, explorer's pack\n- **Soldier's Set (Cost 111 gp):** Battleaxe, scimitar, 2 spears,longbow and quiver with 20 arrows, padded leather, dungeoneer's pack",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "STARTING_EQUIPMENT",
+        "gained_at": [],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_commanding-presence",
+        "name": "Commanding Presence",
+        "desc": "Starting at 1st level, you have a Commanding Presence that extends from you in a 10-foot radius.\n\nWhen you take the Attack action, you can forgo making one attack to allow a creature within range of your Commanding Presence to make an attack instead. If the target can hear or see you, it can use its reaction to either cast a cantrip or make one weapon attack.\n\nThe radius of your Commanding Presence increases to 20 feet at 5th level, 30 feet at 10th level, 45 feet at 15th level, and 60 feet at 20th level.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_rallying-surge",
+        "name": "Rallying Surge",
+        "desc": "Also starting at 1st level, you can use a bonus action to choose a creature within 30 feet of you. If the target can hear or see you, it regains hit points equal to 1d8 + your marshal level. Once you use this feature, you must finish a long rest before you can use it again\n\nYou can target two creatures simultaneously with this feature at 3rd level, and starting at 7th level you regain use of this feature after finishing a short or long rest",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_combat-maneuvers",
+        "name": "Combat Maneuvers",
+        "desc": "At 2nd level, you gain the ability to use combat maneuvers. You gain proficiency in two combat traditions from the following list: Biting Zephyr, Mirror's Glint, Mist and Shade, Rapid Current, Razor's Edge, Sanguine Knot, Spirited Steed, Unending Wheel. You learn two maneuvers of your choice from traditions you are proficient with.\n\nYou gain an exertion pool equal to twice your proficiency bonus, and you regain any spent exertion when you finish a rest. You use your maneuvers by spending points from your exertion pool. The Maneuvers Known column of the Marshal table shows when you learn more maneuvers from a tradition you are proficient with, while the Maneuver Degree column shows the highest-degree maneuver you can select at a given level.\n\nAdditionally, whenever you learn a new maneuver, you can choose one of the maneuvers you know and replace it with another maneuver of the same degree from a tradition you are proficient with.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_lessons-of-war",
+        "name": "Lessons of War",
+        "desc": "Also at 2nd level, you learn a lesson of war of your choice. Your lessons are detailed at the end of the class description. The Lessons Known column of the Marshal table shows when you learn more lessons of war.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_marshal-archetype",
+        "name": "Marshal Archetype",
+        "desc": "At 3rd level, you choose an archetype that focuses on the military stratagems you devise. Your choice grants you features at 3rd level and again at 7th, 11th, 15th, and 18th level.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 3,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_mark-foe",
+        "name": "Mark Foe",
+        "desc": "Also at 3rd level, you can use a bonus action to choose a creature you can see within 30 feet. Until the start of your next turn, creatures able to hear or see you gain an expertise die on attacks made against that creature.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 3,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_combat-directives",
+        "name": "Combat Directives",
+        "desc": "Starting at 5th level, you learn one combat maneuver from the Sanguine Knot tradition. The degree of this maneuver can't be higher than the highest-degree maneuver you can learn. This combat maneuver does not count against the number of combat maneuvers that you know.\n\nIn addition, when a creature makes an attack granted by your Commanding Presence, it can simultaneously use one Sanguine Knot combat maneuver that you know. If the creature does not have any exertion points to spend on combat maneuvers, it does not require exertion points for that use but it can't benefit from Combat Directives again until it finishes a rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 5,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_extra-attack",
+        "name": "Extra Attack",
+        "desc": "Starting at 5th level, when you take the Attack action on your turn, you can attack twice instead of once. At 11th level, you can attack three times instead of once.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 5,
+            "detail": "two attacks"
+          },
+          {
+            "level": 11,
+            "detail": "three attacks"
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_followers",
+        "name": "Followers",
+        "desc": "At 5th level, you gain one inexperienced follower. At 10th, 15th, and 20th level, you gain an additional follower, or one of your followers becomes more experienced. If one of your followers dies, after 1 month you receive word that their replacement is ready to join you.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 5,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_call-to-arms",
+        "name": "Call to Arms",
+        "desc": "Beginning at 6th level, when you roll initiative, you and each creature you choose within your Commanding Presence gains anexpertise die to their initiative roll.\n\nAdditionally, when you roll for initiative, you can switch your result with that of any ally you can see.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_marshal-renown",
+        "name": "Marshal Renown",
+        "desc": "At 6th level, you add half your proficiency bonus to your Prestige rating.\n\nIn addition, your reputation strongly affects how you are perceived, and when it becomes known that you are in a settlement, people treat you accordingly. At the Narrator's discretion, there may be settlements (such as an enemy's war camp) where you can't utilize this feature. Choose one of the following:\n\n## Famous\nWhen you arrive in a settlement, after you reveal who you are, local authority figures seek you out to make\n\n## Infamous\nWhen you arrive in a settlement, after you reveal who you are, common folk hurry to get out of your way, and when you corner a commoner to ask about something local, they rapidly tell you whatever details they think you might want to know. In addition, you gain an expertise die on Intimidation checks.\n\n## Maverick\nWhen you arrive in a settlement, after you reveal who you are, the local watch starts keeping an eye on you. Heads of illegal organizations might introduce themselves to you if they have goals well suited to your talents. Additionally, guards expect you're up to no good and are quick to leave their posts to follow you.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_versatile-exploration",
+        "name": "Versatile Exploration",
+        "desc": "Also at 6th level, whenever you learn a new lesson of war or replace an existing one, you can instead choose from fighter soldiering knacks.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_spur-ally",
+        "name": "Spur Ally",
+        "desc": "Beginning at 9th level, once per long rest, when a creature you can see that can hear or see you fails an ability check or saving throw, you can use your reaction to allow them to reroll the triggering ability check or saving throw.\n\nStarting at 13th level, you regain use of this feature after finishing a short or long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 9,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_expanded-directives",
+        "name": "Expanded Directives",
+        "desc": "Starting at 10th level, your capacity to direct your companions broadens. Choose one tradition that you know combat maneuvers from. You are able to use Combat Directives to grant uses of combat maneuvers from the chosen tradition.\n\nAt 15th level, choose a second tradition that you know combat maneuvers from.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 10,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_rouse-the-troops",
+        "name": "Rouse the Troops",
+        "desc": "Also starting at 10th level, you can spend 1 minute speaking words of encouragement and support to reinvigorate your companions. Each creature of your choice that can hear or understand you can spend any number of Hit Dice to regain hit points without having to finish a short rest. In addition, each creature spends at least one Hit Die in this way can remove one level of fatigue or strife it is currently suffering. Once a creature has removed a level of fatigue or strife in this way, it can't do so again until it finishes a long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 10,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_commanding-demeanor",
+        "name": "Commanding Demeanor",
+        "desc": "Starting at 12th level, the lessons you've learned on the battlefield become useful tools beyond the realm of combat. Choose one of the following:\n\n## Calm\nWhen you first meet an NPC, you can choose to remain silent and communicate through nonverbal cues. So long as the NPC has a CR lower than your level, you remain silent for 1 minute, and the NPC stays within sight of you for the duration, they act as if you succeeded on an Intimidation check.\n\nIn addition, you gain an expertise die on Insight checks.\n\n## Resolute\nWhenever you make an Intelligence, Wisdom, or Charisma check against a creature and fail, you gain an expertise die on your next Intelligence, Wisdom, or Charisma check made against that creature.\n\n## Responsive\nWhen you overhear an interesting conversation between NPCs, you can interject so seamlessly and casually that the speakers think they already know you, answering one question you ask before realizing that they don't. In addition, you gain an expertise die on Persuasion checks.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 12,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_dauntless",
+        "name": "Dauntless",
+        "desc": "Starting at 13th level, you and creatures you choose have advantage on saving throws against the charmed or frightened conditions while within your Commanding Presence.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 13,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_stronghold",
+        "name": "Stronghold",
+        "desc": "Also at 13th level, you gain an average, grade 4 stronghold (castle, house, or training hall). Unlike normal strongholds, you can't sell this stronghold",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 13,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_advantageous-action",
+        "name": "Advantageous Action",
+        "desc": "Starting at 14th level, you can use the Help action as a bonus action. In addition, when you take the Help action, choose one of the following effects:\n\n- One frightened creature within 30 feet that can hear or see you is no longer frightened.\n- One creature within 5 feet gains temporary hit points equal to your Charisma modifier (minimum 1).\n- You touch a living creature that has 0 hit points. The creature regains 1 hit point.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 14,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_greater-stronghold",
+        "name": "Greater Stronghold",
+        "desc": "At 16th level, your stronghold is upgraded to grade 5.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 16,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_critical-weakness",
+        "name": "Critical Weakness",
+        "desc": "Beginning at 17th level, you can focus your mind to identify any enemy's weaknesses. Once per rest, you can use a bonus action to choose one creature you can see within 60 feet and expose a flaw in its defenses. Until the end of your next turn, any creature that can hear or see you has advantage on attack rolls made against that creature, and their attacks and spells deal an extra 6 damage to it.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 17,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_impresive-reputation",
+        "name": "Impressive Reputation",
+        "desc": "Starting at 18th level, you choose one of the following:\n\n## Hero\nNobles and royalty treat you as an equal, granting you free food, lodging, and a place in their court for a number of days up to your marshal level.\n\n## Iconoclast\nWhenever you arrive in a settlement, you are visited by 1d4+1 bards, scholars, and sages who ask you to recount your recent exploits. In exchange, they each either share a piece of information they think might be relevant to your current quest or make an Intelligence, Wisdom, or Charisma check (with a +5 bonus) to answer a specific question on your behalf.\n\n## Slaughterer\nBandit and pirate captains, crimelords, intelligent monsters of ill intent, and even fiends know who you are and that you are a valuable ally, doing their best to persuade you to take up the sword against their enemies. Whenever you encounter such a creature, it spends its first action (even in combat) declaring that it knows of your prowess and offering an alliance.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 18,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_legendary-commander",
+        "name": "Legendary Commander",
+        "desc": "At 20th level, creatures within your Commanding Presence add your Charisma modifier (minimum 1) to saving throws. Additionally, choose one of the following:\n\n## Commander's Expertise\nWhenever a creature uses your Commanding Presence to make an attack or use a combat maneuver, it gains an expertise die. If the combat maneuver has a save DC, it increases by an amount equal to the result of the expertise die. This expertise die can be increased to a maximum of a d12.\n\n## Feedback Loop\nWhenever a creature uses your Commanding Presence and successfully hits a target, you gain a reaction. You must use this reaction before the start of your next turn or it is lost.\n\n## Rapid Deployment\nAfter initiative is rolled and until combat ends, your Speed increases by 20 feet, and creatures you choose that can see or hear you increase their Speed by 20 feet.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 20,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_supreme-stronghold",
+        "name": "Supreme Stronghold",
+        "desc": "Also at 20th level, your stronghold is upgraded to grade 6.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 20,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_marshal_lessons-of-war-list",
+        "name": "Lessons of War",
+        "desc": "When you gain access to a new lesson of war, choose one of the following.\n\n### Exacting\nYou gain proficiency with navigator's tools, or if you're already proficient, an expertise die on checks made using them. When determining the distance you travel while journeying, you can make a DC 10 navigator's tools check to travel an additional number of miles equal to your proficiency bonus.\n\n### Keep Walking\nOnce between long rests, you can choose a number of allies equal to twice your proficiency bonus who can hear or see you. Each ally can travel an additional hour before needing to make a Constitution saving throw for a forced march.\n\n### Lay of the Land\nBy spending 10 minutes observing the area in a 2-mile radius, you can spend 2 exertion points to pick out where there are choke points, large swaths of cover, watercourses, vegetation that can offer concealment, ridgelines, and so on. You gain an expertise die on Engineering and Survival checks made within the area, as well as on checks made to prepare an ambush or realize you are being ambushed.\n\n### Rewarding Repute\nWhenever you visit a settlement, the commoners there tell you all the valuable information they can about their home, including the history of nearby ruins, the general features of the immediate wilderness, and how populated the region is. You gain an expertise die on Nature and Survival checks made within 10 miles of any settlement you have visited.\n\n### Soldier Kitting\nYou and a number of creatures equal to your proficiency bonus can carry one additional bulky item.\n\n### Team Tactics\nWhen more than one creature takes the Help action to aid an ally making an ability check, for each additional creature helping the check is made with a +1 bonus. Only a number of additional creatures equal to half your proficiency bonus are able to Help in this way.\n\n### Teamwork\nWhen you are involved in a group check, all members of the check gain an expertise die. Once you use this feature, you can't do so again until you finish a long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_FEATURE_OPTION_LIST",
+        "gained_at": [],
+        "data_for_class_table": []
+      }
+    ],
+    "hit_points": {
+      "hit_dice": "D10",
+      "hit_dice_name": "1D10 per Marshal level",
+      "hit_points_at_1st_level": "10 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D10 (or 6) + your Constitution modifier per marshal level after 1st"
+    },
+    "document": {
+      "name": "Adventurer's Guide",
+      "key": "a5e-ag",
+      "type": "SOURCE",
+      "display_name": "Adventurer's Guide",
+      "publisher": {
+        "name": "EN Publishing",
+        "key": "en-publishing"
+      },
+      "gamesystem": {
+        "name": "Advanced 5th Edition",
+        "key": "a5e"
+      },
+      "permalink": "https://a5esrd.com/a5esrd"
+    },
+    "saving_throws": [
+      {
+        "name": "Constitution"
+      },
+      {
+        "name": "Wisdom"
+      }
+    ],
+    "subclass_of": null,
+    "name": "Marshal",
+    "desc": "",
+    "hit_dice": "D10",
+    "caster_type": "NONE",
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "a5e_gambling-general",
+    "features": [
+      {
+        "key": "a5e_gambling-general_daring-commander",
+        "name": "Daring Commander",
+        "desc": "At 3rd level when you select this archetype, choose one of the following:\n\n## Daring Assault\nWhile you are conscious, any ally within your Commanding Presence that makes an attack roll can choose to roll with a -5 penalty. If the attack hits, the attack deals an extra 2d6 damage. At 15th level, the amount of extra damage increases to 3d6.\n\n## Daring Charge\nWhile you are conscious, an ally that starts its turn within your Commanding Presence can use an action to move up to twice its Speed in a straight line and take the Attack action. Until the end of that ally's next turn, creatures they did not attack on their turn have advantage on attack rolls against them",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 3,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_gambling-general_defensive-measures",
+        "name": "Defensive Measures",
+        "desc": "At 7th level, choose one of the following.\n\n## Desperate Avoidance\nWhen you make a saving throw, you can choose to make the saving throw with advantage. If you do, you make attack rolls with disadvantage until the end of your next turn. Once you use this feature, you can't do so again until you finish a rest.\n\n## Frantic Avoidance\nWhen you would make a saving throw against an area effect, you can use your reaction to move up to half your Speed. If you end your movement outside the area, it has no effect on you. Once you use this feature, you can't do so again until you finish a long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 7,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_gambling-general_hold-the-line",
+        "name": "Hold the Line",
+        "desc": "At 11th level, choose one of the following.\n\n## Stand Firm\nWhile you are conscious, when an ally within your Commanding Presence would make a saving throw against an effect that deals half damage on a success, that ally can choose to make the saving throw with disadvantage. If they do and the saving throw succeeds, the ally takes no damage instead.\n\n## Stand Strong\nWhile you are conscious, when an ally within your Commanding Presence is hit by a melee weapon attack, they can use their reaction to make a melee weapon attack against the creature that attacked them.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 11,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_gambling-general_risky-tactics",
+        "name": "Risky Tactics",
+        "desc": "At 15th level, choose one of the following.\n\n## Risky Gambit\nYou can use a bonus action to choose one willing creature within your Commanding Presence. The target immediately provokes an opportunity attack from one creature that can reach it. If the creature makes the opportunity attack,attack rolls against that creature are made with advantage until the start of your next turn.\n\n## Risky Foray\nWhen a creature starts its turn within your Commanding Presence, you can use your reaction to spur them into violent action. Until the start of its next turn, your ally gains an expertise die on melee weapon attacks, and creatures gain an expertise die on melee weapon attack rolls against it.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 15,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "a5e_gambling-general_canny-adversary",
+        "name": "Canny Adversary",
+        "desc": "At 18th level, choose one of the following.\n\n## Feinting Retreat\nWhen you take the Disengage action, until the start of your next turn, whenever a creature you choose ends its movement within your Commanding Presence, it provokes an opportunity attack.\n\n## Lay the Trap\nWhile you are conscious, whenever a creature makes an attack roll against you and misses, you and one creature you choose have advantage on the next attack roll they make against the triggering creature before the end of your next turn.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 18,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Adventurer's Guide",
+      "key": "a5e-ag",
+      "type": "SOURCE",
+      "display_name": "Adventurer's Guide",
+      "publisher": {
+        "name": "EN Publishing",
+        "key": "en-publishing"
+      },
+      "gamesystem": {
+        "name": "Advanced 5th Edition",
+        "key": "a5e"
+      },
+      "permalink": "https://a5esrd.com/a5esrd"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Marshal",
+      "key": "a5e_marshal"
+    },
+    "name": "Gambling General",
+    "desc": "",
+    "hit_dice": null,
+    "caster_type": "NONE",
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "tdcs_blood-domain",
+    "features": [
+      {
+        "key": "tdcs_blood-domain_bloodletting-focus",
+        "name": "Bloodletting Focus",
+        "desc": "From 1st level, your divine magics draw the blood from inflicted wounds, worsening the agony of your nearby foes. When you use a spell of 1st level or higher to damage to any creatures that have blood, those creatures suffer additional necrotic damage equal to 2 + the spell’s level.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "tdcs_blood-domain_blood-domain-spells-table",
+        "name": "Blood Domain Spells (table)",
+        "desc": "Cleric Level | Spells                                | \r\n |--------------|-------------------------------------------| \r\n | 1st          | *sleep*, *ray of sickness*                | \r\n | 3rd          | *ray of enfeeblement*, *crown of madness* | \r\n | 5th          | *haste*, *slow*                           | \r\n | 7th          | *blight*, *stoneskin*                     | \r\n | 9th          | *dominate person*, *hold monster*         |",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "tdcs_blood-domain_bonus-proficiencies",
+        "name": "Bonus Proficiencies",
+        "desc": "At 1st Level, you gain proficiency with martial weapons.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 1,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "tdcs_blood-domain_channel-divinity-blood-puppet",
+        "name": "Channel Divinity: Blood Puppet",
+        "desc": "Starting at 2nd level, you can use your Channel Divinity to briefly control a creature’s actions against their will. As an action, you target a Large or smaller creature that has blood within 60 feet of you. That creature must succeed on a Constitution saving throw against your spell save DC or immediately move up to half of their movement in any direction of your choice and make a single weapon attack against a creature of your choice within range. Dead or unconscious creatures automatically fail their saving throw. At 8th level, you can target a Huge or smaller creature.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "tdcs_blood-domain_channel-divinity-crimson-bond",
+        "name": "Channel Divinity: Crimson Bond",
+        "desc": "Starting at 6th level, you can use your Channel Divinity to focus on a sample of blood from a creature that is at least 2 ounces, and that has been spilt no longer than a week ago. As an action, you can focus on the blood of the creature to form a bond and gain information about their current circumstances. You know their approximate distance and direction from you, as well as their general state of health, as long as they are within 10 miles of you. You can maintain Concentration on this bond for up to 1 hour.\nDuring your bond, you can spend an action to attempt to connect with the bonded creature’s senses. The target makes a Constitution saving throw against your spell save DC. If they succeed, the connection is resisted, ending the bond. You suffer 2d6 necrotic damage. Upon a failed saving throw, you can choose to either see through the eyes of or hear through their ears of the target for a number of rounds equal to your Wisdom modifier (minimum of 1). During this time, you are blind or deaf (respectively) with regard to your own senses. Once this connection ends, the Crimson Bond is lost.\n\n **Health State Examples**\n\n| 100%    | Untouched            |\r\n| 99%-50% | Injured              |\r\n| 49%-1%  | Heavily Wounded      |\r\n| 0%      | Unconscious or Dying |\r\n| –       | Dead                 |",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "tdcs_blood-domain_sanguine-recall",
+        "name": "Sanguine Recall",
+        "desc": "At 8th level, you can sacrifice a portion of your own vitality to recover expended spell slots. As an action, you recover spell slots that have a combined level equal to or less than half of your cleric level (rounded up), and none of the slots can be 6th level or higher. You immediately suffer 1d6 damage per spell slot level recovered. You can’t use this feature again until you finish a long rest.\nFor example, if you’re a 4th-level Cleric, you can recover up to two levels of spell slots. You can recover either a 2nd-level spell slot or two 1st-level spell slots. You then suffer 2d6 damage.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 8,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "tdcs_blood-domain_vascular-corruption-aura",
+        "name": "Vascular Corruption Aura",
+        "desc": "At 17th level, you can emit a powerful aura as an action that extends 30 feet out from you that pulses necrotic energy through the veins of nearby foes, causing them to burst and bleed. For 1 minute, any enemy creatures with blood that begin their turn within the aura or enter it for the first time on their turn immediately suffer 2d6 necrotic damage. Any enemy creature with blood that would regain hit points while within the aura only regains half of the intended number of hit points (rounded up).\nOnce you use this feature, you can’t use it again until you finish a long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 17,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Tal'dorei Campaign Setting",
+      "key": "tdcs",
+      "type": "SOURCE",
+      "display_name": "Tal'dorei Campaign Setting",
+      "publisher": {
+        "name": "Green Ronin Publishing",
+        "key": "green-ronin"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://en.wikipedia.org/wiki/Critical_Role%3A_Tal'Dorei_Campaign_Setting"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Cleric",
+      "key": "srd_cleric"
+    },
+    "name": "Blood Domain",
+    "desc": "The Blood domain centers around the understanding of the natural life force within one’s own physical body. The power of blood is the power of sacrifice, the balance of life and death, and the spirit’s anchor within the mortal shell. The Gods of Blood seek to tap into the connection between body and soul through divine means, exploit the hidden reserves of will within one’s own vitality, and even manipulate or corrupt the body of others through these secret rites of crimson. Almost any neutral or evil deity can claim some influence over the secrets of blood magic and this domain, while the gods who watch from more moral realms shun its use beyond extenuating circumstance./n When casting divine spells as a Blood Domain cleric, consider ways to occasionally flavor your descriptions to tailor the magic’s effect on the opponent’s blood and vitality. Hold person might involve locking a target’s body into place from the blood stream out, preventing them from moving. Cure wounds may feature the controlling of blood like a needle and thread to close lacerations. Guardian of faith could be a floating, crimson spirit of dripping viscera who watches the vicinity with burning red eyes. Have fun with the themes!",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_circle-of-bees",
+    "features": [
+      {
+        "key": "toh_circle-of-bees_bee-bond",
+        "name": "Bee Bond",
+        "desc": "When you choose this circle at 2nd level, you gain proficiency in the Acrobatics or Stealth skill (your choice), and you can speak and understand Bee Dance, a language shared by bees that involves flying in dance-like patterns. Bees refuse to attack you, even with magical coercion.\n  When a beast other than a bee attacks you with a weapon that deals poison damage, such as a giant spider's bite or a scorpion's sting, it must succeed on a Charisma saving throw against your spell save DC or have disadvantage on its attack rolls against you until the start of its next turn.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_circle-of-bees_bee-stinger",
+        "name": "Bee Stinger",
+        "desc": "Also at 2nd level, you can use an action and expend one use of your Wild Shape to grow a bee's stinger, typically growing from your wrist, which you can use to make unarmed strikes. When you hit with an unarmed strike while this stinger is active, you use Wisdom instead of Strength for the attack, and your unarmed strike deals piercing damage equal to 1d4 + your Wisdom modifier + poison damage equal to half your proficiency bonus, instead of the bludgeoning damage normal for an unarmed strike.\n  The stinger lasts for a number of hours equal to half your druid level (rounded down) or until you use your Wild Shape again.\n  When you reach 6th level in this class, your unarmed strikes count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage, and the poison damage dealt by your stinger equals your proficiency bonus. In addition, the unarmed strike damage you deal while the stringer is active increases to 1d6 at 6th level, 1d8 at 10th level, and 1d10 at 14th level.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_circle-of-bees_bumblebee-rush",
+        "name": "Bumblebee Rush",
+        "desc": "At 6th level, you can take the Dash action as a bonus action. When you do so, creatures have disadvantage on attack rolls against you until the start of your next turn. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 6,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_circle-of-bees_circle-spells",
+        "name": "Circle Spells",
+        "desc": "Your bond with bees and other stinging beasts grants you knowledge of certain spells. At 2nd level, you learn the true strike cantrip. At 3rd, 5th, 7th, and 9th levels, you gain access to the spells listed for those levels in the Circle of Bees Spells table.\n  Once you gain access to a circle spell, you always have it prepared, and it doesn't count against the number of spells you can prepare each day. If you gain access to a spell that doesn't appear on the druid spell list, the spell is nonetheless a druid spell for you.\n\n**Circle of Bee Spells**\n| Druid Level  | Spells                             | \n|--------------|------------------------------------| \n| 3rd          | *blur*, *bombardment of stings*    | \n| 5th          | *fly*, *haste*                     | \n| 7th          | *giant insect*, *locate creature*  | \n| 9th          | *insect plague*, *telepathic bond* |",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 2,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_circle-of-bees_hive-mind",
+        "name": "Hive Mind",
+        "desc": "At 10th level, when you cast *telepathic bond*, each creature in the link has advantage on Intelligence, Wisdom, and Charisma checks if at least one creature in the link has proficiency in a skill that applies to that check. In addition, if one creature in the link succeeds on a Wisdom (Perception) check to notice a hidden creature or on a Wisdom (Insight) check, each creature in the link also succeeds on the check. Finally, when a linked creature makes an attack, it has advantage on the attack roll if another linked creature that can see it uses a reaction to assist it.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 10,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      },
+      {
+        "key": "toh_circle-of-bees_mantle-of-bees",
+        "name": "Mantle of Bees",
+        "desc": "At 14th level, you can use an action to cover yourself in bees for 1 hour or until you dismiss them (no action required). While you are covered in a mantle of bees, you gain a +2 bonus to AC, and you have advantage on Charisma (Intimidation) checks. In addition, when a creature within 5 feet of you hits you with a melee weapon, it must make a Constitution saving throw against your spell save DC. On a failure, the attacker takes 1d8 piercing damage and 1d8 poison damage and is poisoned until the end of its next turn. On a successful save, the attacker takes half the damage and isn't poisoned.\n  While the mantle is active, you can use an action to direct the bees to swarm a 10-foot-radius sphere within 60 feet of you. Each creature in the area must make a Constitution saving throw against your spell save DC. On a failure, a creature takes 4d6 piercing damage and 4d6 poison damage and is poisoned for 1 minute. On a success, a creature takes half the damage and isn't poisoned. The bees then disperse, and your mantle ends.\n  Once you use this feature, you can't use it again until you finish a short or long rest, unless you expend a spell slot of 5th level or higher to create the mantle again.",
+        "crossreferences": {
+          "to": []
+        },
+        "feature_type": "CLASS_LEVEL_FEATURE",
+        "gained_at": [
+          {
+            "level": 14,
+            "detail": null
+          }
+        ],
+        "data_for_class_table": []
+      }
+    ],
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "saving_throws": [],
+    "subclass_of": {
+      "name": "Druid",
+      "key": "srd_druid"
+    },
+    "name": "Circle of Bees",
+    "desc": "Druids of the Circle of Bees are friends to all stinging insects but focus their attention on honeybees and other pollinating insects. When not adventuring, they tend hives, either created by the insects or by themselves. They tap into the horror inherent in stinging insects to protect their allies or the fields hosting their bee friends.",
+    "hit_dice": null,
+    "caster_type": null,
+    "primary_abilities": [],
+    "crossreferences": {
+      "to": []
+    }
+  }
+]

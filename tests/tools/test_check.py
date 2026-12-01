@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from homebrew.authoring.domain.dnd_reference import normalise_name
 from tools.open5e.check import (
     TRANSLATION,
     Problem,
@@ -783,6 +784,142 @@ def test_command_checks_every_path_before_reading_any(tmp_path, capsys):
         main([str(first), str(second)])
     assert stopped.value.code == 2
     assert "немає запису" not in capsys.readouterr().out
+
+
+# --- wave 2: species and subclasses -------------------------------------------
+
+
+def species_en(key: str = "toh_alseid", name: str = "Alseid") -> dict:
+    return {
+        "source_key": key,
+        "kind": "species",
+        "draft": {
+            "name_uk": name,
+            "name_en": name,
+            "text_uk": (
+                "Alseid are fast.\n\n**Ability Score Increase.** Your Dexterity score increases by 2.\n\n"
+                "**Speed.** Your base walking speed is 40 feet.\n\n"
+                "**Darkvision.** You can see in dim light within 60 feet of you."
+            ),
+            "data": {
+                "ability_increases": {
+                    "strength": 0,
+                    "dexterity": 2,
+                    "constitution": 0,
+                    "intelligence": 0,
+                    "wisdom": 0,
+                    "charisma": 0,
+                },
+                "size": "medium",
+                "speed": 40,
+                "subrace_of": None,
+            },
+            "mechanics": {"size": ["medium"], "speed": 40, "ability_fixed": {"dex": 2}, "darkvision": 60},
+            "features": [
+                {
+                    "name": "Light Hooves",
+                    "level": 1,
+                    "text_uk": "Once you use this trait, you can't use it again until you finish a long rest.",
+                    "uses": {"count": 1, "per": "long"},
+                }
+            ],
+        },
+        "source": {**SOURCE, "document_key": "toh", "url": f"https://open5e.com/species/{key}"},
+    }
+
+
+def species_uk(key: str = "toh_alseid", name: str = "Алсейд", name_en: str = "Alseid") -> dict:
+    record = species_en(key, name_en)
+    record["draft"]["name_uk"] = name
+    record["draft"]["text_uk"] = (
+        "Алсейди швидкі.\n\n**Збільшення характеристик.** Ваша Спритність збільшується на 2.\n\n"
+        "**Швидкість.** Ваша базова швидкість ходьби — 40 футів.\n\n"
+        "**Темний зір.** Ви бачите в тьмяному світлі в межах 60 футів від себе."
+    )
+    record["draft"]["features"][0].update(
+        name="Легкі копита",
+        text_uk="Використавши цю рису, ви не можете використати її знову, доки не завершите тривалий відпочинок.",
+    )
+    return record
+
+
+def test_a_good_species_translation_passes():
+    assert problems(batch(species_en()), batch(species_uk())) == []
+
+
+def test_feature_names_and_texts_are_translated_their_level_and_uses_kept():
+    uk = species_uk()
+    feature = uk["draft"]["features"][0]
+    feature.update(name="Light Hooves", text_uk="")
+    feature["uses"] = {"count": 1, "per": "short"}
+    found = problems(batch(species_en()), batch(uk))
+    assert "toh_alseid: змінено draft.features.0.uses.per (було «long»)" in found
+    assert "toh_alseid: draft.features.0.text_uk: порожній текст" in found
+    assert "toh_alseid: draft.features.0.name: латиницею «Light», «Hooves»" in found
+
+
+def test_a_dropped_feature_is_reported():
+    uk = species_uk()
+    uk["draft"]["features"] = []
+    assert problems(batch(species_en()), batch(uk)) == ["toh_alseid: змінено draft.features: вмінь було 1, стало 0"]
+
+
+def test_a_species_name_dnd_shows_is_a_name_clash():
+    found = problems(batch(species_en()), batch(species_uk(name="Мінотавр")))
+    assert found == ["toh_alseid: draft.name_uk: name-clash: «Мінотавр» — так називається вид у dnd-sheet"]
+
+
+def test_a_name_clash_ignores_case_apostrophes_and_spaces():
+    found = problems(batch(species_en()), batch(species_uk(name="мінотавр ")))
+    assert any("name-clash" in line for line in found)
+
+
+def test_a_name_another_batch_of_the_kind_has_is_a_name_clash():
+    taken = {normalise_name("Алсейд"): "toh-002.uk.json, toh_other"}
+    found = [problem.line() for problem in check_batch(batch(species_en()), batch(species_uk()), RULES, taken)]
+    assert found == ["toh_alseid: draft.name_uk: name-clash: «Алсейд» уже має toh-002.uk.json, toh_other"]
+
+
+def test_two_records_of_one_batch_with_one_name_clash():
+    other_en, other_uk = species_en("toh_other", "Other"), species_uk("toh_other", "Алсейд", "Other")
+    found = problems(batch(species_en(), other_en), batch(species_uk(), other_uk))
+    assert found == ["toh_other: draft.name_uk: name-clash: «Алсейд» уже має toh_alseid"]
+
+
+def test_a_spell_never_clashes_by_its_ukrainian_name():
+    other_en, other_uk = spell_en("deepm_other", "Other"), spell_uk("deepm_other", "Жахлива примара", "Other")
+    assert problems(batch(spell_en(), other_en), batch(spell_uk(), other_uk)) == []
+
+
+def test_every_mechanics_number_is_in_the_english_text():
+    en, uk = species_en(), species_uk()
+    for record in (en, uk):
+        record["draft"]["mechanics"].update(speed=45, ability_fixed={"dex": 2, "wis": 1})
+    found = problems(batch(en), batch(uk))
+    assert found == [
+        "toh_alseid: mechanics.speed: числа 45 немає в англійському тексті",
+        "toh_alseid: mechanics.ability_fixed.wis: числа 1 немає в англійському тексті",
+    ]
+
+
+def test_a_feature_text_counts_as_english_text_for_mechanics():
+    en, uk = species_en(), species_uk()
+    for record in (en, uk):
+        record["draft"]["mechanics"]["ability_choice"] = {"count": 1, "amount": 1, "from": ["wis", "cha"]}
+    en["draft"]["features"][0]["text_uk"] += " It costs 1 action."
+    uk["draft"]["features"][0]["text_uk"] += " Це коштує 1 дію."
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_command_compares_names_with_the_other_batches_of_the_kind(tmp_path, capsys):
+    write(tmp_path / "toh-001.en.json", batch(species_en()))
+    first = write(tmp_path / "toh-001.uk.json", batch(species_uk()))
+    write(tmp_path / "toh-002.en.json", batch(species_en("toh_other", "Other")))
+    write(tmp_path / "toh-002.uk.json", batch(species_uk("toh_other", "Алсейд", "Other")))
+    assert main([str(first)]) == 1
+    assert "toh_alseid: draft.name_uk: name-clash: «Алсейд» уже має toh-002.uk.json, toh_other" in (
+        capsys.readouterr().out.splitlines()
+    )
 
 
 # --- pinned dnd-sheet files ---------------------------------------------------

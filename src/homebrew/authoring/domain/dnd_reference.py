@@ -31,6 +31,14 @@ def dnd_shown_names(category: str) -> frozenset[str]:
     return frozenset(normalise_name(uk or en) for uk, en in _reference()["names"][category])
 
 
+def dnd_names(category: str) -> list[tuple[str | None, str]]:
+    """dnd's `(name_uk, name_en)` pairs of `species` (subspecies included) or `subclass`, as pinned: the English
+    names the import mapper compares with."""
+    if category not in SHOWN_CATEGORIES:
+        raise ValueError(f"unknown category {category!r}: expected one of {', '.join(SHOWN_CATEGORIES)}")
+    return [(uk, en) for uk, en in _reference()["names"][category]]
+
+
 def dnd_spell(name_en: str) -> bool:
     return name_en in _spell_names()
 
