@@ -141,8 +141,10 @@ or «Expanded Spell List» (`expanded`): one level column (a warlock patron's by
 level 2n − 1) and one column of comma-separated spells (notes in parentheses stay text). A spell is `{"name_en"}`
 when dnd-sheet has it (its SRD name too), else `{"open5e": <source_key>}` of this run's mapped wave-1 spell of that
 English name (a name with its spaces removed that two spells share is no ref); neither (or wave 1 has the name
-twice), a table of more columns or a row not read → unmappable. A `… Level | Spells` table under another feature name
-(«Grove Warden Magic», «Tenets of Justice») stays text and the report lists it under «Imported with a remark».
+twice), a table of more columns or a row not read → unmappable. Any other feature whose table is a readable `… Level |
+… Spells` list is a spell list too (`prepared`: a ranger's «Grove Warden Magic», «Tenets of Justice» carrying the
+oath's table; its prose stays text); one headed so but not readable stays text and the report lists it under
+«Imported with a remark».
 
 Classes → never guessed: Open5e has no multiclass requirements and gives starting equipment as prose, so a class
 (A5E's Marshal, whose saves also differ between its data and its text) is unmappable, and its subclasses with it.

@@ -1158,15 +1158,48 @@ def test_a_compact_name_two_spells_share_is_no_ref():
     assert book.ref("Bloodbound") is None  # «bloodbound» is both: reported as missing
 
 
-def test_a_spell_table_under_another_feature_name_is_a_remark(tmp_path: Path):
+def test_a_spell_table_under_another_feature_name_is_a_prepared_spell_list():
+    """Grove Warden's spells are in «Grove Warden Magic», a ranger feature at 3rd level, not in «… Spells»."""
+    draft, _ = map_subclass(CLASSES["toh_grove-warden"], SpellBook({}))
+    spells = draft["data"]["subclass_spells"]
+    assert spells["mode"] == "prepared"
+    assert spells["by_level"] == {
+        "3": [{"name_en": "Entangle"}],
+        "5": [{"name_en": "Branding Smite"}],
+        "9": [{"name_en": "Speak with Plants"}],
+        "13": [{"name_en": "Hallucinatory Terrain"}],
+        "17": [{"name_en": "Animate Objects"}],
+    }
+    magic = next(feature for feature in draft["features"] if feature["name"] == "Grove Warden Magic")
+    assert magic["level"] == 3 and "| Ranger Level" in magic["text_uk"]  # its prose and table stay text too
+
+
+def test_a_spell_list_table_not_read_is_a_remark(tmp_path: Path):
     record = variant(CLASSES["tdcs_blood-domain"], "tdcs_blood-magic", "tdcs", name="Blood Magic Domain")
     for feature in record["features"]:
         if "Spells" in feature["name"]:
             feature["name"] = "Blood Magic"
+            feature["desc"] = "| Cleric Level | Spells | Notes |\n|---|---|---|\n| 1st | *sleep* | x |"
     outcomes, out = run2(tmp_path, classes=[record])
     assert outcomes[0].status == "mapped", outcomes[0].reason
     assert "subclass_spells" not in batch(out, "subclass/tdcs-001.en.json")[0]["draft"]["data"]
     report = (out / "report.md").read_text(encoding="utf-8")
     assert "## Imported with a remark (1)" in report
-    assert "- `tdcs_blood-magic` Blood Magic Domain: spell table left in the text" in report
-    assert "«Blood Magic»" in report
+    assert "- `tdcs_blood-magic` Blood Magic Domain: a spell table not read, left in the text: «Blood Magic»" in report
+
+
+def test_a_spellcasting_progression_table_is_no_spell_list(tmp_path: Path):
+    """Underfoot's «Spellcasting Ability» has a `Rogue Level | Cantrips Known | Spells Known | 1st …` table."""
+    record = variant(CLASSES["tdcs_blood-domain"], "tdcs_progression", "tdcs", name="Progression Domain")
+    record["features"] = [f for f in record["features"] if "Spells" not in f["name"]]
+    record["features"].append(
+        {
+            "name": "Spellcasting Ability",
+            "desc": "| Rogue Level | Cantrips Known | Spells Known |\n|---|---|---|\n| 3rd | 3 | 3 |",
+            "gained_at": [],
+        }
+    )
+    outcomes, out = run2(tmp_path, classes=[record])
+    assert outcomes[0].status == "mapped", outcomes[0].reason
+    assert outcomes[0].remark == ""
+    assert "subclass_spells" not in batch(out, "subclass/tdcs-001.en.json")[0]["draft"]["data"]

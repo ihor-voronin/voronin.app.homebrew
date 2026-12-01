@@ -805,22 +805,42 @@ def map_subclass(record: dict, book: SpellBook) -> tuple[dict, str | None]:
     }, parent
 
 
+def _spells_header(text: str) -> bool:
+    """The text's first table is headed like a spell list: a `… Level` column, then a column of `… Spells` (not a
+    spellcasting progression's `Spells Known`)."""
+    first = next((line for line in text.splitlines() if "|" in line), None)
+    cells = _cells(first) if first is not None else []
+    spells = any(cell.lower().endswith("spells") for cell in cells[1:])
+    return len(cells) >= 2 and cells[0].lower().endswith("level") and spells
+
+
+def _spell_mode(feature: dict) -> str | None:
+    """`expanded` for «Expanded Spell List», `prepared` for a domain/oath/circle spells name or for any other feature
+    whose table is a readable `… Level | Spells` list (a ranger's «… Magic», tenets carrying the oath's table); None
+    for a feature without a spell list (or with a spell-list table that cannot be read: `unread_spell_tables`)."""
+    name = (_str(feature.get("name")) or "").rstrip(".").strip()
+    if name == EXPANDED_SPELLS:
+        return "expanded"
+    if PREPARED_SPELLS.fullmatch(name):
+        return "prepared"
+    text = _text(feature.get("desc"))
+    if not _spells_header(text):
+        return None
+    try:
+        spell_table(text)
+    except Unmappable:
+        return None
+    return "prepared"
+
+
 def unread_spell_tables(record: dict) -> list[str]:
-    """The features with a `… Level | Spells` table whose name is not one of the subclass-spell names: their spells
-    stay in the feature's text only (the report says so)."""
+    """The features (not named as a spell list) with a table headed like a spell list that cannot be read: their
+    spells stay in the feature's text only (the report says so)."""
     found = []
     for feature in record.get("features") or []:
-        name = (_str(feature.get("name")) or "").rstrip(".").strip()
-        if PREPARED_SPELLS.fullmatch(name) or name == EXPANDED_SPELLS:
-            continue
         text = _text(feature.get("desc"))
-        try:
-            header, _ = spell_table(text)
-        except Unmappable:
-            continue
-        spells = "spell" in _cells(next(line for line in text.splitlines() if "|" in line))[-1].lower()
-        if header.lower().endswith("level") and spells:
-            found.append(name)
+        if _spell_mode(feature) is None and _spells_header(text):
+            found.append((_str(feature.get("name")) or "").rstrip(".").strip())
     return found
 
 
@@ -833,12 +853,8 @@ def _subclass_spells(features: list[dict], dnd: str | None, book: SpellBook) -> 
     `Unmappable` when a table cannot be read or a spell is neither dnd-sheet's nor wave 1's."""
     modes, by_level, missing = set(), {}, []
     for feature in features:
-        name = (_str(feature.get("name")) or "").rstrip(".").strip()
-        if PREPARED_SPELLS.fullmatch(name):
-            mode = "prepared"
-        elif name == EXPANDED_SPELLS:
-            mode = "expanded"
-        else:
+        mode = _spell_mode(feature)
+        if mode is None:
             continue
         modes.add(mode)
         header, rows = spell_table(_text(feature.get("desc")))
@@ -1144,7 +1160,7 @@ class Outcome:
     facts: str = ""  # what a duplicate's reason compares: level and school, type and rarity, prerequisite
     text: str = ""
     note: str = ""  # a mapped record sharing its name with another one: why it is imported all the same
-    remark: str = ""  # a mapped record with something the reader should know (a spell table left as text)
+    remark: str = ""  # a mapped record with something the reader should know (a spell table not read)
 
 
 def check_record(record: dict, contract: FormatContract, parents: dict[str, dict] | None = None) -> list[str]:
@@ -1322,9 +1338,7 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
         return outcome
     outcome.record = batch_record
     if category == "subclass" and (tables := unread_spell_tables(record)):
-        outcome.remark = "spell table left in the text (not a subclass-spells feature name): " + ", ".join(
-            f"«{name}»" for name in tables
-        )
+        outcome.remark = "a spell table not read, left in the text: " + ", ".join(f"«{name}»" for name in tables)
     outcome.facts = _facts(category, draft["data"])
     outcome.text = draft["text_uk"]
     return outcome
