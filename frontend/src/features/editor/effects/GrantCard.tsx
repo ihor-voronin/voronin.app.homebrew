@@ -29,6 +29,7 @@ import { MovementCard } from "./MovementCard";
 import { NoteCard } from "./NoteCard";
 import { ProficiencyCard } from "./ProficiencyCard";
 import { SpellCard } from "./SpellCard";
+import { SpellListCard } from "./SpellListCard";
 
 const CARDS: Partial<Record<GrantType, ComponentType<CardProps>>> = {
   ability: AbilityCard,
@@ -40,6 +41,7 @@ const CARDS: Partial<Record<GrantType, ComponentType<CardProps>>> = {
   bonus: BonusCard,
   advantage: AdvantageCard,
   spell: SpellCard,
+  spell_list: SpellListCard,
   action: ActionCard,
   feature: FeatureCard,
   note: NoteCard,

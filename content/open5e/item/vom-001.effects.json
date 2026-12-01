@@ -49,10 +49,26 @@
     },
     {
       "source_key": "vom_adamantine-spearbiter",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Загризач списів",
+            "activation": "reaction",
+            "text": "Коли істота, яку ви бачите в межах 5 футів від себе, здійснює проти вас атаку зброєю ближнього бою, ви можете реакцією атакувати зброю нападника: вовча голова оживає й клацає щелепами по зброї. Здійсніть щитом атаку зброєю ближнього бою з перевагою на кидок атаки. Ви володієте цією атакою, якщо володієте щитами. Якщо результат вищий за кидок атаки нападника проти вас, його атака по вас промахується. Кількість використань цієї властивості не обмежена."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review",
-        "item_base (shield) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
+        "this is the Adamantine Spearbiter: the reaction with advantage on the attack roll and no use limit; the limited Spearbiter is vom_spearbiter; the shield attack itself is not modelled"
       ]
     },
     {

@@ -231,6 +231,8 @@ def test_a_number_with_thousands_separators_is_one_number():
         ("While wearing it, Dexterity saving throws take a penalty equal to 2.", True),
         ("While wearing it, you have 2 fewer on Dexterity saving throws.", False),
         ("While wearing it, you have a +2 bonus to Dexterity saving throws.", False),
+        ("While wearing it, your Dexterity saving throws are reduced by 2.", True),
+        ("On a roll of 1–2 the ring glows, granting a bonus to Dexterity saving throws.", False),  # a range (M2)
     ],
 )
 def test_a_negative_value_needs_its_minus_or_a_penalty(text, found):
@@ -565,3 +567,47 @@ def test_an_effect_repeating_its_features_uses_is_refused():
     other = copy.deepcopy(overlay)
     other["features"][0]["effects"]["grants"][0] |= {"uses": 1, "per": "short"}
     assert not [found for found in problems(other, record) if ".uses" in found]
+
+
+def note_overlay(text: str) -> dict:
+    note = {"id": "note-1", "type": "note", "place": "saving_throws", "text": text}
+    return {"source_key": "test_item", "effects": {"format": 1, "grants": [note], "coverage": "partial"}} | {
+        "coverage": "partial",
+        "notes": [],
+    }
+
+
+def test_a_dies_count_and_sides_are_no_number_of_the_text():
+    """M1: `1d6` states no 6: a value of 6 needs a 6 of its own."""
+    record = item("While wearing it, you deal an extra 1d6 fire damage and gain a bonus to Strength saving throws.")
+    bonus = {"id": "bonus-1", "type": "bonus", "target": "saving_throws:str", "value": 6}
+    overlay = {"source_key": "test_item", "effects": {"format": 1, "grants": [bonus], "coverage": "partial"}}
+    overlay |= {"coverage": "partial", "notes": []}
+    assert problems(overlay, record) == ["data.effects.grants.0.value: 6 is not in the English text"]
+    assert problems(note_overlay("Додатково 1d6 урону вогнем."), record) == []
+    assert problems(note_overlay("Додатково 1d8 урону вогнем."), record) == [
+        "data.effects.grants.0.text: 1d8 is not in the English text"
+    ]
+
+
+def test_a_sheet_text_keeps_its_signs():
+    """M4: «−2 до …» in a note needs the minus in the English text."""
+    record = item("While wearing it, you have a +2 bonus to Dexterity saving throws.")
+    assert problems(note_overlay("+2 до рятівних кидків Спритності."), record) == []
+    assert problems(note_overlay("−2 до рятівних кидків Спритності."), record) == [
+        "data.effects.grants.0.text: -2 is not in the English text"
+    ]
+
+
+def test_a_plain_space_never_joins_a_number_to_a_hyphenated_one():
+    """M5: «2 100-foot» is 2 and 100."""
+    assert numbers_of("2 100-foot cubes") == [2, 100]
+    assert numbers_of("1,000 gp and 1 000 gp") == [1000, 1000]
+
+
+def test_a_one_charge_cost_needs_no_number():
+    record = item("The rod has 3 charges. You can expend a charge as an action to cast shield.")
+    spell = {"id": "spell-1", "type": "spell", "spell": {"name_en": "Shield"}, "cost": {"charges": 1}}
+    block = {"format": 1, "charges": {"max": 3, "recharge": {"on": "never"}}, "grants": [spell], "coverage": "full"}
+    overlay = {"source_key": "test_item", "effects": block, "coverage": "full", "notes": []}
+    assert not [found for found in problems(overlay, record) if "is not in the English text" in found]

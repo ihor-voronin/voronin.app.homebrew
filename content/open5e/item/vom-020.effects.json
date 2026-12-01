@@ -1210,10 +1210,26 @@
     },
     {
       "source_key": "vom_sacrificial-knife",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Поки ви настроєні на цей кинджал, ви можете використовувати його як осередок чарування."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review",
-        "item_base (dagger) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
+        "the greater version's ritual is not part of this item (see vom_ceremonial-sacrificial-knife)"
       ]
     }
   ]

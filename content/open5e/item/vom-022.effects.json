@@ -201,10 +201,25 @@
     },
     {
       "source_key": "vom_shield-of-the-fallen",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Якщо ви паралізовані, скам’янілі чи непритомні, а істота кладе вас на цей щит, щит підіймається під вами, несучи вас і все, що ви носите чи тримаєте. Потім щит слідує за істотою, що поклала вас на щит, до 1 години, перш ніж плавно опуститься на землю. В іншому ця властивість діє як закляття літаючий диск Тензера. Після використання щит не можна використати так знову впродовж 1d12 годин."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "ally-triggered transport (floating disk) with a 1d12-hour cooldown: text only, no sheet mechanic",
-        "item_base (shield) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
+        "ally-triggered transport (floating disk) with a 1d12-hour cooldown: a note, no sheet mechanic"
       ]
     },
     {

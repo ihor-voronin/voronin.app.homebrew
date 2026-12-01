@@ -2,8 +2,9 @@
 
 Reads a dnd-sheet checkout (read-only) and writes `src/homebrew/authoring/domain/dnd_reference.json`: the species
 of `content/index/origin-mechanics.json`, the class keys of `class-mechanics.json`, and the distinct
-`[name_uk | null, name_en]` of species, subclasses and spells across `content/compendium/*/`. name_uk comes from
-`content/translations/`: terms (species), `subclasses/entries.json` (by the sha1 of name_en) and `spells/names.json`.
+`[name_uk | null, name_en]` of species, subclasses, feats, items and spells across `content/compendium/*/`. name_uk
+comes from `content/translations/`: terms (species), `subclasses/entries.json` (by the sha1 of name_en),
+`feats/names.json` (by name_en), `items/names-*.json` (by the record's id) and `spells/names.json`.
 `labels` holds the Ukrainian labels dnd's editor shows (`frontend/src/labels.ts`, item names of the PHB/basic rules).
 The file carries the dnd-sheet commit and is sorted throughout, so the same commit gives the same file. A checkout
 with uncommitted `content/` or `frontend/src/labels.ts` changes is refused (the commit would not say what the data is).
@@ -129,12 +130,22 @@ def build(dnd_sheet: Path, commit: str) -> dict:
         if isinstance(item.get("name_uk"), str) and item["name_uk"].strip()
     }
     by_hash = lambda record: hashlib.sha1(str(record.get("name_en", "")).encode("utf-8")).hexdigest()[:10]  # noqa: E731
+    feat_names = translations(dnd_sheet / CONTENT / "translations" / "feats" / "names.json")
+    item_uk = {
+        row["id"]: row["name_uk"].strip()
+        for path in sorted((dnd_sheet / CONTENT / "translations" / "items").glob("names-*.json"))
+        for row in json.loads(path.read_text("utf-8"))["items"]
+        if isinstance(row.get("name_uk"), str) and row["name_uk"].strip()
+    }
+    by_id = lambda record: str(record.get("id", ""))  # noqa: E731
     return {
         "dnd_sheet_commit": commit,
         "species": {key: species[key] for key in sorted(species)},
         "names": {
             "species": compendium_names(compendium, "species", terms, by_name),
             "subclass": compendium_names(compendium, "subclass", subclass_names, by_hash),
+            "feat": compendium_names(compendium, "feat", feat_names, by_en),
+            "item": compendium_names(compendium, "item", item_uk, by_id),
         },
         "spells": compendium_names(compendium, "spell", spell_names, by_en),
         "classes": sorted(key.lower() for key in read_index(index / "class-mechanics.json")["classes"]),

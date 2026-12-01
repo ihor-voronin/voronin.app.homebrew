@@ -488,4 +488,26 @@ describe("EffectsBlock focus and choices", () => {
     await userEvent.click(ability.getByRole("checkbox", { name: "З усіх характеристик" }));
     expect(ability.getByText(/Оберіть хоча б один варіант/)).toBeInTheDocument();
   });
+
+  it("grows a class's spell list from a class level on, with the spells picked as a subclass's are", async () => {
+    const last = renderBlock();
+    await add("Список заклять класу");
+
+    const grant = card("Ефект 1: Список заклять класу");
+    await userEvent.selectOptions(grant.getByLabelText("Клас"), "wizard");
+    await userEvent.click(grant.getByRole("button", { name: "Додати рівень" }));
+    await userEvent.type(grant.getByLabelText("Знайти закляття для 1-го рівня"), "вогн");
+    await userEvent.click(await grant.findByRole("button", { name: "Вогняна куля (Fireball)" }));
+
+    expect(grantOf(last)).toEqual({
+      id: newId("spell-list"),
+      type: "spell_list",
+      class: "wizard",
+      by_level: { "1": [{ name_en: "Fireball" }] },
+    });
+    expect(screen.getByText("Список заклять мага: +1 — від предмета «Посох»")).toBeInTheDocument();
+
+    await userEvent.click(grant.getByRole("button", { name: "Прибрати 1-й рівень" }));
+    expect(grantOf(last)).not.toHaveProperty("by_level");
+  });
 });

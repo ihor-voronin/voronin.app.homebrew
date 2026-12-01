@@ -292,10 +292,33 @@
     },
     {
       "source_key": "vom_ceremonial-sacrificial-knife",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Поки ви настроєні на цей кинджал, ви можете використовувати його як осередок чарування."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Жертовний ритуал",
+            "activation": "special",
+            "text": "Тримаючи цю вищу версію кинджала, ви можете використати його для жертовного ритуалу під час короткого відпочинку. Якщо ви принесете в жертву Крихітну чи Малу істоту, ви відновлюєте одну витрачену комірку закляття 1-го рівня. Якщо ви принесете в жертву Середню або більшу істоту, ви відновлюєте одну витрачену комірку закляття 2-го рівня."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review",
-        "item_base (dagger) left out: alone it would label the item full (automatic on the sheet), and no effects block here says partial; text only until the rest is expressed"
+        "the ritual is an action with text (slot recovery stays text)"
       ]
     },
     {
