@@ -911,3 +911,30 @@ def test_an_overlay_that_is_no_overlay_leaves_its_batch_unapplied(w: World, tmp_
     assert f"{fine}: created 1, updated 0, unchanged 0, rejected 0" in out
     assert "total: created 1, updated 0, unchanged 0, rejected 1" in out
     assert w.deps.entries.get(source_entry_id(ITEMS[0])) is None
+
+
+def test_a_wave1_ref_to_an_entry_that_is_no_spell_is_rejected_with_the_key(w: World, tmp_path: Path) -> None:
+    """In the run (a feat accepted before) or imported before (an item of an earlier run): no spell, no effect."""
+    feat, item = "feats/deepm/brave", "magicitems/deepm/earlier"
+    w.run(write(tmp_path / "earlier.uk.json", [record(item, "item")]))
+    feats = write(tmp_path / "a-feats.uk.json", [record(feat, "feat")])
+    batch = write(tmp_path / "b-items.uk.json", [record(key, "item") for key in ITEMS])
+    grant = {"id": "spell-1", "type": "spell"}
+    overlay(
+        batch,
+        [
+            {
+                "source_key": key,
+                "effects": {"format": 1, "grants": [{**grant, "spell": {"open5e": ref}}], "coverage": "full"},
+            }
+            for key, ref in zip(ITEMS, (feat, item), strict=True)
+        ],
+    )
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(feats, batch, dry_run=dry_run)
+
+        assert code == EXIT_REJECTED, out
+        assert f"{batch}: created 0, updated 0, unchanged 0, rejected 2" in out
+        assert f"  rejected {ITEMS[0]}: data.effects.grants.0.spell: запис {feat} не заклинання, а feat" in out
+        assert f"  rejected {ITEMS[1]}: data.effects.grants.0.spell: запис {item} не заклинання, а item" in out

@@ -15,11 +15,19 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
   contract (`contract/effects.schema.json`), and the merged draft (the Ukrainian one when there is one) builds with
   the real builder and homebrew's `effects_problems` with no problem the draft did not have already;
 - every spell is known: dnd's by its `name_en`, or a wave-1 homebrew spell by its Open5e key `{"open5e": key}`;
-- every number in an effect is in the English text of the record (its text and its features'), as digits or, for a
-  count, as a word («two»): values, ranges, dice (`1d6+1` for «1d6 + 1»), DCs, charges, costs, levels (a level may
-  also be one of the record's feature levels), and every number written in a text the sheet shows (`note`,
-  `action`, ... in Ukrainian: their words are never compared, only their numbers). The Review Focus 1 rule: darkvision
-  60 where the text says 120 is refused;
+- every number in an effect is in the English text of the record (its text and its features'): values, ranges,
+  DCs, charges, costs, levels (a level may also be one of the record's feature levels), and every number written in a
+  text the sheet shows (`note`, `action`, ... in Ukrainian: their words are never compared, only their numbers). The
+  Review Focus 1 rule: darkvision 60 where the text says 120 is refused. In detail:
+  - a number of the text is a whole number: «1,000» and «1 000» are 1000 (never 1 or 0), «11d6» has no 1d6;
+  - dice are whole dice of the text, with their modifier: `1d6+1` for «1d6 + 1», but not `1d6` (nor `1d1` for
+    «1d10»);
+  - a count (`uses`, `count`), charges (`charges.max`, `cost.charges`) and a recharge (`recharge.amount`) may be a
+    word of the text («three charges», «regains one charge», «twice»); a count of 1 needs no word at all («once a
+    day», «can't … again»);
+  - a negative value needs its minus in the text («-2», «−2») or a number near «penalty» («a penalty of 2»);
+  - numbers are checked per record, not per sentence: a 2 of another sentence passes. Whether the number belongs
+    where the effect puts it is the reviewer agents' check (`translation/BRIEF-effects.md`);
 - a record marked `full` whose English text has a number that no effect states (but a feature's level) is a
   warning: the coverage may be dishonest."""
 
@@ -59,11 +67,22 @@ ENTRY_ID = "hb-checker23"
 NOT_NUMBERS = frozenset({"format", "id", "name_en", "open5e", "homebrew", "kind", "key"})
 #: Counts: 1 needs no word in the text («once a day», «a creature», «can't … again»).
 COUNTS = frozenset({"uses", "count"})
+#: What may be a word of the text («three charges», «expend two charges», «regains one charge»): counts, charges
+#: (`charges.max`, `cost.charges`) and a recharge (`recharge.amount`).
+WORDED = COUNTS | {"max", "charges", "amount"}
 #: Levels: one of the record's feature levels needs no number in the text («At 6th level» is the feature's level).
 LEVELS = frozenset({"level", "level_max"})
 #: Words for numbers beyond `NUMBER_WORDS` («a»/«an» are not: they are in every text).
 MORE_WORDS = {"once": 1, "twice": 2, "thrice": 3, "eleven": 11, "twelve": 12}
 _DIGITS = re.compile(r"\d+")
+#: A whole number: with thousands separators («1,000», «1 000») or without.
+_NUMBER = re.compile(r"(?<![\d,])\d{1,3}(?:[,\u00a0\u202f ]\d{3})+(?!\d)|\d+")
+#: Whole dice: not inside a longer number, the sides not cut short, the modifier a whole term (not the next dice).
+_TEXT_DICE = re.compile(r"(?<![\d.])(\d+)\s*d\s*(\d+)(?!\d)(?:\s*([+\-\u2212])\s*(\d+)(?![\dd]))?", re.IGNORECASE)
+#: A number with its minus («-2», «−2», «–2»), and a «penalty» with the numbers near it.
+_MINUS = re.compile(r"[-\u2212\u2013]\s?(\d+)(?!\d)")
+_PENALTY = re.compile(r"penalt(?:y|ies)", re.IGNORECASE)
+_NEAR = 40
 _WORD = re.compile(r"[a-z]+")
 _COVERAGE = ("full", "partial")
 
@@ -305,16 +324,14 @@ def _problems(kind: str, draft: Draft) -> set[tuple[str, str]]:
 
 @dataclass(frozen=True)
 class Texts:
-    """The record's English text, as the numbers check reads it: its digits, its words for numbers, its text without
-    spaces (for dice), and its feature levels."""
+    """The record's English text, as the numbers check reads it: its whole numbers, its words for numbers, its dice
+    (canonical), the numbers it says are negative, and its feature levels."""
 
     digits: frozenset[int]
     words: frozenset[int]
-    flat: str
+    dice: frozenset[str]
+    negatives: frozenset[int]
     levels: frozenset[int]
-
-    def has(self, number: int) -> bool:
-        return abs(number) in self.digits
 
 
 def _texts(draft: dict) -> Texts:
@@ -322,12 +339,30 @@ def _texts(draft: dict) -> Texts:
     text = " ".join([draft.get("text_uk") or "", *(feature.get("text_uk") or "" for feature in features)])
     words = {**NUMBER_WORDS, **MORE_WORDS}
     words.pop("a"), words.pop("an")
+    negatives = {int(digits) for digits in _MINUS.findall(text)}
+    for penalty in _PENALTY.finditer(text):
+        negatives |= set(numbers_of(text[max(0, penalty.start() - _NEAR) : penalty.end() + _NEAR]))
     return Texts(
-        digits=frozenset(int(digits) for digits in _DIGITS.findall(text)),
+        digits=frozenset(numbers_of(text)),
         words=frozenset(words[word] for word in _WORD.findall(text.lower()) if word in words),
-        flat=re.sub(r"\s+", "", text).lower(),
+        dice=frozenset(dice_of(text)),
+        negatives=frozenset(negatives),
         levels=frozenset(feature["level"] for feature in features if isinstance(feature.get("level"), int)),
     )
+
+
+def numbers_of(text: str) -> list[int]:
+    """The whole numbers of a text, a thousands separator taken out («1,000» is 1000)."""
+    return [int(re.sub(r"\D", "", found)) for found in _NUMBER.findall(text)]
+
+
+def dice_of(text: str) -> list[str]:
+    """The whole dice of a text, as the contract writes them (`1d6 + 1` → `1d6+1`, `2d4 − 1` → `2d4-1`)."""
+    found = []
+    for count, sides, sign, add in _TEXT_DICE.findall(text):
+        modifier = f"{'+' if sign == '+' else '-'}{int(add)}" if sign else ""
+        found.append(f"{int(count)}d{int(sides)}{modifier}")
+    return found
 
 
 def _number_problems(overlay: dict, texts: Texts) -> list[str]:
@@ -349,18 +384,20 @@ def _stated(value: object, key: str) -> list[int | str]:
     if isinstance(value, str):
         if dice(value) is not None:
             return [value]
-        return [int(digits) for digits in _DIGITS.findall(value)]
+        return numbers_of(value)
     return []
 
 
 def _in_text(number: int | str, key: str, texts: Texts) -> bool:
     if isinstance(number, str):
-        return dice(number) == number and number.lower() in texts.flat
+        return dice(number) == number and number.lower() in texts.dice
     if key in COUNTS and number == 1:
         return True
     if key in LEVELS and number in texts.levels:
         return True
-    return texts.has(number) or (key in COUNTS and number in texts.words)
+    if number < 0:
+        return -number in texts.negatives
+    return number in texts.digits or (key in WORDED and number in texts.words)
 
 
 def _walk(value: object, where: str = "") -> Iterator[tuple[str, object]]:
@@ -389,7 +426,7 @@ def _coverage_warnings(overlay: dict, texts: Texts) -> list[str]:
     stated: set[int] = set()
     for where, value in _walk(_effect_values(overlay)):
         for number in _stated(value, where.rsplit(".", 1)[-1]):
-            stated |= {abs(number)} if isinstance(number, int) else set(map(int, _DIGITS.findall(number)))
+            stated |= {abs(number)} if isinstance(number, int) else set(numbers_of(number))
     left = sorted(texts.digits - stated - texts.levels)
     if not left:
         return []

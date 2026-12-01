@@ -10,7 +10,7 @@ import pytest
 
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.imports.effects import parse_overlay
-from tools.effects.check import Batches, check_file, check_overlay, check_record, main
+from tools.effects.check import Batches, check_file, check_overlay, check_record, dice_of, main, numbers_of
 from tools.effects.common import KINDS, overlay_path, wave1_spell_keys
 from tools.effects.parse import parse_batch, parse_record
 from tools.open5e.common import read_json, write_json
@@ -126,6 +126,86 @@ def test_a_count_may_be_a_word_and_a_level_a_feature_level():
     assert problems(overlay, record) == []
     grant["level"] = 7
     assert problems(overlay, record) == ["features.0.effects.grants.0.level: 7 is not in the English text"]
+
+
+def wand(text: str, *, most: int = 3, amount: object = 1, cost: int = 2) -> tuple[dict, dict]:
+    """A wand with charges and a spell for some of them: its record and its overlay record."""
+    record = item(text)
+    spell = {"id": "spell-1", "type": "spell", "spell": {"name_en": "Fireball"}, "cost": {"charges": cost}}
+    charges = {"max": most, "recharge": {"on": "dawn", "amount": amount}}
+    effects = {"format": 1, "charges": charges, "grants": [spell], "coverage": "partial"}
+    return record, {"source_key": "test_item", "effects": effects, "coverage": "partial", "notes": []}
+
+
+def test_charges_costs_and_recharges_may_be_words():
+    text = "This wand has three charges. You can expend two charges to cast fireball. It regains one charge at dawn."
+    assert problems(*reversed(wand(text))) == []
+    record, overlay = wand(text, most=4)
+    assert problems(overlay, record) == ["data.effects.charges.max: 4 is not in the English text"]
+    # 1 needs a word or a digit here: only a count or uses may go without.
+    record, overlay = wand("This wand has 3 charges. You can expend 2 charges to cast fireball.", amount=1)
+    assert problems(overlay, record) == ["data.effects.charges.recharge.amount: 1 is not in the English text"]
+
+
+def test_a_value_is_never_a_word():
+    record = item("While wearing this cloak, you gain a bonus of two to your saving throws.")
+    bonus = {"id": "bonus-1", "type": "bonus", "target": "saving_throws", "value": 2}
+    overlay = {"source_key": "test_item", "effects": {"format": 1, "grants": [bonus], "coverage": "partial"}}
+    overlay |= {"coverage": "partial", "notes": []}
+    assert problems(overlay, record) == ["data.effects.grants.0.value: 2 is not in the English text"]
+
+
+def test_dice_of_a_text_are_whole_dice():
+    text = "11d6 fire, 1d6 + 1 and 1d10, then 2d4 − 1 or 1d8 + 1d4 (3d6)."
+    assert dice_of(text) == ["11d6", "1d6+1", "1d10", "2d4-1", "1d8", "1d4", "3d6"]  # no 1d6, 1d1, 1d8+1
+
+
+@pytest.mark.parametrize(
+    ("words", "amount", "found"),
+    [
+        ("11d6", "1d6", False),
+        ("1d6 + 1", "1d6", False),
+        ("1d6 + 1", "1d6+1", True),
+        ("1d6+1", "1d6+1", True),
+        ("1d10", "1d10", True),
+        ("1d8 + 1d4", "1d8+1", False),
+    ],
+)
+def test_a_dice_recharge_is_whole_dice_of_the_text(words, amount, found):
+    record, overlay = wand(f"This wand has 30 charges. Expend 2 charges to cast fireball. It regains {words} at dawn.")
+    overlay["effects"]["charges"]["recharge"]["amount"] = amount
+    overlay["effects"]["charges"]["max"] = 30
+    missing = f"data.effects.charges.recharge.amount: {amount} is not in the English text"
+    assert (missing not in problems(overlay, record)) is found
+
+
+def test_a_number_with_thousands_separators_is_one_number():
+    assert numbers_of("1,000 gp, 1 000 feet, 12, 2,5 and 1234") == [1000, 1000, 12, 2, 5, 1234]
+    record = item("The ring lets you hear a whisper up to 1,000 feet away.")
+    note = {"id": "note-1", "type": "note", "place": "senses", "text": "Чуєте шепіт на 1 000 футів."}
+    overlay = {"source_key": "test_item", "effects": {"format": 1, "grants": [note], "coverage": "partial"}}
+    overlay |= {"coverage": "partial", "notes": []}
+    assert problems(overlay, record) == []
+    note["text"] = "Чуєте шепіт на 1 фут."
+    assert problems(overlay, record) == ["data.effects.grants.0.text: 1 is not in the English text"]
+
+
+@pytest.mark.parametrize(
+    ("text", "found"),
+    [
+        ("While wearing it, you have a −2 penalty to Dexterity saving throws.", True),
+        ("While wearing it, you have a -2 to Dexterity saving throws.", True),
+        ("While wearing it, Dexterity saving throws take a penalty equal to 2.", True),
+        ("While wearing it, you have 2 fewer on Dexterity saving throws.", False),
+        ("While wearing it, you have a +2 bonus to Dexterity saving throws.", False),
+    ],
+)
+def test_a_negative_value_needs_its_minus_or_a_penalty(text, found):
+    record = item(text)
+    bonus = {"id": "bonus-1", "type": "bonus", "target": "saving_throws:dex", "value": -2}
+    overlay = {"source_key": "test_item", "effects": {"format": 1, "grants": [bonus], "coverage": "partial"}}
+    overlay |= {"coverage": "partial", "notes": []}
+    assert (problems(overlay, record) == []) is found
 
 
 # ------------------------------------------------------------------------------------------------------ spells

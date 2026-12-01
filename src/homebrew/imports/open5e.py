@@ -242,10 +242,11 @@ class Item:
 @dataclass
 class RunState:
     """What a run knows of its records so far: the keys accepted (`seen`, with their files; `ids`, with their
-    entries' ids) and, for a dry run, what they would have written (`dry`)."""
+    entries' ids; `kinds`, with their categories) and, for a dry run, what they would have written (`dry`)."""
 
     seen: dict[str, Path] = field(default_factory=dict)
     ids: dict[str, str] = field(default_factory=dict)
+    kinds: dict[str, str] = field(default_factory=dict)
     dry: ImportRun = field(default_factory=ImportRun)
 
 
@@ -261,12 +262,15 @@ def read_batch(path: Path) -> list:
     return records
 
 
-def resolve(raw: object, entry_of: Callable[[str], str | None]) -> object:
+def resolve(
+    raw: object, entry_of: Callable[[str], str | None], kind_of: Callable[[str], str | None] | None = None
+) -> object:
     """A copy of the batch record with what the import resolves resolved, by `entry_of` (an Open5e source key → the
     id of its entry, None when there is none): `parent_key` becomes the parent's entry (`homebrew/species/<id>` in a
     subspecies' `data.subrace_of` and `mechanics.subrace_of`, `homebrew/class/<id>` in a subclass's `data.class`)
     and a subclass spell ref `{"open5e": key}` becomes `{"homebrew": <id>}`, as does a wave-1 spell in an effect
-    (`resolve_spells`: `data.effects`, a feature's `effects`). `ValueError` for a key `entry_of` does not know, a
+    (`resolve_spells`: `data.effects`, a feature's `effects`; with `kind_of`, a source key → its entry's category,
+    that entry must be a spell). `ValueError` for a key `entry_of` does not know, a
     `parent_key` that is not a non-empty string or on another kind, or a draft already naming another parent.
     Anything not a record is given back as it is (`parse_record` says what is wrong with it)."""
     if not isinstance(raw, dict):
@@ -274,7 +278,7 @@ def resolve(raw: object, entry_of: Callable[[str], str | None]) -> object:
     record = copy.deepcopy(raw)
     parent = record.pop("parent_key", None)
     draft = record.get("draft")
-    resolve_spells(draft, entry_of)
+    resolve_spells(draft, entry_of, kind_of)
     data = draft.get("data") if isinstance(draft, dict) else None
     if not isinstance(data, dict):
         if parent is not None:
@@ -336,7 +340,13 @@ def _apply_one(target: Target, item: Item, state: RunState, *, dry_run: bool) ->
         if item.overlay_problem is not None:
             raise ValueError(item.overlay_problem)
         raw = item.raw if item.overlay is None else merge(item.raw, item.overlay)
-        record = parse_record(resolve(raw, lambda ref: state.ids.get(ref) or target.authoring.imported_id(ref)))
+        record = parse_record(
+            resolve(
+                raw,
+                lambda ref: state.ids.get(ref) or target.authoring.imported_id(ref),
+                lambda ref: state.kinds.get(ref) or target.authoring.imported_category(ref),
+            )
+        )
         unlicensed = missing_license(target.licenses, record.source.document_key, record.source.license)
         if unlicensed is not None:
             raise ValueError(unlicensed)
@@ -347,6 +357,7 @@ def _apply_one(target: Target, item: Item, state: RunState, *, dry_run: bool) ->
         return
     state.seen[key] = item.path
     state.ids[key] = result.entry_id
+    state.kinds[key] = record.category
     setattr(tally, result.status, getattr(tally, result.status) + 1)
 
 

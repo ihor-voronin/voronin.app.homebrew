@@ -409,6 +409,12 @@ class AuthoringService:
         """The id of the entry imported from `source_key` (withdrawn ones too), or None when it never was."""
         return self._store.entry_for_source(source_key)
 
+    def imported_category(self, source_key: str) -> str | None:
+        """The category of the entry imported from `source_key` (withdrawn ones too), or None when it never was."""
+        entry_id = self._store.entry_for_source(source_key)
+        entry = None if entry_id is None else self._store.get(entry_id)
+        return None if entry is None else entry.category
+
     def withdraw_imported(self, source_key: str, *, now: datetime | None = None, dry_run: bool = False) -> str:
         """Takes an open material off the site (a takedown request): archives it, as a user's delete does, and
         announces it (`EntryArchived`), so its catalog row and stored cards go and its page answers 410. Its

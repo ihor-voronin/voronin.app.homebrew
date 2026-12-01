@@ -118,19 +118,22 @@ def merge(raw: object, overlay: dict) -> object:
     return record
 
 
-def resolve_spells(draft: object, entry_of: Callable[[str], str | None]) -> None:
+def resolve_spells(
+    draft: object, entry_of: Callable[[str], str | None], kind_of: Callable[[str], str | None] | None = None
+) -> None:
     """Makes every wave-1 spell `{"open5e": key}` of the draft's effects (`data.effects`, `features.<i>.effects`)
     `{"homebrew": <id>}`, in place, by `entry_of` (a source key → its entry's id, None when there is none);
-    `ValueError` naming the place for a key it does not know."""
+    `ValueError` naming the place for a key it does not know or, with `kind_of` (a source key → its entry's
+    category), for a key whose entry is no spell."""
     if not isinstance(draft, dict):
         return
     data = draft.get("data")
     if isinstance(data, dict) and "effects" in data:
-        data["effects"] = _resolved(data["effects"], entry_of, "data.effects")
+        data["effects"] = _resolved(data["effects"], entry_of, kind_of, "data.effects")
     features = draft.get("features")
     for index, feature in enumerate(features if isinstance(features, list) else ()):
         if isinstance(feature, dict) and "effects" in feature:
-            feature["effects"] = _resolved(feature["effects"], entry_of, f"features.{index}.effects")
+            feature["effects"] = _resolved(feature["effects"], entry_of, kind_of, f"features.{index}.effects")
 
 
 def is_open5e_ref(value: object) -> bool:
@@ -181,13 +184,20 @@ def _put(target: dict, name: str, value: object, where: str) -> None:
     target[name] = copy.deepcopy(value)
 
 
-def _resolved(value: object, entry_of: Callable[[str], str | None], where: str) -> object:
+def _resolved(
+    value: object, entry_of: Callable[[str], str | None], kind_of: Callable[[str], str | None] | None, where: str
+) -> object:
     if is_open5e_ref(value):
-        return {"homebrew": require_entry(entry_of, value["open5e"], where)}  # type: ignore[index]
+        key = value["open5e"]  # type: ignore[index]
+        found = require_entry(entry_of, key, where)
+        kind = None if kind_of is None else kind_of(key)
+        if kind_of is not None and kind != "spell":
+            raise ValueError(f"{where}: запис {key} не заклинання, а {kind}")
+        return {"homebrew": found}
     if isinstance(value, dict):
-        return {key: _resolved(item, entry_of, f"{where}.{key}") for key, item in value.items()}
+        return {key: _resolved(item, entry_of, kind_of, f"{where}.{key}") for key, item in value.items()}
     if isinstance(value, list):
-        return [_resolved(item, entry_of, f"{where}.{index}") for index, item in enumerate(value)]
+        return [_resolved(item, entry_of, kind_of, f"{where}.{index}") for index, item in enumerate(value)]
     return value
 
 
