@@ -1,6 +1,73 @@
 {
   "records": [
     {
+      "source_key": "toh_acid-cap",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Acid Cap",
+        "name_en": "Acid Cap",
+        "text_uk": "You were one of the warriors and guardians of your clan, using your strength and acid spores to protect your clanmates and your territory.\n\n**Ability Score Increase.** Your Strength score increases by 1.\n\n**Acid Cap Resistance.** You have resistance to acid damage.\n\n**Clan Athlete.** You have proficiency in the Athletics skill.",
+        "data": {
+          "ability_increases": {
+            "strength": 1,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "str": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [
+            "athletics"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [
+            "acid"
+          ],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": [
+          {
+            "name": "Acid Spores",
+            "level": 1,
+            "text_uk": "When you are hit by a melee weapon attack within 5 feet of you, you can use your reaction to emit acidic spores. If you do, the attacker takes acid damage equal to half your level (rounded up). You can use your acid spores a number of times equal to your Constitution modifier (a minimum of once). You regain any expended uses when you finish a long rest.",
+            "uses": {
+              "count": "con_mod",
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_acid-cap"
+      },
+      "parent_key": "toh_mushroomfolk"
+    },
+    {
       "source_key": "toh_alseid",
       "kind": "species",
       "draft": {
@@ -123,6 +190,66 @@
       }
     },
     {
+      "source_key": "toh_darakhul",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Darakhul",
+        "name_en": "Darakhul",
+        "text_uk": "Your darakhul character has certain characteristics in common with all other darakhul.\n\n**Ability Score Increase.** Your Constitution score increases by 1.\n\n**Speed.** Your base walking speed is determined by your Heritage Subrace.\n\n**Darkvision.** You can see in dim light within 60 feet as though it were bright light and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n**Age.** An upper limit of darakhul age has never been discovered; most darakhul die violently.\n\n**Alignment.** Your alignment does not change when you become a darakhul, but most darakhul have a strong draw toward evil.\n\n**Size.** Your size is determined by your Heritage Subrace.\n\n**Languages.** You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace.\n\n**Hunger for Flesh.** You must consume 1 pound of raw meat each day or suffer the effects of starvation. If you go 24 hours without such a meal, you gain one level of exhaustion. While you have any levels of exhaustion from this trait, you can't regain hit points or remove levels of exhaustion until you spend at least 1 hour consuming 10 pounds of raw meat.\n\n**Imperfect Undeath.** You transitioned into undeath, but your transition was imperfect. Though you are a humanoid, you are susceptible to effects that target undead. You can regain hit points from spells like cure wounds, but you can also be affected by game effects that specifically target undead, such as a cleric's Turn Undead feature. Game effects that raise a creature from the dead work on you as normal, but they return you to life as a darakhul. A true resurrection or wish spell can restore you to life as a fully living member of your original race.\n\n**Powerful Jaw.** Your heavy jaw is powerful enough to crush bones to powder. Your bite is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your bite deals piercing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.\n\n**Sunlight Sensitivity.** You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.\n\n**Undead Resilience.** You are infused with the dark energy of undeath, which frees you from some frailties that plague most creatures. You have resistance to necrotic damage and poison damage, you are immune to disease, and you have advantage on saving throws against being charmed or poisoned. When you finish a short rest, you can reduce your exhaustion level by 1, provided you have ingested at least 1 pound of raw meat in the last 24 hours (see Hunger for Flesh).\n\n**Undead Vitality.** You don't need to breathe, and you don't sleep the way most creatures do. Instead, you enter a dormant state that resembles death, remaining semiconscious, for 6 hours a day. While dormant, you have disadvantage on Wisdom (Perception) checks. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep.\n\n**Heritage Subrace.** You were something else before you became a darakhul. This heritage determines some of your traits. Choose one Heritage Subrace below and apply the listed traits.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 1,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": "medium",
+          "speed": 30,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [
+            "medium"
+          ],
+          "speed": 30,
+          "ability_fixed": {
+            "con": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [
+            "common",
+            "darakhul"
+          ],
+          "languages_any_standard": 1,
+          "darkvision": 60,
+          "resistances": [
+            "necrotic",
+            "poison"
+          ],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_darakhul"
+      }
+    },
+    {
       "source_key": "toh_derro",
       "kind": "species",
       "draft": {
@@ -177,6 +304,336 @@
         "license": "OGL-1.0a",
         "url": "https://open5e.com/species/toh_derro"
       }
+    },
+    {
+      "source_key": "toh_derro-heritage",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Derro Heritage",
+        "name_en": "Derro Heritage",
+        "text_uk": "Your darakhul character was a derro before transforming into a darakhul. For you, the quieting of the otherworldly voices did not bring peace and tranquility. The impulses simply became more focused, and the desire to feast on flesh overwhelmed other urges. The darkness is still there; it just has a new, clearer form.\n\n**Ability Score Increase.** Your Charisma score increases by 2.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 2
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "cha": 2
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": [
+          {
+            "name": "Calculating Insanity",
+            "level": 1,
+            "text_uk": "The insanity of your race was compressed into a cold, hard brilliance when you took on your darakhul form. These flashes of brilliance come to you at unexpected moments. You know the true strike cantrip. Charisma is your spellcasting ability for it. You can cast true strike as a bonus action a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest.",
+            "uses": {
+              "count": "cha_mod",
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_derro-heritage"
+      },
+      "parent_key": "toh_darakhul"
+    },
+    {
+      "source_key": "toh_dragonborn-heritage",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Dragonborn Heritage",
+        "name_en": "Dragonborn Heritage",
+        "text_uk": "Your darakhul character was a dragonborn before transforming into a darakhul. The dark power of undeath overwhelmed your elemental nature, replacing it with the foul energy and strength of the undead. Occasionally, your draconic heritage echoes a peal of raw power through your form, but it is quickly converted into necrotic waves.\n\n**Ability Score Increase.** Your Strength score increases by 2.\n\n**Corrupted Bite.** The inherent breath weapon of your draconic heritage is corrupted by the necrotic energy of your new darakhul form. Instead of forming a line or cone, your breath weapon now oozes out of your ghoulish maw. As a bonus action, you breathe necrotic energy onto your fangs and make one bite attack. If the attack hits, it deals extra necrotic damage equal to your level. You can't use this trait again until you finish a long rest.",
+        "data": {
+          "ability_increases": {
+            "strength": 2,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "str": 2
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_dragonborn-heritage"
+      },
+      "parent_key": "toh_darakhul"
+    },
+    {
+      "source_key": "toh_drow-heritage",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Drow Heritage",
+        "name_en": "Drow Heritage",
+        "text_uk": "Your darakhul character was a drow before transforming into a darakhul. Your place within the highly regimented drow society doesn't feel that much different from your new place in the darakhul empires. But an uncertainty buzzes in your mind, and a hunger gnaws at your gut. You are now what you once hated and feared. Does it feel right, or is it something you fight against?\n\n**Ability Score Increase.** Your Intelligence score increases by 2.\n\n**Poison Bite.** When you hit with your bite attack, you can release venom into your foe. If you do, your bite deals an extra 1d6 poison damage. The damage increases to 3d6 at 11th level. After you release this venom into a creature, you can't do so again until you finish a short or long rest.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 2,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "int": 2
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_drow-heritage"
+      },
+      "parent_key": "toh_darakhul"
+    },
+    {
+      "source_key": "toh_dwarf-chassis",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Dwarf Chassis",
+        "name_en": "Dwarf Chassis",
+        "text_uk": "The original dwarven gearforged engineers valued function over form, eschewing aesthetics in favor of instilling their chassis with toughness and strength. The chassis' metal face is clearly crafted to look dwarven, but its countenance is entirely unactuated and forged of a dark metal—often brass—sometimes with a lighter-colored mane of hair and a braided beard and mustaches made of fine metal strands. The gearforged's eyes glow a dark turquoise, staring dispassionately with a seemingly blank expression. Armor and helms worn by the gearforged are often styled to appear as if they were integrated into its chassis, making it all-but-impossible to tell where the armor ends and the gearforged begins.\n\n**Ability Score Increase.** Your Constitution score increases by 1.\n\n**Always Armed.** Every dwarf knows that it's better to leave home without pants than without your weapon. Choose a weapon with which you are proficient and that doesn't have the two-handed property. You can integrate this weapon into one of your arms. While the weapon is integrated, you can't be disarmed of it by any means, though you can use an action to remove the weapon. You can draw or sheathe the weapon as normal, the weapon folding into or springing from your arm instead of a sheath. While the integrated weapon is drawn in this way, it is considered held in that arm's hand, which can't be used for other actions such as casting spells. You can integrate a new weapon or replace an integrated weapon as part of a short or long rest. You can have up to two weapons integrated at a time, one per arm. You have advantage on Dexterity (Sleight of Hand) checks to conceal an integrated weapon.\n\n**Remembered Training.** You remember some of your combat training from your previous life. You have proficiency with two martial weapons of your choice and with light and medium armor.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 1,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "con": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_dwarf-chassis"
+      },
+      "parent_key": "toh_gearforged"
+    },
+    {
+      "source_key": "toh_dwarf-heritage",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Dwarf Heritage",
+        "name_en": "Dwarf Heritage",
+        "text_uk": "Your darakhul character was a dwarf before transforming into a darakhul. The hum of the earth, the tranquility of the stone and the dust, drained from you as the darakhul fever overwhelmed your once-resilient body. The stone is still there, but its touch has gone from a welcome embrace to a cold grip of death. But it's all the same to you now.\n\n**Ability Score Increase.** Your Wisdon score increases by 2.\n\n**Dwarven Stoutness.** Your hit point maximum increases by 1, and it increases by 1 every time you gain a level.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 2,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "wis": 2
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_dwarf-heritage"
+      },
+      "parent_key": "toh_darakhul"
+    },
+    {
+      "source_key": "toh_elfshadow-fey-heritage",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Elf/Shadow Fey Heritage",
+        "name_en": "Elf/Shadow Fey Heritage",
+        "text_uk": "Your darakhul character was an elf or shadow fey (see Midgard Heroes Handbook) before transforming into a darakhul. The deathly power coursing through you reminds you of the lithe beauty and magic of your former body. If you just use your imagination, the blood tastes like wine once did. The smell of rotting flesh has the bouquet of wildflowers. The moss beneath the surface feels like the leaves of the forest.\n\n**Ability Score Increase.** Your Dexterity score increases by 2.\n\n**Supernatural Senses.** Your keen elven senses are honed even more by the power of undeath and the hunger within you. You can now smell when blood is in the air. You have proficiency in the Perception skill, and you have advantage on Wisdom (Perception) checks to notice or find a creature within 30 feet of you that doesn't have all of its hit points.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 2,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "dex": 2
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [
+            "perception"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_elfshadow-fey-heritage"
+      },
+      "parent_key": "toh_darakhul"
     },
     {
       "source_key": "toh_erina",
@@ -301,20 +758,20 @@
       "parent_key": "toh_derro"
     },
     {
-      "source_key": "toh_malkin",
+      "source_key": "toh_favored",
       "kind": "species",
       "draft": {
-        "name_uk": "Malkin",
-        "name_en": "Malkin",
-        "text_uk": "It's often said curiosity killed the cat, and this applies with equal frequency to catfolk. As a malkin catfolk you are adept at finding clever solutions to escape difficult situations, even (or perhaps especially) situations of your own making. Your diminutive size also gives you an uncanny nimbleness that helps you avoid the worst consequences of your intense inquisitiveness. Most often found in densely populated regions, these catfolk are as curious about the comings and goings of other humanoids as they are about natural or magical phenomena and artifacts. While malkins are sometimes referred to as \"housecats\" by other humanoids and even by other catfolk, doing so in a malkin's hearing is a surefire way to get a face full of claws…\n\n**Ability Score Increase.** Your Intelligence score increases by 1.\n\n**Curiously Clever.** You have proficiency in the Investigation skill.\n\n**Charmed Curiosity.** When you roll a 1 on the d20 for a Dexterity check or saving throw, you can reroll the die and must use the new roll.",
+        "name_uk": "Favored",
+        "name_en": "Favored",
+        "text_uk": "A few special mushroomfolk grow to become shamans, generals, and other types of leaders. Your spores invite cooperation, peace, and healing among your allies. Others look to you for guidance and succor in the harsh underground environs.\n\n**Ability Score Increase.** Your Charisma score increases by 1.\n\n**Blessed Help.** Your intuition and connection to your allies allows you to assist and protect them. You know the spare the dying cantrip. When you reach 3rd level, you can cast the bless spell once with this trait and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for these spells.\n\n**Clan Leader.** You have proficiency in the Persuasion skill.\n\n**Restful Spores.** If you or any friendly creatures within 30 feet of you regain hit points at the end of a short rest by spending one or more Hit Dice, each of those creatures regains additional hit points equal to your proficiency bonus. Once a creature benefits from your restful spores, it can't do so again until it finishes a long rest.",
         "data": {
           "ability_increases": {
             "strength": 0,
             "dexterity": 0,
             "constitution": 0,
-            "intelligence": 1,
+            "intelligence": 0,
             "wisdom": 0,
-            "charisma": 0
+            "charisma": 1
           },
           "size": null,
           "speed": null,
@@ -325,11 +782,11 @@
           "size": [],
           "speed": null,
           "ability_fixed": {
-            "int": 1
+            "cha": 1
           },
           "ability_choice": null,
           "skill_proficiencies": [
-            "investigation"
+            "persuasion"
           ],
           "skill_any": 0,
           "weapon_proficiencies": [],
@@ -351,23 +808,90 @@
         "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
-        "url": "https://open5e.com/species/toh_malkin"
+        "url": "https://open5e.com/species/toh_favored"
       },
-      "parent_key": "toh_catfolk"
+      "parent_key": "toh_mushroomfolk"
     },
     {
-      "source_key": "toh_mutated",
+      "source_key": "toh_gearforged",
       "kind": "species",
       "draft": {
-        "name_uk": "Mutated",
-        "name_en": "Mutated",
-        "text_uk": "Most derro go through the process of indoctrination into their society and come out of it with visions and delusion, paranoia and mania. You, on the other hand, were not affected as much mentally as you were physically. The connection to the dark deities of your people made you stronger and gave you a physical manifestation of their gift that other derro look upon with envy and awe.\n\n**Ability Score Increase.** Your Strength score increases by 1.\n\n**Athletic Training.** You have proficiency in the Athletics skill, and you are proficient with two martial weapons of your choice.",
+        "name_uk": "Gearforged",
+        "name_en": "Gearforged",
+        "text_uk": "The range of gearforged anatomy in all its variants is remarkable, but all gearforged share some common parts.\n\n**Ability Score Increase.** Two different ability scores of your choice increase by 1.\n\n**Speed.** Your base walking speed is determined by your Race Chassis.\n\n**Age.** The soul inhabiting a gearforged can be any age. As long as its new body is kept in good repair, there is no known limit to how long it can function.\n\n**Alignment.** No single alignment typifies gearforged, but most gearforged maintain the alignment they had before becoming gearforged.\n\n**Size.** Your size is determined by your Race Chassis.\n\n**Languages.** You can speak, read, and write Common, Machine Speech (a whistling, clicking language that's incomprehensible to non-gearforged), and a language associated with your Race Chassis.\n\n**Construct Resilience.** Your body is constructed, which frees you from some of the limits of fleshand- blood creatures. You have resistance to poison damage, you are immune to disease, and you have advantage on saving throws against being poisoned.\n\n**Construct Vitality.** You don't need to eat, drink, or breathe, and you don't sleep the way most creatures do. Instead, you enter a dormant state where you resemble a statue and remain semiconscious for 6 hours a day. During this time, the magic in your soul gem and everwound springs slowly repairs the day's damage to your mechanical body. While in this dormant state, you have disadvantage on Wisdom (Perception) checks. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep.\n\n**Living Construct.** Your consciousness and soul reside within a soul gem to animate your mechanical body. As such, you are a living creature with some of the benefits and drawbacks of a construct. Though you can regain hit points from spells like cure wounds, you can also be affected by game effects that specifically target constructs, such as the shatter spell. As long as your soul gem remains intact, game effects that raise a creature from the dead work on you as normal, repairing the damaged pieces of your mechanical body (restoring lost sections only if the spell normally restores lost limbs) and returning you to life as a gearforged. Alternatively, if your body is destroyed but your soul gem and memory gears are intact, they can be installed into a new body with a ritual that takes one day and 10,000 gp worth of materials. If your soul gem is destroyed, only a wish spell can restore you to life, and you return as a fully living member of your original race.\n\n**Race Chassis.** Four races are known to create unique gearforged, building mechanical bodies similar in size and shape to their people: dwarf, gnome, human, and kobold. Choose one of these forms.",
         "data": {
           "ability_increases": {
-            "strength": 1,
+            "strength": 0,
             "dexterity": 0,
             "constitution": 0,
             "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": "medium",
+          "speed": 30,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [
+            "medium"
+          ],
+          "speed": 30,
+          "ability_fixed": {},
+          "ability_choice": {
+            "count": 2,
+            "amount": 1,
+            "from": [
+              "str",
+              "dex",
+              "con",
+              "int",
+              "wis",
+              "cha"
+            ]
+          },
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [
+            "common"
+          ],
+          "languages_any_standard": 1,
+          "darkvision": 0,
+          "resistances": [
+            "poison"
+          ],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_gearforged"
+      }
+    },
+    {
+      "source_key": "toh_gnome-chassis",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Gnome Chassis",
+        "name_en": "Gnome Chassis",
+        "text_uk": "Crafted for both exceptional functionality and aesthetic beauty, a gnome chassis' skin is clearly metallic but is meticulously colored to closely match gnomish skin tones, except at the joints, where gears and darker steel pistons are visible. Gnome chassis are almost always bald, with elaborate artistic patterns painted or etched on the face and skull in lieu of hair. Their eyes are vivid and lifelike, as is the chassis' gnomish face, which has a sculpted metal nose and articulated mouth and jaw. The gnome artisans who pioneered the first gearforged chassis saw it as an opportunity to not merely build a better body but to make it a work of art.\n\n**Ability Score Increase.** Your Intelligence score increases by 1.\n\n**Mental Fortitude.** When creating their first gearforged, gnome engineers put their efforts toward ensuring that the gnomish mind remained a mental fortress, though they were unable to fully replicate the gnomish mind's resilience once transferred to a soul gem. Choose Intelligence, Wisdom, or Charisma. You have advantage on saving throws made with that ability score against magic.\n\n**Quick Fix.** When you are below half your hit point maximum, you can use a bonus action to apply a quick patch up to your damaged body. You gain temporary hit points equal to your proficiency bonus. You can't use this trait again until you finish a short or long rest.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 1,
             "wisdom": 0,
             "charisma": 0
           },
@@ -380,72 +904,7 @@
           "size": [],
           "speed": null,
           "ability_fixed": {
-            "str": 1
-          },
-          "ability_choice": null,
-          "skill_proficiencies": [
-            "athletics"
-          ],
-          "skill_any": 0,
-          "weapon_proficiencies": [],
-          "tool_proficiencies": [],
-          "languages": [],
-          "languages_any_standard": 0,
-          "darkvision": 0,
-          "resistances": [],
-          "shared_cantrips": [],
-          "cantrip_choice": null,
-          "granted_spells": []
-        },
-        "features": [
-          {
-            "name": "Otherworldly Influence",
-            "level": 1,
-            "text_uk": "Your close connection to the strange powers that your people worship has mutated your form. Choose one of the following:\n\n**Alien Appendage.** You have a tentacle-like growth on your body. This tentacle is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your tentacle deals bludgeoning damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. This tentacle has a reach of 5 feet and can lift a number of pounds equal to double your Strength score. The tentacle can't wield weapons or shields or perform tasks that require manual precision, such as performing the somatic components of a spell, but it can perform simple tasks, such as opening an unlocked door or container, stowing or retrieving an object, or pouring the contents out of a vial.\n**Tainted Blood.** Your blood is tainted by your connection with otherworldly entities. When you take piercing or slashing damage, you can use your reaction to force your blood to spray out of the wound. You and each creature within 5 feet of you take necrotic damage equal to your level. Once you use this trait, you can't use it again until you finish a short or long rest.\n**Tenebrous Flesh.** Your skin is rubbery and tenebrous, granting you a +1 bonus to your Armor Class.",
-            "uses": {
-              "count": 1,
-              "per": "short"
-            }
-          }
-        ]
-      },
-      "source": {
-        "document_key": "toh",
-        "document_title": "Tome of Heroes",
-        "publisher": "Kobold Press",
-        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
-        "game_system": "5e-2014",
-        "license": "OGL-1.0a",
-        "url": "https://open5e.com/species/toh_mutated"
-      },
-      "parent_key": "toh_derro"
-    },
-    {
-      "source_key": "toh_pantheran",
-      "kind": "species",
-      "draft": {
-        "name_uk": "Pantheran",
-        "name_en": "Pantheran",
-        "text_uk": "Pantheran catfolk are a wise, observant, and patient people who pride themselves on being resourceful and self-sufficient. Less social than many others of their kind, these catfolk typically dwell in small, close-knit family groups in the forests, jungles, and grasslands of the world, away from larger population centers or cities. Their family clans teach the importance of living off of and protecting the natural world, and pantherans act swiftly and mercilessly when their forest homes are threatened by outside forces. Conversely, pantherans can be the most fierce and loyal of neighbors to villages who respect nature and who take from the land and forest no more than they need. As a pantheran, you value nature and kinship, and your allies know they can count on your wisdom and, when necessary, your claws.\n\n**Ability Score Increase.** Your Wisdom score increases by 1.\n\n**One With the Wilds.** You have proficiency in one of the following skills of your choice: Insight, Medicine, Nature, or Survival.",
-        "data": {
-          "ability_increases": {
-            "strength": 0,
-            "dexterity": 0,
-            "constitution": 0,
-            "intelligence": 0,
-            "wisdom": 1,
-            "charisma": 0
-          },
-          "size": null,
-          "speed": null,
-          "subrace_of": null
-        },
-        "mechanics": {
-          "subrace_of": null,
-          "size": [],
-          "speed": null,
-          "ability_fixed": {
-            "wis": 1
+            "int": 1
           },
           "ability_choice": null,
           "skill_proficiencies": [],
@@ -460,78 +919,6 @@
           "cantrip_choice": null,
           "granted_spells": []
         },
-        "features": [
-          {
-            "name": "Hunter's Charge",
-            "level": 1,
-            "text_uk": "Once per turn, if you move at least 10 feet toward a target and hit it with a melee weapon attack in the same turn, you can use a bonus action to attack that creature with your Cat's Claws. You can use this trait a number of times per day equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
-            "uses": {
-              "count": "proficiency_bonus",
-              "per": "long"
-            }
-          }
-        ]
-      },
-      "source": {
-        "document_key": "toh",
-        "document_title": "Tome of Heroes",
-        "publisher": "Kobold Press",
-        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
-        "game_system": "5e-2014",
-        "license": "OGL-1.0a",
-        "url": "https://open5e.com/species/toh_pantheran"
-      },
-      "parent_key": "toh_catfolk"
-    },
-    {
-      "source_key": "toh_satarre",
-      "kind": "species",
-      "draft": {
-        "name_uk": "Satarre",
-        "name_en": "Satarre",
-        "text_uk": "Your satarre heritage is apparent in a variety of traits you share with other satarre.\n\n**Ability Score Increase.** Your Constitution score increases by 2, and your Intelligence score increases by 1.\n\n**Speed.** Your base walking speed is 30 feet.\n\n**Darkvision.** Thanks to your dark planar parentage, you have superior vision in darkness. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n**Age.** Satarre grow quickly, walking soon after hatching and reaching the development of a 15-year-old human by age 6. They maintain the same appearance until about 50, then begin a rapid decline. Satarre often die violently, but those who live longer survive to no more than 65 years of age.\n\n**Alignment.** Satarre are born with a tendency toward evil akin to that of rapacious dragons, and, when raised among other satarre or darakhul, they are usually evil. Those raised among other cultures tend toward the norm for those cultures.\n\n**Size.** Satarre are tall but thin, from 6 to 7 feet tall with peculiar, segmented limbs. Your size is Medium.\n\n**Languages.** You can speak, read, and write Common and one of the following: Abyssal, Infernal, or Void Speech. Void Speech is a language of dark gods and ancient blasphemies, and the mere sound of its sibilant tones makes many other creatures quite uncomfortable.\n\n**A Friend to Death.** You have resistance to necrotic damage.\n\n**Keeper of Secrets.** You have proficiency in the Arcana skill, and you have advantage on Intelligence (Arcana) checks related to the planes and planar travel. In addition, you have proficiency in one of the following skills of your choice: History, Insight, and Religion.\n\n**Carrier of Rot.** You can use your action to inflict rot on a creature you can see within 10 feet of you. The creature must make a Constitution saving throw. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 1d4 necrotic damage on a failed save, and half as much damage on a successful one. A creature that fails the saving throw also rots for 1 minute. A rotting creature takes 1d4 necrotic damage at the end of each of its turns. The target or a creature within 5 feet of it can use an action to excise the rot with a successful Wisdom (Medicine) check. The DC for the check equals the rot's Constitution saving throw DC. The rot also disappears if the target receives magical healing. The damage for the initial action and the rotting increases to 2d4 at 6th level, 3d4 at 11th level, and 4d4 at 16th level. After you use your Carrier of Rot trait, you can't use it again until you complete a short or long rest.",
-        "data": {
-          "ability_increases": {
-            "strength": 0,
-            "dexterity": 0,
-            "constitution": 2,
-            "intelligence": 1,
-            "wisdom": 0,
-            "charisma": 0
-          },
-          "size": "medium",
-          "speed": 30,
-          "subrace_of": null
-        },
-        "mechanics": {
-          "subrace_of": null,
-          "size": [
-            "medium"
-          ],
-          "speed": 30,
-          "ability_fixed": {
-            "con": 2,
-            "int": 1
-          },
-          "ability_choice": null,
-          "skill_proficiencies": [
-            "arcana"
-          ],
-          "skill_any": 0,
-          "weapon_proficiencies": [],
-          "tool_proficiencies": [],
-          "languages": [
-            "common"
-          ],
-          "languages_any_standard": 0,
-          "darkvision": 60,
-          "resistances": [
-            "necrotic"
-          ],
-          "shared_cantrips": [],
-          "cantrip_choice": null,
-          "granted_spells": []
-        },
         "features": []
       },
       "source": {
@@ -541,23 +928,24 @@
         "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
-        "url": "https://open5e.com/species/toh_satarre"
-      }
+        "url": "https://open5e.com/species/toh_gnome-chassis"
+      },
+      "parent_key": "toh_gearforged"
     },
     {
-      "source_key": "toh_uncorrupted",
+      "source_key": "toh_gnome-heritage",
       "kind": "species",
       "draft": {
-        "name_uk": "Uncorrupted",
-        "name_en": "Uncorrupted",
-        "text_uk": "Someone in your past failed to do their job of driving you to the brink of insanity. It might have been a doting parent that decided to buck tradition. It might have been a touched seer who had visions of your future without the connections to the mad gods your people serve. It might have been a whole outcast community of derro rebels who refused to serve the madness of your ancestors. Whatever happened in your past, you are quite sane—or at least quite sane for a derro.\n\n**Ability Score Increase.** Your Wisdom score increases by 1.\n\n**Psychic Barrier.** Your time among your less sane brethren has inured you to their madness. You have resistance to psychic damage, and you have advantage on ability checks and saving throws made against effects that inflict insanity, such as spells like contact other plane and symbol, and effects that cause short-term, long-term, or indefinite madness.\n\n**Studied Insight.** You are skilled at discerning other creature's motives and intentions. You have proficiency in the Insight skill, and, if you study a creature for at least 1 minute, you have advantage on any initiative checks in combat against that creature for the next hour.",
+        "name_uk": "Gnome Heritage",
+        "name_en": "Gnome Heritage",
+        "text_uk": "Your darakhul character was a gnome before transforming into a darakhul. The spark of magic that drove you before your transformation still burns inside of you, but now it is a constant ache instead of a source of creation and inspiration. This ache is twisted by your hunger, making you hunger for magic itself.\n\n**Ability Score Increase.** Your Intelligence score increases by 2.\n\n**Magical Hunger.** When a creature you can see within 30 feet of you casts a spell, you can use your reaction to consume the spell's residual magic. Your consumption doesn't counter or otherwise affect the spell or the spellcaster. When you consume this residual magic, you gain temporary hit points (minimum of 1) equal to your Constitution modifier, and you can't use this trait again until you finish a short or long rest.",
         "data": {
           "ability_increases": {
             "strength": 0,
             "dexterity": 0,
             "constitution": 0,
-            "intelligence": 0,
-            "wisdom": 1,
+            "intelligence": 2,
+            "wisdom": 0,
             "charisma": 0
           },
           "size": null,
@@ -569,21 +957,17 @@
           "size": [],
           "speed": null,
           "ability_fixed": {
-            "wis": 1
+            "int": 2
           },
           "ability_choice": null,
-          "skill_proficiencies": [
-            "insight"
-          ],
+          "skill_proficiencies": [],
           "skill_any": 0,
           "weapon_proficiencies": [],
           "tool_proficiencies": [],
           "languages": [],
           "languages_any_standard": 0,
           "darkvision": 0,
-          "resistances": [
-            "psychic"
-          ],
+          "resistances": [],
           "shared_cantrips": [],
           "cantrip_choice": null,
           "granted_spells": []
@@ -597,9 +981,185 @@
         "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
-        "url": "https://open5e.com/species/toh_uncorrupted"
+        "url": "https://open5e.com/species/toh_gnome-heritage"
       },
-      "parent_key": "toh_derro"
+      "parent_key": "toh_darakhul"
+    },
+    {
+      "source_key": "toh_halfling-heritage",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Halfling Heritage",
+        "name_en": "Halfling Heritage",
+        "text_uk": "Your darakhul character was a halfling before transforming into a darakhul. Everything you loved as a halfling—food, drink, exploration, adventure— still drives you in your undead form; it is simply a more ghoulish form of those pleasures now: raw flesh instead of stew, warm blood instead of cold mead. You still want to explore the dark corners of the world, but now you seek something different.\n\n**Ability Score Increase.** Your Dexterity score increases by 2.\n\n**Ill Fortune.** Your uncanny halfling luck has taken a dark turn since your conversion to an undead creature. When a creature rolls a 20 on the d20 for an attack roll against you, the creature must reroll the attack and use the new roll. If the second attack roll misses you, the attacking creature takes necrotic damage equal to twice your Constitution modifier (minimum of 2).",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 2,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "dex": 2
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_halfling-heritage"
+      },
+      "parent_key": "toh_darakhul"
+    },
+    {
+      "source_key": "toh_human-chassis",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Human Chassis",
+        "name_en": "Human Chassis",
+        "text_uk": "As humans invented the first gearforged, it should be no surprise that the human chassis remains the one that is most frequently encountered. However, it would be a mistake to assume that simply because the original chassis is more commonplace that there is anything common about them. While dwarves, gnomes, and kobolds have made clever additions and changes to the base model, the human chassis remains extremely versatile and is battle-proven.\n\n**Ability Score Increase.** One ability score of your choice increases by 1.\n\n**Adaptable Acumen.** You gain proficiency in two skills or tools of your choice. Choose one of those skills or tools or another skill or tool proficiency you have. Your proficiency bonus is doubled for any ability check you make that uses the chosen skill or tool.\n\n**Inspired Ingenuity.** When you roll a 9 or lower on the d20 for an ability check, you can use a reaction to change the roll to a 10. You can't use this trait again until you finish a short or long rest.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {},
+          "ability_choice": {
+            "count": 1,
+            "amount": 1,
+            "from": [
+              "str",
+              "dex",
+              "con",
+              "int",
+              "wis",
+              "cha"
+            ]
+          },
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_human-chassis"
+      },
+      "parent_key": "toh_gearforged"
+    },
+    {
+      "source_key": "toh_humanhalf-elf-heritage",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Human/Half-Elf Heritage",
+        "name_en": "Human/Half-Elf Heritage",
+        "text_uk": "Your darakhul character was a human or half-elf before transforming into a darakhul. Where there was once light there is now darkness. Where there was once love there is now hunger. You know if the darkness and hunger become all-consuming, you are truly lost. But the powers of your new form are strangely comfortable. How much of your old self is still there, and what can this new form give you that your old one couldn't?\n\n**Ability Score Increase.** One ability score of your choice, other than Constitution, increases by 2.\n\n**Versatility.** The training and experience of your early years was not lost when you became a darakhul. You have proficiency in two skills and one tool of your choice.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {},
+          "ability_choice": {
+            "count": 1,
+            "amount": 2,
+            "from": [
+              "str",
+              "dex",
+              "int",
+              "wis",
+              "cha"
+            ]
+          },
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_humanhalf-elf-heritage"
+      },
+      "parent_key": "toh_darakhul"
     }
   ]
 }

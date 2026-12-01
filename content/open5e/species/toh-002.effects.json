@@ -1,0 +1,233 @@
+{
+  "records": [
+    {
+      "source_key": "toh_malkin",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Зачарована цікавість: коли ви викидаєте 1 на d20 для перевірки чи рятівного кидка Спритності, ви можете перекинути кістку й мусите використати новий результат."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_mutated",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "weapon",
+            "choose": {
+              "count": 2,
+              "from": [
+                "battleaxe",
+                "flail",
+                "glaive",
+                "greataxe",
+                "greatsword",
+                "halberd",
+                "lance",
+                "longsword",
+                "maul",
+                "morningstar",
+                "pike",
+                "rapier",
+                "scimitar",
+                "shortsword",
+                "trident",
+                "war pick",
+                "warhammer",
+                "whip",
+                "blowgun",
+                "hand crossbow",
+                "heavy crossbow",
+                "longbow",
+                "net"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "features": [
+        {
+          "name": "Otherworldly Influence",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Чужий придаток: на вашому тілі є щупальцеподібний нарост. Це щупальце є природною зброєю ближнього бою, якою ви можете завдавати беззбройних ударів. Коли ви влучаєте ним, щупальце завдає дробильного урону, що дорівнює 1d4 + ваш модифікатор Сили, так само як звичайний беззбройний удар. Це щупальце має досяжність 5 футів і може підняти стільки фунтів, скільки становить подвоєне значення вашої Сили."
+              },
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Зіпсована кров",
+                "activation": "reaction",
+                "text": "Коли ви отримуєте колотий або рубаний урон, ви можете реакцією змусити свою кров бризнути з рани. Ви та кожна істота в межах 5 футів від вас отримуєте некротичний урон, що дорівнює вашому рівню. Щойно ви використаєте цю особливість, ви не можете використати її знову, доки не завершите короткий або тривалий відпочинок."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "armor_class",
+                "text": "Морочна плоть: ваша шкіра гумоподібна й темна, що дає вам бонус +1 до класу захисту."
+              },
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "text": "Чужий придаток: щупальце не може володіти зброєю чи щитами й виконувати завдання, що потребують точності рухів, як-от виконувати соматичні компоненти закляття, але може виконувати прості завдання, як-от відчиняти незамкнені двері чи контейнер, ховати чи діставати предмет або виливати вміст флакона."
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Otherworldly Influence (1): the feature block is kept as it was (partial): the choice of one of three forms has no shape, so every form is a note or an action on the sheet whatever was chosen"
+      ]
+    },
+    {
+      "source_key": "toh_pantheran",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "insight",
+                "medicine",
+                "nature",
+                "survival"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "features": [
+        {
+          "name": "Hunter's Charge",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Натиск мисливця",
+                "activation": "bonus",
+                "text": "Раз за хід, якщо ви переміщуєтеся щонайменше на 10 футів у бік цілі й того самого ходу влучаєте по ній атакою зброєю ближнього бою, ви можете бонусною дією атакувати цю істоту своїми котячими кігтями. Ви можете використовувати цю особливість стільки разів на день, скільки становить ваш бонус майстерності, і відновлюєте всі витрачені використання, коли завершуєте тривалий відпочинок."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_satarre",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Мови: ви можете розмовляти, читати й писати однією з таких мов: мовою безодні, пекельною або мовою порожнечі."
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:arcana",
+            "against": "пов’язані з планами та міжпланною подорожжю"
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "history",
+                "insight",
+                "religion"
+              ]
+            }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Носій гнилі",
+            "activation": "action",
+            "uses": 1,
+            "per": "short",
+            "range": "10 футів",
+            "save": {
+              "ability": "con",
+              "dc": "8+prof+con"
+            },
+            "text": "Ви можете дією наслати гниль на істоту, яку бачите в межах 10 футів від себе. Істота мусить зробити рятівний кидок Статури. КС цього рятівного кидка дорівнює 8 + ваш модифікатор Статури + ваш бонус майстерності. У разі провалу істота отримує 1d4 некротичного урону, а в разі успіху — половину цього урону. Істота, яка провалила рятівний кидок, також гниє протягом 1 хвилини. Істота, що гниє, отримує 1d4 некротичного урону наприкінці кожного свого ходу. Ціль або істота в межах 5 футів від неї може дією вирізати гниль успішною перевіркою Мудрості (Медицина). КС перевірки дорівнює КС рятівного кидка Статури проти гнилі. Гниль також зникає, якщо ціль отримує магічне лікування. Урон від початкової дії та від гниття зростає до 2d4 на 6-му рівні, до 3d4 на 11-му рівні й до 4d4 на 16-му рівні. Після того як ви використаєте свою особливість «Носій гнилі», ви не можете використати її знову, доки не завершите короткий або тривалий відпочинок."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Languages: Void Speech has no dnd language key, so the choice of Abyssal, Infernal or Void Speech is a note, not a proficiency choice",
+        "Carrier of Rot: damage 1d4, 2d4 at 6th, 3d4 at 11th, 4d4 at 16th stays in the action text; splitting it needs level_max 5/10/15 the text does not state (brief rule 7)"
+      ]
+    },
+    {
+      "source_key": "toh_uncorrupted",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "проти ефектів, що наводять безумство, як-от закляття контакт з іншим планом і символ, та ефектів, що спричиняють короткочасне, довготривале або безстрокове божевілля"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти ефектів, що наводять безумство, як-от закляття контакт з іншим планом і символ, та ефектів, що спричиняють короткочасне, довготривале або безстрокове божевілля"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Досліджена проникливість",
+            "activation": "minute",
+            "text": "Якщо ви вивчаєте істоту щонайменше 1 хвилину, ви маєте перевагу на будь-які перевірки ініціативи в бою проти цієї істоти протягом наступної години."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

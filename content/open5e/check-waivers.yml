@@ -71,3 +71,9 @@ waivers:
   - source_key: vom_warlocks-aegis
     problem: "змінено draft.data.attunement (було «false»)"
     reason: The text requires attunement («When you attune to this mundane-looking suit of leather armor»); Open5e's flag is false.
+  - source_key: toh_darakhul
+    problem: "mechanics.speed: числа 30 немає в англійському тексті"
+    reason: Owner decision 2026-12-01 (tools/open5e/map.py SPECIES_DEFAULTS) — the text leaves speed to the Heritage Subrace, which Open5e never states; the species takes Open5e's own default walking speed (API v1 speed.walk 30).
+  - source_key: toh_gearforged
+    problem: "mechanics.speed: числа 30 немає в англійському тексті"
+    reason: Owner decision 2026-12-01 (tools/open5e/map.py SPECIES_DEFAULTS) — the text leaves speed to the Race Chassis, which Open5e never states; the species takes Open5e's own default walking speed (API v1 speed.walk 30).
