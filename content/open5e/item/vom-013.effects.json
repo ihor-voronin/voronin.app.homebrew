@@ -10,14 +10,26 @@
             "type": "armor_class",
             "mode": "bonus",
             "value": 2
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти заклять"
+          },
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "frightened"
+            ]
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing this pick, you gain a +2 bonus to AC, and you have advantage on saving throws against spells.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_half-plate-of-warding-1",
@@ -25,10 +37,21 @@
         "kind": "armor",
         "key": "half plate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «half plate» taken from the name",
-        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+        "bonus to AC against one creature type, its size set by rarity and not stated in the text: a note, no magic_bonus"
       ]
     },
     {
@@ -37,10 +60,21 @@
         "kind": "armor",
         "key": "half plate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «half plate» taken from the name",
-        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+        "bonus to AC against one creature type, its size set by rarity and not stated in the text: a note, no magic_bonus"
       ]
     },
     {
@@ -49,10 +83,21 @@
         "kind": "armor",
         "key": "half plate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «half plate» taken from the name",
-        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+        "bonus to AC against one creature type, its size set by rarity and not stated in the text: a note, no magic_bonus"
       ]
     },
     {
@@ -65,21 +110,52 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Якщо витрачено останній заряд, він не може відновлювати заряди, доки друїд не виконає 24-годинний ритуал, що включає жертвоприношення лісового звіра розміру Крихітного."
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Закріплення тотема",
+            "activation": "action",
+            "range": "15 футів",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "1d6",
+              "type": "necrotic"
+            },
+            "text": "Ви можете дією закріпити опудало на будь-якому природному органічному ґрунті (наприклад, землі, багнюці, траві тощо). Поки воно закріплене так, воно пульсує первісною енергією на рахунку ініціативи 20 кожного раунду, витрачаючи 1 заряд. Коли воно пульсує, ви й кожна дружня до вас істота в межах 15 футів від тотема відновлюєте 1d6 хітів, а кожна ворожа до вас істота в межах 15 футів від тотема мусить зробити рятівний кидок Статури проти КС 15, отримуючи 1d6 некротичного урону в разі провалу або половину цього урону в разі успіху. Воно продовжує пульсувати щораунду, доки ви його не підберете, доки в нього не закінчаться заряди або доки його не зруйнують."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "what happens when the last charge is spent: «If the last charge is expended, it can't regain charges again until a druid performs a 24-hour ritual, which involves the sacrifice of a Tiny woodland beast.»"
+        "the pulse spends 1 charge each round on its own: the sheet does not deduct it"
       ]
     },
     {
       "source_key": "vom_hammer-of-decrees",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "з інструментами коваля"
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «While attuned to this hammer, you have advantage on ability checks using smith's tools, and the time it takes you to craft an item with your smith's tools is halved.»"
+        "crafting time with smith's tools is halved: text only, no form"
       ]
     },
     {
@@ -89,6 +165,19 @@
         "key": "light hammer"
       },
       "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви кидаєте молот, він повертається вам до руки наприкінці вашого ходу. Якщо у вас немає вільної руки, він падає на землю біля ваших ніг."
+          }
+        ],
+        "coverage": "full"
+      },
       "coverage": "full",
       "notes": []
     },
@@ -114,6 +203,12 @@
             "cost": {
               "charges": 1
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Магія зашморгу ката впливає лише на нежить."
           }
         ],
         "coverage": "full"
@@ -137,16 +232,38 @@
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "the properties that spend the charges are not in the text",
+        "proficiency with stringed instruments is required to use it: text only"
+      ]
     },
     {
       "source_key": "vom_hat-of-mental-acuity",
-      "coverage": "partial",
-      "notes": [
-        "proficiency with a condition: «If you are proficient in an Intelligence or Wisdom-based skill, you double your proficiency bonus for the skill.»",
-        "spell cast with a condition: «If you cast comprehend languages on them, they read, “They that are guided go not astray.” While wearing the hat, you have advantage on all Intelligence and Wisdom checks.»",
-        "advantage or disadvantage (left to the agents): «If you cast comprehend languages on them, they read, “They that are guided go not astray.” While wearing the hat, you have advantage on all Intelligence and Wisdom checks.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks:int"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "ability_checks:wis"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Якщо ви володієте навичкою, що базується на Інтелекті чи Мудрості, ви подвоюєте свій бонус майстерності для цієї навички."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_hazelwood-wand",
@@ -160,12 +277,25 @@
             "amount": "all"
           }
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви чаруєте закляття чарівна ягода, використовуючи цю паличку як осередок чарування, ви можете витратити 1 заряд палички, щоб перетворити ягоди на ліщинові горіхи, які відновлюють 2 хіти замість 1. У решті закляття не змінюється."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви чаруєте закляття, що завдає урону блискавкою, використовуючи цю паличку як осередок чарування, закляття завдає 1 додаткового урону блискавкою."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "spell cast with a condition: «When you cast the goodberry spell while using this wand as your spellcasting focus, you can expend 1 of the wand's charges to transform the berries into hazelnuts, which restore 2 hit points instea...»"
+        "goodberry charge spend is optional and conditional: a note, the sheet does not deduct it"
       ]
     },
     {
@@ -178,29 +308,56 @@
           "recharge": {
             "on": "dawn",
             "amount": "all"
-          }
+          },
+          "on_empty": "Якщо ви витратите останній заряд, киньте 1d20. Якщо випаде 1, головний убір стає немагічною, мішурною прикрасою з дешевих металів і скляних каменів."
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:intimidation"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:persuasion"
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «While you wear this headdress, you have advantage on Charisma (Intimidation) and Charisma (Persuasion) checks.»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a 1d20.»"
+        "the properties that spend the charges are not in the text"
       ]
     },
     {
       "source_key": "vom_headscarf-of-the-oasis",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing this headscarf over your mouth and nose, you have advantage on ability checks and saving throws against being blinded and against extended exposure to hot weather and hot environments.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "проти засліплення та тривалого перебування в спекотну погоду й жаркому середовищі"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти засліплення та тривалого перебування в спекотну погоду й жаркому середовищі"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_healer-shabti",
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
+        "the text describes several versions of the item (Crafter, Defender, Digger, Farmer, Healer, Warrior): text only"
       ]
     },
     {
@@ -218,6 +375,31 @@
             "cast_level": 2,
             "uses": 1,
             "per": "dusk"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви настроєні на цю кулю, ваш максимум хітів не може бути зменшений укусом вампіра, вампірського породження чи іншої вампірської істоти."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_helm-of-the-slashing-fin",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово шолома",
+            "activation": "action",
+            "text": "Поки ви носите цей шолом, ви можете дією вимовити його командне слово, щоб здобути здатність дихати під водою, але втратити здатність дихати повітрям. Ви можете знову вимовити його командне слово або зняти шолом дією, щоб закінчити цей ефект."
           }
         ],
         "coverage": "full"
@@ -277,9 +459,9 @@
             "dc": 15
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -287,6 +469,20 @@
       "item_base": {
         "kind": "weapon",
         "key": "net"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Татуювання",
+            "activation": "action",
+            "text": "Тримаючи цю магічну зброю, ви можете дією перетворити її на татуювання на долоні вашої руки. Ви можете бонусною дією перетворити татуювання назад на зброю."
+          }
+        ],
+        "coverage": "full"
       },
       "coverage": "full",
       "notes": []
@@ -297,10 +493,45 @@
         "kind": "armor",
         "key": "hide"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing this armor in forest terrain, you have advantage on»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "на лісовій місцевості"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:stealth",
+            "against": "на лісовій місцевості"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Хмара листя",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "10 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 13
+            },
+            "damage": {
+              "dice": "2d8",
+              "type": "slashing"
+            },
+            "text": "Ви можете дією перетворити броню на хмару закручених гострих як бритва листків, і кожна істота в межах 10 футів від вас мусить досягти успіху в рятівному кидку Спритності проти КС 13 або отримати 2d8 рубаного урону. Протягом 1 хвилини хмара листя розповсюджується в радіусі 10 футів від вас, роблячи область слабко затемненою для істот, окрім вас. Хмара рухається разом із вами, лишаючись із центром на вас. Вітер щонайменше 10 миль на годину розвіює хмару й припиняє ефект. Поки броня перетворена, ви не отримуєте від неї базового класу захисту. Бронею не можна скористатися так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_hide-armor-of-warding-1",
@@ -308,10 +539,21 @@
         "kind": "armor",
         "key": "hide"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «hide» taken from the name",
-        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+        "bonus to AC against one creature type, its size set by rarity and not stated in the text: a note, no magic_bonus"
       ]
     },
     {
@@ -320,10 +562,21 @@
         "kind": "armor",
         "key": "hide"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «hide» taken from the name",
-        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+        "bonus to AC against one creature type, its size set by rarity and not stated in the text: a note, no magic_bonus"
       ]
     },
     {
@@ -332,17 +585,21 @@
         "kind": "armor",
         "key": "hide"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «hide» taken from the name",
-        "the name says +3, the text no unconditional bonus: magic bonus left for review"
-      ]
-    },
-    {
-      "source_key": "vom_honey-lamp",
-      "coverage": "partial",
-      "notes": [
-        "darkvision with a condition or not yours: «Eating the honey while it is still glowing grants darkvision out to a range of 30 feet for 1 week and 1 day.»"
+        "bonus to AC against one creature type, its size set by rarity and not stated in the text: a note, no magic_bonus"
       ]
     },
     {
@@ -354,15 +611,29 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+1"
-          }
+          },
+          "on_empty": "Якщо ви витратите останній заряд банки, киньте d20. Якщо випаде 1, банка розбивається й втрачає всі свої магічні властивості."
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Грудка меду",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "30 футів",
+            "attack": {
+              "ability": "dex"
+            },
+            "text": "Тримаючи банку, ви можете дією витратити 1 заряд, щоб жбурнути грудку меду в ціль у межах 30 футів від вас. Зробіть кидок атаки дальнього бою з бонусом атаки, що дорівнює вашому модифікатору Спритності плюс ваш бонус майстерності. У разі влучання грудка розширюється, і істота стає стриманою. Істота, стримана медом, може дією зробити перевірку Сили (Атлетика) або Спритності (Акробатика) проти КС 15 (на вибір цілі). У разі успіху істота більше не стримана медом."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the jar's last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_howling-rod",
@@ -380,7 +651,9 @@
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "the properties that spend the charges are not in the text"
+      ]
     },
     {
       "source_key": "vom_humble-cudgel-of-temperance",
@@ -388,30 +661,85 @@
         "kind": "weapon",
         "key": "club"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «When you attack a poisoned creature with this magic weapon, you have advantage on the attack roll.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "attack:weapon",
+            "against": "цією магічною зброєю по отруєній істоті"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією зброєю, ціль стає отруєною на 1 хвилину. Якщо ціль уже була отруєна, вона натомість стає недієздатною. Ціль може зробити рятівний кидок Статури проти КС 13 наприкінці кожного свого ходу, у разі успіху припиняючи на собі стан «отруєний» або «недієздатний»."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_hunters-charm-1",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Поки ви носите чи несете цей оберіг, ви маєте бонус до кидків атаки й урону проти своїх улюблених ворогів. Бонус визначається рідкісністю оберега."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+        "bonus to attack and damage against favored enemies, its size set by rarity and not stated in the text: a note"
       ]
     },
     {
       "source_key": "vom_hunters-charm-2",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Поки ви носите чи несете цей оберіг, ви маєте бонус до кидків атаки й урону проти своїх улюблених ворогів. Бонус визначається рідкісністю оберега."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+        "bonus to attack and damage against favored enemies, its size set by rarity and not stated in the text: a note"
       ]
     },
     {
       "source_key": "vom_hunters-charm-3",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Поки ви носите чи несете цей оберіг, ви маєте бонус до кидків атаки й урону проти своїх улюблених ворогів. Бонус визначається рідкісністю оберега."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+        "bonus to attack and damage against favored enemies, its size set by rarity and not stated in the text: a note"
       ]
     }
   ]

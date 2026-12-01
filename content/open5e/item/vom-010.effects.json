@@ -7,10 +7,20 @@
         "key": "padded"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Дружні істоти: кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_encouraging-plate",
@@ -19,10 +29,20 @@
         "key": "plate"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Дружні істоти: кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_encouraging-ring-mail",
@@ -31,10 +51,20 @@
         "key": "ring mail"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Дружні істоти: кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_encouraging-scale-mail",
@@ -43,10 +73,20 @@
         "key": "scale mail"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Дружні істоти: кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_encouraging-splint",
@@ -55,10 +95,20 @@
         "key": "splint"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Дружні істоти: кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_encouraging-studded-leather",
@@ -67,10 +117,20 @@
         "key": "studded leather"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Дружні істоти: кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_entrenching-mattock",
@@ -78,15 +138,30 @@
         "kind": "weapon",
         "key": "war pick"
       },
-      "coverage": "partial",
-      "notes": []
-    },
-    {
-      "source_key": "vom_explosive-orb-of-obfuscation",
-      "coverage": "partial",
-      "notes": [
-        "the text describes several versions of the item: effects left for review"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Цей бонус збільшується до +3, коли ви використовуєте кайло, щоб атакувати істоту, створену із землі чи каменю, як-от земляного елементаля чи кам’яного голема."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Стіна з землі чи скелі",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Бонусною дією ви можете вдарити головою кайла в землю, пісок, бруд чи скелю в межах 5 футів від вас, щоб створити стіну з цього матеріалу завдовжки до 30 футів, заввишки 3 фути й завтовшки 1 фут уздовж цієї поверхні. Стіна дає половинне укриття істотам за нею. Кайло не можна знову використати так до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_exsanguinating-blade",
@@ -95,24 +170,93 @@
         "key": "dagger"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "charges without a count the parser could read: «You can use a bonus action to expend 1 charge from the dagger to cause one of the following effects: - You or a creature you touch with the blade regains 2d8 hit points.»"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 1,
+          "recharge": {
+            "on": "special"
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зцілення клинком",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Ви або істота, якої ви торкнулися клинком, відновлюєте 2d8 хітів."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Додатковий некротичний урон",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Наступного разу, коли ви влучите цією зброєю по істоті, що має кров, вона завдасть додатково 2d8 некротичного урону."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидок атаки цією зброєю проти істоти, що має кров, кинджал отримує 1 заряд."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_eye-of-horus",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing it, you have advantage on saving throws against illusion spells and against being frightened.»"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти заклять ілюзій"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти стану переляканого"
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_eye-of-the-golden-god",
       "coverage": "partial",
       "notes": [
-        "condition immunity with a condition: «While wearing this amulet, you can't be frightened and you don't suffer from exhaustion.»"
-      ]
+        "always knowing the most valuable item within 20 feet and the long-rest d10 object roll left as text (no form in the model)"
+      ],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "frightened",
+              "exhaustion"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      }
     },
     {
       "source_key": "vom_eyes-of-the-outer-dark",
@@ -125,14 +269,78 @@
             "type": "sense",
             "sense": "darkvision",
             "range": 60
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "senses",
+            "text": "Якщо ви вже маєте темний зір, його дистанція збільшується на 60 футів."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зовнішня темрява",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете використати лінзи, щоб прорвати завіси часу й простору й побачити зовнішню темряву. Ви отримуєте вигоди заклять передбачення та істинне бачення на 10 хвилин. Якщо ви активуєте цю властивість і не страждаєте від божевілля, ви отримуєте 3d8 психічного урону. Після використання цю властивість лінз не можна використати знову до наступного світанку."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "a sense's range increased: «If you already have darkvision, its range is extended by 60 feet.»"
-      ]
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_fanged-mask",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Укус",
+            "activation": "special",
+            "damage": {
+              "dice": "1d4",
+              "type": "piercing",
+              "add": "str"
+            },
+            "text": "Носячи цю маску, ваш укус є природною зброєю ближнього бою, якою ви можете робити беззбройні удари. Коли ви влучаєте нею, ваш укус завдає колотого урону, що дорівнює 1d4 + ваш модифікатор Сили, замість дробильного урону, звичайного для беззбройного удару."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо ви вже маєте атаку укусом, коли надягаєте цю маску й настроюєтеся на неї, кістки урону вашого укусу подвоюються (наприклад, 1d4 стає 2d4)."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_farhealing-bandages",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Спрацювання бинта",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Поки ціль у межах 60 футів від вас і магія бинта активна, ви можете дією спрацювати бинт, і ціль відновлює 2d4 хітів. Бинт стає неактивним, коли відновив 15 хітів істоті або коли минула 1 година. Коли бинт стає неактивним, його не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_farmer-shabti",
@@ -140,6 +348,34 @@
       "notes": [
         "the text describes several versions of the item: effects left for review"
       ]
+    },
+    {
+      "source_key": "vom_fear-eaters-mask",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Живлення страхом",
+            "activation": "bonus",
+            "save": {
+              "ability": "wis",
+              "dc": 13
+            },
+            "damage": {
+              "dice": "2d6",
+              "type": "psychic"
+            },
+            "range": "30 футів",
+            "text": "Носячи маску, ви можете бонусною дією живитися страхом переляканої істоти в межах 30 футів від вас. Ціль мусить пройти рятівний кидок Мудрості проти КС 13, інакше отримає 2d6 психічного урону. Ви відновлюєте хіти, що дорівнюють завданому урону. Якщо ви не поранені, ви натомість отримуєте тимчасові хіти, що дорівнюють завданому урону. Після того як істота провалила цей рятівний кидок, вона має імунітет до ефектів цієї маски на 24 години."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_feather-token",
@@ -179,7 +415,7 @@
       },
       "coverage": "partial",
       "notes": [
-        "spell cast without a cost or limit the parser could read: «While wearing this steam-powered magic armor, you gain a +1 bonus to AC, your Strength score increases by 2, and you gain the ability to cast speak with dead as an action.»"
+        "cursed aura (beasts with Intelligence 3 or less within 30 feet become frightened while you remain cursed) left as text: conditional"
       ]
     },
     {
@@ -246,11 +482,87 @@
       ]
     },
     {
-      "source_key": "vom_flask-of-epiphanies",
+      "source_key": "vom_firebird-feather",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо ви використовуєте перо замість священного символу, застосовуючи своє вміння «Вигнання нежиті», нежить в області має штраф –1 на рятівний кидок."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «During this time, you have advantage on all Intelligence (Arcana) and Inteligence (Religion) checks.»"
+        "light emission, cold tolerance and use as a spellcasting focus left as text (no form in the model)"
       ]
+    },
+    {
+      "source_key": "vom_flask-of-epiphanies",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Випити з фляги",
+            "activation": "action",
+            "text": "Дією ви можете випити до 5 унцій вмісту фляги. Ви можете випити 1 унцію без ризику сп’яніння. Коли ви випиваєте більше ніж 1 унцію напою як частину однієї дії, ви мусите зробити рятівний кидок Статури проти КС 12 (цей КС збільшується на 1 за кожну унцію, яку ви випили після другої, до максимуму КС 15). У разі провалу ви недієздатні на 1d4 години й не отримуєте жодних вигод від споживання алкоголю. У разі успіху ваш Інтелект або Мудрість (на ваш вибір) збільшується на 1 за кожну випиту унцію. Незалежно від провалу чи успіху ваша Спритність зменшується на 1 за кожну випиту унцію. Ефект триває 1 годину. Протягом цього часу ви маєте перевагу на всі перевірки Інтелекту (Магія) та Інтелекту (Релігія)."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "variable cost in ounces (up to 5) not expressible as cost.charges; temporary 1-hour effects kept as action text"
+      ]
+    },
+    {
+      "source_key": "vom_fleshspurned-mask",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зуби маски",
+            "activation": "special",
+            "damage": {
+              "dice": "1d6",
+              "type": "necrotic",
+              "add": "str"
+            },
+            "text": "Носячи цю маску, ви можете використовувати її зуби, щоб робити беззбройні удари. Коли ви влучаєте нею, зуби завдають некротичного урону, що дорівнює 1d6 + ваш модифікатор Сили, замість дробильного урону, звичайного для беззбройного удару."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо ціль має особливість «Безтілесне пересування», ви натомість завдаєте некротичного урону, що дорівнює 2d6 + ваш модифікатор Сили. Такі цілі не мають опору чи імунітету до некротичного урону, який ви завдаєте цією атакою."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо ви вбиваєте істоту зубами, ви отримуєте тимчасові хіти, що дорівнюють подвійному показнику небезпеки істоти (мінімум 1)."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     }
   ]
 }

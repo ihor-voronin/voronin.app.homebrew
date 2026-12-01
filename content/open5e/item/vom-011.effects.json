@@ -1,11 +1,44 @@
 {
   "records": [
     {
+      "source_key": "vom_flute-of-saurian-summoning",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Виклик динозаврів",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією зіграти на флейті й викликати динозаврів. Це працює як закляття виклик тварин, окрім того що викликані вами тварини мають бути динозаврами або ящірками розміру Середнього чи більшими. Динозаври лишаються на 1 годину, доки не помруть або доки ви не відпустите їх бонусною дією. Флейтою не можна знову викликати динозаврів до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
       "source_key": "vom_fly-whisk-of-authority",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «If you use an action to flick this fly whisk, you have advantage on Charisma (Intimidation) and Charisma (Persuasion) checks for 10 minutes.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Мухогонка влади",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Якщо ви дією змахнете цією мухогонкою, ви маєте перевагу на перевірки Харизми (Залякування) та Харизми (Переконання) протягом 10 хвилин. Ви не можете знову використати мухогонку так до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_forgefire-maul",
@@ -13,7 +46,30 @@
         "kind": "weapon",
         "key": "maul"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Розжарене навершя",
+            "activation": "bonus",
+            "damage": {
+              "dice": "1d6",
+              "type": "fire"
+            },
+            "text": "Ви можете бонусною дією вимовити командне слово цієї магічної зброї, через що її навершя розжарюється до червоного. Поки навершя розжарене, зброя завдає цілі, у яку влучає, додатково 1d6 вогняного урону. Навершя зброї, схоже на ковадло, лишається розжареним, доки ви не вимовите командне слово знову бонусною дією або доки не впустите чи не заховаєте зброю."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією зброєю проти цілі, яка тримає чи носить металевий предмет, ціль отримує додатково 1d4 вогняного урону, а металевий предмет розжарюється до червоного на 1 хвилину. Поки предмет розжарений, а істота досі носить або тримає його, вона отримує 1d4 вогняного урону на початку кожного свого ходу."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -22,7 +78,30 @@
         "kind": "weapon",
         "key": "warhammer"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Розжарене навершя",
+            "activation": "bonus",
+            "damage": {
+              "dice": "1d6",
+              "type": "fire"
+            },
+            "text": "Ви можете бонусною дією вимовити командне слово цієї магічної зброї, через що її навершя розжарюється до червоного. Поки навершя розжарене, зброя завдає цілі, у яку влучає, додатково 1d6 вогняного урону. Навершя зброї, схоже на ковадло, лишається розжареним, доки ви не вимовите командне слово знову бонусною дією або доки не впустите чи не заховаєте зброю."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією зброєю проти цілі, яка тримає чи носить металевий предмет, ціль отримує додатково 1d4 вогняного урону, а металевий предмет розжарюється до червоного на 1 хвилину. Поки предмет розжарений, а істота досі носить або тримає його, вона отримує 1d4 вогняного урону на початку кожного свого ходу."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -52,10 +131,12 @@
             ]
           }
         ],
-        "coverage": "full"
+        "coverage": "partial"
       },
-      "coverage": "full",
-      "notes": []
+      "coverage": "partial",
+      "notes": [
+        "Hit Dice recovery adds Strength and Wisdom modifiers: no form on the sheet, left as text: «You add your Strength and Wisdom modifiers in addition to your Constitution modifier on all rolls when spending Hit Die»"
+      ]
     },
     {
       "source_key": "vom_freerunner-rod",
@@ -67,21 +148,74 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, жезл розсипається на купку трав’яного насіння й руйнується. Серед насіння лежить 1d10 ягід, які можна їсти так, наче їх створено закляттям чарівна ягода."
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Звірі з Інтелектом 3 або нижче, що мешкають на луках, повинні досягти успіху в рятівному кидку Харизми проти КС 15, щоб атакувати вас."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+        "No tracks and passing through nonmagical plants (only in grasslands): no form on the sheet, left as text: «you leave behind no tracks or other traces of your passing»"
       ]
     },
     {
       "source_key": "vom_frost-pellet",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Конус холодної води",
+            "activation": "special",
+            "range": "конус 30 футів",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "6d8",
+              "type": "cold"
+            },
+            "text": "Коли ви ковтаєте кульку, ви відчуваєте здуття й маєте імунітет до урону холодом на 1 годину. Один раз до завершення тривалості ви можете виплюнути конус холодної води завдовжки 30 футів. Кожна істота в конусі мусить зробити рятівний кидок Статури проти КС 15. У разі провалу істота отримує 6d8 урону холодом і відштовхується на 10 футів від вас. У разі успіху істота отримує половину урону й не відштовхується."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_frostfire-lantern",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло ліхтаря",
+            "activation": "special",
+            "save": {
+              "ability": "con",
+              "dc": 17
+            },
+            "text": "Коли істота вперше за хід входить у світло ліхтаря або починає там свій хід, вона мусить досягти успіху в рятівному кидку Статури проти КС 17, інакше стане вразливою до урону холодом до початку свого наступного ходу. Коли ви запалюєте ліхтар, виберіть до чотирьох істот, яких ви бачите в межах 30 футів від вас, зокрема можете вибрати й себе. Обрані істоти мають імунітет до цього ефекту світла ліхтаря."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "immunity with a condition: «When you consume the pellet, you feel bloated, and you are immune to cold damage for 1 hour.»"
+        "The 1 hour burn limit and the light radius stay text: «After the lantern's flame has burned for 1 hour, it can't be lit again until the next dawn.»"
       ]
     },
     {
@@ -95,11 +229,25 @@
             "amount": "1d4+1"
           }
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Фрунґілятор",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "60 футів",
+            "text": "Тримаючи її, ви можете дією витратити 1 її заряд і націлити її на ціль у межах 60 футів від вас. Ціль має бути істотою. Коли паличку активовано, вона фрунґує істот у матрицю хаосу, яка робить… щось. Киньте d10 і зверніться до наведеної нижче таблиці, щоб визначити ці непередбачувані ефекти (жоден із них не є особливо добрим)."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "The d10 table of effects stays text (many conditions, saves and durations)"
+      ]
     },
     {
       "source_key": "vom_fulminar-bracers",
@@ -122,12 +270,33 @@
               "lightning",
               "thunder"
             ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Блискавичні кайдани",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "60 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "4d6",
+              "type": "lightning"
+            },
+            "text": "Ви можете дією витратити 1 заряд, щоб створити блискавичні кайдани, які скують до двох істот, яких ви бачите в межах 60 футів від вас. Кожна ціль мусить зробити рятівний кидок Спритності проти КС 15. У разі провалу ціль отримує 4d6 урону блискавкою й стає стриманою на 1 хвилину. У разі успіху ціль отримує половину урону й не стає стриманою. Стримана істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи цей ефект на собі."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "Extra recharge: «The bracers also regain 1 charge each time you take 10 lightning damage while wearing them.» no form, left as text"
+      ]
     },
     {
       "source_key": "vom_gale-javelin",
@@ -135,7 +304,26 @@
         "kind": "weapon",
         "key": "javelin"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Вихор вітру",
+            "activation": "special",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "str",
+              "dc": 13
+            },
+            "text": "Коли ви вимовляєте командне слово, роблячи цією магічною зброєю атаку зброєю дальнього бою, польотом метального списа повітрям слідує закручений вихор вітру. Проведіть лінію між вами та ціллю вашої атаки; кожна істота в межах 10 футів від цієї лінії мусить зробити рятівний кидок Сили проти КС 13. У разі провалу істота відштовхується назад на 10 футів і стає збитою з ніг. Крім того, якщо ця атака зброєю дальнього бою влучає, ціль мусить зробити рятівний кидок Сили проти КС 13. У разі провалу ціль відштовхується назад на 15 футів і стає збитою з ніг. Властивість метального списа не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -144,6 +332,18 @@
         "format": 1,
         "active": "attuned",
         "grants": [
+          {
+            "id": "armor_class-1",
+            "type": "armor_class",
+            "mode": "base",
+            "value": 15,
+            "add": [
+              "dex"
+            ],
+            "when": [
+              "unarmored"
+            ]
+          },
           {
             "id": "defense-1",
             "type": "defense",
@@ -159,18 +359,75 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Щоразу, коли істота в межах 5 футів від вас влучає по вас атакою ближнього бою, тканина викрадає тепло з навколишнього повітря, і нападник отримує 2d8 урону холодом."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відчуття фей",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією простягнути свої чуття назовні, щоб виявити присутність фей. До початку вашого наступного ходу ви знаєте розташування будь-якої феї в межах 60 футів від вас."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_gauntlet-of-the-iron-sphere",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ваші беззбройні удари завдають 1d8 дробильного урону замість урону, звичайного для беззбройного удару, і ви отримуєте бонус +1 до кидків атаки й урону беззбройними ударами. Крім того, ваші беззбройні удари завдають подвійного урону предметам і спорудам."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Залізна сфера",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Якщо ви тримаєте в руці фунт сирої залізної руди, поки носите рукавицю, ви можете дією вимовити командне слово рукавиці й викликати Залізну сферу (див. «Кодекс істот»). Залізна сфера лишається на 1 годину або доки не помре. Вона дружня до вас і ваших супутників. Киньте ініціативу для залізної сфери, яка має власні ходи. Вона виконує будь-які усні команди, які ви їй віддаєте (ваша дія для цього не потрібна). Якщо ви не віддаєте залізній сфері жодних команд, вона захищається від ворожих істот, а в решті не виконує жодних дій. Рукавицею не можна скористатися так знову до наступного світанку."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "+1 to attack and damage rolls and 1d8 damage of unarmed strikes: no form for unarmed strikes, left as a note: «you gain a +1 bonus to attack and damage rolls with unarmed strikes»"
+      ]
     },
     {
-      "source_key": "vom_gauntlet-of-the-iron-sphere",
+      "source_key": "vom_gazebo-of-shade-and-shelter",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Альтанка",
+            "activation": "action",
+            "uses": 1,
+            "per": "dusk",
+            "text": "Ви можете дією поставити цю 3-дюймову піщану статуетку альтанки на землю й вимовити її командне слово. Протягом наступних 5 хвилин піщана альтанка виростає в повнорозмірну альтанку, яка лишається на 8 годин або доки ви не вимовите командне слово, що повертає її до вигляду піщаникової статуетки. Один раз використану, альтанку не можна використати знову до наступних сутінків."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1: a bonus to attack and damage rolls not of this item: «While wearing this gauntlet, your unarmed strikes deal 1d8 bludgeoning damage, instead of the damage normal for an unarmed strike, and you gain a +1 bonus to attack and damage rolls with unarmed st...»"
+        "The 7 day lockout at 0 hit points, the 100 hit points and the contents stay text: «If reduced to 0 hit points, the gazebo can't be used again until 7 days have passed.»"
       ]
     },
     {
@@ -179,9 +436,21 @@
         "kind": "armor",
         "key": "breastplate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -190,9 +459,21 @@
         "kind": "armor",
         "key": "chain mail"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -201,9 +482,21 @@
         "kind": "armor",
         "key": "chain shirt"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -212,9 +505,21 @@
         "kind": "armor",
         "key": "half plate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -223,9 +528,21 @@
         "kind": "armor",
         "key": "hide"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -234,9 +551,21 @@
         "kind": "armor",
         "key": "leather"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -245,9 +574,21 @@
         "kind": "armor",
         "key": "padded"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -256,9 +597,21 @@
         "kind": "armor",
         "key": "plate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -267,9 +620,21 @@
         "kind": "armor",
         "key": "ring mail"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -278,9 +643,21 @@
         "kind": "armor",
         "key": "scale mail"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -289,9 +666,21 @@
         "kind": "armor",
         "key": "splint"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
     },
     {
@@ -300,10 +689,99 @@
         "kind": "armor",
         "key": "studded leather"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+        "Weight 1 pound and no Stealth disadvantage or Strength requirement: item properties, left as text"
       ]
+    },
+    {
+      "source_key": "vom_ghost-dragon-horn",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Верескливе ревіння рога",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "конус 30 футів",
+            "save": {
+              "ability": "wis",
+              "dc": 17
+            },
+            "damage": {
+              "dice": "5d10",
+              "type": "psychic"
+            },
+            "text": "Ви можете дією вимовити командне слово рога, а потім засурмити в нього, і він випускає хвилю в конусі 30 футів, що містить верещачі примарні драконячі голови. Кожна істота в конусі мусить зробити рятівний кидок Мудрості проти КС 17. У разі провалу істота отримує 5d10 психічного урону й стає переляканою вами на 1 хвилину. У разі успіху істота отримує половину урону й не стає переляканою. Перелякана ціль може повторювати рятівний кидок Мудрості наприкінці кожного свого ходу, у разі успіху припиняючи цей ефект на собі. Дракони мають заваду на рятівний кидок і отримують 10d10 психічного урону замість 5d10. Якщо дракон отримує урон від верескливого ревіння рога, рог має 20 відсотків шансу вибухнути. Вибух завдає тому, хто сурмить, 10d10 психічного урону й руйнує ріг. Щойно ви використали ріг, його не можна використати знову до наступного світанку. Якщо ви вб’єте дракона, тримаючи чи несучи ріг, ви відновлюєте можливість користуватися рогом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ghoulbane-rod",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Встромлений жезл",
+            "activation": "action",
+            "range": "30 футів",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "text": "Дією ви можете встромити кінець руків’я жезла в землю, після чого гліфи жезла спалахують, а магія жезла активується. Коли нежить входить у межі 30 футів від встромленого жезла або починає там свій хід, вона мусить досягти успіху в рятівному кидку Мудрості проти КС 15, інакше матиме заваду на кидки атаки проти істот, що не є нежиттю, до початку свого наступного ходу. Якщо гуль провалює цей рятівний кидок, він також отримує штраф –2 до КЗ і рятівних кидків Спритності, його швидкість зменшується вдвічі, і він не може використовувати реакції."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "The 10 minute daily active-time limit stays text: «after it has been active for a total of 10 minutes, its magic ceases to function until the next dawn»"
+      ]
+    },
+    {
+      "source_key": "vom_giggling-orb",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Скляна сфера",
+            "activation": "action",
+            "range": "60 футів",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "text": "Ви можете дією жбурнути сферу на відстань до 60 футів. Сфера розбивається при влученні й руйнується. Кожна істота в межах 20 футів від місця, куди впала сфера, мусить досягти успіху в рятівному кидку Мудрості проти КС 15, інакше впаде на землю в нападі сміху, ставши недієздатною й нездатною підвестися на 1 хвилину. Істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи цей ефект на собі."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_glass-wand-of-leng",
@@ -350,13 +828,19 @@
               "charges": 3
             },
             "dc": 17
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Нею можна орудувати як магічним кинджалом, що дає бонус +1 до кидків атаки й урону, зроблених нею."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "+1 magic bonus but no base item dnd knows"
+        "+1 to attack and damage as a magic dagger: the record has no dnd base item, so a note, not magic_bonus: «can be wielded as a magic dagger that grants a +1 bonus to attack and damage rolls»"
       ]
     },
     {
@@ -365,10 +849,21 @@
         "kind": "weapon",
         "key": "battleaxe"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "зроблені для взаємодії з гуманоїдами та феями"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_glazed-greataxe",
@@ -376,10 +871,21 @@
         "kind": "weapon",
         "key": "greataxe"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "зроблені для взаємодії з гуманоїдами та феями"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_glazed-greatsword",
@@ -387,10 +893,21 @@
         "kind": "weapon",
         "key": "greatsword"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:persuasion",
+            "against": "зроблені для взаємодії з гуманоїдами та феями"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     }
   ]
 }

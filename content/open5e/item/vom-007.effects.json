@@ -20,11 +20,17 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Коли істота влучає по вас атакою зброєю ближнього бою, вона мусить пройти рятівний кидок Статури проти КС 15, інакше заціпеніє від надприродного холоду, що випромінює обладунок. Істота, заціпеніла від холоду, може на своєму ході використати або дію, або бонусну дію, але не обидві, а швидкість її пересування зменшується на 10 футів до кінця її наступного ходу."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -44,11 +50,17 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Коли істота влучає по вас атакою зброєю ближнього бою, вона мусить пройти рятівний кидок Статури проти КС 15, інакше заціпеніє від надприродного холоду, що випромінює обладунок. Істота, заціпеніла від холоду, може на своєму ході використати або дію, або бонусну дію, але не обидві, а швидкість її пересування зменшується на 10 футів до кінця її наступного ходу."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -68,11 +80,17 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Коли істота влучає по вас атакою зброєю ближнього бою, вона мусить пройти рятівний кидок Статури проти КС 15, інакше заціпеніє від надприродного холоду, що випромінює обладунок. Істота, заціпеніла від холоду, може на своєму ході використати або дію, або бонусну дію, але не обидві, а швидкість її пересування зменшується на 10 футів до кінця її наступного ходу."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -92,11 +110,17 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Коли істота влучає по вас атакою зброєю ближнього бою, вона мусить пройти рятівний кидок Статури проти КС 15, інакше заціпеніє від надприродного холоду, що випромінює обладунок. Істота, заціпеніла від холоду, може на своєму ході використати або дію, або бонусну дію, але не обидві, а швидкість її пересування зменшується на 10 футів до кінця її наступного ходу."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -116,11 +140,17 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Коли істота влучає по вас атакою зброєю ближнього бою, вона мусить пройти рятівний кидок Статури проти КС 15, інакше заціпеніє від надприродного холоду, що випромінює обладунок. Істота, заціпеніла від холоду, може на своєму ході використати або дію, або бонусну дію, але не обидві, а швидкість її пересування зменшується на 10 футів до кінця її наступного ходу."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -150,31 +180,90 @@
       },
       "coverage": "partial",
       "notes": [
-        "a charge count with a condition: «If the pendant is destroyed (AC 14, 15 hit points) while it has 3 charges, the creature that broke it gains the effects of the time stop spell.»",
-        "regains charges at midnight: proposed as dawn: «This golden pocketwatch has 3 charges and regains 1d3 expended charges daily at midnight.»"
+        "destruction effect (time stop on the creature that broke it while it has 3 charges) stays text"
       ]
     },
     {
       "source_key": "vom_cinch-of-the-wolfmother",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Druidcraft"
+            }
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Speak with Animals"
+            }
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:perception",
+            "against": "що спираються на слух чи нюх"
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "a spell to choose among several: «While wearing this belt, you can use an action to cast the druidcraft or speak with animals spell from it at will.»",
-        "advantage or disadvantage (left to the agents): «In addition, you have advantage on Wisdom (Perception) checks that rely on hearing or smell.»"
+        "death and rebirth clause (0 hit points, two failed death saves, dire wolf) stays text"
       ]
     },
     {
       "source_key": "vom_circlet-of-holly",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «- **Friend of the Fey.** You have advantage on ability checks to interact socially with fey creatures.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "language",
+            "keys": [
+              "sylvan"
+            ]
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "під час соціальної взаємодії з феями"
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Чуття отрути",
+            "text": "Ви знаєте, чи містить їжа або напій, які ви тримаєте, отруту."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_circlet-of-persuasion",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing this circlet, you have advantage on Charisma (Persuasion) checks.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:persuasion"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_clacking-teeth",
@@ -187,10 +276,43 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Клацання зубів",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "30 футів",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "text": "Ви можете дією витратити 1 заряд щелепи й обрати ціль у межах 30 футів від вас. Зуби щелепи клацають, і ціль мусить пройти рятівний кидок Мудрості проти КС 15, інакше стане розгубленою на 1 хвилину. Поки ціль розгублена, вона діє так, ніби під дією закляття замішання. Ціль може повторювати рятівний кидок наприкінці кожного свого ходу й у разі успіху припиняє ефект на собі."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_clarifying-goggles",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Носячи ці окуляри під водою, ви не маєте завади на перевірки Мудрості (Спостережливість), що спираються на зір, коли дивитеся крізь мул, імлу чи інші природні підводні явища, які зазвичай слабко затемнюють ваш зір. Носячи ці окуляри над водою, ваш зір слабко затемнений."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -205,13 +327,28 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:stealth",
+            "against": "зроблені, щоб сховатися в областях із квітучими рослинами"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Злива пелюсток",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Коли істота, яку ви бачите, обирає вас ціллю атаки, ви можете реакцією витратити 1 заряд плаща, щоб випустити з нього зливу пелюсток. Якщо ви це робите, нападник має заваду на кидок атаки."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing this cloak, you have advantage on Dexterity (Stealth) checks made to hide in areas containing flowering plants.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_cloak-of-sails",
@@ -230,6 +367,12 @@
             "type": "bonus",
             "target": "saving_throws",
             "value": 1
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Ви втрачаєте цей бонус, поки використовуєте властивість плаща «Парусина»."
           }
         ],
         "coverage": "full"
@@ -261,9 +404,9 @@
             }
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -288,9 +431,9 @@
             ]
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -305,11 +448,91 @@
             "movement": "swim",
             "mode": "set",
             "value": 40
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Електричний розряд",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "dex",
+              "dc": 13
+            },
+            "damage": {
+              "dice": "2d6",
+              "type": "lightning"
+            },
+            "text": "Коли по вас влучає атака зброєю ближнього бою, поки ви носите цей плащ, ви можете реакцією створити потужний електричний розряд. Нападник мусить пройти рятівний кидок Спритності проти КС 13, інакше отримає 2d6 урону блискавкою. Нападник має заваду на рятівний кидок, якщо влучив по вас металевою зброєю."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_cloak-of-the-empire",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зменшення урону",
+            "activation": "reaction",
+            "text": "Щоразу, коли по вас влучає атака дальньою зброєю, ви можете реакцією зменшити урон від цієї атаки на ваш модифікатор Харизми (мінімум 1)."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_cloak-of-the-inconspicuous-rake",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Забутність",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "int",
+              "dc": 15
+            },
+            "text": "Носячи цей плащ, ви можете бонусною дією зробити себе забутним на 5 хвилин. Істота, яка вас бачить, мусить пройти рятівний кидок Інтелекту проти КС 15, щойно ви зникнете з її поля зору. У разі провалу свідок пам’ятає, що бачив людину, яка робила те, що робили ви, але не пам’ятає подробиць вашої зовнішності чи манер і не може точно описати вас іншим. Істоти з істинним зором не зазнають впливу цього плаща."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_cloak-of-the-ram",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Перетворення на барана",
+            "activation": "action",
+            "text": "Ви можете дією перетворитися на гірського барана (використовуйте статистику гігантського козла). Цей ефект діє як закляття перевтілення, за винятком того, що ви зберігаєте свої значення Інтелекту, Мудрості та Харизми. Ви можете дією повернутися до своєї початкової форми. Щоразу, коли ви протягом одного дня перетворюєтеся на барана, ви зберігаєте хіти, які мали востаннє, коли перетворювалися. Якщо востаннє, коли ви були бараном, вас було зведено до 0 хітів, ви не можете знову стати бараном до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -332,10 +555,24 @@
     },
     {
       "source_key": "vom_cloak-of-wicked-wings",
-      "coverage": "partial",
-      "notes": [
-        "spell cast without a cost or limit the parser could read: «While wearing this cloak, you can use your action to cast polymorph on yourself, transforming into a swarm of bats.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Рій кажанів",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Носячи цей плащ, ви можете дією зачарувати на себе перевтілення, перетворившись на рій кажанів. У формі рою кажанів ви зберігаєте свої значення Інтелекту, Мудрості та Харизми. Крім того, вам не потрібно підтримувати концентрацію на закляття, і перетворення триває 1 годину, доки ви не повернетеся до звичайної форми бонусною дією або доки ваші хіти не впадуть до 0 чи ви не помрете. Якщо ви друїд з умінням «Дика форма», це перетворення натомість триває стільки, скільки триває ваша Дика форма."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_clockwork-gauntlet",
@@ -349,18 +586,52 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Удар тарана",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "range": "5 футів",
+            "attack": {
+              "bonus": 5
+            },
+            "damage": {
+              "dice": "2d8",
+              "type": "bludgeoning"
+            },
+            "save": {
+              "ability": "con",
+              "dc": 13
+            },
+            "text": "Носячи рукавицю, ви можете бонусною дією витратити 1 заряд, щоб змусити таран у рукавицях вдарити істоту в межах 5 футів від вас. Таран висувається з рукавиці й робить атаку з бонусом +5. У разі влучання ціль отримує 2d8 дробильного урону й мусить пройти рятівний кидок Статури проти КС 13, інакше буде приголомшена до кінця свого наступного ходу."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
       "source_key": "vom_clockwork-hand",
-      "coverage": "partial",
-      "notes": [
-        "bonus with a choice of targets: «While wearing this hand, you gain a +2 bonus to damage with melee weapon attacks made with this hand or weapons wielded in this hand.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Носячи цю кисть, ви отримуєте бонус +2 до урону атак зброєю ближнього бою, зроблених цією кистю чи зброєю, яку ви тримаєте цією кистю."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_clockwork-mace-of-divinity",
@@ -368,9 +639,35 @@
         "kind": "weapon",
         "key": "mace"
       },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Поки ви настроєні на цю магічну зброю, ви володієте майстерністю з нею."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Тризуб",
+            "activation": "bonus",
+            "text": "Бонусною дією ви можете наказати булаві перетворитися на тризуб."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цією зброєю в формі тризуба, ціль отримує додатково 1d6 променистого урону."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency dnd has no key for (it): «While attuned to this magic weapon, you have proficiency with it.»"
+        "proficiency with the weapon itself has no dnd key: a note"
       ]
     },
     {
@@ -385,14 +682,75 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Blur"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Haste"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Slow"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Тривалість закляття змінюється на 3 раунди, і воно не потребує концентрації. Одночасно може діяти лише одне закляття. Якщо ви чаруєте інше, ефект попереднього закінчується."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "a spell to choose among several: «While holding this pendant, you can expend 1 charge as an action to cast the blur, haste, or slow spell (save DC 15) from it.»",
-        "a charge count with a condition: «If the pendant is destroyed (AC 14, 15 hit points) while it has 3 charges, it creates a temporal distortion for 1d4 rounds.»"
+        "destruction effect (temporal distortion for 1d4 rounds while it has 3 charges) stays text"
       ]
+    },
+    {
+      "source_key": "vom_clockwork-rogue-ring",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Механічний дракон",
+            "activation": "special",
+            "uses": 1,
+            "per": "dusk",
+            "range": "10 футів",
+            "text": "Коли ви вимовляєте або шепочете драконяче командне слово, вигравіюване всередині персня, мідний дракон розгортається й намагається зламати будь-який замок у межах 10 футів від вас. Дракон зламує замок, використовуючи ваш бонус майстерності, але з перевагою. Під час спроб зламати замки вважається, що він має злодійські інструменти. Він використовує ваш бонус Спритності (Скритність), щоб його не помітили, але з перевагою через його надзвичайно малий розмір."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_clockwork-spider-cloak",
@@ -406,10 +764,53 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "skill:stealth",
+            "value": 2
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Павучі ноги",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Дією ви можете витратити 1 заряд, щоб оживити мідні ребра й перетворити їх на рухомі павучі ноги завтовшки 1 дюйм і завдовжки 6 футів на 1 хвилину. Заряди можна використовувати поспіль. Павучі ноги дають вам змогу лазити з вашою звичайною швидкістю ходьби, а ви подвоюєте свій бонус майстерності й отримуєте перевагу на будь-які перевірки Сили (Атлетика), зроблені на слизьких чи складних поверхнях."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_commanders-helm",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло шолома",
+            "activation": "action",
+            "text": "Цей шолом випромінює яскраве світло в радіусі 10 футів і тьмяне світло ще на 10 футів. Ви можете дією запустити або припинити світло."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Гучний голос",
+            "activation": "action",
+            "range": "300 футів",
+            "text": "Носячи шолом, ви можете дією зробити свій голос достатньо гучним, щоб будь-хто в межах 300 футів від вас чітко його чув до кінця вашого наступного ходу."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -418,10 +819,33 @@
         "kind": "armor",
         "key": "plate"
       },
-      "coverage": "partial",
-      "notes": [
-        "bonus with a choice of targets: «The target gains a +1 bonus to attack or damage rolls on its next turn.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Голос командира",
+            "text": "Носячи цей обладунок, ви можете за бажанням зробити так, щоб ваш голос було чітко чути всім дружнім істотам у межах 300 футів від вас. Ваш голос не поширюється в областях, де звук заглушено, як-от в області закляття тиша."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Кожна дружня істота, яка бачить чи чує вас, має перевагу на рятівні кидки проти стану переляканого."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Згуртування",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією згуртувати дружню істоту, яка бачить чи чує вас. Ціль отримує бонус +1 до кидків атаки або урону на своєму наступному ході. Згуртувавши істоту, ви не можете згуртувати її знову, доки вона не завершить тривалий відпочинок."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_commanders-visage",
@@ -435,21 +859,41 @@
             "amount": "1d6+1"
           }
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти стану переляканого"
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing this mask, you have advantage on saving throws against being frightened.»",
-        "regains charges at midnight: proposed as dawn: «The mask has 7 charges for the following properties, and it regains 1d6 + 1 expended charges daily at midnight.»"
+        "the text promises 'the following properties' for the charges but lists none, so nothing spends them"
       ]
     },
     {
       "source_key": "vom_communal-flute",
-      "coverage": "partial",
-      "notes": [
-        "spell cast with a condition: «If you spend 10 minutes playing the flute over a dead creature, you can cast the speak with dead spell from the flute.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Speak with Dead"
+            },
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     }
   ]
 }

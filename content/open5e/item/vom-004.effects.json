@@ -6,8 +6,21 @@
         "kind": "armor",
         "key": "scale mail"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Збільшення КЗ реакцією",
+            "activation": "reaction",
+            "text": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodprice-splint",
@@ -15,8 +28,21 @@
         "kind": "armor",
         "key": "splint"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Збільшення КЗ реакцією",
+            "activation": "reaction",
+            "text": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodprice-studded-leather",
@@ -24,8 +50,21 @@
         "kind": "armor",
         "key": "studded leather"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Збільшення КЗ реакцією",
+            "activation": "reaction",
+            "text": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-battleaxe",
@@ -33,8 +72,21 @@
         "kind": "weapon",
         "key": "battleaxe"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-blowgun",
@@ -42,8 +94,21 @@
         "kind": "weapon",
         "key": "blowgun"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-crossbow-hand",
@@ -51,8 +116,21 @@
         "kind": "weapon",
         "key": "hand crossbow"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-crossbow-heavy",
@@ -60,8 +138,21 @@
         "kind": "weapon",
         "key": "heavy crossbow"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-crossbow-light",
@@ -69,8 +160,21 @@
         "kind": "weapon",
         "key": "light crossbow"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-dagger",
@@ -78,8 +182,21 @@
         "kind": "weapon",
         "key": "dagger"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-dart",
@@ -87,8 +204,21 @@
         "kind": "weapon",
         "key": "dart"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-glaive",
@@ -96,8 +226,21 @@
         "kind": "weapon",
         "key": "glaive"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-greataxe",
@@ -105,8 +248,21 @@
         "kind": "weapon",
         "key": "greataxe"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-greatsword",
@@ -114,8 +270,21 @@
         "kind": "weapon",
         "key": "greatsword"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-halberd",
@@ -123,8 +292,21 @@
         "kind": "weapon",
         "key": "halberd"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-handaxe",
@@ -132,8 +314,21 @@
         "kind": "weapon",
         "key": "handaxe"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-javelin",
@@ -141,8 +336,21 @@
         "kind": "weapon",
         "key": "javelin"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-lance",
@@ -150,8 +358,21 @@
         "kind": "weapon",
         "key": "lance"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-longbow",
@@ -159,8 +380,21 @@
         "kind": "weapon",
         "key": "longbow"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-longsword",
@@ -168,8 +402,21 @@
         "kind": "weapon",
         "key": "longsword"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-morningstar",
@@ -177,8 +424,21 @@
         "kind": "weapon",
         "key": "morningstar"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-pike",
@@ -186,8 +446,21 @@
         "kind": "weapon",
         "key": "pike"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-rapier",
@@ -195,8 +468,21 @@
         "kind": "weapon",
         "key": "rapier"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-scimitar",
@@ -204,8 +490,21 @@
         "kind": "weapon",
         "key": "scimitar"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-shortbow",
@@ -213,8 +512,21 @@
         "kind": "weapon",
         "key": "shortbow"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-shortsword",
@@ -222,8 +534,21 @@
         "kind": "weapon",
         "key": "shortsword"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-sickle",
@@ -231,8 +556,21 @@
         "kind": "weapon",
         "key": "sickle"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-spear",
@@ -240,8 +578,21 @@
         "kind": "weapon",
         "key": "spear"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-trident",
@@ -249,8 +600,21 @@
         "kind": "weapon",
         "key": "trident"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-warpick",
@@ -258,8 +622,21 @@
         "kind": "weapon",
         "key": "war pick"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bloodthirsty-whip",
@@ -267,8 +644,21 @@
         "kind": "weapon",
         "key": "whip"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви завдаєте цією зброєю урон істоті, що має кров, вона втрачає додаткові 2d6 хітів через крововтрату."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bludgeon-of-nightmares",
@@ -277,22 +667,61 @@
         "key": "mace"
       },
       "magic_bonus": 2,
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Кошмари",
+            "text": "Коли ви вперше використовуєте цю зброю, щоб убити істоту зі значенням Інтелекту 5 або вище, вас починають мучити кошмари й тривожні видіння, що порушують ваш відпочинок. Щоразу, коли ви завершуєте тривалий відпочинок, ви мусите зробити рятівний кидок Мудрості. КС дорівнює 10 плюс загальна кількість істот з Інтелектом 5 або вище, чиї хіти ви зменшили до 0 цією зброєю. У разі провалу ви не отримуєте вигод від цього тривалого відпочинку й отримуєте один рівень виснаження."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
-      "source_key": "vom_blue-rose",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «- You have advantage on the saving throw against the spell if it is a spell of the abjuration school.»"
-      ]
+      "source_key": "vom_blue-willow-cloak",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Невидимість під дощем",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Доки ви носите цей плащ під дощем, ви можете дією натягнути каптур і стати невидимим на строк до 1 години. Ефект закінчується достроково, якщо ви атакуєте чи чаруєте закляття, якщо ви дією опустите каптур або якщо дощ припиниться. Плащ не можна використати так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_bone-skeleton-key",
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
-      ]
+        "several versions of the item (Bone, Copper, Crystal, Silver): only the advantage on trap/lock checks, common to all, is an effect; charges, spells and recharge differ per version and stay text"
+      ],
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "зроблені, щоб знешкодити пастки чи відчинити замки"
+          }
+        ],
+        "coverage": "partial"
+      }
     },
     {
       "source_key": "vom_bone-whip",
@@ -301,8 +730,28 @@
         "key": "whip"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Енергія диявола",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "con",
+              "dc": 17
+            },
+            "text": "Ви можете дією змусити енергію диявола вкрити батіг. Протягом 1 хвилини ви отримуєте 5 тимчасових хітів, коли вперше влучаєте по істоті в кожному ході. До того ж, коли ви завдаєте істоті урон цією зброєю, істота мусить досягти успіху в рятівному кидку Статури з КС 17, інакше її максимум хітів зменшується на величину, що дорівнює завданому урону. Це зменшення триває, доки істота не завершить тривалий відпочинок."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_bonebreaker-mace",
@@ -310,8 +759,22 @@
         "kind": "weapon",
         "key": "mace"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Бонус збільшується до +3, коли ви використовуєте її, щоб атакувати нежить. Коли ви влучаєте по нежиті цією магічною зброєю, вважайте, що ця істота вразлива до дробильного урону. Якщо вона вже вразлива до дробильного урону, ваша атака завдає додаткових 1d6 променистого урону."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_book-of-ebon-tides",
@@ -321,16 +784,41 @@
         "charges": {
           "max": 15,
           "recharge": {
-            "on": "special"
-          }
+            "on": "dawn",
+            "amount": "2d6+3"
+          },
+          "on_empty": "Киньте 1d20. Якщо випаде 1, книга зберігає свої властивості «Ебенові припливи» й «Знання тіней», але втрачає властивість «Закляття»."
         },
         "grants": [],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "regains charges otherwise than daily: recharge «special»: «The book has 15 charges, and it regains 2d6 + 3 expended charges daily in the twilight before dawn.»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a 1d20.»"
+        "charges are spent by the book's spells and rituals, but the text lists no spell or cost: nothing deducts them",
+        "Terrain Changes ritual (Intelligence (Arcana) check against a DC table) stays text"
+      ]
+    },
+    {
+      "source_key": "vom_book-of-eibon",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Закляття некромантії з книги",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Тримаючи книгу, ви можете бонусною дією чарувати закляття некромантії, записане в цьому томі, не витрачаючи комірку закляття й не використовуючи жодних словесних чи соматичних компонентів. Щойно цю властивість книги використано, її не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the book's spell list, its use as a spellbook and as an arcane focus stay text"
       ]
     }
   ]

@@ -6,7 +6,21 @@
         "kind": "weapon",
         "key": "rapier"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дзижчання",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією вимовити командне слово цієї зброї, і клинок почне видавати гучне дзижчання. Дзижчання чутно на відстані до 100 футів. Поки меч дзижчить, він завдає будь-якій цілі, у яку влучає, додатково 2d6 громового урону. Дзижчання триває, доки ви знову не вимовите командне слово бонусною дією або доки не впустите чи не заховаєте зброю в піхви."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -15,7 +29,21 @@
         "kind": "weapon",
         "key": "scimitar"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дзижчання",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією вимовити командне слово цієї зброї, і клинок почне видавати гучне дзижчання. Дзижчання чутно на відстані до 100 футів. Поки меч дзижчить, він завдає будь-якій цілі, у яку влучає, додатково 2d6 громового урону. Дзижчання триває, доки ви знову не вимовите командне слово бонусною дією або доки не впустите чи не заховаєте зброю в піхви."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -24,7 +52,21 @@
         "kind": "weapon",
         "key": "shortsword"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дзижчання",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією вимовити командне слово цієї зброї, і клинок почне видавати гучне дзижчання. Дзижчання чутно на відстані до 100 футів. Поки меч дзижчить, він завдає будь-якій цілі, у яку влучає, додатково 2d6 громового урону. Дзижчання триває, доки ви знову не вимовите командне слово бонусною дією або доки не впустите чи не заховаєте зброю в піхви."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -39,23 +81,103 @@
     },
     {
       "source_key": "vom_candle-of-communion",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Запалювання свічки",
+            "activation": "action",
+            "text": "Магія свічки активується, коли її запалюють, а це потребує дії. Запалена свічка випромінює яскраве світло в радіусі 5 футів і тьмяне світло ще на 5 футів. Кожна істота у світлі свічки має перевагу на рятівні кидки Статури для підтримання концентрації на закляттях некромантії. Після горіння протягом 1 години або якщо полум’я свічки загасити магічно чи немагічно, вона руйнується."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви запалюєте свічку вперше, ви можете зачарувати з неї закляття розмова з мертвими. Це руйнує свічку."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "spell cast with a condition: «Alternatively, when you light the candle for the first time, you can cast the speak with dead spell with it.»"
+        "the alternative one-time spell (speak with dead) destroys the candle and has no fitting use limit: a note, not a spell effect"
       ]
     },
     {
       "source_key": "vom_candle-of-summoning",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Запалювання свічки",
+            "activation": "action",
+            "text": "Магія свічки активується, коли її запалюють, а це потребує дії. Запалена свічка випромінює яскраве світло в радіусі 5 футів і тьмяне світло ще на 5 футів. Кожна істота у світлі свічки має перевагу на рятівні кидки Статури для підтримання концентрації на закляттях виклику. Після горіння протягом 1 години або якщо полум’я загасити магічно чи немагічно, свічка руйнується."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви запалюєте свічку вперше, ви можете зачарувати з неї закляття духовні охоронці (КС рятівного кидка 15). Це руйнує свічку."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "spell cast with a condition: «Alternatively, when you light the candle for the first time, you can cast the spirit guardians spell (save DC 15) with it.»"
+        "the alternative one-time spell (spirit guardians) destroys the candle and has no fitting use limit: a note, not a spell effect"
       ]
     },
     {
       "source_key": "vom_candle-of-visions",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Запалювання свічки",
+            "activation": "action",
+            "text": "Магія свічки активується, коли її запалюють, а це потребує дії. Запалена свічка випромінює яскраве світло в радіусі 5 футів і тьмяне світло ще на 5 футів. Кожна істота у світлі свічки має перевагу на рятівні кидки Статури для підтримання концентрації на закляттях віщування. Після горіння протягом 1 години або якщо полум’я загасити магічно чи немагічно, свічка руйнується."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви запалюєте свічку вперше, ви можете зачарувати з неї закляття ворожба, і потойбічне знамення проявиться в диму свічки. Це руйнує свічку."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "spell cast with a condition: «Alternatively, when you light the candle for the first time, you can cast the augury spell with it, which reveals its otherworldly omen in the candle's smoke.»"
+        "the alternative one-time spell (augury) destroys the candle and has no fitting use limit: a note, not a spell effect"
+      ]
+    },
+    {
+      "source_key": "vom_cap-of-thorns",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Терновий обруч",
+            "activation": "special",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Раз на день ви можете пожертвувати 1 хітом за кожен свій рівень, щоб зачарувати особливе закляття сплутування з тернистих лоз. Ваша здібність чарування для цього ефекту — Харизма. Стримані істоти мусять пройти рятівний кидок Харизми, інакше на них подіє закляття зачарування особи, коли шипи пронизують їхнє тіло. Ціль може повторювати рятівний кидок наприкінці кожного свого ходу й у разі успіху припиняє ефект на собі. Якщо ціль тричі поспіль провалює рятівні кидки, шипи глибоко вкорінюються, і ефект зачарування стає постійним, доки на ціль не буде накладено зняття прокляття чи подібну магію."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the cap feeds on blood (2d4 piercing on donning, 1d4 once per day) and cannot be removed: self-damage and removal rules stay text only"
       ]
     },
     {
@@ -69,11 +191,77 @@
             "type": "armor_class",
             "mode": "bonus",
             "value": 1
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово плаща",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Перебуваючи в межах 5 футів від ворожої істоти, ви можете бонусною дією вимовити командне слово плаща, щоб активувати його, і тоді дальні атаки ваших союзників проходитимуть просто крізь вас. Протягом 1 хвилини кожна дружня істота, що робить дальню атаку по ворожій істоті в межах 5 футів від вас, має перевагу на кидок атаки. Кожного раунду, поки плащ діє, він захоплено й телепатично промовляє «стріляй у мене!» різними тонами й інтонаціями в розум кожної дружньої істоти, яка бачить вас і плащ. Плащ не можна знову використати так до наступного світанку."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_captains-flag",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Поки цей прапор установлено на кораблі, капітан і його союзники мають перевагу на рятівні кидки проти стану зачарованого чи переляканого. Крім того, коли капітана зведено до 0 хітів на кораблі, де майорить цей прапор, кожен союзник капітана має перевагу на свої кидки атаки до кінця свого наступного ходу."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_captains-goggles",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "exhaustion"
+            ]
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_censer-of-dark-shadows",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Тінь кадила",
+            "activation": "action",
+            "uses": 1,
+            "per": "dusk",
+            "text": "Тримаючи кадило, ви можете дією вимовити його командне слово, і кадило почне випромінювати тінь у радіусі 30 футів протягом 1 години. Яскраве світло й сонячне світло в цій області зменшуються до тьмяного світла, а тьмяне світло в цій області зменшується до магічної темряви. Тінь огинає кути, і немагічне світло не може її освітлити. Тінь виходить із кадила й рухається разом із ним. Повне огортання кадила іншим запечатаним предметом, як-от горщиком із кришкою чи шкіряною сумкою, блокує тінь. Якщо будь-яка частина області цього ефекту перетинається з областю світла, створеного закляттям 2-го рівня або нижче, закляття, що створює світло, розвіюється. Після того як кадило використали для випромінювання тіні, воно не може зробити цього знову до наступних сутінків."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -83,7 +271,23 @@
         "key": "breastplate"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Хмара туману чи чорнила",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "хмара радіусом 20 футів",
+            "text": "Ви можете дією вимовити командне слово обладунку, щоб випустити хмару чорного туману (над водою) або чорного чорнила (під водою). Вона розливається від вас хмарою туману чи чорнила радіусом 20 футів. Область стає сильно затемненою на 1 хвилину, поки хмару не розвіє вітер помірної або більшої швидкості (щонайменше 10 миль на годину) чи значна течія. Обладунок не можна знову використати так до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -103,10 +307,21 @@
         "kind": "armor",
         "key": "chain mail"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок оберігає. Бонус визначається рідкісністю предмета. Обладунок захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «chain mail» taken from the name",
-        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus (+1) is only in the name and depends on rarity, and applies only against one creature type: a note, no numeric effect"
       ]
     },
     {
@@ -115,10 +330,21 @@
         "kind": "armor",
         "key": "chain mail"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок оберігає. Бонус визначається рідкісністю предмета. Обладунок захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «chain mail» taken from the name",
-        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus (+2) is only in the name and depends on rarity, and applies only against one creature type: a note, no numeric effect"
       ]
     },
     {
@@ -127,10 +353,21 @@
         "kind": "armor",
         "key": "chain mail"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок оберігає. Бонус визначається рідкісністю предмета. Обладунок захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «chain mail» taken from the name",
-        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus (+3) is only in the name and depends on rarity, and applies only against one creature type: a note, no numeric effect"
       ]
     },
     {
@@ -139,10 +376,21 @@
         "kind": "armor",
         "key": "chain shirt"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок оберігає. Бонус визначається рідкісністю предмета. Обладунок захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «chain shirt» taken from the name",
-        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus (+1) is only in the name and depends on rarity, and applies only against one creature type: a note, no numeric effect"
       ]
     },
     {
@@ -151,10 +399,21 @@
         "kind": "armor",
         "key": "chain shirt"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок оберігає. Бонус визначається рідкісністю предмета. Обладунок захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «chain shirt» taken from the name",
-        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus (+2) is only in the name and depends on rarity, and applies only against one creature type: a note, no numeric effect"
       ]
     },
     {
@@ -163,10 +422,21 @@
         "kind": "armor",
         "key": "chain shirt"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок оберігає. Бонус визначається рідкісністю предмета. Обладунок захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «chain shirt» taken from the name",
-        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus (+3) is only in the name and depends on rarity, and applies only against one creature type: a note, no numeric effect"
       ]
     },
     {
@@ -176,10 +446,20 @@
         "key": "greatsword"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «When you use this weapon to attack or break chains, manacles, or similar metal objects restraining creatures, you have advantage on the attack roll or ability check.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви використовуєте цю зброю, щоб атакувати чи розбивати кайдани, наручники або подібні металеві предмети, що стримують істот, ви маєте перевагу на кидок атаки чи перевірку характеристики. Крім того, такі предмети мають вразливість до урону від зброї цього меча."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_chainbreaker-longsword",
@@ -188,10 +468,20 @@
         "key": "longsword"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «When you use this weapon to attack or break chains, manacles, or similar metal objects restraining creatures, you have advantage on the attack roll or ability check.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви використовуєте цю зброю, щоб атакувати чи розбивати кайдани, наручники або подібні металеві предмети, що стримують істот, ви маєте перевагу на кидок атаки чи перевірку характеристики. Крім того, такі предмети мають вразливість до урону від зброї цього меча."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_chainbreaker-rapier",
@@ -200,10 +490,20 @@
         "key": "rapier"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «When you use this weapon to attack or break chains, manacles, or similar metal objects restraining creatures, you have advantage on the attack roll or ability check.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви використовуєте цю зброю, щоб атакувати чи розбивати кайдани, наручники або подібні металеві предмети, що стримують істот, ви маєте перевагу на кидок атаки чи перевірку характеристики. Крім того, такі предмети мають вразливість до урону від зброї цього меча."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_chainbreaker-scimitar",
@@ -212,10 +512,20 @@
         "key": "scimitar"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «When you use this weapon to attack or break chains, manacles, or similar metal objects restraining creatures, you have advantage on the attack roll or ability check.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви використовуєте цю зброю, щоб атакувати чи розбивати кайдани, наручники або подібні металеві предмети, що стримують істот, ви маєте перевагу на кидок атаки чи перевірку характеристики. Крім того, такі предмети мають вразливість до урону від зброї цього меча."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_chainbreaker-shortsword",
@@ -224,16 +534,49 @@
         "key": "shortsword"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «When you use this weapon to attack or break chains, manacles, or similar metal objects restraining creatures, you have advantage on the attack roll or ability check.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви використовуєте цю зброю, щоб атакувати чи розбивати кайдани, наручники або подібні металеві предмети, що стримують істот, ви маєте перевагу на кидок атаки чи перевірку характеристики. Крім того, такі предмети мають вразливість до урону від зброї цього меча."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_chalice-of-forbidden-ecstasies",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Suggestion"
+            },
+            "uses": 1,
+            "per": "dusk",
+            "dc": "own"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Ви можете дією зачарувати закляття навіювання на істоту, яка пила кров із чаші впродовж останніх 24 годин. Ви мусите концентруватися на цьому навіюванні, щоб підтримувати його протягом його тривалості."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "spell cast without a cost or limit the parser could read: «In addition, you can use an action to cast the suggestion spell, using your spell save DC, on a creature that has drunk blood from the chalice within the past 24 hours.»"
+        "drinkers of the chalice have disadvantage on your enchantment spells for 24 hours: the other creature's roll, text only"
       ]
     },
     {
@@ -244,22 +587,103 @@
           "max": 10,
           "recharge": {
             "on": "never"
-          }
+          },
+          "on_empty": "Коли ви витрачаєте останній заряд, крейда стає немагічною."
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Двері з крейди",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Ви можете дією витратити 1 заряд, щоб намалювати двері на будь-якій твердій поверхні, на якій крейда може залишити слід. Тоді ви можете штовхнути двері, відчиняючи їх, уявляючи справжні двері в межах 10 миль від вашого поточного місцезнаходження. Двері, які ви уявляєте, мають бути такими, крізь які ви вже раз проходили звичайним способом. Крейда відкриває магічний портал до тих інших дверей, і ви можете пройти крізь портал, з’явившись у тому іншому місці, ніби пройшли крізь ті інші двері. У місці призначення цільові двері відчиняються, відкриваючи сяючий портал, з якого ви виходите. Пройшовши, ви можете зачинити двері, розвіюючи портал, або залишити їх відчиненими до 1 хвилини. Поки двері відчинені, будь-яка істота, що вміщається в крейдові двері, може проходити крізь портал в обидва боки. Щоразу, коли ви використовуєте крейду, киньте 1d20. Якщо випаде 1, магія дає збій і з’єднує вас із випадковими дверима, схожими на ті, які ви уявляли, у межах тієї самої дистанції, хоча це можуть бути двері, яких ви ніколи не бачили."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_chamrosh-salve",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Мазь Чамроша",
+            "activation": "action",
+            "text": "Дією одну дозу мазі можна нанести на шкіру. Істота, яка її отримує, відновлює 2d8 + 1 хіта й виліковується від станів зачарований, переляканий і отруєний."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "what happens when the last charge is spent: «The chalk becomes nonmagical when you use the last charge.»"
+        "the jar holds 1d4 + 1 doses: a variable number of uses, kept as text"
       ]
     },
     {
       "source_key": "vom_charlatans-veneer",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «If you do so, you have advantage on the next Charisma (Persuasion) check you make against a humanoid while you are in an area containing 12 or more humanoids.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Коли ви перебуваєте в області, де є 12 або більше гуманоїдів, перевірки Мудрості (Спостережливість), щоб помітити вас, мають заваду."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Довіра",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією покликатися на силу хустки, щоб навіяти довіру тим, із ким ви говорите. Якщо ви це робите, ви маєте перевагу на наступну перевірку Харизми (Переконання), яку робите проти гуманоїда, перебуваючи в області, де є 12 або більше гуманоїдів."
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Modify Memory"
+            },
+            "uses": 1,
+            "per": "dawn"
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "spells",
+            "text": "Зміну пам’яті можна застосувати до гуманоїда, якого вам вдалося переконати впродовж останніх 24 годин."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_charm-of-restoration",
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Поки ви носите цей оберіг, щоразу, коли ви стаєте ціллю закляття чи магічного ефекту, що відновлює ваші хіти, ви відновлюєте додатково 1 хіт."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_chieftains-axe",
@@ -288,11 +712,22 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Холодне заціпеніння",
+            "activation": "special",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "text": "Коли істота влучає по вас атакою зброєю ближнього бою, вона мусить пройти рятівний кидок Статури проти КС 15, інакше заціпеніє від надприродного холоду, що випромінює обладунок. Істота, заціпеніла від холоду, може на своєму ході використати або дію, або бонусну дію, але не обидві, а швидкість її пересування зменшується на 10 футів до кінця її наступного ходу."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -312,11 +747,22 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Холодне заціпеніння",
+            "activation": "special",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "text": "Коли істота влучає по вас атакою зброєю ближнього бою, вона мусить пройти рятівний кидок Статури проти КС 15, інакше заціпеніє від надприродного холоду, що випромінює обладунок. Істота, заціпеніла від холоду, може на своєму ході використати або дію, або бонусну дію, але не обидві, а швидкість її пересування зменшується на 10 футів до кінця її наступного ходу."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -336,11 +782,22 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Холодне заціпеніння",
+            "activation": "special",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "text": "Коли істота влучає по вас атакою зброєю ближнього бою, вона мусить пройти рятівний кидок Статури проти КС 15, інакше заціпеніє від надприродного холоду, що випромінює обладунок. Істота, заціпеніла від холоду, може на своєму ході використати або дію, або бонусну дію, але не обидві, а швидкість її пересування зменшується на 10 футів до кінця її наступного ходу."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     }
   ]

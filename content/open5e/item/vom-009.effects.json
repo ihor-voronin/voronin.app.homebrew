@@ -13,7 +13,8 @@
           "recharge": {
             "on": "dusk",
             "amount": "1d6"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, паличка розсипається на попіл і руйнується."
         },
         "grants": [
           {
@@ -23,21 +24,53 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Метання полум’я",
+            "activation": "action",
+            "cost": {
+              "charges": 2
+            },
+            "range": "150 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "3d6",
+              "type": "fire"
+            },
+            "text": "Тримаючи паличку, ви можете витратити 2 заряди дією, щоб жбурнути кулю диявольського полум’я в ціль, яку ви бачите в межах 150 футів від вас. Ціль мусить пройти перевірку Спритності проти КС 15, інакше отримає 3d6 вогняного урону. Якщо ціль — займистий предмет, який ніхто не носить і не несе, він також загоряється."
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Darkvision"
+            },
+            "cost": {
+              "charges": 1
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "senses",
+            "text": "Диявольський зір: магічна темрява не перешкоджає цьому темному зору."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "spell cast without a cost or limit the parser could read: «While holding the wand, you can expend 1 charge as an action to cast the darkvision spell on yourself.»",
-        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_digger-shabti",
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
+        "the text describes several versions of the item (crafter, defender, digger, farmer, healer, warrior shabti): effects left as text"
       ]
     },
     {
@@ -46,9 +79,22 @@
         "kind": "weapon",
         "key": "net"
       },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви маєте бонус +1 до кидків атаки цією магічною зброєю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1: a bonus to attack rolls only (not damage): «You have a +1 bonus to attack rolls with this magic weapon.»"
+        "+1 is an attack-only bonus (a note); the extradimensional-movement lock and the escape rules stay text"
       ]
     },
     {
@@ -58,8 +104,23 @@
         "key": "rapier"
       },
       "magic_bonus": 3,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте нею по істоті, ви можете витратити 1 Бардівське натхнення, щоб навіяти цілі відчуття глибокої скорботи. Істота, уражена цією скорботою, мусить пройти рятівний кидок Мудрості проти КС 15, інакше буде збита з ніг і стане недієздатною через смуток до кінця свого наступного ходу."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "the once-a-month dirge (rain for 2d6 hours) has no once-per-month form: text"
+      ]
     },
     {
       "source_key": "vom_dirk-of-daring",
@@ -68,24 +129,66 @@
         "key": "dagger"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While holding the dagger, you have advantage on saving throws against being frightened.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти стану переляканого"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_djinn-vessel",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Banishment"
+            },
+            "dc": 15
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо посудина порожня, ви можете дією зняти пробку й зачарувати закляття вигнання (КС рятівного кидка 15) на небожителя, елементаля чи диявола в межах 60 футів від вас."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "spell cast with a condition: «If the vessel is empty, you can use an action to remove the stopper and cast the banishment spell (save DC 15) on a celestial, elemental, or fiend within 60 feet of you.»"
+        "only an empty vessel casts banishment (a note); trapping and releasing the elemental stay text"
       ]
     },
     {
       "source_key": "vom_doppelganger-ointment",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While imitating that creature, you have advantage on Charisma checks made to convince others you are that specific creature, provided they didn't see you change form.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Мазь двійника",
+            "activation": "minute",
+            "text": "Нанесення однієї дози на тіло займає 1 хвилину. Протягом 24 годин або доки її не змито спиртовим розчином, ви можете змінити свій вигляд, як за варіантом «Зміна вигляду» закляття зміна форми. Протягом тривалості ви можете бонусною дією повернутися до своєї звичайної форми, а дією можете повернутися до форми наслідуваної істоти. Якщо ви додасте частину конкретної істоти (як-от один волосок, обрізок нігтя чи краплю крові), мазь стає потужнішою й дає змогу бездоганно наслідувати цю істоту, якщо її форма тіла гуманоїдна й у межах однієї категорії розміру від вашої. Наслідуючи цю істоту, ви маєте перевагу на перевірки Харизми, зроблені, щоб переконати інших, що ви саме ця істота, якщо вони не бачили, як ви змінили форму."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_dragonstooth-blade",
@@ -93,8 +196,29 @@
         "kind": "weapon",
         "key": "longsword"
       },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним мечем, ціль отримує додатково 1d6 урону типу, визначеного видом дракона, якому колись належав зуб."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "defenses",
+            "text": "Ви маєте опір до типу урону, пов’язаного з цим драконом."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "dragon type, damage type and resistance are chosen by the GM: notes only"
+      ]
     },
     {
       "source_key": "vom_dread-scarab",
@@ -105,16 +229,58 @@
           "max": 9,
           "recharge": {
             "on": "never"
-          }
+          },
+          "on_empty": "Скарабей розсипається на порох і руйнується."
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти заклять"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Захист скарабея",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Якщо ви провалюєте рятівний кидок проти закляття виклику чи шкідливого ефекту, що походить від істоти-небожителя, ви можете реакцією витратити 1 заряд і перетворити провалений рятівний кидок на успішний."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «- You have advantage on saving throws against spells.»",
-        "what happens when the last charge is spent: «The scarab crumbles into dust and is destroyed when its last charge is expended.»"
-      ]
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_eagle-cape",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Коли ви падаєте, носячи цю накидку, ви спускаєтеся на 60 футів за раунд, не отримуєте урону від падіння й завжди приземляєтеся на ноги."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Орлині крила",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією вимовити командне слово плаща. Це перетворює накидку на пару орлиних крил, що дають вам швидкість польоту 60 футів на 1 годину або доки ви не повторите командне слово дією. Коли крила знову стають накидкою, ви не можете використати накидку так до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_earrings-of-the-agent",
@@ -124,7 +290,8 @@
         "charges": {
           "max": 1,
           "recharge": {
-            "on": "special"
+            "on": "dawn",
+            "amount": 1
           }
         },
         "grants": [],
@@ -132,14 +299,26 @@
       },
       "coverage": "partial",
       "notes": [
-        "regains charges otherwise than daily: recharge «special»: «Each hoop regains its expended charge daily at dawn.»"
+        "each hoop's own magical effect is not described in the text; both hoops must be worn for either to work"
       ]
     },
     {
       "source_key": "vom_earrings-of-the-eclipse",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:stealth",
+            "against": "якщо ви в темряві, коли виконуєте дію Сховатися"
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «If you are in darkness when you use the Hide action, you have advantage on the Dexterity (Stealth) check.»"
+        "Hide while observed or without cover, in dim light or darkness, has no form: text"
       ]
     },
     {
@@ -176,10 +355,12 @@
             "dc": 15
           }
         ],
-        "coverage": "full"
+        "coverage": "partial"
       },
-      "coverage": "full",
-      "notes": []
+      "coverage": "partial",
+      "notes": [
+        "understanding Primordial (no speak/read) and breathing air and water have no form: text"
+      ]
     },
     {
       "source_key": "vom_ebon-shards",
@@ -233,11 +414,17 @@
             "spell": {
               "open5e": "deepm_crushing-curse"
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Щоразу, коли ви використовуєте чорні уламки, щоб зачарувати закляття, ви мусите пройти рятівний кидок Харизми проти КС 12, інакше отримаєте 2d6 психічного урону."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -252,10 +439,25 @@
             "amount": "all"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Схоплюючі віти",
+            "activation": "special",
+            "cost": {
+              "charges": 1
+            },
+            "save": {
+              "ability": "dex",
+              "dc": "own"
+            },
+            "text": "Коли ви чаруєте закляття, що потребує кидка атаки й завдає урону, тримаючи цей жезл, ви можете витратити 1 його заряд як частину чарування, щоб посилити це закляття. Якщо атака влучає, закляття також випускає віти, що зв’язують ціль, схоплюючи її на 1 хвилину. На початку кожного вашого ходу схоплена ціль отримує 1d6 урону того самого типу, що завдало закляття. Наприкінці кожного свого ходу схоплена ціль може зробити рятівний кидок Спритності проти КС рятівного кидка від вашого закляття, вивільняючись із віт у разі успіху. Магія жезла може схоплювати лише одну ціль одночасно."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -268,16 +470,54 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте 1d20. Якщо випаде 1, обв’язки розплітаються й падають на землю, ставши немагічними."
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Ви маєте опір до кислотного урону, урону холодом, вогняного урону, урону блискавкою чи громового урону. Тип урону ви обираєте, коли вперше настроюєтеся на обв’язки, і можете обрати інший тип урону наприкінці короткого чи тривалого відпочинку."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте беззбройним ударом, носячи ці обв’язки, ви можете витратити до 3 їхніх зарядів. За кожен витрачений заряд ціль отримує додатково 1d6 урону типу, до якого ви маєте опір."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "resistance to a damage type to choose: «You have resistance to acid, cold, fire, lightning, or thunder damage while you wear these arm wraps.»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a 1d20.»"
+        "resistance type chosen by the wearer (a note); the unarmed-strike bonus costs a variable number of charges (up to 3): a note, the sheet does not deduct them"
       ]
+    },
+    {
+      "source_key": "vom_elk-horn-rod",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Бонус до рятівних кидків",
+            "activation": "action",
+            "text": "Дією ви можете надати бонус +1 до рятівних кидків проти заклять і магічних ефектів цілі, якої торкнулася паличка, зокрема й собі. Бонус триває 1 раунд."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо ви тримаєте жезл, виконуючи соматичний компонент закляття розвіювання магії чи подібної магії, ви маєте бонус +1 до перевірки характеристики, що використовує вашу здібність чарування."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_encouraging-breastplate",
@@ -286,10 +526,20 @@
         "key": "breastplate"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_encouraging-chain-mail",
@@ -298,10 +548,20 @@
         "key": "chain mail"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_encouraging-chain-shirt",
@@ -310,10 +570,20 @@
         "key": "chain shirt"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_encouraging-half-plate",
@@ -322,10 +592,20 @@
         "key": "half plate"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_encouraging-hide-armor",
@@ -334,10 +614,20 @@
         "key": "hide"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_encouraging-leather-armor",
@@ -346,10 +636,20 @@
         "key": "leather"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Кожна дружня істота в межах 10 футів від вас, яка бачить вас, отримує бонус +1 до кидків атаки та рятівних кидків. Якщо ви паладин з умінням «Аура відваги», цей бонус збільшується до +2."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     }
   ]
 }

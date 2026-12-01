@@ -1,6 +1,59 @@
 {
   "records": [
     {
+      "source_key": "vom_bookkeeper-inkpot",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Бухгалтер у чорнильниці",
+            "activation": "action",
+            "save": {
+              "ability": "cha",
+              "dc": 13
+            },
+            "range": "10 футів",
+            "text": "Ви можете дією промовити командне слово чорнильниці, націлившись на бухгалтера (дивіться «Кодекс істот»), якого ви бачите в межах 10 футів від себе. Неохочий бухгалтер мусить досягти успіху в рятівному кидку Харизми з КС 13, інакше його переносить у чорнильницю, що робить вас новим «творцем» бухгалтера."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_boots-of-pouncing",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "walk",
+            "mode": "set",
+            "value": 40
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Наскок",
+            "activation": "special",
+            "save": {
+              "ability": "str",
+              "dc": 13
+            },
+            "text": "Якщо ви пересуваєтеся щонайменше на 20 футів по прямій до істоти й влучаєте по ній атакою зброєю ближнього бою в тому самому ході, ця ціль мусить досягти успіху в рятівному кидку Сили з КС 13, інакше стає збитою з ніг. Якщо ціль збита з ніг, ви можете зробити по ній одну атаку зброєю ближнього бою бонусною дією."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
       "source_key": "vom_boots-of-quaking",
       "effects": {
         "format": 1,
@@ -13,14 +66,27 @@
             },
             "uses": 1,
             "per": "dawn"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Тремтіння землі",
+            "activation": "special",
+            "save": {
+              "ability": "str",
+              "dc": 16
+            },
+            "damage": {
+              "dice": "1d6",
+              "type": "force"
+            },
+            "text": "Якщо ви пересуваєтеся щонайменше на 15 футів за один хід, усі істоти в межах 10 футів від вас у будь-який момент вашого руху мусять зробити рятівний кидок Сили з КС 16, інакше отримують 1d6 силового урону й стають збитими з ніг."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "spell cast without a cost or limit the parser could read: «In addition, while wearing these boots, you can cast earthquake, requiring no concentration, by speaking a command word and jumping on a point on the ground.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_boots-of-the-grandmother",
@@ -34,12 +100,22 @@
             "category": "skill",
             "keys": [
               "stealth"
-            ]
+            ],
+            "degree": "expertise"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Прохід світом",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією капнути три краплі свіжої крові на черевики, щоб полегшити свій прохід світом. Протягом 1d6 годин ви та ваші союзники в межах 30 футів від вас ігноруєте складну місцевість. Щойно цю властивість використано, її не можна використати знову до наступного світанку."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -54,6 +130,12 @@
             "movement": "walk",
             "mode": "bonus",
             "value": 10
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Ривок з атакою",
+            "text": "Коли ви виконуєте дію Ривок, носячи ці черевики, ви можете зробити одну атаку зброєю наприкінці свого руху. Ви не можете продовжувати рух після цієї атаки."
           }
         ],
         "coverage": "full"
@@ -63,9 +145,29 @@
     },
     {
       "source_key": "vom_braid-whip-clasp",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Батіг із коси",
+            "activation": "bonus",
+            "text": "Доки застібку прикріплено до вашого заплетеного волосся, ви можете бонусною дією промовити її командне слово й перетворити свою косу на небезпечний батіг. Якщо ви знову промовляєте командне слово, ви припиняєте ефект. Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цим магічним батогом. Коли властивість застібки було використано загалом протягом 10 хвилин, ви не можете використати її, щоб знову перетворити косу на батіг до наступного світанку."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цим магічним батогом."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1 magic bonus but no base item dnd knows"
+        "+1 to attack and damage with the whip the clasp makes, no base item dnd knows: a note"
       ]
     },
     {
@@ -74,14 +176,41 @@
         "kind": "weapon",
         "key": "quarterstaff"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Каркасна істота",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією промовити одне з трьох командних слів і кинути посох на землю в межах 10 футів від себе. Посох перетворюється на одну з трьох каркасних істот залежно від командного слова: єдинорога, пса чи рій крихітних жуків. Каркасна істота чи рій перебуває під вашим контролем і діє у власний показник ініціативи. У ваш хід ви можете подумки наказувати каркасній істоті чи рою, якщо вони в межах 60 футів від вас, а ви не недієздатні. Ви вирішуєте, яку дію виконує істота й куди рухається у свій наступний хід, або можете віддати їй загальний наказ, як-от атакувати ваших ворогів чи охороняти місце. Каркасний єдиноріг існує до 1 години, використовує показники бойового коня й може слугувати верховою твариною. Каркасний пес існує до 5 хвилин, використовує показники лютого вовка й має перевагу на вистежування будь-якої істоти, якій ви завдали урон протягом останньої години. Каркасний рій жуків існує до 1 хвилини, використовує показники рою жуків і може руйнувати немагічні предмети, які ніхто не носить і не несе й які не зроблені з каменю чи металу (руйнування відбувається зі швидкістю 1 фунт матеріалу за раунд, до максимуму 10 фунтів). Наприкінці тривалості каркасна істота чи рій повертається до форми посоха. Вона повертається до форми посоха достроково, якщо її хіти впадають до 0 або якщо ви дією знову промовляєте командне слово, торкаючись її. Якщо вона повертається до форми посоха достроково через зменшення її хітів до 0, посох стає інертним і непридатним до третього світанку після загибелі істоти. В іншому разі каркасна істота чи рій мають усі свої хіти, коли ви знову перетворюєте посох на істоту. Коли каркасна істота чи рій знову стає посохом, цю властивість посоха не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
       "source_key": "vom_brawlers-leather",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Щойно їх припасовано, ви отримуєте бонус +1 до кидків атаки й урону, зроблених беззбройними ударами."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+1: a bonus to attack and damage rolls not of this item: «Once fitted, you gain a +1 bonus to attack and damage rolls made with unarmed strikes.»"
+        "+1 to attack and damage with unarmed strikes only: a note; the straps crumbling after 10 damaging strikes stays text"
       ]
     },
     {
@@ -100,13 +229,50 @@
             "amount": "all"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "на перевірки захоплення"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Удар захопленого",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Ви можете бонусною дією витратити 1 заряд, щоб завдати істоті, яку ви схопили, урон свого беззбройного удару."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing it, you gain a +1 bonus to AC, and you have advantage on grapple checks.»"
-      ]
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_brazen-band",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відмикання замка",
+            "activation": "special",
+            "uses": 1,
+            "per": "dusk",
+            "range": "10 футів",
+            "text": "Коли ви промовляєте чи шепочете драконяче командне слово, витравлене на внутрішньому боці персня, латунний дракон розкручується й намагається відімкнути будь-який замок у межах 10 футів від вас. Дракон відмикає замок, використовуючи ваш бонус майстерності, але з перевагою. Вважається, що він має злодійські інструменти, коли намагається відмикати замки. Він використовує ваш бонус Спритності (Скритність), щоб лишатися непоміченим, але з перевагою через свій надзвичайно малий розмір. Незалежно від успіху, щойно ви використали перстень, щоб спробувати відімкнути замок, його не можна використати знову до наступного заходу сонця."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_brazen-bulwark",
@@ -135,10 +301,27 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Пролом бар’єра",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "text": "У межах дії Атака списом ви можете витратити заряд, вдаривши по бар’єру, створеному закляттям, як-от стіна вогню чи стіна сили, або по проходу, захищеному закляттям чарівний замок. Ви мусите зробити перевірку Сили проти КС, що дорівнює 10 плюс рівень закляття. У разі успіху закляття закінчується."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви атакуєте предмет чи споруду цим магічним списом і влучаєте, максимізуйте кості урону своєї зброї проти цілі."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -147,10 +330,21 @@
         "kind": "armor",
         "key": "breastplate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю. Броня захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина чи нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «breastplate» taken from the name",
-        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+        "bonus to AC against one creature type, the bonus value set by rarity and not given in the text: a note"
       ]
     },
     {
@@ -159,10 +353,21 @@
         "kind": "armor",
         "key": "breastplate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю. Броня захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина чи нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «breastplate» taken from the name",
-        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+        "bonus to AC against one creature type, the bonus value set by rarity and not given in the text: a note"
       ]
     },
     {
@@ -171,10 +376,21 @@
         "kind": "armor",
         "key": "breastplate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Доки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня береже. Бонус визначається її рідкісністю. Броня захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина чи нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «breastplate» taken from the name",
-        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+        "bonus to AC against one creature type, the bonus value set by rarity and not given in the text: a note"
       ]
     },
     {
@@ -190,6 +406,12 @@
             "when": [
               "no_shield"
             ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Перебуваючи в лісі, немагічна складна місцевість не коштує вам додаткового руху."
           }
         ],
         "coverage": "full"
@@ -199,23 +421,76 @@
     },
     {
       "source_key": "vom_broken-fang-talisman",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_encrypt-decrypt"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Талісман не можна використати так знову, доки не мине 1 година."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "spell cast without a cost or limit the parser could read: «While wearing the talisman, you can use an action to cast the encrypt / decrypt (see Deep Magic for 5th Edition) spell.»"
+        "once per hour: dnd has no per for hours, a note"
       ]
     },
     {
       "source_key": "vom_brotherhood-of-fezzes",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Доки три істоти того самого розміру носять ці феси в межах 60 футів одна від одної, кожна істота може дією чарувати з феси закляття зміна форми за бажанням."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "spell cast with a condition: «While three creatures of the same size wear these fezzes within 60 feet of each other, each creature can use its action to cast the alter self spell from it at will.»"
+        "alter self at will only while three same-size wearers are within 60 feet: a note, no spell effect"
       ]
     },
     {
       "source_key": "vom_brown-honey-buckle",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Polymorph"
+            },
+            "uses": 1,
+            "per": "dawn"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Пряжка чорного меду (незвичайна): чорний ведмідь. Пряжка бурого меду (рідкісна): бурий ведмідь. Пряжка білого меду (дуже рідкісна): білий ведмідь."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
+        "three versions (black / brown / white bear): the shared cast of polymorph on yourself is an effect, the form per version stays text"
       ]
     },
     {
@@ -243,7 +518,9 @@
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "the charges' «following properties» are not in the source text, nothing spends the charges"
+      ]
     },
     {
       "source_key": "vom_bullseye-arrow",
@@ -251,11 +528,41 @@
         "kind": "ammunition",
         "key": "arrow"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви отримуєте бонус +1 до кидків атаки цією магічною стрілою."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base ammunition «arrow» taken from the name",
-        "+1: a bonus to attack rolls only (not damage): «You gain a +1 bonus to attack rolls made with this magic arrow.»"
+        "+1 to attack rolls only, no magic_bonus: a note; the red dot (1 minute) stays text"
       ]
+    },
+    {
+      "source_key": "vom_burglars-lock-and-key",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Поворот ключа",
+            "activation": "action",
+            "range": "30 футів",
+            "text": "Ви можете дією повернути ключ проти годинникової стрілки, щоб миттєво відчинити одні двері, скриню, сумку, пляшку чи контейнер на ваш вибір у межах 30 футів. Будь-який контейнер чи прохід вагою понад 30 фунтів або затиснутий будь-яким чином (замкнений на защіпку, засув, зав’язаний тощо) автоматично опирається цьому ефекту."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_butter-of-disbelief",
@@ -266,7 +573,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "all"
-          }
+          },
+          "on_empty": "Масло зникає."
         },
         "grants": [
           {
@@ -281,12 +589,10 @@
             "dc": 13
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, the butter disappears.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_buzzing-battleaxe",
@@ -294,7 +600,25 @@
         "kind": "weapon",
         "key": "battleaxe"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дзижчання",
+            "activation": "bonus",
+            "damage": {
+              "dice": "2d6",
+              "type": "thunder"
+            },
+            "text": "Ви можете бонусною дією промовити командне слово цієї зброї, змусивши клинок видавати гучне дзижчання. Дзижчання чутно на відстані до 100 футів. Доки меч дзижчить, він завдає будь-якій цілі, по якій влучає, додаткові 2d6 громового урону. Дзижчання триває, доки ви не промовите командне слово знову бонусною дією або доки ви не впустите чи не заховаєте зброю."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -303,7 +627,25 @@
         "kind": "weapon",
         "key": "greataxe"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дзижчання",
+            "activation": "bonus",
+            "damage": {
+              "dice": "2d6",
+              "type": "thunder"
+            },
+            "text": "Ви можете бонусною дією промовити командне слово цієї зброї, змусивши клинок видавати гучне дзижчання. Дзижчання чутно на відстані до 100 футів. Доки меч дзижчить, він завдає будь-якій цілі, по якій влучає, додаткові 2d6 громового урону. Дзижчання триває, доки ви не промовите командне слово знову бонусною дією або доки ви не впустите чи не заховаєте зброю."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -312,7 +654,25 @@
         "kind": "weapon",
         "key": "greatsword"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дзижчання",
+            "activation": "bonus",
+            "damage": {
+              "dice": "2d6",
+              "type": "thunder"
+            },
+            "text": "Ви можете бонусною дією промовити командне слово цієї зброї, змусивши клинок видавати гучне дзижчання. Дзижчання чутно на відстані до 100 футів. Доки меч дзижчить, він завдає будь-якій цілі, по якій влучає, додаткові 2d6 громового урону. Дзижчання триває, доки ви не промовите командне слово знову бонусною дією або доки ви не впустите чи не заховаєте зброю."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -321,7 +681,25 @@
         "kind": "weapon",
         "key": "handaxe"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дзижчання",
+            "activation": "bonus",
+            "damage": {
+              "dice": "2d6",
+              "type": "thunder"
+            },
+            "text": "Ви можете бонусною дією промовити командне слово цієї зброї, змусивши клинок видавати гучне дзижчання. Дзижчання чутно на відстані до 100 футів. Доки меч дзижчить, він завдає будь-якій цілі, по якій влучає, додаткові 2d6 громового урону. Дзижчання триває, доки ви не промовите командне слово знову бонусною дією або доки ви не впустите чи не заховаєте зброю."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -330,7 +708,25 @@
         "kind": "weapon",
         "key": "longsword"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дзижчання",
+            "activation": "bonus",
+            "damage": {
+              "dice": "2d6",
+              "type": "thunder"
+            },
+            "text": "Ви можете бонусною дією промовити командне слово цієї зброї, змусивши клинок видавати гучне дзижчання. Дзижчання чутно на відстані до 100 футів. Доки меч дзижчить, він завдає будь-якій цілі, по якій влучає, додаткові 2d6 громового урону. Дзижчання триває, доки ви не промовите командне слово знову бонусною дією або доки ви не впустите чи не заховаєте зброю."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     }
   ]

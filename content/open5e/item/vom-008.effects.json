@@ -10,8 +10,20 @@
         "key": "dagger"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидок атаки цією зброєю, ціль втрачає свій опір до дробильного, колотого й рубаного урону до початку вашого наступного ходу. Якщо вона має імунітет до дробильного, колотого й рубаного урону, її імунітет натомість стає опором до такого урону до початку вашого наступного ходу. Якщо істота не має опору чи імунітету до такого урону, ви кидаєте кістки урону тричі замість двох."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_consuming-rod",
@@ -26,23 +38,90 @@
         "charges": {
           "max": 8,
           "recharge": {
-            "on": "special"
+            "on": "dawn",
+            "amount": "1d6+2"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли булава влучає по істоті, її пащека жахливо розтуляється й кусає ціль, додаючи до атаки 3 (1d6) колотого урону."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відновлення хітів",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Ви можете реакцією витратити 1 заряд, щоб відновити хіти, що дорівнюють завданому колотому урону."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Проковтнути ціль",
+            "activation": "reaction",
+            "cost": {
+              "charges": 5
+            },
+            "save": {
+              "ability": "dex",
+              "dc": 15
+            },
+            "text": "Ви можете реакцією витратити 5 зарядів, коли влучаєте по істоті Середнього або меншого розміру, і змусити булаву проковтнути ціль. Ціль мусить пройти рятівний кидок Спритності проти КС 15, інакше буде проковтнута в позавимірний простір усередині булави. Поки ціль проковтнута, вона засліплена й стримана та має повне укриття від атак та інших ефектів поза булавою. Ціль усе ще може дихати. Дією ви можете змусити булаву виригнути істоту, яка падає й стає збитою з ніг у просторі в межах 5 футів від булави. Булава автоматично виригує істоту в пастці на світанку, коли відновлює заряди."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "regains charges otherwise than daily: recharge «special»: «As a reaction, you can expend 1 charge to regain hit points equal to the piercing damage dealt.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_copper-skeleton-key",
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
-      ]
+        "the text describes several versions of the item (Bone, Copper, Crystal, Silver): only the advantage on checks to disarm traps or open locks is common to all; charges, spells and recharge differ by version and stay text"
+      ],
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Поки цей ключ при вас, ви маєте перевагу на перевірки характеристик, зроблені, щоб знешкодити пастки чи відчинити замки."
+          }
+        ],
+        "coverage": "partial"
+      }
+    },
+    {
+      "source_key": "vom_coral-of-enchanted-colors",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Кольоровий промінь",
+            "activation": "action",
+            "range": "60 футів",
+            "save": {
+              "ability": "con",
+              "dc": 17
+            },
+            "text": "Тримаючи цей корал під водою, ви можете дією змусити промінь кольорового світла бити з коралу в істоту, яку ви бачите в межах 60 футів від вас. Ціль мусить пройти рятівний кидок Статури проти КС 17. Колір променя визначає його ефекти, як описано нижче. Кожен колір можна використати лише раз. Корал відновлює використання всіх своїх кольорів на наступному світанку, якщо він занурений у воду щонайменше на 1 годину."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_corpsehunters-medallion",
@@ -65,32 +144,146 @@
     },
     {
       "source_key": "vom_countermelody-crystals",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «When you must make a saving throw against being charmed or frightened, the crystals vibrate, creating an eerie melody, and you have advantage on the saving throw.»"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "never"
+          },
+          "on_empty": "Коли всі десять кристалів розбито, браслет втрачає магію й розсипається на порох."
+        },
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти стану зачарованого чи переляканого"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Розбити кристал",
+            "activation": "special",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Якщо ви провалюєте рятівний кидок, ви можете обрати успіх натомість, змусивши один із кристалів розбитися."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_crab-gloves",
       "coverage": "partial",
       "notes": [
-        "proficiency dnd has no key for (the claws): «You are proficient with the claws.»",
-        "advantage or disadvantage (left to the agents): «While wearing the gloves, you have disadvantage on Charisma and Dexterity checks, but you have advantage on checks while operating an apparatus of the crab and on attack rolls with the apparatus' c...»"
-      ]
+        "proficiency with the claws: dnd has no key, a note",
+        "not modelled: can’t wield weapons or a shield, can’t cast spells with a somatic component, grapple limit, wearer with Intelligence 8+ and two claws"
+      ],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks:cha",
+            "disadvantage": true
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "ability_checks:dex",
+            "disadvantage": true
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Ви маєте перевагу на перевірки під час керування апаратом краба й на кидки атаки клешнями апарата."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви володієте майстерністю з клешнями."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Атака клешнями",
+            "activation": "action",
+            "range": "5 футів",
+            "damage": {
+              "dice": "1d6",
+              "type": "bludgeoning",
+              "add": "str"
+            },
+            "text": "Носячи ці рукавички, ви можете виконати дію Атака, щоб зробити дві атаки зброєю ближнього бою клешнями. Кожна клешня має досяжність 5 футів і в разі влучання завдає дробильного урону, що дорівнює 1d6 + ваш модифікатор Сили. Якщо ви влучаєте клешнею по істоті вашого розміру чи меншій, ви автоматично схоплюєте її клешнею. Ви не можете схоплювати цим способом більше ніж двох істот одночасно. Поки ви схоплюєте ціль клешнею, ви не можете цією клешнею атакувати інших істот."
+          }
+        ],
+        "coverage": "partial"
+      }
     },
     {
       "source_key": "vom_crafter-shabti",
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
+        "several versions of the shabti in one text, each with its own duration and ability: text only"
       ]
+    },
+    {
+      "source_key": "vom_cravens-heart",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Серце боягуза",
+            "activation": "action",
+            "range": "30 футів",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "text": "Ви можете дією прошепотіти командне слово й жбурнути серце на землю, де воно оживає й починає швидко та гучно битися протягом 1 хвилини. Кожна істота в межах 30 футів від серця має заваду на рятівні кидки проти стану переляканого. Наприкінці тривалості серце лопається від напруги й руйнується. Серце можна атакувати й зруйнувати (КЗ 11; хіти 3; опір до дробильного урону). Якщо серце зруйновано до кінця його тривалості, кожна істота в межах 30 футів від серця мусить пройти рятівний кидок Мудрості проти КС 15, інакше стане переляканою на 1 хвилину."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_crawling-cloak",
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
+        "two versions (Crawling, Sturdy); the climbing speed is only in the Sturdy version: text only"
       ]
+    },
+    {
+      "source_key": "vom_crimson-carpet",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Багряний килим",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією вимовити командне слово килима, щоб він розгорнувся, створюючи горизонтальну поверхню для ходьби чи міст завширшки до 10 футів, завдовжки до 60 футів і завтовшки 1/4 дюйма. Килим не потребує кріплення й може ширяти. Килим залишається розгорнутим, доки ви не використаєте дію, щоб повторити командне слово, і він знову згорнеться. Коли ви це робите, килим не можна розгорнути знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_crimson-starfall-arrow",
@@ -98,10 +291,26 @@
         "kind": "ammunition",
         "key": "arrow"
       },
-      "coverage": "partial",
-      "notes": [
-        "item_base ammunition «arrow» taken from the name"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Вибух стріли",
+            "activation": "special",
+            "range": "10 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 15
+            },
+            "text": "Якщо ви влучаєте цією стрілою по істоті, ви можете витратити одну або більше кісток хітів, до вашого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до неї свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють сумі, а кожна істота в межах 10 футів від цілі, включно з ціллю, мусить зробити рятівний кидок Спритності проти КС 15, отримуючи в разі провалу некротичний урон, що дорівнює втраченим вами хітам, або половину цього урону в разі успіху. Ви не можете використати цю властивість стріли, якщо не маєте крові. Кістки хітів, витрачені на властивість цієї стріли, не можна використати для відновлення хітів під час короткого відпочинку. Ви відновлюєте витрачені кістки хітів як зазвичай."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_crocodile-hide-armor",
@@ -123,7 +332,9 @@
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "holding breath for 15 minutes has no form in the model: stays text"
+      ]
     },
     {
       "source_key": "vom_crocodile-leather-armor",
@@ -145,7 +356,9 @@
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "holding breath for 15 minutes has no form in the model: stays text"
+      ]
     },
     {
       "source_key": "vom_crown-of-the-pharaoh",
@@ -180,9 +393,9 @@
             ]
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -192,14 +405,39 @@
         "key": "shield"
       },
       "coverage": "full",
-      "notes": []
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Ви можете використовувати щит як осередок чарування для своїх заклять."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_crystal-skeleton-key",
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
-      ]
+        "the text describes several versions of the item (Bone, Copper, Crystal, Silver): only the advantage on checks to disarm traps or open locks is common to all; charges, spells and recharge differ by version and stay text"
+      ],
+      "effects": {
+        "format": 1,
+        "active": "carried",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Поки цей ключ при вас, ви маєте перевагу на перевірки характеристик, зроблені, щоб знешкодити пастки чи відчинити замки."
+          }
+        ],
+        "coverage": "partial"
+      }
     },
     {
       "source_key": "vom_crystal-staff",
@@ -214,7 +452,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, кристал розколюється, руйнуючи посох і завдаючи 2d6 колотого урону кожній істоті в межах 10 футів від нього."
         },
         "grants": [
           {
@@ -288,8 +527,7 @@
       },
       "coverage": "partial",
       "notes": [
-        "spell dnd and the wave-1 spells don't have («jeweled fissure* (3 charges)»): «While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC and spellcasting ability: color spray (1 charge), co...»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+        "jeweled fissure* (3 charges): spell neither in dnd nor in wave 1, left as text"
       ]
     },
     {
@@ -299,8 +537,27 @@
         "key": "dagger"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Колючі шипи",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "dex",
+              "dc": 15
+            },
+            "text": "Ви можете дією змусити гострі колючі шипи вирости з цього клинка. Шипи лишаються на 1 хвилину. Коли ви влучаєте по істоті, поки шипи активні, істота мусить пройти рятівний кидок Спритності проти КС 15, інакше шип обламується в її плоті, а кинджал втрачає шипи. На початку кожного свого ходу істота з шипом у плоті мусить зробити рятівний кидок Статури проти КС 15. У разі провалу вона має заваду на кидки атаки й перевірки характеристик до початку свого наступного ходу, бо її скручує біль. Шип лишається, доки істота не використає свою дію, щоб витягти шип, завдаючи 1d4 колотого урону істоті з шипом."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_dancing-floret",
@@ -322,12 +579,20 @@
             "keys": [
               "performance"
             ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Ви подвоюєте свій бонус майстерності на перевірках Харизми (Виступ), зроблених під час танцю."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "charges are for «the following other properties», which the text does not give: no cost to attach"
+      ]
     },
     {
       "source_key": "vom_dawn-shard-dagger",
@@ -335,8 +600,28 @@
         "kind": "weapon",
         "key": "dagger"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Зброя завдає додатково 1d6 променистого урону будь-якій істоті, у яку влучає. Він збільшується до 2d6 променистого урону, якщо ціль — нежить або тіньова істота."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло",
+            "activation": "bonus",
+            "text": "Бонусною дією ви можете наказати зброї випромінювати тьмяне світло на 5 футів, яскраве світло на 20 футів і тьмяне світло ще на 20 футів або погасити світло."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_dawn-shard-greatsword",
@@ -344,8 +629,28 @@
         "kind": "weapon",
         "key": "greatsword"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Зброя завдає додатково 1d6 променистого урону будь-якій істоті, у яку влучає. Він збільшується до 2d6 променистого урону, якщо ціль — нежить або тіньова істота."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло",
+            "activation": "bonus",
+            "text": "Бонусною дією ви можете наказати зброї випромінювати тьмяне світло на 5 футів, яскраве світло на 20 футів і тьмяне світло ще на 20 футів або погасити світло."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_dawn-shard-longsword",
@@ -353,8 +658,28 @@
         "kind": "weapon",
         "key": "longsword"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Зброя завдає додатково 1d6 променистого урону будь-якій істоті, у яку влучає. Він збільшується до 2d6 променистого урону, якщо ціль — нежить або тіньова істота."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло",
+            "activation": "bonus",
+            "text": "Бонусною дією ви можете наказати зброї випромінювати тьмяне світло на 5 футів, яскраве світло на 20 футів і тьмяне світло ще на 20 футів або погасити світло."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_dawn-shard-rapier",
@@ -362,8 +687,28 @@
         "kind": "weapon",
         "key": "rapier"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Зброя завдає додатково 1d6 променистого урону будь-якій істоті, у яку влучає. Він збільшується до 2d6 променистого урону, якщо ціль — нежить або тіньова істота."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло",
+            "activation": "bonus",
+            "text": "Бонусною дією ви можете наказати зброї випромінювати тьмяне світло на 5 футів, яскраве світло на 20 футів і тьмяне світло ще на 20 футів або погасити світло."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_dawn-shard-scimitar",
@@ -371,8 +716,28 @@
         "kind": "weapon",
         "key": "scimitar"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Зброя завдає додатково 1d6 променистого урону будь-якій істоті, у яку влучає. Він збільшується до 2d6 променистого урону, якщо ціль — нежить або тіньова істота."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло",
+            "activation": "bonus",
+            "text": "Бонусною дією ви можете наказати зброї випромінювати тьмяне світло на 5 футів, яскраве світло на 20 футів і тьмяне світло ще на 20 футів або погасити світло."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_dawn-shard-shortsword",
@@ -380,8 +745,28 @@
         "kind": "weapon",
         "key": "shortsword"
       },
-      "coverage": "partial",
-      "notes": []
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Зброя завдає додатково 1d6 променистого урону будь-якій істоті, у яку влучає. Він збільшується до 2d6 променистого урону, якщо ціль — нежить або тіньова істота."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло",
+            "activation": "bonus",
+            "text": "Бонусною дією ви можете наказати зброї випромінювати тьмяне світло на 5 футів, яскраве світло на 20 футів і тьмяне світло ще на 20 футів або погасити світло."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_deadfall-arrow",
@@ -390,10 +775,25 @@
         "key": "arrow"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "item_base ammunition «arrow» taken from the name"
-      ]
+      "coverage": "full",
+      "notes": [],
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Колода",
+            "activation": "special",
+            "save": {
+              "ability": "dex",
+              "dc": 15
+            },
+            "text": "У разі влучання стріла перетворюється на дерев’яну колоду завдовжки 10 футів із центром на цілі, руйнуючи стрілу. Ціль і кожна істота в області колоди мусять зробити рятівний кидок Спритності проти КС 15. У разі провалу істота отримує 3d6 дробильного урону, її збито з ніг, і вона стає стриманою під колодою. У разі успіху істота отримує половину урону й не збита з ніг та не стримана. Стримана істота може використати свою дію, щоб звільнитися, пройшовши перевірку Сили проти КС 15. Колода існує 1 хвилину, а тоді розсипається на порох, звільняючи тих, кого вона стримувала."
+          }
+        ],
+        "coverage": "full"
+      }
     },
     {
       "source_key": "vom_deaths-mirror",
@@ -406,17 +806,28 @@
             "amount": "all"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Тимчасові хіти",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Ви можете бонусною дією витратити 1 заряд, щоб отримати 5 тимчасових хітів на 1 годину."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
       "source_key": "vom_defender-shabti",
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
+        "several versions of the shabti in one text, each with its own duration and ability: text only"
       ]
     },
     {
@@ -448,9 +859,26 @@
       "source_key": "vom_devil-shark-mask",
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «In addition, you have advantage on Charisma (Intimidation) checks while wearing this mask.»",
-        "+1 magic bonus but no base item dnd knows"
-      ]
+        "+1 magic bonus to the bite but no base item dnd knows: a note"
+      ],
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:intimidation"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ваш укус є природною зброєю ближнього бою, якою ви можете робити беззбройні удари. Коли ви влучаєте нею, ваш укус завдає колотого урону, що дорівнює 1d8 + ваш модифікатор Сили, замість дробильного урону, звичайного для беззбройного удару. Ви отримуєте бонус +1 до кидків атаки й урону цим магічним укусом."
+          }
+        ],
+        "coverage": "partial"
+      }
     }
   ]
 }
