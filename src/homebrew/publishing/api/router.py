@@ -1,19 +1,22 @@
-"""HTTP for dnd-sheet (server to server): the player's library and the latest version numbers.
+"""HTTP for dnd-sheet (server to server): the player's library, the latest version numbers, and dnd's catalog of
+public species and subclasses with the record of any public entry's version (`/api/v1/dnd/…`, described for dnd in
+`api/dnd-catalog.md`).
 
 Authenticated only by `Authorization: Bearer <dnd JWT>`; cookies are never looked at, so a browser session gives
-nothing here. Both routes are GET, so the cross-site guard does not apply.
+nothing here. Every route is GET, so the cross-site guard does not apply.
 """
 
 import json
 import logging
 from collections.abc import Iterable, Iterator
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
 from homebrew.authoring.domain.entry import source_json
-from homebrew.publishing.application.service import DndEntry, PublishingService
+from homebrew.publishing.application.service import CatalogItem, DndEntry, PublishingService
 from homebrew.publishing.domain.errors import InvalidDndToken
 from homebrew.web.errors import report_unhandled
 
@@ -23,6 +26,8 @@ logger = logging.getLogger("homebrew.publishing")
 #: The library may be cached by dnd-sheet, but revalidated every time (ETag).
 LIBRARY_CACHE = "private, no-cache"
 NO_STORE = "no-store"
+#: A published version never changes, and only public entries are served: anyone may keep it for good.
+IMMUTABLE = "public, max-age=31536000, immutable"
 
 
 def _service(request: Request) -> PublishingService:
@@ -64,24 +69,33 @@ def _library_body(entries: Iterable[DndEntry]) -> Iterator[bytes]:
     yield b'{"entries":['
     try:
         for index, entry in enumerate(entries):
-            item = {
-                "id": entry.id,
-                "category": entry.category,
-                "version": entry.version,
-                "compendium": entry.compendium,
-                "mechanics": entry.mechanics,
-            }
-            # The credit, only where there is one: a user's own entry is byte for byte what it was.
-            if entry.source is not None:
-                item["source"] = source_json(entry.source)
-            if entry.based_on is not None:
-                item["based_on"] = source_json(entry.based_on)
-            yield (b"," if index else b"") + _json(item)
+            yield (b"," if index else b"") + _json(_entry_item(entry))
     except Exception as exc:
         logger.exception("The library body failed while streaming")
         report_unhandled(exc)
         raise
     yield b"]}"
+
+
+def _entry_item(entry: DndEntry) -> dict:
+    """A library item, also the record `GET /api/v1/dnd/entries/{id}` answers with."""
+    item = {
+        "id": entry.id,
+        "category": entry.category,
+        "version": entry.version,
+        "compendium": entry.compendium,
+        "mechanics": entry.mechanics,
+    }
+    return _with_credit(item, entry)
+
+
+def _with_credit(item: dict, entry: DndEntry | CatalogItem) -> dict:
+    """The credit, only where there is one: a user's own entry is byte for byte what it was."""
+    if entry.source is not None:
+        item["source"] = source_json(entry.source)
+    if entry.based_on is not None:
+        item["based_on"] = source_json(entry.based_on)
+    return item
 
 
 def _json(content: object) -> bytes:
@@ -94,6 +108,51 @@ def latest_versions(request: Request, ids: str = "", sub: str = Depends(dnd_read
     """`ids` comma-separated; at most 200."""
     wanted = [part.strip() for part in ids.split(",") if part.strip()]
     return JSONResponse(_service(request).latest_versions(sub, wanted), headers={"Cache-Control": NO_STORE})
+
+
+@router.get("/dnd/catalog")
+def dnd_catalog(
+    request: Request,
+    kind: str = "",
+    dnd_class: Annotated[str | None, Query(alias="class")] = None,
+    sub: str = Depends(dnd_reader),
+) -> Response:
+    """`kind=species|subclass`, `class` (dnd's class key or `homebrew/class/hb-…`) required for subclass. Public
+    entries only, whoever asks: dnd's catalog subject `dnd-catalog` or a player."""
+    listed = _service(request).catalog(kind.strip(), dnd_class.strip() if dnd_class is not None else None)
+    etag = f'"{listed.tag}"'
+    headers = {"ETag": etag, "Cache-Control": LIBRARY_CACHE}
+    if _matches(request.headers.get("if-none-match"), etag):
+        return Response(status_code=304, headers=headers)
+    return JSONResponse({"entries": [_catalog_item(item) for item in listed.items]}, headers=headers)
+
+
+def _catalog_item(item: CatalogItem) -> dict:
+    shown: dict = {
+        "id": item.id,
+        "category": item.category,
+        "version": item.version,
+        "name_uk": item.name_uk,
+        "name_en": item.name_en,
+    }
+    if item.dnd_class is not None:
+        shown["class"] = item.dnd_class
+    if item.subrace_of is not None:
+        shown["subrace_of"] = item.subrace_of
+    shown["game_system"] = item.game_system
+    return _with_credit(shown, item)
+
+
+@router.get("/dnd/entries/{entry_id}")
+def dnd_entry(
+    request: Request,
+    entry_id: str,
+    version: Annotated[int, Query(ge=1)],
+    sub: str = Depends(dnd_reader),
+) -> Response:
+    """Version `version` of a public entry (any category), as a library item; 404 when it is not served."""
+    entry = _service(request).entry(sub, entry_id, version)
+    return JSONResponse(_entry_item(entry), headers={"Cache-Control": IMMUTABLE})
 
 
 def _matches(if_none_match: str | None, etag: str) -> bool:

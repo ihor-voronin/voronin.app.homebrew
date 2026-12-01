@@ -1,4 +1,5 @@
-"""What the publishing context refuses. The API answers with a problem: 401, 503 or 422."""
+"""What the publishing context refuses. The API answers with a problem: 401, 503 or 422 (a 404 is authoring's
+`NotFound`)."""
 
 
 class PublishingError(Exception):
@@ -19,3 +20,11 @@ class TooManyIds(PublishingError):
         super().__init__(f"Не більше {limit} id за запит, а надіслано {count}")
         self.count = count
         self.limit = limit
+
+
+class InvalidDndQuery(PublishingError):
+    """A query parameter of dnd's catalog that cannot be answered: `path` names it, the message says why."""
+
+    def __init__(self, path: str, message: str) -> None:
+        super().__init__(message)
+        self.path = path

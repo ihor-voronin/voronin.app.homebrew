@@ -3,7 +3,7 @@
 import copy
 import threading
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Collection, Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
 
@@ -172,16 +172,32 @@ class InMemoryEntryStore:
     def summaries(self, ids: list[str], build: str) -> list[EntrySummary]:
         return [self._summary(self.entries[i], build) for i in dict.fromkeys(ids) if i in self.entries]
 
-    def public_entries(self) -> list[PublicEntry]:
+    def public_entries(self, categories: Collection[str] | None = None) -> list[PublicEntry]:
         found = []
         for entry in self.entries.values():
+            if categories is not None and entry.category not in categories:
+                continue
             latest = self.version(entry.id, entry.latest_version) if entry.latest_version else None
             if entry.visibility != Visibility.PUBLIC or entry.archived_at is not None or latest is None:
                 continue
             data = latest.compendium.get("data") or {}
-            keys = {"spell": {"level": "level", "school": "school"}, "item": {"rarity": "rarity", "type": "item_type"}}
-            wanted = keys.get(entry.category, {})
-            facets = {name: data[key] for name, key in wanted.items() if data.get(key) is not None}
+            homebrew = data.get("homebrew") if isinstance(data.get("homebrew"), dict) else {}
+            found_facets = {
+                "level": data.get("level"),
+                "school": data.get("school"),
+                "rarity": data.get("rarity"),
+                "type": data.get("item_type"),
+                "class": data.get("class"),
+                "subrace_of": data.get("subrace_of"),
+                "format": homebrew.get("format"),
+            }
+            wanted = {
+                "spell": ("level", "school"),
+                "item": ("rarity", "type"),
+                "species": ("subrace_of", "format"),
+                "subclass": ("class", "format"),
+            }.get(entry.category, ())
+            facets = {name: found_facets[name] for name in wanted if found_facets[name] is not None}
             found.append(
                 PublicEntry(
                     entry.id,

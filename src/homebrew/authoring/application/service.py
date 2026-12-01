@@ -3,7 +3,7 @@
 import json
 import logging
 import re
-from collections.abc import Iterable, Iterator
+from collections.abc import Collection, Iterable, Iterator
 from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, time
@@ -614,9 +614,10 @@ class AuthoringService:
         entry = self._store.get(entry_id)
         return entry is not None and entry.visibility.shared
 
-    def public_entries(self) -> list[PublicEntry]:
-        """Every public, published, not archived entry, newest publication first, in one query."""
-        return self._store.public_entries()
+    def public_entries(self, categories: Collection[str] | None = None) -> list[PublicEntry]:
+        """Every public, published, not archived entry (of `categories` only, when given), newest publication first,
+        in one query."""
+        return self._store.public_entries(categories)
 
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         """One such entry; `None` if it is unknown, not public, unpublished or archived."""

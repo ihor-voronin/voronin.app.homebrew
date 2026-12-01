@@ -1,5 +1,6 @@
 """Ports of the authoring context, implemented in `infrastructure`."""
 
+from collections.abc import Collection
 from contextlib import AbstractContextManager
 from datetime import datetime
 from typing import Protocol
@@ -77,9 +78,9 @@ class EntryStore(Protocol):
         left out."""
         ...
 
-    def public_entries(self) -> list[PublicEntry]:
-        """The entries that are public, have a published version and are not archived, newest publication first, in
-        one query: names and facets of the latest version, no bodies."""
+    def public_entries(self, categories: Collection[str] | None = None) -> list[PublicEntry]:
+        """The entries that are public, have a published version and are not archived (of `categories` only, when
+        given), newest publication first, in one query: names and facets of the latest version, no bodies."""
         ...
 
     def public_entry(self, entry_id: str) -> PublicEntry | None:
