@@ -1,6 +1,53 @@
 {
   "records": [
     {
+      "source_key": "vom_prospecting-compass",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Вказати джерело",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Тримаючи цей компас, ви можете дією назвати тип металу чи каменю. Компас вказує на найближче природне джерело цього металу чи каменю протягом 1 години або доки ви не назвете інший тип металу чи каменю. Компас може вказувати на огранені коштовні камені, але не може вказувати на оброблені метали, як-от залізні мечі чи золоті монети."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_radiance-bomb",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Кинути бомбу сяйва",
+            "activation": "action",
+            "range": "60 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 13
+            },
+            "damage": {
+              "dice": "3d6",
+              "type": "radiant"
+            },
+            "text": "Ви можете дією кинути кульку на відстань до 60 футів. Кулька вибухає від удару й руйнується. Кожна істота в радіусі 10 футів від місця, куди впала кулька, мусить зробити рятівний кидок Спритності з КС 13. У разі провалу істота отримує 3d6 променистого урону й стає засліпленою на 1 хвилину. У разі успіху істота отримує половину урону й не стає засліпленою. Засліплена істота може зробити рятівний кидок Статури з КС 13 наприкінці кожного свого ходу, у разі успіху завершуючи ефект на собі."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
       "source_key": "vom_radiant-bracers",
       "effects": {
         "format": 1,
@@ -13,11 +60,25 @@
             "damage": [
               "necrotic"
             ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Вигнання нежиті",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "30 футів",
+            "save": {
+              "ability": "wis",
+              "dc": "8+prof+wis"
+            },
+            "text": "Ви можете дією вимовити командне слово, схрестивши наручі на грудях. Якщо ви це робите, кожна нежить, яка бачить вас у межах 30 футів від вас, мусить зробити рятівний кидок Мудрості. КС дорівнює 8 + ваш бонус майстерності + ваш модифікатор Мудрості. У разі провалу істота-нежить вигнана на 1 хвилину або доки не отримає будь-який урон. Ця властивість діє як уміння класу жерця «Вигнання нежиті», окрім того, що нею не можна знищити нежить."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -26,7 +87,20 @@
         "kind": "weapon",
         "key": "longbow"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним луком, ціль отримує додатково 1d6 урону. Киньте 1d8. Випале число визначає тип додаткового урону: 1 кислотний, 2 холодом, 3 вогняний, 4 блискавкою, 5 некротичний, 6 отруйний, 7 променистий, 8 громовий."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -36,6 +110,19 @@
         "key": "rapier"
       },
       "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо ви помираєте, будучи настроєним на меч, ви отримуєте ефект закляття тихий спочинок. Цей ефект триває, доки на меч не настроїться інша істота."
+          }
+        ],
+        "coverage": "full"
+      },
       "coverage": "full",
       "notes": []
     },
@@ -46,7 +133,46 @@
         "key": "greataxe"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Будь-яка атака цією сокирою, що влучає по споруді чи предмету, який ніхто не носить і не тримає, є критичним ударом."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією сокирою, ціль отримує додатково 1d10 урону холодом і 1d10 некротичного урону, бо сокира ненадовго стає розломом до Порожнечі."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_recondite-shield",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Магічний щит",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Поки ви носите цей перстень, ви можете бонусною дією створити невагомий магічний щит, що мерехтить чародійною енергією. Щоб користуватися цим напівпрозорим щитом, ви мусите володіти щитами, і ви тримаєте його в тій самій руці, що носить перстень. Щит існує 1 годину або доки ви його не розвієте (дія не потрібна)."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -56,7 +182,20 @@
         "key": "warhammer"
       },
       "magic_bonus": 3,
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією зброєю, молот вивергає магму, і ціль отримує додатково 4d6 вогняного урону. Крім того, якщо ціль під водою, вода навколо неї починає кипіти від жару вашого удару, і кожна істота, окрім вас, у межах 5 футів від цілі отримує 2d6 вогняного урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -66,15 +205,75 @@
         "key": "breastplate"
       },
       "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо істота завдає вам критичного удару, ви маєте перевагу на будь-які атаки по цій істоті до кінця вашого наступного ходу або доки ви не завдасте критичного удару цій істоті."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "resistance with a condition: «- You have resistance to necrotic damage, and you are immune to poison damage.»",
-        "immunity with a condition: «- You have resistance to necrotic damage, and you are immune to poison damage.»",
-        "condition immunity with a condition: «- You can't be charmed or poisoned, and you don't suffer from exhaustion.»",
-        "darkvision with a condition or not yours: «- You have darkvision out to a range of 60 feet.»",
-        "advantage or disadvantage (left to the agents): «In addition, if a creature scores a critical hit against you, you have advantage on any attacks against that creature until the end of your next turn or until you score a critical hit against that ...»",
-        "advantage or disadvantage (left to the agents): «- You have advantage on saving throws against effects that turn undead.»"
+        "bulleted properties (resistance necrotic, immunity poison, can't be charmed or poisoned, no exhaustion, darkvision 60 feet, advantage on saves against effects that turn undead, sense killer, rise as undead) have no stated condition in the text but read as the undead-return state, so they stay text"
       ]
+    },
+    {
+      "source_key": "vom_revenants-shawl",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Вибух шалі",
+            "activation": "special",
+            "range": "10 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 13
+            },
+            "damage": {
+              "dice": "4d6",
+              "type": "cold"
+            },
+            "text": "Коли ваші хіти опускаються до 0, поки ви носите шаль, вона вибухає поривом морозного вітру. Кожна істота в межах 10 футів від вас мусить зробити рятівний кидок Спритності з КС 13, отримуючи 4d6 урону холодом у разі провалу або половину цього в разі успіху. Потім ви відновлюєте 4d6 хітів, а шаль розсипається на дрібний чорний порох."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_rift-orb",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Куля розлому",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "60 футів",
+            "save": {
+              "ability": "str",
+              "dc": 15
+            },
+            "text": "Коли ви вимовляєте командне слово Мовою Порожнечі, ви можете дією кинути сферу в точку в межах 60 футів. Коли сфера досягає обраної вами точки або вдаряється об суцільний предмет дорогою, вона негайно зупиняється й породжує крихітний розлом до Порожнечі. Область у межах 20 футів від сфери розлому стає складною місцевістю, і гравітація починає притягувати все в зачепленій області до розлому. Кожна істота в області на початку свого ходу або коли входить в область уперше за хід мусить пройти рятівний кидок Сили з КС 15, інакше її підтягне на 10 футів до розлому. Істота, що торкається розлому, отримує 4d10 некротичного урону. Предмети в області, за якими ніхто не стежить, підтягуються на 10 футів до розлому на початку вашого ходу. Немагічні предмети, втягнуті в розлом, руйнуються. Сфера розлому діє 1 хвилину, після чого стає інертною."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_ring-mail-of-warding-1",
@@ -82,10 +281,21 @@
         "kind": "armor",
         "key": "ring mail"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок захищає. Бонус визначається його рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «ring mail» taken from the name",
-        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus value is not stated in the text (only «determined by its rarity») and is conditional on creature type: a note, no magic_bonus"
       ]
     },
     {
@@ -94,10 +304,21 @@
         "kind": "armor",
         "key": "ring mail"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок захищає. Бонус визначається його рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «ring mail» taken from the name",
-        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus value is not stated in the text (only «determined by its rarity») and is conditional on creature type: a note, no magic_bonus"
       ]
     },
     {
@@ -106,10 +327,21 @@
         "kind": "armor",
         "key": "ring mail"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок захищає. Бонус визначається його рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «ring mail» taken from the name",
-        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus value is not stated in the text (only «determined by its rarity») and is conditional on creature type: a note, no magic_bonus"
       ]
     },
     {
@@ -124,10 +356,21 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Змінити ціль закляття",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Коли ви чаруєте закляття 5-го рівня або нижче, що має лише одну ціль, і ціль успішно проходить рятівний кидок, ви можете реакцією витратити 1 заряд персня, щоб змінити ціль закляття на нову ціль у межах дистанції закляття. Тоді нова ціль зазнає дії закляття, але має перевагу на рятівний кидок. Ви не можете переміщувати закляття більше одного разу таким чином, навіть якщо нова ціль успішно проходить рятівний кидок. Ви не можете переміщувати закляття, що діє на область, має кілька цілей, потребує кидка атаки або дозволяє цілі зробити рятівний кидок, щоб зменшити, але не запобігти, наслідкам закляття, як-от в’янення чи слабоумство."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -142,17 +385,46 @@
             "amount": "all"
           }
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зухвалий вчинок",
+            "activation": "special",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Коли ви обираєте дію, що може призвести до серйозної шкоди чи можливої смерті (останнє слово щодо того, чи підходить дія, має ваш майстер), ви можете витратити 1 із зарядів персня, щоб кинути d10 і додати випале число до будь-якого кидка d20, який ви робите, щоб досягти успіху чи уникнути урону, як-от перевірка Сили (Атлетика), щоб видертися на прямовисну скелю й не впасти, або рятівний кидок Спритності, зроблений, щоб пробігти коридором, повним гойдливих лез."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "extra recharge: «if you fail on a roll boosted by the ring, and you failed the roll by only 1, the ring regains 1 expended charge» has no form, left to the item text"
+      ]
     },
     {
       "source_key": "vom_ring-of-dragons-discernment",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:investigation"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:perception"
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «You have advantage on Intelligence (Investigation) and Wisdom (Perception) checks, and you can take the Search action as a bonus action.»"
+        "Search action as a bonus action and discerning the value of objects have no form, left to the item text"
       ]
     },
     {
@@ -167,41 +439,121 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:intimidation"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Наказ стати на коліна",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "30 футів",
+            "save": {
+              "ability": "cha",
+              "dc": 15
+            },
+            "text": "Ви можете дією витратити 1 із зарядів персня, щоб наказати істоті, яку бачите в межах 30 футів від вас, стати перед вами на коліна. Ціль мусить зробити рятівний кидок Харизми з КС 15. У разі провалу ціль витрачає свій наступний хід на рух до вас найкоротшим і найпрямішим шляхом, потім стає збитою з ніг і завершує свій хід."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing this ring, you have advantage on Charisma (Intimidation) checks, and you can project your voice up to 300 feet with perfect clarity.»"
+        "projecting the voice up to 300 feet has no form, left to the item text"
       ]
     },
     {
       "source_key": "vom_ring-of-lights-comfort",
-      "coverage": "partial",
-      "notes": [
-        "condition immunity with a condition: «In addition, you can't be charmed, frightened, or possessed by undead or lycanthropes.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло персня",
+            "activation": "bonus",
+            "text": "Поки ви носите цей перстень у тьмяному світлі чи темряві, ви можете бонусною дією вимовити командне слово персня, і він випромінюватиме яскраве світло в радіусі 30 футів і тьмяне світло ще на 30 футів. Перстень автоматично випромінює це світло, якщо ви починаєте свій хід у межах 60 футів від нежиті чи лікантропа. Світло триває, доки ви не повторите командне слово бонусною дією."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Вас не можна зачарувати, налякати чи зробити одержимим нежиттю чи лікантропами."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_ring-of-nights-solace",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «In addition, you have advantage on saving throws against being blinded.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти засліплення"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо ви маєте особливість «Чутливість до сонячного світла» чи подібну особливість, через яку маєте заваду на кидки атаки або перевірки Мудрості (Спостережливість) в яскравому світлі чи під сонячним світлом, ви не зазнаєте цих ефектів, поки носите цей перстень."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_ring-of-powerful-summons",
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «When you summon a creature with a conjuration spell while wearing this ring, the creature gains a +1 bonus to attack and damage rolls and 1d4 + 4 temporary hit points.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви прикликаєте істоту закляттям виклику, поки носите цей перстень, істота отримує бонус +1 до кидків атаки й урону та 1d4 + 4 тимчасових хітів."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_ring-of-remembrance",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «If you do so, you have advantage on the next Intelligence check you make to recall information.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Прокрутити перстень",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Поки ви його носите, ви можете дією викликати його силу, прокрутивши його на пальці. Якщо ви це робите, ви маєте перевагу на наступну перевірку Інтелекту, яку робите, щоб пригадати відомості."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_ring-of-sealing",
@@ -215,17 +567,44 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Золоті ланцюги",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "save": {
+              "ability": "wis",
+              "dc": 17
+            },
+            "text": "Коли ви влучаєте по істоті атакою ближнього бою, поки носите цей перстень, ви можете бонусною дією витратити 1 із зарядів персня, щоб із землі вирвалися містичні золоті ланцюги й обвили істоту. Ціль мусить зробити рятівний кидок Мудрості з КС 17. У разі провалу магічні ланцюги міцно тримають ціль на місці, і вона стає стриманою. Ціль не може рухатися й не може бути переміщена жодними засобами. Ціль може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху завершуючи ефект на собі. Проте якщо ціль провалює три рятівні кидки поспіль, ланцюги скують ціль назавжди. Успішне розвіювання магії (КС 17), чароване на ланцюги, знищує їх."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
       "source_key": "vom_ring-of-shadows",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:stealth",
+            "against": "у тьмяному світлі чи темряві"
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing this ebony ring in dim light or darkness, you have advantage on Dexterity (Stealth) checks.»"
+        "on a natural 20 the ring stops working until the next dawn: a self-changing item, left to the item text"
       ]
     },
     {
@@ -248,10 +627,37 @@
     },
     {
       "source_key": "vom_ring-of-stored-vitality",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "special",
+            "amount": 1
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зарядити перстень",
+            "activation": "action",
+            "text": "Ви можете дією зазнати 1 рівня виснаження. За кожен рівень виснаження, якого ви зазнаєте, перстень відновлює 1 заряд. Перстень може зберігати до 3 зарядів. Якщо ви вже страждаєте від 3 або більше рівнів виснаження, ви не можете зазнати ще одного рівня виснаження, щоб відновити заряд персня."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Зменшити виснаження",
+            "activation": "action",
+            "text": "Поки ви носите перстень і страждаєте від виснаження, ви можете дією витратити 1 або більше зарядів персня, щоб зменшити свій рівень виснаження. Ваш рівень виснаження зменшується на 1 за кожен витрачений вами заряд."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "a charge count with a condition: «As the ring increases in charges, its color reddens, becoming a deep red when it has 3 charges.»",
-        "charges without a count the parser could read: «The ring can store up to 3 charges.»"
+        "charges are restored by suffering exhaustion and spent in a variable number (1 or more): the sheet does not deduct or restore them"
       ]
     },
     {
@@ -268,10 +674,12 @@
             "value": 40
           }
         ],
-        "coverage": "full"
+        "coverage": "partial"
       },
-      "coverage": "full",
-      "notes": []
+      "coverage": "partial",
+      "notes": [
+        "holding breath twice as long underwater has no form, left to the item text"
+      ]
     },
     {
       "source_key": "vom_ring-of-the-frog",
@@ -287,10 +695,12 @@
             "value": 20
           }
         ],
-        "coverage": "full"
+        "coverage": "partial"
       },
-      "coverage": "full",
-      "notes": []
+      "coverage": "partial",
+      "notes": [
+        "jumping three times the normal distance has no form, left to the item text"
+      ]
     }
   ]
 }

@@ -10,10 +10,33 @@
         "key": "whip"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «When you attack a beast using this weapon, you have advantage on the attack roll.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "attack:weapon",
+            "against": "коли ви атакуєте звіра цією зброєю"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією зброєю, а ціль є звіром, звір мусить встояти в рятівному кидку Мудрості проти КС 15, інакше стане зачарованим або переляканим (на ваш вибір) на 1 хвилину."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо істота зачарована, вона розуміє й виконує однослівні накази, як-от «атакуй», «наближайся», «стій» чи подібні. Якщо вона зачарована й розуміє мову, вона виконує будь-який ваш наказ цією мовою. Зачарована або перелякана істота може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху припиняючи дію ефекту на себе."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_tarian-graddfeydd-ddraig",
@@ -22,10 +45,54 @@
         "key": "shield"
       },
       "magic_bonus": 2,
-      "coverage": "partial",
-      "notes": [
-        "resistance with a condition: «In addition, you have resistance to acid, cold, fire, lightning, necrotic, and poison damage dealt by the breath weapons of dragons.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Ви маєте опір кислотному, холодному, вогняному, блискавковому, некротичному й отруйному урону, завданому подихом драконів."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Конус різнобарвного світла",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "конус 15 або 30 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 17
+            },
+            "text": "Володіючи щитом у зоні тьмяного або яскравого світла, ви можете дією відбити світло від лусочок драконячої луски на щиті, щоб з нього спалахнув конус різнобарвного світла (конус 15 футів у тьмяному світлі; конус 30 футів у яскравому світлі). Кожна істота в зоні мусить зробити рятівний кидок Спритності проти КС 17. Для кожної цілі киньте d6 і зверніться до наступної таблиці, щоб визначити, якого кольору світло на неї потрапило. Цим щитом не можна скористатися так знову до наступного світанку. 1 — Червоний. У разі провалу ціль отримує 6d6 вогняного урону, а в разі успіху — половину цього урону. 2 — Білий. У разі провалу ціль отримує 4d6 урону холодом і стає стриманою до початку вашого наступного ходу, а в разі успіху — половину урону й не стає стриманою. 3 — Синій. У разі провалу ціль отримує 4d6 урону блискавкою і стає паралізованою до початку вашого наступного ходу, а в разі успіху — половину урону й не стає паралізованою. 4 — Чорний. У разі провалу ціль отримує 4d6 кислотного урону, а в разі успіху — половину цього урону. Якщо ціль провалила кидок, на початку вашого наступного ходу вона отримує ще 2d6 кислотного урону. 5 — Зелений. У разі провалу ціль отримує 4d6 отруйного урону і стає отруєною до початку вашого наступного ходу, а в разі успіху — половину урону й не стає отруєною. 6 — Тіньовий. У разі провалу ціль отримує 4d6 некротичного урону, а її значення Сили зменшується на 1d4, а в разі успіху — половину урону й значення Сили не зменшується. Якщо це зменшення знижує Силу цілі до 0, ціль помирає. Інакше зменшення триває, доки ціль не завершить короткий або тривалий відпочинок."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_teapot-of-soothing",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Чайник заспокоєння",
+            "activation": "special",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Будь-яка вода, налита в чайник, одразу стає гарячим чаєм ідеальної температури, а коли її наливають, вона набуває точнісінько того смаку, якого прагне той, хто наливає. Чайник може обслужити до 6 істот, і будь-яка істота, що проведе 10 хвилин, п’ючи чашку цього чаю, отримує 2d6 тимчасових хітів на 24 години. Істота, яка наливає чай, має перевагу на перевірки Харизми (Переконання) протягом 10 хвилин після того, як налила першу чашку. Після використання чайником не можна скористатися знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_tenebrous-flail-of-screams",
@@ -34,7 +101,26 @@
         "key": "flail"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте цим ціпом по істоті, ціль отримує додатково 1d6 психічного урону."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією зброєю, ціль мусить встояти в рятівному кидку Мудрості проти КС 15, інакше стане недієздатною до кінця свого наступного ходу."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -43,6 +129,11 @@
         "format": 1,
         "active": "attuned",
         "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:stealth"
+          },
           {
             "id": "defense-1",
             "type": "defense",
@@ -64,15 +155,25 @@
             "spell": {
               "name_en": "Misty Step"
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Чарування будь-якого з цих заклять з плаща потребує дії. Замість сріблястого туману під час чарування туманного кроку вас огортає темрява плаща, і ви виринаєте з темряви плаща в місці призначення."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "spells",
+            "text": "Ви можете дією чарувати з нього закляття чорні щупальця або живі тіні (див. «Глибока магія для 5-ї редакції»). Плащем не можна скористатися так знову до наступних сутінків."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "spell cast with a condition: «Instead of a silvery mist when you cast misty step, you are engulfed in the darkness of the cloak and emerge from the cloak's darkness at your destination.»",
-        "a spell to choose among several: «- You can use an action to cast the black tentacles or living shadows (see Deep Magic for 5th Edition) spell from it.»",
-        "advantage or disadvantage (left to the agents): «While wearing it, you gain the following benefits: - You have advantage on Dexterity (Stealth) checks.»"
+        "black tentacles / living shadows: one shared use until dusk, so a note rather than two independent spell grants"
       ]
     },
     {
@@ -81,11 +182,52 @@
         "kind": "weapon",
         "key": "dagger"
       },
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «You gain a +1 bonus to attack and damage rolls with this magic weapon, which deals slashing damage instead of piercing damage.»",
-        "advantage or disadvantage (left to the agents): «You have advantage on attack rolls with the scalpel until it is sated.»"
-      ]
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви отримуєте бонус +1 до кидків атаки й урону цією магічною зброєю, що завдає рубаного урону замість колотого."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви атакуєте істоту цією зброєю й викидаєте 20 на кидку атаки, ціль отримує додатково 2d6 рубаного урону. Якщо ціль — істота, що не є нежиттю чи конструктом, вона мусить встояти в рятівному кидку Статури проти КС 13, інакше на початку кожного зі своїх ходів втрачатиме 2d6 хітів від кривавої рани."
+          },
+          {
+            "id": "note-3",
+            "type": "note",
+            "place": "attacks",
+            "text": "Будь-яка істота може витратити дію, щоб зупинити кровотечу, склавши перевірку Мудрості (Медицина) проти КС 11. Рана також закривається, якщо ціль отримує магічне зцілення."
+          },
+          {
+            "id": "note-4",
+            "type": "note",
+            "place": "attacks",
+            "text": "Крім того, раз на 7 днів, поки скальпель при вас, ви мусите встояти в рятівному кидку Харизми проти КС 15, інакше вас охопить потяг нагодувати скальпель кров’ю. Ви маєте перевагу на кидки атаки скальпелем, доки його не наситять."
+          },
+          {
+            "id": "note-5",
+            "type": "note",
+            "place": "attacks",
+            "text": "Кинджал насититься, коли ви викинете 20 на кидку атаки ним, після того як завдасте ним 14 рубаного урону або коли мине 1 година. Якщо година минула, а ви не вгамували його спрагу крові, кинджал завдасть вам 14 рубаного урону. Якщо кинджал завдає вам урону внаслідок прокляття, ви не можете зцілити цей урон 24 години."
+          },
+          {
+            "id": "note-6",
+            "type": "note",
+            "place": "attacks",
+            "text": "Закляття зняття прокляття знімає ваше настроювання на предмет і звільняє вас від прокляття. Крім того, чаруючи на кинджал закляття вигнання, ви змушуєте сутність бородатого диявола покинути його. Тоді скальпель стає кинджалом +1 без інших властивостей."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_thirsting-thorn",
@@ -105,14 +247,121 @@
             "damage": [
               "necrotic"
             ]
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "attack:weapon",
+            "disadvantage": true,
+            "against": "якщо за останні 24 години ви не завдали цим мечем урону жодній істоті, зброєю, окрім цієї"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Щоразу, коли ви цією зброєю зменшуєте хіти істоти до 0, ви можете відновити 2d8+2 хітів. Щоразу, коли ви так відновлюєте хіти, ви мусите встояти в рятівному кидку Мудрості проти КС 12, інакше жахливі видіння зроблять вас недієздатним до кінця вашого наступного ходу. Якщо ви досягаєте свого максимуму хітів завдяки цьому ефекту, ви автоматично провалюєте рятівний кидок."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Доки ви лишаєтеся проклятим, ви не хочете розлучатися з мечем і весь час тримаєте його в межах досяжності."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «If you have not damaged a creature with this sword within the past 24 hours, you have disadvantage on attack rolls with weapons other than this one as its hunger for blood drives you to slake its t...»"
-      ]
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_three-section-boots",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Командне слово чобіт",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Коли ви ступаєте на воду, повітря або камінь, ви можете реакцією вимовити командне слово чобіт. Протягом 1 години ви отримуєте ефект закляття злиття з каменем, ходіння по воді або ходіння по вітру залежно від типу поверхні, на яку ви ступили. Чобітьми не можна скористатися так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_throttlers-gauntlets",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Задушити істоту",
+            "activation": "bonus",
+            "text": "Поки ви тримаєте істоту у захваті, ви можете бонусною дією задушити її. Істота отримує урон, що дорівнює вашому бонусу майстерності, і не може зв’язно говорити чи чарувати закляття з вербальними компонентами до кінця свого наступного ходу. Ви можете вирішити не завдавати істоті урону, коли душите її. Істота все ж може дихати, хоч і з труднощами, поки її душать."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_thunderous-kazoo",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Громовий вибух",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "30 футів",
+            "save": {
+              "ability": "con",
+              "dc": 13
+            },
+            "text": "Ви можете дією вимовити командне слово казу, а потім просурмити в нього, що породить громовий вибух, чутний на відстані до 1 милі, спрямований в одну Велику або меншу істоту, яку ви бачите в межах 30 футів від себе. Ціль мусить зробити рятівний кидок Статури проти КС 13. У разі провалу істоту відштовхує від вас, і вона стає оглухлою та переляканою вами до початку вашого наступного ходу. Малу істоту відштовхує на відстань до 30 футів, Середню — до 20 футів, а Велику — до 10 футів. У разі успіху істоту відштовхує на половину відстані, і вона не стає ні оглухлою, ні переляканою. Казу не можна використати так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_tick-stop-watch",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зупинка механізму",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "10 футів",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "text": "Тримаючи цей срібний кишеньковий годинник, ви можете дією магічно зупинити один механічний пристрій або конструкт у межах 10 футів від себе. Якщо ціль є предметом, він застигає на місці, навіть у повітрі, на строк до 1 хвилини або доки його не зрушать. Якщо ціль є конструктом, вона мусить встояти в рятівному кидку Мудрості проти КС 15, інакше стане паралізованою до кінця свого наступного ходу. Годинником не можна скористатися так знову до наступного світанку. Годинник треба заводити щонайменше раз на 24 години, як і звичайний кишеньковий годинник, інакше його магія перестане діяти. Якщо його не заводити 24 години, годинник втрачає магію, але сила повертається через 24 години після наступного разу, коли його заведуть."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_timeworn-timepiece",
@@ -126,13 +375,37 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Перекидання кісток",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "range": "30 футів",
+            "text": "Тримаючи хронометр, ви можете реакцією витратити 1 заряд після того, як ви або істота, яку ви бачите в межах 30 футів від себе, зробить кидок атаки, перевірку характеристики чи рятівний кидок, щоб змусити істоту перекинути кістки. Ви ухвалюєте це рішення після того, як побачите, чи кидок вдався, чи ні. Ціль мусить використати результат другого кидка."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Обмін ініціативою",
+            "activation": "reaction",
+            "cost": {
+              "charges": 2
+            },
+            "save": {
+              "ability": "cha",
+              "dc": 15
+            },
+            "text": "Ви можете реакцією на початку ходу іншої істоти витратити 2 заряди, щоб помінятися з цією істотою місцями в порядку ініціативи. Неохоча істота, яка встоїть у рятівному кидку Харизми проти КС 15, лишається незачепленою."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "regains charges at midnight: proposed as dawn: «The timepiece has 3 charges, and it regains 1d3 expended charges daily at midnight.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_tipstaff",
@@ -150,18 +423,71 @@
             "amount": "1d4+1"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Паралізуючий удар",
+            "activation": "special",
+            "cost": {
+              "charges": 1
+            },
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "text": "Коли ви влучаєте по істоті атакою ближнього бою цією магічною зброєю, ви можете витратити 1 заряд, щоб змусити ціль зробити рятівний кидок Статури проти КС 15. Якщо істота отримала від цієї атаки 20 або більше урону, вона має заваду на рятівний кидок. У разі провалу ціль стає паралізованою на 1 хвилину. Вона може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху припиняючи дію ефекту на себе."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
       "source_key": "vom_tome-of-knowledge",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Якщо ви витратите 24 години протягом періоду не більше ніж у 3 дні, вивчаючи том і практикуючи його настанови, ви здобуваєте володіння навичкою на основі Інтелекту, Мудрості чи Харизми (як-от Історія, Проникливість чи Залякування), пов’язаною з цією книгою. Тоді том втрачає магію, але відновлює її через десять років."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "proficiency with a condition: «If you spend 24 hours over a period of 3 days or fewer studying the tome and practicing its instructions, you gain proficiency in the Intelligence, Wisdom, or Charisma-based skill (such as History,...»"
+        "the skill depends on the book and is gained only after 24 hours of study: a note, no proficiency key"
       ]
+    },
+    {
+      "source_key": "vom_toothsome-purse",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Укус гаманця",
+            "activation": "special",
+            "attack": {
+              "bonus": 3
+            },
+            "damage": {
+              "dice": "2d4",
+              "type": "piercing"
+            },
+            "text": "Якщо в гаманець залізе істота, окрім вас, з його отвору виринають дрібні гострі зуби. Гаманець робить проти цієї істоти кидок атаки ближнього бою з бонусом +3 (1d20+3). У разі влучання ціль отримує 2d4 колотого урону. Якщо гаманець викидає 20 на кидку атаки, невдалий кишеньковий злодій має заваду на будь-які перевірки Спритності цією рукою, доки урон не буде зцілено."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_torc-of-the-comet",
@@ -183,11 +509,32 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло торка",
+            "activation": "action",
+            "text": "Ви можете дією вимовити командне слово, щоб торк почав випромінювати блакитнувато-біле яскраве світло в радіусі 20 футів і тьмяне світло ще на 20 футів. Світло триває, доки ви не вимовите командне слово знову бонусною дією."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Крихітна комета",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "120 футів",
+            "attack": {
+              "bonus": 7
+            },
+            "text": "Ви можете дією витратити 1 заряд і випустити з торка крихітну комету в ціль, яку ви бачите в межах 120 футів від себе. Торк робить кидок дальньої атаки з бонусом +7 (1d20+7). У разі влучання ціль отримує 2d6 дробильного урону й 2d6 урону холодом. Уночі урон холодом від комет зростає до 6d6."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -196,16 +543,39 @@
         "kind": "weapon",
         "key": "dart"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
       "source_key": "vom_trident-of-the-vortex",
-      "coverage": "partial",
-      "notes": [
-        "the name says trident, Open5e's base item is «Whip»: left for review",
-        "+2 magic bonus but no base item dnd knows"
-      ]
+      "item_base": {
+        "kind": "weapon",
+        "key": "trident"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Вир",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "range": "10 футів",
+            "save": {
+              "ability": "str",
+              "dc": 15
+            },
+            "text": "Володіючи тризубом під водою, ви можете дією вимовити його командне слово й змусити воду навколо вас закрутитися виром на 1 хвилину. Протягом цього часу кожна істота, що входить у простір у межах 10 футів від вас або починає там свій хід, мусить встояти в рятівному кидку Сили проти КС 15, інакше вир її стримає. Вир рухається разом з вами, а стримані ним істоти рухаються з ним. Істота в межах 5 футів від виру може витягнути з нього іншу істоту, витративши дію на перевірку Сили проти КС 15 і склавши її. Стримана істота може спробувати вирватися, витративши дію на перевірку Сили проти КС 15. У разі успіху істота вивільняється й опиняється у вільному просторі на свій вибір у межах 5 футів від виру. Після використання цією властивістю не можна скористатися знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_trident-of-the-yearning-tide",
@@ -213,6 +583,7 @@
         "kind": "weapon",
         "key": "trident"
       },
+      "magic_bonus": 2,
       "effects": {
         "format": 1,
         "active": "attuned",
@@ -233,11 +604,37 @@
             "cost": {
               "charges": 3
             }
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Дихання під водою",
+            "text": "Тримаючи тризуб, ви можете дихати під водою."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Істоти, яких ви закликаєте, мусять бути звірами, що можуть дихати водою."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Туга за припливом",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "save": {
+              "ability": "wis",
+              "dc": 17
+            },
+            "text": "Коли ви влучаєте по істоті атакою ближнього бою тризубом, ви можете бонусною дією витратити 1 заряд, щоб змусити ціль зробити рятівний кидок Мудрості проти КС 17. У разі провалу ціль мусить витратити свій наступний хід на те, щоб стрибнути в найближчу водойму й попливти до дна. Істота, що може дихати під водою, автоматично встоює в рятівному кидку. Якщо в полі зору цілі немає води, ціль автоматично встоює в рятівному кидку."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -246,10 +643,30 @@
         "kind": "armor",
         "key": "hide"
       },
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «While wearing troll skin armor, you gain a +1 bonus to AC, and you stabilize whenever you are dying at the start of your turn.»"
-      ]
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Носячи броню з тролячої шкіри, ви отримуєте бонус +1 до КЗ і стабілізуєтеся щоразу, коли на початку вашого ходу ви помираєте."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Регенерація",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією регенерувати протягом 1 хвилини. Під час регенерації ви відновлюєте 2 хіти на початку кожного зі своїх ходів. Бронею не можна скористатися так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_troll-skin-leather",
@@ -257,10 +674,30 @@
         "kind": "armor",
         "key": "leather"
       },
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «While wearing troll skin armor, you gain a +1 bonus to AC, and you stabilize whenever you are dying at the start of your turn.»"
-      ]
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Носячи броню з тролячої шкіри, ви отримуєте бонус +1 до КЗ і стабілізуєтеся щоразу, коли на початку вашого ходу ви помираєте."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Регенерація",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією регенерувати протягом 1 хвилини. Під час регенерації ви відновлюєте 2 хіти на початку кожного зі своїх ходів. Бронею не можна скористатися так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_tyrants-whip",
@@ -277,13 +714,29 @@
             "amount": "all"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Command"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 13
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви влучаєте атакою цим магічним батогом, ви можете бонусною дією витратити 1 його заряд, щоб чарувати з нього закляття наказ (КС рятівного кидка 13) на істоту, по якій ви влучили. Якщо атака є критичним ударом, ціль має заваду на рятівний кидок."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "spell cast with a condition: «When you hit with an attack using this magic whip, you can use a bonus action to expend 1 of its charges to cast the command spell (save DC 13) from it on the creature you hit.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_umbral-band",
@@ -296,14 +749,18 @@
             "type": "sense",
             "sense": "darkvision",
             "range": 30
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:stealth",
+            "against": "у зоні тьмяного світла або темряви"
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing this ring, you have darkvision out to a range of 30 feet, and you have advantage on Dexterity (Stealth) checks while in an area of dim light or darkness.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_umbral-chopper",
@@ -311,10 +768,28 @@
         "kind": "weapon",
         "key": "greataxe"
       },
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «You gain a +1 bonus to attack and damage rolls made with this weapon, which deals necrotic damage instead of slashing damage.»"
-      ]
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви отримуєте бонус +1 до кидків атаки й урону цією зброєю, що завдає некротичного урону замість рубаного."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте по рослинній істоті атакою цією зброєю, ціль мусить зробити рятівний кидок Статури проти КС 15. У разі провалу істота отримує 4d6 некротичного урону, а її швидкість зменшується вдвічі до кінця її наступного ходу. У разі успіху істота отримує половину урону, і її швидкість не зменшується."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_umbral-staff",
@@ -330,7 +805,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "2d8+4"
-          }
+          },
+          "on_empty": "Киньте d20. З результатом 1 посох зберігає здатність чарувати закляття пазурі темряви*, гасіння світла* і тіньова сліпота*, але втрачає всі інші властивості. З результатом 20 посох відновлює 1d8 + 2 заряди."
         },
         "grants": [
           {
@@ -516,17 +992,45 @@
               "charges": 2
             },
             "dc": "own"
+          },
+          {
+            "id": "spell-17",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_claws-of-darkness"
+            }
+          },
+          {
+            "id": "spell-18",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_douse-light"
+            }
+          },
+          {
+            "id": "spell-19",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_shadow-blindness"
+            }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відплатний удар",
+            "activation": "action",
+            "range": "сфера 30 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 17
+            },
+            "text": "Ви можете дією зламати посох об коліно або тверду поверхню, виконавши відплатний удар. Посох знищується й вивільняє решту своєї магії у вибуху темряви (як закляття темрява), що розширюється, заповнюючи сферу радіусом 30 футів із центром на посоху. Ви маєте 50-відсотковий шанс миттєво перенестися на План Тіней, уникнувши вибуху. Якщо вам не вдається уникнути ефекту, ви отримуєте некротичний урон, що дорівнює 16 × кількість зарядів у посоху. Кожна інша істота в зоні мусить зробити рятівний кидок Спритності проти КС 17. У разі провалу істота отримує урон, що залежить від її відстані до точки початку, як показано в наступній таблиці. У разі успіху істота отримує половину урону. 10 фт. або ближче — 8 × кількість зарядів у посоху; 11–20 фт. — 6 × кількість зарядів у посоху; 21–30 фт. — 4 × кількість зарядів у посоху."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "spell cast with a condition: «On a 1, the staff retains its ability to cast the claws of darkness*, douse light*, and shadow blindness* spells but loses all other properties.»",
-        "a spell to choose among several: «You can also use an action to cast the claws of darkness*, douse light*, or shadow blindness* spell from the staff without using any charges.»",
-        "regains charges at midnight: proposed as dawn: «It regains 2d8 + 4 expended charges daily at midnight.»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_undine-plate",
@@ -543,6 +1047,12 @@
             "movement": "swim",
             "mode": "set",
             "value": 40
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Носячи цю броню, ви не маєте завади на перевірки Спритності (Скритність) під водою."
           }
         ],
         "coverage": "full"
@@ -557,7 +1067,33 @@
         "key": "dagger"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим кинджалом, ціль отримує додатково 2d6 психічного урону."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Брижіння клинка",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "cha",
+              "dc": 15
+            },
+            "text": "Ви можете дією змусити клинок брижитися протягом 1 хвилини. Поки клинок брижиться, кожна істота, що отримує психічний урон від кинджала, мусить встояти в рятівному кидку Харизми проти КС 15, інакше стане переляканою вами на 1 хвилину. Перелякана істота може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху припиняючи дію ефекту на себе. Кинджалом не можна скористатися так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -573,7 +1109,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. З результатом 1 посох розсипається зливою порошкового снігу, який розвіює раптовий холодний вітер."
         },
         "grants": [
           {
@@ -637,15 +1174,32 @@
             "spell": {
               "name_en": "Vicious Mockery"
             }
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks:cha",
+            "against": "зроблені, щоб вплинути на феїв або соціально взаємодіяти з ними"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відсіч феям",
+            "activation": "special",
+            "cost": {
+              "charges": 1
+            },
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "text": "Коли ви влучаєте по феї атакою ближнього бою посохом, ви можете витратити 1 заряд, щоб завдати цілі додатково 2d6 некротичного урону. Якщо фея має добрий світогляд, додатковий урон зростає до 4d6, і ціль мусить встояти в рятівному кидку Мудрості проти КС 15, інакше стане переляканою вами до початку вашого наступного ходу."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While holding the staff, you have advantage on Charisma checks made to influence or interact socially with fey creatures.»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_valkyries-bite",
@@ -654,20 +1208,47 @@
         "key": "scimitar"
       },
       "magic_bonus": 2,
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While attuned to the scimitar, you have advantage on initiative rolls.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "initiative"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_vengeful-coat",
-      "coverage": "partial",
-      "notes": [
-        "resistance with a condition: «While wearing this coat, you have resistance to slashing damage from nonmagical attacks.»",
-        "advantage or disadvantage (left to the agents): «When you take damage of that type, you have advantage on attack rolls until the end of your next turn.»",
-        "advantage or disadvantage (left to the agents): «When you take more than 10 damage of that type, you have advantage on your attack rolls for 2 rounds.»",
-        "advantage or disadvantage (left to the agents): «You have advantage on your attack rolls, as detailed above, then the coat's magic ceases to function until you finish a long rest.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Носячи цей каптан, ви маєте опір рубаному урону від немагічних атак."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Опір обраному урону",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "long",
+            "text": "Наприкінці кожного тривалого відпочинку виберіть один з таких типів урону: кислотний, холодом, вогняний, блискавкою або громовий. Коли ви отримуєте урон цього типу, ви маєте перевагу на кидки атаки до кінця вашого наступного ходу. Коли ви отримуєте понад 10 урону цього типу, ви маєте перевагу на кидки атаки протягом 2 раундів. Коли ціллю ефекту, що завдає урону обраного вами типу, стаєте ви, ви можете реакцією отримати опір цьому урону до початку вашого наступного ходу. Ви маєте перевагу на кидки атаки, як описано вище, а потім магія каптана перестає діяти, доки ви не завершите тривалий відпочинок."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     }
   ]
 }

@@ -8,22 +8,45 @@
       },
       "coverage": "partial",
       "notes": [
-        "item_base armor «leather» taken from the name",
-        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+        "AC bonus against attacks from one creature type, set by rarity: no number in the text (the +3 is only in the name), left as text"
       ]
     },
     {
       "source_key": "vom_leonino-wings",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «The wings give you a flying speed equal to your walking speed, and you have advantage on Dexterity (Stealth) checks made while flying in forests and urban settings.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:stealth",
+            "against": "зроблені під час польоту в лісах і міських умовах"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Крила леоніно",
+            "activation": "action",
+            "text": "Носячи цей плащ, ви можете дією вимовити його командне слово. Це перетворює плащ на пару пернатих крил, схожих на совині, леоніно (див. «Кодекс істот»), доки ви не повторите командне слово дією. Крила дають вам швидкість польоту, що дорівнює вашій швидкості ходьби. Крім того, коли ви вилітаєте з досяжності ворога, ви не провокуєте атак нагоди. Ви можете користуватися плащем для польоту до 4 годин, одразу чи кількома коротшими польотами, кожен з яких витрачає з тривалості щонайменше 1 хвилину. Якщо ви летите, коли тривалість спливає, ви опускаєтеся зі швидкістю 30 футів за раунд, доки не приземлитеся. Плащ відновлює 2 години польоту за кожні 12 годин, коли ним не користуються."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_lightning-rod",
       "effects": {
         "format": 1,
         "active": "attuned",
+        "charges": {
+          "max": 6,
+          "recharge": {
+            "on": "special"
+          }
+        },
         "grants": [
           {
             "id": "defense-1",
@@ -32,17 +55,32 @@
             "damage": [
               "lightning"
             ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Він діє як магічний метальний спис, що дає бонус +1 до кидків атаки й урону, зроблених ним."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "defenses",
+            "text": "Кожна істота в межах 5 футів від вас має опір до урону блискавкою, поки ви тримаєте жезл. Поки жезл має 6 зарядів, ви маєте опір до урону блискавкою замість імунітету."
+          },
+          {
+            "id": "note-3",
+            "type": "note",
+            "place": "defenses",
+            "text": "Жезл може вмістити до 6 зарядів, але має 0 зарядів, коли ви вперше настроюєтеся на нього. Щоразу, коли ви зазнаєте урону блискавкою, жезл отримує 1 заряд. Жезл щодня на світанку втрачає 1d6 зарядів."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "resistance with a condition: «While the rod has 6 charges, you have resistance to lightning damage instead of immunity.»",
-        "a charge count with a condition: «The rod can hold up to 6 charges, but it has 0 charges when you first attune to it.»",
-        "a charge count with a condition: «While the rod has 6 charges, you have resistance to lightning damage instead of immunity.»",
-        "charges without a count the parser could read: «The rod can hold up to 6 charges, but it has 0 charges when you first attune to it.»",
-        "+1 magic bonus but no base item dnd knows"
+        "+1 magic bonus but no base item dnd knows (javelin only in the text): a note instead of magic_bonus",
+        "charges start at 0, gain 1 per lightning damage and lose 1d6 at dawn: the sheet cannot model it, notes only"
       ]
     },
     {
@@ -52,6 +90,18 @@
         "key": "plate"
       },
       "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Складна місцевість не коштує вам додаткового пересування."
+          }
+        ],
+        "coverage": "full"
+      },
       "coverage": "full",
       "notes": []
     },
@@ -61,22 +111,97 @@
         "kind": "weapon",
         "key": "dagger"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відкриття замків",
+            "activation": "action",
+            "text": "Ви можете використовувати цей кинджал із клинком-стилетом, щоб відкривати замки, використавши дію й зробивши перевірку Сили. КС на 5 менша за КС зламування замка (мінімум КС 10). У разі успіху замок зламано."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
       "source_key": "vom_locket-of-dragon-vitality",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "special"
+          }
+        },
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Коли ваші хіти досягають 0, але ви не помираєте одразу, ви одразу отримуєте тимчасові хіти, що дорівнюють вашому рівню + вашому модифікатору Статури, а флакон розбивається, і предмет ламається й не підлягає ремонту. Якщо медальйон має щонайменше 1 заряд драконячої крові, він не ламається, але цей ефект не можна активувати знову, доки не мине 3 дні."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "defenses",
+            "text": "Коли ваші хіти зменшуються до половини максимуму, медальйон витрачає 1 заряд драконячої крові, і ви стаєте імунними до будь-якого ефекту втрати крові на 1d4 + 1 години. Будь-які наявні ефекти втрати крові закінчуються негайно, коли це активується."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "a charge count with a condition: «The vial holds 3 charges of dragon blood that are automatically expended when you reach certain health thresholds.»",
-        "charges without a count the parser could read: «The vial holds 3 charges of dragon blood that are automatically expended when you reach certain health thresholds.»"
+        "charges are spent automatically at health thresholds and regained by refilling the vial: no cost.charges, the effects are notes",
+        "immunity to blood loss has no condition key in dnd: a note"
       ]
+    },
+    {
+      "source_key": "vom_lodestone-caltrops",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Металеві кульки",
+            "activation": "action",
+            "uses": 3,
+            "per": "dawn",
+            "range": "квадрат 5 футів",
+            "save": {
+              "ability": "str",
+              "dc": 13
+            },
+            "text": "Дією ви можете перевернути мішечок і розсипати металеві кульки, щоб покрити квадратну область зі стороною 5 футів. Будь-яка істота, що входить у цю область, носячи металеву броню або несучи щонайменше один металевий предмет, мусить досягти успіху в рятівному кидку Сили проти КС 13, інакше припинить рух цього ходу. Істота, що починає свій хід у цій області, мусить досягти успіху в рятівному кидку Сили проти КС 13, щоб залишити область. Крім того, істота в області може кинути або зняти будь-які металеві предмети, що на ній, і залишити область, не роблячи рятівного кидка. Металеві кульки лишаються 1 хвилину. Після того як вміст мішечка висипано три рази, мішечок не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_longbow-of-accuracy",
       "item_base": {
         "kind": "weapon",
         "key": "longbow"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Нормальна дистанція цього лука подвоєна, але його гранична дистанція лишається такою самою."
+          }
+        ],
+        "coverage": "full"
       },
       "coverage": "full",
       "notes": []
@@ -88,6 +213,19 @@
         "key": "longsword"
       },
       "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Якщо ви помрете, будучи настроєними на меч, ви отримуєте ефект закляття тихий спочинок. Цей ефект триває, доки інша істота не настроїться на меч."
+          }
+        ],
+        "coverage": "full"
+      },
       "coverage": "full",
       "notes": []
     },
@@ -98,11 +236,80 @@
         "key": "longsword"
       },
       "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте по дракону атакою цим мечем, ця істота отримує додатково 1d6 рубаного урону."
+          },
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "frightened"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Пробуджений уламок Ґрама",
+            "activation": "bonus",
+            "text": "Ви можете бонусною дією пробудити уламок духу великого змія, що живе в цьому клинку. Протягом 24 годин ви отримуєте бонус +3 до кидків атаки й урону цим магічним мечем, а коли ви влучаєте по дракону атакою цим мечем, ця істота отримує додатково 3d6 рубаного урону. Щойно використану, цю властивість не можна використати знову, доки не мине 3 дні."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "+3 bonus with a condition (note, not a number): «For 24 hours, you gain a +3 bonus to attack and damage rolls with this magic sword, and when you hit a dragon with an attack using this sword, that creature takes an extra 3d6 slashing damage.»",
-        "charges without a count the parser could read: «If you have performed the Dragon Heart Ritual, you can use a bonus action to expend 2 of the sword’s charges to activate this property, and you can use this property as often as you want, as long a...»"
+        "Dragon Heart Ritual and the sword's charges (no count, spent 2 per activation, regained on slaying a dragon): text only",
+        "Runes of Courage say holding or carrying: immunity kept under attuned, a narrower state than the text"
       ]
+    },
+    {
+      "source_key": "vom_loom-of-fate",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Верстат долі",
+            "activation": "minute",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Якщо ви витратите 1 годину на ткання на цьому переносному верстаті, киньте 1d20 і запишіть викинуте число. Ви можете замінити цим числом будь-який кидок атаки, рятівний кидок чи перевірку характеристики, зроблені вами або істотою, яку ви бачите. Ви мусите вирішити це зробити до кидка. Верстат не можна використати так знову до наступного світанку. Щойно ви використали верстат 3 рази, тканину завершено, і верстат більше не магічний."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_lucky-charm-of-the-monkey-king",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Оберіг удачі",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Поки ви настроєні на цей оберіг, ви можете бонусною дією отримати бонус +1 до своєї наступної перевірки характеристики, кидка атаки чи рятівного кидка. Щойно використаний, оберіг не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_lucky-coin",
@@ -113,15 +320,25 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6"
-          }
+          },
+          "on_empty": "Киньте 1d20. Якщо випаде 1, монета вичерпує свою удачу й стає немагічною."
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Монета удачі",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Ви можете реакцією витратити 1 заряд і отримати бонус +1 до своєї наступної перевірки характеристики."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a 1d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_lucky-eyepatch",
@@ -134,11 +351,17 @@
             "type": "bonus",
             "target": "saving_throws",
             "value": 1
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Якщо ви не маєте ока, яке закриває пов’язка, і викидаєте 1 на d20 для рятівного кидка, ви можете перекинути кістку й мусите використати новий результат. Пов’язкою не можна скористатися так знову до наступного світанку."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -152,14 +375,22 @@
             "type": "armor_class",
             "mode": "bonus",
             "value": 1
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:stealth"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:survival"
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While wearing this helm, you gain a +1 bonus to AC, and you have advantage on Dexterity (Stealth) and Wisdom (Survival) checks.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_magma-mantle",
@@ -174,11 +405,20 @@
             "damage": [
               "cold"
             ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Мантія з лави",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете торкнутися мідної застібки й вимовити командне слово, яке перетворює плащ на мантію з лави, що тече, на 1 хвилину. Протягом цього часу інтенсивна спека вам не шкодить, але будь-яка ворожа істота в межах 5 футів від вас, що торкається вас або влучає по вас атакою зброєю ближнього бою, отримує 3d6 вогняного урону. Крім того, протягом тривалості ви не зазнаєте урону від контакту з лавою й можете прокопуватися крізь лаву зі швидкістю, вдвічі меншою за вашу швидкість ходьби. Плащем не можна скористатися так знову до наступного світанку."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -187,19 +427,71 @@
         "kind": "armor",
         "key": "half plate"
       },
-      "coverage": "partial",
-      "notes": [
-        "+2 bonus with a condition (note, not a number): «While wearing this armor, if you are wielding a sword and no other weapons, you gain a +2 bonus to damage rolls with that sword.»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, максимальний модифікатор Спритності, який ви можете додати для визначення вашого класу захисту, дорівнює 4 замість 2."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Поки ви носите цю броню, якщо ви тримаєте меч і жодної іншої зброї, ви отримуєте бонус +2 до кидків урону цим мечем."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_manticores-tail",
       "item_base": {
         "kind": "weapon",
-        "key": "pike"
+        "key": "morningstar"
       },
-      "coverage": "partial",
-      "notes": []
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          },
+          "on_empty": "Щойно всі шипи зброї випущено, моргенштерн завдає дробильного урону замість колотого, звичайного для моргенштерна, до наступного світанку, коли шипи відростають."
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Постріл шипом",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "attack": {
+              "ability": "str"
+            },
+            "damage": {
+              "dice": "1d8",
+              "type": "piercing",
+              "add": "str"
+            },
+            "range": "100/200 футів",
+            "text": "Тримаючи моргенштерн, ви можете вистрелити одним зі шипів як атакою зброєю дальнього бою, використовуючи свій модифікатор Сили для кидків атаки й урону. Ця атака має нормальну дистанцію 100 футів і граничну дистанцію 200 футів. У разі влучання шип завдає 1d8 колотого урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": [
+        "item_base morningstar from the text (named twice), data.base_item says Pike; spikes (ten) as charges, regrowth at dawn read as all"
+      ]
     },
     {
       "source_key": "vom_mantle-of-blood-vengeance",
@@ -213,10 +505,29 @@
             "amount": "1d3"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Карний бризок",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "save": {
+              "ability": "dex",
+              "dc": 13
+            },
+            "damage": {
+              "dice": "2d10",
+              "type": "acid"
+            },
+            "text": "Коли ви отримуєте колотий, рубаний чи некротичний урон від істоти, ви можете реакцією витратити 1 заряд, щоб перетворити свою кров на карний бризок. Істота, що завдала вам урону, мусить зробити рятівний кидок Спритності проти КС 13, отримуючи 2d10 кислотного урону в разі провалу або половину цього урону в разі успіху."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -231,6 +542,12 @@
             "spell": {
               "name_en": "Tree Stride"
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Закляття крок крізь дерева за бажанням, окрім того що дерева не мусять бути живими, щоб крізь них проходити."
           }
         ],
         "coverage": "full"
@@ -250,11 +567,32 @@
             "movement": "walk",
             "mode": "bonus",
             "value": 10
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Укус мантії",
+            "activation": "action",
+            "attack": {
+              "ability": "str"
+            },
+            "damage": {
+              "dice": "1d6",
+              "type": "piercing",
+              "add": "str"
+            },
+            "text": "Левові щелепи мантії є природною зброєю ближнього бою, якою ви можете робити беззбройні удари. Коли ви влучаєте нею, укус мантії завдає колотого урону, що дорівнює 1d6 + ваш модифікатор Сили, замість дробильного урону, звичайного для беззбройного удару."
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо ви перемістилися щонайменше на 20 футів по прямій до істоти, а потім влучили по ній атакою ближнього бою в той самий хід, ця істота мусить досягти успіху в рятівному кидку Сили проти КС 15, інакше буде збита з ніг. Якщо істоту збито з ніг так, ви можете бонусною дією зробити по збитій з ніг істоті атаку укусом мантії."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -268,6 +606,12 @@
             "type": "bonus",
             "target": "saving_throws",
             "value": 1
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Якщо ви досягаєте успіху в рятівному кидку проти закляття, яке дозволяє зробити рятівний кидок, щоб отримати лише половину урону або зазнати часткових ефектів, ви натомість не отримуєте урону й не зазнаєте жодних ефектів закляття."
           }
         ],
         "coverage": "full"
@@ -277,10 +621,20 @@
     },
     {
       "source_key": "vom_manual-of-exercise",
-      "coverage": "partial",
-      "notes": [
-        "proficiency with a condition: «If you spend 24 hours over a period of 3 days or fewer studying the tome and practicing its instructions, you gain proficiency in the Strength or Dexterity-based skill (such as Athletics or Stealth...»"
-      ]
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Якщо ви витратите 24 години протягом 3 днів або менше на вивчення цього тому й практикування його вказівок, ви здобуваєте володіння навичкою, що базується на Силі чи Спритності (як-от Атлетика чи Скритність), пов’язаною з цією книгою."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_masher-basher",
@@ -288,7 +642,25 @@
         "kind": "weapon",
         "key": "greatclub"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте по велетню цією магічною зброєю, велетень отримує додатково 1d8 дробильного урону."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією зброєю, ціль стає приголомшеною до кінця свого наступного ходу."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -302,18 +674,24 @@
             "movement": "walk",
             "mode": "bonus",
             "value": 10
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Ваш стрибок у довжину сягає до 25 футів із розбігу в 10 футів."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
       "source_key": "vom_mask-of-the-war-chief",
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
+        "the text describes several versions of the item (Cave Bear, Behir, Mammoth, Winter Wolf): effects differ per version, left as text"
       ]
     }
   ]

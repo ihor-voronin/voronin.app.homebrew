@@ -1,19 +1,22 @@
 {
   "records": [
     {
-      "source_key": "vom_pavilion-of-dreams",
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «- If you are not surprised at the beginning of combat, you have advantage on the initiative roll.»",
-        "advantage or disadvantage (left to the agents): «- You have advantage on a single attack roll, ability check, or saving throw.»"
-      ]
-    },
-    {
       "source_key": "vom_pearl-of-diving",
-      "coverage": "partial",
-      "notes": [
-        "resistance with a condition: «While underwater and grasping the pearl, you have resistance to cold damage and to bludgeoning damage from nonmagical attacks.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "defenses",
+            "text": "Поки ви під водою й тримаєте перлину, ви маєте опір до урону холодом і до дробильного урону від немагічних атак."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_pestilent-spear",
@@ -21,7 +24,19 @@
         "kind": "weapon",
         "key": "spear"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте цією магічною зброєю по істоті, вона мусить пройти рятівний кидок Статури з КС 13, інакше заражається хворобою «каналізаційна чума»."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -30,7 +45,22 @@
         "kind": "weapon",
         "key": "dart"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дзиґа Фіджеца",
+            "activation": "action",
+            "range": "30 футів",
+            "text": "Дією ви можете закрутити диск, затиснувши його в центрі пальцями. Ви обираєте одну ціль у межах 30 футів і робите кидок атаки дальнього бою. Тоді дзиґа летить до обраної цілі. Коли ви влучаєте по істоті, визначте, яка голова дракона діє на неї, кинувши d4: 1 — червона: ціль отримує 1d6 вогняного урону, а горючі матеріали на цілі займаються, завдаючи 1d4 вогняного урону кожного ходу, доки їх не загасять; 2 — біла: ціль отримує 1d6 урону холодом і стає стриманою до початку вашого наступного ходу; 3 — синя: ціль отримує 1d6 урону блискавкою й стає паралізованою до початку вашого наступного ходу; 4 — чорна: ціль отримує 1d6 кислотного урону й стає отруєною до початку вашого наступного ходу. Після атаки дзиґа пролітає до 60 футів і намагається повернутися у вашу руку. Якщо у вас немає вільної руки, вона падає на землю біля ваших ніг."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -42,7 +72,8 @@
           "max": 3,
           "recharge": {
             "on": "special"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випадає 1, камінь розбивається на пекучі уламки, і з попелу постає вогняний птах (див. «Том звірів»). За будь-якого іншого результату камінь відновлює 1d3 зарядів."
         },
         "grants": [
           {
@@ -72,16 +103,36 @@
             "cost": {
               "charges": 2
             }
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Resurrection"
+            },
+            "cost": {
+              "charges": 3
+            }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Вогняне відродження",
+            "activation": "special",
+            "uses": 1,
+            "per": "dawn",
+            "range": "20 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 17
+            },
+            "text": "Якщо ви опускаєтеся до 0 хітів, поки носите камінь, ви можете натомість опуститися до 1 хіта. Якщо ви це робите, з вас вибухає хвиля полум’я, що заповнює область у межах 20 футів від вас. Кожен ваш ворог у цій області мусить зробити рятівний кидок Спритності з КС 17, отримуючи 8d6 вогняного урону в разі провалу або половину цього урону в разі успіху."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "spell cost not read («resurrection (3 charges, the spell functions as long as some bit of the target’s body remains, even just ashes or dust)»): «While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it: revivify (1 charge), raise dead (2 charges), or resurrection (3 charges, the ...»",
-        "regains charges otherwise than daily: recharge «special»: «On any other roll, the stone regains 1d3 charges.»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_pick-of-ice-breaking",
@@ -90,8 +141,28 @@
         "key": "war pick"
       },
       "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Бонус збільшується до +3, коли ви атакуєте бойовим кайлом конструкта, елементаля, фею чи іншу істоту, створену майже повністю з льоду або снігу."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією зброєю проти такої істоти, ціль отримує додатково 2d8 колотого урону."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "damage-threshold rule for objects of ice or snow stays text: «the object doesn't have a damage threshold»"
+      ]
     },
     {
       "source_key": "vom_pipes-of-madness",
@@ -105,13 +176,35 @@
             "amount": "1d4+1"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Confusion"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Щоб користуватися цими сопілками, ви мусите володіти духовими інструментами."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "spells",
+            "text": "Дивна чужорідна мелодія чутна на відстані до 600 футів. Оберіть до трьох істот у межах 60 футів від вас, які можуть чути вашу гру."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "spell cast with a condition: «Each target must succeed on a DC 15 Wisdom saving throw or be affected as if you had cast the confusion spell on it.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_pistol-of-the-umbral-court",
@@ -119,7 +212,28 @@
         "kind": "weapon",
         "key": "hand crossbow"
       },
-      "coverage": "partial",
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Відштовхування",
+            "activation": "special",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "str",
+              "dc": 15
+            },
+            "text": "Коли ви влучаєте атакою цією зброєю, ви можете змусити ціль атаки пройти рятівний кидок Сили з КС 15, інакше її відштовхне на 5 футів від вас. Ціль отримує урон як зазвичай, незалежно від того, відштовхнуло її чи ні. Бонусною дією ви можете збільшити відстань, на яку відштовхуються істоти, до 20 футів на 1 хвилину. Якщо істота вдаряється об суцільний предмет, перш ніж рух завершиться, вона отримує 1d6 дробильного урону за кожні 10 футів пройденого шляху."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -128,10 +242,21 @@
         "kind": "armor",
         "key": "plate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок захищає. Бонус визначається його рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «plate» taken from the name",
-        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+        "the name says +1, the text gives no number: only a note about the AC bonus against one creature type (bonus «determined by its rarity»)"
       ]
     },
     {
@@ -140,10 +265,21 @@
         "kind": "armor",
         "key": "plate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок захищає. Бонус визначається його рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «plate» taken from the name",
-        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+        "the name says +2, the text gives no number: only a note about the AC bonus against one creature type (bonus «determined by its rarity»)"
       ]
     },
     {
@@ -152,11 +288,47 @@
         "kind": "armor",
         "key": "plate"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цей обладунок, ви маєте бонус до КЗ проти атак істот того типу, від якого обладунок захищає. Бонус визначається його рідкісністю."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «plate» taken from the name",
-        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+        "the name says +3, the text gives no number: only a note about the AC bonus against one creature type (bonus «determined by its rarity»)"
       ]
+    },
+    {
+      "source_key": "vom_plumb-of-the-elements",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Зброя з прикріпленою вискою завдає додатково силового урону, що дорівнює вашому бонусу майстерності (максимум 3)."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зміна типу урону",
+            "activation": "action",
+            "text": "Дією ви можете активувати виску, щоб змінити тип цього додаткового урону на вогняний, холодом, блискавкою або назад на силовий."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_poison-strand",
@@ -164,29 +336,54 @@
         "kind": "weapon",
         "key": "whip"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним батогом, ціль отримує додатково 2d4 отруйного урону."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Батіг-пастка",
+            "activation": "action",
+            "range": "20 футів",
+            "save": {
+              "ability": "dex",
+              "dc": 17
+            },
+            "text": "Якщо ви тримаєте один кінець батога й дією вимовляєте його командне слово, інший кінець магічно подовжується й кидається вперед, щоб обплутати істоту, яку ви бачите в межах 20 футів від вас. Ціль мусить пройти рятівний кидок Спритності з КС 17, інакше стає стриманою. Поки ціль стримана, вона отримує 2d4 отруйного урону на початку кожного свого ходу, а ви можете дією підтягнути ціль на відстань до 20 футів до себе. Якщо ви мали б перемістити ціль у шкідливу місцевість, як-от лаву чи яму, вона може зробити рятівний кидок Сили з КС 17. У разі успіху ціль не підтягується до вас. Ви не можете робити атаки батогом, поки він стримує ціль, а якщо ви відпускаєте свій кінець батога, ціль більше не стримана. Стримана ціль може дією зробити перевірку Сили (Атлетика) або Спритності (Акробатика) з КС 17 (на вибір цілі). У разі успіху ціль більше не стримана батогом. Коли батіг стримував істот загалом 1 хвилину, ви не можете знову стримати ним істоту до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
-      "source_key": "vom_primal-doom-of-anguish",
-      "coverage": "partial",
-      "notes": [
-        "the text describes several versions of the item: effects left for review"
-      ]
-    },
-    {
-      "source_key": "vom_primal-doom-of-pain",
-      "coverage": "partial",
-      "notes": [
-        "the text describes several versions of the item: effects left for review"
-      ]
-    },
-    {
-      "source_key": "vom_primal-doom-of-rage",
-      "coverage": "partial",
-      "notes": [
-        "the text describes several versions of the item: effects left for review"
-      ]
+      "source_key": "vom_prayer-mat",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Молитва на килимку",
+            "activation": "minute",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Якщо ви витрачаєте 10 хвилин на молитву своєму божеству, стоячи на колінах на цьому килимку, ви відновлюєте одне витрачене використання Каналу божественності."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_primordial-scale",
@@ -202,16 +399,36 @@
             "type": "sense",
             "sense": "darkvision",
             "range": 60
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "senses",
+            "text": "Якщо ви вже маєте темний зір, носіння обладунку збільшує його дальність на 60 футів."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви маєте заваду на кидки атаки, що спираються на зір, коли перебуваєте під сонячним світлом."
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти заклять, що їх чарують посланці богів, як-от небожителі, дияволи, жерці й культисти"
+          },
+          {
+            "id": "note-3",
+            "type": "note",
+            "place": "skills",
+            "text": "Ви маєте заваду на перевірки Мудрості (Спостережливість), що спираються на зір, коли перебуваєте під сонячним світлом."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "a sense's range increased: «If you already have darkvision, wearing the armor increases its range by 60 feet, but you have disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight when you are in sunlight.»",
-        "advantage or disadvantage (left to the agents): «If you already have darkvision, wearing the armor increases its range by 60 feet, but you have disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight when you are in sunlight.»",
-        "advantage or disadvantage (left to the agents): «In addition, while wearing this armor, you have advantage on saving throws against spells cast by agents of the gods, such as celestials, fiends, clerics, and cultists.»"
-      ]
+      "coverage": "full",
+      "notes": []
     }
   ]
 }

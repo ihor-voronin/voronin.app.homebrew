@@ -4,6 +4,26 @@
   ],
   "records": [
     {
+      "source_key": "vom_snake-basket",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Рій отруйних змій",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Дією ви можете промовити командне слово й зняти кришку, щоб прикликати рій отруйних змій. Ви не можете прикликати змій, якщо в кошику є предмети. Змії повертаються до кошика й зникають через 1 хвилину або коли хіти рою опускаються до 0. Рій дружній до вас і ваших супутників і діє у ваш хід. Ви можете бонусною дією наказати, як рій рухатиметься і яку дію виконає у свій наступний хід, або віддати йому загальні накази, як-от атакувати ваших ворогів. Щойно кошик використано для прикликання рою отруйних змій, його не можна використати так знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
       "source_key": "vom_soldras-staff",
       "item_base": {
         "kind": "weapon",
@@ -41,19 +61,62 @@
               "charges": 2
             },
             "dc": "own"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Місячне світло",
+            "activation": "minute",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Раз на день він може відновити 1 витрачений заряд, якщо піддати перлину посоха місячному світлу на 1 хвилину."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_soul-bond-chalice",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Зв’язок душ: ви володієте кожним рятівним кидком, яким володіє ваш пов’язаний партнер."
           }
         ],
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "bond benefits other than the saving throw proficiency (shared saves, status sense, 4d8 slashing to heal the partner, shared spell effects, 7-day limit) stay in the text: they depend on the bonded partner"
+      ]
     },
     {
-      "source_key": "vom_soul-bond-chalice",
-      "coverage": "partial",
-      "notes": [
-        "proficiency dnd has no key for (each saving throw that your bonded partner is proficient i): «You and your bonded partner each gain the following benefits: - You are proficient in each saving throw that your bonded partner is proficient in.»"
-      ]
+      "source_key": "vom_soul-jug",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Оволодіння ціллю",
+            "activation": "action",
+            "save": {
+              "ability": "cha",
+              "dc": 17
+            },
+            "text": "Якщо ви відкорковуєте глек, ваша душа входить у нього. Це діє як закляття чарівна посудина, за винятком того, що воно має тривалість 9 годин, а глек править за самоцвіт. Глек мусить лишатися відкоркованим, щоб ви могли перемістити свою душу в тіло поблизу, назад у глек або назад у власне тіло. Оволодіння ціллю є дією, і ваша ціль може завадити спробі, успішно пройшовши рятівний кидок Харизми з КС 17. У глеку може бути лише одна душа одночасно. Якщо душа в глеку, коли тривалість спливає, глек розбивається."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_spear-of-the-north",
@@ -62,10 +125,34 @@
         "key": "spear"
       },
       "magic_bonus": 2,
-      "coverage": "partial",
-      "notes": [
-        "walk speed with a condition: «While wearing the snow skis, you have a walking speed of 40 feet when you walk across snow or ice, and you can walk across icy surfaces without needing to make an ability check.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним списом, ціль отримує додатково 1d6 урону холодом."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "speed",
+            "text": "Носячи снігові лижі, ви маєте швидкість ходьби 40 футів, коли йдете по снігу чи льоду, і можете ходити по крижаних поверхнях без потреби робити перевірку характеристики."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Снігові лижі",
+            "activation": "action",
+            "text": "Ви можете дією перетворити спис на пару снігових лиж. Ви можете бонусною дією перетворити лижі назад на спис. Поки спис перетворено на пару лиж, ви не можете атакувати ним."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_spear-of-the-stilled-heart",
@@ -83,10 +170,31 @@
             "amount": "all"
           }
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте атакою цим магічним списом, ціль отримує додатково 1d6 некротичного урону."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Додатковий некротичний урон",
+            "activation": "free",
+            "cost": {
+              "charges": 1
+            },
+            "damage": {
+              "dice": "3d6",
+              "type": "necrotic"
+            },
+            "text": "Коли ви влучаєте по істоті атакою ним, ви можете витратити 1 заряд, щоб завдати цілі додатково 3d6 некротичного урону. Ви відновлюєте хіти в кількості, що дорівнює завданому некротичному урону."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
+      "coverage": "full",
       "notes": []
     },
     {
@@ -96,10 +204,33 @@
         "key": "spear"
       },
       "magic_bonus": 1,
-      "coverage": "partial",
-      "notes": [
-        "advantage or disadvantage (left to the agents): «While you carry this spear, you have advantage on any Wisdom (Survival) checks to acquire food via fishing, and you have advantage on all Strength (Athletics) checks to swim.»"
-      ]
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:survival",
+            "against": "щоб здобути їжу риболовлею"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "skill:athletics",
+            "against": "щоб плисти"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли спис кидають у західному напрямку, він завдає цілі додатково 2d6 урону холодом."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_spearbiter",
@@ -107,9 +238,22 @@
         "kind": "shield",
         "key": "shield"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Списогриз",
+            "activation": "reaction",
+            "text": "Коли істота, яку ви бачите в межах 5 футів від себе, здійснює проти вас атаку зброєю ближнього бою, ви можете реакцією атакувати зброю нападника: голова вовка оживає й клацає щелепами по зброї. Зробіть атаку зброєю ближнього бою щитом. Ви маєте володіння цією атакою, якщо володієте щитами. Якщо результат вищий за кидок атаки нападника проти вас, атака нападника по вас схиблює."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "the text describes several versions of the item: effects left for review"
+        "two versions: the use limit (until the next dawn, or none for the Adamantine Spearbiter) and the advantage on the attack roll differ, so they stay in the text"
       ]
     },
     {
@@ -118,10 +262,54 @@
         "kind": "weapon",
         "key": "shortsword"
       },
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «You gain a +1 bonus to attack and damage rolls made with this magic weapon, and you can choose for its attacks to deal force damage instead of piercing damage.»"
-      ]
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ви можете вирішити, щоб атаки цього меча завдавали силового урону замість колотого."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Безтілесність",
+            "activation": "action",
+            "text": "Дією, тримаючи цей меч, або реакцією, коли ви завдаєте ним урону істоті, ви можете стати безтілесним до початку свого наступного ходу. Будучи безтілесним, ви можете рухатися крізь інші істоти й предмети, ніби вони є складною місцевістю. Ви отримуєте 1d10 силового урону, якщо закінчуєте свій хід усередині предмета."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_spell-disruptor-horn",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Сурмлення в ріг",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "range": "30 футів",
+            "text": "Ви використовуєте дію, щоб засурмити в цей ріг, який видає пронизливий багатоголосий звук, що розладнує всі магічні ефекти в межах 30 футів від вас. Будь-яке закляття 3-го рівня або нижче в цій зоні закінчується. Для кожного закляття 4-го рівня або вище в цій зоні ріг робить перевірку з бонусом +3. КС дорівнює 10 + рівень закляття. У разі успіху закляття закінчується. Крім того, кожен заклинач у межах 30 футів від вас, який чує ріг, мусить успішно пройти рятівний кидок Статури з КС 15, інакше буде приголомшений до кінця свого наступного ходу. Після використання ріг не можна використати знову до наступного світанку."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_spider-staff",
@@ -137,7 +325,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, з’являється рій павуків, пожирає посох і зникає."
         },
         "grants": [
           {
@@ -172,14 +361,23 @@
               "charges": 2
             },
             "dc": "own"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Павучий рій",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "60 футів",
+            "text": "Тримаючи посох, ви можете дією витратити 1 заряд, щоб змусити рій павуків з’явитися в просторі, який ви бачите в межах 60 футів від себе. Рій дружній до вас і ваших супутників, але в іншому діє самостійно. Рій павуків лишається 1 хвилину, доки ви не відпустите його дією або доки ви не відійдете від нього більш ніж на 100 футів."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_splint-of-warding-1",
@@ -187,10 +385,21 @@
         "kind": "armor",
         "key": "splint"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня оберігає. Бонус визначається її рідкісністю. Броня захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «splint» taken from the name",
-        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus is conditional (one creature type) and the text gives no number (only the name says +N): a note, no magic_bonus; armor base taken from the name"
       ]
     },
     {
@@ -199,10 +408,21 @@
         "kind": "armor",
         "key": "splint"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня оберігає. Бонус визначається її рідкісністю. Броня захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «splint» taken from the name",
-        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus is conditional (one creature type) and the text gives no number (only the name says +N): a note, no magic_bonus; armor base taken from the name"
       ]
     },
     {
@@ -211,10 +431,21 @@
         "kind": "armor",
         "key": "splint"
       },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Поки ви носите цю броню, ви маєте бонус до КЗ проти атак істот того типу, від якого броня оберігає. Бонус визначається її рідкісністю. Броня захищає від одного з таких типів істот: аберація, звір, небожитель, конструкт, дракон, елементаль, фея, диявол, велетень, гуманоїд, чудовисько, слиз, рослина або нежить."
+          }
+        ],
+        "coverage": "partial"
+      },
       "coverage": "partial",
       "notes": [
-        "item_base armor «splint» taken from the name",
-        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+        "the AC bonus is conditional (one creature type) and the text gives no number (only the name says +N): a note, no magic_bonus; armor base taken from the name"
       ]
     },
     {
@@ -223,7 +454,19 @@
         "kind": "weapon",
         "key": "quarterstaff"
       },
-      "coverage": "partial",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви викидаєте 20 на кидку атаки цією зброєю, ви вганяєте скалку в тіло цілі. Поки скалка лишається застряглою, ціль має заваду на перевірки Спритності, Інтелекту й Мудрості, а якщо вона концентрується на закляття, мусить успішно пройти рятівний кидок Статури з КС 10 на початку кожного зі своїх ходів, щоб зберегти концентрацію. Істота, зокрема ціль, може використати свою дію, щоб витягти скалку, успішно пройшовши перевірку Мудрості (Медицина) з КС 13."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
       "notes": []
     },
     {
@@ -239,7 +482,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох стискається сам у себе й знищується."
         },
         "grants": [
           {
@@ -296,14 +540,22 @@
               "charges": 5
             },
             "dc": "own"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Звільнення",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Тримаючи посох, ви можете реакцією витратити 1 заряд, щоб отримати перевагу на рятівний кидок, який робите, щоб уникнути паралічу чи стримання."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-camazotz",
@@ -358,7 +610,9 @@
         "coverage": "partial"
       },
       "coverage": "partial",
-      "notes": []
+      "notes": [
+        "communicating with bats and bats not attacking you (while the staff holds at least 1 charge) have no sheet form: left in the text"
+      ]
     },
     {
       "source_key": "vom_staff-of-channeling",
@@ -375,12 +629,25 @@
             "amount": "1d4+1"
           }
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Коли ви чаруєте закляття, тримаючи цей посох, ви можете витратити 1 чи більше його зарядів як частину чарування, щоб підвищити рівень закляття. Витрата 1 заряду підвищує рівень закляття на 1, витрата 3 зарядів підвищує рівень закляття на 2, а витрата 5 зарядів підвищує рівень закляття на 3."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "spells",
+            "text": "Закляття чарується так, ніби ви використали комірку закляття вищого рівня, але ви не витрачаєте цю комірку. Ви не можете підвищити закляття до рівня комірки, вищого за найвищий рівень закляття, яке ви можете чарувати."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "spell cast with a condition: «For example, if you are a 7th-level wizard, and you cast magic missile, expending a 2nd-level spell slot, you can expend 3 of the staff 's charges to cast the spell as a 4th-level spell, but you ca...»"
+        "the staff spends 1, 3 or 5 charges to raise a spell's level: no sheet form, kept as notes; the sheet does not deduct the charges"
       ]
     },
     {
@@ -398,7 +665,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох розсипається на порох і знищується."
         },
         "grants": [
           {
@@ -455,14 +723,18 @@
               "charges": 8
             },
             "dc": "own"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте по предмету чи споруді атакою ближнього бою цим посохом, ви завдаєте подвійного урону (потрійного урону в разі критичного удару)."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-dissolution",
@@ -478,7 +750,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох розсипається на порох."
         },
         "grants": [
           {
@@ -523,12 +796,10 @@
             "dc": "own"
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-fate",
@@ -543,17 +814,98 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох розколюється на дві половини з гучним тріском і стає немагічним."
         },
-        "grants": [],
-        "coverage": "partial"
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Augury"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Bane"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Bless"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Remove Curse"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Divination"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Guidance"
+            }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Удача",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Тримаючи посох, ви можете дією витратити 1 його заряд і торкнутися істоти золотим кінцем посоха, даруючи їй добру долю. Ціль може вирішити скористатися своєю доброю долею й мати перевагу на одну перевірку характеристики, кидок атаки чи рятівний кидок. Цей ефект закінчується після того, як ціль тричі скористалася доброю долею, або через 24 години."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Нещастя",
+            "activation": "action",
+            "save": {
+              "ability": "wis",
+              "dc": 15
+            },
+            "text": "Тримаючи посох, ви можете дією торкнутися істоти срібним кінцем посоха. Ціль мусить успішно пройти рятівний кидок Мудрості з КС 15, інакше матиме заваду на одне з таких (на ваш вибір): перевірки характеристик, кидки атаки чи рятівні кидки. Якщо ціль провалює рятівний кидок, посох відновлює 1 витрачений заряд. Цей ефект триває, доки його не зніме закляття зняття прокляття або доки ви не витратите дію, щоб витратити 1 його заряд і торкнутися істоти золотим кінцем посоха."
+          }
+        ],
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "spells cast with a condition: «While holding the staff, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC: augury (2 charges), bane (1 charge), bless (...»",
-        "spell cast with a condition: «You can also use an action to cast the guidance spell from the staff without using any charges.»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-feathers",
@@ -568,7 +920,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох вибухає масою орлиного пір’я й знищується."
         },
         "grants": [
           {
@@ -592,15 +945,39 @@
               "charges": 2
             },
             "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Conjure Animals"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Виклик тварин: лише 2 гігантські орли."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Подорож пір’ям",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "dawn",
+            "range": "10 футів",
+            "text": "Коли ви стаєте ціллю атаки дальнього бою, тримаючи посох, ви можете реакцією телепортуватися до 10 футів у вільний простір, який бачите. Коли ви це робите, ви ненадовго перетворюєтеся на масу пір’я, і атака схиблює. Після використання цю властивість не можна використати знову до наступного світанку."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "spell cost not read («conjure animals (2 giant eagles only, 3 charges)»): «While holding the staff, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC: conjure animals (2 giant eagles only, 3 char...»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-giantkin",
@@ -615,7 +992,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, рука повільно стискається в кулак, а посох стає немагічною бойовою жердиною."
         },
         "grants": [
           {
@@ -630,7 +1008,7 @@
       },
       "coverage": "partial",
       "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+        "the text says the staff has 10 charges 'for the following properties' but no property spends them: no cost.charges"
       ]
     },
     {
@@ -646,7 +1024,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох і його самоцвіти розсипаються на попіл і сніг та знищуються."
         },
         "grants": [
           {
@@ -694,12 +1073,10 @@
             "dc": "own"
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-master-lu-po",
@@ -715,7 +1092,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох зберігає свій бонус +1 до кидків атаки й урону, втрачає всі інші властивості, а наступного разу, коли ви викинете 20 на кидку атаки цим посохом, він вибухне, завдаючи цілі додатково 6d6 силового урону, а потім знищується. Якщо випаде 20, посох відновлює 1d10 + 2 заряди."
         },
         "grants": [
           {
@@ -727,16 +1105,112 @@
             "cost": {
               "charges": 1
             }
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Jump"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Брама пекла живцем засмажених: коли ви виконуєте атаки закляття пекучий промінь, ви використовуєте свій модифікатор Мудрості як здібність чарування."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "spells",
+            "text": "Стрибок крізь хмари: якщо ви тримаєте посох і в ньому є принаймні 1 заряд, ви можете за бажанням чарувати з нього закляття стрибок бонусною дією, не витрачаючи зарядів, але лише на себе."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Бамбук у сезон дощів",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Тримаючи посох, ви можете бонусною дією витратити 1 заряд, щоб надати посоху властивість досяжності до початку свого наступного ходу."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Залізний вихор",
+            "activation": "action",
+            "cost": {
+              "charges": 2
+            },
+            "text": "Тримаючи посох, ви витрачаєте дію й 2 заряди, через що з кінця посоха висуваються обтяжені ланцюги, а ваша швидкість зменшується до 0 до кінця вашого наступного ходу. У межах тієї самої дії ви можете виконати одну атаку посохом проти кожної істоти в межах вашої досяжності. Якщо ви викидаєте 1 на будь-якій атаці, ви мусите негайно зробити кидок атаки також проти себе, перш ніж розв’язувати будь-які інші атаки проти супротивників."
+          },
+          {
+            "id": "action-3",
+            "type": "action",
+            "name": "Мавпа краде персик",
+            "activation": "bonus",
+            "cost": {
+              "charges": 1
+            },
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "text": "Тримаючи посох, ви можете бонусною дією витратити 1 заряд, щоб висунути з кінця посоха гострі чіпкі зубці. До початку вашого наступного ходу кожного разу, коли ви влучаєте по істоті посохом, ціль отримує колотий урон замість дробильного, звичайного для посоха, і ціль мусить зробити рятівний кидок Статури з КС 15. У разі провалу ціль недієздатна до кінця свого наступного ходу, зазнаючи калічного болю. У разі успіху ціль має заваду на свій наступний кидок атаки."
+          },
+          {
+            "id": "action-4",
+            "type": "action",
+            "name": "Докір непокірній дитині",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Коли по вас влучає істота, яку ви бачите в межах своєї досяжності, тримаючи цей посох, ви можете реакцією витратити 1 заряд, щоб атакувати нападника посохом."
+          },
+          {
+            "id": "action-5",
+            "type": "action",
+            "name": "Смертельний удар семи мстивих демонів",
+            "activation": "action",
+            "cost": {
+              "charges": 7
+            },
+            "save": {
+              "ability": "con",
+              "dc": "8+prof+wis"
+            },
+            "damage": {
+              "dice": "7d8",
+              "type": "necrotic"
+            },
+            "text": "Тримаючи посох, ви можете дією витратити 7 зарядів і виконати одну атаку посохом проти цілі в межах 5 футів від вас. Якщо атака влучає, ціль отримує дробильний урон як зазвичай і мусить зробити рятівний кидок Статури, отримуючи 7d8 некротичного урону в разі провалу або половину цього урону в разі успіху. Якщо ціль гине від цього урону, посох перестає працювати як щось, окрім магічної бойової жердини, до наступного світанку, але він відновлює всі витрачені заряди, коли його сили повертаються. Гуманоїд, убитий цим уроном, підіймається на початку вашого наступного ходу як зомбі, що постійно підпорядковується вам і виконує ваші словесні накази якнайкраще."
+          },
+          {
+            "id": "action-6",
+            "type": "action",
+            "name": "Смертельний подих болотяної карги",
+            "activation": "action",
+            "cost": {
+              "charges": 2
+            },
+            "save": {
+              "ability": "con",
+              "dc": "8+prof+wis"
+            },
+            "damage": {
+              "dice": "4d6",
+              "type": "poison"
+            },
+            "range": "конус 15 футів",
+            "text": "Тримаючи посох, ви можете дією витратити 2 заряди, щоб випустити з кінця посоха конус отруйного газу 15 футів. Кожна істота в зоні мусить зробити рятівний кидок Статури. У разі провалу істота отримує 4d6 отруйного урону й отруєна на 1 годину. У разі успіху істота отримує половину урону й не отруєна."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "+1: a bonus to attack and damage rolls not of this item: «On a 1, the staff retains its +1 bonus to attack and damage rolls, loses all other properties, and the next time you roll a 20 on an attack roll using the staff, it explodes, dealing an extra 6d6 f...»",
-        "spell cast with a condition: «If you are holding the staff and it has at least 1 charge, you can cast the jump spell from it as a bonus action at will without using any charges, but you can target only yourself when you do so.»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-midnight",
@@ -751,7 +1225,8 @@
           "recharge": {
             "on": "dusk",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох розсипається на темний порох і знищується."
         },
         "grants": [
           {
@@ -793,15 +1268,24 @@
             "spell": {
               "name_en": "Chill Touch"
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Тримаючи його при тьмяному світлі чи в темряві, ви отримуєте бонус +1 до КЗ."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Тримаючи його при тьмяному світлі чи в темряві, ви отримуєте бонус +1 до рятівних кидків."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «While holding it and in dim light or darkness, you gain a +1 bonus to AC and saving throws.»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-minor-curses",
@@ -816,14 +1300,28 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох розчиняється в хмару їдкого газу, а ви стаєте ціллю дрібного прокляття на вибір майстра."
         },
-        "grants": [],
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дрібне прокляття",
+            "activation": "action",
+            "save": {
+              "ability": "con",
+              "dc": 10
+            },
+            "range": "30 футів",
+            "text": "Тримаючи його, ви можете дією накласти дрібне прокляття на істоту, яку бачите в межах 30 футів від себе. Ціль мусить успішно пройти рятівний кидок Статури з КС 10, інакше на неї вплине обране прокляття. Дрібне прокляття спричиняє в істоті не знесилювальний ефект чи зміну, як-от висип фурункулів на ділянці шкіри цілі, періодичне гикання, перетворення вух цілі на маленькі ослячі вуха чи подібні ефекти. Прокляття ніколи не перериває чарування й ніколи не дає завади на перевірки характеристик, кидки атаки чи рятівні кидки. Прокляття триває 24 години або доки його не зніме закляття зняття прокляття чи подібна магія."
+          }
+        ],
         "coverage": "partial"
       },
       "coverage": "partial",
       "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+        "the text does not say that the curse spends a charge, so the action has no cost.charges"
       ]
     },
     {
@@ -840,7 +1338,8 @@
           "recharge": {
             "on": "dusk",
             "amount": "2d8+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 20, посох відновлює 1d8 + 2 заряди."
         },
         "grants": [
           {
@@ -971,14 +1470,19 @@
             "spell": {
               "name_en": "Message"
             }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Видобування вічних знань",
+            "activation": "action",
+            "text": "Дією ви можете торкнутися головою посоха трупа. Ви мусите сформулювати в думках запитання як частину цієї дії. Якщо труп має відповідь на ваше запитання, він відкриває вам інформацію. Відповідь завжди коротка — не більше одного речення — і дуже конкретна до сформульованого запитання. Трупу не потрібен рот, щоб відповісти; ви отримуєте інформацію телепатично. Труп знає лише те, що знав за життя, і не зобов’язаний давати правдиву відповідь, якщо ви вороже до нього налаштовані або він упізнає у вас ворога. Ця властивість не повертає душу істоти в її тіло, а лише дух, що її оживляє. Таким чином, труп не може дізнатися нової інформації, не розуміє нічого, що сталося після його смерті, і не може робити припущень про майбутні події. Щойно посох використано, щоб поставити трупу 5 запитань, його не можна використати, щоб видобувати знання з того самого трупа знову, доки не мине 3 дні."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-portals",
@@ -986,6 +1490,7 @@
         "kind": "weapon",
         "key": "quarterstaff"
       },
+      "magic_bonus": 1,
       "effects": {
         "format": 1,
         "charges": {
@@ -993,7 +1498,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох втрачає всю свою магію й стає немагічною бойовою жердиною."
         },
         "grants": [
           {
@@ -1041,13 +1547,10 @@
             "dc": "own"
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "+1 bonus with a condition (note, not a number): «This iron-shod wooden staff is heavily worn, and it can be wielded as a quarterstaff that grants a +1 bonus to attack and damage rolls made with it.»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-scrying",
@@ -1062,7 +1565,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, з кришталевої кулі спалахує яскраве світло, а посох зникає."
         },
         "grants": [
           {
@@ -1121,12 +1625,10 @@
             "dc": "own"
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-spores",
@@ -1141,7 +1643,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох гниє на дрібні грудочки слизької органічної речовини й знищується."
         },
         "grants": [
           {
@@ -1153,14 +1656,41 @@
             "cost": {
               "charges": 1
             }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Грибне маскування",
+            "activation": "action",
+            "cost": {
+              "charges": 2
+            },
+            "text": "Тримаючи посох, ви можете дією витратити 2 заряди, щоб покрити себе й усе, що на вас одягнено чи що ви несете, магічною ілюзією, яка змушує вас виглядати як гриб до 1 години. Ви можете виглядати як гриб будь-якого кольору чи форми, якщо він не більший і не менший за вас більш ніж на один розмір. Ця ілюзія закінчується раніше, якщо ви рухаєтеся чи говорите. Зміни, спричинені цим ефектом, не витримують фізичного огляду. Наприклад, якщо у вас замість голови здається губчастий капелюшок, той, хто торкнеться капелюшка, відчує ваше обличчя чи волосся. Інакше істота мусить витратити дію, щоб візуально оглянути ілюзію, і успішно пройти перевірку Інтелекту (Розслідування) з КС 20, щоб розпізнати, що ви замасковані."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Хмара спор",
+            "activation": "action",
+            "cost": {
+              "charges": 3
+            },
+            "save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "damage": {
+              "dice": "1d6",
+              "type": "poison"
+            },
+            "range": "радіус 20 футів",
+            "text": "Тримаючи посох, ви можете дією витратити 3 заряди, щоб випустити хмару спор у радіусі 20 футів від себе. Спори тримаються 1 хвилину, роблячи зону слабко затемненою для істот, окрім вас. Хмара рухається разом із вами, лишаючись зосередженою на вас. Коли істота, окрім вас, уперше за хід входить у хмару спор або починає там свій хід, ця істота мусить успішно пройти рятівний кидок Статури з КС 15, інакше отримає 1d6 отруйного урону й стане отруєною до початку свого наступного ходу. Вітер зі швидкістю щонайменше 10 миль на годину розвіює спори й закінчує ефект."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-the-armada",
@@ -1176,7 +1706,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d8+2"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох втрачає всю свою магію й стає немагічною бойовою жердиною."
         },
         "grants": [
           {
@@ -1229,14 +1760,18 @@
             "spell": {
               "name_en": "Ray of Frost"
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Поки ви на борту корабля, цей бонус зростає до +2."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-the-artisan",
@@ -1252,7 +1787,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, посох зникає у спалаху світла, втрачений назавжди."
         },
         "grants": [
           {
@@ -1294,15 +1830,23 @@
             "spell": {
               "name_en": "Mending"
             }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Створення предмета",
+            "activation": "action",
+            "cost": {
+              "charges": 2
+            },
+            "range": "10 футів",
+            "text": "Ви можете дією витратити 2 заряди, щоб створити неживий предмет у своїй руці чи на землі у вільному просторі, який бачите в межах 10 футів від себе. Предмет не може бути більшим за 3 фути з боку й важити більше 10 фунтів, а його форма мусить бути формою немагічного предмета, який ви бачили. Ви не можете створювати предмети, що зазвичай вимагають високої майстерності виготовлення, як-от коштовності, зброя, скло чи броня, якщо ви не володієте типом ремісничих інструментів, що використовуються для виготовлення таких предметів. Предмет випромінює тьмяне світло в радіусі 5 футів. Предмет зникає через 1 годину, коли ви знову використовуєте цю властивість або якщо предмет отримує чи завдає будь-якого урону."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "proficiency with a condition: «You can’t create items that ordinarily require a high degree of craftsmanship, such as jewelry, weapons, glass, or armor, unless you have proficiency with the type of artisan’s tools used to craft ...»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_staff-of-the-cephalopod",
@@ -1317,7 +1861,8 @@
           "recharge": {
             "on": "dawn",
             "amount": "1d6+4"
-          }
+          },
+          "on_empty": "Киньте d20. Якщо випаде 1, яшмовий восьминіг розсипається на порох, а посох стає немагічним шматком викинутої морем деревини."
         },
         "grants": [
           {
@@ -1359,15 +1904,40 @@
               "charges": 3
             },
             "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Conjure Animals"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Виклик тварин: лише звірі, що можуть дихати водою."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Чорнильна хмара",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "радіус 30 футів",
+            "text": "Тримаючи цей посох, ви можете дією витратити 1 заряд, щоб змусити чорнильну чорну хмару поширитися в радіусі 30 футів від себе. Хмара може утворитися у воді чи поза нею. Хмара тримається 10 хвилин, роблячи зону сильно затемненою для істот, окрім вас. Хмара рухається разом із вами, лишаючись зосередженою на вас. Вітер зі швидкістю щонайменше 10 миль на годину або стійка течія (під водою) розвіює хмару й закінчує ефект."
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "spell cost not read («conjure animals (only beasts that can breathe water, 3 charges)»): «While holding this staff, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC and spellcasting ability: black tentacles (4...»",
-        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
-      ]
+      "coverage": "full",
+      "notes": []
     }
   ]
 }
