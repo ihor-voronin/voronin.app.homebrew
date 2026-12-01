@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_blooddrinker-spear",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Спис-кровопивця",
+        "name_en": "Blooddrinker Spear",
+        "text_uk": "Цінований ґнолами, верхній держак цього списа прикрашено крихітними черепами тварин, пір’ям та іншими оздобами. Ви отримуєте бонус +1 до кидків атаки й урону цією магічною зброєю. Коли ви влучаєте по істоті цим списом, ви позначаєте її на 1 годину. Доки мітка не зникне, ви завдаєте цілі додаткові 1d6 урону щоразу, коли влучаєте по ній списом, і маєте перевагу на будь-яку перевірку Мудрості (Спостережливість) чи Мудрості (Виживання), яку робите, щоб знайти ціль. Якщо хіти цілі впадають до 0, мітка зникає. Цю властивість не можна використати на іншій істоті, доки ви не витратите короткий відпочинок, очищаючи кров попередньої цілі зі списа.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Спис",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 колотий",
+          "properties": "Метальна (дистанція 20/60), універсальна (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blooddrinker-spear"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-battleaxe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Бойова сокира на крові",
+        "name_en": "Bloodfuel Battleaxe",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Бойова сокира",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 рубаний",
+          "properties": "Універсальна (1d10)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-battleaxe"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-blowgun",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Духова трубка на крові",
+        "name_en": "Bloodfuel Blowgun",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Духова трубка",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1 колотий",
+          "properties": "Боєприпасна (дистанція 25/100), зарядна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-blowgun"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-crossbow-hand",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ручний арбалет на крові",
+        "name_en": "Bloodfuel Crossbow Hand",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Арбалет, ручний",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 колотий",
+          "properties": "Боєприпасна (дистанція 30/120), легка, зарядна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-crossbow-hand"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-crossbow-heavy",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Важкий арбалет на крові",
+        "name_en": "Bloodfuel Crossbow Heavy",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Арбалет, важкий",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 колотий",
+          "properties": "Зарядна, дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-crossbow-heavy"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-crossbow-light",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Легкий арбалет на крові",
+        "name_en": "Bloodfuel Crossbow Light",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Арбалет, легкий",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 колотий",
+          "properties": "Боєприпасна (дистанція 80/320), зарядна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-crossbow-light"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-dagger",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кинджал на крові",
+        "name_en": "Bloodfuel Dagger",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Кинджал",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 колотий",
+          "properties": "Спритна, легка, метальна (дистанція 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-dagger"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-dart",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Дротик на крові",
+        "name_en": "Bloodfuel Dart",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Дротик",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 колотий",
+          "properties": "Спритна, метальна (дистанція 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-dart"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-glaive",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Глефа на крові",
+        "name_en": "Bloodfuel Glaive",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Глефа",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 рубаний",
+          "properties": "Досяжність, дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-glaive"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-greataxe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Дворучна сокира на крові",
+        "name_en": "Bloodfuel Greataxe",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Дворучна сокира",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d12 рубаний",
+          "properties": "Дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-greataxe"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-greatsword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Дворучний меч на крові",
+        "name_en": "Bloodfuel Greatsword",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Дворучний меч",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "2d6 рубаний",
+          "properties": "Дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-greatsword"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-halberd",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Алебарда на крові",
+        "name_en": "Bloodfuel Halberd",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Алебарда",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 рубаний",
+          "properties": "Досяжність, дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-halberd"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-handaxe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ручна сокира на крові",
+        "name_en": "Bloodfuel Handaxe",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Ручна сокира",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 рубаний",
+          "properties": "Легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-handaxe"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-javelin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Метальний спис на крові",
+        "name_en": "Bloodfuel Javelin",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Метальний спис",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 колотий",
+          "properties": "Метальна (дистанція 30/120)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-javelin"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-lance",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Спис-ланс на крові",
+        "name_en": "Bloodfuel Lance",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Спис-ланс",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d12 колотий",
+          "properties": "Особлива (спис-ланс), досяжність",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-lance"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-longbow",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Довгий лук на крові",
+        "name_en": "Bloodfuel Longbow",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Довгий лук",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 колотий",
+          "properties": "Боєприпасна (дистанція 150/600), дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-longbow"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-longsword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Довгий меч на крові",
+        "name_en": "Bloodfuel Longsword",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Довгий меч",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 рубаний",
+          "properties": "Універсальна (1d10)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-longsword"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-morningstar",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Моргенштерн на крові",
+        "name_en": "Bloodfuel Morningstar",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Моргенштерн",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 колотий",
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-morningstar"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-pike",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Піка на крові",
+        "name_en": "Bloodfuel Pike",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Піка",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 колотий",
+          "properties": "Досяжність, дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-pike"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-rapier",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Рапіра на крові",
+        "name_en": "Bloodfuel Rapier",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Рапіра",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 колотий",
+          "properties": "Спритна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-rapier"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-scimitar",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шабля на крові",
+        "name_en": "Bloodfuel Scimitar",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Шабля",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 рубаний",
+          "properties": "Спритна, легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-scimitar"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-shortbow",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Короткий лук на крові",
+        "name_en": "Bloodfuel Shortbow",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Короткий лук",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 колотий",
+          "properties": "Боєприпасна (дистанція 80/320), дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-shortbow"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-shortsword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Короткий меч на крові",
+        "name_en": "Bloodfuel Shortsword",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Короткий меч",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 рубаний",
+          "properties": "Спритна, легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-shortsword"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-sickle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Серп на крові",
+        "name_en": "Bloodfuel Sickle",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Серп",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 рубаний",
+          "properties": "Легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-sickle"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-spear",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Спис на крові",
+        "name_en": "Bloodfuel Spear",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Спис",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 колотий",
+          "properties": "Метальна (дистанція 20/60), універсальна (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-spear"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-trident",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Тризуб на крові",
+        "name_en": "Bloodfuel Trident",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Тризуб",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 колотий",
+          "properties": "Дворучна, метальна (дистанція 20/60), універсальна (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-trident"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-warpick",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Бойове кайло на крові",
+        "name_en": "Bloodfuel Warpick",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Бойове кайло",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 колотий",
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-warpick"
+      }
+    },
+    {
+      "source_key": "vom_bloodfuel-whip",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Батіг на крові",
+        "name_en": "Bloodfuel Whip",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви вперше за свій хід атакуєте цією зброєю, ви можете витратити одну чи більше кісток хітів, до свого максимуму кісток хітів. За кожну кістку хітів, витрачену так, ви кидаєте кістку й додаєте до результату свій модифікатор Статури. Ви втрачаєте хіти, що дорівнюють загальній сумі, а ціль отримує додатковий некротичний урон, що дорівнює загальній сумі. Ви не можете використати цю властивість зброї, якщо у вас немає крові. Кістки хітів, витрачені за допомогою властивості цієї зброї, не можна використати, щоб відновити хіти під час короткого відпочинку. Витрачені кістки хітів ви відновлюєте як зазвичай.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Батіг",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 рубаний",
+          "properties": "Досяжність",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodfuel-whip"
+      }
+    },
+    {
+      "source_key": "vom_bloodlink-potion",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Зілля кривавого зв’язку",
+        "name_en": "Bloodlink Potion",
+        "text_uk": "Коли ви й інша охоча істота випиваєте щонайменше половину цього зілля, ваші життєві енергії зв’язуються на 1 годину. Коли ви чи істота, що випила зілля разом із вами, отримуєте урон, поки ваші життєві енергії зв’язані, загальний урон ділиться між вами порівну. Якщо урон непарний, киньте випадково, щоб визначити, кому дістанеться зайва одиниця урону. Ефект призупиняється, поки вас і другу істоту розділяють понад 60 футів. Ефект закінчується, якщо хіти будь-кого з вас упадуть до 0. Червона рідина цього зілля в’язка й має металевий смак.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodlink-potion"
+      }
+    },
+    {
+      "source_key": "vom_bloodpearl-bracelet-gold",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Золотий браслет кривавих перлин",
+        "name_en": "Bloodpearl Bracelet (Gold)",
+        "text_uk": "Цей срібний чи золотий браслет має три червоні перлини. Ви можете дією зняти перлину й кинути її на відстань до 20 футів. Коли перлина приземляється, вона перетворюється на слиз, якого ви визначаєте, кидаючи d6 і звіряючись із таблицею, що відповідає кольору браслета. Слиз зникає наступного світанку або коли його хіти зменшуються до 0. Коли ви кидаєте перлину, ваш максимум хітів зменшується на величину, зазначену в стовпці «Ціна крові». Це зменшення не можна зняти закляттям вище відновлення чи подібною магією, і воно триває, доки слиз не зникне або доки його хіти не зменшаться до 0. Слиз дружній до вас і ваших супутників і діє у ваш хід. Ви можете бонусною дією наказати, як істота рухається й яку дію виконує у свій хід, або віддати їй загальні накази, як-от атакувати ваших ворогів. За відсутності таких наказів слиз діє відповідно до своєї природи. Щойно всі три перлини використано, браслет не можна використати знову до наступного світанку, коли перлини відростають. | d6 | Слиз | ПН | Ціна крові |\n| --- | --------------------------- | --- | ---------------- |\n| 1 | Діпса | 1/4 | 5 хітів |\n| 2 | Патока | 1/4 | 5 хітів |\n| 3 | Сірий слиз | 1/2 | 5 хітів |\n| 4 | Слиз учня алхіміка | 1 | 7 ( 2d6) |\n| 5 | Гнійний слиз | 1 | 7 ( 2d6) |\n| 6 | Драглистий куб | 2 | 10 ( 3d6) | | d6 | Слиз | ПН | Ціна крові |\n| --- | ----------------------- | --- | ---------------- |\n| 1 | Привид філософа | 4 | 17 ( 5d6) |\n| 2 | Слиз-охоронець чорнила | 4 | 17 ( 5d6) |\n| 3 | Чорний пудинг | 4 | 17 ( 5d6) |\n| 4 | Розбещувальний слиз | 5 | 21 ( 6d6) |\n| 5 | Кривавий слиз | 6 | 24 ( 7d6) |\n| 6 | Рубіновий слиз | 6 | 24 ( 7d6) |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodpearl-bracelet-gold"
+      }
+    },
+    {
+      "source_key": "vom_bloodpearl-bracelet-silver",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Срібний браслет кривавих перлин",
+        "name_en": "Bloodpearl Bracelet (Silver)",
+        "text_uk": "Цей срібний чи золотий браслет має три червоні перлини. Ви можете дією зняти перлину й кинути її на відстань до 20 футів. Коли перлина приземляється, вона перетворюється на слиз, якого ви визначаєте, кидаючи d6 і звіряючись із таблицею, що відповідає кольору браслета. Слиз зникає наступного світанку або коли його хіти зменшуються до 0. Коли ви кидаєте перлину, ваш максимум хітів зменшується на величину, зазначену в стовпці «Ціна крові». Це зменшення не можна зняти закляттям вище відновлення чи подібною магією, і воно триває, доки слиз не зникне або доки його хіти не зменшаться до 0. Слиз дружній до вас і ваших супутників і діє у ваш хід. Ви можете бонусною дією наказати, як істота рухається й яку дію виконує у свій хід, або віддати їй загальні накази, як-от атакувати ваших ворогів. За відсутності таких наказів слиз діє відповідно до своєї природи. Щойно всі три перлини використано, браслет не можна використати знову до наступного світанку, коли перлини відростають. | d6 | Слиз | ПН | Ціна крові |\n| --- | --------------------------- | --- | ---------------- |\n| 1 | Діпса | 1/4 | 5 хітів |\n| 2 | Патока | 1/4 | 5 хітів |\n| 3 | Сірий слиз | 1/2 | 5 хітів |\n| 4 | Слиз учня алхіміка | 1 | 7 ( 2d6) |\n| 5 | Гнійний слиз | 1 | 7 ( 2d6) |\n| 6 | Драглистий куб | 2 | 10 ( 3d6) | | d6 | Слиз | ПН | Ціна крові |\n| --- | ----------------------- | --- | ---------------- |\n| 1 | Привид філософа | 4 | 17 ( 5d6) |\n| 2 | Слиз-охоронець чорнила | 4 | 17 ( 5d6) |\n| 3 | Чорний пудинг | 4 | 17 ( 5d6) |\n| 4 | Розбещувальний слиз | 5 | 21 ( 6d6) |\n| 5 | Кривавий слиз | 6 | 24 ( 7d6) |\n| 6 | Рубіновий слиз | 6 | 24 ( 7d6) |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodpearl-bracelet-silver"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-breastplate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кіраса ціни крові",
+        "name_en": "Bloodprice Breastplate",
+        "text_uk": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кіраса",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "20 фнт.",
+          "armor_class": "14 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-breastplate"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-chain-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кольчуга ціни крові",
+        "name_en": "Bloodprice Chain-Mail",
+        "text_uk": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кольчуга",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "55 фнт.",
+          "armor_class": "16",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": "Сила 13"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-chain-mail"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-chain-shirt",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кольчужна сорочка ціни крові",
+        "name_en": "Bloodprice Chain-Shirt",
+        "text_uk": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кольчужна сорочка",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "20 фнт.",
+          "armor_class": "13 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-chain-shirt"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-half-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Напівпанцир ціни крові",
+        "name_en": "Bloodprice Half-Plate",
+        "text_uk": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Напівпанцир",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "40 фнт.",
+          "armor_class": "15 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-half-plate"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-hide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шкура ціни крові",
+        "name_en": "Bloodprice Hide",
+        "text_uk": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкура",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "12 фнт.",
+          "armor_class": "12 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-hide"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-leather",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шкіряна броня ціни крові",
+        "name_en": "Bloodprice Leather",
+        "text_uk": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкіряна броня",
+          "group": "Легка броня",
+          "cost": null,
+          "weight": "10 фнт.",
+          "armor_class": "11 + модифікатор Спритності",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-leather"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-padded",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Стьобана броня ціни крові",
+        "name_en": "Bloodprice Padded",
+        "text_uk": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Стьобана броня",
+          "group": "Легка броня",
+          "cost": null,
+          "weight": "8 фнт.",
+          "armor_class": "11 + модифікатор Спритності",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-padded"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Латна броня ціни крові",
+        "name_en": "Bloodprice Plate",
+        "text_uk": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Латна броня",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "65 фнт.",
+          "armor_class": "18",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": "Сила 15"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-plate"
+      }
+    },
+    {
+      "source_key": "vom_bloodprice-ring-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кільчаста броня ціни крові",
+        "name_en": "Bloodprice Ring-Mail",
+        "text_uk": "Коли по вас влучила б атака ближнього бою, поки ви носите цю броню, ви можете реакцією збільшити свій клас захисту проти цієї атаки щонайбільше на 10. Якщо ви це робите, ви втрачаєте хіти, що дорівнюють 5, помноженим на бонус, який ви хочете додати до свого КЗ. Наприклад, якщо ви хочете збільшити свій КЗ проти цієї атаки на 2, ви втрачаєте 10 хітів.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кільчаста броня",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "40 фнт.",
+          "armor_class": "14",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodprice-ring-mail"
+      }
+    }
+  ]
+}

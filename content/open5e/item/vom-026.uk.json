@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_venomous-fangs",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Отруйні ікла",
+        "name_en": "Venomous Fangs",
+        "text_uk": "Ці протезні ікла можна розмістити поверх ваших наявних зубів або замість відсутніх. Носячи ці ікла, ви маєте укус як природну зброю ближнього бою, якою можете робити беззбройні удари. Коли ви влучаєте нею, ваш укус завдає колотого урону, що дорівнює 1d4 + ваш модифікатор Сили, замість дробильного урону, звичайного для беззбройного удару. Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цим магічним укусом. Поки ви носите ікла, успішна перевірка Спритності (Спритність рук) проти КС 9 приховує їх від очей. На розсуд майстра ви маєте заваду на перевірки Харизми (Обман) або Харизми (Переконання) проти істот, які помічають ікла.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_venomous-fangs"
+      }
+    },
+    {
+      "source_key": "vom_verdant-elixir",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Еліксир зелені",
+        "name_en": "Verdant Elixir",
+        "text_uk": "Різнобарвні смуги світла іноді спалахують у прозорій рідині в цьому посуді, ніби блискавка в пляшці. Дією ви можете вилити вміст флакона на землю. Усі звичайні рослини в радіусі 100 футів з центром у точці, де ви вилили флакон, стають густими й розбуялими. Істота, що рухається цією зоною, мусить витрачати 4 фути руху на кожен 1 фут, який долає. Крім того, ви можете нанести вміст флакона на рослинну істоту в межах 5 футів від вас. Протягом 1 години ціль отримує 2d10 тимчасових хітів і набуває ефекту «збільшення» закляття збільшення/зменшення (концентрація не потрібна).",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_verdant-elixir"
+      }
+    },
+    {
+      "source_key": "vom_verminous-snipsnaps",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шкідливі різачки",
+        "name_en": "Verminous Snipsnaps",
+        "text_uk": "У цьому закоркованому слоїку містяться маленькі оживлені ножі й ножиці. Слоїк важить 1 фунт, а його командне слово часто написано на етикетці слоїка. Ви можете дією вийняти корок, що випустить крутні леза в простір, який ви бачите в межах 30 футів від себе. Ножі й ножиці заповнюють куб із ребром 10 футів і вирують на місці, роздираючи істот і предмети, що входять у куб. Коли істота вперше за хід входить у куб або починає там свій хід, вона отримує 2d12 колотого урону. Ви можете бонусною дією вимовити командне слово, повернувши леза в слоїк. Інакше ножі й ножиці лишаються в тому просторі безстроково.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_verminous-snipsnaps"
+      }
+    },
+    {
+      "source_key": "vom_verses-of-vengeance",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Вірші помсти",
+        "name_en": "Verses of Vengeance",
+        "text_uk": "Цей масивний священний том оправлений у латунь і має ручку на задній обкладинці. Зі стійкої металевої обкладинки звисає сталевий ланцюг, що дає змогу почепити том на пояс або причепити до обладунку. Замкнена застібка тримає том закритим, захищаючи його вміст. Ви отримуєте бонус +1 до КЗ, поки використовуєте цей том як щит. Цей бонус додається до звичайного бонусу щита до КЗ. Крім того, ви можете робити атаки зброєю ближнього бою томом так, ніби це палиця. Якщо ви атакуєте, використовуючи том як зброю, ви втрачаєте бонус щита до КЗ до початку вашого наступного ходу.",
+        "data": {
+          "item_type": "shield",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_verses-of-vengeance"
+      }
+    },
+    {
+      "source_key": "vom_vessel-of-deadly-venoms",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Глек смертельних отрут",
+        "name_en": "Vessel of Deadly Venoms",
+        "text_uk": "Цей маленький глек важить 5 фунтів і має керамічну змію, що обвиває його. Ви можете дією вимовити командне слово, щоб посудина виробила отруту, яка ллється зі змієвої пащі. Отруту, створену посудиною, треба використати протягом 1 години, інакше вона стає інертною. Слово «лезо» змушує змію виробити 1 дозу зміїної отрути, достатню, щоб вкрити одну зброю. Слово «спожити» змушує змію виробити 1 дозу крові вбивці — отрути, яку вживають усередину. Слово «плювок» змушує змію бризнути струменем отрути в істоту, яку ви бачите в межах 30 футів. Ціль мусить зробити рятівний кидок Статури проти КС 15. У разі провалу ціль отримує 2d8 отруйного урону й стає отруєною до кінця свого наступного ходу. У разі успіху ціль отримує половину урону й не стає отруєною. Після використання посудину не можна використати для створення отрути знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_vessel-of-deadly-venoms"
+      }
+    },
+    {
+      "source_key": "vom_vestments-of-the-bleak-shinobi",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шати похмурого сінобі",
+        "name_en": "Vestments of the Bleak Shinobi",
+        "text_uk": "Ця стьобана чорна броня виготовлена в потайному стилі одягу сінобі сьодзоку. Ви маєте перевагу на перевірки Спритності (Скритність), поки носите цю броню. Темрява. Носячи цю броню, ви можете дією чарувати з неї закляття темрява з дистанцією 30 футів. Після використання цією властивістю не можна скористатися знову до наступного світанку.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Стьобана броня",
+          "group": "Легка броня",
+          "cost": null,
+          "weight": "8 фнт.",
+          "armor_class": "11 + модифікатор Спритності",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_vestments-of-the-bleak-shinobi"
+      }
+    },
+    {
+      "source_key": "vom_vial-of-sunlight",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Флакон сонячного світла",
+        "name_en": "Vial of Sunlight",
+        "text_uk": "Цей кришталевий флакон наповнений водою з джерела високо в горах і благословенний жерцями божества зцілення та світла. Ви можете дією змусити флакон випромінювати яскраве світло в радіусі 30 футів і тьмяне світло ще на 30 футів протягом 1 хвилини. Це світло — чисте сонячне, воно завдає шкоди чи незручностей вампірам та іншій нежиті, чутливій до нього. Флаконом не можна скористатися так знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_vial-of-sunlight"
+      }
+    },
+    {
+      "source_key": "vom_vielle-of-weirding-and-warding",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Віела химерних чар і захисту",
+        "name_en": "Vielle of Weirding and Warding",
+        "text_uk": "Струни цього смичкового інструмента ніколи не рвуться. Щоб користуватися цією вієлою, ви мусите володіти струнними інструментами. Істота, що намагається грати на інструменті, не будучи на нього настроєною, мусить встояти в рятівному кидку Мудрості проти КС 15, інакше отримає 2d8 психічного урону. Якщо ви граєте на вієлі як на соматичному компоненті закляття, що змушує ціль стати зачарованою в разі провалу рятівного кидка, ціль має заваду на рятівний кидок.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_vielle-of-weirding-and-warding"
+      }
+    },
+    {
+      "source_key": "vom_vigilant-mug",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Пильний кухоль",
+        "name_en": "Vigilant Mug",
+        "text_uk": "На боці цього бронзового кухля вирізьблено лице імпа, очі якого — пара прозорих синіх кристалів. Очі імпа червоніють, коли в кухоль кладуть або наливають отруту чи отруйну речовину.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_vigilant-mug"
+      }
+    },
+    {
+      "source_key": "vom_vile-razor",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Мерзенна бритва",
+        "name_en": "Vile Razor",
+        "text_uk": "Ця вічно закривавлена пряма бритва завдає рубаного урону замість колотого. Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Нелюдська моторність. Тримаючи кинджал, ви можете виконати дві бонусні дії за свій хід замість однієї. Кожна бонусна дія має бути іншою; ви не можете використати ту саму бонусну дію двічі за хід. Після використання цією властивістю не можна скористатися знову до наступних сутінків. Нечистий поріз. Коли ви влучаєте по істоті атакою ближнього бою кинджалом, ви можете бонусною дією завдати додатково 2d4 некротичного урону. Якщо ви це робите, ціль і кожен її союзник, що бачить цю атаку, мусять встояти в рятівному кидку Мудрості проти КС 15, інакше стануть переляканими на 1 хвилину. Після використання цією властивістю не можна скористатися знову до наступних сутінків.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Кинджал",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 колотий",
+          "properties": "Спритна, легка, метальна (дистанція 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_vile-razor"
+      }
+    },
+    {
+      "source_key": "vom_void-touched-buckler",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Баклер, торкнутий Порожнечею",
+        "name_en": "Void-Touched Buckler",
+        "text_uk": "Цей простий дерев’яно-металевий баклер належав шукачеві пригод, убитому дракончиком Порожнечі (див. «Том звірів»). Десятиліттями він лежав поруч із маленьким розривом у тканині реальності, що вів у зовнішні плани. Відтоді він заплямований Порожнечею. Тримаючи цей щит, ви маєте бонус +1 до КЗ. Цей бонус додається до звичайного бонусу щита до КЗ. Заклик Порожнечі. Тримаючи цей щит, ви можете дією закликати приховану енергію Порожнечі в щиті на 1 хвилину, через що щит огортає темна вирувальна аура. Протягом цього часу, коли істота промахується по вас атакою зброєю, вона мусить встояти в рятівному кидку Мудрості проти КС 17, інакше стане переляканою вами до кінця свого наступного ходу. Крім того, коли істота влучає по вас атакою зброєю, вона має перевагу на кидки атаки зброєю по вас до кінця свого наступного ходу. Ви не можете скористатися цією властивістю щита знову до наступного світанку.",
+        "data": {
+          "item_type": "shield",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_void-touched-buckler"
+      }
+    },
+    {
+      "source_key": "vom_voidskin-cloak",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Плащ зі шкіри Порожнечі",
+        "name_en": "Voidskin Cloak",
+        "text_uk": "Цей чорний як смола плащ вбирає світло й шепоче, коли рухається. На дотик він нагадує тонку шкіру з горбкуватою лускатою текстурою, хоча жодна з цих деталей не видима оку. Поки ви носите цей плащ, ви маєте опір некротичному урону. Коли каптур накинутий, ваше обличчя тоне в тіні, і ви можете бонусною дією спрямувати свій темний погляд на істоту, яку ви бачите в межах 60 футів. Якщо істота бачить вас, вона мусить встояти в рятівному кидку Мудрості проти КС 15, інакше стане переляканою на 1 хвилину. Істота може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху припиняючи дію ефекту на себе. Коли істота встоює в рятівному кидку, плащ не може вплинути на неї знову протягом 24 годин. Накинути чи скинути каптур потребує дії.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_voidskin-cloak"
+      }
+    },
+    {
+      "source_key": "vom_voidwalker",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Мандрівник Порожнечі",
+        "name_en": "Voidwalker",
+        "text_uk": "Ця смуга потьмянілого срібла не має ні прикрас, ні напису, але крижано холодна на дотик. Плями темної корозії на персні постійно, хоч і ледь помітно, рухаються й змінюються, проте цього ніколи не відбувається, поки хтось спостерігає за перснем. Носячи Мандрівника Порожнечі, ви отримуєте вигоди персня вільних дій та персня опору (холод). Він має такі додаткові властивості. Перстень кмітливий і знає, що більшість смертних не хоче мати нічого спільного з Порожнечею напряму. Він також знає, що більшість істот, яким вистачить сили, щоб заволодіти ним, рано чи пізно опиниться в скрутному становищі. Він не переграває, намагаючись підштовхнути господаря кинутися в глибини Порожнечі, а натомість робить себе якомога необхіднішим. Він дає поради й захист, весь час непомітно підштовхуючи господаря до дедалі більшого ризику. Коли він заманює носія в безвихідь, зазвичай на межі смерті, Мандрівник Порожнечі пропонує вихід. Якщо господар погоджується, перстень відкриває браму в Порожнечу, найімовірніше запечатуючи загибель істоти.",
+        "data": {
+          "item_type": "ring",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_voidwalker"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-accompaniment",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка супроводу",
+        "name_en": "Wand of Accompaniment",
+        "text_uk": "Крихітні музичні ноти вигравійовані на боках цієї в іншому простої дерев’яної палички. Вона має 7 зарядів для таких властивостей. Вона щодня на світанку відновлює 1d6 + 1 витрачених зарядів. Якщо ви витрачаєте останній заряд палички, киньте d20. З результатом 1 паличка розсипається з невеликим бахканням. Танець. Тримаючи паличку, ви можете дією витратити 3 заряди, щоб чарувати з неї закляття непоборний танець (КС рятівного кидка 17). Якщо ціль перебуває в зоні властивості «Пісня» цієї палички, вона має заваду на рятівний кидок. Пісня. Тримаючи паличку, ви можете дією витратити 1 заряд, щоб зона в радіусі 30 футів навколо вас наповнилася музикою на 1 хвилину. Тип музики вирішуєте ви, але виконується вона бездоганно. Кожна істота в зоні, що чує музику, має перевагу на рятівні кидки проти оглухання та проти заклять і ефектів, що завдають громового урону.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-accompaniment"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-air-glyphs",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка повітряних гліфів",
+        "name_en": "Wand of Air Glyphs",
+        "text_uk": "Тримаючи цю тонку металеву паличку, ви можете дією змусити її кінчик світитися. Коли ви змахуєте світною паличкою в повітрі, вона лишає за собою слід світла, що дає змогу писати чи малювати на повітрі. Будь-які літери чи зображення, які ви створюєте, висять у повітрі 1 хвилину, а потім згасають.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-air-glyphs"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-bristles",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка щетини",
+        "name_en": "Wand of Bristles",
+        "text_uk": "Ця паличка зроблена зі щетини гігантського кабана, зв’язаної магічною срібною ниткою. Вона важить 1 фунт і має довжину 8 дюймів. Від палички сильно тхне кабаном, і цей запах важко приховати; його відчуває будь-яка істота в межах 10 футів від вас, що має рису «Гострий нюх». Паличка складається з 10 окремих щетинок, і доки в ній є хоч 1 щетинка, щодня на світанку вона відрощує 2 щетинки. Тримаючи паличку, ви можете дією видалити щетинки, щоб викликати один з таких ефектів. Примарний натиск (3 щетинки). Ви кидаєте щетинки в бік однієї істоти, яку бачите. Примарний гігантський кабан кидається на 30 футів до істоти. Якщо шлях примари досягає істоти, ціль мусить встояти в рятівному кидку Спритності проти КС 15, інакше отримає 2d8 силового урону й буде збита з ніг. Трюфель (2 щетинки). Ви саджаєте щетинки в землю, щоб магічно створити трюфель. Споживання гриба відновлює 2d8 хітів.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-bristles"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-depth-detection",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка виявлення глибини",
+        "name_en": "Wand of Depth Detection",
+        "text_uk": "Ця проста дерев’яна паличка має 7 зарядів і щодня на світанку відновлює 1d6 + 1 витрачених зарядів. Тримаючи її, ви можете дією витратити 1 заряд і спрямувати її на водойму чи іншу рідину. Ви дізнаєтеся найглибшу точку рідини або її середню глибину (на ваш вибір). Крім того, ви можете дією витратити 1 заряд, перебуваючи зануреним у рідину, щоб визначити, на скільки ви нижче від її поверхні.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-depth-detection"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-direction",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка напрямку",
+        "name_en": "Wand of Direction",
+        "text_uk": "Ця крива, звита паличка виготовлена з полірованого чорного дерева з маленькою срібною стрілкою на кінчику. Паличка має 3 заряди. Тримаючи її, ви можете витратити 1 заряд дією, щоб паличка запам’ятала ваш шлях довжиною до 1 760 футів руху. Ви можете збільшити довжину шляху, який пам’ятає паличка, на 1 760 футів за кожен додатковий витрачений заряд. Коли ви витрачаєте заряд, щоб паличка запам’ятала ваш поточний шлях, паличка забуває найстаріший шлях довжиною до 1 760 футів, який пам’ятає. Якщо ви хочете повернутися по власних слідах, ви можете бонусною дією активувати стрілку палички. Стрілка веде вас, вказуючи й подумки тягнучи в напрямку, яким вам слід іти. Магія палички дає змогу повертатися тим самим шляхом із повною точністю, попри те що ви заблукали, нічого не бачите чи зазнаєте подібних перешкод орієнтуванню. Паличка не може протидіяти магічним ефектам, через які ви губитеся чи збиваєтеся зі шляху, або розвіювати їх, але може привести вас назад попри деякі магічні перешкоди, наприклад провести вас крізь зону закляття темрява чи вести вас, якщо ви активували паличку, а потім забули дорогу через дію закляття зміна пам’яті на вас. Паличка щодня на світанку відновлює всі витрачені заряди. Якщо ви витрачаєте останній заряд палички, киньте d20. З результатом 1 паличка випрямляється, а стрілка відпадає, через що вона стає немагічною.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-direction"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-drowning",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка потоплення",
+        "name_en": "Wand of Drowning",
+        "text_uk": "Ця паличка наче вирізьблена з кісток великої риби, скріплених разом. Паличка має 3 заряди й щодня на світанку відновлює 1d3 витрачених зарядів. Тримаючи цю паличку, ви можете дією витратити 1 заряд, щоб тонкий струмінь морської води бризнув в істоту, яку ви бачите в межах 60 футів від себе. Якщо ціль може дихати лише повітрям, вона мусить встояти в рятівному кидку Статури проти КС 15, інакше її легені наповнюються згірклою морською водою, і вона починає тонути. Істота, що тоне, задихається протягом кількості раундів, що дорівнює її модифікатору Статури (мінімум 1 раунд). На початку ходу після завершення задухи істота опускається до 0 хітів і помирає, і не може відновлювати хіти чи стабілізуватися, доки знову не зможе дихати. Успішна перевірка Мудрості (Медицина) проти КС 15 видаляє морську воду з легень істоти, що тоне, припиняючи ефект.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-drowning"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-extinguishing",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка гасіння",
+        "name_en": "Wand of Extinguishing",
+        "text_uk": "Ця обвуглена й почорніла дерев’яна паличка має 3 заряди. Тримаючи її, ви можете дією витратити 1 її заряд, щоб загасити немагічне полум’я в межах 10 футів від себе, що не більше за невелике вогнище. Паличка щодня на світанку відновлює всі витрачені заряди. Якщо ви витрачаєте останній заряд палички, киньте d20. З результатом 1 паличка перетворюється на Паличку підпалу.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-extinguishing"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-fermentation",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка бродіння",
+        "name_en": "Wand of Fermentation",
+        "text_uk": "Ця дубова паличка виглядає сильно просоченою якоюсь невідомою рідиною. Паличка має 7 зарядів і щодня на світанку відновлює 1d6 + 1 витрачених зарядів. Якщо ви витрачаєте останній заряд палички, киньте d20. З результатом 1 паличка вибухає клубком чорного диму й знищується. Тримаючи паличку, ви можете дією витратити 1 або більше її зарядів, щоб перетворити немагічну рідину, як-от кров, яблучний сік чи воду, на алкогольний напій. За кожен витрачений заряд ви перетворюєте до 1 галона немагічної рідини на таку саму кількість пива, вина чи іншого міцного напою. Алкоголь перетворюється назад у первісну форму, якщо його не спожили протягом 24 годин після перетворення.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-fermentation"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-flame-control",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка керування полум’ям",
+        "name_en": "Wand of Flame Control",
+        "text_uk": "Ця паличка зроблена з соснової гілки, очищеної від кори й вкритої крапельками застиглої смоли. Паличка має 3 заряди. Якщо ви використовуєте паличку як арканний осередок, чаруючи закляття, що завдає вогняного урону, ви можете в межах чарування витратити 1 заряд, щоб збільшити урон закляття на 1d4. Крім того, тримаючи паличку, ви можете дією витратити 1 її заряд, щоб викликати один з таких ефектів: - Змінити колір будь-якого полум’я в межах 30 футів.\n- Змусити одне полум’я горіти слабше, вдвічі зменшивши дистанцію світла, яке воно випромінює, але горіти вдвічі довше.\n- Змусити одне полум’я горіти яскравіше, подвоївши дистанцію світла, яке воно випромінює, але вдвічі скоротивши тривалість. Паличка щодня на світанку відновлює всі витрачені заряди. Якщо ви витрачаєте останній заряд палички, киньте 1d20. З результатом 1 паличка спалахує й за лічені секунди згоряє на попіл.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-flame-control"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-giggles",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка хихотіння",
+        "name_en": "Wand of Giggles",
+        "text_uk": "Кінчик цієї палички прикрашений пером. Паличка має 3 заряди. Тримаючи її, ви можете дією витратити 1 її заряд і спрямувати паличку на гуманоїда, якого ви бачите в межах 30 футів від себе. Ціль мусить встояти в рятівному кидку Харизми проти КС 10, інакше хихотітиме протягом 1 хвилини. Хихотіння не заважає цілі виконувати дії чи рухатися. Паличка щодня на світанку відновлює всі витрачені заряди. Якщо ви витрачаєте останній заряд палички, киньте 1d20. З результатом 1 паличка перетворюється на Паличку сліз.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-giggles"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-guidance",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка настанови",
+        "name_en": "Wand of Guidance",
+        "text_uk": "Цю тонку металеву паличку увінчує клітка у формі тристоронньої піраміди. Усередині піраміди сидить скляне око. Паличка має 3 заряди. Тримаючи її, ви можете дією витратити 1 її заряд, щоб чарувати з неї закляття настанова. Паличка відновлює всі витрачені заряди на світанку. Якщо ви витрачаєте останній заряд палички, киньте 1d20. З результатом 1 паличка перетворюється на Паличку опору.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-guidance"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-harrowing",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка мук",
+        "name_en": "Wand of Harrowing",
+        "text_uk": "Кінці цієї покрученої дерев’яної палички виключно висохлі. Паличка має 7 зарядів для таких властивостей. Вона щодня на світанку відновлює 1d6 + 1 витрачених зарядів. Якщо ви витрачаєте останній заряд палички, киньте d20. З результатом 1 паличка розсипається на марний білий порошок. Недуга. Тримаючи паличку, ви можете дією витратити 1 заряд, щоб істота, яку ви бачите в межах 60 футів від себе, вкрилася неприємними мокрими виразками. Ціль мусить встояти в рятівному кидку Статури проти КС 15, інакше матиме заваду на всі перевірки Спритності й Харизми протягом 1 хвилини. Уражена істота може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху припиняючи дію ефекту на себе. Біль. Тримаючи паличку, ви можете дією витратити 3 заряди, щоб істоту, яку ви бачите в межах 60 футів від себе, скрутив жахливий біль. Ціль мусить встояти в рятівному кидку Статури проти КС 15, інакше отримає 4d6 некротичного урону, а її швидкість руху зменшиться вдвічі на 1 хвилину. Істота, що мучиться від болю, може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху припиняючи дію ефекту на себе. Якщо ціль також страждає від властивості «Недуга» цієї палички, вона має заваду на рятівний кидок.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-harrowing"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-ignition",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка підпалу",
+        "name_en": "Wand of Ignition",
+        "text_uk": "Тріщини в цій обвугленій і почорнілій дерев’яній паличці світяться, як живе вугілля, але сама паличка лише тепла на дотик. Паличка має 3 заряди. Тримаючи її, ви можете дією витратити 1 її заряд, щоб підпалити один займистий предмет або купу матеріалу (стос паперу, купу хмизу чи подібне) у межах 10 футів від себе, що є Малим або меншим. Паличка щодня на світанку відновлює всі витрачені заряди. Якщо ви витрачаєте останній заряд палички, киньте 1d20. З результатом 1 паличка перетворюється на Паличку гасіння.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-ignition"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-plant-destruction",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка знищення рослин",
+        "name_en": "Wand of Plant Destruction",
+        "text_uk": "Ця паличка зі скам’янілого дерева має 7 зарядів. Тримаючи її, ви можете дією витратити до 3 її зарядів, щоб пошкодити рослину чи рослинну істоту, яку ви бачите в межах 30 футів від себе. Ціль мусить зробити рятівний кидок Статури проти КС 15, отримуючи 2d8 некротичного урону за кожен витрачений вами заряд у разі провалу або половину цього урону в разі успіху. Паличка щодня на світанку відновлює 1d6 + 1 витрачених зарядів. Якщо ви витрачаєте останній заряд палички, киньте 1d20. З результатом 1 паличка розбивається й знищується.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-plant-destruction"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-relieved-burdens",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка полегшення тягарів",
+        "name_en": "Wand of Relieved Burdens",
+        "text_uk": "Ця паличка має 7 зарядів. Тримаючи її, ви можете дією витратити 1 її заряд і торкнутися істоти паличкою. Якщо істота засліплена, зачарована, оглухла, перелякана, паралізована, отруєна або приголомшена, стан знімається з істоти й переноситься на вас. Ви страждаєте від стану впродовж решти його тривалості або доки його не буде знято. Паличка щодня на світанку відновлює 1d6 + 1 витрачених зарядів. Якщо ви витрачаєте останній заряд палички, киньте 1d20. З результатом 1 паличка розсипається на порох і знищується.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-relieved-burdens"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-resistance",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка опору",
+        "name_en": "Wand of Resistance",
+        "text_uk": "Цю тонку дерев’яну паличку увінчує маленька сферична клітка, у якій лежить пірамідальний шматок гематиту. Паличка має 3 заряди. Тримаючи її, ви можете дією витратити 1 її заряд, щоб чарувати закляття опір. Паличка відновлює всі витрачені заряди на світанку. Якщо ви витрачаєте останній заряд палички, киньте 1d20. З результатом 1 паличка перетворюється на Паличку настанови.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-resistance"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-revealing",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка викриття",
+        "name_en": "Wand of Revealing",
+        "text_uk": "Цю паличку прикрашають кришталеві намистини, а вінчає срібна рука з витягнутим вказівним пальцем. Паличка має 3 заряди й щодня на світанку відновлює всі витрачені заряди. Тримаючи її, ви можете дією витратити 1 заряд палички, щоб викрити одну істоту чи предмет у межах 120 футів від себе, що є невидимим або ефірним. Це діє як закляття бачення невидимого, але дозволяє бачити лише ту одну істоту чи предмет. Ця істота чи предмет лишається видимою, поки перебуває в межах 120 футів від вас. Якщо в межах дистанції, коли ви використовуєте паличку, перебуває більше однієї невидимої або ефірної істоти чи предмета, вона викриває найближчу істоту чи предмет, викриваючи невидимі істоти чи предмети раніше за ефірні.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-revealing"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-tears",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка сліз",
+        "name_en": "Wand of Tears",
+        "text_uk": "Верхня половина цієї дерев’яної палички вкрита шипами. Паличка має 3 заряди. Тримаючи її, ви можете дією витратити 1 її заряд і спрямувати паличку на гуманоїда, якого ви бачите в межах 30 футів від себе. Ціль мусить встояти в рятівному кидку Харизми проти КС 10, інакше буде змушена плакати протягом 1 хвилини. Плач не заважає цілі виконувати дії чи рухатися. Паличка щодня на світанку відновлює всі витрачені заряди. Якщо ви витрачаєте останній заряд палички, киньте 1d20. З результатом 1 паличка перетворюється на Паличку хихотіння.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-tears"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-the-timekeeper",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка хронометриста",
+        "name_en": "Wand of the Timekeeper",
+        "text_uk": "Ця гладко відполірована дерев’яна паличка ідеально збалансована в руці. Її рукоять обмотана м’якими шкіряними смужками, а вздовж довжини вона прикрашена химерними чарівними символами. Коли ви використовуєте її, граючи на барабані, ви маєте перевагу на перевірки Харизми (Виступ). Паличка має 5 зарядів для таких властивостей. Вона щодня на світанку відновлює 1d4 + 1 зарядів. Хаотичність. Тримаючи паличку, ви можете дією витратити 2 заряди, щоб змусити одну істоту, яку ви бачите, перекидати ініціативу наприкінці кожного зі своїх ходів протягом 1 хвилини. Неохоча істота, що встояла в рятівному кидку Мудрості проти КС 15, лишається незачепленою. Синхронізація. Тримаючи паличку, ви можете дією витратити 1 заряд, щоб вибрати одну істоту, яку ви бачите і яка ще не ходила цього раунду. Ця істота ходить негайно після вас незалежно від її місця в порядку ініціативи. Неохоча істота, що встояла в рятівному кидку Мудрості проти КС 15, лишається незачепленою.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-the-timekeeper"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-treasure-finding",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка пошуку скарбів",
+        "name_en": "Wand of Treasure Finding",
+        "text_uk": "Ця паличка прикрашена золотою та срібною інкрустацією й увінчана огранованим кристалом. Паличка має 7 зарядів. Тримаючи її, ви можете дією витратити 1 заряд, щоб вимовити її командне слово. Протягом 1 хвилини ви знаєте напрямок і приблизну відстань до найближчого скупчення чи збірки дорогоцінних металів або мінералів у межах 60 футів. Ви можете зосередитися на певному металі чи мінералі, як-от срібло, золото чи діаманти. Якщо цей метал чи мінерал перебуває в межах 60 футів, ви можете визначити всі місця, де він трапляється, і приблизну кількість у кожному місці. Магія палички здатна проникати крізь більшість перешкод, але її блокують 3 фути дерева чи землі, 1 фут каменю, 1 дюйм звичайного металу або тонкий лист свинцю. Ефект припиняється, якщо ви перестаєте тримати паличку. Паличка щодня на світанку відновлює 1d6 + 1 витрачених зарядів. Якщо ви витрачаєте останній заряд палички, киньте d20. З результатом 1 паличка перетворюється на свинець і стає немагічною.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-treasure-finding"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-vapors",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка випарів",
+        "name_en": "Wand of Vapors",
+        "text_uk": "Зелений газ вирує всередині цієї тонкої скляної палички. Паличка має 7 зарядів для таких властивостей. Вона щодня на світанку відновлює 1d6 + 1 витрачених зарядів. Якщо ви витрачаєте останній заряд палички, киньте d20. З результатом 1 паличка розбивається на сотні кристалічних уламків, а газ усередині розсіюється. Туманна хмара. Тримаючи паличку, ви можете дією витратити 1 або більше її зарядів, щоб чарувати з неї закляття туманна хмара. За 1 заряд ви чаруєте версію закляття 1-го рівня. Ви можете збільшувати рівень комірки закляття на один за кожен додатковий витрачений заряд. Газоподібна втеча. Коли вас атакують, поки ви тримаєте цю паличку, ви можете реакцією витратити 3 її заряди, щоб перетворити себе й усе, що на вас надіто та що ви несете, на хмару зеленого туману до початку вашого наступного ходу. Поки ви є хмарою зеленого туману, ви маєте опір немагічному урону і вас не можна схопити чи стримати. У цій формі ви також не можете говорити чи маніпулювати предметами, будь-які предмети, що ви їх носили чи тримали, не можна впустити, використати чи іншим чином взаємодіяти з ними, і ви не можете атакувати чи чарувати закляття.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-vapors"
+      }
+    },
+    {
+      "source_key": "vom_wand-of-windows",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Паличка вікон",
+        "name_en": "Wand of Windows",
+        "text_uk": "Ця прозора кришталева паличка має 3 заряди. Ви можете дією витратити 1 заряд і торкнутися паличкою будь-якого немагічного предмета. Паличка робить частину предмета, до 1 фута в квадраті й 6 дюймів завглибшки, прозорою на 1 хвилину. Ефект припиняється, якщо ви перестаєте тримати паличку. Паличка щодня на світанку відновлює 1d3 витрачених зарядів. Якщо ви витрачаєте останній заряд палички, киньте 1d20. З результатом 1 паличка повільно каламутніє, доки не стане повністю непрозорою й немагічною.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wand-of-windows"
+      }
+    },
+    {
+      "source_key": "vom_ward-against-wild-appetites",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Оберіг від диких апетитів",
+        "name_en": "Ward Against Wild Appetites",
+        "text_uk": "Сімнадцять тваринних зубів різних розмірів висять разом на простій шкіряній стрічці, і кожен зуб пофарбований в інший колір пігментами з рослин, що ростуть у первісних лісах. Коли звір або чудовисько з Інтелектом 4 чи нижче націлює на вас атаку, вона має заваду на кидок атаки, якщо атака є укусом. Щоб отримати цю вигоду, ви мусите носити намисто.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ward-against-wild-appetites"
+      }
+    },
+    {
+      "source_key": "vom_warding-icon",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Захисний образок",
+        "name_en": "Warding Icon",
+        "text_uk": "Цей різьблений шматок напівдорогоцінного каменю зазвичай має форму ангельської постаті або щита з вирізьбленою захисною руною, і його зазвичай носять прикріпленим до одягу або на шиї на ланцюжку чи шнурку. Носячи камінь, ви маєте короткі передчуття небезпеки й отримуєте бонус +2 до ініціативи, якщо ви не недієздатні.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_warding-icon"
+      }
+    },
+    {
+      "source_key": "vom_warlocks-aegis",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Егіда чаклуна",
+        "name_en": "Warlock's Aegis",
+        "text_uk": "Коли ви настроюєтеся на цей непримітний шкіряний обладунок, символи, пов’язані з вашим покровителем, випалюються на шкірі, а кольори обладунку змінюються на ті, що найтісніше пов’язані з вашим покровителем. Носячи цей обладунок, ви можете дією витратити комірку закляття, щоб збільшити свій КЗ на значення, що дорівнює вашому модифікатору Харизми, на наступні 8 годин. Обладунком не можна скористатися так знову до наступного світанку.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкіряна броня",
+          "group": "Легка броня",
+          "cost": null,
+          "weight": "10 фнт.",
+          "armor_class": "11 + модифікатор Спритності",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_warlocks-aegis"
+      }
+    },
+    {
+      "source_key": "vom_warrior-shabti",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шабті-воїн",
+        "name_en": "Warrior Shabti",
+        "text_uk": "Виготовлені, щоб служити замість мертвих у потойбічному житті, шабті часто використовуються живими для власних цілей. Ці статуетки заввишки 1 фут виготовлені з кераміки, каменю або теракоти й вдягнені в спорядження, що вказує на їхню функцію. Якщо ви дією вимовите командне слово й кинете шабті в точку на землі в межах 30 футів від себе, воно виросте до Середнього конструкта, що виконує завдання, для яких його створено. Якщо простір, де шабті мало б вирости, зайнятий іншими істотами чи предметами, або якщо для шабті бракує місця, воно не росте. Якщо в описі окремого шабті не зазначено іншого, шабті-слуга використовує статистику оживленого обладунка, окрім того, що КЗ шабті-слуги дорівнює 13, і воно не має дій «Мультиатака» чи «Удар». Коли шабті нерухоме, його неможливо відрізнити від керамічної, кам’яної чи теракотової статуї, а не від обладунку. Шабті дружнє до вас і ваших супутників і діє негайно після вас. Воно розуміє ваші мови й виконує ваші усні накази (жодної дії з вашого боку не потрібно, якщо інше не зазначено в описі шабті). Якщо ви не віддаєте наказів, шабті виконує дію Ухилення й жодних інших дій. Шабті існує протягом тривалості, особливої для кожного шабті. Наприкінці тривалості воно повертається до форми статуетки. Воно достроково повертається до форми статуетки, якщо його хіти падають до 0 або якщо ви дією вимовляєте командне слово знову, торкаючись його. Коли шабті знову стає статуеткою, його властивістю не можна скористатися знову, доки не мине певний час, зазначений в описі шабті. Шабті-ремісник (Незвичайне). Це шабті носить шкіряний фартух і несе інструменти свого ремесла. Кожне ремісниче шабті вправне в одному ремеслі — зброярстві, гончарстві, теслярстві чи іншому — і володіє відповідним реманентом ремісника. Ви можете дією наказати шабті виготовити один немагічний предмет у межах його вправності, якщо ви надасте йому сировину для цього. Шабті працює з неймовірною швидкістю, потребуючи лише 10 хвилин на кожні 100 зм вартості предмета, щоб завершити завдання. Ремісниче шабті ніколи не може створювати магічні предмети. Коли воно завершує завдання, шабті повертається до форми статуетки, і його не можна використати знову, доки не мине кількість годин, що дорівнює подвійній ринковій вартості виготовленого предмета в золотих монетах (мінімум 10 годин). Шабті-захисник (Незвичайне). Це шабті несе щит, що збільшує його КЗ на 2. Ви можете бонусною дією наказати шабті або захищати вас, або дошкуляти ворогові, якого ви бачите в межах 30 футів від себе. Якщо шабті захищає вас, кожна істота в межах 5 футів від шабті має заваду на кидки атаки зброєю ближнього бою по вас. Якщо шабті дошкуляє істоті, кожна істота в межах 5 футів від шабті має перевагу на кидки атаки зброєю ближнього бою по цій істоті. Шабті лишається активним до 8 годин, після чого повертається до форми статуетки й не може бути використане знову, доки не мине 3 дні. Шабті-копач (Незвичайне). Шабті несе лопату й кирку. Ви можете наказати шабті виконувати земляні роботи за вашими вказівками. Шабті може обробляти куб землі чи бруду з ребром 10 футів будь-яким способом (копати яму чи рів, насипати вал або подібне), що займає 1 хвилину. Шабті може обробляти куб каменю з ребром 10 футів подібним чином, але це займає 10 хвилин. Шабті може працювати до 1 години, перш ніж повернутися до форми статуетки. Після використання шабті не можна використати знову, доки не мине 2 дні. Шабті-фермер (Рідкісне). Це шабті несе землеробські знаряддя. Якщо ви активуєте його в місцевості з достатньою кількістю ґрунту та кліматом, придатним для вирощування врожаю, шабті починає обробляти землю й садити насіння, яке воно несе і яке магічно поповнюється, поки воно у формі статуетки. Шабті доглядає свого поля, магічно доводячи врожай до повного дозрівання й збираючи його протягом 8 годин. Урожаю достатньо, щоб прогодувати до дванадцяти істот протягом 7 днів, і врожай лишається їстівним 30 днів, перш ніж зіпсується. Крім того, шабті може витратити 10 хвилин на садіння магічних культур. Магічним культурам потрібно 30 хвилин, щоб вирости й бути зібраними, і 30 хвилин, щоб їх з’їсти. До дванадцяти істот можуть з’їсти магічні культури, отримуючи вигоди, ніби вони скуштували бенкету героїв. Вигоди не діють, доки не мине 30 хвилин після збору врожаю, і всі недоїдені культури зникають у цей момент. Щойно шабті виконає будь-яку з двох функцій, воно повертається до форми статуетки й не може бути використане знову, доки не мине 30 днів. Шабті-цілитель (Дуже рідкісне). Це шабті вдягнене в учені шати й несе сумку з медичним приладдям. Воно володіє набором цілителя, має Медицину +7 і доглядає рани ваші та ваших супутників. Якщо йому наказано надавати допомогу, коли ви робите короткий відпочинок, шабті може доглянути рани до шести істот протягом години. Кожна істота, яка витрачає кістки хітів, щоб відновити хіти під час цього короткого відпочинку, збільшує кількість, отриману за кожну кістку хітів, на 2, до максимального числа, яке можна викинути. Шабті слідує за вами й доглядає рани ваші та ваших супутників, як вказано, до 8 годин, перш ніж повернутися до форми статуетки. Поки шабті активне, ви можете бонусною дією наказати йому чарувати лікування ран (версія 4-го рівня), менше відновлення або захист від отрути на одну істоту, яку ви бачите в межах 30 футів від себе, у його наступний хід. Шабті може чарувати кожне закляття лише один раз. Коли воно начаровує всі три закляття, шабті повертається до форми статуетки, навіть якщо його звичайна тривалість не закінчилася. Після використання шабті не можна використати знову, доки не мине 5 днів. Шабті-воїн (Рідкісне). Це шабті володіє списом і несе щит, що збільшує його КЗ на 2. Це шабті має дії «Мультиатака» та «Удар» оживленого обладунка, окрім того, що Удар шабті завдає колотого урону замість дробильного, звичайного для Удару оживленого обладунка. Це шабті може розуміти й виконувати доволі складні накази, як-от нести варту, поки ви та ваші супутники відпочиваєте, або охороняти кімнату й пропускати чи випускати лише певних істот. Шабті слідує за вами й діє за вашими вказівками до 8 годин або доки його хіти не впадуть до 0, і тоді воно повертається до форми статуетки. Після використання шабті не можна використати знову, доки не мине 5 днів.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_warrior-shabti"
+      }
+    },
+    {
+      "source_key": "vom_wave-chain-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кольчуга хвиль",
+        "name_en": "Wave Chain Mail",
+        "text_uk": "Ряди кілець цієї броні, поки її носять, наче припливають і відпливають, як хвилі. Атаки по вас мають заваду, поки щонайменше половина вашого тіла занурена у воду. Крім того, коли вас атакують, ви можете реакцією перетворити все тіло або його частину на воду, отримуючи імунітет до дробильного, колотого й рубаного урону від немагічної зброї до кінця ходу нападника. Після використання цією властивістю броні не можна скористатися знову до наступного світанку.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кольчуга",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "55 фнт.",
+          "armor_class": "16",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": "Сила 13"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wave-chain-mail"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_flood-charm",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Оберіг від потопу",
+        "name_en": "Flood Charm",
+        "text_uk": "Цей гладенький синьо-сірий камінь вирізьблено стилізованими хвилями або рядами хвилястих ліній. Коли ви перебуваєте у воді, надто глибокій, щоб стояти, оберіг активується. Ви автоматично стаєте достатньо плавучим, щоб випливти на поверхню, якщо вас не схоплено й не стримано. Якщо ви не можете випливти — наприклад, якщо вас схоплено чи стримано, або якщо вода повністю заповнює простір, — оберіг оточує вас бульбашкою повітря, придатного для дихання, яка тримається 5 хвилин. Коли тривалість повітряної бульбашки спливає або коли ви залишаєте воду, дія оберега закінчується, і він стає немагічним каменем.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_flood-charm"
+      }
+    },
+    {
+      "source_key": "vom_flute-of-saurian-summoning",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Флейта виклику ящерів",
+        "name_en": "Flute of Saurian Summoning",
+        "text_uk": "Ця луската флейта з кігтями має мускусний запах, а коли в неї дмуть, вона видає хижий, пронизливий рев із рептилійними відтінками. Щоб користуватися цією флейтою, ви маєте володіти духовими інструментами. Ви можете дією зіграти на флейті й викликати динозаврів. Це працює як закляття виклик тварин, окрім того що викликані вами тварини мають бути динозаврами або ящірками розміру Середнього чи більшими. Динозаври лишаються на 1 годину, доки не помруть або доки ви не відпустите їх бонусною дією. Флейтою не можна знову викликати динозаврів до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_flute-of-saurian-summoning"
+      }
+    },
+    {
+      "source_key": "vom_fly-whisk-of-authority",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Мухогонка влади",
+        "name_en": "Fly Whisk of Authority",
+        "text_uk": "Якщо ви дією змахнете цією мухогонкою, ви маєте перевагу на перевірки Харизми (Залякування) та Харизми (Переконання) протягом 10 хвилин. Ви не можете знову використати мухогонку так до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_fly-whisk-of-authority"
+      }
+    },
+    {
+      "source_key": "vom_fog-stone",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Туманний камінь",
+        "name_en": "Fog Stone",
+        "text_uk": "Цей камінь для пращі вирізьблено так, що він схожий на пухнасту хмару. Зазвичай 1d4 + 1 туманних каменів трапляються разом. Коли ви випускаєте камінь із пращі, він під час польоту перетворюється на мініатюрну хмару й створює сферу туману радіусом 20 футів із центром на цілі або в точці влучання. Сфера розповсюджується за кути, а її область сильно затемнена. Вона тримається 10 хвилин або доки вітер середньої чи більшої швидкості (щонайменше 10 миль на годину) не розвіє її.",
+        "data": {
+          "item_type": "ammunition",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_fog-stone"
+      }
+    },
+    {
+      "source_key": "vom_forgefire-maul",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Молот ковальського вогню",
+        "name_en": "Forgefire Maul",
+        "text_uk": "Навершя цієї зброї має форму ковадла, а прикрашають його гравіювання вогню та чарівних рун. Ви можете бонусною дією вимовити командне слово цієї магічної зброї, через що її навершя розжарюється до червоного. Поки навершя розжарене, зброя завдає цілі, у яку влучає, додатково 1d6 вогняного урону. Навершя зброї, схоже на ковадло, лишається розжареним, доки ви не вимовите командне слово знову бонусною дією або доки не впустите чи не заховаєте зброю. Коли ви викидаєте 20 на кидку атаки цією зброєю проти цілі, яка тримає чи носить металевий предмет, наприклад металеву зброю або металеву броню, ціль отримує додатково 1d4 вогняного урону, а металевий предмет розжарюється до червоного на 1 хвилину. Поки предмет розжарений, а істота досі носить або тримає його, вона отримує 1d4 вогняного урону на початку кожного свого ходу.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Молот",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "2d6 дробильний",
+          "properties": "Дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_forgefire-maul"
+      }
+    },
+    {
+      "source_key": "vom_forgefire-warhammer",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Бойовий молот ковальського вогню",
+        "name_en": "Forgefire Warhammer",
+        "text_uk": "Навершя цієї зброї має форму ковадла, а прикрашають його гравіювання вогню та чарівних рун. Ви можете бонусною дією вимовити командне слово цієї магічної зброї, через що її навершя розжарюється до червоного. Поки навершя розжарене, зброя завдає цілі, у яку влучає, додатково 1d6 вогняного урону. Навершя зброї, схоже на ковадло, лишається розжареним, доки ви не вимовите командне слово знову бонусною дією або доки не впустите чи не заховаєте зброю. Коли ви викидаєте 20 на кидку атаки цією зброєю проти цілі, яка тримає чи носить металевий предмет, наприклад металеву зброю або металеву броню, ціль отримує додатково 1d4 вогняного урону, а металевий предмет розжарюється до червоного на 1 хвилину. Поки предмет розжарений, а істота досі носить або тримає його, вона отримує 1d4 вогняного урону на початку кожного свого ходу.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Бойовий молот",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 дробильний",
+          "properties": "Універсальна (1d10)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_forgefire-warhammer"
+      }
+    },
+    {
+      "source_key": "vom_fountmail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Джерельна кольчуга",
+        "name_en": "Fountmail",
+        "text_uk": "Ця броня — сліпучо-біла кольчуга з комірем із сталі кольору алебастру, що закриває частину обличчя. Ви отримуєте бонус +3 до КЗ, поки носите цю броню. Крім того, ви отримуєте такі вигоди: - Ви додаєте свої модифікатори Сили та Мудрості на додачу до модифікатора Статури до всіх кидків, коли витрачаєте кістки хітів, щоб відновити хіти. - Ви не можете бути переляканими. - Ви маєте опір до некротичного урону.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Латна броня",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "65 фнт.",
+          "armor_class": "18",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": "Сила 15"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_fountmail"
+      }
+    },
+    {
+      "source_key": "vom_freerunner-rod",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Жезл вільного бігуна",
+        "name_en": "Freerunner Rod",
+        "text_uk": "Цей жезл, улюблений друїдами та слідопитами рівнин, утворено щільно переплетеними пасмами трави, скріпленими додатковими жорсткими вузлуватими травинками. Поки ви тримаєте його й перебуваєте на луках, ви не залишаєте слідів чи інших ознак свого проходу й можете проходити крізь немагічні рослини, не сповільнюючись через них і не отримуючи від них шкоди, якщо вони мають колючки, шипи чи подібну небезпеку. Крім того, звірі з Інтелектом 3 або нижче, що мешкають на луках, повинні досягти успіху в рятівному кидку Харизми проти КС 15, щоб атакувати вас. Жезл має 10 зарядів і щодня на світанку відновлює 1d6 + 4 витрачені заряди. Якщо ви витратите останній заряд, киньте d20. Якщо випаде 1, жезл розсипається на купку трав’яного насіння й руйнується. Серед насіння лежить 1d10 ягід, які можна їсти так, наче їх створено закляттям чарівна ягода.",
+        "data": {
+          "item_type": "rod",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_freerunner-rod"
+      }
+    },
+    {
+      "source_key": "vom_frost-pellet",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Морозна кулька",
+        "name_en": "Frost Pellet",
+        "text_uk": "Ця гумиста кулька, виготовлена зі слизової оболонки шлунка диявольської акули (див. «Кодекс істот»), холодна на дотик. Коли ви ковтаєте кульку, ви відчуваєте здуття й маєте імунітет до урону холодом на 1 годину. Один раз до завершення тривалості ви можете виплюнути конус холодної води завдовжки 30 футів. Кожна істота в конусі мусить зробити рятівний кидок Статури проти КС 15. У разі провалу істота отримує 6d8 урону холодом і відштовхується на 10 футів від вас. У разі успіху істота отримує половину урону й не відштовхується.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_frost-pellet"
+      }
+    },
+    {
+      "source_key": "vom_frostfire-lantern",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ліхтар морозного вогню",
+        "name_en": "Frostfire Lantern",
+        "text_uk": "Поки полум’я в цьому оздобленому мітриловому ліхтарі горить, воно стає синім і випромінює холодне блакитне тьмяне світло в радіусі 30 футів. Після того як полум’я ліхтаря горіло 1 годину, його не можна запалити знову до наступного світанку. Ви можете погасити полум’я ліхтаря раніше, щоб скористатися ним пізніше. Віднімайте час, що воно горіло, з кроком в 1 хвилину від загального часу горіння ліхтаря. Коли істота вперше за хід входить у світло ліхтаря або починає там свій хід, вона мусить досягти успіху в рятівному кидку Статури проти КС 17, інакше стане вразливою до урону холодом до початку свого наступного ходу. Коли ви запалюєте ліхтар, виберіть до чотирьох істот, яких ви бачите в межах 30 футів від вас, зокрема можете вибрати й себе. Обрані істоти мають імунітет до цього ефекту світла ліхтаря.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_frostfire-lantern"
+      }
+    },
+    {
+      "source_key": "vom_frungilator",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Фрунґілятор",
+        "name_en": "Frungilator",
+        "text_uk": "Ця дивної форми річ нагадує розплавлену чарівну паличку або дивний наріст, відколотий від чарівних дерев давніх планів. Паличка має 5 зарядів і щодня на заході сонця відновлює 1d4 + 1 заряд. Тримаючи її, ви можете дією витратити 1 її заряд і націлити її на ціль у межах 60 футів від вас. Ціль має бути істотою. Коли паличку активовано, вона фрунґує істот у матрицю хаосу, яка робить… щось. Киньте d10 і зверніться до наведеної нижче таблиці, щоб визначити ці непередбачувані ефекти (жоден із них не є особливо добрим). Більшість ефектів можна зняти розвіюванням магії, вищим відновленням або потужнішою магією. | d10 | Ефект фрунґілятора |\n| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| 1 | Навколо розлітаються блискучі іскри. Ви охоплені іскристим світлом до кінця вашого наступного ходу, наче вас обрано ціллю закляття вогонь фей. |\n| 2 | Ціль замуровується в кристал порожнечі й одразу починає задихатися. Істота, зокрема й ціль, може своєю дією розбити кристал порожнечі, досягнувши успіху в перевірці Сили проти КС 10. Також кристал порожнечі можна атакувати й зруйнувати (КЗ 12; хіти 4; імунітет до отруйного та психічного урону). |\n| 3 | Багряний вогонь порожнечі охоплює ціль. Вона мусить зробити рятівний кидок Статури проти КС 13, отримуючи 4d6 вогняного урону в разі провалу або половину цього урону в разі успіху. |\n| 4 | Кров цілі перетворюється на лід. Вона мусить зробити рятівний кидок Статури проти КС 13, отримуючи 6d6 урону холодом у разі провалу або половину цього урону в разі успіху. |\n| 5 | Ціль здіймається вертикально вгору на обрану вами висоту, що не перевищує 60 футів. Ціль висить там до початку свого наступного ходу. Коли цей ефект закінчується, ціль м’яко опускається на землю. |\n| 6 | Ціль починає говорити на 10 хвилин фейською мовою навпаки. Поки вона говорить так, ціль не може спілкуватися словами з істотами, що не є феями, і не може чарувати закляття з вербальними компонентами. |\n| 7 | По тілі цілі розквітають золоті квіти. Вона засліплена до кінця свого наступного ходу. |\n| 8 | Ціль мусить досягти успіху в рятівному кидку Статури проти КС 13, інакше вона й усе її спорядження набуде газоподібної форми до кінця її наступного ходу. Цей ефект у решті працює як закляття газоподібна форма. |\n| 9 | Ціль мусить досягти успіху в рятівному кидку Мудрості проти КС 15, інакше вона заворожено вдивлятиметься у власні ступні чи кінцівки до кінця свого наступного ходу. Поки ціль заворожена, вона недієздатна. |\n| 10 | Із фрунґілятора виривається гігантський промінь сили в бік цілі. Кожна істота на лінії завширшки 5 футів між вами та ціллю мусить зробити рятівний кидок Спритності проти КС 16, отримуючи 4d12 силового урону в разі провалу або половину цього урону в разі успіху. |",
+        "data": {
+          "item_type": "wand",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_frungilator"
+      }
+    },
+    {
+      "source_key": "vom_fulminar-bracers",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Наручі фульмінара",
+        "name_en": "Fulminar Bracers",
+        "text_uk": "Стилізовані зображення котоподібних блискавичних елементалів, відомих як фульмінари (див. «Кодекс істот»), вкривають зовнішні поверхні цих масивних срібних наручів. Поки ви носите ці наручі, блискавки безневинно тріскотять вашими руками, і ви маєте опір до урону блискавкою та громового урону. Наручі мають 3 заряди. Ви можете дією витратити 1 заряд, щоб створити блискавичні кайдани, які скують до двох істот, яких ви бачите в межах 60 футів від вас. Кожна ціль мусить зробити рятівний кидок Спритності проти КС 15. У разі провалу ціль отримує 4d6 урону блискавкою й стає стриманою на 1 хвилину. У разі успіху ціль отримує половину урону й не стає стриманою. Стримана істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи цей ефект на собі. Наручі щодня на світанку відновлюють усі витрачені заряди. Наручі також відновлюють 1 заряд щоразу, коли ви отримуєте 10 урону блискавкою, поки носите їх.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_fulminar-bracers"
+      }
+    },
+    {
+      "source_key": "vom_gale-javelin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Метальний спис шквалу",
+        "name_en": "Gale Javelin",
+        "text_uk": "Металеве вістря цього метального списа прикрашають три маленькі крила. Коли ви вимовляєте командне слово, роблячи цією магічною зброєю атаку зброєю дальнього бою, польотом метального списа повітрям слідує закручений вихор вітру. Проведіть лінію між вами та ціллю вашої атаки; кожна істота в межах 10 футів від цієї лінії мусить зробити рятівний кидок Сили проти КС 13. У разі провалу істота відштовхується назад на 10 футів і стає збитою з ніг. Крім того, якщо ця атака зброєю дальнього бою влучає, ціль мусить зробити рятівний кидок Сили проти КС 13. У разі провалу ціль відштовхується назад на 15 футів і стає збитою з ніг. Властивість метального списа не можна використати знову до наступного світанку. Тим часом ним і далі можна користуватися як магічною зброєю.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Метальний спис",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 колотий",
+          "properties": "Метальна (дистанція 30/120)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_gale-javelin"
+      }
+    },
+    {
+      "source_key": "vom_garments-of-winters-knight",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шати зимового лицаря",
+        "name_en": "Garments of Winter's Knight",
+        "text_uk": "Цей біло-блакитний вбір створено в стилі шляхти фей, і він розрахований як на рух, так і на захист. Численні шари й сніжні деталі цього одягу не залишають сумнівів, що той, хто його носить, пов’язаний із зимовою королевою фей. Поки ви носите цей вбір, ви отримуєте такі вигоди: - Якщо ви не носите броні, ваш базовий клас захисту дорівнює 15 + ваш модифікатор Спритності.\n- Щоразу, коли істота в межах 5 футів від вас влучає по вас атакою ближнього бою, тканина викрадає тепло з навколишнього повітря, і нападник отримує 2d8 урону холодом.\n- Вас не можна зачарувати, і ви маєте імунітет до урону холодом.\n- Ви можете бонусною дією простягнути свої чуття назовні, щоб виявити присутність фей. До початку вашого наступного ходу ви знаєте розташування будь-якої феї в межах 60 футів від вас.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_garments-of-winters-knight"
+      }
+    },
+    {
+      "source_key": "vom_gauntlet-of-the-iron-sphere",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Рукавиця залізної сфери",
+        "name_en": "Gauntlet of the Iron Sphere",
+        "text_uk": "Цю важку рукавицю прикрашає оніксовий камінь. Поки ви носите цю рукавицю, ваші беззбройні удари завдають 1d8 дробильного урону замість урону, звичайного для беззбройного удару, і ви отримуєте бонус +1 до кидків атаки й урону беззбройними ударами. Крім того, ваші беззбройні удари завдають подвійного урону предметам і спорудам. Якщо ви тримаєте в руці фунт сирої залізної руди, поки носите рукавицю, ви можете дією вимовити командне слово рукавиці й викликати Залізну сферу (див. «Кодекс істот»). Залізна сфера лишається на 1 годину або доки не помре. Вона дружня до вас і ваших супутників. Киньте ініціативу для залізної сфери, яка має власні ходи. Вона виконує будь-які усні команди, які ви їй віддаєте (ваша дія для цього не потрібна). Якщо ви не віддаєте залізній сфері жодних команд, вона захищається від ворожих істот, а в решті не виконує жодних дій. Рукавицею не можна скористатися так знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_gauntlet-of-the-iron-sphere"
+      }
+    },
+    {
+      "source_key": "vom_gazebo-of-shade-and-shelter",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Альтанка тіні та прихистку",
+        "name_en": "Gazebo of Shade and Shelter",
+        "text_uk": "Ви можете дією поставити цю 3-дюймову піщану статуетку альтанки на землю й вимовити її командне слово. Протягом наступних 5 хвилин піщана альтанка виростає в повнорозмірну альтанку, яка лишається на 8 годин або доки ви не вимовите командне слово, що повертає її до вигляду піщаникової статуетки. Стовпи альтанки зроблено зі стовбурів пальм, а її дах — з пальмового листя. Підлога рівна, чиста, суха й зроблена з пальмового листя. Атмосфера всередині альтанки комфортна й суха, незалежно від погоди надворі. Ви можете наказати, щоб усередині стало тьмяно освітлено або темно. Стіни альтанки непрозорі ззовні й здаються дерев’яними, але зсередини вони прозорі й нагадують тонку тканину. Коли альтанку активовано, на боці, зверненому до вас, є отвір. Отвір має 5 футів завширшки та 10 футів заввишки й відчиняється та зачиняється за вашою командою, яку ви можете вимовити бонусною дією, перебуваючи в межах 10 футів від отвору. Щойно зачинений, отвір має імунітет до закляття відмикання та подібної магії, як-от магія дзвіночка відмикання. Альтанка має 20 футів у діаметрі та 10 футів заввишки. Вона зроблена з піщанику, попри свій дерев’яний вигляд, а її магія не дає її перекинути. Вона має 100 хітів, імунітет до немагічних атак, окрім облогової зброї, і опір до всього іншого урону. В альтанці є грубе обладнання: вісім простих нар і довгий низький стіл, оточений вісьмома циновками. Три зі стовпів стін несуть плоди: один кокос, один фінік і одну смокву. Біля основи четвертого стовпа стіни розташований невеликий басейн чистої прохолодної води. Дерева й басейн забезпечують достатньо їжі та води для до 10 людей. Меблі та інші предмети всередині альтанки розсіюються димом, якщо їх винести з альтанки. Коли альтанка повертається до вигляду статуетки, усіх істот усередині викидає у вільні простори найближче до входу в альтанку. Один раз використану, альтанку не можна використати знову до наступних сутінків. Якщо її хіти опустяться до 0, альтанку не можна використати знову, доки не мине 7 днів.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_gazebo-of-shade-and-shelter"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-breastplate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська кіраса",
+        "name_en": "Ghost Barding Breastplate",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кіраса",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "20 фнт.",
+          "armor_class": "14 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-breastplate"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-chain-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська кольчуга",
+        "name_en": "Ghost Barding Chain Mail",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кольчуга",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "55 фнт.",
+          "armor_class": "16",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": "Сила 13"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-chain-mail"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-chain-shirt",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська кольчужна сорочка",
+        "name_en": "Ghost Barding Chain Shirt",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кольчужна сорочка",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "20 фнт.",
+          "armor_class": "13 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-chain-shirt"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-half-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарний кінський напівпанцир",
+        "name_en": "Ghost Barding Half Plate",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Напівпанцир",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "40 фнт.",
+          "armor_class": "15 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-half-plate"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-hide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська шкура",
+        "name_en": "Ghost Barding Hide",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкура",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "12 фнт.",
+          "armor_class": "12 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-hide"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-leather",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська шкіряна броня",
+        "name_en": "Ghost Barding Leather",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкіряна броня",
+          "group": "Легка броня",
+          "cost": null,
+          "weight": "10 фнт.",
+          "armor_class": "11 + модифікатор Спритності",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-leather"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-padded",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська стьобана броня",
+        "name_en": "Ghost Barding Padded",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Стьобана броня",
+          "group": "Легка броня",
+          "cost": null,
+          "weight": "8 фнт.",
+          "armor_class": "11 + модифікатор Спритності",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-padded"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська латна броня",
+        "name_en": "Ghost Barding Plate",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Латна броня",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "65 фнт.",
+          "armor_class": "18",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": "Сила 15"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-plate"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-ring-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська кільчаста броня",
+        "name_en": "Ghost Barding Ring Mail",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кільчаста броня",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "40 фнт.",
+          "armor_class": "14",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-ring-mail"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-scale-mail",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська луската броня",
+        "name_en": "Ghost Barding Scale Mail",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Луската броня",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "45 фнт.",
+          "armor_class": "14 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-scale-mail"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-splint",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська пластинчаста броня",
+        "name_en": "Ghost Barding Splint",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Пластинчаста броня",
+          "group": "Важка броня",
+          "cost": null,
+          "weight": "60 фнт.",
+          "armor_class": "17",
+          "damage": null,
+          "properties": null,
+          "stealth": "Завада",
+          "strength": "Сила 15"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-splint"
+      }
+    },
+    {
+      "source_key": "vom_ghost-barding-studded-leather",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна кінська шкіряна броня з заклепками",
+        "name_en": "Ghost Barding Studded Leather",
+        "text_uk": "Ця броня блакитно-зелена й напівпрозора. Вона важить лише 1 фунт, і якщо звичайна броня такого виду накладає заваду на перевірки Спритності (Скритність) або має вимогу до Сили, то ця її версія — ні. Базовий клас захисту броні діє лише проти атак нежиті й не захищає від жодних інших атак. Коли звір носить цю броню, він отримує бонус +1 до КЗ проти атак нежиті та має перевагу на рятівні кидки проти заклять і особливих здібностей нежиті.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкіряна броня з заклепками",
+          "group": "Легка броня",
+          "cost": null,
+          "weight": "13 фнт.",
+          "armor_class": "12 + модифікатор Спритності",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-barding-studded-leather"
+      }
+    },
+    {
+      "source_key": "vom_ghost-dragon-horn",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ріг примарного дракона",
+        "name_en": "Ghost Dragon Horn",
+        "text_uk": "Луска мертвих драконів вкриває цей дерев’яний вигнутий ріг. Ви можете дією вимовити командне слово рога, а потім засурмити в нього, і він випускає хвилю в конусі 30 футів, що містить верещачі примарні драконячі голови. Кожна істота в конусі мусить зробити рятівний кидок Мудрості проти КС 17. У разі провалу істота отримує 5d10 психічного урону й стає переляканою вами на 1 хвилину. У разі успіху істота отримує половину урону й не стає переляканою. Перелякана ціль може повторювати рятівний кидок Мудрості наприкінці кожного свого ходу, у разі успіху припиняючи цей ефект на собі. Дракони мають заваду на рятівний кидок і отримують 10d10 психічного урону замість 5d10. Якщо дракон отримує урон від верескливого ревіння рога, рог має 20 відсотків шансу вибухнути. Вибух завдає тому, хто сурмить, 10d10 психічного урону й руйнує ріг. Щойно ви використали ріг, його не можна використати знову до наступного світанку. Якщо ви вб’єте дракона, тримаючи чи несучи ріг, ви відновлюєте можливість користуватися рогом.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-dragon-horn"
+      }
+    },
+    {
+      "source_key": "vom_ghost-thread",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Примарна нитка",
+        "name_en": "Ghost Thread",
+        "text_uk": "Більша частина цього завдовжки в милі пасма зачарованого шовку, створеного фазовими павуками, перебуває на Ефірному плані. Лише кілька дюймів на кожному кінці постійно існують на Матеріальному плані, і ними можна користуватися, як будь-якою звичайною ниткою. Істоти, які користуються нею для орієнтування, можуть дійти від одного кінця до іншого, ведучи рукою вздовж нитки, що входить у Матеріальний план під їхнім дотиком. Якщо нитку впустити або перерізати (КЗ 8, 1 хіт), вона зникає назад в Ефірний план за 2d6 раундів.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghost-thread"
+      }
+    },
+    {
+      "source_key": "vom_ghoul-light",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Світло гуля",
+        "name_en": "Ghoul Light",
+        "text_uk": "Цей спрямований ліхтар світить як звичайний, коли всередину поставити запалену свічку. Якщо світло падає на м’ясо, хоч би яким токсичним чи гнилим воно було, щонайменше 10 хвилин, м’ясо стає безпечним для вживання. Магія ліхтаря не покращує смак м’яса, але світло відновлює його поживну цінність і очищує його, роблячи вільним від отрути та хвороб. Крім того, коли істота-нежить завершує свій хід у світлі, вона отримує 1 променистого урону.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghoul-light"
+      }
+    },
+    {
+      "source_key": "vom_ghoulbane-oil",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Олія погибелі гулів",
+        "name_en": "Ghoulbane Oil",
+        "text_uk": "Ця іржаво-червона драглиста рідина виблискує крихітними іскристими кристалічними цяточками. Олією можна покрити одну зброю або 5 одиниць боєприпасів. Нанесення олії займає 1 хвилину. Протягом 1 години, якщо гуль, ґаст або даракхул (див. «Том звірів») отримує урон від покритого предмета, він отримує додатково 2d6 урону типу зброї.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghoulbane-oil"
+      }
+    },
+    {
+      "source_key": "vom_ghoulbane-rod",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Жезл погибелі гулів",
+        "name_en": "Ghoulbane Rod",
+        "text_uk": "Чарівні гліфи прикрашають кулясте навершя цього потьмянілого жезла, а гравіювання тріснутих і розбитих черепів та кісток обвиває його руків’я. Коли нежить перебуває в межах 120 футів від жезла, чарівні гліфи жезла випромінюють м’яке сяйво. Дією ви можете встромити кінець руків’я жезла в землю, після чого гліфи жезла спалахують, а магія жезла активується. Коли нежить входить у межі 30 футів від встромленого жезла або починає там свій хід, вона мусить досягти успіху в рятівному кидку Мудрості проти КС 15, інакше матиме заваду на кидки атаки проти істот, що не є нежиттю, до початку свого наступного ходу. Якщо гуль провалює цей рятівний кидок, він також отримує штраф –2 до КЗ і рятівних кидків Спритності, його швидкість зменшується вдвічі, і він не може використовувати реакції. Магія жезла лишається активною, поки він встромлений у землю, а після того як вона була активною загалом 10 хвилин, магія жезла перестає діяти до наступного світанку. Істота може дією висмикнути жезл із землі, достроково припинивши ефект, щоб скористатися ним пізніше. Віднімайте час, що він був активним, з кроком в 1 хвилину від загального часу дії жезла.",
+        "data": {
+          "item_type": "rod",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ghoulbane-rod"
+      }
+    },
+    {
+      "source_key": "vom_giggling-orb",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Хихотлива сфера",
+        "name_en": "Giggling Orb",
+        "text_uk": "Ця скляна сфера має 3 дюйми в діаметрі й містить жовтий туман, що клубочиться. Ви можете дією жбурнути сферу на відстань до 60 футів. Сфера розбивається при влученні й руйнується. Кожна істота в межах 20 футів від місця, куди впала сфера, мусить досягти успіху в рятівному кидку Мудрості проти КС 15, інакше впаде на землю в нападі сміху, ставши недієздатною й нездатною підвестися на 1 хвилину. Істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи цей ефект на собі.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_giggling-orb"
+      }
+    },
+    {
+      "source_key": "vom_girdle-of-traveling-alchemy",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Пояс мандрівної алхімії",
+        "name_en": "Girdle of Traveling Alchemy",
+        "text_uk": "Цей широкий шкіряний пояс має багато вшитих кишень і кобур, у яких лежить набір порожніх склянок і флаконів. Щойно ви настроїлися на пояс, ці ємності магічно наповнюються такими рідинами:\n- 2 фляги алхімічного вогню\n- 2 фляги алхімічного льоду*\n- 2 флакони кислоти - 2 слоїки відлякувача роїв* - 1 флакон отрути «кров убивці» - 1 зілля лазіння - 1 зілля лікування Кожна ємність магічно поповнюється щодня на світанку, якщо ви носите пояс. Усі зілля та алхімічні речовини, вироблені поясом, втрачають свої властивості, якщо їх перелити в іншу ємність до використання.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_girdle-of-traveling-alchemy"
+      }
+    },
+    {
+      "source_key": "vom_glamour-rings",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Перстені чарівної подоби",
+        "name_en": "Glamour Rings",
+        "text_uk": "Ці перстені виготовлено зі скручених петель золота й оніксу, і їх завжди знаходять парами. Магія перснів діє, лише поки ви та інший гуманоїд такого ж розміру носите по одному перстню й перебуваєте на одному плані існування. Носячи перстень, ви або інший гуманоїд можете дією помінятися зовнішністю, якщо ви обоє згодні. Цей ефект працює як ефект «Зміна зовнішності» закляття зміна форми, окрім того що ви можете змінити свою зовнішність лише так, щоб виглядати ідентично одне до одного. Ваш одяг і спорядження не змінюються, а ефект триває, доки один із вас знову не використає цю властивість або доки один із вас не зніме перстень.",
+        "data": {
+          "item_type": "ring",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_glamour-rings"
+      }
+    },
+    {
+      "source_key": "vom_glass-wand-of-leng",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Скляна паличка Ленгу",
+        "name_en": "Glass Wand of Leng",
+        "text_uk": "Кінчик цієї скрученої прозорої скляної палички гострий як бритва. Нею можна орудувати як магічним кинджалом, що дає бонус +1 до кидків атаки й урону, зроблених нею. Паличка важить 4 фунти й має приблизно 18 дюймів завдовжки. Коли ви постукуєте нею, вона видає єдину гучну ноту, яку чути на відстані до 20 футів і яка не стихає, доки ви не вирішите її заглушити. Ця паличка має 5 зарядів і щодня на світанку відновлює 1d4 + 1 заряд. Тримаючи її, ви можете дією витратити 1 або більше її зарядів, щоб чарувати одне з таких заклять (КС рятівного кидка 17): чарівний замок (2 заряди), маскування (1 заряд) або мови (3 заряди).",
+        "data": {
+          "item_type": "wand",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_glass-wand-of-leng"
+      }
+    },
+    {
+      "source_key": "vom_glazed-battleaxe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Глазурована бойова сокира",
+        "name_en": "Glazed Battleaxe",
+        "text_uk": "Від цієї зброї йде приємний запах. Поки вона при вас, ви маєте перевагу на перевірки Харизми (Переконання), зроблені для взаємодії з гуманоїдами та феями.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Бойова сокира",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 рубаний",
+          "properties": "Універсальна (1d10)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_glazed-battleaxe"
+      }
+    },
+    {
+      "source_key": "vom_glazed-greataxe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Глазурована дворучна сокира",
+        "name_en": "Glazed Greataxe",
+        "text_uk": "Від цієї зброї йде приємний запах. Поки вона при вас, ви маєте перевагу на перевірки Харизми (Переконання), зроблені для взаємодії з гуманоїдами та феями.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Дворучна сокира",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d12 рубаний",
+          "properties": "Дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_glazed-greataxe"
+      }
+    },
+    {
+      "source_key": "vom_glazed-greatsword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Глазурований дворучний меч",
+        "name_en": "Glazed Greatsword",
+        "text_uk": "Від цієї зброї йде приємний запах. Поки вона при вас, ви маєте перевагу на перевірки Харизми (Переконання), зроблені для взаємодії з гуманоїдами та феями.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Дворучний меч",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "2d6 рубаний",
+          "properties": "Дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_glazed-greatsword"
+      }
+    }
+  ]
+}

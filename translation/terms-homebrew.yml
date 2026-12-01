@@ -6,7 +6,9 @@
 #
 # Поля:
 #   terms:  id, group, en (англійський термін), uk (лема — називний відмінок; «;» розділяє форми, як «Кі; очко кі»),
-#           variants (леми написань із пакетів, які треба замінити на uk у потрібному відмінку), note (джерело).
+#           variants (леми написань із пакетів, які треба замінити на uk у потрібному відмінку), context (де варіант —
+#           справді помилка, а де те саме слово правильне в іншому значенні; без context варіант замінюється скрізь,
+#           де англійською стоїть en), note (джерело).
 #   spells: кожне закляття content/open5e/spell/*.uk.json — en (name_en), uk (name_uk), source_key, variants (як
 #           текст іншого запису називає його інакше), note (однойменні закляття).
 #   dnd_spells: закляття dnd-sheet (translation/names/spells.json), які згадують тексти пакетів, — uk з dnd-sheet,
@@ -68,6 +70,8 @@ terms:
   - пекельна істота
   - пекельник
   - фієнд
+  context: «пекельна істота», «пекельник» — помилка лише там, де англійською fiend. «пекельний» для hell, hellfire («пекельний
+    вогонь»), hell hound («пекельний пес»), Infernal («пекельна» мова, «Пекельна зброя») — правильно.
   note: dnd content/translations/classes/texts-07.json (перелік типів істот); прикметник fiendish — «диявольський». Devil
     теж «диявол» (dnd), demon — «демон»
 - id: creature_types.giant
@@ -82,6 +86,8 @@ terms:
   uk: гігантський
   variants:
   - велетенський
+  context: Лише giant + назва звіра (гігантська змія, гігантські орли, гігантський щур, гігантські комарі). «велетенський»
+    для massive, oversized і в описах («велетенські тіньові ікла») лишається.
   note: dnd content/translations/classes/texts-04.json («Гігантський орел»), content/translations/feats/texts-07.json («гігантського
     лося», «гігантської сови»), uk-spells «Гігантська комаха»
 - id: creature_types.humanoid
@@ -90,6 +96,8 @@ terms:
   uk: гуманоїд
   variants:
   - людиноподібна істота
+  context: «людиноподібний» — помилка там, де humanoid означає тип істоти. Humanoid-shaped в описі («людиноподібна маса рідкої
+    плоті») лишається.
   note: dnd content/translations/classes/texts-07.json (перелік типів істот)
 - id: creature_types.monstrosity
   group: creature_types
@@ -122,6 +130,8 @@ terms:
   uk: диявол
   variants:
   - чорт
+  context: 'Лише окреме слово «чорт» (чорта, чорти, чортів…) про істоту devil. Не стем: «чортеня» (imp — `monsters.imp`) і
+    похідні — інші терміни.'
   note: dnd content/translations/items/text-06.json, content/translations/classes/texts-07.json
 - id: creature_types.demon
   group: creature_types
@@ -154,6 +164,8 @@ terms:
   variants:
   - маленький
   - невеликий
+  context: Лише розмір істоти (Small creature, Small or smaller, розміру Малого — «малого розміру»). Звичайне small («невеликий
+    срібний ріг», «невелике скупчення») лишається «невеликий/маленький».
   note: dnd frontend/src/labels.ts SIZE_LABELS; про розмір істоти «Small or smaller» — «малий»; у звичайному значенні small
     — як у тексті
 - id: sizes.medium
@@ -180,6 +192,8 @@ terms:
   uk: гігантський
   variants:
   - велетенський
+  context: «велетенський» замінюється тут лише там, де англійською Gargantuan (розмір). Giant у назвах звірів — `creature_types.giant-beast-names`;
+    massive, oversized, huge в описах («велетенські лапи», «велетенська сокира») — лишається.
   note: dnd frontend/src/labels.ts SIZE_LABELS
 - id: skills.acrobatics
   group: skills
@@ -224,6 +238,8 @@ terms:
   uk: Проникливість
   variants:
   - Прозріння
+  context: «Прозріння» — помилка лише як назва навички Insight. Insight в іншому значенні (закляття «Прозріння свічки», «Закладка
+    містичного прозріння», «спалах прозріння») лишається.
   note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
 - id: skills.intimidation
   group: skills
@@ -256,6 +272,8 @@ terms:
   variants:
   - Сприйняття
   - Уважність
+  context: «Сприйняття» — помилка лише як назва навички Perception. Perception в іншому значенні (закляття «Звірине сприйняття»,
+    «питання сприйняття») лишається.
   note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
 - id: skills.performance
   group: skills
@@ -263,6 +281,8 @@ terms:
   uk: Виступ
   variants:
   - Майстерність
+  context: «Майстерність» — помилка лише як назва навички Performance. Proficiency/expertise («володієте майстерністю», «бонус
+    майстерності», риса «Майстерність з арбалетом») — правильно.
   note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
 - id: skills.persuasion
   group: skills
@@ -431,7 +451,16 @@ terms:
   uk: виснаження
   variants:
   - втома
+  context: «втома» — помилка там, де англійською exhaustion (dnd glossary avoid). Fatigue — «стомлення» (`conditions.fatigue`).
   note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
+- id: conditions.fatigue
+  group: conditions
+  en: fatigue
+  uk: стомлення
+  variants:
+  - втома
+  context: Fatigue — не стан; стан exhaustion — «виснаження». «втома» не вживати взагалі (dnd glossary avoid для exhaustion).
+  note: dnd glossary.uk.yml condition.exhaustion («Виснаження», avoid «втома»); пакети («стомлення чи виснаження»)
 - id: conditions.frightened
   group: conditions
   en: frightened
@@ -439,6 +468,8 @@ terms:
   variants:
   - наляканий
   - заляканий
+  context: «наляканий» — помилка як назва стану. Дієслово «налякати» («не можна причарувати чи налякати», «дією налякати істоту»)
+    — правильно, так і в dnd.
   note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
 - id: conditions.grappled
   group: conditions
@@ -486,8 +517,14 @@ terms:
   variants:
   - падає ниць
   - лежачий
-  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml); «falls prone» — «стає збитим з ніг» / «падає й стає збитим
-    з ніг»
+  - падає, збитий з ніг
+  - збивається з ніг
+  context: «лежачий» — помилка як назва стану; «падає, збитий з ніг» і «падає збитим з ніг» — помилка як переклад falls prone;
+    «збивається з ніг» (ідіома «збитися з ніг» — «забігатися») — помилка як переклад is knocked prone, треба «стає збитим
+    з ніг». Активне «збиває з ніг або валить предмети» лишається.
+  note: translation/glossary.uk.yml (dnd content/glossary.uk.yml); «falls prone» / «fall prone» — «падає й стає збитим з ніг»
+    («впаде й стане збитим з ніг», «не впасти й не стати збитим з ніг»), не «падає, збитий з ніг» чи «падає збитим з ніг»;
+    «knocked prone» — «збитий з ніг»
 - id: conditions.restrained
   group: conditions
   en: restrained
@@ -586,8 +623,9 @@ terms:
   en: Ki; ki point
   uk: Кі; очко кі (мн. очки кі)
   variants:
-  - ци
   - очко ци
+  context: «ци» окремо з варіантів прибрано (надто коротке, ловить чужі слова); лишається «очко ци». Якщо ki перекладено як
+    «ци», виправити на «кі».
   note: dnd content/translations/classes/names.json («Кі»), content/translations/classes/texts-05.json («очки кі»); BRIEF
 - id: class_features.sorcery-points
   group: class_features
@@ -798,6 +836,8 @@ terms:
   uk: заклинач
   variants:
   - чарівник
+  context: «чарівник» — помилка лише там, де англійською spellcaster або caster («заклинач», «заклиначі-кавалеристи»). Wizard
+    — «чарівник» (клас і загальне «могутній чарівник»).
   note: dnd content/translations/items/text-*.json («вимагає настроювання заклиначем»)
 - id: rules.cantrip
   group: rules
@@ -841,6 +881,8 @@ terms:
   - Площина Тіней
   - План Тіні
   - Тіньовий план
+  context: «План Тіні» — лише однина «Тіні» (План Тіні, Плану Тіні); «Плану Тіней», «Планом Тіней» — відмінки канону, не варіант.
+    «Тіньовий план» — варіант у будь-якому відмінку.
   note: dnd має лише Shadowfell — «Царство тіней» (content/translations/spells/texts-10.json); план — «план» (як Матеріальний
     план); пакети 3:3 «Тіні»/«Тіней»
 - id: rules.plane
@@ -882,6 +924,16 @@ terms:
   uk: Безодня
   variants: []
   note: dnd content/translations/backgrounds/descriptions-05.json
+- id: rules.abyssal-adj
+  group: rules
+  en: 'abyssal (adj.: abyssal energy, abyssal bile)'
+  uk: … безодні
+  variants:
+  - абісальний
+  - безодній
+  context: Прикметник abyssal — постпозиційний родовий «безодні» («енергія безодні», «жовч безодні»). Мова Abyssal — «мова
+    безодні» (`languages.abyssal`).
+  note: dnd frontend/src/labels.ts LANGUAGE_LABELS («безодні»); content/translations/backgrounds/descriptions-05.json («Безодня»)
 - id: rules.heavily-obscured
   group: rules
   en: heavily obscured
@@ -905,6 +957,7 @@ terms:
   uk: тьмяне світло
   variants:
   - сутінки
+  context: «сутінки» — помилка лише як переклад dim light. Dusk («до наступних сутінків», «щодня в сутінки») — «сутінки» правильно.
   note: dnd content/translations/classes/texts-*.json (66×)
 - id: rules.bright-light
   group: rules
@@ -949,6 +1002,13 @@ terms:
   uk: легендарна дія
   variants: []
   note: dnd content/translations/classes/texts-04.json
+- id: rules.legendary-resistance
+  group: rules
+  en: legendary resistance
+  uk: легендарна стійкість
+  variants:
+  - легендарний опір
+  note: 'рішення таблиці (dnd-sheet не має): це вміння автоматично пройти рятівний кидок, а не опір урону, тож не «опір»'
 - id: rules.short-term-madness
   group: rules
   en: short-term madness
@@ -1015,14 +1075,28 @@ terms:
   uk: імунітет; має імунітет
   variants:
   - невразливість
-  note: dnd content/translations/classes/texts-*.json (імунітет 118×); «невразливість» лише як назва (закляття «Невразливість»)
+  context: «невразливий до X» → «має імунітет до X» («стає невразливим» → «отримує імунітет», «невразливі до страху» → «мають
+    імунітет до стану «переляканий»»). Invulnerable — «невразливий» (лишається).
+  note: dnd content/translations/classes/texts-*.json (імунітет 118×); «невразливість» лише як назва (закляття «Невразливість»);
+    прикметник immune — «має імунітет до X», не «невразливий до X»
 - id: rules.resistance
   group: rules
   en: resistance
   uk: опір
   variants:
   - стійкість
+  context: «стійкість» — помилка там, де resistance означає опір урону. Legendary Resistance — «легендарна стійкість» (`rules.legendary-resistance`);
+    Undead Fortitude — «Стійкість нежиті»; resilience — «стійкість».
   note: dnd content/translations/classes/texts-*.json («опір до» 78×); glossary combat.resistance
+- id: rules.magic-resistance
+  group: rules
+  en: Magic Resistance (trait)
+  uk: Опір магії
+  variants:
+  - магічний опір
+  - стійкість до магії
+  note: dnd content/translations/species/names.json, content/translations/spells/texts-43.json («Опір магії. … має перевагу
+    на рятівні кидки»)
 - id: rules.vulnerability
   group: rules
   en: vulnerability
@@ -1767,6 +1841,7 @@ terms:
   en: ghost
   uk: привид
   variants: []
+  context: Ghost — «привид»; specter — «примара» (`monsters.specter`).
   note: dnd content/translations/items/names (привида)
 - id: monsters.specter
   group: monsters
@@ -1775,6 +1850,8 @@ terms:
   variants:
   - привид
   - спектр
+  context: «привид» — помилка лише там, де англійською specter. Ghost — «привид» (`monsters.ghost`), так само ілюзорний привид
+    (phantasm, apparition); «спектральний» (spectral) і «спектр» кольорів лишаються.
   note: SRD-істота Specter окрема від Ghost («привид», dnd), тож не «привид» (пакети 6:1)
 - id: monsters.wight
   group: monsters
@@ -2039,6 +2116,7 @@ spells:
 - en: Accelerate
   uk: Пришвидшення
   source_key: deepm_accelerate
+  note: не плутати з deepm_quicken («Пожвавлення»)
 - en: Acid Gate
   uk: Кислотний портал
   source_key: deepm_acid-gate
@@ -2522,8 +2600,10 @@ spells:
   uk: Плащ тіні
   source_key: deepm_cloak-of-shadow
 - en: Clockwork Bolt
-  uk: Заводний болт
+  uk: Механічний болт
   source_key: deepm_clockwork-bolt
+  variants:
+  - заводний болт
 - en: Closing In
   uk: Стискання
   source_key: deepm_closing-in
@@ -2551,8 +2631,10 @@ spells:
   variants:
   - примусова доля
 - en: Comprehend Wild Shape
-  uk: Розуміння дикого образу
+  uk: Розуміння дикої форми
   source_key: deepm_comprehend-wild-shape
+  variants:
+  - розуміння дикого образу
 - en: Cone of Flame
   uk: Конус полум’я
   source_key: spells-that-dont-suck_cone-of-flame
@@ -2583,8 +2665,10 @@ spells:
   uk: Виклик вісника
   source_key: spells-that-dont-suck_conjure-herald
 - en: Conjure Minor Fiends
-  uk: Виклик дрібних пекельників
+  uk: Виклик дрібних дияволів
   source_key: spells-that-dont-suck_conjure-minor-fiends
+  variants:
+  - виклик дрібних пекельників
 - en: Conjure Minor Voidborn
   uk: Виклик нижчих породжень Порожнечі
   source_key: deepm_conjure-minor-voidborn
@@ -3156,6 +3240,7 @@ spells:
 - en: Gale
   uk: Буревій
   source_key: toh_gale
+  note: не плутати з spells-that-dont-suck_tempest («Буря»)
 - en: Gear Barrage
   uk: Шестерінний обстріл
   source_key: deepm_gear-barrage
@@ -3377,8 +3462,10 @@ spells:
   uk: Невблаганний поклик
   source_key: toh_inexorable-summons
 - en: Infernal Weapon
-  uk: Інфернальна зброя
+  uk: Пекельна зброя
   source_key: a5e-ag_infernal-weapon
+  variants:
+  - інфернальна зброя
 - en: Inflict Disease
   uk: Накладення хвороби
   source_key: spells-that-dont-suck_inflict-disease
@@ -3494,15 +3581,15 @@ spells:
   uk: Сплеск життя
   source_key: toh_life-burst
 - en: Life Drain
-  uk: Висмоктування життя
+  uk: Викачування життя
   source_key: deepm_life-drain
-  note: 'однойменне закляття з іншої книжки: spells-that-dont-suck_life-drain — має ту саму українську назву; дати власну
-    (report.md: кожне зі своєю назвою)'
+  note: 'однойменне закляття з іншої книжки: spells-that-dont-suck_life-drain («Висмоктування життя») — своя назва: вихор,
+    що викачує життя з істот і віддає його іншим'
 - en: Life Drain
   uk: Висмоктування життя
   source_key: spells-that-dont-suck_life-drain
-  note: 'однойменне закляття з іншої книжки: deepm_life-drain — має ту саму українську назву; дати власну (report.md: кожне
-    зі своєю назвою)'
+  note: 'однойменне закляття з іншої книжки: deepm_life-drain («Викачування життя») — своя назва: вуси енергії висмоктують
+    життєву сутність'
 - en: Life from Death
   uk: Життя зі смерті
   source_key: deepm_life-from-death
@@ -3607,8 +3694,10 @@ spells:
   uk: Масове заморожування
   source_key: spells-that-dont-suck_mass-freeze
 - en: Mass Hobble Mount
-  uk: Масове сковування скакунів
+  uk: Масове спутування скакунів
   source_key: deepm_mass-hobble-mount
+  variants:
+  - масове сковування скакунів
 - en: Mass Surge Dampener
   uk: Масовий гаситель сплесків
   source_key: deepm_mass-surge-dampener
@@ -3657,8 +3746,10 @@ spells:
   uk: Туман див
   source_key: deepm_mist-of-wonders
 - en: Monstrous Empathy
-  uk: Емпатія з потворами
+  uk: Емпатія з чудовиськами
   source_key: deepm_monstrous-empathy
+  variants:
+  - емпатія з потворами
 - en: Moon Trap
   uk: Місячна пастка
   source_key: deepm_moon-trap
@@ -3841,8 +3932,10 @@ spells:
   uk: Швидкий час
   source_key: deepm_quick-time
 - en: Quicken
-  uk: Пришвидшення
+  uk: Пожвавлення
   source_key: deepm_quicken
+  note: 'не плутати з deepm_accelerate («Пришвидшення»): Quicken — «Пожвавлення» (d4 до ініціативи); «Прискорення» — Haste
+    у dnd'
 - en: Quicksilver Mantle
   uk: Ртутна мантія
   source_key: deepm_quicksilver-mantle
@@ -4117,6 +4210,8 @@ spells:
   source_key: deepm_slither
   variants:
   - ковзання
+  context: «ковзання» — помилка лише як назва закляття Slither. Skating, glide («Зілля ковзання», «Сандалі піщаного ковзання»,
+    «Зимове ковзання», «Кам’яне ковзання») — правильно.
 - en: Smelting Blast
   uk: Плавильний розряд
   source_key: toh_smelting-blast
@@ -4163,6 +4258,7 @@ spells:
   source_key: spells-that-dont-suck_spell-glyph
   variants:
   - чарівне накреслення
+  context: Лише назва закляття Spell Glyph. Загальне «a spell glyph» («чарівне накреслення» серед пасток) лишається.
 - en: Spiked Barricade
   uk: Барикада з шипів
   source_key: toh_spiked-barricade
@@ -4299,8 +4395,9 @@ spells:
   uk: Плаксивий сонет
   source_key: a5e-ag_tearful-sonnet
 - en: Tempest
-  uk: Буревій
+  uk: Буря
   source_key: spells-that-dont-suck_tempest
+  note: не плутати з toh_gale («Буревій»); «Шквал» — Gust у dnd
 - en: Thin the Ice
   uk: Витончення криги
   source_key: deepm_thin-the-ice
@@ -4458,8 +4555,10 @@ spells:
   uk: Лозяна естакада
   source_key: deepm_vine-trestle
 - en: Visage of Madness
-  uk: Лик безумства
+  uk: Лик божевілля
   source_key: deepm_visage-of-madness
+  variants:
+  - лик безумства
 - en: Vital Mark
   uk: Життєва мітка
   source_key: deepm_vital-mark
@@ -4847,6 +4946,7 @@ dnd_spells:
   referenced: 2
   variants:
   - жир
+  context: Лише назва закляття («закляття жир» → «Мастило»). Прикметник «жирний» (greasy) лишається.
 - en: Greater Restoration
   uk: Вище відновлення
   referenced: 24

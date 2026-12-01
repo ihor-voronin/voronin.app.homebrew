@@ -1,0 +1,1284 @@
+{
+  "records": [
+    {
+      "source_key": "deepm_surge-dampener",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Гаситель сплесків",
+        "name_en": "Surge Dampener",
+        "text_uk": "Силою своєї волі ви змушуєте одну істоту, окрім себе, якої торкаєтеся, так міцно вкорінитися в реальності, що вона захищена від наслідків сплеску хаотичної магії. Захищена істота може зробити рятівний кидок Харизми з КС 13, щоб скасувати наслідки сплеску хаотичної магії, який зазвичай не дозволяє рятівного кидка, або отримує перевагу на рятівний кидок, який зазвичай дозволений. Щойно захищена істота робить успішний рятівний кидок, дозволений **гасителем сплесків**, закляття закінчується.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "1 хвилина, доки не буде витрачено",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_surge-dampener"
+      }
+    },
+    {
+      "source_key": "deepm_surprise-blessing",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Несподіване благословення",
+        "name_en": "Surprise Blessing",
+        "text_uk": "Ви торкаєтеся охочої істоти й обираєте один із наведених нижче станів, під дією якого вона наразі перебуває. Звичайний ефект стану на ціль призупиняється, а натомість діє зазначений ефект. Ефект цього закляття на ціль триває стільки, скільки початковий стан, або доки закляття не закінчиться. Якщо це закляття закінчується до спливу тривалості початкового стану, ви стаєте підвладним цьому стану на весь час його дії, навіть якщо ви не були початковим отримувачем цього стану.\n\n***Засліплений:*** Ціль отримує істинний зір на дистанцію 10 футів і може бачити на 10 футів в Ефірний план.\n\n***Зачарований:*** Значення Харизми цілі стає 19, якщо воно вже не вище за 19, і вона отримує імунітет до ефектів чарування.\n\n***Переляканий:*** Ціль випромінює ауру жаху радіусом 10 футів. Кожна істота, яку ціль визначає і яка починає свій хід в аурі, мусить успішно пройти рятівний кидок Мудрості, інакше стане переляканою через ціль. Істота, перелякана таким чином, що починає свій хід поза аурою, повторює рятівний кидок, у разі успіху припиняючи стан на собі.\n\n***Паралізований:*** Ціль може використати одну додаткову бонусну дію або реакцію за раунд.\n\n***Скам’янілий:*** Ціль отримує бонус +2 до КЗ.\n\n***Отруєний:*** Ціль зцілює 2d6 хітів на початку свого наступного ходу й отримує імунітет до отруйного урону та стану отруєного.\n\n***Приголомшений:*** Ціль має перевагу на рятівні кидки Інтелекту, Мудрості та Харизми.",
+        "data": {
+          "level": 5,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "10 хвилин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_surprise-blessing"
+      }
+    },
+    {
+      "source_key": "deepm_symbol-of-sorcery",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Символ чародійства",
+        "name_en": "Symbol of Sorcery",
+        "text_uk": "Ви малюєте таємний символ на предметі, стіні чи іншій поверхні завширшки щонайменше 5 футів. Коли істота, окрім вас, наближається до символу на 5 футів, цей акт спричиняє таємний вибух. Кожна істота в конусі 60 футів мусить успішно пройти рятівний кидок Мудрості, інакше стане приголомшеною. Приголомшена істота повторює рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи ефект на собі. Після вибуху цього символу або коли спливає тривалість, його сила вичерпується, і закляття закінчується.",
+        "data": {
+          "level": 7,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "10 хвилин",
+          "range": "Дотик",
+          "components": "В, С, М (паличка пахощів вартістю 20 зм)",
+          "duration": "8 годин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_symbol-of-sorcery"
+      }
+    },
+    {
+      "source_key": "deepm_talons-of-a-hungry-land",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пазурі голодної землі",
+        "name_en": "Talons of a Hungry Land",
+        "text_uk": "Ви змушуєте три паралельні лінії товстих розтрубних обсидіанових шипів вирватися із землі. Вони з’являються в межах дистанції на твердій поверхні, тривають протягом дії закляття й дають укриття на три чверті істотам за ними. Ви можете створити лінії (до 60 футів завдовжки, 10 футів заввишки й 5 футів завтовшки) або утворити коло (20 футів у діаметрі, до 15 футів заввишки й 5 футів завтовшки).\n\nКоли лінії з’являються, кожна істота в їхній області мусить зробити рятівний кидок Спритності. Істоти отримують 8d8 рубаного урону, або половину цього урону в разі успіху.\n\nІстота може проходити крізь лінії, ризикуючи порізатися об відкриті краї. За кожен 1 фут, що істота проходить крізь лінії, вона мусить витратити 4 фути руху. Крім того, коли істота вперше за хід входить у лінії або закінчує там свій хід, вона мусить зробити рятівний кидок Спритності. У разі провалу вона отримує 8d8 рубаного урону, або половину цього урону в разі успіху.\n\nКоли ви припиняєте концентрацію на закляття, ви можете змусити обсидіанові шипи вибухнути, завдавши 5d8 рубаного урону будь-якій істоті в межах 15 футів, або половину цього урону в разі успішного рятівного кидка Спритності.",
+        "data": {
+          "level": 7,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 8-го рівня або вище, урон від усіх ефектів ліній зростає на 1d8 за кожен рівень комірки вище 7-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_talons-of-a-hungry-land"
+      }
+    },
+    {
+      "source_key": "deepm_targeting-foreknowledge",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Передзнання цілі",
+        "name_en": "Targeting Foreknowledge",
+        "text_uk": "Повернути ніж, вдарити руків’ям списа, знову рубонути, оговтавшись від випаду, і безліч інших подвійних ударів — це майстерні способи отримати більше від своєї зброї. Чаруючи це закляття бонусною дією після успішної атаки зброєю ближнього бою, ви завдаєте цілі додаткових 2d6 урону типу зброї. Крім того, якщо кидок атаки вашою зброєю був 19 або вище, це критичний удар, і кості урону зброї збільшуються як звичайно. Додатковий урон від цього закляття не збільшується при критичному ударі.",
+        "data": {
+          "level": 3,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_targeting-foreknowledge"
+      }
+    },
+    {
+      "source_key": "deepm_thin-the-ice",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Витончення криги",
+        "name_en": "Thin the Ice",
+        "text_uk": "Ви обираєте точку в межах дистанції. Ця точка стає центром верху циліндра радіусом 10 футів і глибиною 40 футів. Уся крига всередині цієї області негайно тане. Найвищий шар криги здається неушкодженим і міцним, але він прикриває яму завглибшки 40 футів, наповнену крижаною водою. Успішна перевірка Мудрості (Виживання) або пасивна Спостережливість проти КС рятівного кидка від вашого закляття помічає тонку кригу. Якщо істота, що важить понад 20 фунтів (або більше, як ви зазначите під час чарування закляття), ступає по циліндру або вже стоїть на ньому, крига провалюється. Якщо істота не робить успішного рятівного кидка Спритності, вона падає в крижану воду, отримуючи 2d6 урону холодом плюс будь-які інші проблеми, спричинені водою, броньою чи зануренням у холодне середовище. Вода поступово знову замерзає звичайним чином.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (шматок сонячного каменю)",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_thin-the-ice"
+      }
+    },
+    {
+      "source_key": "deepm_thousand-darts",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Тисяча дротиків",
+        "name_en": "Thousand Darts",
+        "text_uk": "Ви випускаєте тисячі голкоподібних дротиків лінією завширшки 5 футів і завдовжки 120 футів. Кожна істота в лінії отримує 6d6 колотого урону, або половину цього урону в разі успішного рятівного кидка Спритності. Перша істота, вражена дротиками, робить рятівний кидок із завадою.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (набір міфрилових дротиків вартістю 25 зм)",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, урон зростає на 1d6 за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_thousand-darts"
+      }
+    },
+    {
+      "source_key": "deepm_throes-of-ecstasy",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Корчі екстазу",
+        "name_en": "Throes of Ecstasy",
+        "text_uk": "Оберіть гуманоїда, якого ви бачите в межах дистанції. Ціль мусить успішно пройти рятівний кидок Статури, інакше її охопить ейфорія, що робить її недієздатною на строк дії закляття. Ціль автоматично провалює рятівні кидки Мудрості, а кидки атаки проти цілі мають перевагу. Наприкінці кожного свого ходу ціль може зробити ще один рятівний кидок Статури. У разі успіху закляття на цілі закінчується, і вона отримує один рівень виснаження. Якщо закляття триває весь максимальний строк, ціль отримує три рівні виснаження, коли закляття закінчується.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (ліщинова чи дубова паличка)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, ви можете обрати ціллю одного додаткового гуманоїда за кожен рівень комірки вище 3-го. Гуманоїди мають перебувати в межах 30 футів один від одного, коли ви їх обираєте."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_throes-of-ecstasy"
+      }
+    },
+    {
+      "source_key": "deepm_thunder-bolt",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Громовий снаряд",
+        "name_en": "Thunder Bolt",
+        "text_uk": "Ви жбурляєте жмут грому в одного ворога. Зробіть дистанційну атаку закляттям проти цілі. У разі влучання ціль отримує 1d8 громового урону й не може використовувати реакції до початку вашого наступного ходу.",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_thunder-bolt"
+      }
+    },
+    {
+      "source_key": "deepm_thunderous-charge",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Громовий натиск",
+        "name_en": "Thunderous Charge",
+        "text_uk": "З громовим бойовим кличем ви переміщуєтеся на до 10 футів по прямій і робите атаку зброєю ближнього бою. У разі влучання ви можете обрати: або отримати бонус +5 до урону атаки, або відштовхнути ціль на 10 футів.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, відстань, на яку ви можете переміститися, збільшується на 10 футів, а атака завдає додаткових 1d6 громового урону за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_thunderous-charge"
+      }
+    },
+    {
+      "source_key": "deepm_thunderous-stampede",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Громова навала",
+        "name_en": "Thunderous Stampede",
+        "text_uk": "Це закляття діє як [громовий натиск](https://api.open5e.com/spells/thunderous-charge), але вражає до трьох цілей у межах дистанції, зокрема й вас. Ціль, окрім вас, мусить використати свою реакцію, щоб переміститися й атакувати під дією громової навали.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, відстань, на яку можуть переміститися ваші цілі, збільшується на 10 футів, а атака завдає додаткових 1d6 громового урону за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_thunderous-stampede"
+      }
+    },
+    {
+      "source_key": "deepm_thunderous-wave",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Грозова хвиля",
+        "name_en": "Thunderous Wave",
+        "text_uk": "Ви запускаєте ударну хвилю з центром у точці, яку ви визначаєте в межах дистанції. Хвиля вибухає назовні сферою радіусом 30 футів. Ця сила не завдає прямого урону, але кожна істота, крізь яку проходить хвиля, мусить зробити рятівний кидок Сили. У разі провалу істота відштовхується на 30 футів і стає збитою з ніг; якщо вона вдаряється об тверду перешкоду, вона також отримує 5d6 дробильного урону. У разі успіху істота відштовхується на 15 футів і не стає збитою з ніг, і вона отримує 2d6 дробильного урону, якщо вдаряється об перешкоду. Закляття також видає громовий гуркіт, що чути в межах 400 футів.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_thunderous-wave"
+      }
+    },
+    {
+      "source_key": "deepm_thunderstorm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Гроза",
+        "name_en": "Thunderstorm",
+        "text_uk": "Ви торкаєтеся охочої істоти, і її оточує клубляста грозова хмара діаметром 30 футів, що вивергає (нешкідливі) грім і блискавки. Істота отримує швидкість польоту 60 футів. Хмара щільно затемнює істоту всередині від погляду, хоча для самої істоти вона прозора.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (шматок скла, сплавленого блискавкою)",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_thunderstorm"
+      }
+    },
+    {
+      "source_key": "deepm_tidal-barrier",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Припливний бар’єр",
+        "name_en": "Tidal Barrier",
+        "text_uk": "Вихрова хвиля морської води оточує вас, розбиваючись і перекочуючись у радіусі 10 футів навколо вашого простору. Область є складною місцевістю, а істота, що починає там свій хід або вперше за хід входить у неї, мусить зробити рятівний кидок Сили. У разі провалу істота відштовхується на 10 футів від вас, а її швидкість зменшується до 0 до початку її наступного ходу.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (шматок викинутої морем деревини)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_tidal-barrier"
+      }
+    },
+    {
+      "source_key": "deepm_time-in-a-bottle",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Час у пляшці",
+        "name_en": "Time in a Bottle",
+        "text_uk": "Ви вказуєте місце в межах свого поля зору. Час опиняється під вашим контролем у радіусі 20 футів із центром у цьому місці. Ви можете зупинити його, повернути назад або просунути вперед до 1 хвилини, доки підтримуєте концентрацію. Ніщо і ніхто, зокрема й ви, не може увійти в поле чи вплинути на те, що відбувається всередині. Ви можете припинити ефект будь-якої миті дією у свій хід.",
+        "data": {
+          "level": 9,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "У полі зору",
+          "components": "В",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_time-in-a-bottle"
+      }
+    },
+    {
+      "source_key": "deepm_time-jump",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Стрибок у часі",
+        "name_en": "Time Jump",
+        "text_uk": "Ви торкаєтеся конструкта й відкидаєте його вперед у часі, якщо він провалює рятівний кидок Статури. Конструкт зникає на 1d4 + 1 раунди, протягом яких він не може діяти й на нього не можна жодним чином діяти. Коли конструкт повертається, він не усвідомлює, що минув якийсь час.",
+        "data": {
+          "level": 8,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_time-jump"
+      }
+    },
+    {
+      "source_key": "deepm_time-loop",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Петля часу",
+        "name_en": "Time Loop",
+        "text_uk": "Ви захоплюєте істоту в межах дистанції в петлю часу. Ціль телепортується в простір, де розпочала свій останній хід. Потім ціль робить рятівний кидок Мудрості. У разі успіху закляття закінчується. У разі провалу істота мусить повторити дії, які вона виконала в попередньому ході, дотримуючись послідовності переміщень і дій якнайкраще. Їй не потрібно рухатися тим самим шляхом чи атакувати ту саму ціль, але якщо в попередньому ході вона перемістилася, а потім атакувала, її єдиний варіант цього ходу — переміститися, а потім атакувати. Якщо простір, де ціль розпочала попередній хід, зайнятий або якщо ціль не може виконати ту саму дію (наприклад, якщо вона чарувала закляття, а тепер не може), ціль стає недієздатною.\n\nУражена ціль може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи ефект на собі. Доки закляття діє, ціль телепортується назад до своєї початкової точки на початку кожного свого ходу й мусить повторювати ту саму послідовність переміщень і дій.",
+        "data": {
+          "level": 6,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (металева петля)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_time-loop"
+      }
+    },
+    {
+      "source_key": "deepm_time-slippage",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зсув часу",
+        "name_en": "Time Slippage",
+        "text_uk": "Ви заманюєте істоту в межах дистанції в підступну пастку, через яку різні частини її тіла функціонують із різною швидкістю. Істота мусить зробити рятівний кидок Інтелекту. У разі провалу вона приголомшена до кінця свого наступного ходу. У разі успіху швидкість істоти зменшується вдвічі, і вона має заваду на кидки атаки та рятівні кидки до кінця свого наступного ходу. Істота повторює рятівний кидок наприкінці кожного свого ходу з тими самими наслідками успіху й провалу. Крім того, істота має заваду на рятівні кидки Сили чи Спритності, але перевагу на рятівні кидки Статури чи Харизми протягом дії закляття (побічний ефект хронологічної аномалії, що пронизує її тіло). Закляття закінчується, якщо істота робить три успішні рятівні кидки поспіль.",
+        "data": {
+          "level": 8,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (серце хаотичної істоти з показником небезпеки 5 або вище вартістю 500 зм)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_time-slippage"
+      }
+    },
+    {
+      "source_key": "deepm_time-step",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Крок у часі",
+        "name_en": "Time Step",
+        "text_uk": "Ви ненадовго ступаєте вперед у часі. Ви зникаєте зі свого місця й з’являєтеся на початку свого наступного ходу в місці на ваш вибір, яке ви бачите в межах 30 футів від простору, звідки зникли. На вас не може вплинути ніщо з того, що відбувається, поки вас немає, і ви не усвідомлюєте нічого, що відбувається протягом цього часу.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_time-step"
+      }
+    },
+    {
+      "source_key": "deepm_time-vortex",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Часовий вир",
+        "name_en": "Time Vortex",
+        "text_uk": "Це закляття дестабілізує перебіг часу, даючи вам змогу створити вир часових коливань, видимий як сферичне спотворення радіусом 10 футів із центром у точці в межах дистанції. Кожна істота в області, коли ви чаруєте закляття, мусить успішно пройти рятівний кидок Мудрості, інакше зазнає впливу часового виру. Доки закляття діє, істота, що входить у сферу або починає свій хід усередині сфери, також мусить успішно пройти рятівний кидок Мудрості, інакше зазнає впливу. У разі успіху вона здобуває імунітет до цього чарування закляття.\n\nУражена істота не може виконувати реакції й на початку свого ходу кидає d10, щоб визначити свою поведінку в цьому ході.\n\n| К10 | ЕФЕКТ |\n|---|---|\n| 1–2 | Істота зазнає впливу, ніби від закляття сповільнення, до початку свого наступного ходу. |\n| 3–5 | Істота приголомшена до початку свого наступного ходу. |\n| 6–8 | Поточний результат ініціативи істоти зменшується на 5. Істота починає використовувати цей новий результат ініціативи в наступному раунді. Багаторазові прояви цього ефекту для тієї самої істоти накопичуються. |\n| 9–10 | Швидкість істоти зменшується вдвічі (округляючи до найближчого кроку в 5 футів) до початку її наступного ходу. |\n\nВи можете переміщувати часовий вир на 10 футів щораунду бонусною дією. Уражена істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи ефект на собі.",
+        "data": {
+          "level": 4,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, радіус сфери збільшується на 5 футів за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_time-vortex"
+      }
+    },
+    {
+      "source_key": "deepm_timely-distraction",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вчасне відволікання",
+        "name_en": "Timely Distraction",
+        "text_uk": "Ви викликаєте вихрову хвилю, що потріскує, з постійно змінних хлопків, спалахів і піднятого сміття. Цей хаос може збентежити одну істоту. Якщо ціль провалює рятівний кидок Мудрості, киньте d4 і зверніться до наведеної нижче таблиці, щоб визначити результат. Уражена істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи ефект на собі. Інакше закляття закінчується, коли спливає його тривалість.\n\n| К4 | Ефект |\n|---|---|\n| 1 | Засліплений |\n| 2 | Приголомшений |\n| 3 | Оглухлий |\n| 4 | Збитий з ніг |",
+        "data": {
+          "level": 2,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "25 футів",
+          "components": "В, С, М (жменя піску чи землі, підкинута в повітря)",
+          "duration": "3 раунди",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_timely-distraction"
+      }
+    },
+    {
+      "source_key": "deepm_tireless",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Невтомність",
+        "name_en": "Tireless",
+        "text_uk": "Ви наділяєте істоту, якої торкаєтеся, машинною витривалістю на строк дії закляття. Ціль не потребує ні їжі, ні пиття, ні відпочинку. Вона може пересуватися сушею втричі швидше за звичайну швидкість і виконувати втричі більше звичайного обсягу праці. Ціль не захищена від стомлення чи виснаження, спричинених магічним ефектом.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "С, М (вічно заведена пружина вартістю 50 зм)",
+          "duration": "24 години",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_tireless"
+      }
+    },
+    {
+      "source_key": "deepm_tongue-of-sand",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Язик піску",
+        "name_en": "Tongue of Sand",
+        "text_uk": "**Язик піску** багато в чому схожий на [магічний рот](https://api.open5e.com/spells/magic-mouth). Коли ви його чаруєте, ви вкладаєте повідомлення в певну кількість піску. Пісок має заповнювати простір не менший за 4 квадратні фути й завглибшки щонайменше 2 дюйми. Повідомлення може містити до 25 слів. Ви також вирішуєте умови, що запускають промовляння повідомлення. Коли повідомлення запущено, у піску утворюється рот і передає повідомлення хрипким пошепки голосом, який можуть чути істоти в межах 10 футів від піску.\n\nКрім того, **язик піску** здатен просто й коротко взаємодіяти з істотами, що чують його повідомлення. Протягом до 10 хвилин після запуску повідомлення на запитання, адресовані піску, відповідатимуть так, як відповіли б ви. Кожна відповідь може бути не довшою за десять слів, і закляття закінчується після відповіді на друге запитання.",
+        "data": {
+          "level": 3,
+          "school": "illusion",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "Доки не розвіють",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_tongue-of-sand"
+      }
+    },
+    {
+      "source_key": "deepm_tongue-tied",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зв’язаний язик",
+        "name_en": "Tongue Tied",
+        "text_uk": "Ви робите жест удушення, указуючи на ціль, яка мусить успішно пройти рятівний кидок Мудрості, інакше втратить здатність спілкуватися словами. Мовлення цілі стає незв’язним, і вона має заваду на перевірки Харизми, що потребують мовлення. Істота може чарувати закляття, що має словесний компонент, лише успішно пройшовши перевірку Статури проти КС рятівного кидка від вашого закляття. У разі провалу перевірки дія істоти витрачається, але комірка закляття не витрачається.",
+        "data": {
+          "level": 5,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_tongue-tied"
+      }
+    },
+    {
+      "source_key": "deepm_torrent-of-fire",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Потік вогню",
+        "name_en": "Torrent of Fire",
+        "text_uk": "Цим закляттям ви підпорядковуєте силу вогню, що міститься в лей-лініях. Ви створюєте конус полум’я 60 футів. Істоти в конусі отримують 6d6 вогняного урону, або половину цього урону в разі успішного рятівного кидка Спритності. Потім ви можете перетекти вздовж полум’я й з’явитися де завгодно в області конуса. Це перепозиціонування не вважається переміщенням і не провокує атак нагоди.",
+        "data": {
+          "level": 4,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 раунд",
+          "range": "На себе",
+          "components": "В, С, М (шматок обсидіану)",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_torrent-of-fire"
+      }
+    },
+    {
+      "source_key": "deepm_touch-of-the-unliving",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Дотик неживого",
+        "name_en": "Touch of the Unliving",
+        "text_uk": "Зробіть рукопашну атаку закляттям проти істоти, до якої можете дотягнутися. У разі влучання ціль отримує 2d6 некротичного урону і, якщо вона не нежить, стає паралізованою до кінця свого наступного ходу. Доки закляття не закінчиться, ви можете повторювати атаку в кожному своєму ході дією.",
+        "data": {
+          "level": 3,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, урон зростає на 1d6 за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_touch-of-the-unliving"
+      }
+    },
+    {
+      "source_key": "deepm_tracer",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Маячок",
+        "name_en": "Tracer",
+        "text_uk": "Коли ви чаруєте це закляття й бонусною дією в кожному своєму ході, доки закляття не закінчиться, ви можете наділити боєприпас, який вистрілюєте з дистанційної зброї, крихітним невидимим маячком. Якщо дистанційний кидок атаки з наділеним боєприпасом влучає в ціль, маячок переходить на ціль. Зброя, що випустила боєприпас, настроєна на маячок і стає теплою на дотик, коли вказує в напрямку цілі, доки ціль перебуває на тому самому плані існування, що й ви. Ви можете мати лише одну ціль *маячка* водночас. Якщо ви ставите *маячок* на іншу ціль, ефект на попередній цілі закінчується.\n  Істота мусить успішно пройти перевірку Інтелекту (Магія) проти КС рятівного кидка від вашого закляття, щоб помітити магічний маячок.",
+        "data": {
+          "level": 3,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В, С, М (крапля яскравої фарби)",
+          "duration": "8 годин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_tracer"
+      }
+    },
+    {
+      "source_key": "deepm_treasure-chasm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Скарбова ущелина",
+        "name_en": "Treasure Chasm",
+        "text_uk": "Ви змушуєте блиск золотої монети застелити туманом зір однієї істоти в межах дистанції. Цільова істота мусить зробити рятівний кидок Мудрості. У разі провалу вона бачить ущелину, рів чи іншу яму в землі в обраному вами місці в межах дистанції, наповнену золотом і скарбами. У своєму наступному ході істота мусить рухатися до цього місця. Коли вона досягає місця, вона стає недієздатною, бо віддає всю увагу згрібанню уявних скарбів до кишень чи мішка.\n\nУражена істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи ефект на собі. Ефект також закінчується, якщо істота отримує урон від вас чи одного з ваших союзників.\n\nІстоти типу дракон мають заваду на початковий рятівний кидок, але мають перевагу на рятівні кидки проти цього закляття, зроблені після досягнення визначеного місця.",
+        "data": {
+          "level": 2,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "100 футів",
+          "components": "В, С, М (золота монета)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_treasure-chasm"
+      }
+    },
+    {
+      "source_key": "deepm_tree-heal",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зцілення дерева",
+        "name_en": "Tree Heal",
+        "text_uk": "Ви торкаєтеся рослини, і вона відновлює 1d4 хітів. Також ви можете вилікувати її від однієї хвороби чи позбавити її шкідників. Щойно ви начарували це закляття на рослину чи істоту-рослину, ви не можете чарувати його на ту саму ціль знову протягом 24 годин. Це закляття можна використовувати лише на рослинах та істотах-рослинах.",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_tree-heal"
+      }
+    },
+    {
+      "source_key": "deepm_tree-running",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Біг по деревах",
+        "name_en": "Tree Running",
+        "text_uk": "Одна охоча істота, якої ви торкаєтеся, отримує швидкість лазіння, що дорівнює її швидкості ходьби. Ця швидкість лазіння діє лише доти, доки істота торкається живої рослини чи гриба, що росте із землі. Істота може чіплятися за відповідну поверхню лише однією рукою або лише ногами, лишаючи руки вільними для зброї чи чарування заклять. Рослина не прогинається під вагою істоти, тож істота може ходити найтоншими гілками, стояти на листку чи бігти колихким верховіттям пшеничного поля, не зігнувши стебла й не торкнувшись землі.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "С, М (кленова сережка)",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_tree-running"
+      }
+    },
+    {
+      "source_key": "deepm_tree-speak",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Розмова з деревом",
+        "name_en": "Tree Speak",
+        "text_uk": "Ви торкаєтеся дерева й ставите одне запитання про будь-що, що могло статися в його безпосередній близькості (наприклад, «Хто тут проходив?»). Ви отримуєте ментальне відчуття відповіді, що триває протягом дії закляття. Дерева не мають людського відчуття часу, тож дерево може розповісти про те, що сталося минулої ночі або сто років тому. Відчуття, які ви отримуєте, можуть містити зір, слух, вібрацію чи нюх, усе з перспективи дерева. Дерева особливо уважні до всього, що може зашкодити лісу, і завжди повідомляють про таку діяльність на запитання.\n\nЯкщо ви чаруєте це закляття на дерево, що містить істоту, яка може зливатися з деревами, як-от дріаду, ви можете вільно спілкуватися зі злитою істотою протягом дії закляття.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_tree-speak"
+      }
+    },
+    {
+      "source_key": "deepm_trench",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Рів",
+        "name_en": "Trench",
+        "text_uk": "Зробивши загрібальний жест, ви змушуєте землю повільно просідати в області завширшки 5 футів і завдовжки 60 футів, що починається в точці в межах дистанції. Коли чарування завершено, результатом є рів завглибшки 5 футів.\n\nЗакляття діє лише на рівній відкритій землі (не на камені чи мощених поверхнях), не зайнятій істотами чи предметами.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Постійна",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, ви можете збільшити ширину рову на 5 футів або довжину на 30 футів за кожен рівень комірки вище 2-го. Ви можете зробити різний вибір (ширина чи довжина) для кожного рівня комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_trench"
+      }
+    },
+    {
+      "source_key": "deepm_trick-question",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Підступне запитання",
+        "name_en": "Trick Question",
+        "text_uk": "Ви ставите запитання, на яке можна відповісти одним словом, істоті, що вас чує. Ціль мусить успішно пройти рятівний кидок Мудрості, інакше буде змушена правдиво відповісти на ваше запитання. Коли відповідь дано, ціль знає, що ви використали магію, щоб її змусити.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_trick-question"
+      }
+    },
+    {
+      "source_key": "deepm_triumph-of-ice",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Тріумф криги",
+        "name_en": "Triumph of Ice",
+        "text_uk": "Ви перетворюєте одну з чотирьох стихій — повітря, землю, вогонь чи воду — на кригу чи сніг. Уражена область — сфера радіусом 100 футів із центром на вас. Конкретний ефект залежить від обраної стихії.\n* ***Повітря.*** Пара конденсується в снігопад. Якщо в області діє ефект закляття [туманна хмара](https://api.open5e.com/spells/fog-cloud), [смердюча хмара](https://api.open5e.com/spells/stinking-cloud) чи подібної магії, це закляття його скасовує. Істота стихійного повітря в межах дистанції отримує 8d6 урону холодом — а якщо вона в повітрі, мусить успішно пройти рятівний кидок Статури на початку свого ходу, щоб не впасти й не стати збитою з ніг (без урону від падіння).\n* ***Земля.*** Ґрунт замерзає у вічну мерзлоту на глибину 10 футів. Істота, що риє нору крізь область, має швидкість, зменшену вдвічі, доки область не відтане, якщо вона не може рити тверду скелю. Істота стихійної землі в межах дистанції мусить успішно пройти рятівний кидок Статури, інакше отримає 8d6 урону холодом.\n* ***Вогонь.*** Полум’я чи інші джерела надзвичайної спеки (як-от розплавлена лава) на землі в межах дистанції перетворюються на уламки криги, а область, яку вони займають, стає складною місцевістю. Кожна істота в області, що раніше горіла, отримує 2d6 рубаного урону, коли чарується закляття, і 1d6 рубаного урону за кожні 5 футів переміщення в області (якщо їй не заважає крижана місцевість), доки закляття не закінчиться; успішний рятівний кидок Спритності зменшує рубаний урон удвічі. Істота стихійного вогню в межах дистанції мусить успішно пройти рятівний кидок Статури, інакше отримає 8d6 урону холодом і стане приголомшеною на 1d6 раундів.\n* ***Вода.*** Відкрита вода (став, озеро чи річка) замерзає на глибину 4 фути. Істота на поверхні води, коли вона замерзає, мусить успішно пройти рятівний кидок Спритності, щоб не потрапити в пастку в кризі. Істота в пастці може звільнитися, використавши дію, щоб зробити успішну перевірку Сили (Атлетика). Істота стихійної води в межах дистанції не отримує урону від закляття, але стає паралізованою на 1d6 раундів, якщо не пройде успішний рятівний кидок Статури, і вважає уражену область складною місцевістю.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "100 футів",
+          "components": "В, С, М (камінь, видобутий із льодовикової криги)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_triumph-of-ice"
+      }
+    },
+    {
+      "source_key": "deepm_twist-the-skein",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Скручування пасма",
+        "name_en": "Twist the Skein",
+        "text_uk": "Ви смикаєте нитку долі істоти, коли вона робить кидок атаки, рятівний кидок чи перевірку навички. Киньте d20 і відніміть 10, щоб отримати число від 10 до –9. Додайте це число до кидка істоти. Це коригування може перетворити провал на успіх чи навпаки, або ж може взагалі не змінити результат.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли істота робить кидок атаки, рятівний кидок чи перевірку навички",
+          "range": "30 футів",
+          "components": "С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_twist-the-skein"
+      }
+    },
+    {
+      "source_key": "deepm_umbral-storm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сутінкова буря",
+        "name_en": "Umbral Storm",
+        "text_uk": "Ви створюєте канал до області Плану Тіней, ворожої до життя й порядку. Буря темної, шаленої ентропії заповнює сферу радіусом 20 футів із центром у точці, яку ви бачите в межах дистанції. Будь-яка істота, що починає свій хід у бурі або вперше за хід входить у неї, отримує 6d8 некротичного урону й один рівень виснаження; успішний рятівний кидок Статури зменшує урон удвічі й запобігає виснаженню.\n\nВи можете бонусною дією у свій хід перемістити область бурі на 30 футів у будь-якому напрямку.",
+        "data": {
+          "level": 9,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_umbral-storm"
+      }
+    },
+    {
+      "source_key": "deepm_uncontrollable-transformation",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Неконтрольоване перетворення",
+        "name_en": "Uncontrollable Transformation",
+        "text_uk": "Ви наповнюєте своє тіло первісним хаосом і веліте йому набути корисної мутації. Киньте d10 і зверніться до наведеної нижче таблиці «Неконтрольоване перетворення», щоб визначити, яка мутація настає. Ви можете спробувати контролювати зміну свого тіла, щоб отримати бажану мутацію, але це виснажливо: ви можете кинути d10 двічі й обрати бажаний результат, але отримаєте один рівень виснаження. Наприкінці закляття ваше тіло повертається до звичайної форми.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (дзьоб качконоса)",
+          "duration": "1 година",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 8-го рівня або вище, ви отримуєте додаткову мутацію за кожен рівень комірки вище 7-го. Ви отримуєте один рівень виснаження за кожну мутацію, яку намагаєтеся контролювати.\n ## Неконтрольоване перетворення\n| К10 | Мутація |\n|---|---|\n| 1 | З вашого плеча виростає тонка третя рука. Бонусною дією ви можете використовувати її для атаки легкою зброєю. Ви маєте перевагу на перевірки Спритності (Спритність рук) і будь-які перевірки, що потребують поводження з інструментами. |\n| 2 | Ваша шкіра вкривається грубою лускою, що збільшує ваш КЗ на 1 і дає вам опір до випадкового типу урону (киньте за таблицею «Тип урону»). |\n| 3 | На вашій спині виростає зморшкуватий отвір. Ви можете силою випускати з нього повітря, отримуючи швидкість польоту 30 футів. Наприкінці свого ходу ви мусите приземлитися. Крім того, бонусною дією ви можете спробувати відштовхнути істоту поривом повітря. Ціль відштовхується на 5 футів від вас, якщо провалює рятівний кидок Сили з КС, що дорівнює 10 + ваш модифікатор Статури. |\n| 4 | На потилиці з’являється друге обличчя. Ви отримуєте темний зір на дистанцію 120 футів і перевагу на перевірки Мудрості (Спостережливість), що ґрунтуються на зорі й нюху. Ви вправно ведете розмови із самим собою. |\n| 5 | У вас виростають зябра, які не лише дозволяють дихати під водою, а й фільтрують отруту з повітря. Ви отримуєте імунітет до отрут, що вдихаються. |\n| 6 | Ваша задня частина тіла видовжується, і у вас виростає друга пара ніг. Ваша базова швидкість ходьби збільшується на 10 футів, а ваша вантажопідйомність стає вашим значенням Сили, помноженим на 20. |\n| 7 | Ви стаєте безтілесним і можете проходити крізь інших істот і предмети, ніби вони складна місцевість. Ви отримуєте 1d10 силового урону, якщо закінчуєте свій хід усередині предмета. Ви не можете піднімати чи взаємодіяти з фізичними предметами, яких не несли, коли стали безтілесним. |\n| 8 | Ваші кінцівки видовжуються й сплющуються в чіпкі ласти. Ви отримуєте швидкість плавання, що дорівнює вашій базовій швидкості ходьби, і маєте перевагу на перевірки Сили (Атлетика), зроблені для лазіння чи плавання. Крім того, ваші беззбройні удари завдають 1d6 дробильного урону. |\n| 9 | Ваша голова наповнюється легким газом і розбухає до чотирикратного звичайного розміру, через що ваше волосся випадає. Ви маєте перевагу на перевірки характеристик Інтелекту та Мудрості й можете левітувати до 5 футів над землею. |\n| 10 | У вас виростають три пари пернатих крил, що дають вам швидкість польоту, що дорівнює вашій швидкості ходьби, і здатність ширяти. |\n\n ## Тип урону\n\n| d10 | Тип урону |\n|---|---|\n| 1 | Кислотний |\n| 2 | Холодом |\n| 3 | Вогняний |\n| 4 | Силовий |\n| 5 | Блискавкою |\n| 6 | Некротичний |\n| 7 | Отруйний |\n| 8 | Психічний |\n| 9 | Променистий |\n| 10 | Громовий |"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_uncontrollable-transformation"
+      }
+    },
+    {
+      "source_key": "deepm_undermine-armor",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Підрив броні",
+        "name_en": "Undermine Armor",
+        "text_uk": "Ви розплітаєте зв’язки реальності, що тримають разом обладунок. Ціль у броні мусить успішно пройти рятівний кидок Статури, інакше її броня розм’якшується до консистенції свічкового воску, зменшуючи КЗ цілі на 2.\n\n**Підрив броні** не діє на істот, що не носять броні.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_undermine-armor"
+      }
+    },
+    {
+      "source_key": "deepm_unholy-defiance",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Нечестива непокора",
+        "name_en": "Unholy Defiance",
+        "text_uk": "Доки закляття не закінчиться, нежить у межах дистанції має перевагу на рятівні кидки проти ефектів, що вигонять нежить. Якщо нежить у цій області має особливість «Непокора вигнанню», ця істота може кинути d4, коли робить рятівний кидок проти ефекту, що вигонить нежить, і додати випале значення до рятівного кидка.",
+        "data": {
+          "level": 2,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (дрібка землі з могили)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_unholy-defiance"
+      }
+    },
+    {
+      "source_key": "deepm_unleash-effigy",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Звільнення подобизни",
+        "name_en": "Unleash Effigy",
+        "text_uk": "Ви оживляєте кам’яну статую, яку бачите в межах 60 футів від вас, як свого союзника. Статуя має характеристики [кам’яного голема](https://api.open5e.com/monsters/stone-golem). Вона робить хід одразу після вашого ходу. Бонусною дією у свій хід ви можете наказати голему рухатися й атакувати, якщо ви в межах 60 футів від нього. Без ваших наказів статуя нічого не робить.\n\nЩоразу, коли статуя має 75 хітів або менше на початку вашого ходу або перебуває далі ніж за 60 футів від вас на початку вашого ходу, ви мусите зробити успішну перевірку чарування з КС 16, інакше статуя шаленіє. У кожному своєму ході шалена статуя атакує вас чи одного з ваших союзників. Якщо жодна істота не опиняється досить близько для атаки, статуя натомість кидається до найближчої. Щойно статуя оскаженіла, вона лишається шаленою, доки не буде знищена.\n\nКоли закляття закінчується, оживлена статуя повертається до звичайної буденної статуї.",
+        "data": {
+          "level": 9,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_unleash-effigy"
+      }
+    }
+  ]
+}

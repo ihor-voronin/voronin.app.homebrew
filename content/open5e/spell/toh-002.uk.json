@@ -1,0 +1,1284 @@
+{
+  "records": [
+    {
+      "source_key": "toh_jarring-growl",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Різке гарчання",
+        "name_en": "Jarring Growl",
+        "text_uk": "Ви випускаєте гарчання з глибини свого живота, змушуючи тих, хто його чує, нервуватися. Ви маєте перевагу на перевірки Харизми (Залякування), які робите до початку свого наступного ходу. Крім того, кожна істота в межах 5 футів від вас мусить зробити рятівний кидок Мудрості. У разі провалу ви маєте перевагу на кидки атаки проти цієї істоти до кінця вашого ходу. Ви знаєте, які істоти провалили свої рятівні кидки.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_jarring-growl"
+      }
+    },
+    {
+      "source_key": "toh_lance",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Спис",
+        "name_en": "Lance",
+        "text_uk": "Ви створюєте мерехтливий спис сили й жбурляєте його в істоту, яку бачите в межах дистанції. Зробіть дистанційну атаку закляттям по цілі. У разі влучання ціль отримує 5d6 силового урону й стає стриманою списом до кінця свого наступного ходу.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_lance"
+      }
+    },
+    {
+      "source_key": "toh_less-fool-i",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Менший дурень, я",
+        "name_en": "Less Fool, I",
+        "text_uk": "Істота, якої ви торкаєтеся, стає менш піддатливою до брехні й магічного впливу. Протягом дії закляття інші істоти мають заваду на перевірки Харизми, щоб вплинути на захищену істоту, а вона має перевагу проти заклять, що роблять її зачарованою або переляканою.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, тривалість — концентрація, до 1 години. Якщо ви використовуєте комірку закляття 5-го рівня або вище, тривалість — 8 годин. Якщо ви використовуєте комірку закляття 7-го рівня або вище, тривалість — 24 години. Якщо ви використовуєте комірку закляття 9-го рівня, тривалість — 1 рік. Використання комірки закляття 5-го рівня або вище дає тривалість, що не потребує концентрації."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_less-fool-i"
+      }
+    },
+    {
+      "source_key": "toh_life-burst",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сплеск життя",
+        "name_en": "Life Burst",
+        "text_uk": "Коли ви чаруєте це закляття, ви радісно вигукуєте, вивільняючи запаси божественної енергії хвилею зцілення. Ви розподіляєте залишок сили свого «Накладання рук» між союзниками в межах 30 футів від вас, відновлюючи хіти та виліковуючи хвороби й отрути. Ця цілюща енергія спершу знімає хвороби й отрути (починаючи з найближчого союзника), віднімаючи 5 хітів із загальної кількості хітів за кожну виліковану хворобу чи отруту, доки всі очки не буде витрачено або всі хвороби й отрути не буде виліковано. Якщо лишаються якісь хіти, ви відновлюєте стільки хітів.\n  Це закляття витрачає всю цілющу енергію вашого «Накладання рук», яка поновлюється, як зазвичай, коли ви завершуєте тривалий відпочинок.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли опускаєтеся до 0 хітів",
+          "range": "На себе",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_life-burst"
+      }
+    },
+    {
+      "source_key": "toh_lightless-torch",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Смолоскип без світла",
+        "name_en": "Lightless Torch",
+        "text_uk": "Ви торкаєтеся одного предмета, не більшого за 10 футів у будь-якому вимірі. Доки закляття не закінчиться, предмет випромінює тінистий міазм у радіусі 30 футів. Істота з темним зором усередині цього радіуса бачить область так, ніби вона залита яскравим світлом. Міазм не дає світла, і істота з темним зором усередині радіуса й далі бачить за його межами як звичайно. Істота з темним зором за межами радіуса або істота без темного зору бачить лише, що предмет оточують пасма тіні.\n  Повне накриття ураженого предмета непрозорим предметом, як-от мискою чи шоломом, блокує ефект. Хоча ефект не дає світла, його можна розвіяти, якщо область закляття темрява перетинається з областю цього закляття.\n  Якщо ви обираєте ціллю предмет, який тримає чи носить ворожа істота, ця істота мусить успішно пройти рятівний кидок Спритності, щоб уникнути дії закляття.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "1 година",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, тривалість збільшується на 2 години за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_lightless-torch"
+      }
+    },
+    {
+      "source_key": "toh_long-game",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Довга гра",
+        "name_en": "Long Game",
+        "text_uk": "Чаруючи це закляття, ви мусите вести з ціллю розмову. Після завершення чарування ціль мусить зробити рятівний кидок Харизми. У разі провалу ви поміщаєте в розум цілі прихований магічний ефект на час дії закляття. Якщо ціль успішно проходить рятівний кидок, вона розуміє, що ви використали магію, щоб вплинути на її розум, і за рішенням майстра може стати ворожою до вас.\n  Один раз до закінчення закляття ви можете дією запустити магічний ефект у розумі цілі, якщо ви перебуваєте в тому самому плані існування, що й ціль. Коли ефект запущено, ціль отримує 5d8 психічного урону плюс додатково 1d8 психічного урону за кожні 24 години, що минули від чарування закляття, до максимуму 12d8 психічного урону. Закляття не діє на ціль, якщо воно закінчується до того, як ви запустите магічний ефект.\n  *Вище відновлення* або *бажання*, начаровані на ціль, достроково закінчують закляття. Ви знаєте, що закляття закінчилося достроково, якщо перебуваєте в тому самому плані існування, що й ціль.",
+        "data": {
+          "level": 7,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "30 футів",
+          "components": "В",
+          "duration": "7 днів",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_long-game"
+      }
+    },
+    {
+      "source_key": "toh_magma-spray",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Бризки магми",
+        "name_en": "Magma Spray",
+        "text_uk": "Циліндричний фонтан магми діаметром 5 футів і висотою 5 футів виривається із землі в обраному вами просторі в межах дистанції. Істота в цьому просторі отримує 3d8 вогняного урону або половину урону в разі успішного рятівного кидка Спритності. Істота, яка входить в область у свій хід або завершує там свій хід, також отримує 3d8 вогняного урону або половину урону в разі успішного рятівного кидка Спритності. Істота може отримати цей урон лише один раз за хід.\n  Істота, убита цим закляттям, перетворюється на попіл.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "40 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, урон збільшується на 1d8 за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_magma-spray"
+      }
+    },
+    {
+      "source_key": "toh_mantle-of-the-brave",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Мантія хоробрих",
+        "name_en": "Mantle of the Brave",
+        "text_uk": "Ви торкаєтеся до чотирьох осіб, зміцнюючи їхню відвагу. Наступного разу, коли істота під дією цього закляття мусить зробити рятівний кидок проти закляття чи ефекту, що робить її переляканою, вона має перевагу на кидок. Щойно істота отримала цю вигоду, закляття на ній закінчується.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "1 година",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_mantle-of-the-brave"
+      }
+    },
+    {
+      "source_key": "toh_martyrs-rally",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Згуртування мученика",
+        "name_en": "Martyr's Rally",
+        "text_uk": "Сповненим надії бойовим кличем у мить, коли ви стаєте непритомним, ви піднімаєте союзників на дії. Кожен союзник у межах 60 футів від вас, який бачить і чує вас, має перевагу на кидки атаки протягом дії закляття. Якщо ви відновлюєте хіти, закляття негайно закінчується.",
+        "data": {
+          "level": 3,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли опускаєтеся до 0 хітів",
+          "range": "На себе",
+          "components": "В",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_martyrs-rally"
+      }
+    },
+    {
+      "source_key": "toh_mass-faerie-fire",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Масовий вогонь фей",
+        "name_en": "Mass Faerie Fire",
+        "text_uk": "Ви можете розмістити до трьох кубів зі стороною 20 футів, кожен із центром у точці, яку ви бачите в межах дистанції. Кожен предмет у кубі обрисовується синім, зеленим або фіолетовим світлом (на ваш вибір). Будь-яка істота в кубі в мить чарування закляття також обрисовується світлом, якщо провалює рятівний кидок Спритності. Істота в області кількох кубів зазнає дії лише один раз. Кожен уражений предмет і кожна уражена істота випромінює тьмяне світло в радіусі 10 футів протягом дії закляття.\n  Будь-який кидок атаки проти ураженого предмета чи істоти має перевагу, якщо атакувальник бачить ціль, а уражена істота чи предмет не можуть отримати вигоду від невидимості.",
+        "data": {
+          "level": 4,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_mass-faerie-fire"
+      }
+    },
+    {
+      "source_key": "toh_misdirection",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Відволікання",
+        "name_en": "Misdirection",
+        "text_uk": "Ви створюєте короткий спалах світла, гучний звук чи будь-що інше, що відволікає й перериває атаку істоти. Коли істота, яку ви бачите в межах дистанції, здійснює атаку, ви можете накласти заваду на її кидок атаки.",
+        "data": {
+          "level": 1,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли бачите, що істота в межах 30 футів від вас здійснює атаку",
+          "range": "30 футів",
+          "components": "С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_misdirection"
+      }
+    },
+    {
+      "source_key": "toh_mud",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Багнюка",
+        "name_en": "Mud",
+        "text_uk": "Земля в радіусі 20 футів із центром у точці в межах дистанції стає густою в’язкою багнюкою. Область стає складною місцевістю на час дії закляття. Коли істота входить в уражену область уперше за хід або починає там свій хід, вона мусить зробити рятівний кидок Сили. У разі провалу її швидкість руху зменшується до 0 до початку її наступного ходу.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_mud"
+      }
+    },
+    {
+      "source_key": "toh_muted-foe",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Приглушений ворог",
+        "name_en": "Muted Foe",
+        "text_uk": "Ви торкаєтеся немагічної зброї. Наступного разу, коли істота влучить цією зброєю до закінчення закляття, зброя вибухає громовим гуркотом, коли вражає. Атака завдає цілі додатково 1d6 громового урону, і ціль стає оглухлою, отримує імунітет до громового урону й не може чарувати закляття зі словесними компонентами протягом 1 хвилини. Наприкінці кожного свого ходу ціль може зробити рятівний кидок Мудрості. У разі успіху ефект закінчується.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, додатковий урон збільшується на 1d6 за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_muted-foe"
+      }
+    },
+    {
+      "source_key": "toh_never-surrender",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Не здаватися",
+        "name_en": "Never Surrender",
+        "text_uk": "Коли ціль опускається до 0 хітів, вона може боротися зі смертю, що насувається, щоб лишитися в бою. Ціль не стає непритомною, але все одно мусить робити рятівні кидки від смерті, як зазвичай. Ціль не мусить робити рятівний кидок від смерті до кінця свого наступного ходу, але має заваду на цей перший рятівний кидок від смерті. Крім того, масивний урон, потрібний, щоб убити ціль на місці, має дорівнювати або перевищувати подвійний максимум хітів цілі. Якщо ціль відновлює 1 або більше хітів, закляття закінчується.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли ви або істота в межах 60 футів від вас опускаєтеся до 0 хітів.",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 6-го рівня або вище, ціль не має завади на свій перший рятівний кидок від смерті."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_never-surrender"
+      }
+    },
+    {
+      "source_key": "toh_oathbound-implement",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Знаряддя присяги",
+        "name_en": "Oathbound Implement",
+        "text_uk": "Ви накладаєте магічну присягу на істоту, яку бачите в межах дистанції, змушуючи її виконати конкретне завдання чи послугу, пов’язану з використанням зброї, як ви вирішите. Якщо істота може вас зрозуміти, вона мусить успішно пройти рятівний кидок Мудрості, інакше буде зв’язана завданням. Коли ціль діє, щоб виконати вказане завдання, вона має перевагу на перший кидок атаки зброєю в кожному своєму ході. Якщо ціль намагається використати зброю з іншою метою, ніж виконання конкретного завдання чи послуги, вона має заваду на кидки атаки зброєю й мусить кинути кістки урону зброї двічі, використавши нижчу суму.\n  Виконання завдання достроково закінчує закляття. Якщо ви віддасте самогубне завдання, закляття закінчується. Ви можете достроково закінчити закляття, використавши дію, щоб скасувати його. Закляття *зняття прокляття*, *вище відновлення* чи *бажання* також його закінчують.",
+        "data": {
+          "level": 3,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "30 футів",
+          "components": "В",
+          "duration": "10 днів",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_oathbound-implement"
+      }
+    },
+    {
+      "source_key": "toh_outmaneuver",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Маневр випередження",
+        "name_en": "Outmaneuver",
+        "text_uk": "Коли істота провокує атаку нагоди від союзника, якого ви бачите в межах дистанції, ви можете змусити істоту зробити рятівний кидок Мудрості. У разі провалу рух істоти зменшується до 0, і ви можете переміститися на відстань до вашої швидкості до цієї істоти, не провокуючи атак нагоди. Це закляття не перериває атаку нагоди вашого союзника, яка відбувається до ефектів цього закляття.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли істота в межах 30 футів від вас провокує атаку нагоди",
+          "range": "30 футів",
+          "components": "С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_outmaneuver"
+      }
+    },
+    {
+      "source_key": "toh_oversized-paws",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Велетенські лапи",
+        "name_en": "Oversized Paws",
+        "text_uk": "Доки це закляття не закінчиться, руки й ноги однієї охочої істоти в межах дистанції стають велетенськими й потужнішими. Протягом дії закляття істота додає 1d4 до урону, який завдає беззбройним ударом.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, ви можете обрати ціллю одну додаткову істоту за кожну комірку закляття вище 2-го рівня."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_oversized-paws"
+      }
+    },
+    {
+      "source_key": "toh_pincer",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Кліщі",
+        "name_en": "Pincer",
+        "text_uk": "Ви заганяєте ворогів у глухий кут. Оберіть дві точки, які бачите в межах дистанції. Точки мають бути на відстані щонайменше 30 футів одна від одної. Кожна точка потім видає громовий гуркіт у конусі 30 футів у напрямку іншої точки. Гуркіт чутно на відстані до 300 футів.\n  Кожна істота в конусі мусить зробити рятівний кидок Статури. У разі провалу істота отримує 5d10 громового урону й відштовхується на відстань до 10 футів від точки, що випустила конус. У разі успіху істота отримує половину урону й не відштовхується. Предмети в кожному конусі, які ніхто не носить і не тримає, відштовхуються автоматично.",
+        "data": {
+          "level": 6,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 7-го рівня або вище, урон збільшується на 1d10 за кожен рівень комірки вище 6-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_pincer"
+      }
+    },
+    {
+      "source_key": "toh_pipers-lure",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Принада сопілкаря",
+        "name_en": "Piper's Lure",
+        "text_uk": "Ви торкаєтеся немагічної дудки чи рогового інструмента й наділяєте його магією, що приваблює істот до нього. Кожна істота, яка входить у межі 150 футів від ураженого предмета або починає там свій хід, мусить успішно пройти рятівний кидок Мудрості, інакше стає зачарованою на 10 хвилин. Істота, зачарована цим закляттям, мусить у кожен свій хід виконувати дію Ривок і рухатися до ураженого предмета найбезпечнішим доступним шляхом. Щойно зачарована істота опиняється в межах 5 футів від предмета, вона також стає недієздатною, бо дивиться на предмет і погойдується на місці під заворожливу мелодію, яку чує лише вона. Якщо предмет переміщують, зачарована істота намагається йти за ним.\n  Кожні 10 хвилин, що минають, істота може зробити новий рятівний кидок Мудрості. У разі успіху закляття на цій істоті закінчується. Якщо зачаровану істоту атакують, закляття на ній негайно закінчується. Щойно істоту було зачаровано цим закляттям, вона не може бути зачарована ним знову протягом 24 годин.",
+        "data": {
+          "level": 3,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 хвилина",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_pipers-lure"
+      }
+    },
+    {
+      "source_key": "toh_portal-jaunt",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Мандрівка порталом",
+        "name_en": "Portal Jaunt",
+        "text_uk": "Ви торкаєтеся спеціально підготовленим ключем дверей чи воріт, перетворюючи їх на односторонній портал до інших таких самих дверей у межах дистанції. Це закляття працює з будь-якими виготовленими дверима, дверним прорізом, аркою чи будь-яким іншим штучним отвором, але не з природними чи випадковими отворами, як-от входи до печер або тріщини в стінах. Ви маєте знати місце призначення або бачити його з місця, де чаруєте закляття.\n  Після завершення закляття двері, до яких ви торкнулися, відчиняються, відкриваючи мерехтливе зображення місцевості за цільовими дверима. Ви можете пройти крізь двері, миттєво виринувши з цільових дверей. Ви також можете дозволити замість цього пройти крізь портал одній іншій охочій істоті. Усе, що ви несете, проходить крізь двері разом із вами, зокрема інші істоти, охочі чи неохочі.\n  Для цього закляття будь-які замки, засуви чи магічні ефекти, як-от чарівний замок, не діють протягом дії закляття. Ви можете потрапити лише на той бік дверей, який бачите або у якому фізично побували раніше (ворожіння, як-от ясновидіння, вважається баченням). Щойно ви або охоча істота проходите, обидві двері зачиняються, закінчуючи закляття. Якщо ви чи інша істота не проходите крізь портал протягом 1 раунду, закляття закінчується.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "300 футів",
+          "components": "В, С, М",
+          "duration": "1 раунд",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, дистанція збільшується на 100 футів, а тривалість — на 1 раунд за кожен рівень комірки вище 3-го. Кожен раунд, доданий до тривалості, дозволяє ще одній істоті пройти крізь портал до закінчення закляття."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_portal-jaunt"
+      }
+    },
+    {
+      "source_key": "toh_portal-trap",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пастка-портал",
+        "name_en": "Portal Trap",
+        "text_uk": "Ви створюєте магічний портал на поверхні в вільному просторі, який бачите в межах дистанції. Портал займає до 5 квадратних футів поверхні й миттєво вкривається ілюзією. Ілюзія виглядає як навколишня місцевість чи особливості поверхні, як-от кладка з розчином, якщо портал розміщено на кам’яній стіні, або простий образ на ваш вибір, як-от створений закляттям *мала ілюзія*. Істота, яка торкається порталу, наступає на нього чи іншим чином взаємодіє з ним або входить у нього, мусить успішно пройти рятівний кидок Мудрості, інакше буде телепортована у вільний простір на відстані до 30 футів у випадковому напрямку. Щоб визначити напрямок, киньте d8 і призначте напрямок кожній грані кістки. Істоту не можна телепортувати в суцільний предмет.\n  Фізична взаємодія з ілюзією виявляє, що це ілюзія, але такий дотик запускає ефект порталу. Істота, яка витрачає дію на огляд області розташування порталу, може визначити, що це ілюзія, успішною перевіркою Інтелекту (Розслідування) проти КС рятівного кидка від закляття.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, ви можете створити один додатковий портал за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_portal-trap"
+      }
+    },
+    {
+      "source_key": "toh_power-word-fling",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Слово сили: кидок",
+        "name_en": "Power Word Fling",
+        "text_uk": "Ви бурмочете слово сили, що змушує істоту, яку ви бачите в межах дистанції, злетіти вертикально чи горизонтально. Істота мусить успішно пройти рятівний кидок Сили, інакше буде відкинута на відстань до 15 футів вертикально чи горизонтально. Якщо ціль вдаряється об поверхню, як-от стелю чи стіну, вона зупиняється й отримує 3d6 дробильного урону. Якщо ціль відкинуло вертикально, вона падає на землю, отримуючи звичайний урон від падіння, якщо не має швидкості польоту чи іншого способу запобігти падінню. Якщо ціль вдаряється об істоту, ціль зупиняється й отримує 3d6 дробильного урону, а істота, в яку вона вдарилася, мусить успішно пройти рятівний кидок Сили, інакше буде збита з ніг. Після того як ціль відкинуто горизонтально чи вона впала після вертикального відкидання, незалежно від того, чи вдарилася вона об поверхню, вона стає збитою з ніг.\n  Бонусною дією в кожен свій наступний хід ви можете спробувати відкинути ту саму істоту знову. Ціль мусить успішно пройти ще один рятівний кидок Сили, інакше буде відкинута.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, відстань, на яку ви можете відкинути ціль, збільшується на 5 футів, а урон від удару об поверхню чи істоту — на 1d6 за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_power-word-fling"
+      }
+    },
+    {
+      "source_key": "toh_power-word-rend",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Слово сили: розрив",
+        "name_en": "Power Word Rend",
+        "text_uk": "Ви вимовляєте слово сили, що змушує внутрішні органи істоти, яку ви бачите в межах дистанції, розірватися. Ціль мусить зробити рятівний кидок Статури. У разі провалу вона отримує 4d6 + 20 силового урону, а в разі успіху — половину цього урону. Якщо в цілі лишається менше половини максимуму хітів, вона має заваду на цей рятівний кидок. Це закляття не діє на істот без життєво важливих внутрішніх органів, як-от конструкти, слизі й нежить.",
+        "data": {
+          "level": 4,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, ви можете обрати ціллю одну додаткову істоту за кожен рівень комірки вище 4-го. Під час вибору цілей істоти мають перебувати в межах 30 футів одна від одної."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_power-word-rend"
+      }
+    },
+    {
+      "source_key": "toh_reapers-knell",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Дзвін жнеця",
+        "name_en": "Reaper's Knell",
+        "text_uk": "Коли дзвонить дзвін, вибух некротичної енергії розходиться сферою радіусом 20 футів від точки, яку ви бачите в межах дистанції. Кожна істота в цій області мусить зробити рятівний кидок Мудрості. У разі провалу істота позначається некротичною енергією на час дії закляття. Якщо позначена істота опускається до 0 хітів або гине до закінчення закляття, ви відновлюєте хіти в кількості 2d8 + ваш модифікатор здібності чарування. Як варіант, ви можете вирішити, що хіти натомість відновить один союзник, якого ви бачите в межах дистанції.",
+        "data": {
+          "level": 4,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, зцілення збільшується на 1d8 за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_reapers-knell"
+      }
+    },
+    {
+      "source_key": "toh_rebounding-bolt",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Рикошетний розряд",
+        "name_en": "Rebounding Bolt",
+        "text_uk": "Ви випускаєте яскраво-синій промінь енергії в істоту, яку бачите в межах дистанції. Потім промінь відскакує до обраної вами істоти в межах 30 футів від цілі, втрачаючи частину своєї яскравості, і далі відскакує до інших обраних вами істот, доки не згасне. Кожна наступна ціль має бути в межах 30 футів від цілі, ураженої перед нею, і промінь не може відскочити до цілі, яку вже уразив.\n  Кожна ціль мусить зробити рятівний кидок Статури. Перша ціль отримує 5d6 силового урону в разі провалу або половину цього урону в разі успіху. Промінь втрачає частину сили, потім відскакує до другої цілі. Промінь завдає кожній наступній цілі на 1d6 силового урону менше (4d6, потім 3d6, потім 2d6, потім 1d6), причому остання ціль отримує 1d6 силового урону в разі провалу або половину цього урону в разі успіху.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, М",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, урон збільшується на 1d6 за кожен рівень комірки вище 3-го. Це збільшення дозволяє променю відскочити ще один раз, зменшуючи завдаваний ним урон на 1d6 з кожним відскоком, як зазвичай."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_rebounding-bolt"
+      }
+    },
+    {
+      "source_key": "toh_repulsing-wall",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Стіна відсічі",
+        "name_en": "Repulsing Wall",
+        "text_uk": "Ви створюєте мерехтливу стіну світла на твердій поверхні в межах дистанції. Ви можете зробити стіну завдовжки до 60 футів, заввишки 20 футів і завтовшки 1 фут або кільцеву стіну діаметром до 20 футів, заввишки 20 футів і завтовшки 1 фут. Стіна напівпрозора, і істоти мають заваду на перевірки Мудрості (Спостережливість), щоб дивитися крізь стіну.\n  Одна сторона стіни, яку ви обираєте, коли чаруєте це закляття, завдає 5d8 променистого урону, коли істота входить у стіну вперше за хід або завершує там свій хід. Істота, яка намагається пройти крізь стіну, мусить зробити рятівний кидок Сили. У разі провалу істота відштовхується на 10 футів від стіни й стає збитою з ніг. Істота, що є нежиттю, дияволом або вразлива до променистого урону, має заваду на цей рятівний кидок. Інша сторона стіни не завдає урону й не обмежує рух крізь неї.",
+        "data": {
+          "level": 4,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, урон збільшується на 1d8 за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_repulsing-wall"
+      }
+    },
+    {
+      "source_key": "toh_retribution",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Відплата",
+        "name_en": "Retribution",
+        "text_uk": "Ви огортаєте себе мерехтливими ефірними обладунками. Наступного разу, коли істота влучить по вас атакою ближнього бою, вона отримає силовий урон, що дорівнює половині урону, який вона вам завдала, і мусить зробити рятівний кидок Сили. У разі провалу істота відштовхується на відстань до 5 футів від вас. Потім закляття закінчується.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В",
+          "duration": "1 година",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_retribution"
+      }
+    },
+    {
+      "source_key": "toh_rockfall-ward",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Захист від обвалу",
+        "name_en": "Rockfall Ward",
+        "text_uk": "Ви тимчасово зупиняєте падіння куба зі стороною до 10 футів із немагічних предметів чи уламків, рятуючи тих, кого могло б розчавити. Швидкість падіння матеріалу сповільнюється до 60 футів за раунд, і він зупиняється за 5 футів над землею, де висить, доки закляття не закінчиться. Це закляття не може завадити метальній зброї влучити в ціль і не може сповільнити падіння предмета, більшого за куб зі стороною 10 футів. Проте на розсуд майстра воно може сповільнити падіння частини більшого предмета, як-от стіни будівлі, що падає, або частини вітрила та такелажу, прив’язаних до щогли, що падає.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли немагічні уламки падають у межах 120 футів від вас",
+          "range": "120 футів",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, куб уламків і предметів, які ви можете зупинити, збільшується на 5 футів за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_rockfall-ward"
+      }
+    },
+    {
+      "source_key": "toh_sacrifice-pawn",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Жертва пішака",
+        "name_en": "Sacrifice Pawn",
+        "text_uk": "Іноді хтось мусить упасти, щоб інші піднялися. Коли дружня істота, яку ви бачите в межах дистанції, опускається до 0 хітів, ви можете використати життєву енергію, що вислизає з неї, щоб зцілити себе. Ви відновлюєте хіти в кількості, що дорівнює рівню полеглої істоти (або ПН для істоти без рівня) + ваш модифікатор здібності чарування.",
+        "data": {
+          "level": 4,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли дружня істота в межах 60 футів опускається до 0 хітів",
+          "range": "60 футів",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_sacrifice-pawn"
+      }
+    },
+    {
+      "source_key": "toh_sacrificial-healing",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Жертовне зцілення",
+        "name_en": "Sacrificial Healing",
+        "text_uk": "Ви зцілюєте рани іншої істоти, беручи їх на себе або переносячи на іншу охочу істоту в межах дистанції. Киньте 4d8. Випале число — це кількість урону, що зцілюється в цілі та яку отримуєте ви, коли її рани затягуються, а подібні ушкодження з’являються на вашому тілі (або тілі іншої охочої цілі закляття).",
+        "data": {
+          "level": 4,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_sacrificial-healing"
+      }
+    },
+    {
+      "source_key": "toh_safe-transposition",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Безпечна заміна",
+        "name_en": "Safe Transposition",
+        "text_uk": "Ви чаруєте це закляття, коли союзника в межах дистанції, у якого лишилося менше половини максимуму хітів, атакують. Ви міняєтеся місцями зі своїм союзником, і кожен із вас миттєво телепортується в простір, який щойно займав інший. Якщо в новому просторі немає місця для вас або у вашому колишньому просторі немає місця для союзника, закляття не вдається. Після того як ви двоє телепортуєтеся, кидок атаки, що спричинив реакцію, порівнюється з вашим КЗ, щоб визначити, чи влучає він у вас.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли пораненого союзника атакують",
+          "range": "30 футів",
+          "components": "С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_safe-transposition"
+      }
+    },
+    {
+      "source_key": "toh_secret-blind",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Таємна схованка",
+        "name_en": "Secret Blind",
+        "text_uk": "Нерухома сфера радіусом 5 футів виникає навколо вас і лишається нерухомою протягом дії закляття. Ви та до чотирьох істот Середнього розміру або менших можете перебувати в сфері. Якщо її область охоплює більшу істоту або більше ніж п’ять істот, кожна більша й зайва істота відштовхується у вільний простір поза сферою.\n  Істоти й предмети, що перебувають у сфері, коли ви чаруєте це закляття, можуть вільно рухатися крізь неї. Усім іншим істотам і предметам заборонено проходити крізь сферу після її утворення. Закляття та інші магічні ефекти не можуть поширюватися крізь сферу, за винятком заклять і магічних ефектів перетворення чи виклику, що дозволяють вам або істотам усередині сфери добровільно її залишити, як-от закляття *двері вимірів* і *телепортація*. Атмосфера всередині сфери прохолодна, суха й заповнена повітрям, незалежно від умов ззовні.\n  Доки ефект не закінчиться, ви можете наказати, щоб внутрішня частина була тьмяно освітленою або темною. Сфера непрозора ззовні й вкрита ілюзією, що робить її схожою на навколишню місцевість, але зсередини вона прозора. Фізична взаємодія з ілюзією виявляє, що це ілюзія, коли істота торкається прохолодної твердої поверхні сфери. Істота, яка витрачає дію на огляд сфери, може визначити, що її вкриває ілюзія, успішною перевіркою Інтелекту (Розслідування) проти КС рятівного кидка від закляття.\n  Ефект закінчується, якщо ви залишаєте його область або якщо в сферу влучає закляття *розпад* чи успішне закляття *розвіювання магії*.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "10 хвилин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_secret-blind"
+      }
+    },
+    {
+      "source_key": "toh_shared-frenzy",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Спільне шаленство",
+        "name_en": "Shared Frenzy",
+        "text_uk": "Ви зухвало кричите під час чарування цього закляття, щоб розпалити бойову лють серед своїх союзників. Кожна дружня істота в межах дистанції мусить зробити рятівний кидок Харизми; істота може вирішити провалити цей рятівний кидок, якщо хоче. Якщо істота провалює рятівний кидок, вона має опір дробильному, колотому й рубаному урону й має перевагу на кидки атаки протягом дії закляття. Проте кидки атаки проти ураженої істоти мають перевагу.",
+        "data": {
+          "level": 3,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, це закляття більше не дає істотам перевагу проти цілей закляття."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_shared-frenzy"
+      }
+    },
+    {
+      "source_key": "toh_shocking-volley",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Електричний шквал",
+        "name_en": "Shocking Volley",
+        "text_uk": "Ви натягуєте й відпускаєте уявну тятиву, цілячись у точку, яку бачите в межах дистанції. З уявного лука вилітають стріли-блискавки, і кожна істота в межах 20 футів від цієї точки мусить зробити рятівний кидок Спритності. У разі провалу істота отримує 2d8 урону блискавкою й стає недієздатною до кінця свого наступного ходу. У разі успіху істота отримує половину урону.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, урон збільшується на 1d8 за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_shocking-volley"
+      }
+    },
+    {
+      "source_key": "toh_sightburst",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сплеск зору",
+        "name_en": "Sightburst",
+        "text_uk": "Від вас розходиться хвиля відлунювального звуку. До початку вашого наступного ходу ви маєте сліпе чуття на відстані 100 футів і знаєте місцезнаходження будь-яких природних небезпек у цій області. Ви маєте перевагу на рятівні кидки проти небезпек, виявлених цим закляттям.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "1 раунд",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, тривалість — концентрація, до 1 хвилини. Якщо ви використовуєте комірку закляття 5-го рівня або вище, тривалість — концентрація, до 10 хвилин. Якщо ви використовуєте комірку закляття 7-го рівня або вище, тривалість — концентрація, до 1 години."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_sightburst"
+      }
+    },
+    {
+      "source_key": "toh_silvershout",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Срібний крик",
+        "name_en": "Silvershout",
+        "text_uk": "Ви випускаєте крик, що вкриває всіх істот у конусі 30 футів сріблястим пилом. Якщо істота в цій області — перевертень, пил на ній світиться. Крім того, кожна істота в області мусить зробити рятівний кидок Статури. У разі провалу атаки зброєю проти цієї істоти вважаються посрібленими для подолання опору й імунітету до немагічних атак, які не є посрібленими, протягом 1 хвилини.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_silvershout"
+      }
+    },
+    {
+      "source_key": "toh_smelting-blast",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Плавильний розряд",
+        "name_en": "Smelting Blast",
+        "text_uk": "Ви випускаєте струмінь розпеченого до червоного рідкого металу в істоту чи предмет у межах дистанції. Зробіть дистанційну атаку закляттям по цілі. У разі влучання ціль отримує 2d8 вогняного урону й мусить успішно пройти рятівний кидок Статури, інакше покривається рідким металом, що холоне, на час дії закляття. Істота, вкрита рідким металом, отримує 1d8 вогняного урону на початку кожного свого ходу, коли метал обпікає, охолоджуючись. Наприкінці кожного свого ходу істота може зробити ще один рятівний кидок Статури. У разі успіху закляття закінчується, а рідкий метал зникає.",
+        "data": {
+          "level": 2,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, урон (як початковий, так і наступний) збільшується на 1d8 за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_smelting-blast"
+      }
+    },
+    {
+      "source_key": "toh_sneer",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Глузлива гримаса",
+        "name_en": "Sneer",
+        "text_uk": "Ви кривите губу з відразою до істоти, яку бачите в межах дистанції. Ціль мусить успішно пройти рятівний кидок Харизми, інакше отримає психічний урон, що дорівнює 2d4 + ваш модифікатор здібності чарування.",
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "30 футів",
+          "components": "С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_sneer"
+      }
+    },
+    {
+      "source_key": "toh_spiked-barricade",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Барикада з шипів",
+        "name_en": "Spiked Barricade",
+        "text_uk": "Словом ви створюєте барикаду із загострених дерев’яних жердин, відому як рогатка, щоб перегородити шлях ворогам. Барикада складається з шести кубічних бар’єрів зі стороною 5 футів, зроблених із дерев’яних шипів, закріплених на центральних горизонтальних балках.\n  Кожен бар’єр не мусить межувати з іншим бар’єром, але кожен бар’єр має з’явитися в вільному просторі в межах дистанції. Кожен бар’єр є складною місцевістю, і бар’єр дає істоті за ним укриття наполовину. Коли істота входить в область бар’єра вперше за хід або починає там свій хід, вона мусить успішно пройти рятівний кидок Сили, інакше отримає 3d6 колотого урону.\n  Бар’єри є дерев’яними предметами, які можна пошкодити й зруйнувати. Кожен бар’єр має КЗ 13, 20 хітів і вразливий до дробильного та вогняного урону. Опускання бар’єра до 0 хітів руйнує його.\n  Якщо ви підтримуєте концентрацію на це закляття протягом усієї тривалості, бар’єри стають постійними й не можуть бути розвіяні. Інакше бар’єри зникають, коли закляття закінчується.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В, М",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, кількість бар’єрів, які ви створюєте, збільшується на два за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_spiked-barricade"
+      }
+    },
+    {
+      "source_key": "toh_spite",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Злоба",
+        "name_en": "Spite",
+        "text_uk": "Ви колете палець і мажете чоло власною кров’ю, завдаючи собі 1 колотого урону й захищаючи себе від ворожих атак. Першого разу, коли істота влучає по вас атакою під час дії цього закляття, вона отримує 3d6 психічного урону. Потім закляття закінчується.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "С",
+          "duration": "1 година",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, урон збільшується на 1d6 за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/toh_spite"
+      }
+    }
+  ]
+}

@@ -1,0 +1,809 @@
+{
+  "records": [
+    {
+      "source_key": "vom_wayfarers-candle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Свічка мандрівника",
+        "name_en": "Wayfarer's Candle",
+        "text_uk": "Ця бджолина свічка відтиснена священним символом, зазвичай одного з божеств, пов’язаних зі світлом чи захистом. Запалена, вона дає світло й тепло, як звичайна свічка, до 1 години, але її не можна загасити вітром будь-якої сили. Її може задути чи загасити лише істота, що її тримає.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wayfarers-candle"
+      }
+    },
+    {
+      "source_key": "vom_web-arrows",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Павутинні стріли",
+        "name_en": "Web Arrows",
+        "text_uk": "Різьблення у вигляді павутиння прикрашає наконечник і древко цих стріл, які завжди йдуть парою. Коли ви випускаєте стріли з лука, вони стають двома точками кріплення для куба густої липкої павутини з ребром 20 футів. Щойно ви випустите першу стрілу, ви мусите випустити другу протягом 1 хвилини. Стріли мусять упасти в межах 20 футів одна від одної, інакше магія не спрацює. Павутиння, створене стрілами, є складною місцевістю й слабко затемнює зону. Кожна істота, що починає свій хід у павутинні або входить у нього під час свого ходу, мусить зробити рятівний кидок Спритності проти КС 13. У разі провалу істота стає стриманою, доки лишається в павутинні або доки не вирветься. Істота, зокрема й стримана, може витратити свою дію, щоб звільнити істоту від павутиння, склавши перевірку Сили проти КС 13. Павутиння займисте. Будь-який куб павутиння з ребром 5 футів, що зазнає дії вогню, вигорає за 1 раунд, завдаючи 2d4 вогняного урону будь-якій істоті, що починає свій хід у вогні.",
+        "data": {
+          "item_type": "ammunition",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_web-arrows"
+      }
+    },
+    {
+      "source_key": "vom_webbed-staff",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Посох у павутині",
+        "name_en": "Webbed Staff",
+        "text_uk": "Цей посох вирізьблений з ебенового дерева й обплетений сіткою зі срібного дроту. Тримаючи його, ви не можете потрапити в жодне павутиння і можете рухатися крізь павутиння, наче крізь складну місцевість. Цей посох має 10 зарядів для таких властивостей. Він щодня на світанку відновлює 1d6 + 4 витрачених зарядів. Якщо ви витрачаєте останній заряд, киньте 1d20. З результатом 1 павутиння огортає посох у кокон, а потім швидко розплітається разом із посохом, знищуючи його.",
+        "data": {
+          "item_type": "staff",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Бойова жердина",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 дробильний",
+          "properties": "Універсальна (1d8)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_webbed-staff"
+      }
+    },
+    {
+      "source_key": "vom_whip-of-fangs",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Батіг ікол",
+        "name_en": "Whip of Fangs",
+        "text_uk": "У шкіру цього батога вплетена шкіра великого аспіда. Голова аспіда вмостилася серед шкіряних китиць на його кінчику. Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви влучаєте атакою цією магічною зброєю, ціль отримує додатково 1d4 отруйного урону й мусить встояти в рятівному кидку Статури проти КС 13, інакше стане отруєною до кінця свого наступного ходу.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Батіг",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 рубаний",
+          "properties": "Досяжність",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_whip-of-fangs"
+      }
+    },
+    {
+      "source_key": "vom_whispering-cloak",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шепотливий плащ",
+        "name_en": "Whispering Cloak",
+        "text_uk": "Цей плащ зшитий із чорних, коричневих і білих шкурок кажанів. Носячи його, ви маєте сліпе чуття на відстані 60 футів. Носячи цей плащ із накинутим каптуром, ви перетворюєтеся на істоту з чистої тіні. У тіньовій формі ваш клас захисту збільшується на 2, ви маєте перевагу на перевірки Спритності (Скритність) і можете проходити крізь простір завширшки лише 1 дюйм, не протискуючись. У тіньовій формі ви можете чарувати закляття як зазвичай, але не можете робити дальні чи ближні атаки немагічною зброєю. Крім того, ви не можете піднімати предмети й не можете передавати іншим предмети, які носите чи несете. Цей ефект триває до 1 години. Час, проведений у тіньовій формі, віднімається від загального часу кроками по 1 хвилині. Після використання протягом 1 години плащем не можна користуватися так знову до наступних сутінків, коли його ліміт часу скидається. Накинути чи скинути каптур потребує дії.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_whispering-cloak"
+      }
+    },
+    {
+      "source_key": "vom_whispering-powder",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шепотливий порошок",
+        "name_en": "Whispering Powder",
+        "text_uk": "Паперовий конверт містить достатньо цього дрібного пилу для одного використання. Ви можете дією посипати пилом землю в межах до чотирьох суміжних просторів. Коли Мала або більша істота ступає в один із цих просторів, вона мусить зробити рятівний кидок Спритності проти КС 13. У разі провалу з кожним кроком лунають гучні верески, писки й тріски, чутні на відстані до 150 футів. Характер звуків визначає творець порошку. Перша істота, що входить в уражені простори, вмикає тривогу, витрачаючи магію порошку. Інакше ефект триває, доки порошок вкриває зону.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_whispering-powder"
+      }
+    },
+    {
+      "source_key": "vom_white-ape-hide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шкура білої мавпи",
+        "name_en": "White Ape Hide",
+        "text_uk": "Цю броню зроблено із залишків білої мавпи (див. «Том звірів»), що загинула в бою. Носячи цю броню, ви отримуєте бонус +2 до КЗ. Крім того, поки ви її носите, броня має такі властивості.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкура",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "12 фнт.",
+          "armor_class": "12 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_white-ape-hide"
+      }
+    },
+    {
+      "source_key": "vom_white-ape-leather",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Шкіряна броня білої мавпи",
+        "name_en": "White Ape Leather",
+        "text_uk": "Цю броню зроблено із залишків білої мавпи (див. «Том звірів»), що загинула в бою. Носячи цю броню, ви отримуєте бонус +2 до КЗ. Крім того, поки ви її носите, броня має такі властивості.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкіряна броня",
+          "group": "Легка броня",
+          "cost": null,
+          "weight": "10 фнт.",
+          "armor_class": "11 + модифікатор Спритності",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_white-ape-leather"
+      }
+    },
+    {
+      "source_key": "vom_white-dandelion",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Біла кульбаба",
+        "name_en": "White Dandelion",
+        "text_uk": "Коли вас атакують або ви стаєте ціллю закляття, тримаючи цю магічно посилену квітку, ви можете реакцією дмухнути на неї. Вона вибухає вихором насіння, що відволікає вашого нападника, і ви додаєте 1 до свого КЗ проти атаки або до свого рятівного кидка проти закляття. Після цього квітка в’яне й стає немагічною.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_white-dandelion"
+      }
+    },
+    {
+      "source_key": "vom_white-honey-buckle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Пряжка білого меду",
+        "name_en": "White Honey Buckle",
+        "text_uk": "Носячи цю пряжку для паска у формі ведмежої голови, ви можете дією чарувати на себе перевтілення, перетворюючись на тип ведмедя, визначений типом пряжки, яку ви носите. Поки ви в образі ведмедя, ви зберігаєте значення Інтелекту, Мудрості й Харизми. Крім того, вам не треба підтримувати концентрацію на закляття, і перетворення триває 1 годину, доки ви не повернетеся до звичайної форми бонусною дією або доки ваші хіти не впадуть до 0 чи ви не помрете. Пряжкою не можна скористатися так знову до наступного світанку. Пряжка чорного меду (Незвичайне). Коли ви використовуєте цю пряжку, щоб чарувати на себе перевтілення, ви перетворюєтеся на чорного ведмедя. Пряжка бурого меду (Рідкісне). Коли ви використовуєте цю пряжку, щоб чарувати на себе перевтілення, ви перетворюєтеся на бурого ведмедя. Пряжка білого меду (Дуже рідкісне). Коли ви використовуєте цю пряжку, щоб чарувати на себе перевтілення, ви перетворюєтеся на полярного ведмедя.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_white-honey-buckle"
+      }
+    },
+    {
+      "source_key": "vom_windwalker-boots",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Чоботи вітроходця",
+        "name_en": "Windwalker Boots",
+        "text_uk": "Ці легкі чоботи зроблені з м’якої шкіри. Поки ви носите ці чоботи, ви можете ходити повітрям, ніби твердою землею. Ваша швидкість зменшується вдвічі, коли ви піднімаєтеся чи спускаєтеся повітрям. В іншому випадку ви можете ходити повітрям зі своєю швидкістю ходьби. Ви можете використовувати дію Ривок як зазвичай, щоб збільшити свій рух під час ходу. Якщо ви не закінчуєте рух на твердій землі, ви падаєте наприкінці ходу, якщо вас нічим не підтримує, наприклад ви не тримаєтеся за виступ чи не висите на мотузці.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_windwalker-boots"
+      }
+    },
+    {
+      "source_key": "vom_wisp-of-the-void",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Пасмо Порожнечі",
+        "name_en": "Wisp of the Void",
+        "text_uk": "Нутрощі цієї пляшки чорні як смола, і вона здається порожньою. Коли її відкривають, вона випускає чорну пару. Коли ви вдихаєте цю пару, ваші очі стають зовсім чорними. Протягом 1 хвилини ви маєте темний зір на відстані 60 футів і опір некротичному урону. Крім того, ви отримуєте бонус +1 до кидків урону зброєю.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wisp-of-the-void"
+      }
+    },
+    {
+      "source_key": "vom_witch-ward-bottle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Пляшка-оберіг від відьом",
+        "name_en": "Witch Ward Bottle",
+        "text_uk": "Цей маленький глиняний глечик містить дивну суміш шпильок, голок і розмарину, що лежать у невеликій кількості вина. Закривавлений відбиток пальця позначає верх корка, що закупорює глечик. Коли його кладуть в будівлі (завбільшки з халупу чи замок) або закопують у землю на ділянці, зайнятій гуманоїдами (завбільшки з табір чи маєток), магія пляшки захищає тих, хто в будівлі чи на землі, від магії фей і дияволів. Гуманоїд, якому належить будівля чи земля, і будь-який союзник або запрошений гість у будівлі чи на землі мають перевагу на рятівні кидки проти заклять і особливих здібностей фей і дияволів. Якщо захищена істота провалює рятівний кидок проти закляття з тривалістю, відмінною від миттєвої, ця істота може вирішити натомість його встояти. Це негайно вичерпує магію глечика, і він розбивається.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_witch-ward-bottle"
+      }
+    },
+    {
+      "source_key": "vom_witchs-brew",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Відьомський відвар",
+        "name_en": "Witch's Brew",
+        "text_uk": "Протягом 1 хвилини після випивання цього зілля ваші атаки закляттями в разі влучання завдають додатково 1d4 некротичного урону. Рідина цього огидного зеленого зілля непрозора, вона бульбашиться й парує, наче кипить.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_witchs-brew"
+      }
+    },
+    {
+      "source_key": "vom_wolf-brush",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Вовчий хмиз",
+        "name_en": "Wolf Brush",
+        "text_uk": "Здалеку ця зброя мимохідь нагадує впалу гілку дерева. Цю унікальну алебарду вперше викував знаменитий викладач бойових мистецтв і воєначальник зі зібраної зброї своїх полеглих побратимів. Кожне вістря цього розгалуженого списа має власну історію й просякнуте болем втрати та славою військової служби. Коли її беруть у бій, кожне з маленьких розгалужених вістрь списа, прикріплених до древка алебарди, пульсує теплим сяйвом і горить бажанням захищати праведних. Коли ви нею не користуєтеся, ви можете скласти гілки всередину й сховати алебарду в шкіряний чохол. Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Поки ви тримаєте цю зброю, вона випромінює тьмяне світло в радіусі 5 футів. Ви можете дією скласти й обгорнути зброю, погасивши світло. Тримаючи чи несучи зброю, ви маєте опір колотому урону. Зброя має 10 зарядів для таких інших властивостей. Зброя щодня на світанку відновлює 1d8 + 2 заряди. Крім того, вона відновлює 1 заряд, коли зазнає дії потужного магічного сонячного світла, як-от світло, створене закляттями сонячний промінь і сонячний спалах, і відновлює 1 заряд щораунду, поки лишається під дією такого сонячного світла. Град шипів. Тримаючи цю зброю, ви можете дією витратити 1 або більше її зарядів і змахнути зброєю малою дугою, випустивши град шипів у конусі 15 футів. Кожна істота в зоні мусить зробити рятівний кидок Спритності проти КС 17, отримуючи 1d10 колотого урону за кожен витрачений вами заряд у разі провалу або половину цього урону в разі успіху. Шипаста стіна. Тримаючи цю зброю, ви можете дією витратити 6 зарядів, щоб чарувати з неї закляття стіна шипів (КС рятівного кидка 17).",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Піка",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d10 колотий",
+          "properties": "Досяжність, дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wolf-brush"
+      }
+    },
+    {
+      "source_key": "vom_wolfbite-ring",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Перстень вовчого укусу",
+        "name_en": "Wolfbite Ring",
+        "text_uk": "Цей важкий залізний перстень прикрашений стилізованою головою вовка, що гарчить. Перстень має 3 заряди й щодня на світанку відновлює 1d3 витрачених зарядів. Коли ви робите атаку зброєю ближнього бою, носячи цей перстень, ви можете бонусною дією витратити 1 заряд персня, щоб завдати цілі додатково 2d6 колотого урону. Потім ціль мусить встояти в рятівному кидку Сили проти КС 15, інакше буде збита з ніг.",
+        "data": {
+          "item_type": "ring",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wolfbite-ring"
+      }
+    },
+    {
+      "source_key": "vom_worg-salve",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Мазь варґа",
+        "name_en": "Worg Salve",
+        "text_uk": "Зварена каргами та перевертнями, ця олія наділяє вас вовчими рисами. Кожен горщик містить достатньо для трьох нанесень. Одне нанесення дає одну з таких вигод (на ваш вибір): темний зір на відстані 60 футів, перевагу на перевірки Мудрості (Спостережливість), що покладаються на нюх, швидкість ходьби 50 футів або новий варіант атаки (використовуйте статистику атаки укусом вовка) на 5 хвилин. Якщо ви використовуєте всі три нанесення одразу, ви можете чарувати на себе перевтілення, перетворюючись на вовка. Поки ви в образі вовка, ви зберігаєте значення Інтелекту, Мудрості й Харизми. Крім того, вам не треба підтримувати концентрацію на закляття, і перетворення триває 1 годину, доки ви не повернетеся до звичайної форми бонусною дією або доки ваші хіти не впадуть до 0 чи ви не помрете.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_worg-salve"
+      }
+    },
+    {
+      "source_key": "vom_worry-stone",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Камінь від тривоги",
+        "name_en": "Worry Stone",
+        "text_uk": "Цей гладкий закруглений шматок напівдорогоцінного кристала має з одного боку виїмку завбільшки з великий палець, витерту до гладкості. Фізичний контакт із каменем допомагає прочистити розум і заспокоїти нерви, сприяючи успіху. Якщо ви витратите 1 хвилину, потираючи камінь, ви маєте перевагу на наступну перевірку характеристики, яку зробите протягом 1 години після потирання каменя. Після використання каменем не можна скористатися знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_worry-stone"
+      }
+    },
+    {
+      "source_key": "vom_wraithstone",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Камінь примари",
+        "name_en": "Wraithstone",
+        "text_uk": "Цей камінь вирізьблений зі скам’янілого коріння так, щоб відображати форму й лик звіра. Камінь тримає дух принесеного в жертву звіра того типу, який камінь зображує. Камінь примари часто створюють, щоб подарувати безсмертне життя улюбленому тваринному супутнику або вигнати набридливого хижака. Сутність істоти лишається всередині, доки камінь не розіб’ють, і тоді душа вивільняється, і істоту не можна воскресити чи перевтілити жодними засобами, окрім закляття бажання. Будучи настроєним на цей предмет і несучи його, поруч із вами йде примарний образ звіра, схожий на подобу принесеної в жертву істоти в розквіті сил. Примара слідує за вами завжди, і її можуть бачити всі. Ви можете бонусною дією відпустити або викликати примару. Поки ви несете цей камінь, ви можете взаємодіяти з істотою, наче вона досі жива, навіть розмовляти з нею, якщо вона вміє говорити, хоча вона не може фізично взаємодіяти з матеріальним світом. Вона може жестами вказувати напрямки й телепатично передавати вам дуже прості однослівні ідеї. Камінь має кількість зарядів, що залежить від розміру істоти, яка в ньому збережена. Камінь має 6 зарядів, якщо істота Велика або менша, 10 зарядів, якщо вона Величезна, і 12 зарядів, якщо вона Гігантська. Коли всі заряди каменя витрачено, дух звіра повністю вичерпується, і камінь стає немагічною цяцькою. Бонусною дією ви можете витратити 1 заряд, щоб викликати один з таких ефектів:",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wraithstone"
+      }
+    },
+    {
+      "source_key": "vom_wrathful-vapors",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Гнівливі випари",
+        "name_en": "Wrathful Vapors",
+        "text_uk": "Клубчасті випари червоного, помаранчевого й чорного кольорів вирують шаленою грою барв усередині запечатаної скляної пляшки. Дією ви можете відкрити пляшку й випорожнити її вміст у межах 5 футів від себе або кинути пляшку на відстань до 20 футів, розбивши її об землю. Якщо ви її кидаєте, зробіть дальню атаку по істоті чи предмету, вважаючи пляшку саморобною зброєю. Коли ви відкриваєте або розбиваєте пляшку, дим вивільняється сферою радіусом 20 футів, що розсіюється наприкінці вашого наступного ходу. Істота, що не є нежиттю чи конструктом і що входить у зону або починає там свій хід, мусить встояти в рятівному кидку Мудрості проти КС 13, інакше буде охоплена люттю на 1 хвилину. У свій хід істота, охоплена люттю, мусить атакувати найближчу до неї істоту будь-якою зброєю ближнього бою, що є під рукою, наближаючись до цілі на відстань своєї швидкості, якщо потрібно. Розлючена істота може повторювати рятівний кидок наприкінці кожного зі своїх ходів, у разі успіху припиняючи дію ефекту на себе.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_wrathful-vapors"
+      }
+    },
+    {
+      "source_key": "vom_zephyr-shield",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Щит зефіру",
+        "name_en": "Zephyr Shield",
+        "text_uk": "Цей круглий металевий щит пофарбований яскраво-синім із білими закрученими лініями. Ви отримуєте бонус +2 до КЗ, поки володієте цим щитом. Це додається до звичайного бонусу щита до КЗ. Повітряна бульбашка. Щоразу, коли ви занурені у водойму, тримаючи цей щит, ви можете реакцією огорнути себе бульбашкою свіжого повітря радіусом 10 футів. Ця бульбашка висить на місці, але ви можете переміщувати її до 30 футів за свій хід. Ви переміщуєтеся разом із бульбашкою, коли вона рухається. Повітря в бульбашці магічно поновлюється щораунду й не допускає в зону сторонніх часток, як-от отруйних газів і водяних паразитів. Інші істоти можуть вільно залишати бульбашку або входити в неї, але вона руйнується, щойно ви її залишите. Зовнішня поверхня бульбашки має імунітет до урону, а істоти, що роблять дальні атаки по будь-кому всередині бульбашки, мають заваду на кидки атаки. Бульбашка тримається 1 хвилину або доки ви її не залишите. Після використання цією властивістю не можна скористатися знову до наступного світанку. Святилище. Ви можете бонусною дією чарувати зі щита закляття святилище (КС рятівного кидка 13). Це закляття захищає вас лише від водяних елементалів та інших істот, що складаються з води. Після використання цією властивістю не можна скористатися знову до наступного світанку.",
+        "data": {
+          "item_type": "shield",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_zephyr-shield"
+      }
+    },
+    {
+      "source_key": "vom_ziphian-eye-amulet",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Амулет ока зіфія",
+        "name_en": "Ziphian Eye Amulet",
+        "text_uk": "Цей золотий амулет містить збережене око зіфія (див. «Кодекс істот»). Він має 3 заряди й щодня на світанку відновлює всі витрачені заряди. Носячи цей амулет, ви можете бонусною дією вимовити його командне слово й витратити 1 його заряд, щоб створити коротку магічну в’язь з істотою, яку ви бачите в межах 60 футів від себе. Ціль мусить встояти в рятівному кидку Мудрості проти КС 15, інакше буде магічно пов’язана з вами до кінця вашого наступного ходу. Поки ви так пов’язані, ви можете вибрати, щоб мати перевагу на кидки атаки по цілі або щоб ціль мала заваду на кидки атаки по вас.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_ziphian-eye-amulet"
+      }
+    },
+    {
+      "source_key": "vom_zipline-ring",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Перстень канатної дороги",
+        "name_en": "Zipline Ring",
+        "text_uk": "Цей простий золотий перстень має чудовий рубін. Носячи перстень, ви можете дією змусити багряний канат із магічної сили простягтися від самоцвіту в персні й прикріпитися до двох твердих поверхонь, які ви бачите. Кожна поверхня має бути в межах 150 футів від вас. Щойно канат з’єднано, ви можете бонусною дією магічно переміститися до 50 футів уздовж лінії між двома поверхнями. Ви можете брати з собою предмети, поки їхня вага не перевищує того, що ви здатні нести. Поки канат активний, ви лишаєтеся підвішеним у межах 5 футів від лінії, ширяючи над землею щонайменше на 3 дюйми, і не можете віддалитися від каната більше ніж на 5 футів. Коли ви магічно рухаєтеся вздовж лінії, ви не провокуєте атак нагоди. Рука, що носить перстень, мусить бути спрямована на лінію, коли ви магічно рухаєтеся вздовж неї, але в іншому ви можете діяти нормально, поки канат активний. Ви можете бонусною дією припинити дію каната. Коли канат був активним загалом 1 хвилину, магія персня перестає діяти до наступного світанку.",
+        "data": {
+          "item_type": "ring",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_zipline-ring"
+      }
+    }
+  ]
+}

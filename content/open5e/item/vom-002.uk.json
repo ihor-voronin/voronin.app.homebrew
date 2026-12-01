@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "vom_baba-yagas-cinderskull",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Попелястий череп Баби-Яги",
+        "name_en": "Baba Yaga's Cinderskull",
+        "text_uk": "Теплий на дотик, цей білий сухий череп випромінює тьмяне оранжеве світло з очних ямок у радіусі 30 футів. Доки ви настроєні на череп, вам потрібна лише половина їжі й води на день, яку зазвичай потребує істота вашого розміру й типу. До того ж ви можете необмежено довго витримувати екстремальні температури й автоматично досягаєте успіху в рятівних кидках проти екстремальних температур.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_baba-yagas-cinderskull"
+      }
+    },
+    {
+      "source_key": "vom_badger-hide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Борсукова шкура",
+        "name_en": "Badger Hide",
+        "text_uk": "Доки ви носите цю волохату чорно-білу броню, ви маєте швидкість риття 20 футів і перевагу на перевірки Мудрості (Спостережливість), що спираються на нюх.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкура",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "12 фнт.",
+          "armor_class": "12 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_badger-hide"
+      }
+    },
+    {
+      "source_key": "vom_bag-of-bramble-beasts",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Сумка тернових звірів",
+        "name_en": "Bag of Bramble Beasts",
+        "text_uk": "Ця звичайна сумка із зеленої тканини здається порожньою. Проте, якщо засунути руку всередину, можна намацати невеликий колючий предмет. Сумка важить 1/2 фунта. Ви можете дією дістати колючий предмет із сумки й кинути його на відстань до 20 футів. Коли предмет приземляється, він перетворюється на істоту, яку ви визначаєте, кидаючи 1d8 і звіряючись із таблицею нижче. Істота є тернистою версією (див. врізку) звіра, зазначеного в таблиці. Істота зникає наступного світанку або коли її хіти зменшуються до 0. Істота дружня до вас і ваших супутників і діє у ваш хід. Ви можете бонусною дією наказати, як істота рухається й яку дію виконує у свій наступний хід, або віддати їй загальні накази, як-от атакувати ваших ворогів. За відсутності таких наказів істота діє відповідно до своєї природи. Щойно з сумки дістали три колючі предмети, сумку не можна використати знову до наступного світанку. Також у сумку на 1 тиждень можна помістити одного охочого тваринного супутника чи фамільяра. Тваринний супутник чи фамільяр, що не є звіром, якого помістили в сумку, вважається так, ніби його помістили в сумку зберігання, і його можна дістати із сумки будь-коли. Тваринний супутник чи фамільяр, що є звіром, зникає, щойно його поміщено в сумку, і магія сумки дрімає, доки не мине тиждень. Наприкінці тижня тваринний супутник чи фамільяр виходить із сумки як терниста істота (див. шаблон у врізці) і може повернутися до початкової форми лише за допомогою бажання. Істота зберігає свій статус тваринного супутника чи фамільяра після перетворення й може обирати, активувати чи деактивувати свою рису «Терниста плоть» бонусною дією. Перетвореного фамільяра можна закликати повторно закляттям знайти фамільяра. Щойно сумку використано, щоб перетворити тваринного супутника чи фамільяра на тернисту істоту, вона стає звичайною немагічною сумкою. | 1d8 | Істота |\n| --- | ------------ |\n| 1 | Ласка |\n| 2 | Гігантський щур |\n| 3 | Борсук |\n| 4 | Кабан |\n| 5 | Пантера |\n| 6 | Гігантський борсук | Лише звір може стати тернистою істотою. Вона зберігає всі свої показники, окрім зазначених нижче.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bag-of-bramble-beasts"
+      }
+    },
+    {
+      "source_key": "vom_bag-of-traps",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Сумка пасток",
+        "name_en": "Bag of Traps",
+        "text_uk": "Будь-хто, хто засовує руку в цю нібито порожню сумку, намацує маленьку монету, що не нагадує жодну відому валюту. Якщо дістати монету й покласти чи кинути її на відстань до 20 футів, вона створює випадкову механічну пастку, що лишається 10 хвилин або доки її не спрацює чи не знешкодять, після чого вона зникає. Монета повертається в сумку лише після того, як пастка зникне. Ви можете діставати із сумки до 10 пасток на тиждень. Майстер має показники механічних пасток.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bag-of-traps"
+      }
+    },
+    {
+      "source_key": "vom_bagpipes-of-battle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Волинка битви",
+        "name_en": "Bagpipes of Battle",
+        "text_uk": "Надихайте друзів і наганяйте страх у серця ворогів гудінням звитяги та пронизливим кличем воєнної могуті! Щоб користуватися цією волинкою, ви маєте володіти духовими інструментами. Ви можете дією зіграти на ній і створити грізну, але натхненну мелодію. Кожен союзник у межах 60 футів від вас, що чує мелодію, отримує кість Бардівського натхнення d12 на 10 хвилин. Кожна істота в межах 60 футів від вас, що чує мелодію й ворожа до вас, мусить досягти успіху в рятівному кидку Мудрості з КС 15, інакше стає переляканою вас на 1 хвилину. Ворожа істота має заваду на цей рятівний кидок, якщо перебуває в межах 5 футів від вас чи вашого союзника. Перелякана істота мусить виконати дію Ривок і віддалитися від вас найбезпечнішим доступним шляхом у кожен свій хід, хіба що їй нікуди рухатися. Перелякана істота може повторювати рятівний кидок наприкінці кожного свого ходу, у разі успіху припиняючи ефект на собі. Щойно волинку використано, її не можна використати так знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bagpipes-of-battle"
+      }
+    },
+    {
+      "source_key": "vom_baleful-wardrums",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Зловісні бойові барабани",
+        "name_en": "Baleful Wardrums",
+        "text_uk": "Щоб користуватися цими барабанами, ви маєте володіти ударними інструментами. Барабани мають 3 заряди. Ви можете дією зіграти на них і витратити 1 заряд, щоб створити зловісний гуркіт. Кожна істота на ваш вибір у межах 60 футів від вас, що чує вашу гру, мусить досягти успіху в рятівному кидку Мудрості з КС 13, інакше має заваду на свій наступний кидок атаки зброєю чи закляттям. Істота, що досягла успіху в рятівному кидку, має імунітет до ефекту цих барабанів на 24 години. Барабан щодня на світанку відновлює 1d3 витрачених зарядів.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_baleful-wardrums"
+      }
+    },
+    {
+      "source_key": "vom_band-of-iron-thorns",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Обруч залізного терня",
+        "name_en": "Band of Iron Thorns",
+        "text_uk": "Цей чорний залізний браслет вщерть повний довгими залізними шипами, гострими, як голки. Коли ви настроюєтеся на браслет, шипи впиваються у вашу плоть. Браслет не діє, якщо шипи не проколюють вашу шкіру й не добираються до крові. Доки ви носите браслет, після того як ви кинули рятівний кидок, але до того, як Майстер оголосить, успішний він чи провалений, ви можете реакцією витратити одну кістку хітів. Киньте кістку й додайте випале число до свого рятівного кидка.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_band-of-iron-thorns"
+      }
+    },
+    {
+      "source_key": "vom_band-of-restraint",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Пута стримування",
+        "name_en": "Band of Restraint",
+        "text_uk": "Ці прості шкіряні ремені майже неможливо розірвати, коли їх використовують як пута. Якщо ви витрачаєте 1 хвилину на зв’язування кінцівок істоти Малого чи Середнього розміру цими ременями, істота стає стриманою (КС вивільнення 17), доки не вирветься або доки ви не промовите командне слово, щоб звільнити ремені. Доки ціль стримана цими ременями, вона має заваду на перевірки Сили.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_band-of-restraint"
+      }
+    },
+    {
+      "source_key": "vom_bandana-of-brachiation",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Бандана лазіння по гілках",
+        "name_en": "Bandana of Brachiation",
+        "text_uk": "Доки ви носите цю яскраво-жовту бандану, ви маєте швидкість лазіння 30 футів і отримуєте бонус +5 до перевірок Сили (Атлетика) та Спритності (Акробатика), щоб перестрибувати перешкоди, приземлятися на ноги та безпечно приземлятися на ламку чи нестійку поверхню, як-от гілку дерева чи гнилі дерев’яні крокви.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bandana-of-brachiation"
+      }
+    },
+    {
+      "source_key": "vom_bandana-of-bravado",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Бандана вихваляння",
+        "name_en": "Bandana of Bravado",
+        "text_uk": "Доки ви носите цю яскраво-червону бандану, ви маєте перевагу на перевірки Харизми (Залякування) і на рятівні кидки проти стану переляканого.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bandana-of-bravado"
+      }
+    },
+    {
+      "source_key": "vom_banner-of-the-fortunate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Прапор везунчиків",
+        "name_en": "Banner of the Fortunate",
+        "text_uk": "Тримаючи цей прапор угорі однією рукою, ви можете дією надихнути істот поблизу. Кожна істота на ваш вибір у межах 60 футів від вас, що бачить прапор, має перевагу на свій наступний кидок атаки. Прапор не можна використати так знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_banner-of-the-fortunate"
+      }
+    },
+    {
+      "source_key": "vom_battle-standard-of-passage",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Бойовий штандарт проходу",
+        "name_en": "Battle Standard of Passage",
+        "text_uk": "Цей бойовий штандарт висить на жердині завдовжки 4 фути й несе кольори та геральдику давно забутої держави. Ви можете дією встромити жердину в землю, через що штандарт ляскає й майорить, ніби на вітрі. Оберіть до шести істот у межах 30 футів від штандарта, до яких можете належати й ви. Немагічна складна місцевість не коштує обраним вами істотам додаткового руху. До того ж кожна обрана вами істота може проходити крізь немагічні рослини, не сповільнюючись від них і не отримуючи від них урону, навіть якщо вони мають колючки, шипи чи подібну небезпеку. Штандарт перестає майоріти, а ефект закінчується через 10 хвилин або коли істота дією висмикне жердину із землі. Штандарт не можна використати так знову до наступного світанку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_battle-standard-of-passage"
+      }
+    },
+    {
+      "source_key": "vom_bead-of-exsanguination",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Намистина знекровлення",
+        "name_en": "Bead of Exsanguination",
+        "text_uk": "Ця маленька чорна намистина має 3/4 дюйма в діаметрі й важить унцію. Зазвичай разом знаходять 1d4 + 1 намистин знекровлення. Коли її кидають, намистина поглинає хіти істот поблизу місця свого удару, завдаючи їм урону. Намистина може зберігати до 50 хітів водночас. Коли її знаходять, намистина містить 2d10 збережених хітів. Ви можете дією кинути намистину на відстань до 60 футів. Кожна істота в радіусі 20 футів від місця, де приземлилася намистина, мусить зробити рятівний кидок Статури з КС 15, отримуючи 3d6 некротичного урону в разі провалу або половину цього урону в разі успіху. Намистина зберігає хіти, що дорівнюють завданому некротичному урону. Що більше хітів у ній збережено, то більше вона з чорної стає багряною. Якщо намистина поглинає 50 хітів або більше, вона вибухає й знищується. Кожна істота в радіусі 20 футів від намистини, коли вона вибухає, мусить зробити рятівний кидок Спритності з КС 15, отримуючи 6d6 некротичного урону в разі провалу або половину цього урону в разі успіху. Якщо ви тримаєте намистину, ви можете бонусною дією визначити, чи збережено в намистині менше, чи більше половини її максимуму хітів. Якщо ви тримаєте й вивчаєте намистину протягом 1 години, що можна робити під час короткого відпочинку, ви точно знаєте, скільки хітів у ній збережено.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bead-of-exsanguination"
+      }
+    },
+    {
+      "source_key": "vom_bear-paws",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ведмежі лапи",
+        "name_en": "Bear Paws",
+        "text_uk": "Ці обгортки для рук зроблено з гнучкого бджолиного воску, що сочиться липким медом. Доки ви носите ці рукавиці, ви маєте перевагу на перевірки захоплення. До того ж істоти, схоплені вами, мають заваду на будь-які перевірки, зроблені, щоб вирватися з вашого захоплення.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bear-paws"
+      }
+    },
+    {
+      "source_key": "vom_bed-of-spikes",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ложе з шипів",
+        "name_en": "Bed of Spikes",
+        "text_uk": "Ця широка дерев’яна дошка містить сотні голкоподібних шипів завдовжки два дюйми. Коли ви завершуєте тривалий відпочинок на ложі, ви маєте опір колотому урону й перевагу на рятівні кидки Статури, щоб підтримувати концентрацію на закляттях, які ви чарували, протягом 8 годин або доки не завершите короткий чи тривалий відпочинок. Щойно ложе використано, його не можна використати знову до наступного присмерку.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bed-of-spikes"
+      }
+    },
+    {
+      "source_key": "vom_belt-of-the-wilds",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Пояс дикої природи",
+        "name_en": "Belt of the Wilds",
+        "text_uk": "Цей тонкий шнур зроблено із сухожилля тварин. Доки ви носите шнур, ви маєте перевагу на перевірки Мудрості (Виживання), щоб йти слідами, залишеними звірами, велетнями та гуманоїдами. Доки ви носите пояс, ви можете бонусною дією промовити командне слово пояса. Якщо ви це робите, ви залишаєте сліди обраної вами тварини замість своїх звичайних слідів. Це можуть бути сліди звіра Великого чи меншого розміру з ПН 1 або нижче, як-от поні, кролика чи лева. Якщо ви повторюєте командне слово, ви припиняєте ефект.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_belt-of-the-wilds"
+      }
+    },
+    {
+      "source_key": "vom_berserkers-kilt-bear",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ведмежий кілт берсерка",
+        "name_en": "Berserker's Kilt (Bear)",
+        "text_uk": "Цей кілт зроблено з хутра ведмедя, лося чи вовка. Доки ви носите цей кілт, ваша Оборона без броні збільшується на 1, а під час люті ви отримуєте додаткові вигоди залежно від того, який кілт ви носите. Ведмеже хутро (дуже рідкісний). Цей кілт наповнює вашу лють силою ведмедя. Коли ви впадаєте в лють, ви отримуєте 20 тимчасових хітів. Ці тимчасові хіти тривають, доки не закінчиться ваша лють. Лосине хутро (рідкісний). Цей кілт наповнює вашу лють спритною лютістю лося. Під час люті, якщо ви пересуваєтеся щонайменше на 30 футів по прямій до цілі, а потім влучаєте по ній атакою зброєю ближнього бою в тому самому ході, ціль отримує додаткові 1d6 урону типу зброї. Вовче хутро (незвичайний). Цей кілт наповнює вашу лють швидкістю вовка. Під час люті ваша швидкість ходьби збільшується на 10 футів.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_berserkers-kilt-bear"
+      }
+    },
+    {
+      "source_key": "vom_berserkers-kilt-elk",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Лосиний кілт берсерка",
+        "name_en": "Berserker's Kilt (Elk)",
+        "text_uk": "Цей кілт зроблено з хутра ведмедя, лося чи вовка. Доки ви носите цей кілт, ваша Оборона без броні збільшується на 1, а під час люті ви отримуєте додаткові вигоди залежно від того, який кілт ви носите. Ведмеже хутро (дуже рідкісний). Цей кілт наповнює вашу лють силою ведмедя. Коли ви впадаєте в лють, ви отримуєте 20 тимчасових хітів. Ці тимчасові хіти тривають, доки не закінчиться ваша лють. Лосине хутро (рідкісний). Цей кілт наповнює вашу лють спритною лютістю лося. Під час люті, якщо ви пересуваєтеся щонайменше на 30 футів по прямій до цілі, а потім влучаєте по ній атакою зброєю ближнього бою в тому самому ході, ціль отримує додаткові 1d6 урону типу зброї. Вовче хутро (незвичайний). Цей кілт наповнює вашу лють швидкістю вовка. Під час люті ваша швидкість ходьби збільшується на 10 футів.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_berserkers-kilt-elk"
+      }
+    },
+    {
+      "source_key": "vom_berserkers-kilt-wolf",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Вовчий кілт берсерка",
+        "name_en": "Berserker's Kilt (Wolf)",
+        "text_uk": "Цей кілт зроблено з хутра ведмедя, лося чи вовка. Доки ви носите цей кілт, ваша Оборона без броні збільшується на 1, а під час люті ви отримуєте додаткові вигоди залежно від того, який кілт ви носите. Ведмеже хутро (дуже рідкісний). Цей кілт наповнює вашу лють силою ведмедя. Коли ви впадаєте в лють, ви отримуєте 20 тимчасових хітів. Ці тимчасові хіти тривають, доки не закінчиться ваша лють. Лосине хутро (рідкісний). Цей кілт наповнює вашу лють спритною лютістю лося. Під час люті, якщо ви пересуваєтеся щонайменше на 30 футів по прямій до цілі, а потім влучаєте по ній атакою зброєю ближнього бою в тому самому ході, ціль отримує додаткові 1d6 урону типу зброї. Вовче хутро (незвичайний). Цей кілт наповнює вашу лють швидкістю вовка. Під час люті ваша швидкість ходьби збільшується на 10 футів.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_berserkers-kilt-wolf"
+      }
+    },
+    {
+      "source_key": "vom_big-dipper",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Великий черпак",
+        "name_en": "Big Dipper",
+        "text_uk": "Цей дерев’яний жезл увінчано ребристою кулею. Жезл має 7 зарядів для таких властивостей. Він щодня на світанку відновлює 1d6 + 1 витрачених зарядів. Якщо ви витрачаєте останній заряд жезла, киньте d20. Якщо випаде 1, жезл розтане калюжею немагічного меду й буде знищений. Щоразу, коли ви витрачаєте 1 чи більше зарядів для властивостей цього жезла, ребриста куля 1 хвилину сочиться смачним немагічним медом.",
+        "data": {
+          "item_type": "rod",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_big-dipper"
+      }
+    },
+    {
+      "source_key": "vom_binding-oath",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Зв’язувальна клятва",
+        "name_en": "Binding Oath",
+        "text_uk": "Цей довгий сувій є свідченням відданості благочестивої особи своїй вірі. Автор неодноразово наполегливо переписував ці твердження, а два його тонкі металеві валики обмотані ярдами пергаменту. Коли ви настроюєтеся на предмет, ви переписуєте певні уривки, щоб узгодити їх зі своїми релігійними поглядами. Ви можете дією жбурнути сувій у істоту Величезного чи меншого розміру, яку ви бачите в межах 30 футів від себе. Зробіть кидок дальньої атаки. У разі влучання сувій розгортається й обвиває істоту. Ціль стримана, доки ви не витратите бонусну дію, щоб наказати сувою відпустити істоту. Якщо ви наказуєте відпустити істоту або якщо ваша атака схибила, сувій знову скручується в сувій. Якщо світогляд стриманої цілі протилежний вашому за віссю закон/хаос чи добро/зло, ви можете бонусною дією змусити напис спалахнути світлом, завдавши цілі 2d6 променистого урону. Істота, зокрема стримана ціль, може дією зробити перевірку Сили з КС 17, щоб розірвати сувій. У разі успіху сувій знищується. Така спроба змушує напис спалахнути світлом, завдаючи 2d6 променистого урону і істоті, що робить спробу, і стриманій цілі, незалежно від того, успішна спроба чи ні. Також стримана істота може дією зробити перевірку Спритності з КС 17, щоб вислизнути з сувою. Ця дія також запускає ефект урону, але не знищує сувій. Щойно сувій використано, його не можна використати знову до наступного світанку.",
+        "data": {
+          "item_type": "scroll",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_binding-oath"
+      }
+    },
+    {
+      "source_key": "vom_bituminous-orb",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Бітумна сфера",
+        "name_en": "Bituminous Orb",
+        "text_uk": "З цієї сфери постійно сочиться смолоподібна речовина; вона випромінює липку темряву й невластивий їй холод. Доки ви настроєні на сферу, ви маєте темний зір на відстані 60 футів. До того ж ви маєте імунітет до некротичного урону й перевагу на рятівні кидки проти заклять та ефектів, що завдають променистого урону. Ця сфера має 6 зарядів і щодня на світанку відновлює 1d6. Ви можете дією витратити 1 заряд, щоб жбурнути частину в’язкої темряви сфери в істоту, яку ви бачите в межах 60 футів від себе. Ціль мусить досягти успіху в рятівному кидку Спритності з КС 15, інакше стає схопленою (КС вивільнення 15). Доки це захоплення не закінчиться, істота засліплена й отримує 2d8 некротичного урону на початку кожного свого ходу, а ви можете бонусною дією перемістити схоплену істоту на відстань до 20 футів у будь-якому напрямку. Ви не можете перемістити істоту більш ніж на 60 футів від сфери. Також ви можете дією витратити 2 заряди й розчавити схоплену істоту. Істота мусить зробити рятівний кидок Статури з КС 15, отримуючи 6d8 дробильного урону в разі провалу або половину цього урону в разі успіху. Ви можете припинити захоплення будь-коли (дія не потрібна). Сила сфери може схопити лише одну істоту водночас.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bituminous-orb"
+      }
+    },
+    {
+      "source_key": "vom_black-and-white-daggers",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Чорний і білий кинджали",
+        "name_en": "Black and White Daggers",
+        "text_uk": "Ці парні кинджали ідентичні, окрім каменів у навершях. Одне навершя — халцедон (непрозорий білий), інше — обсидіан (непрозорий чорний). Ви отримуєте бонус +1 до кидків атаки й урону обома магічними зброями. Бонус збільшується до +3, коли ви атакуєте білим кинджалом чудовисько, і збільшується до +3, коли ви атакуєте чорним кинджалом нежить. Коли ви влучаєте по чудовиську чи нежиті обома кинджалами в одному ході, ця істота отримує додаткові 1d6 колотого урону від другої атаки.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Кинджал",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 колотий",
+          "properties": "Спритна, легка, метальна (дистанція 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_black-and-white-daggers"
+      }
+    },
+    {
+      "source_key": "vom_black-dragon-oil",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Олія чорного дракона",
+        "name_en": "Black Dragon Oil",
+        "text_uk": "В’язка зелено-чорна олія всередині цього магічного керамічного горщика ледь булькає. Кам’яну пробку горщика запечатано жирним темним воском. Горщик містить 5 унцій чистої есенції чорного дракона, отриманої повільним кип’ятінням дракона в його власних кислотних виділеннях. Ви можете дією нанести 1 унцію олії на зброю чи один боєприпас. Наступна атака цією зброєю чи боєприпасом завдає цілі додаткові 2d8 кислотного урону. Істота, що отримує кислотний урон, мусить досягти успіху в рятівному кидку Статури з КС 15 на початку свого наступного ходу, інакше отримує опік, що завдає ще 2d8 кислотного урону.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_black-dragon-oil"
+      }
+    },
+    {
+      "source_key": "vom_black-honey-buckle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Пряжка чорного меду",
+        "name_en": "Black Honey Buckle",
+        "text_uk": "Доки ви носите цю пряжку для пояса у формі ведмежої голови, ви можете дією зачарувати на себе перевтілення, перетворившись на тип ведмедя, визначений типом пряжки, яку ви носите. Доки ви у формі ведмедя, ви зберігаєте свої значення Інтелекту, Мудрості та Харизми. До того ж вам не потрібно підтримувати концентрацію на закляття, а перетворення триває 1 годину, доки ви не повернетеся до звичайної форми бонусною дією або доки ваші хіти не впадуть до 0 чи доки ви не помрете. Пряжку не можна використати так знову до наступного світанку. Пряжка чорного меду (незвичайна). Коли ви використовуєте цю пряжку, щоб зачарувати на себе перевтілення, ви перетворюєтеся на чорного ведмедя. Пряжка бурого меду (рідкісна). Коли ви використовуєте цю пряжку, щоб зачарувати на себе перевтілення, ви перетворюєтеся на бурого ведмедя. Пряжка білого меду (дуже рідкісна). Коли ви використовуєте цю пряжку, щоб зачарувати на себе перевтілення, ви перетворюєтеся на білого ведмедя.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_black-honey-buckle"
+      }
+    },
+    {
+      "source_key": "vom_black-phial",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Чорна фіала",
+        "name_en": "Black Phial",
+        "text_uk": "Ця чорна кам’яна фіала має щільну пробку й 3 заряди. Ви можете дією наповнити фіалу кров’ю, взятою в живого або нещодавно померлого (мертвого не довше 1 хвилини) гуманоїда, і витратити 1 заряд. Коли ви це робите, чорна фіала перетворює кров на зілля більшого зцілення. Істота, яка випиває це зілля, мусить досягти успіху в рятівному кидку Статури з КС 12, інакше стає отруєною на 1 годину. Фіала щодня опівночі відновлює 1d3 витрачених зарядів. Якщо ви витрачаєте останній заряд фіали, киньте d20: 1d20. Якщо випаде 1, фіала розсипається на порох і знищується.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_black-phial"
+      }
+    },
+    {
+      "source_key": "vom_blackguards-dagger",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кинджал лиходія",
+        "name_en": "Blackguard's Dagger",
+        "text_uk": "Ви маєте перевагу на кидки атаки цією зброєю по цілі, якщо інший ворог цілі перебуває в межах 5 футів від неї, а в самої цілі немає союзників у межах 5 футів від неї.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Кинджал",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d4 колотий",
+          "properties": "Спритна, легка, метальна (дистанція 20/60)",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blackguards-dagger"
+      }
+    },
+    {
+      "source_key": "vom_blackguards-handaxe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ручна сокира лиходія",
+        "name_en": "Blackguard's Handaxe",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Коли ви виймаєте цю зброю, ви можете бонусною дією зачарувати з неї закляття чудотворство. Коли ви чаруєте закляття так, водночас може діяти лише один його ефект.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Ручна сокира",
+          "group": "Проста зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 рубаний",
+          "properties": "Легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blackguards-handaxe"
+      }
+    },
+    {
+      "source_key": "vom_blackguards-shortsword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Короткий меч лиходія",
+        "name_en": "Blackguard's Shortsword",
+        "text_uk": "Ви маєте перевагу на кидки атаки цією зброєю по цілі, якщо інший ворог цілі перебуває в межах 5 футів від неї, а в самої цілі немає союзників у межах 5 футів від неї.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Короткий меч",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 рубаний",
+          "properties": "Спритна, легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blackguards-shortsword"
+      }
+    },
+    {
+      "source_key": "vom_blacktooth",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Чорнозуб",
+        "name_en": "Blacktooth",
+        "text_uk": "Ця чорна паличка зі слонової кістки, різьблена рунами, має 7 зарядів. Вона щодня на світанку відновлює 1d6 + 1 витрачених зарядів. Тримаючи її, ви можете дією витратити 1 чи більше її зарядів, щоб чарувати з неї закляття направлений розряд, використовуючи бонус атаки +7. За 1 заряд ви чаруєте версію закляття 1-го рівня. Ви можете збільшити рівень комірки закляття на один за кожен додатковий витрачений заряд.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blacktooth"
+      }
+    },
+    {
+      "source_key": "vom_blade-of-petals",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Клинок пелюсток",
+        "name_en": "Blade of Petals",
+        "text_uk": "Ви отримуєте бонус +2 до кидків атаки й урону, зроблених цією магічною зброєю. Цей яскравий короткий меч зберігають у дерев’яних піхвах із вічноквітучими квітами. Клинок зроблено з тьмяної зеленої сталі, а його навершя виготовлено з твердого палісандру. Ви можете бонусною дією викликати квітчастий туман, що наповнює область у 20 футів навколо вас приємно пахучими парфумами. Запах розсіюється через 1 хвилину. Істота, що отримала урон від клинка, мусить досягти успіху в рятівному кидку Харизми з КС 15, інакше стає зачарованою вами до кінця свого наступного ходу. Істоту не можна зачарувати так більше ніж раз на 24 години.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Короткий меч",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 рубаний",
+          "properties": "Спритна, легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blade-of-petals"
+      }
+    },
+    {
+      "source_key": "vom_blade-of-the-dervish",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Клинок дервіша",
+        "name_en": "Blade of the Dervish",
+        "text_uk": "Ця магічна шабля отримує силу від ваших рухів. За кожні 10 футів, які ви пройшли перед здійсненням атаки, ви отримуєте бонус +1 до кидків атаки й урону цієї атаки, а шабля завдає додаткових 1d6 рубаного урону, якщо атака влучає (максимум +3 і 3d6). До того ж, якщо ви виконуєте дію Ривок і підходите на 5 футів до істоти, ви можете атакувати цю істоту бонусною дією. У разі влучання ціль отримує додаткові 2d6 рубаного урону.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Шабля",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 рубаний",
+          "properties": "Спритна, легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blade-of-the-dervish"
+      }
+    },
+    {
+      "source_key": "vom_blade-of-the-temple-guardian",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Клинок охоронця храму",
+        "name_en": "Blade of the Temple Guardian",
+        "text_uk": "Цей простий, але елегантний короткий меч є магічною зброєю. Коли ви володієте ним і використовуєте вміння класу Шквал ударів, ви можете робити свої бонусні атаки мечем замість беззбройних ударів. Якщо ви завдаєте цією зброєю урон істоті й зменшуєте її хіти до 0, ви поглинаєте частину її енергії й відновлюєте 1 витрачене очко кі.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Короткий меч",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d6 рубаний",
+          "properties": "Спритна, легка",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blade-of-the-temple-guardian"
+      }
+    },
+    {
+      "source_key": "vom_blasphemous-writ",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Богохульний припис",
+        "name_en": "Blasphemous Writ",
+        "text_uk": "Пекельні руни, накреслені на цьому пергаментному сувої, випромінюють слабке багряне сяйво. Коли ви використовуєте цей сувій закляття наказ, КС рятівного кидка дорівнює 15 замість 13, і ви також можете впливати на цілі, що є нежиттю або не розуміють вашої мови.",
+        "data": {
+          "item_type": "scroll",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blasphemous-writ"
+      }
+    },
+    {
+      "source_key": "vom_blessed-paupers-purse",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Благословенний гаманець жебрака",
+        "name_en": "Blessed Pauper's Purse",
+        "text_uk": "Цей потертий тканинний гаманець здається порожнім, навіть коли його розкрити, проте, здається, завжди містить досить мідних монет, щоб зробити будь-яку покупку нагальної потреби, коли ви порпаєтеся в ньому. Гаманець видає досить мідних монет, щоб забезпечити бідний спосіб життя. До того ж, якщо хтось просить у вас милостиню, ви завжди можете відкрити гаманець і знайти там 1 чи 2 мм, які можна віддати. Ці монети з’являються лише тоді, коли ви справді маєте намір подарувати їх тому, хто просить.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blessed-paupers-purse"
+      }
+    },
+    {
+      "source_key": "vom_blinding-lantern",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Сліпучий ліхтар",
+        "name_en": "Blinding Lantern",
+        "text_uk": "Цей оздоблений латунний ліхтар оснащено густо вкарбованими пластинами, що затуляють гранену кришталеву лінзу. Ривком важеля, дією, пластини підіймаються й випускають сліпучий набір світла в одну ціль у межах 30 футів. Ви маєте використати обидві руки, щоб точно спрямувати світло в очі ворога. Ціль мусить досягти успіху в рятівному кидку Мудрості з КС 11, інакше стає засліпленою до кінця свого наступного ходу. Істота, засліплена ліхтарем, після цього має імунітет до його ефектів на 1 хвилину. Цю властивість не можна використати в яскраво освітленій місцевості. Відкривши заслінку з протилежного боку, пристрій діє як звичайний спрямований ліхтар, проте освітлює магічно, не потребуючи палива й не виділяючи тепла.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blinding-lantern"
+      }
+    },
+    {
+      "source_key": "vom_blood-mark",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кривава марка",
+        "name_en": "Blood Mark",
+        "text_uk": "Ця монета, що слугує валютою між нежитевими володарями й гуманоїдами їхніх земель, нагадує золоте кільце з єдиним отвором у центрі. Вона містить 1 заряд, видимий як червоне сяйво в центрі монети. Тримаючи монету, ви можете дією витратити 1 заряд і відновити 1d3 хітів. Водночас гуманоїд, який присягнув монеті своєю кров’ю, отримує некротичний урон і зменшує свій максимум хітів на таку саму величину. Це зменшення триває, доки істота не завершить тривалий відпочинок. Вона помирає, якщо це зменшує її максимум хітів до 0. Ви можете витратити заряди до 5 кривавих марок в межах тієї самої дії. Щоб поновити витрачений заряд кривавої марки, гуманоїд мусить присягнути пінтою своєї крові в 10-хвилинному ритуалі, що передбачає, щоб крапля його крові впала крізь центр монети. Крапля зникає в процесі, а центр наповнюється червоним сяйвом. Кількість крові, якою гуманоїд може присягнути, не обмежена, але кожна монета може містити лише 1 заряд. Щоб присягнути більше, гуманоїд мусить виконати ритуал на іншій кривавій марці. Будь-яка людина, достатньо нерозумна, щоб присягнути більш ніж однією кривавою монетою, може виявити, що монети викуплено всі одразу, адже такі викупи часто відбуваються на великих кривавих бенкетах, що їх влаштовують вампіри та інша нежить.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blood-mark"
+      }
+    },
+    {
+      "source_key": "vom_blood-pearl",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кривава перлина",
+        "name_en": "Blood Pearl",
+        "text_uk": "Ця багряна перлина слизька на дотик і містить порошинку крові, наділену лихим наміром. Ви можете дією розбити перлину, знищивши її, і викликати кривавого елементаля (див. «Кодекс істот») на 1 годину. Елементаль дружній до вас і ваших супутників протягом цього часу. Киньте ініціативу для елементаля, який має власні ходи. Він підкоряється будь-яким усним наказам, які ви йому віддаєте (ваша дія не потрібна). Якщо ви не віддаєте елементалю жодних наказів, він захищається від ворожих істот, але в іншому разі не виконує жодних дій.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blood-pearl"
+      }
+    },
+    {
+      "source_key": "vom_blood-soaked-hide",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Просочена кров’ю шкура",
+        "name_en": "Blood-Soaked Hide",
+        "text_uk": "Істота, що починає свій хід у вашому просторі, мусить досягти успіху в рятівному кидку Статури з КС 15, інакше втрачає 3d6 хітів через крововтрату, а ви відновлюєте кількість хітів, що дорівнює половині кількості хітів, які втратила істота. Конструкти й нежить, що не є вампірами, мають імунітет до цього ефекту. Щойно цю властивість броні використано, її не можна використати знову до наступного світанку.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Шкура",
+          "group": "Середня броня",
+          "cost": null,
+          "weight": "12 фнт.",
+          "armor_class": "12 + модифікатор Спритності (максимум 2)",
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_blood-soaked-hide"
+      }
+    },
+    {
+      "source_key": "vom_bloodbow",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кривавий лук",
+        "name_en": "Bloodbow",
+        "text_uk": "Цей довгий лук вирізьблено з легкого міцного дерева, як-от гікорі чи тис, і він майже завжди вибарвлений глибоким бордовим відтінком, лакований і зістарений під шарами висушеної на сонці крові. Лук іноді прикрашають рептилійними зубами, кентаврячими хвостами чи іншими бойовими трофеями. Лук створено, щоб шкодити саме тому типу істот, чия кров востаннє просочила зброю. Коли ви робите кидок дальньої атаки цією магічною зброєю по істоті цього типу, ви маєте бонус +1 до кидків атаки й урону. Якщо атака влучає, ціль мусить досягти успіху в рятівному кидку Мудрості з КС 15, інакше впадає в гнів до кінця вашого наступного ходу. Перебуваючи в гніві, ціль зазнає випадкового короткочасного божевілля.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Довгий лук",
+          "group": "Військова зброя",
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": "1d8 колотий",
+          "properties": "Боєприпасна (дистанція 150/600), дворучна",
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "vom",
+        "document_title": "Vault of Magic",
+        "publisher": "Kobold Press",
+        "authors": "Phillip Larwood, Jeff Lee, and Christopher Lockey",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/magic-items/vom_bloodbow"
+      }
+    }
+  ]
+}

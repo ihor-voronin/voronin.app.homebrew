@@ -1,0 +1,1284 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_accelerando",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Акселерандо",
+        "name_en": "Accelerando",
+        "text_uk": "Ви граєте складний швидкий твір у піднесеному темпі, що поступово прискорюється й ускладнюється, передаючи цілям свою швидкість. Ви не можете чарувати інше закляття через свій осередок чарування, поки концентруєтеся на цьому закляття.\n\nДоки закляття не закінчиться, цілі отримують накопичувані вигоди, що зростають, чим довше ви підтримуєте концентрацію на цьому закляття (враховуючи хід, у який ви його начарували).\n\n* **1 раунд:** подвоєна Швидкість.\n* **2 раунди:** бонус +2 до КЗ.\n* **3 раунди:** перевага на рятівні кидки Спритності.\n* **4 раунди:** додаткова дія в кожен хід. Цю дію можна використати лише для дій «Атака» (лише одна атака зброєю), «Ривок», «Відхід», «Сховатися» або «Використання предмета».\n\nКоли закляття закінчується, ціль не може рухатися й виконувати дії до закінчення свого наступного ходу, бо вплив шаленої швидкості наздоганяє її.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 6 раундів",
+          "classes": null,
+          "at_higher_levels": "Тривалість вашої концентрації на цьому закляття збільшується на 2 раунди за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_accelerando"
+      }
+    },
+    {
+      "source_key": "a5e-ag_air-wave",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Повітряна хвиля",
+        "name_en": "Air Wave",
+        "text_uk": "Спритним помахом зброї ви посилаєте хвилю різального повітря, що атакує істоту в межах дистанції. Зробіть атаку зброєю ближнього бою по цілі. Якщо ви тримаєте по одній зброї в кожній руці, ваша атака завдає додатково 1d6 урону. Незалежно від зброї, яку ви тримаєте, ваша атака завдає рубаного урону.",
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Дистанція закляття збільшується на 30 футів за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_air-wave"
+      }
+    },
+    {
+      "source_key": "a5e-ag_altered-strike",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Змінений удар",
+        "name_en": "Altered Strike",
+        "text_uk": "Ви ненадовго перетворюєте свою зброю чи кулак на інший матеріал і б’єте нею, роблячи атаку зброєю ближнього бою по цілі в межах вашої досяжності.\n\nВи використовуєте свою здібність чарування для кидків атаки й урону, а ваша атака зброєю ближнього бою вважається зробленою з іншого матеріалу для подолання опору й імунітету до немагічних атак і урону: кістки, бронзи, холодного заліза, сталі, каменю чи дерева.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "1 раунд",
+          "classes": null,
+          "at_higher_levels": "Коли ви досягаєте 5-го рівня, ви можете обрати як матеріал срібло чи міфрил. Коли ви досягаєте 11-го рівня, якщо ви маєте уміння «Додаткова атака», ви робите дві атаки зброєю ближнього бою в межах чарування цього закляття замість однієї. Крім того, ви можете обрати як матеріал адамантин.\n\nКоли ви досягаєте 17-го рівня, ваші атаки цим закляттям завдають додатково 1d6 урону."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_altered-strike"
+      }
+    },
+    {
+      "source_key": "a5e-ag_angel-paradox",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Парадокс ангела",
+        "name_en": "Angel Paradox",
+        "text_uk": "Ціль зазнає бомбардування часткою енергії, викраденої з якогось сплячого божественного джерела, і негайно отримує 40 променистого урону. Це закляття ігнорує опір, але не ігнорує імунітети. Істота, убита цим закляттям, не розкладається й не може стати нежиттю протягом дії закляття. Дні, проведені під дією цього закляття, не враховуються в обмеження часу для заклять, як-от _воскресіння мертвих_. Цей ефект закінчується достроково, якщо труп отримує некротичний урон.",
+        "data": {
+          "level": 7,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В",
+          "duration": "7 днів",
+          "classes": null,
+          "at_higher_levels": "Урон і тривалість збільшуються до 45 променистого урону й 1 року, якщо використовується комірка закляття 8-го рівня, або до 50 урону й «доки не розвіють», якщо використовується комірка закляття 9-го рівня."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_angel-paradox"
+      }
+    },
+    {
+      "source_key": "a5e-ag_arcane-muscles",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Чарівні м’язи",
+        "name_en": "Arcane Muscles",
+        "text_uk": "Ваші м’язи набрякають чарівною силою. Вони надто незграбні, щоб ефективно володіти зброєю, але цілком достатньо сильні для потужного удару кулаком. Доки закляття не закінчиться, ви можете вирішити використовувати значення своєї здібності чарування для перевірок Атлетики та для кидків атаки й урону беззбройних ударів. Крім того, ваші беззбройні удари завдають 1d6 дробильного урону й вважаються магічними для подолання опору й імунітету до немагічних атак і урону.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_arcane-muscles"
+      }
+    },
+    {
+      "source_key": "a5e-ag_arcane-riposte",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Чарівний рипост",
+        "name_en": "Arcane Riposte",
+        "text_uk": "Ви відповідаєте на атаку, що наближається, власною атакою, наповненою магією. Зробіть атаку закляттям ближнього бою по істоті, що вас атакувала. У разі влучання істота отримує 3d6 кислотного, вогняного, громового, отруйного урону або урону холодом чи блискавкою.",
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли істота здійснює проти вас атаку ближнього бою",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Закляття завдає додатково 1d6 урону за кожен рівень комірки вище 1-го. Якщо використовується комірка закляття 4-го рівня, ви можете обрати психічний, променистий чи некротичний урон. Якщо використовується комірка закляття 6-го рівня, ви можете обрати силовий урон."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_arcane-riposte"
+      }
+    },
+    {
+      "source_key": "a5e-ag_aspect-of-the-moon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лик місяця",
+        "name_en": "Aspect of the Moon",
+        "text_uk": "Ви закидаєте голову й вієте, як звір, віддаючись своїм найпримітивнішим поривам. Доки закляття не закінчиться, ваше волосся росте, ваші риси стають дикішими, а на пальцях ростуть гострі пазурі. Ви отримуєте бонус +1 до КЗ, ваша Швидкість збільшується на 10 футів, ви маєте перевагу на перевірки Спостережливості, а ваші беззбройні удари завдають 1d8 рубаного урону. Ви можете використовувати Силу або Спритність для кидків атаки й урону беззбройними ударами та вважати свої беззбройні удари зброєю з властивістю «спритна». Ви отримуєте додаткову дію у свій хід, яку можна використати лише для атаки ближнього бою беззбройним ударом. Якщо по вас влучає посріблена зброя, ви маєте заваду на рятівний кидок Статури для підтримання концентрації.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_aspect-of-the-moon"
+      }
+    },
+    {
+      "source_key": "a5e-ag_battlecry-ballad",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Балада бойового клича",
+        "name_en": "Battlecry Ballad",
+        "text_uk": "Ви наповнюєте союзників спрагою слави й бою своїм тріумфальним бойовим кличем. Витратьте й киньте кістку бардівського натхнення, щоб визначити кількість раундів, протягом яких ви можете підтримувати концентрацію на цьому закляття (мінімум 1 раунд). Кожна ціль отримує бонус до кидків атаки й урону, що дорівнює кількості раундів, протягом яких ви підтримували концентрацію на цьому закляття (максимум +4).\n\nВи не можете чарувати інше закляття через свій осередок чарування, поки концентруєтеся на цьому закляття.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до особливої тривалості",
+          "classes": null,
+          "at_higher_levels": "Ви можете підтримувати концентрацію на цьому закляття ще один раунд за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_battlecry-ballad"
+      }
+    },
+    {
+      "source_key": "a5e-ag_blood-writ-bargain",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Угода, писана кров’ю",
+        "name_en": "Blood-Writ Bargain",
+        "text_uk": "Це закляття створює угоду, виконання якої забезпечують небесні чи диявольські сили. Ви та інша охоча істота укладаєте взаємну домовленість, чітко оголошуючи свої частини угоди під час чарування.\n\nДоки закляття не закінчиться, якщо з будь-якої причини будь-який учасник порушує домовленість або не виконує своєї частини угоди, істоти небесного чи диявольського походження з’являються в вільних просторах якомога ближче до учасника, який порушив угоду. Ці істоти ворожі до учасника, що порушив угоду, і намагаються його вбити, а також будь-яких істот, що його захищають. Коли учасника, що порушив угоду, вбито або тривалість закляття закінчується, істоти зникають у спалаху диму.\n\nЗаклинач обирає, чи будуть ці істоти небесними чи диявольськими, під час чарування закляття, а Оповідач обирає конкретних скликаних істот (наприклад, куатля або 5 імпів). Може бути будь-яка кількість істот, але їхній сукупний показник небезпеки не може перевищувати 5.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "13 днів",
+          "classes": null,
+          "at_higher_levels": "Сукупний показник небезпеки скликаних істот збільшується на 2, а тривалість — на 13 днів за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_blood-writ-bargain"
+      }
+    },
+    {
+      "source_key": "a5e-ag_calculate",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Обчислення",
+        "name_en": "Calculate",
+        "text_uk": "Ви миттєво знаєте відповідь на будь-яке математичне рівняння, яке промовляєте вголос. Рівняння має бути задачею, яку істота з Інтелектом 20 могла б розв’язати за допомогою немагічних інструментів за 1 годину обчислень. Крім того, ви отримуєте кістку експертизи на перевірки Інженерії, зроблені протягом дії закляття.\n\nПримітка: використання заговору _обчислення_ дозволяє гравцеві користуватися калькулятором за столом, щоб швидко відповідати на математичні рівняння.",
+        "data": {
+          "level": 0,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_calculate"
+      }
+    },
+    {
+      "source_key": "a5e-ag_calculated-retribution",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Розрахована відплата",
+        "name_en": "Calculated Retribution",
+        "text_uk": "Ви оточуєте себе глушильним магічним полем і збираєте енергію атаки ворога, щоб використати її проти нього. Коли ви отримуєте урон від атаки зброєю, ви можете закінчити закляття, щоб вдвічі зменшити урон атаки проти вас, отримавши заряд відплати, що триває до кінця вашого наступного ходу. Витративши заряд відплати, коли влучаєте атакою ближнього бою, ви завдаєте додатково 2d10 силового урону.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Ви можете використовувати свою реакцію, щоб вдвічі зменшити урон атаки проти вас, до кількості разів, що дорівнює рівню використаної комірки закляття, отримуючи щоразу заряд відплати, що триває до 1 раунду після закінчення закляття.\n\nВи все одно мусите робити рятівні кидки Статури для підтримання концентрації на цьому закляття, але робите їх із перевагою, а якщо вже маєте перевагу, то автоматично успішно."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_calculated-retribution"
+      }
+    },
+    {
+      "source_key": "a5e-ag_circular-breathing",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Циркулярне дихання",
+        "name_en": "Circular Breathing",
+        "text_uk": "Ви починаєте ретельно регулювати своє дихання, щоб могти довше продовжувати грати або довше дихати в несприятливих умовах.\n\nДоки закляття не закінчиться, ви можете дихати під водою й можете використовувати бардівські виступи, які зазвичай потребують придатного для дихання повітря. Крім того, ви маєте перевагу на рятівні кидки проти газів і середовищ із несприятливими умовами для дихання.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "С, М",
+          "duration": "5 хвилин",
+          "classes": null,
+          "at_higher_levels": "Тривалість цього закляття збільшується, коли ви досягаєте 5-го рівня (10 хвилин), 11-го рівня (30 хвилин) та 17-го рівня (1 година)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_circular-breathing"
+      }
+    },
+    {
+      "source_key": "a5e-ag_cobras-spit",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Плювок кобри",
+        "name_en": "Cobra's Spit",
+        "text_uk": "Доки закляття не закінчиться, ви можете дією плюнути отрутою, зробивши дистанційну атаку закляттям по істоті чи предмету в межах 30 футів. У разі влучання отрута завдає 4d8 отруйного урону, а якщо ціль — істота, вона стає отруєною до кінця свого наступного ходу.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Урон збільшується на 1d8 за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_cobras-spit"
+      }
+    },
+    {
+      "source_key": "a5e-ag_corpse-explosion",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вибух трупа",
+        "name_en": "Corpse Explosion",
+        "text_uk": "Труп вибухає отруйною хмарою. Кожна істота в радіусі 10 футів від трупа мусить зробити рятівний кидок Статури. У разі провалу істота отримує 3d6 громового урону й стає отруєною на 1 хвилину, а в разі успіху отримує половину урону й не стає отруєною. Отруєна істота може повторювати рятівний кидок наприкінці кожного свого ходу, і в разі успіху ефект на ній закінчується.",
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Ви обираєте ціллю один додатковий труп за кожні 2 рівні комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_corpse-explosion"
+      }
+    },
+    {
+      "source_key": "a5e-ag_crushing-haymaker",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Нищівний хук",
+        "name_en": "Crushing Haymaker",
+        "text_uk": "Ваш кулак вібрує руйнівною енергією, і горе всьому, що він вразить. У межах чарування закляття зробіть атаку закляттям ближнього бою по істоті чи предмету в межах 5 футів. У разі влучання ціль вашої атаки отримує 7d6 громового урону й мусить зробити рятівний кидок Статури, інакше стане збитою з ніг і приголомшеною до кінця свого наступного ходу. Урон цього закляття подвоюється проти предметів і споруд.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Закляття завдає додатково 1d6 громового урону за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_crushing-haymaker"
+      }
+    },
+    {
+      "source_key": "a5e-ag_darklight",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Темне світло",
+        "name_en": "Darklight",
+        "text_uk": "Ви створюєте зачароване полум’я, що оточує вашу руку й не дає тепла, але випромінює яскраве світло в радіусі 20 футів навколо вас і тьмяне світло ще на 20 футів. Це світло можете бачити лише ви та до 6 істот на ваш вибір.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "8 годин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_darklight"
+      }
+    },
+    {
+      "source_key": "a5e-ag_deadweight",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Мертва вага",
+        "name_en": "Deadweight",
+        "text_uk": "Вага цільового предмета значно збільшується. Будь-яка істота, що тримає предмет, мусить успішно пройти рятівний кидок Сили, інакше випустить його. Істота, яка не випускає предмет, має заваду на кидки атаки до початку вашого наступного ходу, поки вона з’ясовує нову рівновагу предмета.\n\nІстоти, що намагаються штовхати, тягти чи піднімати предмет, мусять успішно пройти перевірку Сили проти КС рятівного кидка від закляття, щоб це зробити.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_deadweight"
+      }
+    },
+    {
+      "source_key": "a5e-ag_dramatic-sting",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Драматичний акорд",
+        "name_en": "Dramatic Sting",
+        "text_uk": "Ви лякаєте ціль, відлунюючи її рухи зловісною музикою та жахливими звуковими ефектами. Вона отримує 1d4 психічного урону й стає переляканою вами до закінчення закляття.\n\nНаприкінці кожного ходу істоти вона може зробити ще один рятівний кидок Мудрості, у разі успіху закінчуючи ефект на собі. У разі провалу істота отримує 1d4 психічного урону.\n\nВи не можете чарувати інше закляття через свій осередок чарування, поки концентруєтеся на цьому закляття.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 бонусна дія",
+          "range": "30 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Урон збільшується на 1d4 за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_dramatic-sting"
+      }
+    },
+    {
+      "source_key": "a5e-ag_earth-barrier",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Земляний бар’єр",
+        "name_en": "Earth Barrier",
+        "text_uk": "Оберіть вільний простір між вами та джерелом атаки, що запустила закляття. Ви закликаєте в цьому просторі стовп із землі чи каменю (діаметр 3 фути, висота 20 футів, КЗ 10, 20 хітів), що дає вам укриття на три чверті (+5 до КЗ, рятівних кидків Спритності й перевірок характеристик, зроблених, щоб сховатися).",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли вас обирають ціллю дистанційної атаки",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_earth-barrier"
+      }
+    },
+    {
+      "source_key": "a5e-ag_eldritch-cube",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Містичний куб",
+        "name_en": "Eldritch Cube",
+        "text_uk": "Чорний нематеріальний куб зі стороною 10 футів, що не відбиває світла, з’являється в вільному просторі, який ви бачите. Його простір може бути в повітрі, якщо ви цього бажаєте. Коли істота починає свій хід у кубі або входить у куб уперше за свій хід, вона мусить зробити рятівний кидок Інтелекту, отримуючи 5d6 психічного урону в разі провалу або половину урону в разі успіху.\n\nБонусною дією ви можете перемістити куб на відстань до 10 футів у будь-якому напрямку в простір, який ви бачите. Куб не можна змусити проходити крізь інших істот таким чином.",
+        "data": {
+          "level": 5,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_eldritch-cube"
+      }
+    },
+    {
+      "source_key": "a5e-ag_enrage-architecture",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Розлючення будівлі",
+        "name_en": "Enrage Architecture",
+        "text_uk": "Ви оживлюєте й розлючуєте будівлю-ціль, яка накидається на своїх мешканців і навколишнє. Бонусною дією ви можете наказати цілі відчинити, зачинити, замкнути чи відімкнути будь-які немагічні двері чи вікна або кидатися й намагатися розчавити своїх мешканців. Поки ціль кидається, будь-яка істота всередині або в межах 30 футів від неї мусить зробити рятівний кидок Спритності, отримуючи 2d10+5 дробильного урону в разі провалу або половину в разі успіху. Коли закляття закінчується, ціль повертається до попереднього стану, магічно відновлюючи будь-які пошкодження, яких зазнала протягом дії закляття.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_enrage-architecture"
+      }
+    },
+    {
+      "source_key": "a5e-ag_flex",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Напруження",
+        "name_en": "Flex",
+        "text_uk": "Ви наділяєте істоту чарами краси, що підкреслюють її статуру, показуючи разючу ідеалізовану форму. Протягом дії закляття ціль додає і модифікатор Сили, і модифікатор Харизми до будь-яких своїх перевірок Харизми.",
+        "data": {
+          "level": 2,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "С, М",
+          "duration": "1 година",
+          "classes": null,
+          "at_higher_levels": "Ви можете обрати ціллю одну додаткову істоту за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_flex"
+      }
+    },
+    {
+      "source_key": "a5e-ag_force-of-will",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сила волі",
+        "name_en": "Force of Will",
+        "text_uk": "Ваша залізна рішучість дозволяє вам витримати атаку. Урон, який ви отримуєте від атаки, що спричинила цю реакцію, зменшується на 2d10 + ваш модифікатор здібності чарування.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте у відповідь на отримання урону",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Урон зменшується додатково на 1d10 за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_force-of-will"
+      }
+    },
+    {
+      "source_key": "a5e-ag_force-punch",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Силовий кулак",
+        "name_en": "Force Punch",
+        "text_uk": "Зробіть атаку закляттям ближнього бою. У разі влучання ціль отримує 3d8 силового урону.",
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Урон збільшується на 1d8 за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_force-punch"
+      }
+    },
+    {
+      "source_key": "a5e-ag_forest-army",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лісова армія",
+        "name_en": "Forest Army",
+        "text_uk": "Під час чарування й концентрації на цьому закляття ви впадаєте в глибокий транс і пробуджуєте армію дерев і рослин у межах дистанції. Ці рослини повстають під вашим контролем як рій гаю й діють у вашу ініціативу. Хоча ви в трансі й глухі та сліпі щодо власних відчуттів, ви бачите й чуєте відчуттями свого рою гаю. Ви можете телепатично командувати своїм роєм гаю, наказуючи йому наступати, атакувати чи відступати. Якщо рій гаю входить у ваш простір, ви можете наказати йому нести вас.\n\nЯкщо ви виконуєте будь-яку дію, окрім продовження концентрації на цьому закляття, закляття закінчується, і дерева та рослини пускають коріння там, де зараз перебувають.",
+        "data": {
+          "level": 9,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 година",
+          "range": "120 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 8 годин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_forest-army"
+      }
+    },
+    {
+      "source_key": "a5e-ag_grapevine",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лозяна пошта",
+        "name_en": "Grapevine",
+        "text_uk": "Ви змушуєте повідомлення друїдською мовою з’явитися на дереві чи рослині в межах дистанції, яку ви бачили раніше.\n\nВи можете чарувати закляття знову, щоб стерти повідомлення.",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "100 миль",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_grapevine"
+      }
+    },
+    {
+      "source_key": "a5e-ag_harmonic-resonance",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Гармонійний резонанс",
+        "name_en": "Harmonic Resonance",
+        "text_uk": "Ви гармонізуєтеся з ритмом тих, хто навколо, доки не опинитеся в ідеальній синхронізації. Ви можете виконувати дію «Допомога» бонусною дією. Крім того, коли істота в межах 30 футів використовує кістку бардівського натхнення, ви можете вирішити перекинути кістку після кидка, але до визначення результату.\n\nВи не можете чарувати інше закляття через свій осередок чарування, поки концентруєтеся на цьому закляття.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_harmonic-resonance"
+      }
+    },
+    {
+      "source_key": "a5e-ag_heart-of-dis",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Серце Діса",
+        "name_en": "Heart of Dis",
+        "text_uk": "Ви магічно замінюєте своє серце іншим, викутим на другому шарі Пекла. Доки закляття діє, ви маєте імунітет до страху й не можете бути отруєні, а також маєте імунітет до вогняного й отруйного урону. Ви отримуєте опір урону холодом, а також дробильному, колотому й рубаному урону від немагічної зброї, що не є посрібленою. Ви маєте перевагу на рятівні кидки проти заклять та інших магічних ефектів. Нарешті, поки ви при свідомості, будь-яка ворожа до вас істота, що починає свій хід у межах 20 футів від вас, мусить зробити рятівний кидок Мудрості. У разі провалу істота стає переляканою вами до початку вашого наступного ходу. У разі успіху істота має імунітет до цього ефекту протягом 24 годин.\n\nЧарування цього закляття магічно переносить ваше смертне серце до лігва одного з володарів Пекла. Серце повертається у ваше тіло, коли закляття закінчується. Якщо ви помираєте під дією цього закляття, вас не можна повернути до життя, доки не знайдено ваше первісне серце.",
+        "data": {
+          "level": 8,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "10 хвилин",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "24 години",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_heart-of-dis"
+      }
+    },
+    {
+      "source_key": "a5e-ag_inescapable-malady",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Невідворотна недуга",
+        "name_en": "Inescapable Malady",
+        "text_uk": "Ви заражаєте ціль чарівною хворобою. У будь-який момент після чарування цього закляття, доки ви перебуваєте в тому самому плані існування, що й ціль, ви можете дією завдати цілі 7d10 некротичного урону. Якщо цей урон опустив би ціль до 0 хітів, ви можете вирішити залишити їй 1 хіт.\n\nУ межах завдання урону ви можете витратити комірку закляття 7-го рівня, щоб підтримати хворобу. Інакше закляття закінчується. Закляття закінчується, коли ви помираєте.\n\nЧарування закляття зняття прокляття, вище відновлення чи зцілення на ціль дозволяє цілі зробити рятівний кидок Статури проти хвороби. Інакше хворобу можна вилікувати лише закляттям бажання.",
+        "data": {
+          "level": 7,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М",
+          "duration": "Особлива",
+          "classes": null,
+          "at_higher_levels": "Урон збільшується на 1d10 за кожен рівень комірки вище 7-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_inescapable-malady"
+      }
+    },
+    {
+      "source_key": "a5e-ag_infernal-weapon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пекельна зброя",
+        "name_en": "Infernal Weapon",
+        "text_uk": "Зброя, викувана з сутності Пекла, з’являється у ваших руках. Ви мусите тримати цю зброю двома руками. Якщо ви випускаєте зброю, вона зникає, і закляття закінчується.\n\nКоли ви чаруєте закляття, оберіть або полум’яну вилку, або крижаний спис. Доки закляття діє, ви можете дією зробити атаку закляттям ближнього бою цією зброєю по істоті в межах 10 футів від вас.\n\nУ разі влучання ви завдаєте 5d8 урону типу, що визначається формою зброї. У разі критичного удару ви завдаєте додаткового ефекту.\n\nКрім того, у разі влучання пекельною зброєю ви можете достроково закінчити закляття, щоб завдати автоматичного критичного удару.\n\n**Полум’яна вилка.** Зброя завдає вогняного урону.\n\nУ разі критичного удару ціль загоряється, отримуючи 2d6 тривалого вогняного урону.\n\n**Крижаний спис.** Зброя завдає урону холодом. У разі критичного удару ціль сповільнена на 1 хвилину.\n\nНаприкінці кожного свого ходу сповільнена істота може зробити рятівний кидок Статури, у разі успіху закінчуючи ефект на собі.\n\nІстота, яку пекельна зброя опустила до 0 хітів, негайно гине жахливим чином.\n\nНаприклад, істота, убита крижаним списом, може замерзнути в брилу, а потім розлетітися на тисячу шматків. Кожна істота на ваш вибір у межах 60 футів від неї, яка бачить її смерть, мусить зробити рятівний кидок Мудрості. У разі провалу істота стає переляканою вами до кінця вашого наступного ходу.",
+        "data": {
+          "level": 6,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "10 хвилин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_infernal-weapon"
+      }
+    },
+    {
+      "source_key": "a5e-ag_invigorated-strikes",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Бадьорі удари",
+        "name_en": "Invigorated Strikes",
+        "text_uk": "Ви дозволяєте давно забутим бойовим інстинктам піднятися на поверхню. Протягом дії закляття щоразу, коли ціль завдає урону беззбройним ударом чи природною зброєю, вона завдає додатково 1d4 урону.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": "Коли ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня, додатковий урон збільшується з 1d4 до 1d6. Коли ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня, додатковий урон збільшується до 1d8.\n\nКоли ви чаруєте це закляття, використовуючи комірку закляття 7-го рівня, додатковий урон збільшується до 1d10."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_invigorated-strikes"
+      }
+    },
+    {
+      "source_key": "a5e-ag_lemure-transformation",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Перетворення на лемура",
+        "name_en": "Lemure Transformation",
+        "text_uk": "Ваше тіло розплавляється в людиноподібну масу рідкої плоті. Кожна істота в межах 5 футів від вас, яка бачить перетворення, мусить зробити рятівний кидок Мудрості. У разі провалу істота не може виконувати реакції й стає переляканою вами до початку свого наступного ходу. До кінця вашого ходу ваша Швидкість становить 20 футів, ви не можете говорити й можете проходити крізь простори завширшки лише 1 дюйм без протискування. Наприкінці вашого ходу ви повертаєтеся до своєї звичайної форми.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В",
+          "duration": "1 хід",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_lemure-transformation"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mental-grip",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Ментальна хватка",
+        "name_en": "Mental Grip",
+        "text_uk": "Ви створюєте продовження власної розумової стійкості, щоб тримати ворогів на відстані. Протягом дії закляття ви можете дією спробувати схопити істоту в межах дистанції, зробивши перевірку концентрації проти її КС маневру.\n\nУ свій хід ціль, схоплена таким чином, може дією спробувати вирватися з хвату, використовуючи КС рятівного кидка від закляття замість вашого КС маневру.\n\nУспішні спроби вирватися не порушують вашу концентрацію на цьому закляття.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 бонусна дія",
+          "range": "60 футів",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_mental-grip"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mindshield",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Щит розуму",
+        "name_en": "Mindshield",
+        "text_uk": "Ціль має опір психічному урону й перевагу на рятівні кидки, зроблені, щоб опиратися стану зачарованого чи переляканого.",
+        "data": {
+          "level": 4,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 хвилина",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_mindshield"
+      }
+    },
+    {
+      "source_key": "a5e-ag_pestilence",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Мор",
+        "name_en": "Pestilence",
+        "text_uk": "Рій комах заповнює область. Істоти, що починають свій хід в області закляття або входять в область уперше за свій хід, мусять зробити рятівний кидок Статури, інакше отримають 1d4 колотого урону. Шкідники також пожирають будь-який органічний матеріал без нагляду в межах свого радіуса, як-от рослини, дерево чи тканину.",
+        "data": {
+          "level": 0,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Урон цього закляття збільшується на 1d4, коли ви досягаєте 5-го рівня (2d4), 10-го рівня (3d4) та 15-го рівня (4d4)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_pestilence"
+      }
+    },
+    {
+      "source_key": "a5e-ag_phantasmal-talons",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Примарні пазурі",
+        "name_en": "Phantasmal Talons",
+        "text_uk": "Ви безгучно стискаєте руку в кігті, і з ваших пальців проростають невидимі пазурі з чистої волі.\n\nПазурі не взаємодіють із фізичною матерією, але люто рвуть психіку будь-якої істоти, яку вони вразили. Протягом дії закляття ваші беззбройні удари отримують властивість «спритна» й завдають психічного урону. Крім того, якщо ваш беззбройний удар зазвичай завдає менше ніж 1d4 урону, він натомість завдає 1d4 урону.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_phantasmal-talons"
+      }
+    },
+    {
+      "source_key": "a5e-ag_poison-skin",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Отруйна шкіра",
+        "name_en": "Poison Skin",
+        "text_uk": "Ціль стає отруйною на дотик. Доки закляття не закінчиться, щоразу, коли істота в межах 5 футів від цілі завдає цілі урону атакою зброєю ближнього бою, істота робить рятівний кидок Статури. У разі провалу істота стає отруєною й отримує 1d6 тривалого отруйного урону.\n\nОтруєна істота може зробити рятівний кидок Статури наприкінці кожного свого ходу, у разі успіху закінчуючи ефект на собі.\n\nЦіль закляття також стає яскравою й різнобарвною, як отруйна жаба-листолаз, що дає їй заваду на перевірки Спритності (Скритність).",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": "Шкіра цілі також вкривається слизом, що дає їй перевагу на рятівні кидки й перевірки, зроблені, щоб опиратися схопленню чи стриманості. Крім того, урон збільшується на 1d6 за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_poison-skin"
+      }
+    },
+    {
+      "source_key": "a5e-ag_rage-of-the-meek",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Гнів лагідних",
+        "name_en": "Rage of the Meek",
+        "text_uk": "Ви вивільняєте дисципліну свого магічного навчання й даєте чарівній силі палати з ваших кулаків, витрачаючи матеріальні компоненти закляття. Доки закляття не закінчиться, ви маєте опір дробильному, колотому й рубаному урону від немагічної зброї, і в кожен свій хід ви можете дією зробити атаку закляттям ближнього бою по цілі в межах 5 футів, що в разі влучання завдає 4d8 силового урону.\n\nПротягом дії ви не можете чарувати інші закляття чи концентруватися на інших закляттях. Закляття закінчується достроково, якщо ваш хід закінчується, а ви не атакували ворожу істоту від вашого попереднього ходу й не отримали урон від того часу. Ви також можете достроково закінчити це закляття у свій хід бонусною дією.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В, М",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": "Якщо використовується комірка закляття 5-го або 6-го рівня, урон збільшується до 5d8.\n\nЯкщо використовується комірка закляття 7-го або 8-го рівня, урон збільшується до 6d8. Якщо використовується комірка закляття 9-го рівня, урон збільшується до 7d8."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_rage-of-the-meek"
+      }
+    },
+    {
+      "source_key": "a5e-ag_raise-hell",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Влаштувати пекло",
+        "name_en": "Raise Hell",
+        "text_uk": "Ви перетворюєте землю навколо себе на зруйнований пекельний краєвид. Коли ви чаруєте закляття, уся немагічна рослинність в області негайно гине. Крім того, ви можете створити будь-який з наведених нижче ефектів в області. Дияволи мають імунітет до цих ефектів, як і будь-які істоти, яких ви вкажете під час чарування закляття. Успішне закляття розвіювання магії закінчує один ефект, а не всю область.\n\nСірчані руїни. Ви можете заповнити будь-яку кількість вільних клітинок 5 футів в області тліючою сіркою. Ці простори стають складною місцевістю. Істота, яка входить в уражену клітинку або починає там свій хід, отримує 2d10 вогняного урону.\n\nПоле страху. Жах пронизує всю область.\n\nІстота, що починає свій хід в області, мусить успішно пройти рятівний кидок Мудрості, інакше стане переляканою до початку свого наступного ходу. Поки істота перелякана, вона мусить у кожен свій хід виконувати дію «Ривок», щоб залишити область найбезпечнішим доступним шляхом. У разі успіху істота отримує імунітет до цього ефекту на 24 години.\n\nПороджувальні ями. Земля розверзається, створюючи до 6 ям, наповнених отруйною жовчю. Кожна яма заповнює куб зі стороною 10 футів, що опускається під землю.\n\nКоли це закляття чаруєте, будь-яка істота, чий простір на ямі, може зробити рятівний кидок Спритності, у разі успіху переміщуючись у вільний простір поруч із ямою. Істота, що входить в яму або починає там свій хід, отримує 15d6 отруйного урону або половину урону в разі успішного рятівного кидка Статури. Істота, яку цей урон опустив до 0 хітів, негайно гине й повстає лемуром на початку свого наступного ходу. Лемури, створені так, підкоряються вашим словесним наказам, але зникають, коли закляття закінчується або якщо вони з будь-якої причини залишають область.\n\nНечестиві шпилі. До чотирьох шпилів із чорного льоду виростають із землі в вільних клітинках 10 футів в області. Кожен шпиль може мати висоту до 66 футів і має імунітет до всього урону та магічних ефектів. Щоразу, коли істота в межах 30 футів від шпиля мала б відновити хіти, вона не відновлює хіти, а натомість отримує 3d6 некротичного урону.\n\nЯкщо ви підтримуєте концентрацію на цьому закляття протягом усієї тривалості, ефекти постійні, доки їх не розвіють.",
+        "data": {
+          "level": 9,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "Концентрація, до 24 годин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_raise-hell"
+      }
+    },
+    {
+      "source_key": "a5e-ag_searing-equation",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пекуче рівняння",
+        "name_en": "Searing Equation",
+        "text_uk": "Ви ненадовго впадаєте в магічний транс і шепочете чужорідне рівняння, яке ніколи повністю не пам’ятаєте після завершення закляття. Кожна істота в області отримує 3d4 психічного урону й стає оглухлою на 1 раунд.\n\nІстоти, які не можуть почути рівняння, мають імунітет до психічного урону або мають значення Інтелекту нижче 4, мають імунітет до цього закляття.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Істоти стають оглухлими ще на 1 раунд за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_searing-equation"
+      }
+    }
+  ]
+}

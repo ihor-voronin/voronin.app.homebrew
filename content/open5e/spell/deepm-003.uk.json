@@ -1,0 +1,1284 @@
+{
+  "records": [
+    {
+      "source_key": "deepm_breathtaking-wind",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вітер, що перехоплює подих",
+        "name_en": "Breathtaking Wind",
+        "text_uk": "Ви спрямовуєте на істоту порив зимового повітря. Ця істота мусить зробити успішний рятівний кидок Статури, інакше не зможе говорити чи чарувати закляття з вербальним компонентом, доки діє закляття.",
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_breathtaking-wind"
+      }
+    },
+    {
+      "source_key": "deepm_breeze-compass",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Компас-вітерець",
+        "name_en": "Breeze Compass",
+        "text_uk": "Коли ви чаруєте **компас-вітерець**, ви мусите чітко уявити або подумки описати місце. Це не обов’язково має бути місце, де ви бували, якщо ви знаєте, що воно існує на Матеріальному плані. За мить здіймається легкий вітерець і дме найефективнішим шляхом до цього пункту призначення. Лише ви відчуваєте цей вітерець, і щоразу, коли він приводить вас до точки вибору (наприклад, розвилки в проході), ви мусите зробити успішну перевірку Інтелекту (Магія) проти КС 8, щоб визначити, у який бік вітерець радить вам іти. У разі провалу перевірки закляття закінчується. Вітерець веде вас повз урвища, озера лави й інші природні перешкоди, але не оминає ворогів чи ворожих істот.",
+        "data": {
+          "level": 3,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (намагнічена голка)",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_breeze-compass"
+      }
+    },
+    {
+      "source_key": "deepm_brimstone-infusion",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сірчане настоювання",
+        "name_en": "Brimstone Infusion",
+        "text_uk": "Ви наповнюєте звичайний флакон алхімічного вогню магічною сіркою. Доки він так зачарований, алхімічний вогонь можна кинути на 40 футів замість 20, і він завдає 2d6 вогняного урону замість 1d4. Рятівний кидок Спритності для гасіння полум’я використовує КС рятівного кидка від ваших заклять замість КС 10. Настояний алхімічний вогонь повертається до своїх звичайних властивостей через 24 години.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (флакон алхімічного вогню та сірка вартістю 5 зм)",
+          "duration": "24 години",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_brimstone-infusion"
+      }
+    },
+    {
+      "source_key": "deepm_brittling",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Крихкість",
+        "name_en": "Brittling",
+        "text_uk": "Це закляття використовує пекучий холод, щоб металевий чи кам’яний предмет, якого ви торкаєтеся, став крихким і легше розбивався. Хіти предмета зменшуються на кількість, що дорівнює вашому рівню як заклинача, а перевірки Сили для розбиття чи зламування предмета робляться з перевагою, якщо відбуваються протягом 1 хвилини після чарування закляття. Якщо предмет не розбито протягом цього часу, він повертається до стану, у якому був до чарування закляття.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (бурулька)",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_brittling"
+      }
+    },
+    {
+      "source_key": "deepm_broken-charge",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зірваний натиск",
+        "name_en": "Broken Charge",
+        "text_uk": "Коли ворог, якого ви бачите, наближається до вас на 5 футів, ви вимовляєте спантеличливе слово, що змінює курс ворога. Ворог мусить зробити успішний рятівний кидок Мудрості, інакше отримає 2d4 психічного урону й використає решту своєї швидкості, щоб рухатися в обраному вами напрямку.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли ворог наближається до вас на 5 футів",
+          "range": "10 футів",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, ціль отримує додатково 2d4 психічного урону за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_broken-charge"
+      }
+    },
+    {
+      "source_key": "deepm_by-the-light-of-the-moon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "У світлі місяця",
+        "name_en": "By the Light of the Moon",
+        "text_uk": "Область у межах 30 футів від вас купається в магічному місячному світлі. Окрім створення тьмяного світла, воно підсвічує предмети та місця, що приховані або містять корисну підказку. Доки закляття не закінчиться, усі перевірки Мудрості (Спостережливість) та Інтелекту (Розслідування), зроблені в цій області, робляться з перевагою.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_by-the-light-of-the-moon"
+      }
+    },
+    {
+      "source_key": "deepm_by-the-light-of-the-watchful-moon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "У світлі пильного місяця",
+        "name_en": "By the Light of the Watchful Moon",
+        "text_uk": "Незалежно від часу доби чи вашого місцезнаходження, ви наказуєте пильному оку місяця освітити загрози для вас і ваших союзників. Стовпи яскравого місячного світла завширшки 5 футів кожен спадають із неба (або зі стелі, якщо ви в приміщенні), освітлюючи всі місця в межах дистанції, де є загрози, чи то вороги, пастки або приховані небезпеки. Ворожа істота, що робить успішний рятівний кидок Харизми, опирається ефекту й не виділяється сяйвом місяця.\n\nСяйво не робить невидимих істот видимими, але вказує приблизне місцезнаходження невидимої істоти (десь у межах променя завширшки 5 футів). Світло й далі освітлює будь-яку ціль, що рухається, але ціль, яка виходить за межі області закляття, більше не освітлена. Загроза, що входить в область після чарування закляття, не підпадає під ефект закляття.",
+        "data": {
+          "level": 4,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_by-the-light-of-the-watchful-moon"
+      }
+    },
+    {
+      "source_key": "deepm_call-shadow-mastiff",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Виклик тіньового мастифа",
+        "name_en": "Call Shadow Mastiff",
+        "text_uk": "Ви викликаєте [тіньового мастифа](https://api.open5e.com/monsters/shadow-mastiff) з Плану Тіней. Ця істота виконує ваші усні накази, щоб допомагати вам у бою або шукати певну істоту. Вона має тіло великого собаки з гладкою чорною шерстю, заввишки 2 фути в загривку й вагою 200 фунтів.\n\nМастиф дружній до вас і ваших супутників. Киньте ініціативу для мастифа; він діє у власний хід. Він виконує прості усні накази від вас у межах своїх можливостей діяти. Віддання наказу не потребує від вас дії.\n\nМастиф зникає, коли його хіти опускаються до 0 або коли закінчується закляття.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (собачий зуб)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_call-shadow-mastiff"
+      }
+    },
+    {
+      "source_key": "deepm_calm-of-the-storm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Спокій бурі",
+        "name_en": "Calm of the Storm",
+        "text_uk": "Уявляючи світ таким, яким ви його бажаєте, ви кладете руки на істоту, окрім себе, і скасовуєте наслідок сплеску магії хаосу, що вразив істоту протягом останньої хвилини. Реальність перебудовується так, ніби сплеск не відбувався, але лише для цієї істоти.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (аметист вартістю 250 зм, який закляття поглинає)",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, час від сплеску магії хаосу може бути на 1 хвилину довшим за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_calm-of-the-storm"
+      }
+    },
+    {
+      "source_key": "deepm_candles-insight",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Прозріння свічки",
+        "name_en": "Candle’s Insight",
+        "text_uk": "**Прозріння свічки** чарується на ціль, коли запалюють свічку-компонент. Свічка горить до 10 хвилин, якщо її не загасять звичайним способом або ефектом закляття. Доки свічка горить, заклинач може допитувати ціль закляття, а свічка виявляє, чи ціль говорить правду. Навмисно оманлива чи часткова відповідь змушує полум’я мерехтіти й тьмяніти. Відверта брехня змушує полум’я спалахнути й погаснути, закінчуючи закляття. Свічка оцінює щирість, а не абсолютну істину; полум’я горить рівно навіть за вкрай хибного твердження, якщо ціль вважає його правдивим.\n\n**Прозріння свічки** використовують у суспільстві: купці під час укладання угод, інквізитори під час розслідування єресі та монархи під час співбесід із чужоземними дипломатами. У деяких суспільствах чарування прозріння свічки без згоди цілі закляття вважається серйозним порушенням гостинності.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "10 футів",
+          "components": "В, С, М (благословенна свічка)",
+          "duration": "10 хвилин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_candles-insight"
+      }
+    },
+    {
+      "source_key": "deepm_carmello-voltas-irksome-preserves",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Дошкульне варення Кармелло-Вольти",
+        "name_en": "Carmello-Volta’s Irksome Preserves",
+        "text_uk": "За вашим наказом із малого механічного пристрою (як-от спускового гачка арбалета, замка чи механічної іграшки) сочиться смачне фруктове варення, роблячи пристрій непридатним до роботи, доки закляття не закінчиться й пристрій не витруть вологою ганчіркою. Витирання варення потребує дії, але до кінця закляття воно не має наслідків. Одну порцію варення можна зібрати в придатну посудину. Якщо її з’їсти (бонусною дією) протягом 24 годин, варення відновлює 1d4 хітів. Смак варення визначається матеріальним компонентом.\n\nЗакляття може діяти на конструктів, з двома обмеженнями. По-перше, істота-ціль скасовує ефект успішним рятівним кидком Спритності. По-друге, якщо конструкт не Крихітний, вивести з ладу можна лише один компонент (око, коліно, лікоть тощо). Уражений конструкт має заваду на кидки атаки та перевірки характеристики, що залежать від виведеного з ладу компонента, доки закляття не закінчиться й варення не буде прибрано.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (мала ягода або шматочок фрукта)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_carmello-voltas-irksome-preserves"
+      }
+    },
+    {
+      "source_key": "deepm_catch-the-breath",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Перевести подих",
+        "name_en": "Catch the Breath",
+        "text_uk": "Ви можете чарувати це закляття реакцією, коли ціллю вас обирає дихальна зброя. Це дає вам перевагу на рятівний кидок проти дихальної зброї. Якщо ваш рятівний кидок успішний, ви не отримуєте урону від атаки, навіть якщо успішний рятівний кидок зазвичай лише зменшує урон удвічі.\n\nНезалежно від того, успішним чи провальним був ваш рятівний кидок, ви поглинаєте й накопичуєте енергію від атаки. У свій наступний хід ви можете здійснити дистанційну атаку закляттям проти цілі в межах 60 футів. У разі влучання ціль отримує 3d10 силового урону. Якщо ви вирішите не здійснювати цю атаку, накопичена енергія безпечно розсіюється.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли робите рятівний кидок проти атаки дихальною зброєю",
+          "range": "На себе",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, урон від вашої атаки зростає на 1d10 за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_catch-the-breath"
+      }
+    },
+    {
+      "source_key": "deepm_caustic-blood",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Їдка кров",
+        "name_en": "Caustic Blood",
+        "text_uk": "Ваша кров стає їдкою під дією повітря. Коли ви отримуєте колотий чи рубаний урон, ви можете реакцією обрати до трьох істот у межах 30 футів від вас. Кожна ціль отримує 1d10 кислотного урону, якщо не зробить успішний рятівний кидок Спритності.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, яку ви виконуєте, коли атака ворога завдає вам колотого чи рубаного урону",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, кількість цілей зростає на одну за кожен рівень комірки вище 2-го, до максимуму шести цілей."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_caustic-blood"
+      }
+    },
+    {
+      "source_key": "deepm_caustic-torrent",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Їдкий потік",
+        "name_en": "Caustic Torrent",
+        "text_uk": "Закручений струмінь кислоти бризкає з вас у обраному вами напрямку. Кислота заповнює лінію завдовжки 60 футів і завширшки 5 футів. Кожна істота на лінії отримує 14d6 кислотного урону, або половину цього урону в разі успішного рятівного кидка Спритності. Істота, чиї хіти опускаються до 0 через це закляття, гине, і її тіло розріджується. Крім того, кожна істота, окрім вас, що перебуває на лінії або в межах 5 футів від неї, стає отруєною на 1 хвилину від токсичних випарів. Істоти, які не дихають або мають імунітет до кислотного урону, не отруюються. Отруєна істота може повторити рятівний кидок Статури наприкінці кожного зі своїх ходів і в разі успіху припиняє дію ефекту на себе.",
+        "data": {
+          "level": 8,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (шматок кістки, поточений кислотою)",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_caustic-torrent"
+      }
+    },
+    {
+      "source_key": "deepm_caustic-touch",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Їдкий дотик",
+        "name_en": "Caustic Touch",
+        "text_uk": "Ваша рука рясно спітніла й вкрилася плівкою їдкого слизу. Зробіть атаку закляттям ближнього бою проти істоти, якої ви торкаєтеся. У разі влучання ціль отримує 1d8 кислотного урону. Якщо ціль зосереджувалася на закляття, вона має заваду на свій рятівний кидок Статури для підтримання концентрації.",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Урон цього закляття зростає на 1d8, коли ви досягаєте 5-го рівня (2d8), 11-го рівня (3d8) та 17-го рівня (4d8)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_caustic-touch"
+      }
+    },
+    {
+      "source_key": "deepm_celebration",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Святкування",
+        "name_en": "Celebration",
+        "text_uk": "Ви створюєте область радіусом 30 футів навколо точки, яку обираєте в межах дистанції. Розумна істота, що входить в область або починає в ній свій хід, мусить зробити рятівний кидок Мудрості. У разі провалу істота починає віддаватися святковим веселощам: пити, співати, сміятися й танцювати. Уражені істоти неохоче залишають область, доки закляття не закінчиться, віддаючи перевагу продовженню гулянок. Вони забувають про зустрічі, перестають журитися своїми бідами й загалом поводяться привітно (якщо не гедоністично). Ця заглибленість у розваги настає незалежно від планів чи світогляду враженої істоти. Вбивці зволікають, слуги приєднуються до святкування замість роботи, а вартові полишають пости.\n\nЕфект припиняється для істоти, коли її атакують, вона отримує урон або її змушують залишити область. Істота, що робить успішний рятівний кидок, може входити в область і залишати її без небезпеки бути зачарованою. Істота, що провалює рятівний кидок і яку силоміць виводять з області, мусить повторити рятівний кидок, якщо повертається в область.",
+        "data": {
+          "level": 7,
+          "school": "enchantment",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В, С, М (маленька святкова дрібничка)",
+          "duration": "1 година",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 8-го рівня або вище, закляття діє ще на одну годину за кожен рівень комірки вище 7-го.\n\n***Ритуальний фокус.*** Якщо ви витрачаєте свій ритуальний фокус, неуражена розумна істота мусить робити новий рятівний кидок щоразу, коли починає свій хід в області, навіть якщо раніше вже склала успішний рятівний кидок проти закляття."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_celebration"
+      }
+    },
+    {
+      "source_key": "deepm_chains-of-the-goddess",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Ланцюги богині",
+        "name_en": "Chains of the Goddess",
+        "text_uk": "Оберіть істоту, яку ви бачите в межах 90 футів. Ціль мусить зробити успішний рятівний кидок Мудрості, інакше буде стримана ланцюгами психічної сили й отримає 6d8 дробильного урону. Стримана істота може повторити рятівний кидок наприкінці кожного зі своїх ходів і в разі успіху припиняє дію ефекту на себе. Доки істота стримана таким чином, вона також отримує 6d8 дробильного урону на початку кожного вашого ходу.",
+        "data": {
+          "level": 5,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "90 футів",
+          "components": "В, С, М (1 фут залізного ланцюга)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_chains-of-the-goddess"
+      }
+    },
+    {
+      "source_key": "deepm_chains-of-torment",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Ланцюги мук",
+        "name_en": "Chains of Torment",
+        "text_uk": "Вас оточує аура тьмяного світла радіусом 10 футів, коли ви викликаєте залізний ланцюг, що тягнеться до істоти, яку ви бачите в межах 30 футів. Істота мусить зробити успішний рятівний кидок Спритності, інакше буде схопленою (КС вивільнення дорівнює КС рятівного кидка від ваших заклять). Доки істота схоплена таким чином, вона також стримана. Істота, стримана на початку свого ходу, отримує 4d6 психічного урону. Ви можете мати лише одну істоту, стриману таким чином, одночасно.\n\nДією ви можете прочитати розум істоти, стриманої вашим ланцюгом. Якщо істота провалює рятівний кидок Мудрості, ви дізнаєтеся один окремий факт на ваш вибір, відомий істоті (як-от ім’я, пароль чи важливе число). Інакше ефект нешкідливий.",
+        "data": {
+          "level": 4,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (ланка залізного ланцюга, вмочена в кров)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, психічний урон зростає на 1d6 за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_chains-of-torment"
+      }
+    },
+    {
+      "source_key": "deepm_champions-weapon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зброя чемпіона",
+        "name_en": "Champion’s Weapon",
+        "text_uk": "Примарна версія зброї ближнього бою на ваш вибір матеріалізується у вашій руці. Вона має стандартні характеристики зброї свого виду, але завдає силового урону замість свого звичайного типу урону й випромінює тьмяне світло в радіусі 10 футів. Ви володієте цією зброєю, доки діє закляття. Зброєю може володіти лише заклинач; закляття закінчується, якщо зброю тримає істота, окрім вас, або якщо ви починаєте свій хід далі ніж за 10 футів від зброї.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, зброя завдає додаткового 1d8 силового урону за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_champions-weapon"
+      }
+    },
+    {
+      "source_key": "deepm_chaotic-form",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Хаотична форма",
+        "name_en": "Chaotic Form",
+        "text_uk": "Ви робите форму охочої істоти пластичною, що капає й тече за волею цілі, ніби істота була слизом невиразно гуманоїдної форми. Складна місцевість на істоту не діє, вона має перевагу на перевірки Спритності (Акробатика), зроблені для вивільнення зі схоплення, і не зазнає штрафів, протискаючись крізь простір на один розмір менший за неї. Пересування цілі зменшується вдвічі, доки на неї діє **хаотична форма**.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "10 хвилин",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, тривалість зростає на 10 хвилин за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_chaotic-form"
+      }
+    },
+    {
+      "source_key": "deepm_chaotic-vitality",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Хаотична життєвість",
+        "name_en": "Chaotic Vitality",
+        "text_uk": "Зробіть атаку закляттям ближнього бою проти істоти, що має кількість кісток хітів, не більшу за ваш рівень, і щонайменше 1 хіт. У разі влучання ви викликаєте хвилі хаотичної енергії, що пульсують, всередині істоти та вас. Після короткої миті, що здається вічністю, ваша загальна кількість хітів змінюється, як і в істоти. Киньте d100 і збільшіть чи зменшіть випале число на будь-яке число до вашого рівня чарування, потім знайдіть результат у таблиці коливання хітів. Застосуйте цей результат і до себе, і до цілі. Будь-які хіти, отримані понад звичайний максимум істоти, є тимчасовими хітами, що тривають 1 раунд за кожен рівень заклинача.\n\nНаприклад, заклинач 3-го рівня, що наразі має 17 зі своїх максимальних 30 хітів, чарує **хаотичну життєвість** на істоту з 54 хітами й викидає 75 за таблицею коливання хітів. Дві істоти разом мають 71 хіт. Результат 75 означає, що обидві істоти отримують по 50 відсотків від загальної суми, тож заклинач і ціль отримують по 35 хітів. У випадку заклинача 5 із цих хітів тимчасові й триватимуть 3 раунди.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, максимальна кількість кісток хітів враженої істоти зростає на 2 за кожен рівень комірки вище 2-го.\n ## Коливання хітів\n| КИДОК | ХІТИ |\n|---|---|\n| 01–09 | 0 |\n| 10–39 | 1 |\n| 40–69 | 25 відсотків від загальної суми |\n| 70–84 | 50 відсотків від загальної суми |\n| 85–94 | 75 відсотків від загальної суми |\n| 95–99 | 100 відсотків від загальної суми |\n| 100 | 200 відсотків від загальної суми, і обидві істоти отримують ефект закляття прискорення, що діє 1 раунд за кожен рівень заклинача |"
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_chaotic-vitality"
+      }
+    },
+    {
+      "source_key": "deepm_chaotic-world",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Хаотичний світ",
+        "name_en": "Chaotic World",
+        "text_uk": "Ви підкидаєте в повітря жменю кольорової тканини, викрикуючи низку уривчастих фраз. За мить куб 30 футів із центром у точці в межах дистанції наповнюється різнобарвним світлом, какофонічним звуком, нестерпними запахами й іншою збивчивою чуттєвою інформацією. Ефект паморочить і приголомшує. Кожен ворог у межах куба мусить зробити успішний рятівний кидок Інтелекту, інакше впаде й стане збитим з ніг, засліпленим і оглухлим. Уражений ворог не може підвестися чи оговтатися від сліпоти чи глухоти, перебуваючи в області, але всі три стани негайно припиняються для істоти, що залишає область закляття.",
+        "data": {
+          "level": 6,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, М (сім неправильних шматків кольорової тканини, які ви підкидаєте в повітря)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_chaotic-world"
+      }
+    },
+    {
+      "source_key": "deepm_chilling-words",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Холодні слова",
+        "name_en": "Chilling Words",
+        "text_uk": "Ви вимовляєте коротку фразу й визначаєте істоту в межах дистанції, на яку вона діятиме. Ціль мусить зробити рятівний кидок Мудрості, щоб уникнути закляття. У разі провалу ціль стає сприйнятливою до фрази, доки діє закляття. У будь-який пізніший момент, доки закляття діє, ви та будь-хто з ваших союзників у межах дистанції на момент чарування закляття можете дією вимовити фразу, що змушує ціль завмерти від жаху. Кожен із вас може використати фразу проти цілі лише один раз, і ціль має бути в межах 30 футів від того, хто говорить, щоб фраза подіяла.\n\nКоли ціль чує фразу, вона мусить зробити успішний рятівний кидок Статури, інакше отримає 1d6 психічного урону й стане стриманою на 1 раунд. Незалежно від того, успішним чи провальним був цей рятівний кидок, ціль не може зазнати дії фрази протягом наступної 1 хвилини.\n\nВи можете завчасно припинити закляття, вимовивши фразу востаннє (навіть якщо ви вже використовували фразу проти цієї цілі). Почувши це останнє слово, ціль отримує 4d6 психічного урону й стає стриманою на 1 хвилину або, у разі успішного рятівного кидка Статури, отримує половину урону й стає стриманою на 1 раунд.",
+        "data": {
+          "level": 3,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (смужка паперу з написом)",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_chilling-words"
+      }
+    },
+    {
+      "source_key": "deepm_chronal-lance",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Спис часу",
+        "name_en": "Chronal Lance",
+        "text_uk": "Ви насилаєте руйнування старості на до трьох істот у межах дистанції, тимчасово завдаючи їм незручностей і змушуючи їх на якийсь час виглядати старими. Кожна ціль мусить зробити успішний рятівний кидок Мудрості, інакше її швидкість ходьби зменшується вдвічі (округлюючи до найближчих 5 футів), а вона має заваду на перевірки Спритності (але не рятівні кидки). Уражена істота може повторити рятівний кидок наприкінці кожного зі своїх ходів і в разі успіху припиняє дію ефекту на себе.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, ви можете обрати ціллю одну додаткову істоту за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_chronal-lance"
+      }
+    },
+    {
+      "source_key": "deepm_circle-of-wind",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Коло вітру",
+        "name_en": "Circle of Wind",
+        "text_uk": "Легкий вітер огортає вас, залишаючи вас у центрі м’якого виру. Доки діє закляття, ви отримуєте бонус +2 до КЗ проти дистанційних атак. Ви також маєте перевагу на рятівні кидки проти надзвичайної спеки довкілля та проти шкідливих газів, випарів і отрут, що вдихаються.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (кришталевий перстень)",
+          "duration": "8 годин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_circle-of-wind"
+      }
+    },
+    {
+      "source_key": "deepm_clash-of-glaciers",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зіткнення льодовиків",
+        "name_en": "Clash of Glaciers",
+        "text_uk": "Ви викликаєте крижані брили, що розчавлюють істот на лінії завдовжки 100 футів. Кожна істота в області отримує 5d6 дробильного урону плюс 5d6 урону холодом, або половину урону в разі успішного рятівного кидка Спритності.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (шматок розколотого скла)",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 6-го рівня або вище, урон зростає на 1d6 за кожен рівень комірки вище 5-го. Ви вирішуєте, чи завдає кожна додаткова кістка дробильного урону, чи урону холодом."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_clash-of-glaciers"
+      }
+    },
+    {
+      "source_key": "deepm_claws-of-darkness",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пазурі темряви",
+        "name_en": "Claws of Darkness",
+        "text_uk": "Ви формуєте тіні в пазурі, що виростають із ваших пальців і капають чорнильною чорнотою. Пазурі мають досяжність 10 футів. Доки діє закляття, ви можете здійснювати ними атаку закляттям ближнього бою, що завдає 1d10 урону холодом.",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_claws-of-darkness"
+      }
+    },
+    {
+      "source_key": "deepm_claws-of-the-earth-dragon",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пазурі земляного дракона",
+        "name_en": "Claws of the Earth Dragon",
+        "text_uk": "Ви закликаєте силу земляного дракона й випускаєте промінь в одну ціль у межах 60 футів. Ціль падає й стає збитою з ніг і отримує 6d8 дробильного урону від удару об землю. Якщо ціль летіла чи левітувала, вона отримує додатково 1d6 дробильного урону за кожні 10 футів падіння. Якщо ціль робить успішний рятівний кидок Сили, урон зменшується вдвічі, вона не падає й не стає збитою з ніг.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 6-го рівня або вище, урон від атаки зростає на 1d8, а дистанція — на 10 футів за кожен рівень комірки вище 5-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_claws-of-the-earth-dragon"
+      }
+    },
+    {
+      "source_key": "deepm_clearing-the-field",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Розчищення поля",
+        "name_en": "Clearing the Field",
+        "text_uk": "Різким словом і лютим рубальним порухом ви змушуєте кожне дерево, кущ і пеньок у межах 40 футів від вас зануритися в землю, залишаючи звільнену область без рослинності, що інакше могла б заважати пересуванню чи затуляти огляд. Зарослі області, що вважалися складною місцевістю, стають чистою землею й більше не заважають пересуванню. Первісна рослинність миттєво знову підіймається із землі, коли закляття закінчується або його розвіюють. Рослинні істоти не зазнають дії **розчищення поля**.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "40 футів",
+          "components": "В, С",
+          "duration": "1 година",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, закляття діє ще на одну годину за кожен рівень комірки вище 2-го.\n\n***Ритуальний фокус.*** Якщо ви витрачаєте свій ритуальний фокус, рослинні істоти в області мусять зробити успішний рятівний кидок Статури, інакше зазнають дії, ніби від закляття [збільшення/зменшення](https://api.open5e.com/spells/enlargereduce)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_clearing-the-field"
+      }
+    },
+    {
+      "source_key": "deepm_cloak-of-shadow",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Плащ тіні",
+        "name_en": "Cloak of Shadow",
+        "text_uk": "Ви огортаєтеся тінню, що дає вам перевагу на перевірки Спритності (Скритність) проти істот, які покладаються на зір.",
+        "data": {
+          "level": 1,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_cloak-of-shadow"
+      }
+    },
+    {
+      "source_key": "deepm_clockwork-bolt",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Механічний болт",
+        "name_en": "Clockwork Bolt",
+        "text_uk": "Ви наповнюєте стрілу чи болт арбалета механічною магією саме в мить, коли випускаєте його в ціль; після влучання на снаряді матеріалізуються обертові леза, що далі калічать вашого ворога.\n\nУ межах дії, використаної для чарування цього закляття, ви здійснюєте дистанційну атаку зброєю з лука чи арбалета по одній істоті в межах дистанції. Якщо атака влучає, снаряд застрягає в цілі. Якщо ціль (або її союзник у межах 5 футів) не використає дію, щоб витягти снаряд (що не завдає додаткового урону), ціль отримує додатково 1d8 рубаного урону наприкінці свого наступного ходу від обертових лез, що ненадовго виростають із древка снаряда. Після цього снаряд знову стає звичайним.",
+        "data": {
+          "level": 0,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (стріла або болт до арбалета)",
+          "duration": "1 раунд",
+          "classes": null,
+          "at_higher_levels": "Це закляття завдає більше урону, коли ви досягаєте вищих рівнів. На 5-му рівні дистанційна атака завдає цілі додатково 1d8 рубаного урону, а ціль отримує додатково 1d8 рубаного урону (усього 2d8), якщо застряглий боєприпас не витягнути. Обидва показники урону знову зростають на 1d8 на 11-му й 17-му рівнях."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_clockwork-bolt"
+      }
+    },
+    {
+      "source_key": "deepm_closing-in",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Стискання",
+        "name_en": "Closing In",
+        "text_uk": "Оберіть істоту, яку ви бачите в межах дистанції. Ціль мусить зробити успішний рятівний кидок Мудрості, який вона робить із завадою, якщо перебуває в замкненому просторі. У разі провалу істота вірить, що світ навколо неї стискається й загрожує розчавити її. Навіть на відкритій чи чистій місцевості істота відчуває, ніби занурюється в яму, або що земля здіймається довкола неї. Істота має заваду на перевірки характеристики та кидки атаки, доки діє закляття, і отримує 2d6 психічного урону наприкінці кожного зі своїх ходів. Уражена істота повторює рятівний кидок наприкінці кожного зі своїх ходів і в разі успіху припиняє дію ефекту на себе.",
+        "data": {
+          "level": 3,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, ви можете обрати ціллю одну додаткову істоту за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_closing-in"
+      }
+    },
+    {
+      "source_key": "deepm_cobra-fangs",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Ікла кобри",
+        "name_en": "Cobra Fangs",
+        "text_uk": "Закляття змушує цілі вирости великі зміїні ікла. Неохоча істота мусить зробити рятівний кидок Мудрості, щоб уникнути ефекту. Закляття провалюється, якщо ціль уже має атаку укусом, що завдає отруйного урону.\n\nЯкщо ціль не має атаки укусом, вона її отримує. Ціль володіє укусом і додає свій модифікатор Сили до кидків атаки й урону. Урон колотий, а кістка урону — d4.\n\nКоли ціль влучає по істоті атакою укусом, істота мусить зробити рятівний кидок Статури, отримуючи 3d6 отруйного урону в разі провалу або половину цього урону в разі успіху.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (крапля зміїної отрути чи клапоть зміїної шкіри)",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, укус цілі вважається магічним для подолання опору та імунітету до немагічних атак і урону."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_cobra-fangs"
+      }
+    },
+    {
+      "source_key": "deepm_compelled-movement",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Примусовий рух",
+        "name_en": "Compelled Movement",
+        "text_uk": "Оберіть дві живі істоти (не конструктів чи нежить), яких ви бачите в межах дистанції. Кожна мусить зробити рятівний кидок Харизми. У разі провалу істота змушена використати свій рух, щоб рухатися до іншої істоти. Її шлях має бути якомога прямішим, але вона оминає небезпечну місцевість і ворогів. Якщо наприкінці ходу будь-якої з них істоти опиняються в межах 5 футів одна від одної, їхні тіла зростаються. Зрощені істоти все одно роблять власні ходи, але не можуть рухатися, не можуть використовувати реакції та мають заваду на кидки атаки, рятівні кидки Спритності й перевірки Статури для підтримання концентрації.\n\nЗрощена істота може використати свою дію, щоб зробити рятівний кидок Харизми. У разі успіху істота вивільняється й може рухатися як завгодно. Проте вона може знову зростися, якщо наприкінці ходу будь-якої з істот перебуває в межах 5 футів від істоти, яка досі під дією закляття.\n\n**Примусовий рух** не діє на істоту, що не може бути зачарованою або є безтілесною.",
+        "data": {
+          "level": 3,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (забальзамоване тіло багатоніжки з видаленими правими ногами, вартістю щонайменше 50 зм)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, кількість істот, на які ви можете вплинути, зростає на одну за кожні два рівні комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_compelled-movement"
+      }
+    },
+    {
+      "source_key": "deepm_compelling-fate",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Невідворотна доля",
+        "name_en": "Compelling Fate",
+        "text_uk": "Ви дивитеся на дії однієї істоти, яку бачите, крізь вплив зірок і читаєте, що там написано. Якщо ціль провалює рятівний кидок Харизми, ви можете передбачати дії цієї істоти. Це має такі ефекти:\n* Ви маєте перевагу на кидки атаки проти цілі.\n* За кожні 5 футів, на які пересувається ціль, ви можете пересунутися на 5 футів (до вашого звичайного пересування) у хід цілі, коли вона завершила пересування. Це віднімається від пересування вашого наступного ходу.\n* Реакцією на початку ходу цілі ви можете попередити себе та союзників, що вас чують, про наступальні наміри цілі; будь-яка істота, обрана ціллю наступної атаки цілі, отримує бонус +2 до КЗ або до рятівного кидка проти цієї атаки.",
+        "data": {
+          "level": 3,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, М (дрібка срібного пилу вартістю 20 зм)",
+          "duration": "1 раунд",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, тривалість подовжується на 1 раунд за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_compelling-fate"
+      }
+    },
+    {
+      "source_key": "deepm_comprehend-wild-shape",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Розуміння дикої форми",
+        "name_en": "Comprehend Wild Shape",
+        "text_uk": "Віддайте один із різьблених тотемів союзникові, а інший залиште собі. Доки діє закляття, ви та той, хто тримає другий тотем, можете спілкуватися, коли будь-хто з вас перебуває у формі звіра. Це не телепатичний зв’язок; ви просто розумієте усне мовлення одне одного, подібно до ефекту закляття розмова з тваринами. Цей ефект не дозволяє друїдові у формі звіра чарувати закляття.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (два чи більше однакових різьблених тотемів)",
+          "duration": "1 година",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, ви можете збільшити кількість істот-цілей на дві за кожен рівень комірки вище 2-го. Кожна істота має отримати однаковий різьблений тотем."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_comprehend-wild-shape"
+      }
+    },
+    {
+      "source_key": "deepm_confound-senses",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Спантеличення чуттів",
+        "name_en": "Confound Senses",
+        "text_uk": "Це закляття збиває з пантелику розум до шести істот, яких ви бачите в межах дистанції, змушуючи їх бачити образи мінливої місцевості. Кожна ціль, що провалює рятівний кидок Інтелекту, до кінця дії закляття має швидкість, зменшену вдвічі через збентеження щодо довкілля, і робить дистанційні кидки атаки із завадою.\n\nУражені істоти також не можуть відстежувати своє місцезнаходження. Вони автоматично провалюють перевірки Мудрості (Виживання), щоб не заблукати. Щоразу, коли уражена істота мусить обирати між кількома шляхами, вона обирає навмання й негайно забуває, з якого боку прийшла.",
+        "data": {
+          "level": 3,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (зламаний компас)",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_confound-senses"
+      }
+    },
+    {
+      "source_key": "deepm_conjure-fey-hound",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Виклик гончака фей",
+        "name_en": "Conjure Fey Hound",
+        "text_uk": "Ви викликаєте гончака фей, щоб він бився на вашому боці. [Гончак ночі](https://api.open5e.com/monsters/hound-of-the-night) з’являється у вільному просторі, який ви бачите в межах дистанції. Гончак зникає, коли його хіти опускаються до 0 або коли закінчується закляття.\n\nВикликаний гончак дружній до вас і ваших супутників. Киньте ініціативу для викликаного гончака, який має власні ходи. Він виконує будь-які усні накази, які ви йому віддаєте (дія від вас не потрібна). Якщо ви не віддаєте гончакові жодних наказів, він стоїть біля вас і атакує поблизу істот, ворожих до вас, але інакше не виконує дій.",
+        "data": {
+          "level": 5,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (дерев’яний чи металевий свисток)",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 7-го рівня або вище, ви викликаєте двох гончаків. Якщо ви чаруєте це закляття, використовуючи комірку закляття 9-го рівня, ви викликаєте трьох гончаків."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_conjure-fey-hound"
+      }
+    },
+    {
+      "source_key": "deepm_conjure-forest-defender",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Виклик захисника лісу",
+        "name_en": "Conjure Forest Defender",
+        "text_uk": "Коли ви чаруєте це закляття в лісі, ви скріплюєте палиці й гілки навколо тіла. Тіло оживає як [захисник лісу](https://api.open5e.com/monsters/forest-defender). Захисник лісу дружній до вас і ваших супутників. Киньте ініціативу для захисника лісу, який має власні ходи. Він виконує будь-які усні чи подумки віддані накази (дія від вас не потрібна), якщо ви лишаєтеся в межах його лінії видимості. Якщо ви не віддаєте захисникові лісу жодних наказів, якщо ви поза його лінією видимості або якщо ви непритомні, він захищається від ворожих істот, але інакше не виконує дій. Тіло, принесене в жертву для утворення захисника лісу, знищується назавжди й може бути повернене до життя лише закляттям [істинне воскресіння](https://api.open5e.com/spells/true-resurrection) або [бажання](https://api.open5e.com/spells/wish). Ви можете мати під контролем лише одного захисника лісу одночасно. Якщо ви знову чаруєте це закляття, попередній захисник лісу розсипається на порох.",
+        "data": {
+          "level": 6,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 година",
+          "range": "30 футів",
+          "components": "В, С, М (одне гуманоїдне тіло, яке закляття поглинає)",
+          "duration": "Доки не знищать",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 9-го рівня, ви викликаєте двох захисників лісу замість одного й можете контролювати до двох захисників лісу одночасно."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_conjure-forest-defender"
+      }
+    },
+    {
+      "source_key": "deepm_conjure-greater-spectral-dead",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Виклик вищих примарних мерців",
+        "name_en": "Conjure Greater Spectral Dead",
+        "text_uk": "Ви викликаєте безтілесну істоту-нежить, що з’являється у вільному просторі, який ви бачите в межах дистанції. Ви обираєте один із таких варіантів того, що з’явиться:\n* Одна [мара](https://api.open5e.com/monsters/wraith)\n* Один [примарний вартовий](https://api.open5e.com/monsters/spectral-guardian)\n* Один [рій вовчих духів](https://api.open5e.com/monsters/wolf-spirit-swarm)\nВикликані істоти зникають, коли їхні хіти опускаються до 0 або коли закінчується закляття.\n\nВикликана істота не атакує вас чи ваших супутників, доки діє закляття. Киньте ініціативу для викликаної істоти, яка має власні ходи. Істота атакує ваших ворогів і намагається триматися в межах 60 футів від вас, але інакше сама керує своїми діями. Викликана істота ненавидить бути зв’язаною й може завдавати вам і вашим супутникам шкоди чи заважати будь-якими доступними їй засобами, окрім прямих атак, якщо випаде нагода. На початку ходу істоти ви можете реакцією віддати їй усний наказ. Істота виконує ваші накази протягом цього ходу, а ви отримуєте 1d6 психічного урону наприкінці ходу. Якщо вашу концентрацію порушено, істота не зникає. Натомість ви більше не можете віддавати їй накази, вона стає ворожою до вас і ваших супутників і атакує вас та ваших союзників, якщо вважає, що має шанс виграти бій чи завдати відчутної шкоди; інакше вона тікає. Ви не можете відпустити некеровану істоту, але вона зникає через 1 годину після того, як ви її викликали.",
+        "data": {
+          "level": 7,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 хвилина",
+          "range": "60 футів",
+          "components": "В, С, М (жменя кісткового пилу, кришталева призма вартістю щонайменше 100 зм і платинова монета)",
+          "duration": "Концентрація, до 1 години",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 9-го рівня, ви натомість викликаєте [смертяний вогник](https://api.open5e.com/monsters/deathwisp) або двох [привидів](https://api.open5e.com/monsters/ghost)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepm",
+        "document_title": "Deep Magic for 5th Edition",
+        "publisher": "Kobold Press",
+        "authors": "Dan Dillon, Chris Harris, and Jeff Lee",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepm_conjure-greater-spectral-dead"
+      }
+    }
+  ]
+}
