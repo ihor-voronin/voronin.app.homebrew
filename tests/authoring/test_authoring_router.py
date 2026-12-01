@@ -402,7 +402,7 @@ def test_unavailable_subclass_spell_422_has_its_code(w: World) -> None:
     body = assert_problem(w.alice.post(f"/api/v1/entries/{entry_id}/publish"), 422, "invalid")
 
     assert [(item["path"], item["code"]) for item in body["problems"]] == [
-        ("data.subclass_spells.by_level.3", "subclass-spell-unavailable")
+        ("data.subclass_spells.by_level.3", "subclass_spell_unavailable")
     ]
 
 

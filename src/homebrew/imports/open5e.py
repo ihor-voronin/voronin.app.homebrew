@@ -31,7 +31,8 @@ Exit codes: 0 when all is done, 1 when anything was rejected (or a key to withdr
 3 when another run holds the lock, 4 when the run was aborted (the database failed, the catalog reconcile failed, no
 license texts...: what was printed before is done). A run that writes holds a PostgreSQL advisory lock for its whole
 length, so two runs never race; a second run stops at once instead of waiting. `--dry-run` checks everything against
-the database and reports what would happen, writing nothing and taking no lock.
+the database and reports what would happen, writing nothing and taking no run lock; a species or subclass is still
+checked under its category's name lock, held for that one entry's check (a writing run's publish waits that long).
 """
 
 import argparse

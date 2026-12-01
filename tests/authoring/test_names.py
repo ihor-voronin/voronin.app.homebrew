@@ -435,8 +435,8 @@ def test_api_answers_a_taken_name_409():
 
     assert response.status_code == 409
     body = response.json()
-    assert (body["code"], body["name"], body["clash"]) == ("name-taken", "Інеєрод", other)
-    assert [(p["path"], p["code"]) for p in body["problems"]] == [("name_uk", "name-taken")]
+    assert (body["code"], body["name"], body["clash"]) == ("name_taken", "Інеєрод", other)
+    assert [(p["path"], p["code"]) for p in body["problems"]] == [("name_uk", "name_taken")]
     assert "Інеєрод" in body["problems"][0]["message"]
 
 
@@ -449,7 +449,7 @@ def test_api_publish_while_public_with_a_dnd_name_409():
     response = w.alice.post(f"/api/v1/entries/{entry_id}/publish")
 
     assert response.status_code == 409
-    assert (response.json()["code"], response.json()["clash"]) == ("name-taken", "dnd")
+    assert (response.json()["code"], response.json()["clash"]) == ("name_taken", "dnd")
 
 
 def test_api_answers_a_parent_not_public_409():
@@ -461,5 +461,5 @@ def test_api_answers_a_parent_not_public_409():
 
     assert response.status_code == 409
     body = response.json()
-    assert body["code"] == "parent-not-public"
-    assert [(p["path"], p["code"]) for p in body["problems"]] == [("data.subrace_of", "parent-not-public")]
+    assert body["code"] == "parent_not_public"
+    assert [(p["path"], p["code"]) for p in body["problems"]] == [("data.subrace_of", "parent_not_public")]

@@ -75,13 +75,13 @@ MAX_ID_ATTEMPTS = 16
 #: the walk is one query either way.
 MAX_FORK_HOPS = 20
 #: The problem code of a subclass spell ref to a homebrew spell that is not a published, public, live spell.
-SPELL_UNAVAILABLE = "subclass-spell-unavailable"
+SPELL_UNAVAILABLE = "subclass_spell_unavailable"
 #: The problem code of a species or subclass made public on a homebrew parent that is not public, published and
 #: live: dnd reads the parent through the public record endpoint.
-PARENT_NOT_PUBLIC = "parent-not-public"
+PARENT_NOT_PUBLIC = "parent_not_public"
 #: The problem code of a name a player already sees for another species or subclass (`NameTaken`), in an import's
 #: reasons.
-NAME_TAKEN = "name-taken"
+NAME_TAKEN = "name_taken"
 #: Where a category names a homebrew parent (`data.<field>`), and of which category: a subspecies'
 #: `homebrew/species/hb-…`, a subclass's `homebrew/class/hb-…`.
 PARENT_FIELDS = {"species": ("subrace_of", "species"), "subclass": ("class", "class")}

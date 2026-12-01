@@ -78,7 +78,7 @@ class NameTaken(AuthoringError):
 class ParentNotPublic(AuthoringError):
     """A species or subclass made public on a homebrew parent (species or class) that is not public, published
     and live: dnd-sheet reads the parent through the public record endpoint, so it could not take the entry.
-    `problems`: on the parent's path, code `parent-not-public`."""
+    `problems`: on the parent's path, code `parent_not_public`."""
 
     def __init__(self, entry_id: str, problems: list[Problem]) -> None:
         super().__init__("; ".join(problem.message_uk for problem in problems))

@@ -505,7 +505,7 @@ def test_subclass_spells_private_homebrew_spell_refused(service, store, make):
 
     assert (result.n, result.changed) == (0, False)
     assert [(p.path, p.code) for p in result.problems] == [
-        ("data.subclass_spells.by_level.3", "subclass-spell-unavailable")
+        ("data.subclass_spells.by_level.3", "subclass_spell_unavailable")
     ]
     assert spell_id in result.problems[0].message_uk
     assert store.latest(entry.id) is None
@@ -521,7 +521,7 @@ def test_a_spell_made_private_later_stops_the_next_publish(service):
     result = service.publish(ALICE, entry.id)
 
     assert result.n == 1
-    assert [p.code for p in result.problems] == ["subclass-spell-unavailable"]
+    assert [p.code for p in result.problems] == ["subclass_spell_unavailable"]
 
 
 def _archived(entry_id: str, service) -> str:

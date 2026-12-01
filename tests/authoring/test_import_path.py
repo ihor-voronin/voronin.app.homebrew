@@ -595,6 +595,6 @@ def test_an_import_naming_an_unavailable_homebrew_spell_is_rejected(service, sto
         service.import_entry(replace(SOURCE, source_key="classes/toh/ash-domain"), "subclass", draft)
 
     assert [(p.path, p.code) for p in rejected.value.problems] == [
-        ("data.subclass_spells.by_level.1", "subclass-spell-unavailable")
+        ("data.subclass_spells.by_level.1", "subclass_spell_unavailable")
     ]
     assert store.entries == {}

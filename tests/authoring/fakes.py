@@ -206,7 +206,7 @@ class InMemoryEntryStore:
 
     @contextmanager
     def name_lock(self, category: str) -> Iterator["InMemoryEntryStore"]:
-        """No transaction (writes land at once): the lock alone, as PostgreSQL's serialises the holders."""
+        """No rollback: checks run before writes. The lock alone, as PostgreSQL's serialises the holders."""
         with self._names:
             self.names_held.append(category)
             try:

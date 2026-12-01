@@ -63,13 +63,13 @@ def _not_public(exc: NameTaken | ParentNotPublic, request: Request) -> Response:
     public entry's id)."""
     if isinstance(exc, NameTaken):
         detail = "Гравець уже бачить таку назву в листі персонажа. Змініть назву й спробуйте ще раз."
-        found = [{"path": exc.path, "message": str(exc), "code": "name-taken"}]
+        found = [{"path": exc.path, "message": str(exc), "code": "name_taken"}]
         title = f"Назва «{exc.name}» уже зайнята"
-        return problem(409, title, detail, "name-taken", request, problems=found, name=exc.name, clash=exc.clash)
+        return problem(409, title, detail, "name_taken", request, problems=found, name=exc.name, clash=exc.clash)
     detail = "Відкрийте всім спершу батьківський запис або залиште цей за посиланням."
     found = [{"path": p.path, "message": p.message_uk, **({"code": p.code} if p.code else {})} for p in exc.problems]
     title = "Батьківський запис не відкритий для всіх"
-    return problem(409, title, detail, "parent-not-public", request, problems=found)
+    return problem(409, title, detail, "parent_not_public", request, problems=found)
 
 
 def _answer(exc: AuthoringError) -> tuple[int, str, str, str] | None:
