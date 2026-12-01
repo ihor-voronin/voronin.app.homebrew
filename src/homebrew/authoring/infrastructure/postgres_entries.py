@@ -2,8 +2,8 @@
 `connection`: a `ConnectionPool.connection` or any callable returning a connection context manager that commits
 on exit (`lambda: psycopg.connect(url)`)."""
 
-from collections.abc import Callable
-from contextlib import AbstractContextManager
+from collections.abc import Callable, Iterator
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from datetime import datetime
 
 import psycopg
@@ -49,6 +49,15 @@ PUBLIC = (
     "LEFT JOIN entry_sources s ON s.entry_id = e.id "
     "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
 )
+#: The names of the latest version of the public, published, live entries of one category (`public_names`).
+PUBLIC_NAMES = (
+    "SELECT e.id, v.compendium->>'name_uk', v.compendium->>'name_en' "
+    "FROM entries e JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
+    "WHERE e.category = %s AND e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
+    "ORDER BY e.id"
+)
+#: The key of a category's name lock (`name_lock`): a transaction-level advisory lock on its `hashtext`.
+NAME_LOCK = "homebrew-names:"
 #: The facet keys each category has: facet name -> key in the record's `data`.
 FACET_KEYS = {
     "spell": {"level": "level", "school": "school"},
@@ -178,6 +187,19 @@ class PostgresEntryStore:
         with self._connection() as conn:
             row = conn.execute(PUBLIC + "AND e.id = %s", (str(entry_id),)).fetchone()
         return _public(row) if row else None
+
+    def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
+        with self._connection() as conn:
+            rows = conn.execute(PUBLIC_NAMES, (category,)).fetchall()
+        return [(row[0], row[1], row[2]) for row in rows]
+
+    @contextmanager
+    def name_lock(self, category: str) -> Iterator["PostgresEntryStore"]:
+        """`pg_advisory_xact_lock` of `NAME_LOCK || category`, taken first in the transaction and held until it
+        ends: the second holder waits, then reads what the first committed (READ COMMITTED reads per statement)."""
+        with self._connection() as conn, conn.transaction():
+            conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (NAME_LOCK + category,))
+            yield PostgresEntryStore(lambda: nullcontext(conn))
 
     def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:
         if not wanted:

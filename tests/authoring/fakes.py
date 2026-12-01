@@ -1,7 +1,10 @@
 """In-memory stand-ins for the authoring service's ports."""
 
 import copy
+import threading
 from collections import Counter
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 
 from homebrew.authoring.domain.draft import Draft
@@ -77,6 +80,10 @@ class InMemoryEntryStore:
         self.hashes: dict[str, tuple[str | None, int | None, str | None]] = {}
         #: `entry_sources`: provenance and `imported_at` by entry id.
         self.sources: dict[str, tuple[EntrySource, datetime]] = {}
+        #: `name_lock`: one holder at a time (PostgreSQL's advisory lock per category; one for all is stricter).
+        self._names = threading.Lock()
+        #: The categories whose name lock is held now (for tests to look at).
+        self.names_held: list[str] = []
 
     def hash_of(self, entry_id: str) -> str | None:
         """The stored `draft_hash`, current or not."""
@@ -193,6 +200,19 @@ class InMemoryEntryStore:
 
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         return next((p for p in self.public_entries() if p.id == entry_id), None)
+
+    def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
+        return sorted((p.id, p.name_uk, p.name_en) for p in self.public_entries() if p.category == category)
+
+    @contextmanager
+    def name_lock(self, category: str) -> Iterator["InMemoryEntryStore"]:
+        """No transaction (writes land at once): the lock alone, as PostgreSQL's serialises the holders."""
+        with self._names:
+            self.names_held.append(category)
+            try:
+                yield self
+            finally:
+                self.names_held.remove(category)
 
     def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:
         return [v for entry_id, n in wanted if (v := self.version(entry_id, n)) is not None]

@@ -1,5 +1,6 @@
 """Ports of the authoring context, implemented in `infrastructure`."""
 
+from contextlib import AbstractContextManager
 from datetime import datetime
 from typing import Protocol
 
@@ -83,6 +84,19 @@ class EntryStore(Protocol):
 
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         """One of those, or `None`."""
+        ...
+
+    def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
+        """`(id, name_uk, name_en)` of the latest version of every entry of `category` that is public, has a
+        published version and is not archived, in one query: the names a player sees in the catalog and on dnd."""
+        ...
+
+    def name_lock(self, category: str) -> AbstractContextManager["EntryStore"]:
+        """One transaction holding the category's name lock (one holder at a time per category), as a store whose
+        every call runs in it; it commits when the block ends and rolls back when it raises. Checking the public
+        names and making an entry public inside the block cannot race another such block of the category: two
+        entries never become public under one name. Calls on this store (not the one yielded) inside the block run
+        in transactions of their own, and the events of what it writes go out after the block (once committed)."""
         ...
 
     def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:

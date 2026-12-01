@@ -224,6 +224,18 @@ def test_a_category_change_and_an_archived_entry_are_rejected(w: World, tmp_path
     assert "  rejected spells/deepm/b: " in out
 
 
+def test_a_species_under_a_name_a_player_already_sees_is_rejected_with_the_reason(w: World, tmp_path: Path) -> None:
+    """Both drafts keep the fixture's English name: dnd shows «Українська (English)», so it may not repeat."""
+    first, second = record("species/toh/a", "species"), record("species/toh/b", "species")
+
+    code, out, _ = w.run(write(tmp_path / "a.json", [first, second]))
+
+    assert code == EXIT_REJECTED
+    taken = f"name_en: Назва «Frostborn» уже є у відкритому записі {source_entry_id('species/toh/a')}: змініть назву"
+    assert f"  rejected species/toh/b: {taken}" in out
+    assert w.deps.entries.get(source_entry_id("species/toh/b")) is None
+
+
 def test_a_key_twice_in_one_run_is_rejected_the_second_time(w: World, tmp_path: Path) -> None:
     first = write(tmp_path / "a.json", [record("spells/deepm/a")])
     second = write(tmp_path / "b.json", [record("spells/deepm/a", draft=draft(name_uk="Інша"))])

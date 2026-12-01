@@ -2,12 +2,21 @@
 
 import json
 import logging
+import re
 from collections.abc import Iterable, Iterator
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, time
 
 from homebrew.authoring.application.build_key import build_key
-from homebrew.authoring.domain.build import CATEGORIES, ENTRY_ID, ParentSpecies, build_records, dnd_parent
+from homebrew.authoring.domain.build import (
+    CATEGORIES,
+    ENTRY_ID,
+    ENTRY_ID_PATTERN,
+    ParentSpecies,
+    build_records,
+    dnd_parent,
+)
 from homebrew.authoring.domain.completeness import HOMEBREW_SPECIES
 from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.draft import Draft
@@ -28,12 +37,16 @@ from homebrew.authoring.domain.errors import (
     DraftTooLarge,
     ImportRejected,
     LimitReached,
+    NameTaken,
     NotAuthor,
     NotFound,
+    ParentNotPublic,
 )
+from homebrew.authoring.domain.names import NAMED_CATEGORIES, name_clash
 from homebrew.authoring.domain.ports import EntryStore
 from homebrew.shared.clock import Clock
 from homebrew.shared.events import (
+    DomainEvent,
     DraftEdited,
     EntryArchived,
     EntryCreated,
@@ -63,6 +76,26 @@ MAX_ID_ATTEMPTS = 16
 MAX_FORK_HOPS = 20
 #: The problem code of a subclass spell ref to a homebrew spell that is not a published, public, live spell.
 SPELL_UNAVAILABLE = "subclass-spell-unavailable"
+#: The problem code of a species or subclass made public on a homebrew parent that is not public, published and
+#: live: dnd reads the parent through the public record endpoint.
+PARENT_NOT_PUBLIC = "parent-not-public"
+#: The problem code of a name a player already sees for another species or subclass (`NameTaken`), in an import's
+#: reasons.
+NAME_TAKEN = "name-taken"
+#: Where a category names a homebrew parent (`data.<field>`), and of which category: a subspecies'
+#: `homebrew/species/hb-…`, a subclass's `homebrew/class/hb-…`.
+PARENT_FIELDS = {"species": ("subrace_of", "species"), "subclass": ("class", "class")}
+#: The parent's message by category, with its id.
+PARENT_NOT_PUBLIC_MESSAGES = {
+    "species": (
+        "Батьківський вид {} не відкритий для всіх: лист персонажа не зможе взяти цей підвид. "
+        "Відкрийте вид усім або оберіть інший"
+    ),
+    "subclass": (
+        "Клас {} не відкритий для всіх: лист персонажа не зможе взяти цей підклас. "
+        "Відкрийте клас усім або оберіть інший"
+    ),
+}
 
 
 @dataclass(frozen=True)
@@ -167,14 +200,29 @@ class AuthoringService:
         if self._store.published_since(sub, _utc_midnight(now)) >= MAX_PUBLISHES_PER_DAY:
             raise LimitReached(f"Не більше {MAX_PUBLISHES_PER_DAY} публікацій на добу")
         n = (latest.n if latest else 0) + 1
-        self._store.add_version(EntryVersion(entry.id, n, compendium, mechanics, digest, now))
+        with self._names(entry.category) as store:
+            # Read again under the lock: a `set_sharing` that made the entry public may have committed meanwhile.
+            current = store.get(entry.id) if entry.category in NAMED_CATEGORIES else None
+            if current is not None and current.visibility is Visibility.PUBLIC:
+                problems = self._going_public(store, entry.id, entry.category, compendium)
+                if problems:
+                    return PublishResult(entry.latest_version, False, problems)
+            store.add_version(EntryVersion(entry.id, n, compendium, mechanics, digest, now))
         self._bus.publish(VersionPublished(entry_id=entry.id, n=n, author_sub=sub))
         return PublishResult(n, True)
 
     def set_sharing(self, sub: str, entry_id: str, visibility: Visibility, show_author: bool) -> None:
-        self._own(sub, entry_id)
+        """Sets who may read the entry. A species or subclass made public (from `link` or `private`) with a
+        published version is checked as a publish while public is: `NameTaken`, or `ParentNotPublic`. One already
+        public keeps its name (until its next publish)."""
+        entry = self._own(sub, entry_id)
         visibility = Visibility(visibility)
-        self._store.set_sharing(entry_id, visibility, show_author)
+        if visibility is Visibility.PUBLIC and entry.category in NAMED_CATEGORIES:
+            with self._store.name_lock(entry.category) as store:
+                self._check_made_public(store, entry_id, entry.category)
+                store.set_sharing(entry_id, visibility, show_author)
+        else:
+            self._store.set_sharing(entry_id, visibility, show_author)
         self._bus.publish(SharingChanged(entry_id=entry_id, visibility=visibility.value, show_author=show_author))
 
     def archive(self, sub: str, entry_id: str) -> None:
@@ -296,12 +344,14 @@ class AuthoringService:
             created_at=now,
         )
         compendium, mechanics = self._build_import(source, entry)
-        if request.dry_run:
-            return ImportResult("created", entry.id, 1)
         digest = content_hash(compendium, mechanics)
-        self._store.create_imported(entry, DraftHash(digest, self._build_key), source, now)
+        with self._names(category) as store:
+            self._import_made_public(store, source, entry.id, category, compendium)
+            if request.dry_run:
+                return ImportResult("created", entry.id, 1)
+            store.create_imported(entry, DraftHash(digest, self._build_key), source, now)
+            store.add_version(EntryVersion(entry.id, 1, compendium, mechanics, digest, now))
         self._bus.publish(EntryCreated(entry_id=entry.id, author_sub=entry.author_sub, category=category))
-        self._store.add_version(EntryVersion(entry.id, 1, compendium, mechanics, digest, now))
         self._bus.publish(VersionPublished(entry_id=entry.id, n=1, author_sub=entry.author_sub))
         return ImportResult("created", entry.id, 1)
 
@@ -327,27 +377,35 @@ class AuthoringService:
         publish = latest is None or latest.hash != digest
         if not (draft_changed or sharing_changed or source_changed or publish):
             return ImportResult("unchanged", entry_id, n)
-        if request.dry_run:
-            return ImportResult("updated", entry_id, n + 1 if publish else n)
 
-        if draft_changed:
-            rev = self._store.save_draft(entry_id, draft, entry.draft_rev, DraftHash(digest, self._build_key))
-            self._bus.publish(DraftEdited(entry_id=entry_id, draft_rev=rev))
-        if sharing_changed:
-            self._store.set_sharing(entry_id, Visibility.PUBLIC, True)
-            self._bus.publish(SharingChanged(entry_id=entry_id, visibility=Visibility.PUBLIC.value, show_author=True))
-        # The provenance (and `imported_at`, the last import that changed the entry) before the version: the card
-        # drawn for a new version credits the new source, and older cards are dropped when it changed. The event
-        # follows the write, so a card drawn on a request in between is dropped too. Accepted gap: a run killed
-        # between the two leaves the old cards of a provenance-only change (a re-run sees no change); `cards.forget`
-        # of the entry, or its next version, redraws them.
-        self._store.save_source(entry_id, source, now)
-        if source_changed:
-            self._bus.publish(EntrySourceChanged(entry_id=entry_id))
-        if publish:
-            n += 1
-            self._store.add_version(EntryVersion(entry_id, n, compendium, mechanics, digest, now))
-            self._bus.publish(VersionPublished(entry_id=entry_id, n=n, author_sub=entry.author_sub))
+        events: list[DomainEvent] = []
+        with self._names(category) as store:
+            # What becomes public: a new version, or the entry itself (an open material is always public).
+            if publish or entry.visibility is not Visibility.PUBLIC:
+                self._import_made_public(store, source, entry_id, category, compendium)
+            if request.dry_run:
+                return ImportResult("updated", entry_id, n + 1 if publish else n)
+            if draft_changed:
+                rev = store.save_draft(entry_id, draft, entry.draft_rev, DraftHash(digest, self._build_key))
+                events.append(DraftEdited(entry_id=entry_id, draft_rev=rev))
+            if sharing_changed:
+                store.set_sharing(entry_id, Visibility.PUBLIC, True)
+                events.append(SharingChanged(entry_id=entry_id, visibility=Visibility.PUBLIC.value, show_author=True))
+            # The provenance (and `imported_at`, the last import that changed the entry) before the version: the
+            # card drawn for a new version credits the new source, and older cards are dropped when it changed. The
+            # events follow the writes (one transaction for a species or subclass, under its name lock), in this
+            # order, so a card drawn on a request in between is dropped too. Accepted gap: a run killed between the
+            # writes and the events leaves the old cards of a provenance-only change (a re-run sees no change);
+            # `cards.forget` of the entry, or its next version, redraws them.
+            store.save_source(entry_id, source, now)
+            if source_changed:
+                events.append(EntrySourceChanged(entry_id=entry_id))
+            if publish:
+                n += 1
+                store.add_version(EntryVersion(entry_id, n, compendium, mechanics, digest, now))
+                events.append(VersionPublished(entry_id=entry_id, n=n, author_sub=entry.author_sub))
+        for event in events:
+            self._bus.publish(event)
         return ImportResult("updated", entry_id, n)
 
     def _build_import(self, source: EntrySource, entry: HomebrewEntry) -> tuple[dict, dict | None]:
@@ -358,6 +416,66 @@ class AuthoringService:
         if unavailable:
             raise ImportRejected(source.source_key, unavailable)
         return built
+
+    def _names(self, category: str) -> AbstractContextManager[EntryStore]:
+        """The store to check names and make an entry public with: a species' or subclass's under the category's
+        name lock (`EntryStore.name_lock`: one transaction), any other category's this store as it is. Inside the
+        block only the store it yields is used (another connection would wait on the lock holders' pool), and the
+        events of what it writes go out after the block."""
+        if category in NAMED_CATEGORIES:
+            return self._store.name_lock(category)
+        return nullcontext(self._store)
+
+    def _going_public(self, store: EntryStore, entry_id: str, category: str, compendium: dict) -> list[Problem]:
+        """What stops the compendium record `compendium` of a species or subclass from being public: `NameTaken`
+        (raised) when a player already sees either of its names for another one of the category (`name_clash`);
+        else its homebrew parent when that is not public (`PARENT_NOT_PUBLIC`). Called inside `_names(category)`
+        with the store it yields."""
+        if category not in NAMED_CATEGORIES:
+            return []
+        public = store.public_names(category)
+        clash = name_clash(category, entry_id, compendium.get("name_uk"), compendium.get("name_en"), public)
+        if clash is not None:
+            raise clash
+        return self._parent_not_public(store, category, compendium)
+
+    def _parent_not_public(self, store: EntryStore, category: str, compendium: dict) -> list[Problem]:
+        """The homebrew parent the record names (`PARENT_FIELDS`) when it is not a public, published, live entry of
+        the parent's category: dnd fetches parents through the public record endpoint. dnd's own parents (keys)
+        and records without a parent pass."""
+        key, parent_category = PARENT_FIELDS[category]
+        data = compendium.get("data")
+        ref = data.get(key) if isinstance(data, dict) else None
+        pattern = rf"homebrew/{parent_category}/({ENTRY_ID_PATTERN})"
+        match = re.fullmatch(pattern, ref) if isinstance(ref, str) else None
+        if match is None:
+            return []
+        parent = store.public_entry(match[1])
+        if parent is not None and parent.category == parent_category:
+            return []
+        return [Problem(f"data.{key}", PARENT_NOT_PUBLIC_MESSAGES[category].format(match[1]), PARENT_NOT_PUBLIC)]
+
+    def _check_made_public(self, store: EntryStore, entry_id: str, category: str) -> None:
+        """`set_sharing` → public of a species or subclass: its latest version is checked as `_going_public`, unless
+        it is public already (it keeps its name) or has no version (its first publish checks it)."""
+        current = store.get(entry_id)
+        if current is None or current.visibility is Visibility.PUBLIC or not current.latest_version:
+            return
+        latest = store.latest(entry_id)
+        problems = [] if latest is None else self._going_public(store, entry_id, category, latest.compendium)
+        if problems:
+            raise ParentNotPublic(entry_id, problems)
+
+    def _import_made_public(
+        self, store: EntryStore, source: EntrySource, entry_id: str, category: str, compendium: dict
+    ) -> None:
+        """`_going_public` for an open material, whose every version is public: `ImportRejected` with the reasons."""
+        try:
+            problems = self._going_public(store, entry_id, category, compendium)
+        except NameTaken as taken:
+            problems = [Problem(taken.path, str(taken), NAME_TAKEN)]
+        if problems:
+            raise ImportRejected(source.source_key, problems)
 
     def _unavailable_spells(self, entry: HomebrewEntry) -> list[Problem]:
         """The homebrew spells a subclass's `subclass_spells` names that dnd could not fetch: each must be a published,
