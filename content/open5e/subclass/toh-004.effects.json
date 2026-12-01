@@ -193,8 +193,6 @@
                 "spell": {
                   "name_en": "Pass without Trace"
                 },
-                "uses": 1,
-                "per": "short",
                 "consumes_slot": false
               }
             ],
@@ -372,9 +370,7 @@
                 "type": "spell",
                 "spell": {
                   "name_en": "Misty Step"
-                },
-                "uses": "proficiency_bonus",
-                "per": "long"
+                }
               }
             ],
             "coverage": "partial"

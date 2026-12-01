@@ -31,6 +31,8 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
   - a negative value needs its minus in the text («-2», «−2») or a number near «penalty» («a penalty of 2»);
   - numbers are checked per record, not per sentence: a 2 of another sentence passes. Whether the number belongs
     where the effect puts it is the reviewer agents' check (`translation/BRIEF-effects.md`);
+- an effect of a subclass feature does not repeat the feature's `uses` and `per` (dnd counts those itself: a second
+  counter on the sheet, brief rule 7);
 - a record marked `full` whose English text has a number that no effect states (but a feature's level) is a
   warning: the coverage may be dishonest;
 - the record's `coverage` is what the catalog will show for it (`shipped_coverage`: `effect_facets` of the merged
@@ -185,6 +187,7 @@ def check_record(overlay: dict, english: dict, ukrainian: dict | None = None) ->
         except ValueError as error:
             return [(f"the Ukrainian batch: {error}", False)]
     problems = _shape_problems(overlay, english, ukrainian)
+    problems += _repeated_uses(english["kind"], overlay, english)
     if problems:
         return [(problem, False) for problem in problems]
     problems = _spell_problems(overlay)
@@ -244,6 +247,34 @@ def _shape_problems(overlay: dict, english: dict, ukrainian: dict | None) -> lis
         theirs = [feature.get("level") for feature in ukrainian["draft"].get("features") or []]
         if theirs != levels:
             problems.append(f"the Ukrainian features (levels {theirs}) are not the English ones (levels {levels})")
+    return problems
+
+
+#: Grants with a counter of their own on the sheet (`uses` + `per`).
+_COUNTED = ("action", "feature", "spell")
+
+
+def _repeated_uses(kind: str, overlay: dict, english: dict) -> list[str]:
+    """A subclass feature's effect with the feature's own `uses` and `per`: dnd counts a subclass feature's uses
+    itself, so the effect would be a second counter on the sheet (brief rule 7). Only a subclass: dnd counts no
+    species feature's uses, so a species' effect keeps its counter."""
+    if kind != "subclass":
+        return []
+    features = english["draft"].get("features") or []
+    problems = []
+    for n, block in enumerate(overlay.get("features", [])):
+        uses = features[block["index"]].get("uses")
+        if not isinstance(uses, dict):
+            continue
+        grants = block.get("effects", {}).get("grants", [])
+        for i, grant in enumerate(grants if isinstance(grants, list) else []):
+            if not isinstance(grant, dict) or grant.get("type") not in _COUNTED:
+                continue
+            if grant.get("uses") == uses.get("count") and grant.get("per") == uses.get("per"):
+                count = f"{uses.get('count')} per {uses.get('per')}"
+                problems.append(
+                    f"features.{n}.effects.grants.{i}: repeats the feature's uses ({count}): dnd counts them already"
+                )
     return problems
 
 
