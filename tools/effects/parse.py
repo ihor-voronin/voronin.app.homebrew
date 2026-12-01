@@ -1373,8 +1373,7 @@ def _featured(record: dict, draft: dict, spells: SpellIndex) -> dict | None:
         text = Text(feature.get("text_uk") or "", "feature", spells, level=level)
         found = parse_text(text)
         grants = [grant for grant in _grants(found) if "cost" not in grant]
-        if record["kind"] == "subclass":
-            grants = [_without_uses(grant, feature.get("uses")) for grant in grants]
+        grants = [_without_uses(grant, feature.get("uses")) for grant in grants]
         feature_full = not found.notes and not _unexpressed(text.text, found.spans, level)
         full = full and feature_full
         notes += [f"{feature['name']} ({level}): {note}" for note in found.notes]
@@ -1394,7 +1393,7 @@ def _featured(record: dict, draft: dict, spells: SpellIndex) -> dict | None:
 
 
 def _without_uses(grant: dict, uses: object) -> dict:
-    """The grant without the subclass feature's own `uses` and `per`: dnd counts those itself (brief rule 7)."""
+    """The grant without the feature's own `uses` and `per`: the feature's uses are its counter (brief rule 7)."""
     if not isinstance(uses, dict) or (grant.get("uses"), grant.get("per")) != (uses.get("count"), uses.get("per")):
         return grant
     return {key: value for key, value in grant.items() if key not in ("uses", "per")}

@@ -651,3 +651,25 @@ def test_effects_slice_gives_the_same_grants_without_the_texts():
     }
     assert effects_slice({"data": {"item_type": "wand", "attunement": None}}) == {"data": {}}
     assert effects_slice({}) == {"data": {}}
+
+
+ACTION = {"id": "act", "type": "action", "name": "Подих", "activation": "action", "text": "Дією ви видихаєте."}
+
+
+@pytest.mark.parametrize("category", ["subclass", "species"])
+def test_an_effect_repeating_its_features_uses_is_refused(contract, category):
+    """The feature's `uses` is its counter on the sheet: an effect with the same uses would be a second one."""
+    draft = fixture(category)
+    uses = draft.features[0].uses
+    repeated = with_feature_effects(draft, block({**ACTION, "uses": uses.count, "per": uses.per}))
+
+    assert problems(category, repeated, contract) == [("features.0.effects.grants.0.uses", EFFECT_INVALID)]
+
+
+def test_an_effect_with_its_own_counter_or_none_is_kept(contract):
+    draft = fixture("species")
+    other = "long" if draft.features[0].uses.per == "short" else "short"
+
+    for grant in (ACTION, {**ACTION, "uses": draft.features[0].uses.count, "per": other}):
+        built = build_records(ENTRY_ID, "species", with_feature_effects(draft, block(grant)), contract)
+        assert not isinstance(built, list), built

@@ -208,9 +208,11 @@ def item_base(value: Any) -> Any:
 
 
 class LeveledEffects(Protocol):
-    """A feature as `effects_problems` reads it (`draft.Feature`): its level and its effects, if any."""
+    """A feature as `effects_problems` reads it (`draft.Feature`): its level, its uses (`draft.Uses`: `count`,
+    `per`) and its effects, if any."""
 
     level: int
+    uses: Any
     effects: Effects | None
 
 
@@ -223,7 +225,7 @@ def effects_problems(category: str, data: Mapping, features: Sequence[LeveledEff
     attunes = is_item and data.get("attunement") is True
     default_active = ("attuned" if attunes else "equipped") if is_item else None
     seen: dict[Any, str] = {}
-    for path, block, feature_level in _blocks(category, data, features):
+    for path, block, feature_level, feature_uses in _blocks(category, data, features):
         if path != "data.effects" and category not in FEATURE_CATEGORIES:
             found.append(_problem(path, "Ефекти вмінь є лише в класу, підкласу й виду"))
         found += _block_problems(path, block, is_item, data)
@@ -236,6 +238,7 @@ def effects_problems(category: str, data: Mapping, features: Sequence[LeveledEff
             found += _active_problems(where, grant, is_item, block_active, data)
             found += _cost_problems(where, grant, is_item, block)
             found += _level_problems(where, grant, feature_level)
+            found += _repeated_uses(where, grant, feature_uses)
             found += _choose_problems(where, grant)
             found += [_problem(ref_path, message) for ref_path, message in _dnd_spell_problems(where, grant)]
     return found
@@ -247,14 +250,15 @@ def _problem(path: str, message: str) -> Problem:
 
 def _blocks(
     category: str, data: Mapping, features: Sequence[LeveledEffects]
-) -> Iterator[tuple[str, Effects, int | None]]:
-    """`(path, block, the feature's level or None)` of the record's block and every feature's."""
+) -> Iterator[tuple[str, Effects, int | None, Any]]:
+    """`(path, block, the feature's level or None, the feature's uses or None)` of the record's block and every
+    feature's."""
     if isinstance(data.get("effects"), dict):
-        yield "data.effects", parse_effects(data["effects"]), None
+        yield "data.effects", parse_effects(data["effects"]), None, None
     for index, feature in enumerate(features):
         if feature.effects is not None:
             level = feature.level if isinstance(feature.level, int) else None
-            yield f"features.{index}.effects", feature.effects, level
+            yield f"features.{index}.effects", feature.effects, level, getattr(feature, "uses", None)
 
 
 def _placement_problems(category: str, data: Mapping) -> list[Problem]:
@@ -366,6 +370,23 @@ def _cost_problems(where: str, grant: Grant, is_item: bool, block: Effects) -> l
     return []
 
 
+#: The grants the sheet gives a counter of their own (`uses` + `per`).
+COUNTED_TYPES = ("action", "feature", "spell")
+
+
+def _repeated_uses(where: str, grant: Grant, feature_uses: Any) -> list[Problem]:
+    """One counter per limit: a feature's `uses` is its counter on the sheet (dnd counts it), so an effect of the
+    feature with the same `count` and `per` would be a second one."""
+    if feature_uses is None or grant.get("type") not in COUNTED_TYPES:
+        return []
+    if grant.get("uses") != getattr(feature_uses, "count", None) or grant.get("per") != getattr(
+        feature_uses, "per", None
+    ):
+        return []
+    message = "Ці використання вже є в самого вміння, і лист рахує їх там: приберіть їх з ефекту"
+    return [_problem(f"{where}.uses", message)]
+
+
 def _level_problems(where: str, grant: Grant, feature_level: int | None) -> list[Problem]:
     found = []
     level, level_max = grant.get("level"), grant.get("level_max")
@@ -419,7 +440,7 @@ def homebrew_spell_refs(
     """`(path, entry id)` of every homebrew spell the entry's effects name (`{homebrew: hb-…}`): the service checks
     that each is a published, public, live spell, as dnd fetches it."""
     found = []
-    for path, block, _ in _blocks(category, data, features):
+    for path, block, _, _ in _blocks(category, data, features):
         for index, grant in block.granted():
             for ref_path, ref in spell_refs(f"{path}.grants.{index}", grant):
                 spell_id = ref.get("homebrew") if isinstance(ref, dict) else None

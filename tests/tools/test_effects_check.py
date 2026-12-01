@@ -534,9 +534,9 @@ def test_a_subspecies_without_its_parent_is_still_held_to_the_rules():
     assert found.startswith("features.0.effects.grants.1.id: ")
 
 
-def test_a_subclass_effect_repeating_its_features_uses_is_refused():
-    """dnd counts a subclass feature's `uses` itself: an effect of that feature with the same uses would be a second
-    counter on the sheet (brief rule 7)."""
+def test_an_effect_repeating_its_features_uses_is_refused():
+    """The feature's `uses` is its counter on the sheet: the builder refuses an effect of that feature with the same
+    uses (a second counter), so the checker does too."""
     record = record_of("subclass", "toh_ancient-dragons")
     feature = record["draft"]["features"][4]
     assert (feature["name"], feature["uses"]) == ("Draconic Manifestation", {"count": 1, "per": "long"})
@@ -554,13 +554,14 @@ def test_a_subclass_effect_repeating_its_features_uses_is_refused():
         "coverage": "partial",
         "notes": [],
     }
-    assert not [found for found in problems(overlay, record) if "repeats" in found]
+    assert not [found for found in problems(overlay, record) if ".uses" in found]
 
     repeated = copy.deepcopy(overlay)
     repeated["features"][0]["effects"]["grants"][0] |= {"uses": 1, "per": "long"}
-    assert "features.0.effects.grants.0: repeats the feature's uses (1 per long): dnd counts them already" in problems(
-        repeated, record
-    )
+    assert problems(repeated, record) == [
+        "features.4.effects.grants.0.uses: Ці використання вже є в самого вміння, і лист рахує їх там: "
+        "приберіть їх з ефекту"
+    ]
     other = copy.deepcopy(overlay)
     other["features"][0]["effects"]["grants"][0] |= {"uses": 1, "per": "short"}
-    assert not [found for found in problems(other, record) if "repeats" in found]
+    assert not [found for found in problems(other, record) if ".uses" in found]
