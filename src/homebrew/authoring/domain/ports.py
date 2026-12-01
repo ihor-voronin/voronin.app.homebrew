@@ -84,7 +84,7 @@ class EntryStore(Protocol):
         ...
 
     def public_entry(self, entry_id: str) -> PublicEntry | None:
-        """One of those, or `None`."""
+        """One of those, its description (`text_uk`, `""` when the record has none) included, or `None`."""
         ...
 
     def public_names(self, category: str) -> list[tuple[str, str, str | None]]:

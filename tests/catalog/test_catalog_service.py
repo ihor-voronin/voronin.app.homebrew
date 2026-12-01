@@ -9,7 +9,15 @@ from homebrew.catalog.application.service import PAGE_SIZE, CatalogService, subs
 from homebrew.catalog.domain.catalog import CatalogEntry, CatalogQuery
 from homebrew.catalog.domain.errors import InvalidPage, SignInRequired
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
-from homebrew.shared.events import AccountsMerged, EntryArchived, EventBus, SharingChanged, VersionPublished
+from homebrew.shared.events import (
+    AccountsMerged,
+    EntryArchived,
+    EntrySaved,
+    EntryUnsaved,
+    EventBus,
+    SharingChanged,
+    VersionPublished,
+)
 
 ALICE, BOB = "sub-alice", "sub-bob"
 
@@ -29,21 +37,25 @@ def row(entry_id: str, author: str = ALICE, *, day: int = 1, **facets: str | int
 
 
 class FakeSource:
-    """What authoring says is public right now; tests flip entries in and out."""
+    """What authoring says is public right now; tests flip entries in and out. As authoring: one entry comes with
+    its description (`""` when it has none), the list of all of them without."""
 
     def __init__(self) -> None:
         self.public: dict[str, CatalogEntry] = {}
 
     def entry(self, entry_id: str) -> CatalogEntry | None:
-        return self.public.get(entry_id)
+        found = self.public.get(entry_id)
+        return replace(found, text_uk=found.text_uk or "") if found else None
 
     def all(self) -> list[CatalogEntry]:
-        return list(self.public.values())
+        return [replace(entry, text_uk=None) for entry in self.public.values()]
 
 
 class World:
     def __init__(self) -> None:
-        self.store = InMemoryCatalogStore()
+        #: Who holds each entry in their library.
+        self.saves: dict[str, set[str]] = {}
+        self.store = InMemoryCatalogStore(lambda entry_id: self.saves.get(entry_id, set()))
         self.source = FakeSource()
         self.reported: list[BaseException] = []
         self.service = CatalogService(self.store, self.source, self.reported.append)
@@ -198,3 +210,83 @@ def test_store_filters_and_sitemap(world: World) -> None:
     assert [e.entry_id for e in world.store.search(CatalogQuery(q="aaaa"), 10).items] == ["hb-aaaaaaaaaa"]
     assert [i for i, _ in world.store.sitemap(0, 1)] == ["hb-bbbbbbbbbb"]
     assert [i for i, _ in world.store.sitemap(1, 5)] == ["hb-aaaaaaaaaa"]
+
+
+# --- «Найчастіше додають» and the description search ----------------------------------------------------------------
+
+
+def counts(world: World) -> dict[str, int]:
+    return {e.entry_id: e.library_count for e in world.store.search(CatalogQuery(), 1000).items}
+
+
+def test_saves_and_unsaves_recount_the_row(world: World) -> None:
+    world.source.public["hb-aaaaaaaaaa"] = row("hb-aaaaaaaaaa", ALICE)
+    world.service.refresh("hb-aaaaaaaaaa")
+
+    world.saves["hb-aaaaaaaaaa"] = {BOB}
+    world.bus.publish(EntrySaved(sub=BOB, entry_id="hb-aaaaaaaaaa"))
+    assert counts(world) == {"hb-aaaaaaaaaa": 1}
+
+    world.saves["hb-aaaaaaaaaa"] = set()
+    world.bus.publish(EntryUnsaved(sub=BOB, entry_id="hb-aaaaaaaaaa"))
+    assert counts(world) == {"hb-aaaaaaaaaa": 0}
+
+    world.bus.publish(EntrySaved(sub=BOB, entry_id="hb-unknown000"))  # no row: nothing to count, no failure
+    assert counts(world) == {"hb-aaaaaaaaaa": 0}
+
+
+def test_the_authors_own_save_does_not_count(world: World) -> None:
+    world.saves["hb-aaaaaaaaaa"] = {ALICE, BOB, "sub-carol"}
+    world.source.public["hb-aaaaaaaaaa"] = row("hb-aaaaaaaaaa", ALICE)
+
+    world.service.refresh("hb-aaaaaaaaaa")  # a row written by a refresh is counted too
+
+    assert counts(world) == {"hb-aaaaaaaaaa": 2}
+
+
+def test_a_failing_recount_never_fails_the_save_and_is_reported(world: World) -> None:
+    def broken(entry_id: str) -> None:
+        raise RuntimeError("database down")
+
+    world.store.recount = broken  # type: ignore[method-assign]
+
+    world.bus.publish(EntrySaved(sub=BOB, entry_id="hb-aaaaaaaaaa"))  # no raise
+
+    assert [str(error) for error in world.reported] == ["database down"]
+
+
+def test_a_merge_counts_again_and_a_save_of_ones_own_entry_stops_counting(world: World) -> None:
+    world.source.public["hb-aaaaaaaaaa"] = row("hb-aaaaaaaaaa", ALICE)
+    world.saves["hb-aaaaaaaaaa"] = {BOB, "sub-carol"}
+    world.service.rebuild_if_empty()
+    assert counts(world) == {"hb-aaaaaaaaaa": 2}
+
+    world.saves["hb-aaaaaaaaaa"] = {ALICE, "sub-carol"}  # the library moved Bob's save to Alice first
+    world.bus.publish(AccountsMerged(from_sub=BOB, to_sub=ALICE))
+
+    assert counts(world) == {"hb-aaaaaaaaaa": 1}
+
+
+def test_reconcile_counts_every_row_and_fills_the_missing_descriptions(world: World) -> None:
+    world.store.upsert(row("hb-aaaaaaaaaa"))  # a row from before descriptions were searched
+    world.source.public["hb-aaaaaaaaaa"] = replace(row("hb-aaaaaaaaaa"), text_uk="Хмара отрути.")
+    world.source.public["hb-bbbbbbbbbb"] = replace(row("hb-bbbbbbbbbb", day=2), text_uk="Стіна вогню.")
+    world.saves["hb-bbbbbbbbbb"] = {BOB}
+
+    assert world.service.reconcile() == 2
+
+    assert counts(world) == {"hb-aaaaaaaaaa": 0, "hb-bbbbbbbbbb": 1}
+    assert world.store.without_text() == set()
+    found = world.service.search(CatalogQuery(q="отрути", in_text=True), signed_in=False).items
+    assert [e.entry_id for e in found] == ["hb-aaaaaaaaaa"]
+
+
+def test_the_bulk_list_keeps_a_description_of_the_same_version_only(world: World) -> None:
+    world.source.public["hb-aaaaaaaaaa"] = replace(row("hb-aaaaaaaaaa"), text_uk="Хмара отрути.")
+    world.service.refresh("hb-aaaaaaaaaa")
+
+    world.store.upsert(replace(row("hb-aaaaaaaaaa"), text_uk=None))  # the same version without the text
+    assert world.store.without_text() == set()
+
+    world.store.upsert(replace(row("hb-aaaaaaaaaa"), latest_version=2, text_uk=None))  # a newer one
+    assert world.store.without_text() == {"hb-aaaaaaaaaa"}

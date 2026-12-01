@@ -4,6 +4,7 @@ on exit (`lambda: psycopg.connect(url)`)."""
 
 from collections.abc import Callable, Collection, Iterator
 from contextlib import AbstractContextManager, contextmanager, nullcontext
+from dataclasses import replace
 from datetime import datetime
 
 import psycopg
@@ -51,6 +52,8 @@ PUBLIC = (
     "LEFT JOIN entry_sources s ON s.entry_id = e.id "
     "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
 )
+#: `PUBLIC` and the latest version's description last: one entry only (`public_entry`), never the whole list.
+PUBLIC_WITH_TEXT = PUBLIC.replace(" FROM entries e ", ", v.compendium->>'text_uk' FROM entries e ", 1)
 #: The names of the latest version of the public, published, live entries of one category (`public_names`).
 PUBLIC_NAMES = (
     "SELECT e.id, v.compendium->>'name_uk', v.compendium->>'name_en' "
@@ -193,8 +196,8 @@ class PostgresEntryStore:
 
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         with self._connection() as conn:
-            row = conn.execute(PUBLIC + "AND e.id = %s", (str(entry_id),)).fetchone()
-        return _public(row) if row else None
+            row = conn.execute(PUBLIC_WITH_TEXT + "AND e.id = %s", (str(entry_id),)).fetchone()
+        return replace(_public(row[:-1]), text_uk=row[-1] or "") if row else None
 
     def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
         with self._connection() as conn:

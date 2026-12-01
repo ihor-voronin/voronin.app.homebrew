@@ -5,14 +5,16 @@ import threading
 import time
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from typing import get_args
 
 import pytest
 from authoring.fakes import FixedClock, at
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
+from homebrew.catalog.api.router import Sort
 from homebrew.catalog.application.service import PAGE_SIZE
-from homebrew.catalog.domain.catalog import CatalogEntry
+from homebrew.catalog.domain.catalog import SORTS, CatalogEntry
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
 from homebrew.identity.domain.user import IdProfile
 from homebrew.main import create_app
@@ -38,7 +40,9 @@ def entry(n: int, **changes: object) -> CatalogEntry:
 class Site:
     def __init__(self, count: int = 1) -> None:
         deps = fake_deps(FixedClock(at(2026, 11, 30)))
-        self.store = InMemoryCatalogStore()
+        #: Who holds each entry in their library (the store's `library_count` counts all but the author).
+        self.saves: dict[str, set[str]] = {}
+        self.store = InMemoryCatalogStore(lambda entry_id: self.saves.get(entry_id, set()))
         deps.catalog_store = self.store
         self.app = create_app(make_settings(), deps=deps)
         self.auth = self.app.state.auth
@@ -67,9 +71,10 @@ def test_anonymous_first_page_has_items_total_and_pages() -> None:
     body = response.json()
     assert (body["page"], body["pages"], body["total"], len(body["items"])) == (1, 2, PAGE_SIZE + 1, PAGE_SIZE)
     first = body["items"][0]
-    assert set(first) == {"id", "kind", "name_uk", "name_en", "line", "author", "version", "game_system"}
+    assert set(first) == {"id", "kind", "name_uk", "name_en", "line", "author", "version", "game_system", "added"}
     assert (first["kind"], first["version"], first["author"]) == ("spell", 2, "Аліса")
     assert first["game_system"] is None  # a user's entry has no system marker
+    assert first["added"] is None  # nobody holds it
 
 
 def test_an_open_material_result_names_its_game_system() -> None:
@@ -398,3 +403,65 @@ def test_every_answer_is_never_cached(params: dict) -> None:
     response = Site(count=PAGE_SIZE + 1).get(**params)
 
     assert response.headers["cache-control"] == "private, no-store"
+
+
+# --- description search, sorts, «додали N» ---------------------------------------------------------------------------
+
+
+def test_added_is_shown_from_five_players_and_the_author_does_not_count() -> None:
+    site = Site(count=1)
+    first = entry(0).entry_id
+    site.saves[first] = {ALICE, "sub-1", "sub-2", "sub-3", "sub-4"}  # the author and four players
+    site.store.recount(first)
+    assert site.get().json()["items"][0]["added"] is None
+
+    site.saves[first].add("sub-5")
+    site.store.recount(first)
+    assert site.get().json()["items"][0]["added"] == 5
+
+
+def test_popular_sort_puts_the_most_held_first_and_ties_newest_first() -> None:
+    site = Site(count=4)  # entry 3 is the newest
+    held = {1: 7, 2: 2}
+    for n, players in held.items():
+        site.saves[entry(n).entry_id] = {f"sub-{k}" for k in range(players)}
+    site.store.recount_all()
+
+    names = [item["name_uk"] for item in site.get(sort="popular").json()["items"]]
+
+    assert names == ["Закляття 1", "Закляття 2", "Закляття 3", "Закляття 0"]
+    assert [item["added"] for item in site.get(sort="popular").json()["items"]] == [7, None, None, None]
+
+
+def test_name_sort_follows_the_ukrainian_alphabet() -> None:
+    site = Site(count=0)
+    names = ["Йод", "Їжак", "Іній", "Єва", "Ешка", "Дуб", "Ґава", "Гуска", "В'язень", "Абетка"]
+    for n, name in enumerate(names):
+        site.store.upsert(entry(n, name_uk=name))
+
+    found = [item["name_uk"] for item in site.get(sort="name").json()["items"]]
+
+    assert found == ["Абетка", "В'язень", "Гуска", "Ґава", "Дуб", "Ешка", "Єва", "Іній", "Їжак", "Йод"]
+
+
+def test_in_text_searches_descriptions_too_with_name_matches_first() -> None:
+    site = Site(count=0)
+    site.store.upsert(entry(1, name_uk="Полум'яний меч", text_uk="Клинок горить."))
+    site.store.upsert(entry(2, name_uk="Крижаний щит", text_uk="Щит, що гасить полум'я."))  # newer
+
+    assert [item["name_uk"] for item in site.get(q="полум'я").json()["items"]] == ["Полум'яний меч"]
+    found = [item["name_uk"] for item in site.get(q="полум'я", in_text=1).json()["items"]]
+    assert found == ["Полум'яний меч", "Крижаний щит"]
+    assert site.get(q="гасить", in_text="true").json()["total"] == 1
+    assert site.get(q="гасить", in_text=0).json()["total"] == 0
+
+
+@pytest.mark.parametrize("params", [{"sort": "rating"}, {"sort": ""}, {"in_text": "maybe"}])
+def test_unknown_sort_or_toggle_is_422(params: dict) -> None:
+    response = Site().get(**params)
+    assert response.status_code == 422
+    assert response.headers["cache-control"] == "private, no-store"
+
+
+def test_the_api_sorts_are_the_domains() -> None:
+    assert get_args(Sort) == SORTS

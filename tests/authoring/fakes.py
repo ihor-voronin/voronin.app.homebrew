@@ -5,6 +5,7 @@ import threading
 from collections import Counter
 from collections.abc import Collection, Iterator
 from contextlib import contextmanager
+from dataclasses import replace
 from datetime import UTC, datetime
 
 from homebrew.authoring.domain.draft import Draft
@@ -215,7 +216,10 @@ class InMemoryEntryStore:
         return sorted(found, key=lambda p: (-p.published_at.timestamp(), p.id))
 
     def public_entry(self, entry_id: str) -> PublicEntry | None:
-        return next((p for p in self.public_entries() if p.id == entry_id), None)
+        found = next((p for p in self.public_entries() if p.id == entry_id), None)
+        if found is None:
+            return None
+        return replace(found, text_uk=self.version(entry_id, found.latest_version).compendium.get("text_uk") or "")
 
     def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
         return sorted((p.id, p.name_uk, p.name_en) for p in self.public_entries() if p.category == category)

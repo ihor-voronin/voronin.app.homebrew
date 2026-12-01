@@ -115,7 +115,10 @@ entry_sources UNION SELECT e.id FROM entries e JOIN t ON e.forked_from = t.id) S
 again, with the credit, on the next request.
 
 **Runbook**: Sentry reports a failed catalog refresh → the row was dropped (fail closed); the next event or a restart
-(the startup reconcile) repairs it.
+(the startup reconcile) repairs it. A failed recount after a library save («catalog row of … was not recounted»)
+leaves that row's «додали N» stale until the next save of it or a restart. The first start after migration 0007 reads
+every public entry's description once, one entry at a time, in the background reconcile (a few seconds of CPU for
+~2 000 entries); later starts read only rows a bulk pass moved to a new version.
 
 The edge (`deploy/site.caddy`): HSTS, `nosniff`, no frames, a Content-Security-Policy (the app's own scripts, gtag
 after consent, the brand status pages' one inline script by its sha256: `python scripts/csp_hashes.py`; a test fails

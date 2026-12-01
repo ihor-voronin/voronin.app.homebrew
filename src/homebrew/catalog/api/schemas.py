@@ -15,6 +15,9 @@ class CatalogItem(BaseModel):
     #: Open5e's game system key of an open material (`5e-2014`, `a5e`, `5e-2024`); `null` for a user's entry. The
     #: page marks anything but `5e-2014`.
     game_system: str | None = None
+    #: «додали N»: how many players' libraries hold the entry (its author's own not counted); `null` below 5, so
+    #: no number points at one player's library.
+    added: int | None = None
 
 
 class CatalogResponse(BaseModel):

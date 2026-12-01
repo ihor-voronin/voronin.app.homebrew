@@ -1,6 +1,8 @@
 """`GET /api/v1/catalog`: the public catalog. Anyone gets the first page (search and filters over the whole
-catalog); more pages need a session. Author names are joined here, at query time, through an injected callable
-(`app.state.catalog_names`, identity's batched `names`), so a rename or a hidden name shows at once."""
+catalog); more pages need a session. `in_text=1` searches the descriptions too (name matches first); `sort` is `new`
+(the default), `name` or `popular` («Найчастіше додають»). Author names are joined here, at query time, through an
+injected callable (`app.state.catalog_names`, identity's batched `names`), so a rename or a hidden name shows at
+once."""
 
 import unicodedata
 from typing import Annotated, Literal
@@ -11,7 +13,7 @@ from homebrew.catalog.api.errors import NO_STORE, InvalidCatalogQuery
 from homebrew.catalog.api.lines import RARITIES, line
 from homebrew.catalog.api.schemas import CatalogItem, CatalogResponse
 from homebrew.catalog.application.service import MAX_PAGE
-from homebrew.catalog.domain.catalog import CatalogQuery
+from homebrew.catalog.domain.catalog import ADDED_SHOWN_FROM, CatalogQuery
 from homebrew.identity.application.auth import SESSION_COOKIE
 from homebrew.web.problem import problem
 
@@ -19,6 +21,8 @@ router = APIRouter(prefix="/api/v1/catalog", tags=["catalog"])
 
 MAX_Q = 100
 Kind = Literal["class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item"]
+#: `homebrew.catalog.domain.catalog.SORTS` (a test keeps them equal).
+Sort = Literal["new", "name", "popular"]
 
 
 def clean_q(raw: str | None) -> str | None:
@@ -40,6 +44,8 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
     level: Annotated[int | None, Query(ge=0, le=9)] = None,
     rarity: Annotated[str | None, Query(max_length=30)] = None,
     page: Annotated[int, Query(ge=1, le=MAX_PAGE)] = 1,
+    in_text: bool = False,
+    sort: Sort = "new",
 ):
     catalog = request.app.state.catalog
     if catalog is None:
@@ -58,7 +64,8 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
         raise InvalidCatalogQuery("Рідкість можна вказати лише для предметів.")
     user = request.app.state.auth.current(request.cookies.get(SESSION_COOKIE))
     result = catalog.search(
-        CatalogQuery(q=text, kind=kind, level=level, rarity=rarity, page=page), signed_in=user is not None
+        CatalogQuery(q=text, kind=kind, level=level, rarity=rarity, page=page, in_text=in_text, sort=sort),
+        signed_in=user is not None,
     )
     names = request.app.state.catalog_names({row.author_sub for row in result.items}) if result.items else {}
     response.headers.update(NO_STORE)
@@ -73,6 +80,7 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
                 author=names.get(row.author_sub) if row.show_author else None,
                 version=row.latest_version,
                 game_system=row.game_system,
+                added=row.library_count if row.library_count >= ADDED_SHOWN_FROM else None,
             )
             for row in result.items
         ],

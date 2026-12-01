@@ -6,9 +6,16 @@ Search (see the spec, «Search»): with a query, a row matches when
     prefix (typing), lemma or word as typed — word forms («іскрою» → «іскра»);
   - or its words are similar: `q <% search_text` (pg_trgm word similarity ≥ `WORD_SIMILARITY`) — typos («іскар»);
   - or it contains the query: `search_text ILIKE '%q%'`, with `%`, `_` and `\\` escaped — substrings.
-Order: `ts_rank` (word-form hits first), then `word_similarity`, then newest first. Without a query: newest first
-(`published_at` DESC, then `entry_id` DESC). Every search is two statements (the page, then a count capped at
-`MAX_PAGE` pages) after `SET LOCAL statement_timeout`, so no query can hold a connection for long.
+With `in_text` a row also matches when its description's lemmas match the same tsquery (`text_lemmas`; no trigrams:
+a description is long), and every name match comes before every description-only match.
+Order (`sort`): `new` is `ts_rank` (word-form hits first), then `word_similarity`, then newest first (without a
+query: newest first, `published_at` DESC, then `entry_id` DESC); `name` is the Ukrainian alphabet (`NAME_ORDER`), then
+`entry_id`; `popular` is `library_count` DESC, then newest first. Every search is two statements (the page, then a
+count capped at `MAX_PAGE` pages) after `SET LOCAL statement_timeout`, so no query can hold a connection for long.
+
+`library_count` is counted from the library's table `library_saves` (read only, as the guard reads `entries`): its
+rows of anyone but the entry's author. The library never saves an author's own entry, but an account merge can leave
+an author holding a save of their own entry: it does not count.
 
 Lemmas come from the app (`lemmas`, pymorphy3): the database needs no Ukrainian dictionary. Inside the tsvector and
 tsquery a lemma's apostrophe is dropped («в'язень» → «вязень»: PostgreSQL's parser would split the word there); the
@@ -36,8 +43,19 @@ SEARCH_SETTINGS = (
     f"SET LOCAL statement_timeout = '2s'; SET LOCAL pg_trgm.word_similarity_threshold = {WORD_SIMILARITY}"
 )
 COLUMNS = (
-    "entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at, game_system"
+    "entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at, "
+    "game_system, library_count"
 )
+#: The Ukrainian alphabet on the database's code-point collation (`C.UTF-8`, where «ґ», «є», «і», «ї» come after
+#: «я»): apostrophes dropped, lowercased, and «ґ», «є», «і», «ї» put right after «г», «е», «и», «і» as that letter
+#: followed by U+04FF, the last Cyrillic code point (so «гя» < «ґа» < «да»). The in-memory store's `name_key` is the
+#: same key.
+NAME_ORDER = (
+    "replace(replace(replace(replace(translate(lower(name_uk), 'ʼ’''', ''), "
+    "'ґ', 'гӿ'), 'є', 'еӿ'), 'ї', 'иӿӿ'), 'і', 'иӿ'), entry_id"
+)
+#: How many players other than the author hold an entry: `{id}` and `{author}` are its id and author's columns.
+COUNT = "(SELECT count(*) FROM library_saves s WHERE s.entry_id = {id} AND s.sub <> {author})"
 
 #: Guarded: the row is written only while the entry is public, published at exactly this version and not archived
 #: (a stale read never lists a non-public entry, nor rolls a row back to an older version); while it is not public,
@@ -52,7 +70,10 @@ DELETE FROM catalog_entries c WHERE c.entry_id = %s AND NOT EXISTS (
     WHERE e.id = c.entry_id AND e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL
 )
 """
-UPSERT = """
+#: The description's lemmas: written when the caller read the text (`has_text`); else kept while the version stays,
+#: and NULL (not searchable until a refresh, see `without_text`) for another version. The library count is the
+#: library's now, whatever the caller passed.
+UPSERT = f"""
 WITH live AS (
     SELECT e.latest_version, e.author_sub, e.show_author, e.category FROM entries e
     WHERE e.id = %(id)s AND e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL
@@ -62,19 +83,40 @@ WITH live AS (
 )
 INSERT INTO catalog_entries (
     entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at,
-    game_system, search_text, search_lemmas, updated_at
+    game_system, search_text, search_lemmas, text_lemmas, library_count, updated_at
 )
 SELECT %(id)s, live.category, %(name_uk)s, %(name_en)s, %(facets)s, live.author_sub, live.show_author,
        %(latest_version)s, %(published_at)s, %(game_system)s, %(search_text)s,
        setweight(to_tsvector('simple', %(lemmas)s), 'A') || setweight(to_tsvector('english', %(english)s), 'B'),
+       CASE WHEN %(has_text)s THEN strip(to_tsvector('simple', %(text_lemmas)s)) END,
+       {COUNT.format(id="%(id)s", author="live.author_sub")},
        now()
 FROM live WHERE live.latest_version = %(latest_version)s
 ON CONFLICT (entry_id) DO UPDATE SET
     category = EXCLUDED.category, name_uk = EXCLUDED.name_uk, name_en = EXCLUDED.name_en, facets = EXCLUDED.facets,
     author_sub = EXCLUDED.author_sub, show_author = EXCLUDED.show_author, latest_version = EXCLUDED.latest_version,
     published_at = EXCLUDED.published_at, game_system = EXCLUDED.game_system, search_text = EXCLUDED.search_text,
-    search_lemmas = EXCLUDED.search_lemmas, updated_at = now()
+    search_lemmas = EXCLUDED.search_lemmas,
+    text_lemmas = CASE
+        WHEN %(has_text)s THEN EXCLUDED.text_lemmas
+        WHEN catalog_entries.latest_version = EXCLUDED.latest_version THEN catalog_entries.text_lemmas
+    END,
+    library_count = EXCLUDED.library_count, updated_at = now()
 WHERE catalog_entries.latest_version <= EXCLUDED.latest_version
+"""
+RECOUNT = (
+    f"UPDATE catalog_entries c SET library_count = {COUNT.format(id='c.entry_id', author='c.author_sub')} "
+    "WHERE c.entry_id = %s"
+)
+#: Every row at once, writing only the rows whose number changed (it runs at every start).
+RECOUNT_ALL = """
+UPDATE catalog_entries c SET library_count = counted.n
+FROM (
+    SELECT e.entry_id, count(s.sub) AS n FROM catalog_entries e
+    LEFT JOIN library_saves s ON s.entry_id = e.entry_id AND s.sub <> e.author_sub
+    GROUP BY e.entry_id
+) AS counted
+WHERE counted.entry_id = c.entry_id AND c.library_count <> counted.n
 """
 
 
@@ -99,6 +141,8 @@ class PostgresCatalogStore:
             "search_text": " ".join(normalize(" ".join(names)).split()),
             "lemmas": " ".join(_lexeme(lemma) for lemma in self._lemmas(" ".join(names))),
             "english": entry.name_en or "",
+            "has_text": entry.text_uk is not None,
+            "text_lemmas": self._text_lemmas(entry.text_uk or ""),
         }
         with self._connection() as conn:
             conn.execute(UPSERT, params)
@@ -106,6 +150,24 @@ class PostgresCatalogStore:
     def delete(self, entry_id: str) -> None:
         with self._connection() as conn:
             conn.execute(DELETE, (entry_id,))
+
+    def recount(self, entry_id: str) -> None:
+        with self._connection() as conn:
+            conn.execute(RECOUNT, (entry_id,))
+
+    def recount_all(self) -> None:
+        with self._connection() as conn:
+            conn.execute(RECOUNT_ALL)
+
+    def without_text(self) -> set[str]:
+        with self._connection() as conn:
+            return {row[0] for row in conn.execute("SELECT entry_id FROM catalog_entries WHERE text_lemmas IS NULL")}
+
+    def _text_lemmas(self, text: str) -> str:
+        """Each lemma of the description once (a tsvector without positions needs no repeats). The words are made
+        unique before the analyzer sees them, so a long description costs its vocabulary, not its length."""
+        words = " ".join(dict.fromkeys(normalize(text).split()))
+        return " ".join(sorted({_lexeme(lemma) for lemma in self._lemmas(words)} - {""}))
 
     def ids(self) -> set[str]:
         with self._connection() as conn:
@@ -151,18 +213,26 @@ class PostgresCatalogStore:
 def search_sql(query: CatalogQuery, page_size: int, lemmas: Lemmas) -> tuple[str, str, dict[str, Any]]:
     """The page's statement, the count's (matches counted up to `MAX_PAGE` pages: no page past that can be asked
     for) and their shared parameters; the query is lemmatized once. Public for the `EXPLAIN` test."""
-    where, rank, params = _match(query, lemmas)
+    where, by_name, relevance, params = _match(query, lemmas)
+    order = [f"({by_name}) DESC"] if by_name else []
+    if query.sort == "name":
+        order.append(NAME_ORDER)
+    elif query.sort == "popular":
+        order += ["library_count DESC", "published_at DESC", "entry_id DESC"]
+    else:
+        order += [*relevance, "published_at DESC", "entry_id DESC"]
     page = (
         f"SELECT {COLUMNS} FROM catalog_entries WHERE {where} "
-        f"ORDER BY {rank}published_at DESC, entry_id DESC LIMIT %(limit)s OFFSET %(offset)s"
+        f"ORDER BY {', '.join(order)} LIMIT %(limit)s OFFSET %(offset)s"
     )
     count = f"SELECT count(*) FROM (SELECT FROM catalog_entries WHERE {where} LIMIT %(cap)s) AS hits"
     params |= {"limit": page_size, "offset": (query.page - 1) * page_size, "cap": MAX_PAGE * page_size}
     return page, count, params
 
 
-def _match(query: CatalogQuery, lemmas: Lemmas) -> tuple[str, str, dict[str, Any]]:
-    """`WHERE` conditions, the relevance part of `ORDER BY` (empty without a query) and their parameters."""
+def _match(query: CatalogQuery, lemmas: Lemmas) -> tuple[str, str | None, list[str], dict[str, Any]]:
+    """`WHERE` conditions; the name match when descriptions are searched too (to put name matches first; else
+    `None`); the relevance terms of `ORDER BY` (none without a query); their parameters."""
     conditions: list[str] = []
     params: dict[str, Any] = {}
     if query.kind:
@@ -178,19 +248,23 @@ def _match(query: CatalogQuery, lemmas: Lemmas) -> tuple[str, str, dict[str, Any
         params["facets"] = Jsonb(facets)
 
     text = " ".join(normalize(query.q or "").split())
-    rank = ""
+    by_name: str | None = None
+    rank: list[str] = []
     if text:
         params["q"] = text
         params["like"] = "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
         found = ["%(q)s <%% search_text", "search_text ILIKE %(like)s ESCAPE '\\'"]
-        rank = "word_similarity(%(q)s, search_text) DESC, "
+        rank = ["word_similarity(%(q)s, search_text) DESC"]
         tsquery = _tsquery(lemmas(text), text)
         if tsquery:
             params["tsquery"] = tsquery
             found.insert(0, "search_lemmas @@ to_tsquery('simple', %(tsquery)s)")
-            rank = "ts_rank(search_lemmas, to_tsquery('simple', %(tsquery)s)) DESC, " + rank
+            rank.insert(0, "ts_rank(search_lemmas, to_tsquery('simple', %(tsquery)s)) DESC")
+            if query.in_text:
+                by_name = " OR ".join(found)
+                found.append("text_lemmas @@ to_tsquery('simple', %(tsquery)s)")
         conditions.append("(" + " OR ".join(found) + ")")
-    return " AND ".join(conditions) or "TRUE", rank, params
+    return " AND ".join(conditions) or "TRUE", by_name, rank, params
 
 
 def _tsquery(query_lemmas: list[str], text: str) -> str:
@@ -215,7 +289,8 @@ def _quoted(lexeme: str) -> str:
 
 
 def _entry(row: tuple) -> CatalogEntry:
-    entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at, system = row
+    entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at = row[:9]
+    system, library_count = row[9:]
     return CatalogEntry(
         entry_id=entry_id,
         category=category,
@@ -227,4 +302,5 @@ def _entry(row: tuple) -> CatalogEntry:
         latest_version=latest_version,
         published_at=published_at,
         game_system=system,
+        library_count=library_count,
     )

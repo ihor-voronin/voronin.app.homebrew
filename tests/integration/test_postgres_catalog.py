@@ -28,8 +28,11 @@ from homebrew.catalog.infrastructure.authoring_source import AuthoringCatalogSou
 from homebrew.catalog.infrastructure.lemmas import lemmas
 from homebrew.catalog.infrastructure.postgres_catalog import PostgresCatalogStore, search_sql
 from homebrew.db import migrate as migrations
+from homebrew.library.application.service import LibraryService
+from homebrew.library.infrastructure.authoring_catalog import AuthoringCatalog
+from homebrew.library.infrastructure.postgres_library import PostgresLibraryStore
 from homebrew.shared.clock import SystemClock
-from homebrew.shared.events import EventBus
+from homebrew.shared.events import AccountsMerged, EventBus
 
 pytestmark = pytest.mark.integration
 
@@ -413,14 +416,14 @@ def test_0006_on_a_live_0005_database_adds_a_nullable_game_system(pg: Postgres, 
     catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
         assert migrations.pending(connection, tmp_path) == []
-        assert migrations.pending(connection) == ["0006_catalog_game_system"]
+        assert migrations.pending(connection) == ["0006_catalog_game_system", "0007_catalog_search_popular"]
         connection.execute(
             "INSERT INTO catalog_entries (entry_id, category, name_uk, facets, author_sub, show_author, "
             "latest_version, published_at, search_text, search_lemmas) "
             "VALUES (%s, 'spell', 'Іскра', '{}', %s, true, 1, now(), 'іскра', to_tsvector('simple', 'іскра'))",
             (SPARK, ALICE),
         )
-        assert migrations.migrate(connection) == ["0006_catalog_game_system"]
+        assert migrations.migrate(connection) == ["0006_catalog_game_system", "0007_catalog_search_popular"]
     [item] = catalog.search(CatalogQuery(), PAGE_SIZE).items
     assert (item.entry_id, item.game_system) == (SPARK, None)
     catalog.upsert(replace(ROWS[0], game_system="a5e"))  # the app role writes the new column
@@ -467,6 +470,9 @@ def test_an_imported_entry_is_listed_with_its_game_system_and_reconcile_backfill
 class Snapshot:
     """A catalog source read before the app listed anything: what another process's reconcile works from."""
 
+    def entry(self, entry_id: str) -> None:
+        return None
+
     def all(self) -> list:
         return []
 
@@ -484,3 +490,193 @@ def test_a_reconcile_from_an_older_snapshot_keeps_the_rows_of_public_entries(
     assert store.ids() == {SPARK, CLOAK}
     store.delete(SPARK)  # a direct delete is guarded too
     assert store.ids() == {SPARK, CLOAK}
+
+
+# --- migration 0007: description search and «Найчастіше додають» -----------------------------------------------------
+
+CAROL = "sub-carol"
+
+
+def users(pg: Postgres, *subs: str) -> None:
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        for sub in subs:
+            connection.execute("INSERT INTO users (sub, name) VALUES (%s, %s) ON CONFLICT DO NOTHING", (sub, sub))
+
+
+def library(pg: Postgres) -> PostgresLibraryStore:
+    return PostgresLibraryStore(lambda: psycopg.connect(pg.app_url))
+
+
+def counts(store: PostgresCatalogStore) -> dict[str, int]:
+    return {item.entry_id: item.library_count for item in store.search(CatalogQuery(), PAGE_SIZE).items}
+
+
+def test_0007_on_a_live_0006_database(pg: Postgres, tmp_path: Path) -> None:
+    """The release migrates a database whose catalog has rows and whose players have saves: the rows get no
+    description lemmas (NULL: the startup reconcile reads them) and a zero count (the reconcile counts)."""
+    for file in sorted(migrations.default_directory().glob("000[123456]_*.sql")):
+        shutil.copy(file, tmp_path / file.name)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        assert len(migrations.migrate(connection, tmp_path)) == 6
+    users(pg, ALICE, BOB)
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    public_entry(entries, SPARK)
+    library(pg).save(BOB, SPARK, DAY)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        connection.execute(
+            "INSERT INTO catalog_entries (entry_id, category, name_uk, facets, author_sub, show_author, "
+            "latest_version, published_at, search_text, search_lemmas) "
+            "VALUES (%s, 'spell', 'Іскра', '{}', %s, true, 1, now(), 'іскра', to_tsvector('simple', 'іскра'))",
+            (SPARK, ALICE),
+        )
+        assert migrations.pending(connection) == ["0007_catalog_search_popular"]
+        assert migrations.migrate(connection) == ["0007_catalog_search_popular"]
+        indexes = dict(connection.execute("SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public'"))
+    assert "gin (text_lemmas)" in indexes["catalog_entries_text_lemmas_idx"]
+    assert "(library_count DESC, published_at DESC, entry_id DESC)" in indexes["catalog_entries_popular_idx"]
+    assert "(entry_id)" in indexes["library_saves_entry_id_idx"]
+
+    catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)  # the app role
+    assert counts(catalog) == {SPARK: 0}
+    assert catalog.without_text() == {SPARK}
+    catalog.recount_all()
+    assert counts(catalog) == {SPARK: 1}
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection, pytest.raises(psycopg.errors.CheckViolation):
+        connection.execute("UPDATE catalog_entries SET library_count = -1")
+
+
+def test_counts_follow_the_saves_of_players_but_not_the_author(pg: Postgres, store: PostgresCatalogStore) -> None:
+    users(pg, CAROL)
+    saves = library(pg)
+    saves.save(BOB, SPARK, DAY)
+    saves.save(ALICE, SPARK, DAY)  # the author (after a merge, say): never counted
+    store.recount(SPARK)
+    assert counts(store) == {SPARK: 1, PRISONER: 0, CLOAK: 0}
+
+    saves.save(CAROL, SPARK, DAY)
+    saves.save(CAROL, CLOAK, DAY)
+    store.recount_all()
+    assert counts(store) == {SPARK: 2, PRISONER: 0, CLOAK: 1}
+
+    store.upsert(ROWS[0])  # a refresh keeps the count: counted again, not taken from the caller
+    assert counts(store)[SPARK] == 2
+    saves.unsave(BOB, SPARK)
+    store.recount(SPARK)
+    store.recount("hb-unknown000")  # no row: nothing happens
+    assert counts(store) == {SPARK: 1, PRISONER: 0, CLOAK: 1}
+
+
+def test_popular_sort_most_held_first_ties_newest_first(pg: Postgres, store: PostgresCatalogStore) -> None:
+    users(pg, CAROL)
+    for sub in (BOB, CAROL):
+        library(pg).save(sub, SPARK, DAY)  # the oldest, held by two
+    store.recount_all()
+
+    assert names(store, sort="popular") == ["Вогняна іскра", "Плащ тіней", "Крижаний вʼязень"]
+    assert names(store, sort="popular", kind="spell") == ["Вогняна іскра", "Крижаний вʼязень"]
+
+
+def test_name_sort_follows_the_ukrainian_alphabet(pg: Postgres, entries: PostgresEntryStore) -> None:
+    catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    shuffled = ["Йод", "Їжак", "Іній", "Єва", "Ешка", "Дуб", "Ґава", "Гуска", "Вʼязень", "абетка", "Ящір"]
+    for n, name in enumerate(shuffled):
+        entry_id = "hb-" + chr(ord("a") + n) * 10
+        public_entry(entries, entry_id)
+        catalog.upsert(row(entry_id, name, day=n))
+
+    expected = ["абетка", "Вʼязень", "Гуска", "Ґава", "Дуб", "Ешка", "Єва", "Іній", "Їжак", "Йод", "Ящір"]
+    assert names(catalog, sort="name") == expected
+
+
+def test_descriptions_are_searched_only_when_asked_and_after_every_name_match(
+    pg: Postgres, store: PostgresCatalogStore, entries: PostgresEntryStore
+) -> None:
+    newer = row("hb-dddddddddd", "Агатовий щит", day=9)  # newer than every name match, and first by name
+    public_entry(entries, newer.entry_id)
+    store.upsert(replace(newer, text_uk="Щит гасить вогняні іскри, що летять у вас."))
+
+    assert names(store, q="іскрами") == ["Вогняна іскра"]  # names only
+    assert names(store, q="іскрами", in_text=True) == ["Вогняна іскра", "Агатовий щит"]
+    assert names(store, q="іскрами", in_text=True, sort="name") == ["Вогняна іскра", "Агатовий щит"]
+    assert names(store, q="летіти", in_text=True) == ["Агатовий щит"]  # a word form of the description
+    assert names(store, q="летіти") == []
+    assert store.search(CatalogQuery(q="іскрами", in_text=True), PAGE_SIZE).total == 2
+
+
+def test_a_description_stays_for_its_version_only(pg: Postgres, store: PostgresCatalogStore) -> None:
+    assert store.without_text() == {SPARK, PRISONER, CLOAK}  # upserted without a text
+    store.upsert(replace(ROWS[0], text_uk="Отруйна хмара."))
+    assert store.without_text() == {PRISONER, CLOAK}
+
+    store.upsert(ROWS[0])  # the bulk list (no text) at the same version: the lemmas stay
+    assert names(store, q="хмари", in_text=True) == ["Вогняна іскра"]
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:  # the entry got a version 2
+        connection.execute("UPDATE entries SET latest_version = 2 WHERE id = %s", (SPARK,))
+        connection.execute(
+            "INSERT INTO entry_versions (entry_id, n, compendium, hash) VALUES (%s, 2, '{}', 'h2')", (SPARK,)
+        )
+    store.upsert(replace(ROWS[0], latest_version=2))  # the bulk list moved it: not searchable until a refresh
+    assert SPARK in store.without_text()
+    assert names(store, q="хмари", in_text=True) == []
+
+
+def test_description_search_uses_its_gin_index(pg: Postgres, store: PostgresCatalogStore) -> None:
+    sql, _, params = search_sql(CatalogQuery(q="хмара", in_text=True), PAGE_SIZE, lemmas)
+    with psycopg.connect(pg.app_url) as connection:
+        connection.execute("SET LOCAL enable_seqscan = off")
+        plan = "\n".join(r[0] for r in connection.execute("EXPLAIN " + sql, params).fetchall())
+
+    assert "catalog_entries_text_lemmas_idx" in plan, plan
+
+
+def test_saves_reach_the_count_and_the_text_is_searchable_through_the_services(pg: Postgres) -> None:
+    """Authoring, the library and the catalog on one bus, as `homebrew.main` wires them: a published public entry is
+    searchable by its description; a save and an unsave by another player move its count, a merge counts again; the
+    reconcile fills the description of a row from before 0007."""
+    migrated(pg)
+    users(pg, CAROL)
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    catalog_store = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    bus = EventBus()
+    authoring = AuthoringService(entries, JsonFormatContract.load(repo_contract_dir()), SystemClock(), bus)
+    saves = library(pg)
+    service = LibraryService(saves, AuthoringCatalog(authoring, lambda subs: {}), bus)
+    bus.subscribe(AccountsMerged, lambda event: authoring.reassign(event.from_sub, event.to_sub))
+    bus.subscribe(AccountsMerged, service.on_accounts_merged)
+    catalog = CatalogService(catalog_store, AuthoringCatalogSource(authoring))
+    subscribe(bus, catalog)
+    draft = Draft.from_json(json.loads(SPELL.read_text(encoding="utf-8")))
+    created = authoring.create(ALICE, "spell", replace(draft, name_uk="Блискавиця", text_uk="Розряд блискавки."))
+    authoring.publish(ALICE, created.id)
+    authoring.set_sharing(ALICE, created.id, Visibility.PUBLIC, True)
+
+    assert names(catalog_store, q="розряду", in_text=True) == ["Блискавиця"]
+    service.save(BOB, created.id)
+    service.save(CAROL, created.id)
+    service.save(ALICE, created.id)  # one's own: a no-op
+    assert counts(catalog_store) == {created.id: 2}
+    service.unsave(CAROL, created.id)
+    assert counts(catalog_store) == {created.id: 1}
+    bus.publish(AccountsMerged(from_sub=BOB, to_sub=ALICE))  # Bob's save becomes the author's own
+    assert counts(catalog_store) == {created.id: 0}
+
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:  # as a row from before 0007
+        connection.execute("UPDATE catalog_entries SET text_lemmas = NULL, library_count = 5")
+    assert catalog.reconcile() == 1
+    assert catalog_store.without_text() == set()
+    assert counts(catalog_store) == {created.id: 0}
+    assert names(catalog_store, q="розряду", in_text=True) == ["Блискавиця"]
+
+
+def test_public_entry_reads_the_description_and_the_list_does_not(pg: Postgres, entries: PostgresEntryStore) -> None:
+    public_entry(entries, SPARK)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        connection.execute(
+            'UPDATE entry_versions SET compendium = compendium || \'{"text_uk": "Опис."}\' WHERE entry_id = %s',
+            (SPARK,),
+        )
+    [listed] = entries.public_entries()
+    assert listed.text_uk is None
+    assert entries.public_entry(SPARK).text_uk == "Опис."
+    public_entry(entries, PRISONER)  # a record without `text_uk`: read, and empty
+    assert entries.public_entry(PRISONER).text_uk == ""

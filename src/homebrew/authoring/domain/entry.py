@@ -131,6 +131,9 @@ class PublicEntry:
     facets: dict[str, str | int]
     #: Open5e's game system of an open material (`5e-2014`, `a5e`, `5e-2024`...); `None` for a user's entry.
     game_system: str | None = None
+    #: The latest version's description (`text_uk`): read for one entry (`public_entry`, the catalog searches it),
+    #: `None` in the list of all of them (`public_entries` loads no bodies).
+    text_uk: str | None = None
 
 
 #: The licenses an open material may be under (the card names it; `/licenses` has the texts).

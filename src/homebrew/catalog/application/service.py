@@ -7,7 +7,15 @@ from collections.abc import Callable
 from homebrew.catalog.domain.catalog import MAX_PAGE, PAGE_SIZE, CatalogPage, CatalogQuery
 from homebrew.catalog.domain.errors import InvalidPage, SignInRequired
 from homebrew.catalog.domain.ports import CatalogStore, PublicEntrySource
-from homebrew.shared.events import AccountsMerged, EntryArchived, EventBus, SharingChanged, VersionPublished
+from homebrew.shared.events import (
+    AccountsMerged,
+    EntryArchived,
+    EntrySaved,
+    EntryUnsaved,
+    EventBus,
+    SharingChanged,
+    VersionPublished,
+)
 
 logger = logging.getLogger("homebrew.catalog")
 
@@ -39,6 +47,21 @@ class CatalogService:
             else:
                 self._store.upsert(entry)
 
+    def recount(self, entry_id: str) -> None:
+        """The row's number of players holding the entry, counted again from the library. Under the lock: each count
+        starts after the one before it was written, so the last one written has seen every save before it."""
+        with self._lock:
+            self._store.recount(entry_id)
+
+    def on_library_changed(self, event: EntrySaved | EntryUnsaved) -> None:
+        """A player saved or unsaved an entry: `recount`, failing quietly (logged and reported), so a catalog
+        problem never fails a save; the startup reconcile counts every row again."""
+        try:
+            self.recount(event.entry_id)
+        except Exception as error:
+            logger.exception("catalog row of %s was not recounted", event.entry_id)
+            self._report(error)
+
     def refresh_or_drop(self, entry_id: str) -> None:
         """`refresh` for event handlers, failing closed: if it fails, the row is dropped (a missing row is a lesser
         harm than a listed private one; the next event or the startup reconcile brings it back) and the failure is
@@ -54,11 +77,18 @@ class CatalogService:
             self._report(error)
 
     def on_accounts_merged(self, event: AccountsMerged) -> None:
-        self._store.reassign(event.from_sub, event.to_sub)
+        """Rows of `from_sub` go to `to_sub`; then every count again (the library has merged both accounts' saves
+        by now, and a save of one's own entry no longer counts)."""
+        with self._lock:
+            self._store.reassign(event.from_sub, event.to_sub)
+            self._store.recount_all()
 
     def reconcile(self) -> int:
-        """Makes the store equal to the source: upserts every public entry and deletes rows the source no longer
-        has. Returns the number of rows written. Run at startup, so any stale row is repaired on the next deploy."""
+        """Makes the store equal to the source: upserts every public entry, deletes rows the source no longer has
+        and counts every row's players again; then refreshes, one entry at a time (the lock taken for each, so
+        events go on meanwhile), the rows whose description is not searchable yet (the bulk list has no
+        descriptions: the rows from before migration 0007, a version this reconcile moved). Returns the number of
+        rows written by the bulk pass. Run at startup, so any stale row is repaired on the next deploy."""
         with self._lock:
             entries = self._source.all()
             for entry in entries:
@@ -66,7 +96,11 @@ class CatalogService:
             keep = {entry.entry_id for entry in entries}
             for entry_id in self._store.ids() - keep:
                 self._store.delete(entry_id)
-            return len(entries)
+            self._store.recount_all()
+            missing = self._store.without_text()
+        for entry_id in sorted(missing):
+            self.refresh(entry_id)
+        return len(entries)
 
     def rebuild_if_empty(self) -> int:
         """Fills an empty catalog from the source; returns the rows written (0 if it already had rows)."""
@@ -85,6 +119,9 @@ def subscribe(bus: EventBus, catalog: CatalogService) -> None:
     bus.subscribe(VersionPublished, lambda event: catalog.refresh_or_drop(event.entry_id))
     bus.subscribe(SharingChanged, lambda event: catalog.refresh_or_drop(event.entry_id))
     bus.subscribe(EntryArchived, lambda event: catalog.refresh_or_drop(event.entry_id))
+    # «Найчастіше додають»: a save or unsave changes one row's number of players (never fails the save).
+    bus.subscribe(EntrySaved, catalog.on_library_changed)
+    bus.subscribe(EntryUnsaved, catalog.on_library_changed)
     # Not swallowed on purpose: a failure aborts the merge before identity deletes the old user, as in the other
     # contexts. Do not turn this into a logged failure.
     bus.subscribe(AccountsMerged, catalog.on_accounts_merged)
