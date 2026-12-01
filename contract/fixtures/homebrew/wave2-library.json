@@ -1,0 +1,390 @@
+{
+  "entries": [
+    {
+      "id": "hb-g7ybfk2m4q",
+      "category": "species",
+      "version": 3,
+      "compendium": {
+        "id": "homebrew/species/hb-g7ybfk2m4q",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "species",
+        "name_en": "Mushroomfolk",
+        "name_uk": "Грибовик",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-g7ybfk2m4q",
+        "page": null,
+        "text_en": "Грибовики живуть у вологих печерах і говорять запахами.\n\n**Спори.** Раз до короткого відпочинку ви можете випустити хмару спор.\n\n### Спорова хмара (1-й рівень)\n\nБонусною дією ви випускаєте хмару спор радіусом 5 футів.",
+        "text_uk": "Грибовики живуть у вологих печерах і говорять запахами.\n\n**Спори.** Раз до короткого відпочинку ви можете випустити хмару спор.\n\n### Спорова хмара (1-й рівень)\n\nБонусною дією ви випускаєте хмару спор радіусом 5 футів.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 2,
+            "charisma": 0
+          },
+          "size": "medium",
+          "speed": 30,
+          "homebrew": {
+            "format": 2,
+            "features": [
+              {
+                "name": "Спорова хмара",
+                "level": 1,
+                "text": "Бонусною дією ви випускаєте хмару спор радіусом 5 футів.",
+                "uses": 1,
+                "per": "short"
+              }
+            ]
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": {
+        "name_en": "Mushroomfolk",
+        "source_id": "homebrew",
+        "edition": "classic",
+        "srd": false,
+        "basic_rules": false,
+        "subrace_of": null,
+        "size": [
+          "medium"
+        ],
+        "speed": 30,
+        "ability_fixed": {
+          "wis": 2
+        },
+        "own_ability_fixed": {
+          "wis": 2
+        },
+        "ability_choice": null,
+        "skill_proficiencies": [],
+        "skill_any": 0,
+        "weapon_proficiencies": [],
+        "tool_proficiencies": [],
+        "tools_any": 0,
+        "languages": [
+          "common"
+        ],
+        "languages_any_standard": 0,
+        "darkvision": 60,
+        "resistances": [
+          "poison"
+        ],
+        "shared_cantrips": [],
+        "cantrip_choice": null,
+        "granted_spells": []
+      }
+    },
+    {
+      "id": "hb-q2kc8w5zrt",
+      "category": "species",
+      "version": 1,
+      "compendium": {
+        "id": "homebrew/species/hb-q2kc8w5zrt",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "species",
+        "name_en": "Acid Cap",
+        "name_uk": "Кислотна шапка",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-q2kc8w5zrt",
+        "page": null,
+        "text_en": "Кислотні шапки — воїни грибовиків.\n\n### Кислотні спори (1-й рівень)\n\nКоли вас влучає атака ближнього бою, нападник отримує 1d4 шкоди кислотою.",
+        "text_uk": "Кислотні шапки — воїни грибовиків.\n\n### Кислотні спори (1-й рівень)\n\nКоли вас влучає атака ближнього бою, нападник отримує 1d4 шкоди кислотою.",
+        "data": {
+          "ability_increases": {
+            "strength": 1,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 2,
+            "charisma": 0
+          },
+          "size": "medium",
+          "speed": 30,
+          "subrace_of": "homebrew/species/hb-g7ybfk2m4q",
+          "homebrew": {
+            "format": 2,
+            "parent_version": 3,
+            "features": [
+              {
+                "name": "Кислотні спори",
+                "level": 1,
+                "text": "Коли вас влучає атака ближнього бою, нападник отримує 1d4 шкоди кислотою."
+              }
+            ]
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": {
+        "name_en": "Acid Cap",
+        "source_id": "homebrew",
+        "edition": "classic",
+        "srd": false,
+        "basic_rules": false,
+        "subrace_of": "homebrew/species/hb-g7ybfk2m4q",
+        "size": [
+          "medium"
+        ],
+        "speed": 30,
+        "ability_fixed": {
+          "wis": 2,
+          "str": 1
+        },
+        "own_ability_fixed": {
+          "str": 1
+        },
+        "ability_choice": null,
+        "skill_proficiencies": [
+          "athletics"
+        ],
+        "skill_any": 0,
+        "weapon_proficiencies": [],
+        "tool_proficiencies": [],
+        "tools_any": 0,
+        "languages": [
+          "common"
+        ],
+        "languages_any_standard": 0,
+        "darkvision": 60,
+        "resistances": [
+          "poison",
+          "acid"
+        ],
+        "shared_cantrips": [],
+        "cantrip_choice": null,
+        "granted_spells": []
+      }
+    },
+    {
+      "id": "hb-d4nr6xh2ve",
+      "category": "species",
+      "version": 1,
+      "compendium": {
+        "id": "homebrew/species/hb-d4nr6xh2ve",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "species",
+        "name_en": "Deep Halfling",
+        "name_uk": "Глибинний напіврослик",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-d4nr6xh2ve",
+        "page": null,
+        "text_en": "Глибинні напіврослики звикли до отрут підземних ферм.\n\n### Глибинна витривалість (1-й рівень)\n\nВи маєте перевагу на рятівні кидки від отрути.",
+        "text_uk": "Глибинні напіврослики звикли до отрут підземних ферм.\n\n### Глибинна витривалість (1-й рівень)\n\nВи маєте перевагу на рятівні кидки від отрути.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 2,
+            "constitution": 1,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": "small",
+          "speed": 25,
+          "subrace_of": "halfling",
+          "homebrew": {
+            "format": 2,
+            "features": [
+              {
+                "name": "Глибинна витривалість",
+                "level": 1,
+                "text": "Ви маєте перевагу на рятівні кидки від отрути."
+              }
+            ]
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": {
+        "name_en": "Deep Halfling",
+        "source_id": "homebrew",
+        "edition": "classic",
+        "srd": false,
+        "basic_rules": false,
+        "subrace_of": "halfling",
+        "size": [
+          "small"
+        ],
+        "speed": 25,
+        "ability_fixed": {
+          "dex": 2,
+          "con": 1
+        },
+        "own_ability_fixed": {
+          "con": 1
+        },
+        "ability_choice": null,
+        "skill_proficiencies": [],
+        "skill_any": 0,
+        "weapon_proficiencies": [],
+        "tool_proficiencies": [],
+        "tools_any": 0,
+        "languages": [
+          "common",
+          "halfling"
+        ],
+        "languages_any_standard": 0,
+        "darkvision": 0,
+        "resistances": [
+          "poison"
+        ],
+        "shared_cantrips": [],
+        "cantrip_choice": null,
+        "granted_spells": []
+      }
+    },
+    {
+      "id": "hb-a5hd0m3kwe",
+      "category": "subclass",
+      "version": 2,
+      "compendium": {
+        "id": "homebrew/subclass/hb-a5hd0m3kwe",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "subclass",
+        "name_en": "Ash Domain",
+        "name_uk": "Домен попелу",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-a5hd0m3kwe",
+        "page": null,
+        "text_en": "Жерці домену попелу шанують вогонь, що очищує.\n\n| Рівень жерця | Закляття |\n|---|---|\n| 1 | Палючі долоні, Чарівне світло |\n| 3 | Жаринна нитка, Пекучий промінь |\n\n### Попелясте благословення (1-й рівень)\n\nВи отримуєте володіння важкими обладунками.\n\n### Божественний канал: Попіл (2-й рівень)\n\nДією ви засліплюєте істот у радіусі 10 футів.",
+        "text_uk": "Жерці домену попелу шанують вогонь, що очищує.\n\n| Рівень жерця | Закляття |\n|---|---|\n| 1 | Палючі долоні, Чарівне світло |\n| 3 | Жаринна нитка, Пекучий промінь |\n\n### Попелясте благословення (1-й рівень)\n\nВи отримуєте володіння важкими обладунками.\n\n### Божественний канал: Попіл (2-й рівень)\n\nДією ви засліплюєте істот у радіусі 10 футів.",
+        "data": {
+          "class": "cleric",
+          "level": 1,
+          "subclass_spells": {
+            "mode": "prepared",
+            "by_level": {
+              "1": [
+                {
+                  "name_en": "Burning Hands"
+                },
+                {
+                  "name_en": "Faerie Fire"
+                }
+              ],
+              "3": [
+                {
+                  "homebrew": "hb-ab12cd34ef"
+                },
+                {
+                  "name_en": "Scorching Ray"
+                }
+              ]
+            }
+          },
+          "homebrew": {
+            "format": 2,
+            "features": [
+              {
+                "name": "Попелясте благословення",
+                "level": 1,
+                "text": "Ви отримуєте володіння важкими обладунками."
+              },
+              {
+                "name": "Божественний канал: Попіл",
+                "level": 2,
+                "text": "Дією ви засліплюєте істот у радіусі 10 футів.",
+                "uses": "proficiency_bonus",
+                "per": "long"
+              }
+            ]
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": null,
+      "source": {
+        "document_title": "Example Book",
+        "publisher": "Example Press",
+        "authors": "A. Author",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://example.org/ash-domain"
+      }
+    },
+    {
+      "id": "hb-w9lt2pz6co",
+      "category": "subclass",
+      "version": 1,
+      "compendium": {
+        "id": "homebrew/subclass/hb-w9lt2pz6co",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "subclass",
+        "name_en": "The Old Wood",
+        "name_uk": "Стародавній ліс",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-w9lt2pz6co",
+        "page": null,
+        "text_en": "Покровитель — дух давнього лісу.\n\n### Шепіт кори (1-й рівень)\n\nВи можете говорити з рослинами.\n\n### Коріння (6-й рівень)\n\nРеакцією ви сповільнюєте істоту.",
+        "text_uk": "Покровитель — дух давнього лісу.\n\n### Шепіт кори (1-й рівень)\n\nВи можете говорити з рослинами.\n\n### Коріння (6-й рівень)\n\nРеакцією ви сповільнюєте істоту.",
+        "data": {
+          "class": "warlock",
+          "level": 1,
+          "subclass_spells": {
+            "mode": "expanded",
+            "by_level": {
+              "1": [
+                {
+                  "name_en": "Entangle"
+                },
+                {
+                  "name_en": "Goodberry"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Plant Growth"
+                },
+                {
+                  "name_en": "Speak with Plants"
+                }
+              ]
+            }
+          },
+          "homebrew": {
+            "format": 2,
+            "features": [
+              {
+                "name": "Шепіт кори",
+                "level": 1,
+                "text": "Ви можете говорити з рослинами."
+              },
+              {
+                "name": "Коріння",
+                "level": 6,
+                "text": "Реакцією ви сповільнюєте істоту.",
+                "uses": "cha_mod",
+                "per": "long"
+              }
+            ]
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": null
+    }
+  ]
+}

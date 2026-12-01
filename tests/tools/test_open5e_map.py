@@ -607,7 +607,8 @@ def test_species_numbers_come_from_the_trait_prose():
 def test_species_mechanics_hold_exactly_the_contracts_species_fields():
     contract = json.loads((repo_contract_dir() / "mechanics-format.json").read_text(encoding="utf-8"))
     required = contract["files"]["origin"]["required_species"]
-    built_by_homebrew = {"name_en", "source_id", "edition"}  # the builder's own constants
+    # The builder's own constants, and `own_ability_fixed` (from `ability_fixed`, or the merge with the parent).
+    built_by_homebrew = {"name_en", "source_id", "edition", "own_ability_fixed"}
     assert list(map_species(SPECIES["toh_alseid"])[0]["mechanics"]) == [
         key for key in required if key not in built_by_homebrew
     ]

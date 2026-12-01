@@ -201,10 +201,20 @@
     "text_rule": "text_en = text_uk = текст автора, Markdown без скелета книги: читачі беруть дані лише з data, текст не розбирають.",
     "data_extra": {
       "homebrew": {
-        "$comment": "Те, для чого у форматах dnd-sheet нема ключа. Лише в записах license homebrew; відсутнє, коли порожнє.",
+        "$comment": "Те, для чого в форматах dnd-sheet ключа немає. Лише в записах license homebrew; порожнього блоку не буває.",
         "features": {
-          "$comment": "Лише вміння з використаннями: «N разів до відпочинку».",
+          "$comment": "Формат 2: кожне вміння запису, зі своїм текстом; uses і per — разом або жодного. Формат 1 (без format): лише вміння з використаннями, item_v1.",
           "item": {
+            "name": "str",
+            "level": "int 1..20",
+            "text": "markdown",
+            "uses?": "int >= 1 | proficiency_bonus | <str|dex|con|int|wis|cha>_mod (мінімум 1)",
+            "per?": [
+              "short",
+              "long"
+            ]
+          },
+          "item_v1": {
             "name": "str",
             "level": "int 1..20",
             "uses": {
@@ -215,9 +225,41 @@
               ]
             }
           }
+        },
+        "format": {
+          "$comment": "2 — записи нового збирача (class, subclass, species): features з текстом, uses з масштабом. Немає — формат 1: features лише з використаннями, uses {count, per}; dnd читає обидва.",
+          "values": [
+            2
+          ]
+        },
+        "parent_version": {
+          "$comment": "Лише species формату 2 з subrace_of homebrew/species/hb-…: версія батька, з якої злито числа. dnd перевіряє підрасу проти саме цієї версії.",
+          "type": "int >= 1"
+        }
+      },
+      "subclass_spells": {
+        "$comment": "Лише subclass формату 2: закляття підкласу. prepared — завжди підготовлені (домен, клятва), expanded — додані до списку класу (покровитель). name_en — закляття dnd за англійською назвою, homebrew — закляття homebrew за id запису. Таблицю лишають і в тексті.",
+        "mode": [
+          "prepared",
+          "expanded"
+        ],
+        "by_level": {
+          "\"1\"..\"20\"": [
+            {
+              "name_en": "str"
+            },
+            {
+              "homebrew": "hb-xxxxxxxxxx"
+            }
+          ]
         }
       }
     },
-    "version_key": "hb:<id>@<n>"
+    "version_key": "hb:<id>@<n>",
+    "parents": {
+      "$comment": "Батько в data.class (subclass) і data.subrace_of (species): ключ dnd малими літерами (cleric, halfling) або id запису homebrew.",
+      "dnd": "^[a-z][a-z' -]*$",
+      "homebrew": "^homebrew/(class|species)/hb-[a-z0-9]{10}$"
+    }
   }
 }

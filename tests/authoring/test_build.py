@@ -224,6 +224,18 @@ def test_subspecies_has_mechanics():
     assert mechanics["name_en"] == "Deep Frostborn"
 
 
+def test_species_own_bonuses_follow_its_fixed_ones():
+    draft = fixture("species")
+    draft = replace(draft, mechanics={**draft.mechanics, "own_ability_fixed": {"str": 9}})
+
+    mechanics = build_mechanics(ENTRY_ID, "species", draft)
+
+    keys = list(mechanics)
+    assert keys[keys.index("ability_fixed") + 1] == "own_ability_fixed"
+    assert mechanics["own_ability_fixed"] == mechanics["ability_fixed"] == {"con": 2, "wis": 1}
+    assert mechanics["own_ability_fixed"] is not mechanics["ability_fixed"]
+
+
 def test_monster_refused():
     with pytest.raises(ValueError, match="monster"):
         build_compendium(ENTRY_ID, "monster", fixture("feat"))

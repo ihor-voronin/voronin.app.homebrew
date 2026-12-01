@@ -8,7 +8,7 @@ import pytest
 
 from homebrew.authoring.domain.build import CATEGORIES, build_compendium, build_mechanics
 from homebrew.authoring.domain.contract import Problem
-from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.draft import USES_SCALING, Draft
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -16,12 +16,13 @@ ENTRY_ID = "hb-abcdefgh23"
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 
-# SHA-256 of dnd-sheet `git show ce81d2c:contract/<file>`: the copies stay byte for byte.
-DND_SHEET_CE81D2C = {
-    "compendium-format.json": "777d12aba931bde26bbb8dc47622dd3f9f559dc887222fe69842613014180850",
+# SHA-256 of dnd-sheet `git show a5f4f24:contract/<file>`: the copies stay byte for byte.
+DND_SHEET_A5F4F24 = {
+    "compendium-format.json": "e2f0d401ea380757688e72bb13b32586c5df312cf54e396959d4f284277a32a9",
     "compendium-entry.schema.json": "482cb4ce31dcb62e1822d58b8be8b241dbb499249e6348ebc0ccc4067a0f99c3",
-    "mechanics-format.json": "ad3ec4f71d97649ef37bdcfd5106ea2dcfa17ee45147ef2ef64fc79818a0926a",
+    "mechanics-format.json": "12a955dee9215bb9cfc29715a13571b64a67013e543e08ff3bd8859a6de59e45",
     "fixtures/homebrew/records.json": "bddb47ca902695e1b59afb6b906b76af02f989414a17d7deda1e29091f4c9c63",
+    "fixtures/homebrew/wave2-library.json": "72af7ef466c8807cfc2732ab8c32ff0f365de203ad6a46e6d7baa89e7ac8b854",
 }
 
 
@@ -42,14 +43,14 @@ def paths(problems: list[Problem]) -> list[str]:
 
 
 def test_contract_files_are_byte_copies_of_dnd_sheet():
-    for name, digest in DND_SHEET_CE81D2C.items():
+    for name, digest in DND_SHEET_A5F4F24.items():
         assert hashlib.sha256((repo_contract_dir() / name).read_bytes()).hexdigest() == digest, name
 
 
 def test_readme_names_the_source_commit():
     first_line = (repo_contract_dir() / "README.md").read_text(encoding="utf-8").splitlines()[0]
 
-    assert "ce81d2c" in first_line
+    assert "a5f4f24" in first_line
     assert "dnd-sheet" in first_line
 
 
@@ -530,3 +531,200 @@ def test_every_known_skill_passes(contract):
 
     assert contract.problems("species", compendium, mechanics) == []
     assert contract.problems("class", compendium_class, mechanics_class) == []
+
+
+# --- format 2: dnd-sheet's wave-2 library examples ------------------------------
+
+
+def wave2_library() -> list[dict]:
+    path = repo_contract_dir() / "fixtures" / "homebrew" / "wave2-library.json"
+    return json.loads(path.read_text(encoding="utf-8"))["entries"]
+
+
+def wave2(entry_id: str) -> dict:
+    return copy.deepcopy(next(item for item in wave2_library() if item["id"] == entry_id))
+
+
+#: What our contract says of dnd-sheet's wave-2 examples beyond dnd's own reader: the species without a parent leaves
+#: `data.subrace_of` out, where every record we build (and every species of dnd's corpus) writes it as null.
+WAVE2_KNOWN = {"hb-g7ybfk2m4q": ["data.subrace_of"]}
+
+
+@pytest.mark.parametrize("item", wave2_library(), ids=lambda item: item["id"])
+def test_dnd_sheets_wave2_examples_pass(contract, item):
+    problems = contract.problems(item["category"], item["compendium"], item["mechanics"])
+
+    assert paths(problems) == WAVE2_KNOWN.get(item["id"], []), problems
+
+
+def test_the_wave2_species_without_subrace_of_passes_once_it_says_null(contract):
+    item = wave2("hb-g7ybfk2m4q")
+    item["compendium"]["data"]["subrace_of"] = None
+
+    assert contract.problems("species", item["compendium"], item["mechanics"]) == []
+
+
+def test_format_1_records_still_pass(contract):
+    compendium, mechanics = with_homebrew({"features": [HB_FEATURE]})
+
+    assert contract.problems("subclass", compendium, mechanics) == []
+
+
+ASH = "hb-a5hd0m3kwe"
+ACID = "hb-q2kc8w5zrt"
+DEEP = "hb-d4nr6xh2ve"
+SPELLS_1 = ("subclass_spells", "by_level", "1")
+
+
+def ash_problems(contract, change) -> list[Problem]:
+    record = wave2(ASH)["compendium"]
+    change(record["data"])
+    return contract.problems("subclass", record, None)
+
+
+def spells_at(data: dict, level: str) -> list:
+    return data["subclass_spells"]["by_level"][level]
+
+
+@pytest.mark.parametrize(
+    ("change", "path"),
+    [
+        (lambda d: d["homebrew"].update(format=3), "data.homebrew.format"),
+        (lambda d: d["homebrew"].update(format=True), "data.homebrew.format"),
+        (lambda d: d["homebrew"].update(spells=[]), "data.homebrew.spells"),
+        (lambda d: d["homebrew"]["features"][0].pop("text"), "data.homebrew.features.0"),
+        (lambda d: d["homebrew"]["features"][0].update(extra=1), "data.homebrew.features.0"),
+        (lambda d: d["homebrew"]["features"][0].update(text=None), "data.homebrew.features.0.text"),
+        (lambda d: d["homebrew"]["features"][0].update(level=21), "data.homebrew.features.0.level"),
+        (lambda d: d["homebrew"]["features"][1].pop("per"), "data.homebrew.features.1"),
+        (lambda d: d["homebrew"]["features"][1].pop("uses"), "data.homebrew.features.1"),
+        (lambda d: d["homebrew"]["features"][1].update(uses="wisdom_mod"), "data.homebrew.features.1.uses"),
+        (lambda d: d["homebrew"]["features"][1].update(uses=0), "data.homebrew.features.1.uses"),
+        (lambda d: d["homebrew"]["features"][1].update(uses=True), "data.homebrew.features.1.uses"),
+        (
+            lambda d: d["homebrew"]["features"][1].update(uses={"count": 1, "per": "long"}),
+            "data.homebrew.features.1.uses",
+        ),
+        (lambda d: d["homebrew"]["features"][1].update(per="day"), "data.homebrew.features.1.per"),
+        (lambda d: d["homebrew"].update(features="x"), "data.homebrew.features"),
+        (lambda d: d["homebrew"].update(parent_version=2), "data.homebrew.parent_version"),
+        (lambda d: d["subclass_spells"].update(mode="known"), "data.subclass_spells.mode"),
+        (lambda d: d["subclass_spells"].update(extra=1), "data.subclass_spells"),
+        (lambda d: d["subclass_spells"].update(by_level=[]), "data.subclass_spells.by_level"),
+        (
+            lambda d: d["subclass_spells"]["by_level"].update({"21": [{"name_en": "Wish"}]}),
+            "data.subclass_spells.by_level.21",
+        ),
+        (
+            lambda d: d["subclass_spells"]["by_level"].update({"01": [{"name_en": "Wish"}]}),
+            "data.subclass_spells.by_level.01",
+        ),
+        (lambda d: d["subclass_spells"]["by_level"].update({"5": []}), "data.subclass_spells.by_level.5"),
+        (lambda d: spells_at(d, "1").append({"homebrew": "Burning"}), "data.subclass_spells.by_level.1"),
+        (lambda d: spells_at(d, "1").append({"name_en": " "}), "data.subclass_spells.by_level.1"),
+        (
+            lambda d: spells_at(d, "1").append({"name_en": "Bless", "homebrew": "hb-ab12cd34ef"}),
+            "data.subclass_spells.by_level.1",
+        ),
+        (lambda d: d.update({"class": "Cleric"}), "data.class"),
+        (lambda d: d.update({"class": "homebrew/spell/hb-ab12cd34ef"}), "data.class"),
+    ],
+)
+def test_format_2_refused(contract, change, path):
+    problems = ash_problems(contract, change)
+
+    assert paths(problems) == [path], problems
+    assert all(CYRILLIC.search(problem.message_uk) for problem in problems)
+
+
+@pytest.mark.parametrize("parent", ["cleric", "homebrew/class/hb-k3x9q2m7pa"])
+def test_format_2_parent_keys_pass(contract, parent):
+    assert ash_problems(contract, lambda d: d.update({"class": parent})) == []
+
+
+def test_format_2_features_may_be_empty(contract):
+    assert ash_problems(contract, lambda d: d["homebrew"].update(features=[])) == []
+
+
+def test_format_1_features_may_not_be_empty(contract):
+    compendium, mechanics = with_homebrew({"features": []})
+
+    assert paths(contract.problems("subclass", compendium, mechanics)) == ["data.homebrew.features"]
+
+
+def test_format_1_parent_is_not_checked(contract):
+    # dnd reads a format-1 record's `data.class` as it always has; the parent rule is format 2's.
+    compendium, mechanics = with_homebrew({"features": [HB_FEATURE]})
+    compendium["data"]["class"] = "Fighter"
+
+    assert contract.problems("subclass", compendium, mechanics) == []
+
+
+def test_subclass_spells_only_on_a_format_2_subclass(contract):
+    spells = wave2(ASH)["compendium"]["data"]["subclass_spells"]
+    old, mechanics = with_homebrew({"features": [HB_FEATURE]})
+    old["data"]["subclass_spells"] = spells
+    species = wave2(DEEP)
+    species["compendium"]["data"]["subclass_spells"] = spells
+
+    assert paths(contract.problems("subclass", old, mechanics)) == ["data.subclass_spells"]
+    assert paths(contract.problems("species", species["compendium"], species["mechanics"])) == ["data.subclass_spells"]
+
+
+def test_parent_version_only_on_a_subspecies_of_a_homebrew_parent(contract):
+    acid = wave2(ACID)
+    acid["compendium"]["data"]["homebrew"]["parent_version"] = 0
+    deep = wave2(DEEP)
+    deep["compendium"]["data"]["homebrew"]["parent_version"] = 1
+    old = wave2(ACID)
+    del old["compendium"]["data"]["homebrew"]["format"]
+    old["compendium"]["data"]["homebrew"]["features"] = [HB_FEATURE]
+
+    assert paths(contract.problems("species", acid["compendium"], acid["mechanics"])) == [
+        "data.homebrew.parent_version"
+    ]
+    assert paths(contract.problems("species", deep["compendium"], deep["mechanics"])) == [
+        "data.homebrew.parent_version"
+    ]
+    assert paths(contract.problems("species", old["compendium"], old["mechanics"])) == ["data.homebrew.parent_version"]
+
+
+def test_subrace_of_is_a_parent_key_on_format_2(contract):
+    deep = wave2(DEEP)
+    deep["compendium"]["data"]["subrace_of"] = "Halfling"
+
+    assert paths(contract.problems("species", deep["compendium"], deep["mechanics"])) == ["data.subrace_of"]
+
+
+def test_species_mechanics_need_own_ability_fixed(contract):
+    deep = wave2(DEEP)
+    del deep["mechanics"]["own_ability_fixed"]
+
+    assert paths(contract.problems("species", deep["compendium"], deep["mechanics"])) == [
+        "mechanics.own_ability_fixed"
+    ]
+
+
+def test_own_ability_fixed_is_checked_like_ability_fixed(contract):
+    deep = wave2(DEEP)
+    deep["mechanics"]["own_ability_fixed"] = {"luck": 1}
+
+    assert paths(contract.problems("species", deep["compendium"], deep["mechanics"])) == [
+        "mechanics.own_ability_fixed"
+    ]
+
+
+def test_species_tools_any_is_optional(contract):
+    deep = wave2(DEEP)
+    del deep["mechanics"]["tools_any"]
+
+    assert contract.problems("species", deep["compendium"], deep["mechanics"]) == []
+
+
+def test_the_uses_scaling_is_the_contracts():
+    spec = json.loads((repo_contract_dir() / "compendium-format.json").read_text(encoding="utf-8"))
+    item = spec["homebrew"]["data_extra"]["homebrew"]["features"]["item"]
+
+    assert item["uses?"].startswith("int >= 1 | proficiency_bonus | <str|dex|con|int|wis|cha>_mod")
+    expected = ("proficiency_bonus", *(f"{ability}_mod" for ability in ("str", "dex", "con", "int", "wis", "cha")))
+    assert expected == USES_SCALING

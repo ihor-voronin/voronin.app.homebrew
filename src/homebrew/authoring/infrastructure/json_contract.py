@@ -1,6 +1,7 @@
 """`FormatContract` from dnd-sheet's contract files (`<repo>/contract`): the entry JSON schema, the `homebrew` block
-and the category `data` types of `compendium-format.json`, the mechanics fields, skills and `rules` bounds of
-`mechanics-format.json`. Messages are for the author, in Ukrainian."""
+(format 1 and 2 of `data.homebrew`, `data.subclass_spells`, parents) and the category `data` types of
+`compendium-format.json`, the mechanics fields, skills and `rules` bounds of `mechanics-format.json`. Messages are for
+the author, in Ukrainian."""
 
 import hashlib
 import json
@@ -14,13 +15,18 @@ from jsonschema import Draft7Validator, ValidationError
 
 from homebrew.authoring.domain.build import CATEGORIES, MECHANICS_CONSTANTS
 from homebrew.authoring.domain.contract import Problem
-from homebrew.authoring.domain.draft import is_int
+from homebrew.authoring.domain.draft import USES_SCALING, is_int
 
 SCHEMA_FILE = "compendium-entry.schema.json"
 FORMAT_FILE = "compendium-format.json"
 MECHANICS_FILE = "mechanics-format.json"
 
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
+#: The `data` keys that name a record's parent (`compendium-format.json` → `homebrew.parents`), checked on format 2.
+PARENT_KEYS = ("class", "subrace_of")
+#: Mechanics fields a record may have though `mechanics-format.json` does not require them: every species of dnd's
+#: `origin-mechanics.json` has `tools_any` (dnd reads it, 0 when absent), and so do its wave-2 examples.
+OPTIONAL_MECHANICS: dict[str, tuple[str, ...]] = {"species": ("tools_any",)}
 _TYPE_NAMES = {
     "string": "рядок",
     "integer": "ціле число",
@@ -122,18 +128,36 @@ class JsonFormatContract:
         if not isinstance(data, dict):
             return []  # the schema already says so
         kinds = self._data_kinds[category]
+        block = self._homebrew
         found = [
             Problem(f"data.{key}", "Невідоме поле: у форматі категорії його немає")
             for key in data
-            if key not in kinds and key != "homebrew"
+            if key not in kinds and key not in block.extra_keys
         ]
+        homebrew = data.get("homebrew")
+        format_2 = block.is_format_2(homebrew)
         if "homebrew" in data:
-            found += self._homebrew.problems("data.homebrew", data["homebrew"])
+            found += block.problems("data.homebrew", homebrew, category, data.get("subrace_of"))
+        if "subclass_spells" in data and category == "subclass" and format_2:
+            found += block.spells_problems("data.subclass_spells", data["subclass_spells"])
+        elif "subclass_spells" in data and not (
+            category == "subclass" and isinstance(homebrew, dict) and "format" in homebrew
+        ):
+            # (a subclass with a wrong `format` has that problem already)
+            found.append(Problem("data.subclass_spells", "Закляття підкласу є лише в підкласі формату 2"))
         for key, kind in kinds.items():
             if key not in data:
                 found.append(Problem(f"data.{key}", "Немає поля; невідоме значення пишіть як null"))
                 continue
             message = _KIND_CHECKS[kind](data[key]) or self._data_bound(category, key, data[key])
+            if (
+                not message
+                and format_2
+                and key in PARENT_KEYS
+                and data[key] is not None
+                and not block.parent(data[key])
+            ):
+                message = "Має бути ключем dnd малими літерами (cleric, halfling) або homebrew/<клас чи вид>/hb-…"
             if message:
                 found.append(Problem(f"data.{key}", message))
         return found
@@ -162,10 +186,11 @@ class JsonFormatContract:
             return [Problem("mechanics", "Немає механік: вони потрібні класу, виду й передісторії")]
         expected = [*required, *(key for key in MECHANICS_CONSTANTS if key not in required)]
         found = [Problem(f"mechanics.{key}", "Немає обовʼязкового поля") for key in expected if key not in mechanics]
+        optional = OPTIONAL_MECHANICS.get(category, ())
         found += [
             Problem(f"mechanics.{key}", "Невідоме поле: у форматі механік dnd-sheet його немає")
             for key in mechanics
-            if key not in expected
+            if key not in expected and key not in optional
         ]
         for key, value in MECHANICS_CONSTANTS.items():
             if key in mechanics and not _same(mechanics[key], value):
@@ -221,8 +246,15 @@ def _join(path: str, key: str) -> str:
 
 
 class _HomebrewBlock:
-    """What `compendium-format.json` → `homebrew` says: the id pattern, the constants of a record and the only
-    thing `data.homebrew` may hold (`features`, each exactly `name`, `level`, `uses: {count, per}`)."""
+    """What `compendium-format.json` → `homebrew` says: the id pattern, the constants of a record, what `data.homebrew`
+    may hold, `data.subclass_spells` and the parents of a record.
+
+    `data.homebrew` holds `features`, `format` and `parent_version` only. Format 1 (no `format`): a non-empty list of
+    the features with uses, each exactly `{name, level, uses: {count, per}}`. Format 2 (`format: 2`, what our builder
+    writes for class, subclass and species): every feature, `{name, level, text, uses?, per?}` with `uses` and `per`
+    together or neither, `uses` an int from 1 or a scaling (`USES_SCALING`); the list may be empty; `parent_version`
+    (from 1) only on a species whose `subrace_of` is a homebrew species. `data.subclass_spells` only on a format-2
+    subclass, and a format-2 record's `data.class` / `data.subrace_of` is a dnd key or a homebrew class/species id."""
 
     def __init__(self, spec: dict, levels: int) -> None:
         if set(spec["categories"]) != set(CATEGORIES):
@@ -230,13 +262,30 @@ class _HomebrewBlock:
         self.id_pattern = re.compile(spec["id"])
         self.constants = {key: spec[key] for key in ("source_id", "license", "edition", "status")}
         self._levels = levels
-        self._keys = [key for key in spec["data_extra"]["homebrew"] if key != "$comment"]
-        item = spec["data_extra"]["homebrew"]["features"]["item"]
-        self._item_keys = list(item)
-        self._uses_keys = list(item["uses"])
-        self._rests: list[str] = item["uses"]["per"]
+        extra = spec["data_extra"]
+        #: The `data` keys a record may have besides its category's own: `homebrew`, `subclass_spells`.
+        self.extra_keys = tuple(key for key in extra if not key.startswith("$"))
+        block = extra["homebrew"]
+        self._keys = [key for key in block if not key.startswith("$")]
+        self._formats: list[int] = block["format"]["values"]
+        item = block["features"]["item"]
+        self._item_keys = [key for key in item if not key.endswith("?")]
+        self._item_optional = [key.removesuffix("?") for key in item if key.endswith("?")]
+        self._rests: list[str] = item["per?"]
+        item_v1 = block["features"]["item_v1"]
+        self._item_v1_keys = list(item_v1)
+        self._uses_keys = list(item_v1["uses"])
+        self._rests_v1: list[str] = item_v1["uses"]["per"]
+        self._modes: list[str] = extra["subclass_spells"]["mode"]
+        #: A homebrew spell in a subclass spell ref: the id's last part (`hb-` and 10 of a-z0-9).
+        self._spell_id = re.compile(spec["id"].rsplit("/", 1)[1].removesuffix("$"))
+        self._parents = tuple(re.compile(pattern) for key, pattern in spec["parents"].items() if key != "$comment")
 
-    def problems(self, path: str, block: Any) -> list[Problem]:
+    def is_format_2(self, block: Any) -> bool:
+        version = block.get("format") if isinstance(block, dict) else None
+        return is_int(version) and version in self._formats
+
+    def problems(self, path: str, block: Any, category: str, subrace_of: Any) -> list[Problem]:
         if not isinstance(block, dict):
             return [Problem(path, "Має бути обʼєктом")]
         found = [
@@ -244,31 +293,102 @@ class _HomebrewBlock:
             for key in block
             if key not in self._keys
         ]
+        if "format" in block and not self.is_format_2(block):
+            formats = ", ".join(str(value) for value in self._formats)
+            return [*found, Problem(f"{path}.format", f"Формат має бути одним із: {formats} (або без format)")]
+        format_2 = self.is_format_2(block)
+        if "parent_version" in block:
+            found += self._parent_version_problems(f"{path}.parent_version", block, category, subrace_of)
         items = block.get("features")
         where = f"{path}.features"
-        if not isinstance(items, list) or not items:
+        if format_2 and not isinstance(items, list):
+            return [*found, Problem(where, "Має бути списком вмінь")]
+        if not format_2 and (not isinstance(items, list) or not items):
             return [*found, Problem(where, "Має бути непорожнім списком вмінь (без вмінь — без data.homebrew)")]
+        check = self._item_problems if format_2 else self._item_v1_problems
         for i, item in enumerate(items):
-            found += self._item_problems(f"{where}.{i}", item)
+            found += check(f"{where}.{i}", item)
         return found
 
-    def _item_problems(self, path: str, item: Any) -> list[Problem]:
-        if not isinstance(item, dict) or set(item) != set(self._item_keys):
-            return [Problem(path, f"Має бути рівно {', '.join(self._item_keys)}")]
+    def _parent_version_problems(self, path: str, block: dict, category: str, subrace_of: Any) -> list[Problem]:
+        on_homebrew = isinstance(subrace_of, str) and subrace_of.startswith("homebrew/species/")
+        if not (self.is_format_2(block) and category == "species" and on_homebrew):
+            return [Problem(path, "Версія основного виду є лише в підвиду формату 2 на виді з homebrew")]
+        version = block["parent_version"]
+        return [] if is_int(version) and version >= 1 else [Problem(path, "Версія основного виду — ціле від 1")]
+
+    def _name_level_problems(self, path: str, item: dict) -> list[Problem]:
         found = []
         if not isinstance(item["name"], str) or not item["name"].strip():
             found.append(Problem(f"{path}.name", "Назва вміння не може бути порожньою"))
         if not is_int(item["level"]) or not 1 <= item["level"] <= self._levels:
             found.append(Problem(f"{path}.level", f"Рівень вміння має бути цілим від 1 до {self._levels}"))
+        return found
+
+    def _item_problems(self, path: str, item: Any) -> list[Problem]:
+        allowed = {*self._item_keys, *self._item_optional}
+        if not isinstance(item, dict) or not set(self._item_keys) <= set(item) <= allowed:
+            together = " та ".join(self._item_optional)
+            return [Problem(path, f"Має мати {', '.join(self._item_keys)} і, разом, {together} (або жодного)")]
+        found = self._name_level_problems(path, item)
+        if not isinstance(item["text"], str):
+            found.append(Problem(f"{path}.text", "Текст уміння має бути рядком"))
+        if ("uses" in item) != ("per" in item):
+            found.append(Problem(path, "uses і per — разом або жодного"))
+        elif "uses" in item:
+            uses = item["uses"]
+            if not ((is_int(uses) and uses >= 1) or (isinstance(uses, str) and uses in USES_SCALING)):
+                scaling = ", ".join(USES_SCALING)
+                found.append(Problem(f"{path}.uses", f"Кількість використань — ціле від 1 або одне з: {scaling}"))
+            if item["per"] not in self._rests:
+                found.append(Problem(f"{path}.per", f"Відпочинок має бути одним із: {', '.join(self._rests)}"))
+        return found
+
+    def _item_v1_problems(self, path: str, item: Any) -> list[Problem]:
+        if not isinstance(item, dict) or set(item) != set(self._item_v1_keys):
+            return [Problem(path, f"Має бути рівно {', '.join(self._item_v1_keys)}")]
+        found = self._name_level_problems(path, item)
         uses = item["uses"]
         if not isinstance(uses, dict) or set(uses) != set(self._uses_keys):
             found.append(Problem(f"{path}.uses", f"Має бути рівно {', '.join(self._uses_keys)}"))
             return found
         if not is_int(uses["count"]) or uses["count"] < 1:
             found.append(Problem(f"{path}.uses.count", "Кількість використань має бути цілим від 1"))
-        if uses["per"] not in self._rests:
-            found.append(Problem(f"{path}.uses.per", f"Відпочинок має бути одним із: {', '.join(self._rests)}"))
+        if uses["per"] not in self._rests_v1:
+            found.append(Problem(f"{path}.uses.per", f"Відпочинок має бути одним із: {', '.join(self._rests_v1)}"))
         return found
+
+    def spells_problems(self, path: str, block: Any) -> list[Problem]:
+        """`data.subclass_spells`: exactly `{mode, by_level}`, levels `"1"`..`"20"` with non-empty lists of refs."""
+        if not isinstance(block, dict) or set(block) != {"mode", "by_level"}:
+            return [Problem(path, "Має бути рівно mode і by_level")]
+        found = []
+        if not isinstance(block["mode"], str) or block["mode"] not in self._modes:
+            found.append(Problem(f"{path}.mode", f"Має бути одним із: {', '.join(self._modes)}"))
+        levels = block["by_level"]
+        if not isinstance(levels, dict):
+            return [*found, Problem(f"{path}.by_level", "Має бути обʼєктом {рівень: [закляття, …]}")]
+        known = {str(level) for level in range(1, self._levels + 1)}
+        for level, refs in levels.items():
+            where = f"{path}.by_level.{level}"
+            if level not in known:
+                found.append(Problem(where, f"Рівень має бути від 1 до {self._levels}"))
+            elif not isinstance(refs, list) or not refs:
+                found.append(Problem(where, "Має бути непорожнім списком заклять"))
+            elif not all(map(self._spell_ref, refs)):
+                found.append(Problem(where, "Кожне закляття — {name_en: англійська назва} або {homebrew: hb-…}"))
+        return found
+
+    def _spell_ref(self, ref: Any) -> bool:
+        if not isinstance(ref, dict) or len(ref) != 1:
+            return False
+        if "name_en" in ref:
+            return isinstance(ref["name_en"], str) and bool(ref["name_en"].strip())
+        return isinstance(ref.get("homebrew"), str) and bool(self._spell_id.fullmatch(ref["homebrew"]))
+
+    def parent(self, value: Any) -> bool:
+        """A parent of a format-2 record: a dnd key in lowercase, or a homebrew class or species id."""
+        return isinstance(value, str) and any(pattern.fullmatch(value) for pattern in self._parents)
 
 
 # --- data types of compendium-format.json -------------------------------------
@@ -403,6 +523,10 @@ def _mechanics_checks(rules: dict) -> dict[str, Check]:
             for problem in known_skills(f"{path}.{i}.from", choice.get("from"))
         ]
 
+    def fixed_bonuses(value: Any) -> bool:
+        return isinstance(value, dict) and all(k in abilities and is_int(v) for k, v in value.items())
+
+    fixed_message = f"Фіксовані бонуси — обʼєкт {{характеристика: число}}, характеристики з: {ability_list}"
     known = f"Має бути порожнім або мати {levels} чисел від 0, по одному на рівень"
     return {
         "hit_die": bounded("Кістка хітів", rules["hit_die"]["min"], rules["hit_die"]["max"]),
@@ -440,10 +564,8 @@ def _mechanics_checks(rules: dict) -> dict[str, Check]:
             lambda value: _subset(value, sizes) and bool(value),
             f"Розмір — непорожній список із: {', '.join(sizes)}",
         ),
-        "ability_fixed": rule(
-            lambda value: isinstance(value, dict) and all(k in abilities and is_int(v) for k, v in value.items()),
-            f"Фіксовані бонуси — обʼєкт {{характеристика: число}}, характеристики з: {ability_list}",
-        ),
+        "ability_fixed": rule(fixed_bonuses, fixed_message),
+        "own_ability_fixed": rule(fixed_bonuses, fixed_message),
         "ability_choice": rule(
             lambda value: value is None or (isinstance(value, dict) and _subset(value.get("from"), abilities)),
             f"Вибір бонусу — null або обʼєкт із from: список із {ability_list}",

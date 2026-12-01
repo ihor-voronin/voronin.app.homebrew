@@ -83,6 +83,8 @@ def build_mechanics(entry_id: str, category: str, draft: Draft) -> dict | None:
         record.setdefault(key, copy.deepcopy(value))
     if category == "class":
         record.update(_class_fields(record.get("caster_progression"), _features(category, draft)))
+    if category == "species":
+        record = _with_own_bonuses(record)
     return record
 
 
@@ -124,6 +126,21 @@ def _class_fields(progression: object, features: tuple[Feature, ...]) -> dict:
         "pact_slots": tables["pact_slots"].get(progression, []),
         "features": [{"name": feature.name, "level": feature.level} for feature in features],
     }
+
+
+def _with_own_bonuses(record: dict) -> dict:
+    """`own_ability_fixed` right after `ability_fixed` (the order of dnd's `origin-mechanics.json`): the species' own
+    fixed bonuses, which for a species without a parent are all of them. The builder's, not the author's."""
+    if "ability_fixed" not in record:
+        return record  # the contract names the missing field
+    result: dict = {}
+    for key, value in record.items():
+        if key == "own_ability_fixed":
+            continue
+        result[key] = value
+        if key == "ability_fixed":
+            result["own_ability_fixed"] = copy.deepcopy(value)
+    return result
 
 
 def _check(entry_id: str, category: str) -> None:

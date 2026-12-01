@@ -6,6 +6,8 @@ from typing import Any, Literal
 
 MAX_LEVEL = 20
 RESTS = ("short", "long")
+#: How many uses scale with the character (dnd applies at least 1): the proficiency bonus or an ability modifier.
+USES_SCALING = ("proficiency_bonus", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mod", "cha_mod")
 
 
 @dataclass(frozen=True)

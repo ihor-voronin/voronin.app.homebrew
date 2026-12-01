@@ -55,6 +55,7 @@
     "size",
     "speed",
     "ability_fixed",
+    "own_ability_fixed",
     "ability_choice",
     "skill_proficiencies",
     "skill_any",
@@ -80,7 +81,11 @@
     "languages_any_standard",
     "feature",
     "starting_equipment"
-   ]
+   ],
+   "species_rules": {
+    "$comment": "Підраса несе вже злиті числа батька (як у content/index): ability_fixed — разом із батьковими, own_ability_fixed — лише свої. Злиття — scripts/ingest/mechanics.py merge_standard: ability_fixed сумуються, списки об'єднуються, *_any додаються, darkvision — більший, ability_choice — батьків, якщо свого немає, size і speed — батькові, якщо своїх немає.",
+    "subrace_of": "null | ключ виду dnd малими літерами (halfling) | homebrew/species/hb-xxxxxxxxxx"
+   }
   }
  },
  "rules": {
