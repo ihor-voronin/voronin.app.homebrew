@@ -74,7 +74,7 @@ full compendium (≈ 70 books, `content/compendium/*/{subclass,species}.jsonl`, 
   species, not of dnd's dwarf/gnome/…), Tome of Heroes subclasses whose names merely resemble dnd's (Mercy Domain
   vs Way of Mercy, Way of the Dragon vs Way of the Ascendant Dragon, Shadow Domain vs Way of Shadow: different
   classes or different features).
-- Guard for the future: the checker rejects a Ukrainian name equal (normalised) to a dnd `name_uk` or another
+- Guard for the future: the checker rejects a Ukrainian name equal (normalised) to the name dnd shows or another
   homebrew entry's of the same category, and the mapper skips an exact English-name match, as in wave 1.
 
 After duplicates: ≈ 79 subclasses (Tome of Heroes 75, Tal'dorei 4) + 3 A5E for reading; species 8 base +
@@ -144,6 +144,14 @@ dnd's contract owns these; the dnd owner lands them in dnd `contract/` with the 
    (c) level-up subclass + spells, (d) PDF/MCP/sheet names with the credit — dnd's PRs run in parallel with the
    import once the endpoint is live.
 
+## Existing entries (owner, 2026-12-01: «в наявних перевір дуплікати, якщо є - виправ назви»)
+
+Checked 2026-12-01: wave 1's 1 973 entries have no Ukrainian name twice within a category and none equal to a dnd
+name; two share an English title with a different dnd item (Feather Token, Spider Staff, both on wave 1's waiver
+list). Spider Staff is renamed «Павучий посох» → «Посох павука», so it never meets dnd's item when dnd translates
+it; «Додаткові різновиди пір’яного жетона» already differs. No user entry is public (users' published entries are
+private or archived test entries).
+
 ## Settled after the builder check (my calls unless marked)
 
 - **Entries already published** keep their versions; nothing is republished without its author. dnd reads both
@@ -166,8 +174,10 @@ dnd's contract owns these; the dnd owner lands them in dnd `contract/` with the 
 - **The record endpoint serves every published version of an entry that is public now** (not only the latest), so
   `parent_version` and pinned picks stay readable; 404 only when the entry is withdrawn or no longer public.
 - **User entries with a duplicate name** (owner, 2026-12-01: «Заборонити збіг назв»): a species or subclass can't
-  be published as public when its Ukrainian or English name equals (normalised: case, apostrophes, spaces) a dnd
-  official one of the same category or another public homebrew entry's; the author gets a problem with the
+  be published as public when its Ukrainian name equals (normalised: case, apostrophes, spaces) the name dnd shows
+  for an official entry of the same category (dnd's `name_uk`, or `name_en` where dnd has no Ukrainian name) or
+  another public homebrew entry's Ukrainian name — the names a player sees side by side. English names are compared
+  by the import mapper as in wave 1 (with its waiver list for different things under one title); the author gets a problem with the
   clashing name and renames. Drafts and «За посиланням» entries are not checked. dnd's names come from a pinned
   list of dnd's species and subclass names (`name_uk`, `name_en`), refreshed with the contract. Entries already
   public keep their name until their next publish.
