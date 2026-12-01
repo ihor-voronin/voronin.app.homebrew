@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { searchCatalog } from "../../api/catalog";
 import { getEntry, getReferenceSpells, getVersion, type ReferenceSpell } from "../../api/client";
@@ -227,6 +227,8 @@ export function SubclassSpells({ value, onChange, firstLevel, errors }: Subclass
   const titleId = useId();
   const { spells, failed: bookFailed } = useReferenceSpells();
   const [confirming, setConfirming] = useState(false);
+  const toggleRef = useRef<HTMLDivElement>(null);
+  const confirmRef = useRef<HTMLDivElement>(null);
   const start = firstLevel ?? 1;
 
   const whole = [errors[PATH], errors[`${PATH}.by_level`]].filter(Boolean).join(" ") || undefined;
@@ -239,41 +241,58 @@ export function SubclassSpells({ value, onChange, firstLevel, errors }: Subclass
   };
   const free = nextLevel();
   const picks = value ? Object.values(value.by_level).reduce((sum, refs) => sum + (Array.isArray(refs) ? refs.length : 0), 0) : 0;
+  // Nothing left to lose (the picks were removed meanwhile): the question is moot.
+  if (confirming && picks === 0) setConfirming(false);
+  const open = confirming && value !== null && picks > 0;
+  useEffect(() => {
+    if (open) confirmRef.current?.querySelector("button")?.focus();
+  }, [open]);
+  /** Closes the question, `drop` saying whether the spells go, and gives the focus back to the checkbox. */
+  function answer(drop: boolean) {
+    setConfirming(false);
+    if (drop) onChange(null);
+    toggleRef.current?.querySelector<HTMLInputElement>("input[type=checkbox]")?.focus();
+  }
 
   return (
     <section className="vo-stack app-subclass-spells" aria-labelledby={titleId}>
       <h2 className="vo-h3 app-form-section" id={titleId}>
         Закляття підкласу
       </h2>
-      <BoolField
-        label="Підклас дає закляття"
-        hint="Закляття домену, клятви чи покровителя на рівнях класу."
-        value={value !== null}
-        onChange={(on) => {
-          if (on) onChange({ mode: "prepared", by_level: { [String(start)]: [] } });
-          else if (picks > 0) setConfirming(true);
-          else onChange(null);
-        }}
-        error={value === null ? whole : undefined}
-      />
-      {confirming && value ? (
-        <div className="vo-stack app-confirm" role="group" aria-labelledby={`${titleId}-confirm`}>
-          <p className="vo-hint" id={`${titleId}-confirm`} role="status">
+      <div ref={toggleRef}>
+        <BoolField
+          label="Підклас дає закляття"
+          hint="Закляття домену, клятви чи покровителя на рівнях класу."
+          value={value !== null}
+          onChange={(on) => {
+            if (on) onChange({ mode: "prepared", by_level: { [String(start)]: [] } });
+            else if (picks > 0) setConfirming(true);
+            else onChange(null);
+          }}
+          error={value === null ? whole : undefined}
+        />
+      </div>
+      {open ? (
+        <div
+          ref={confirmRef}
+          className="vo-stack app-confirm"
+          role="group"
+          aria-labelledby={`${titleId}-confirm`}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              answer(false);
+            }
+          }}
+        >
+          <p className="vo-hint" id={`${titleId}-confirm`} role="alert">
             Прибрати всі закляття підкласу ({picks})? Їх доведеться обирати знову.
           </p>
           <div className="vo-actions">
-            <Button
-              type="button"
-              variant="secondary"
-              className="vo-btn-sm"
-              onClick={() => {
-                setConfirming(false);
-                onChange(null);
-              }}
-            >
+            <Button type="button" variant="secondary" className="vo-btn-sm" onClick={() => answer(true)}>
               Прибрати закляття
             </Button>
-            <Button type="button" variant="ghost" className="vo-btn-sm" onClick={() => setConfirming(false)}>
+            <Button type="button" variant="ghost" className="vo-btn-sm" onClick={() => answer(false)}>
               Залишити
             </Button>
           </div>

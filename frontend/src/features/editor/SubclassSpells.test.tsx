@@ -126,6 +126,38 @@ describe("SubclassSpells", () => {
     expect(last()).toBeNull();
   });
 
+  it("the question takes the focus, Escape keeps the spells, and the focus comes back to the checkbox", async () => {
+    const last = renderSpells({ mode: "prepared", by_level: { "1": [{ name_en: "Bless" }] } });
+    const toggle = screen.getByRole("checkbox", { name: /Підклас дає закляття/ });
+
+    await userEvent.click(toggle);
+    expect(screen.getByRole("alert")).toHaveTextContent("Прибрати всі закляття підкласу (1)?");
+    expect(screen.getByRole("button", { name: "Прибрати закляття" })).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(toggle).toHaveFocus();
+    expect(last()?.by_level).toEqual({ "1": [{ name_en: "Bless" }] });
+
+    await userEvent.click(toggle);
+    await userEvent.click(screen.getByRole("button", { name: "Залишити" }));
+    expect(toggle).toHaveFocus();
+
+    await userEvent.click(toggle);
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати закляття" }));
+    expect(last()).toBeNull();
+    expect(screen.getByRole("checkbox", { name: /Підклас дає закляття/ })).toHaveFocus();
+  });
+
+  it("closes the question when the last pick is removed meanwhile", async () => {
+    renderSpells({ mode: "prepared", by_level: { "1": [{ name_en: "Bless" }] } });
+
+    await userEvent.click(screen.getByRole("checkbox", { name: /Підклас дає закляття/ }));
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /Прибрати «.*Bless.*» з 1-го рівня/ }));
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("names a homebrew spell picked earlier by its published name", async () => {
     renderSpells({ mode: "expanded", by_level: { "3": [{ homebrew: OLD_SPELL }, { name_en: "Spiritual Weapon" }] } });
 
