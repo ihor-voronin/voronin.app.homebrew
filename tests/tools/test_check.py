@@ -886,9 +886,19 @@ def test_two_records_of_one_batch_with_one_name_clash():
     assert found == ["toh_other: draft.name_uk: name-clash: «Алсейд» уже має toh_alseid"]
 
 
-def test_a_spell_never_clashes_by_its_ukrainian_name():
+def test_two_spells_of_one_batch_with_one_name_clash():
     other_en, other_uk = spell_en("deepm_other", "Other"), spell_uk("deepm_other", "Жахлива примара", "Other")
-    assert problems(batch(spell_en(), other_en), batch(spell_uk(), other_uk)) == []
+    found = problems(batch(spell_en(), other_en), batch(spell_uk(), other_uk))
+    assert [line for line in found if "name-clash" in line] == [
+        "deepm_other: draft.name_uk: name-clash: «Жахлива примара» уже має " + spell_en()["source_key"]
+    ]
+
+
+def test_a_spell_item_or_feat_named_as_another_dnd_entry_is_a_name_clash():
+    en, uk = spell_en("deepm_other", "Other"), spell_uk("deepm_other", "Вогняна куля", "Other")
+    assert problems(batch(en), batch(uk)) == [
+        "deepm_other: draft.name_uk: name-clash: «Вогняна куля» — так називається закляття у dnd-sheet"
+    ]
 
 
 def test_every_mechanics_number_is_in_the_english_text():

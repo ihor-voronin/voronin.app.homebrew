@@ -36,6 +36,24 @@ def dnd_shown_names(category: str) -> frozenset[str]:
     return frozenset(normalise_name(uk or en) for uk, en in _reference()["names"][category])
 
 
+#: The categories whose Ukrainian names an Open5e translation must not share with dnd's (`name-clash`): two entries
+#: of one category under one name read as one on the sheet.
+CLASH_CATEGORIES = (*SHOWN_CATEGORIES, "spell", "item", "feat")
+
+
+def dnd_clash_names(category: str) -> dict[str, frozenset[str]]:
+    """The normalised names dnd shows for a `CLASH_CATEGORIES` category (`name_uk`, else `name_en`), each with the
+    normalised English names of dnd's entries that show it: a record of the same English name is dnd's own entry
+    under dnd's name, no clash."""
+    if category not in CLASH_CATEGORIES:
+        raise ValueError(f"unknown category {category!r}: expected one of {', '.join(CLASH_CATEGORIES)}")
+    pairs = _reference()["spells"] if category == "spell" else _reference()["names"][category]
+    found: dict[str, set[str]] = {}
+    for uk, en in pairs:
+        found.setdefault(normalise_name(uk or en), set()).add(normalise_name(en))
+    return {name: frozenset(english) for name, english in found.items()}
+
+
 def dnd_names(category: str) -> list[tuple[str | None, str]]:
     """dnd's `(name_uk, name_en)` pairs of `species` (subspecies included) or `subclass`, as pinned: the English
     names the import mapper compares with."""
