@@ -17,7 +17,7 @@ Do not edit: run the mapper again.
 | toh | feat | 13 | 13 | 0 | 0 | 0 |
 | tdcs | feat | 1 | 1 | 0 | 0 | 0 |
 | a5e-ag | feat | 59 | 59 | 0 | 0 | 0 |
-| toh | species | 40 | 10 | 7 | 0 | 23 |
+| toh | species | 40 | 32 | 7 | 0 | 1 |
 | open5e | species | 1 | 0 | 1 | 0 | 0 |
 | a5e-ag | class | 1 | 0 | 0 | 0 | 1 |
 | toh | subclass | 76 | 70 | 0 | 0 | 6 |
@@ -27,16 +27,16 @@ Do not edit: run the mapper again.
 | **all** | **spell** | **1159** | **837** | **322** | **0** | **0** |
 | **all** | **item** | **1063** | **1063** | **0** | **0** | **0** |
 | **all** | **feat** | **73** | **73** | **0** | **0** | **0** |
-| **all** | **species** | **41** | **10** | **8** | **0** | **23** |
+| **all** | **species** | **41** | **32** | **8** | **0** | **1** |
 | **all** | **class** | **1** | **0** | **0** | **0** | **1** |
 | **all** | **subclass** | **100** | **74** | **17** | **0** | **9** |
 
-## Batches (63 files)
+## Batches (64 files)
 
 - `content/open5e/spell/`: 23
 - `content/open5e/item/`: 27
 - `content/open5e/feat/`: 4
-- `content/open5e/species/`: 1
+- `content/open5e/species/`: 2
 - `content/open5e/class/`: 0
 - `content/open5e/subclass/`: 8
 
@@ -402,33 +402,11 @@ Do not edit: run the mapper again.
 
 None.
 
-## Unmappable (33)
+## Unmappable (11)
 
-### species (23)
+### species (1)
 
-- `toh_acid-cap` Acid Cap: its parent `toh_mushroomfolk` is not imported: no size in its traits
-- `toh_darakhul` Darakhul: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_derro-heritage` Derro Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_dragonborn-heritage` Dragonborn Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_drow-heritage` Drow Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_dwarf-chassis` Dwarf Chassis: its parent `toh_gearforged` is not imported: language not read: «Machine Speech» in «You can speak, read, and write Common, Machine Speech»
-- `toh_dwarf-heritage` Dwarf Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_elfshadow-fey-heritage` Elf/Shadow Fey Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_favored` Favored: its parent `toh_mushroomfolk` is not imported: no size in its traits
-- `toh_gearforged` Gearforged: language not read: «Machine Speech» in «You can speak, read, and write Common, Machine Speech»
-- `toh_gnome-chassis` Gnome Chassis: its parent `toh_gearforged` is not imported: language not read: «Machine Speech» in «You can speak, read, and write Common, Machine Speech»
-- `toh_gnome-heritage` Gnome Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_halfling-heritage` Halfling Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_human-chassis` Human Chassis: its parent `toh_gearforged` is not imported: language not read: «Machine Speech» in «You can speak, read, and write Common, Machine Speech»
-- `toh_humanhalf-elf-heritage` Human/Half-Elf Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_kobold-chassis` Kobold Chassis: its parent `toh_gearforged` is not imported: language not read: «Machine Speech» in «You can speak, read, and write Common, Machine Speech»
-- `toh_kobold-heritage` Kobold Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_morel` Morel: its parent `toh_mushroomfolk` is not imported: no size in its traits
-- `toh_mushroomfolk` Mushroomfolk: no size in its traits
-- `toh_ravenfolk` Ravenfolk: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
 - `toh_shade` Shade: no traits in Open5e's data
-- `toh_tiefling-heritage` Tiefling Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
-- `toh_trollkin-heritage` Trollkin Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
 
 ### class (1)
 

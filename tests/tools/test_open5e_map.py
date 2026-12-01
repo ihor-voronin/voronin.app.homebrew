@@ -573,7 +573,7 @@ def test_species_numbers_come_from_the_trait_prose():
         "ability_choice": None,
         "skill_proficiencies": ["stealth"],
         "skill_any": 0,
-        "weapon_proficiencies": [],
+        "weapon_proficiencies": ["spear", "shortbow"],  # `SPECIES_FIXES`
         "tool_proficiencies": [],
         "languages": ["common", "elvish"],
         "languages_any_standard": 0,
@@ -669,7 +669,7 @@ def test_an_ability_choice_with_an_exception():
 @pytest.mark.parametrize(
     "desc",
     [
-        "Your Wisdon score increases by 2.",  # a typo: an ability the mapper does not know
+        "Your Wisdum score increases by 2.",  # a typo Open5e's data does not confirm: an unknown ability
         "Your Strength score increases by 1, and one other ability score increases by 1.",
         "Your Strength score increases by 1 at 5th level.",
     ],
@@ -695,9 +695,9 @@ def test_a_darkvision_trait_without_its_range_is_unmappable(key: str, name: str)
 
 
 def test_a_base_species_without_size_or_speed_is_unmappable():
-    gearforged = with_trait(SPECIES["toh_gearforged"], "Languages", "You can speak, read, and write Common.")
+    no_size = with_trait(SPECIES["toh_catfolk"], "Size", "Catfolk come in many sizes.")
     with pytest.raises(Unmappable, match="no size"):
-        map_species(gearforged)  # «determined by your Race Chassis», which Open5e's chassis never say
+        map_species(no_size)  # only the three families of `SPECIES_DEFAULTS` take Open5e's defaults
     no_speed = with_trait(SPECIES["toh_catfolk"], "Speed", "You are quick.")
     with pytest.raises(Unmappable, match="no walking speed"):
         map_species(no_speed)
@@ -780,12 +780,13 @@ def test_species_the_dnd_sheet_offers_are_skipped_with_their_subspecies(tmp_path
 
 
 def test_a_subspecies_of_a_species_not_imported_is_not_imported(tmp_path: Path):
-    outcomes, _ = run2(tmp_path, species=[SPECIES["toh_gearforged"], SPECIES["toh_human-chassis"]])
+    gearforged = with_trait(SPECIES["toh_gearforged"], "Languages", "You can speak Common and Gnomish Whistle.")
+    outcomes, _ = run2(tmp_path, species=[gearforged, SPECIES["toh_human-chassis"]])
     by_key = {outcome.key: outcome for outcome in outcomes}
     assert by_key["toh_gearforged"].status == "unmappable"
     assert by_key["toh_human-chassis"].status == "unmappable"
     assert by_key["toh_human-chassis"].reason.startswith(
-        "its parent `toh_gearforged` is not imported: language not read: «Machine Speech»"
+        "its parent `toh_gearforged` is not imported: language not read: «Gnomish Whistle»"
     )
 
 
@@ -1214,3 +1215,52 @@ def test_a_spellcasting_progression_table_is_no_spell_list(tmp_path: Path):
     assert outcomes[0].status == "mapped", outcomes[0].reason
     assert outcomes[0].remark == ""
     assert "subclass_spells" not in batch(out, "subclass/tdcs-001.en.json")[0]["draft"]["data"]
+
+
+# --- owner decision 2026-12-01: Open5e's defaults for three Tome of Heroes families -------------------------------
+
+
+@pytest.mark.parametrize(
+    ("key", "languages", "any_standard"),
+    [
+        ("toh_darakhul", ["common", "darakhul"], 1),  # + «a language associated with your Heritage Subrace»
+        ("toh_gearforged", ["common"], 1),  # Machine Speech stays text; + the chassis' language
+        ("toh_mushroomfolk", ["mushroomfolk"], 0),  # «your choice of Common or Undercommon» stays text
+    ],
+)
+def test_a_family_whose_subraces_never_state_its_numbers_takes_open5es_defaults(
+    key: str, languages: list, any_standard: int
+):
+    draft, parent = map_species(SPECIES[key])
+
+    mechanics = draft["mechanics"]
+    assert parent is None
+    assert (mechanics["size"], mechanics["speed"]) == (["medium"], 30)
+    assert (draft["data"]["size"], draft["data"]["speed"]) == ("medium", 30)
+    assert (mechanics["languages"], mechanics["languages_any_standard"]) == (languages, any_standard)
+
+
+def test_open5es_defaults_never_override_what_the_traits_state():
+    stated = with_trait(SPECIES["toh_mushroomfolk"], "Size", "Your size is Small.")
+    assert map_species(stated)[0]["mechanics"]["size"] == ["small"]
+    other = with_trait(SPECIES["toh_catfolk"], "Languages", "You can speak, read, and write Common, Machine Speech.")
+    with pytest.raises(Unmappable, match="language not read: «Machine Speech»"):
+        map_species(other)  # the defaults are the three families', no other species'
+
+
+def test_a_misspelt_ability_open5es_own_data_confirms_is_read():
+    heritage = species("toh_acid-cap")
+    heritage["traits"] = [
+        {**trait, "desc": "Your Wisdon score increases by 2."} if trait["name"] == "Ability Score Increase" else trait
+        for trait in heritage["traits"]
+    ]
+    assert read_species(heritage)["mechanics"]["ability_fixed"] == {"wis": 2}
+
+
+def test_the_hand_fixes_checked_against_the_traits_are_kept():
+    traits = " ".join(trait["desc"] for trait in SPECIES["toh_alseid"]["traits"])
+    assert "proficiency with spears and shortbows" in traits
+    assert map_species(SPECIES["toh_alseid"])[0]["mechanics"]["weapon_proficiencies"] == ["spear", "shortbow"]
+    traits = " ".join(trait["desc"] for trait in SPECIES["toh_far-touched"]["traits"])
+    assert "You know the vicious mockery cantrip" in traits
+    assert map_species(SPECIES["toh_far-touched"])[0]["mechanics"]["shared_cantrips"] == ["vicious mockery"]

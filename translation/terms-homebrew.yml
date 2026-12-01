@@ -418,6 +418,24 @@ terms:
   uk: мова порожнечі
   variants: []
   note: 'majority (усі пакети: «мовою порожнечі»); мова — з малої, як інші'
+- id: languages.machine-speech
+  group: languages
+  en: Machine Speech
+  uk: машинна мова
+  variants: []
+  note: 'species toh-001 (Ґірфордж), за зразком «глибока мова», «мова порожнечі»'
+- id: languages.darakhul
+  group: languages
+  en: Darakhul (language)
+  uk: даракхульська
+  variants: []
+  note: species toh-001 (Даракхул); як «даракхульська лихоманка» в subclass toh-004
+- id: languages.mushroomfolk
+  group: languages
+  en: Mushroomfolk (language)
+  uk: гриболюдська мова
+  variants: []
+  note: species toh-002 (Гриболюд)
 - id: languages.telepathy
   group: languages
   en: telepathy; telepathically
@@ -1064,6 +1082,24 @@ terms:
   uk: позаплановий
   variants: []
   note: majority
+- id: rules.heritage-subrace
+  group: rules
+  en: Heritage Subrace (Darakhul)
+  uk: підвид спадщини
+  variants: []
+  note: 'species toh-001: «Спадщина <народу>» — назви підвидів Даракхула'
+- id: rules.race-chassis
+  group: rules
+  en: Race Chassis (Gearforged)
+  uk: корпус виду
+  variants: []
+  note: 'species toh-001: «Корпус <народу>» — назви підвидів Ґірфорджа'
+- id: rules.soul-gem
+  group: rules
+  en: soul gem
+  uk: самоцвіт душі
+  variants: []
+  note: species toh-001 (Ґірфордж)
 - id: rules.the-void
   group: rules
   en: the Void (Midgard)
