@@ -19,6 +19,88 @@
   max-width: 260px;
 }
 
+/* «Шукати й в описі» and the sort, side by side; under each other on a phone */
+.app-catalog-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: flex-end;
+}
+
+.app-catalog-options > .vo-check {
+  min-height: var(--control-height);
+  align-items: center;
+}
+
+/* The kinds: one row of icon chips, scrolled sideways where it does not fit */
+.app-kinds {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding-bottom: var(--space-1);
+}
+
+.app-kind {
+  flex: none;
+}
+
+.app-kind-icon {
+  flex: none;
+}
+
+/* «Що дає на листі»: the effect filters, folded until opened */
+.app-effect-filters {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.app-effect-filters > summary {
+  cursor: pointer;
+  font-weight: 500;
+  min-height: var(--control-height);
+  display: flex;
+  align-items: center;
+}
+
+.app-effect-filters[open] > summary {
+  margin-bottom: var(--space-3);
+}
+
+.app-effect-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+/* A result's chips: what it gives, in short */
+.app-row-en {
+  display: block;
+}
+
+.app-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.app-chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
 .app-pager {
   justify-content: center;
 }
@@ -34,5 +116,16 @@
 
   .app-catalog-select {
     max-width: none;
+  }
+
+  .app-effect-filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* The kinds row runs off the right edge: it fades there, so a phone shows there is more to swipe to */
+  .app-kinds {
+    padding-right: var(--space-6);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-6)), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--space-6)), transparent);
   }
 }

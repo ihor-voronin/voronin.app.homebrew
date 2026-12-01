@@ -123,6 +123,7 @@ def facts(card: CardContent) -> list[Fact]:
                 ("Тип", _mapped(data.get("item_type"), ITEM_TYPES)),
                 ("Рідкість", _mapped(data.get("rarity"), RARITIES)),
                 ("Налаштування", _text(data.get("attunement"))),
+                ("Дає", _item_gives(data)),
             ]
         case "class":
             hit_die = mechanics.get("hit_die")
@@ -148,6 +149,36 @@ def facts(card: CardContent) -> list[Fact]:
         case _:
             rows = []
     return [Fact(label, value) for label, value in rows if value]
+
+
+#: What an item made from a book item gives, in a word: «Обладунок +1 · 7 зарядів» (the rest is on the card page).
+#: Mirrors `KIND_WORDS` of the card page (`frontend/src/features/card/gives.ts`): change both together.
+BASE_KINDS = {"armor": "Обладунок", "shield": "Щит", "weapon": "Зброя", "ammunition": "Боєприпаси"}
+
+
+def _item_gives(data: dict) -> str | None:
+    parts: list[str] = []
+    base = data.get("item_base")
+    kind = base.get("kind") if isinstance(base, dict) else None
+    if isinstance(kind, str) and kind in BASE_KINDS:
+        bonus = data.get("magic_bonus")
+        has_bonus = isinstance(bonus, int) and not isinstance(bonus, bool) and bonus > 0
+        parts.append(f"{BASE_KINDS[kind]} +{bonus}" if has_bonus else BASE_KINDS[kind])
+    effects = data.get("effects")
+    charges = effects.get("charges") if isinstance(effects, dict) else None
+    maximum = charges.get("max") if isinstance(charges, dict) else None
+    if isinstance(maximum, int) and not isinstance(maximum, bool):
+        parts.append(_charges_word(maximum))
+    return " · ".join(parts) or None
+
+
+def _charges_word(n: int) -> str:
+    """«1 заряд», «3 заряди», «5 зарядів»."""
+    if 11 <= n % 100 <= 14:
+        return f"{n} зарядів"
+    if n % 10 == 1:
+        return f"{n} заряд"
+    return f"{n} заряди" if 2 <= n % 10 <= 4 else f"{n} зарядів"
 
 
 def footer(card: CardContent) -> str:

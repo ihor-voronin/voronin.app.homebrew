@@ -12,6 +12,7 @@ import { visibilityLabel } from "../editor/SharingChoice";
 import { kindOf } from "../kinds";
 import { Card } from "./Card";
 import { downloadCard } from "./downloadCard";
+import { Gives } from "./GivesSection";
 import { SharingSettings } from "./SharingSettings";
 import { SourceBlock } from "./SourceBlock";
 
@@ -137,6 +138,7 @@ export function CardPage() {
         {info.visibility === "public" ? <Tag tone="ok">{visibilityLabel("public")}</Tag> : null}
         {info.visibility === "private" ? <Tag tone="quiet">Приватний</Tag> : null}
       </div>
+      <Gives compendium={version.data.compendium} />
       {credit ? <SourceBlock source={credit} kind={info.source ? "source" : "based_on"} /> : null}
       {pngFailed ? (
         <Notice tone="error" title="Не вдалося завантажити PNG">

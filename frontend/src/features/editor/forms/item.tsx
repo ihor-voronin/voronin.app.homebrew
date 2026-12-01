@@ -1,5 +1,6 @@
 import { ITEM_TYPES, RARITIES } from "../../card/facts";
 import type { FormProps } from "../draft";
+import { ItemEffects, withAttunement } from "../effects/RecordEffects";
 import { BoolField, dataBinding, NameFields, StrLowerField, TextBody, TextField } from "./common";
 
 const TYPE_OPTIONS = Object.entries(ITEM_TYPES).map(([value, label]) => ({ value, label }));
@@ -17,7 +18,11 @@ export function ItemForm(props: FormProps) {
       <StrLowerField label="Рідкість" options={RARITY_OPTIONS} {...data.text("rarity")} />
       <div className="vo-cluster app-flags">
         <BoolField label="Магічний" {...data.bool("magical")} />
-        <BoolField label="Потрібне налаштування" {...data.bool("attunement")} />
+        <BoolField
+          label="Потрібне налаштування"
+          {...data.bool("attunement")}
+          onChange={(on) => props.onChange(withAttunement(props.draft, on))}
+        />
       </div>
       <TextField label="Вага" hint="Наприклад: 0,5 кг." {...data.text("weight")} />
       <TextField label="Вартість" hint="Наприклад: 50 зм." {...data.text("cost")} />
@@ -34,6 +39,7 @@ export function ItemForm(props: FormProps) {
           <TextField label="Група" {...data.text("group")} />
         </div>
       </details>
+      <ItemEffects {...props} />
     </>
   );
 }

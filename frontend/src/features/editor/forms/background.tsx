@@ -1,5 +1,6 @@
 import type { FormProps } from "../draft";
 import { withData, withMechanics } from "../draft";
+import { RecordEffects } from "../effects/RecordEffects";
 import { SKILLS } from "../skills";
 import { dataBinding, IntField, LowerField, mechanicsBinding, NameFields, TextBody, TextField } from "./common";
 import { EquipmentList } from "./EquipmentList";
@@ -31,6 +32,7 @@ export function BackgroundForm(props: FormProps) {
         onChange={mech.set("starting_equipment")}
         error={mech.err("starting_equipment")}
       />
+      <RecordEffects {...props} category="background" />
     </>
   );
 }

@@ -36,7 +36,7 @@ export function subclassSpellsOf(value: unknown): SubclassSpellsValue | null {
   return { mode, by_level: byLevel };
 }
 
-const sameRef = (a: SpellRef, b: SpellRef) =>
+export const sameRef = (a: SpellRef, b: SpellRef) =>
   "name_en" in a ? "name_en" in b && a.name_en === b.name_en : "homebrew" in b && a.homebrew === b.homebrew;
 const fold = (text: string) => text.toLocaleLowerCase("uk").replace(/[’ʼ‘`]/g, "'");
 
@@ -52,13 +52,13 @@ function ordered(byLevel: Record<string, SpellRef[]>): Record<string, SpellRef[]
 }
 
 /** dnd's spells, and whether their list could not be loaded (the search then says so, not «no such spell»). */
-function useReferenceSpells(): { spells: ReferenceSpell[]; failed: boolean } {
+export function useReferenceSpells(): { spells: ReferenceSpell[]; failed: boolean } {
   const spells = useQuery({ queryKey: ["reference-spells"], queryFn: getReferenceSpells, staleTime: Infinity, retry: 1 });
   return { spells: spells.data ?? [], failed: spells.isError };
 }
 
 /** The Ukrainian name of a published homebrew spell (its latest version), for a pick made earlier. */
-function useHomebrewName(id: string | null): string | null {
+export function useHomebrewName(id: string | null): string | null {
   const name = useQuery({
     queryKey: ["spell-name", id],
     queryFn: async () => {
@@ -73,12 +73,25 @@ function useHomebrewName(id: string | null): string | null {
   return name.data ?? null;
 }
 
-function dndLabel(spell: Pick<ReferenceSpell, "name_uk" | "name_en">): string {
+export function dndLabel(spell: Pick<ReferenceSpell, "name_uk" | "name_en">): string {
   return spell.name_uk ? `${spell.name_uk} (${spell.name_en})` : spell.name_en;
 }
 
-/** One picked spell: its name and a button that takes it out of the level. */
-function PickedSpell({ spell, level, spells, onRemove }: { spell: SpellRef; level: number; spells: ReferenceSpell[]; onRemove: () => void }) {
+/** One picked spell: its name and a button that takes it out of the level (`removeLabel` says where from, given the
+ * spell's name; «з N-го рівня» by default). */
+export function PickedSpell({
+  spell,
+  level,
+  spells,
+  onRemove,
+  removeLabel,
+}: {
+  spell: SpellRef;
+  level?: number;
+  spells: ReferenceSpell[];
+  onRemove: () => void;
+  removeLabel?: (name: string) => string;
+}) {
   const homebrew = "homebrew" in spell ? spell.homebrew : null;
   const hbName = useHomebrewName(homebrew);
   let label: string;
@@ -91,22 +104,27 @@ function PickedSpell({ spell, level, spells, onRemove }: { spell: SpellRef; leve
   return (
     <li className="vo-tag app-chip-tag">
       {label}
-      <button type="button" className="app-chip-remove" aria-label={`Прибрати «${hbName ?? label}» з ${level}-го рівня`} onClick={onRemove}>
+      <button type="button" className="app-chip-remove" aria-label={removeLabel ? removeLabel(hbName ?? label) : `Прибрати «${hbName ?? label}» з ${level}-го рівня`} onClick={onRemove}>
         ×
       </button>
     </li>
   );
 }
 
-/** The search of one level: dnd's spells (filtered here) and published public homebrew spells (the catalog). */
-function SpellSearch({
+/** The search of one level: dnd's spells (filtered here) and published public homebrew spells (the catalog). `label`
+ * and `resultsLabel` name it elsewhere (an effect's spell); by default they name the level. */
+export function SpellSearch({
   level,
   picked,
   spells,
   bookFailed,
   onPick,
+  label,
+  resultsLabel,
 }: {
-  level: number;
+  level?: number;
+  label?: string;
+  resultsLabel?: string;
   picked: SpellRef[];
   spells: ReferenceSpell[];
   /** dnd's list could not be loaded: only homebrew spells can be found. */
@@ -169,7 +187,7 @@ function SpellSearch({
   return (
     <div className="vo-field app-spell-search">
       <label className="vo-label" htmlFor={id}>
-        Знайти закляття для {level}-го рівня
+        {label ?? `Знайти закляття для ${level}-го рівня`}
       </label>
       <input
         id={id}
@@ -188,7 +206,7 @@ function SpellSearch({
         {status}
       </p>
       {found > 0 ? (
-        <ul className="app-spell-results" aria-label={`Знайдені закляття для ${level}-го рівня`}>
+        <ul className="app-spell-results" aria-label={resultsLabel ?? `Знайдені закляття для ${level}-го рівня`}>
           {fromDnd.map((spell) => (
             <li key={`dnd:${spell.name_en}`}>
               <button type="button" className="vo-chip" onClick={() => pick({ name_en: spell.name_en })}>

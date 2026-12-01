@@ -115,7 +115,10 @@ dnd's texts and links can match. Every problem body is RFC 9457 `{type, status, 
   - `409` `code: name_taken`, with `problems: [{path: "name_uk" | "name_en", message, code: "name_taken"}]`,
     `name` (the taken name) and `clash` (`"dnd"` or the id of the public homebrew entry with that name).
   - `422` `code: invalid`, with `problems` items that carry `code: "parent_not_public"` (path `data.subrace_of`
-    / `data.class`) or `code: "subclass_spell_unavailable"` (path `data.subclass_spells.by_level.<level>`).
+    / `data.class`), `code: "subclass_spell_unavailable"` (path `data.subclass_spells.by_level.<level>`) or
+    `code: "effect_spell_unavailable"` (a homebrew spell an effect names: path `data.effects.grants.<i>.spell`,
+    `….choose.from.<k>`, `….by_level.<level>.<k>`, or `features.<j>.effects.grants.<i>…`); the effects' own
+    problems carry `code: "effect_invalid"` with the path of the field.
 - **Sharing → public** (`PUT /api/v1/entries/{id}/sharing`):
   - `409` `code: name_taken` (as above);
   - `409` `code: parent_not_public`, with `problems: [{path, message, code: "parent_not_public"}]`.

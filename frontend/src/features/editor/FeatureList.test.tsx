@@ -1,17 +1,23 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
 
+import { stubApi } from "../../test/api";
+import { REFERENCE_KEYS } from "../../test/referenceKeys";
+import { renderAt } from "../../test/render";
+import type { Errors } from "./draft";
 import { type Feature, FeatureList } from "./FeatureList";
 
-function renderList(initial: Feature[] = []) {
+function renderList(initial: Feature[] = [], errors: Errors = {}) {
   let latest: Feature[] = initial;
   function Harness() {
     const [features, setFeatures] = useState<Feature[]>(initial);
     return (
       <FeatureList
         value={features}
+        errors={errors}
+        source="від підкласу «Шлях бурі»"
         onChange={(next) => {
           latest = next;
           setFeatures(next);
@@ -19,7 +25,7 @@ function renderList(initial: Feature[] = []) {
       />
     );
   }
-  render(<Harness />);
+  renderAt(<Harness />);
   return () => latest;
 }
 
@@ -100,5 +106,52 @@ describe("FeatureList", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Прибрати вміння «Лють»" }));
     expect(last()).toEqual([]);
+  });
+
+  it("gives each feature its own effects, from its level, with ids unique across the features", async () => {
+    stubApi({ "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS } });
+    const last = renderList([
+      {
+        name: "Лють",
+        level: 1,
+        text_uk: "",
+        uses: null,
+        effects: { format: 1, grants: [{ id: "defense-1", type: "defense", mode: "resistance", damage: ["cold"] }], coverage: "full" },
+      },
+      { name: "Буря", level: 6, text_uk: "", uses: null },
+    ]);
+
+    const storm = within(screen.getByRole("group", { name: "Вміння 2" }));
+    await userEvent.click(storm.getByRole("button", { name: "+ Додати ефект" }));
+    await userEvent.click(within(storm.getByRole("list", { name: "Який ефект додати" })).getByRole("button", { name: "Опори й імунітети" }));
+    expect(last()[1].effects).toEqual({
+      format: 1,
+      grants: [{ id: expect.stringMatching(/^defense-[a-z0-9]{4}$/), type: "defense", mode: "resistance" }],
+      coverage: "full",
+    });
+    expect(storm.getByText("Опір: (не обрано) — від підкласу «Шлях бурі»")).toBeInTheDocument();
+    await userEvent.click(storm.getByText("З якого рівня"));
+    expect(storm.getByLabelText(/З рівня/)).toHaveAccessibleDescription(expect.stringContaining("з рівня вміння (6)"));
+
+    await userEvent.click(storm.getByRole("button", { name: "Прибрати ефект 1: Опір чи імунітет" }));
+    expect(last()[1]).not.toHaveProperty("effects");
+    expect(last()[0].effects?.grants).toHaveLength(1);
+  });
+
+  it("shows a feature's effects problems on its cards", () => {
+    renderList(
+      [
+        {
+          name: "Лють",
+          level: 3,
+          text_uk: "",
+          uses: null,
+          effects: { format: 1, grants: [{ id: "bonus-1", type: "bonus", value: 1 }], coverage: "full" },
+        },
+      ],
+      { "features.0.effects.grants.0.target": "Немає обовʼязкового поля" },
+    );
+    const card = within(screen.getByRole("group", { name: "Ефект 1: Бонус" }));
+    expect(card.getByLabelText("До чого")).toHaveAccessibleDescription(expect.stringContaining("Немає обовʼязкового поля"));
   });
 });

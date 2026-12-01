@@ -1,9 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
 
 import type { Category, Draft } from "../../../api/client";
+import { renderAt } from "../../../test/render";
 import { emptyDraft } from "../draft";
 import { draftToPreview } from "../preview";
 import { SKILLS } from "../skills";
@@ -44,7 +45,7 @@ describe("forms", () => {
 
   it("the spell form edits data in the contract's types", async () => {
     let last: Draft = emptyDraft("spell");
-    render(<Harness category="spell" onDraft={(d) => (last = d)} />);
+    renderAt(<Harness category="spell" onDraft={(d) => (last = d)} />);
 
     await userEvent.selectOptions(screen.getByLabelText("Школа"), "evocation");
     await userEvent.type(screen.getByLabelText("Час накладання"), "1 дія");
@@ -64,7 +65,7 @@ describe("forms", () => {
 
   it("the background form keeps data.feature and mechanics.feature the same and lists skills as the sheet's keys", async () => {
     let last: Draft = emptyDraft("background");
-    render(<Harness category="background" onDraft={(d) => (last = d)} />);
+    renderAt(<Harness category="background" onDraft={(d) => (last = d)} />);
 
     await userEvent.type(screen.getByLabelText("Особливість"), "Тиха переправа");
     await userEvent.click(screen.getByRole("button", { name: "Непомітність" }));
@@ -87,7 +88,7 @@ describe("required fields (R19)", () => {
   const marked = (label: string) => field(label).closest(".vo-field")?.classList.contains("app-required");
 
   it("the spell form marks the level, the school and the name", () => {
-    render(<Harness category="spell" onDraft={() => {}} />);
+    renderAt(<Harness category="spell" onDraft={() => {}} />);
 
     for (const label of ["Рівень", "Школа", "Назва українською"]) {
       expect(field(label)).toHaveAttribute("aria-required", "true");
@@ -96,7 +97,7 @@ describe("required fields (R19)", () => {
   });
 
   it("leaves the optional ones unmarked", () => {
-    render(<Harness category="spell" onDraft={() => {}} />);
+    renderAt(<Harness category="spell" onDraft={() => {}} />);
 
     for (const label of ["Час накладання", "Дистанція", "Тривалість"]) {
       expect(field(label)).not.toHaveAttribute("aria-required");
@@ -108,14 +109,14 @@ describe("required fields (R19)", () => {
     ["item", "Тип"],
     ["background", "Особливість"],
   ] as const)("the %s form marks %s", (category, label) => {
-    render(<Harness category={category} onDraft={() => {}} />);
+    renderAt(<Harness category={category} onDraft={() => {}} />);
 
     expect(field(label)).toHaveAttribute("aria-required", "true");
     expect(marked(label)).toBe(true);
   });
 
   it("the feat form needs nothing but the name", () => {
-    render(<Harness category="feat" onDraft={() => {}} />);
+    renderAt(<Harness category="feat" onDraft={() => {}} />);
 
     expect(document.querySelectorAll("[aria-required]")).toHaveLength(1);
   });

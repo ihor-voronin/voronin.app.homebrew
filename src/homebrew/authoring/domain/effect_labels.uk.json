@@ -1,0 +1,64 @@
+{
+  "conditions": {
+    "blinded": "засліплений",
+    "charmed": "зачарований",
+    "deafened": "оглухлий",
+    "exhaustion": "виснаження",
+    "frightened": "переляканий",
+    "grappled": "схоплений",
+    "incapacitated": "недієздатний",
+    "invisible": "невидимий",
+    "paralyzed": "паралізований",
+    "petrified": "скам’янілий",
+    "poisoned": "отруєний",
+    "prone": "збитий з ніг",
+    "restrained": "стриманий",
+    "stunned": "приголомшений",
+    "unconscious": "непритомний"
+  },
+  "senses": {
+    "darkvision": "темний зір",
+    "blindsight": "сліпе чуття",
+    "tremorsense": "відчуття вібрацій",
+    "truesight": "істинний зір"
+  },
+  "movements": {
+    "walk": "ходьба",
+    "fly": "політ",
+    "swim": "плавання",
+    "climb": "лазіння",
+    "burrow": "риття"
+  },
+  "note_places": {
+    "armor_class": "Клас броні",
+    "saving_throws": "Рятівні кидки",
+    "skills": "Навички",
+    "speed": "Швидкість",
+    "senses": "Чуття",
+    "defenses": "Захист",
+    "attacks": "Атаки",
+    "spells": "Закляття"
+  },
+  "targets": {
+    "saving_throws": "Рятівні кидки",
+    "ability_checks": "Перевірки характеристик",
+    "initiative": "Ініціатива",
+    "attack:weapon": "Атака зброєю",
+    "attack:melee": "Атака в ближньому бою",
+    "attack:ranged": "Атака в дальньому бою",
+    "attack:spell": "Атака закляттям",
+    "damage:weapon": "Шкода зброєю",
+    "damage:melee": "Шкода в ближньому бою",
+    "damage:ranged": "Шкода в дальньому бою",
+    "damage:spell": "Шкода закляттям",
+    "spell_dc": "Складність рятівного кидка закляття",
+    "hp_max": "Максимум здоров’я",
+    "hp_per_level": "Здоров’я за рівень",
+    "concentration": "Концентрація",
+    "death_saves": "Рятівні кидки від смерті"
+  },
+  "target_prefixes": {
+    "skill": "Навичка",
+    "passive": "Пасивна навичка"
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "entries": [
+    {
+      "id": "hb-w7kq3m2zta",
+      "category": "item",
+      "version": 2,
+      "compendium": {
+        "id": "homebrew/item/hb-w7kq3m2zta",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "item",
+        "name_en": "Wand of Copper Sparks",
+        "name_uk": "Жезл мідних іскор",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-w7kq3m2zta",
+        "page": null,
+        "text_en": "Жезл із темного ясена, оповитий мідним дротом; між витками бігають іскри.\n\nЖезл має 7 зарядів. Поки ви налаштовані на нього, можете дією витратити заряди, щоб накласти з нього закляття: *блискавка* (3 заряди, КС ваших заклять) або *хвиля грому* (1 заряд, КС 15).\n\n**Іскровий розряд.** Дією ви витрачаєте 1 заряд і випускаєте іскру в істоту в межах 60 футів: +5 до влучання, 2к8 шкоди блискавкою.\n\nЖезл відновлює 1к6 + 1 витрачених зарядів щодня на світанку. Якщо ви витратили останній заряд, киньте к20: на 1 жезл розсипається на попіл.",
+        "text_uk": "Жезл із темного ясена, оповитий мідним дротом; між витками бігають іскри.\n\nЖезл має 7 зарядів. Поки ви налаштовані на нього, можете дією витратити заряди, щоб накласти з нього закляття: *блискавка* (3 заряди, КС ваших заклять) або *хвиля грому* (1 заряд, КС 15).\n\n**Іскровий розряд.** Дією ви витрачаєте 1 заряд і випускаєте іскру в істоту в межах 60 футів: +5 до влучання, 2к8 шкоди блискавкою.\n\nЖезл відновлює 1к6 + 1 витрачених зарядів щодня на світанку. Якщо ви витратили останній заряд, киньте к20: на 1 жезл розсипається на попіл.",
+        "data": {
+          "item_type": "wand",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null,
+          "item_base": {
+            "kind": "other"
+          },
+          "effects": {
+            "format": 1,
+            "active": "attuned",
+            "charges": {
+              "max": 7,
+              "recharge": {
+                "on": "dawn",
+                "amount": "1d6+1"
+              },
+              "on_empty": "Киньте к20: на 1 жезл розсипається на попіл."
+            },
+            "grants": [
+              {
+                "id": "lightning-bolt",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Lightning Bolt"
+                },
+                "cast_level": 3,
+                "cost": {
+                  "charges": 3
+                },
+                "dc": "own"
+              },
+              {
+                "id": "thunderwave",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Thunderwave"
+                },
+                "cast_level": 1,
+                "cost": {
+                  "charges": 1
+                },
+                "dc": 15
+              },
+              {
+                "id": "spark",
+                "type": "action",
+                "name": "Іскровий розряд",
+                "text": "Іскра б'є в істоту в межах 60 футів.",
+                "activation": "action",
+                "cost": {
+                  "charges": 1
+                },
+                "attack": {
+                  "bonus": 5
+                },
+                "damage": {
+                  "dice": "2d8",
+                  "type": "lightning"
+                },
+                "range": "60 футів"
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": null,
+      "source": {
+        "document_key": "fbt",
+        "document_title": "Frontier Border Tales",
+        "publisher": "Example Press",
+        "authors": "A. Author, B. Writer and C. Editor",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://example.org/fbt/wand-of-copper-sparks"
+      }
+    },
+    {
+      "id": "hb-p4dn6r2xle",
+      "category": "item",
+      "version": 1,
+      "compendium": {
+        "id": "homebrew/item/hb-p4dn6r2xle",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "item",
+        "name_en": "Dawnforged Plate",
+        "name_uk": "Латні обладунки світанку",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-p4dn6r2xle",
+        "page": null,
+        "text_en": "Латні обладунки, на нагруднику яких викарбувано схід сонця. Поки ви їх носите, ви отримуєте +1 до КЗ і маєте опір шкоді випромінюванням.",
+        "text_uk": "Латні обладунки, на нагруднику яких викарбувано схід сонця. Поки ви їх носите, ви отримуєте +1 до КЗ і маєте опір шкоді випромінюванням.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Plate",
+          "group": null,
+          "cost": null,
+          "weight": "65 lb.",
+          "armor_class": "18",
+          "damage": null,
+          "properties": null,
+          "stealth": "disadvantage",
+          "strength": "15",
+          "item_base": {
+            "kind": "armor",
+            "key": "plate"
+          },
+          "magic_bonus": 1,
+          "effects": {
+            "format": 1,
+            "active": "equipped",
+            "grants": [
+              {
+                "id": "radiant-resistance",
+                "type": "defense",
+                "mode": "resistance",
+                "damage": [
+                  "radiant"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": null,
+      "source": {
+        "document_key": "fbt",
+        "document_title": "Frontier Border Tales",
+        "publisher": "Example Press",
+        "authors": "A. Author, B. Writer and C. Editor",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://example.org/fbt/dawnforged-plate"
+      }
+    },
+    {
+      "id": "hb-f2tgm5k7qa",
+      "category": "feat",
+      "version": 1,
+      "compendium": {
+        "id": "homebrew/feat/hb-f2tgm5k7qa",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "feat",
+        "name_en": "Road-Hardened",
+        "name_uk": "Загартований дорогою",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-f2tgm5k7qa",
+        "page": null,
+        "text_en": "Роки на прикордонних дорогах загартували вас.\n\n* Збільште Силу або Спритність на 1, до максимуму 20.\n* Ви отримуєте володіння навичкою Виживання.",
+        "text_uk": "Роки на прикордонних дорогах загартували вас.\n\n* Збільште Силу або Спритність на 1, до максимуму 20.\n* Ви отримуєте володіння навичкою Виживання.",
+        "data": {
+          "prerequisite": null,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "asi",
+                "type": "ability",
+                "mode": "bonus",
+                "value": 1,
+                "cap": 20,
+                "choose": {
+                  "count": 1,
+                  "from": [
+                    "str",
+                    "dex"
+                  ]
+                }
+              },
+              {
+                "id": "survival",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "survival"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": null
+    },
+    {
+      "id": "hb-s3vh7c2wne",
+      "category": "subclass",
+      "version": 1,
+      "compendium": {
+        "id": "homebrew/subclass/hb-s3vh7c2wne",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "subclass",
+        "name_en": "Silent Watch",
+        "name_uk": "Тиха варта",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-s3vh7c2wne",
+        "page": null,
+        "text_en": "Тиха варта стереже межу між лісом і тим, що живе за ним.\n\n### Нічний дозор (3-й рівень)\n\nВи отримуєте володіння навичкою Уважність і темний зір на 60 футів.\n\n### Мовчазний знак (7-й рівень)\n\nБонусною дією ви позначаєте істоту, яку бачите; до кінця вашого наступного ходу вона не може сховатися від вас.",
+        "text_uk": "Тиха варта стереже межу між лісом і тим, що живе за ним.\n\n### Нічний дозор (3-й рівень)\n\nВи отримуєте володіння навичкою Уважність і темний зір на 60 футів.\n\n### Мовчазний знак (7-й рівень)\n\nБонусною дією ви позначаєте істоту, яку бачите; до кінця вашого наступного ходу вона не може сховатися від вас.",
+        "data": {
+          "class": "ranger",
+          "level": 3,
+          "homebrew": {
+            "format": 2,
+            "features": [
+              {
+                "name": "Нічний дозор",
+                "level": 3,
+                "text": "Ви отримуєте володіння навичкою Уважність і темний зір на 60 футів.",
+                "effects": {
+                  "format": 1,
+                  "grants": [
+                    {
+                      "id": "watch-perception",
+                      "type": "proficiency",
+                      "level": 3,
+                      "category": "skill",
+                      "keys": [
+                        "perception"
+                      ]
+                    },
+                    {
+                      "id": "watch-darkvision",
+                      "type": "sense",
+                      "level": 3,
+                      "sense": "darkvision",
+                      "range": 60
+                    }
+                  ],
+                  "coverage": "full"
+                }
+              },
+              {
+                "name": "Мовчазний знак",
+                "level": 7,
+                "text": "Бонусною дією ви позначаєте істоту, яку бачите; до кінця вашого наступного ходу вона не може сховатися від вас.",
+                "uses": "wis_mod",
+                "per": "long"
+              }
+            ]
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": null,
+      "source": {
+        "document_key": "fbt",
+        "document_title": "Frontier Border Tales",
+        "publisher": "Example Press",
+        "authors": "A. Author, B. Writer and C. Editor",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://example.org/fbt/silent-watch"
+      }
+    },
+    {
+      "id": "hb-c6mz2q4yho",
+      "category": "item",
+      "version": 3,
+      "compendium": {
+        "id": "homebrew/item/hb-c6mz2q4yho",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "item",
+        "name_en": "Rivermist Cloak",
+        "name_uk": "Плащ річкового туману",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-c6mz2q4yho",
+        "page": null,
+        "text_en": "Сірий плащ, що пахне річковим туманом. Поки ви його носите, ви отримуєте +2 до перевірок Спритності (Скритність). У тумані, диму чи сутінках ви маєте перевагу на ці перевірки.\n\nРаз на день ви можете обернутися хмаркою туману на 1 хвилину, як закляття *газова форма*, але лише на себе й без витрати комірки.",
+        "text_uk": "Сірий плащ, що пахне річковим туманом. Поки ви його носите, ви отримуєте +2 до перевірок Спритності (Скритність). У тумані, диму чи сутінках ви маєте перевагу на ці перевірки.\n\nРаз на день ви можете обернутися хмаркою туману на 1 хвилину, як закляття *газова форма*, але лише на себе й без витрати комірки.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null,
+          "item_base": {
+            "kind": "other"
+          },
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "stealth-bonus",
+                "type": "bonus",
+                "target": "skill:stealth",
+                "value": 2
+              },
+              {
+                "id": "mist-advantage",
+                "type": "note",
+                "place": "skills",
+                "text": "Скритність: перевага в тумані, диму чи сутінках."
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": null
+    },
+    {
+      "id": "hb-k5rj2b7vdu",
+      "category": "item",
+      "version": 1,
+      "compendium": {
+        "id": "homebrew/item/hb-k5rj2b7vdu",
+        "schema": "compendium-entry/1",
+        "source_id": "homebrew",
+        "category": "item",
+        "name_en": "Crown of the Mountain King",
+        "name_uk": "Вінець гірського короля",
+        "edition": "2014",
+        "license": "homebrew",
+        "url": "https://homebrew.voronin.app/e/hb-k5rj2b7vdu",
+        "page": null,
+        "text_en": "Кам'яний вінець, вирізьблений гномами з серця гори. Поки ви налаштовані на нього:\n\n* ваша Статура стає 19 (якщо вона вже не вища);\n* ви отримуєте +1 до рятівних кидків Статури;\n* ви бачите в темряві на 60 футів;\n* без обладунків ваш КЗ дорівнює 12 + модифікатор Спритності (не більше +2) + модифікатор Статури.",
+        "text_uk": "Кам'яний вінець, вирізьблений гномами з серця гори. Поки ви налаштовані на нього:\n\n* ваша Статура стає 19 (якщо вона вже не вища);\n* ви отримуєте +1 до рятівних кидків Статури;\n* ви бачите в темряві на 60 футів;\n* без обладунків ваш КЗ дорівнює 12 + модифікатор Спритності (не більше +2) + модифікатор Статури.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null,
+          "item_base": {
+            "kind": "other"
+          },
+          "effects": {
+            "format": 1,
+            "active": "attuned",
+            "grants": [
+              {
+                "id": "con-set",
+                "type": "ability",
+                "ability": "con",
+                "mode": "set",
+                "value": 19
+              },
+              {
+                "id": "con-save",
+                "type": "bonus",
+                "target": "saving_throws:con",
+                "value": 1
+              },
+              {
+                "id": "stone-sight",
+                "type": "sense",
+                "sense": "darkvision",
+                "range": 60
+              },
+              {
+                "id": "stone-skin",
+                "type": "armor_class",
+                "mode": "base",
+                "value": 12,
+                "add": [
+                  "dex",
+                  "con"
+                ],
+                "max_dex": 2,
+                "when": [
+                  "unarmored"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        "status": "verified",
+        "fetched_at": null,
+        "notes": []
+      },
+      "mechanics": null,
+      "source": {
+        "document_key": "fbt",
+        "document_title": "Frontier Border Tales",
+        "publisher": "Example Press",
+        "authors": "A. Author, B. Writer and C. Editor",
+        "game_system": "5e-2014",
+        "license": "CC-BY-4.0",
+        "url": "https://example.org/fbt/crown-of-the-mountain-king"
+      }
+    }
+  ]
+}

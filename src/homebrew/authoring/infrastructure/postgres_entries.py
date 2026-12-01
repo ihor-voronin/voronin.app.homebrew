@@ -4,12 +4,14 @@ on exit (`lambda: psycopg.connect(url)`)."""
 
 from collections.abc import Callable, Collection, Iterator
 from contextlib import AbstractContextManager, contextmanager, nullcontext
+from dataclasses import replace
 from datetime import datetime
 
 import psycopg
 from psycopg.types.json import Jsonb
 
 from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.effects import SLICE_KEYS
 from homebrew.authoring.domain.entry import (
     DraftHash,
     EntrySource,
@@ -51,6 +53,22 @@ PUBLIC = (
     "LEFT JOIN entry_sources s ON s.entry_id = e.id "
     "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
 )
+#: What the catalog's effect facets read of a record (`effects.effects_slice`, built here in SQL): the `data` keys
+#: `SLICE_KEYS` (JSON null when missing) and, per feature in order, its block and whether its text is not blank
+#: (`features`), never the features' texts themselves.
+FEATURES = "v.compendium->'data'->'homebrew'->'features'"
+EFFECTS_SLICE = (
+    "jsonb_build_object("
+    + ", ".join(f"'{key}', v.compendium->'data'->'{key}'" for key in SLICE_KEYS)
+    + ", 'features', (SELECT coalesce(jsonb_agg(jsonb_build_object('effects', f.value->'effects', 'has_text', "
+    "coalesce(jsonb_typeof(f.value->'text') = 'string' AND btrim(f.value->>'text') <> '', false)) "
+    "ORDER BY f.n), '[]') "
+    f"FROM jsonb_array_elements(CASE WHEN jsonb_typeof({FEATURES}) = 'array' THEN {FEATURES} ELSE '[]' END) "
+    "WITH ORDINALITY AS f (value, n)))"
+)
+#: `PUBLIC`, then the latest version's description and its effects' slice: one entry only (`public_entry`), never the
+#: whole list.
+PUBLIC_ONE = PUBLIC.replace(" FROM entries e ", f", v.compendium->>'text_uk', {EFFECTS_SLICE} FROM entries e ", 1)
 #: The names of the latest version of the public, published, live entries of one category (`public_names`).
 PUBLIC_NAMES = (
     "SELECT e.id, v.compendium->>'name_uk', v.compendium->>'name_en' "
@@ -191,10 +209,17 @@ class PostgresEntryStore:
             rows = conn.execute(PUBLIC + where + "ORDER BY v.published_at DESC, e.id", params).fetchall()
         return [_public(row) for row in rows]
 
+    def public_entries_after(self, after: str | None, limit: int) -> list[PublicEntry]:
+        with self._connection() as conn:
+            rows = conn.execute(PUBLIC + "AND e.id > %s ORDER BY e.id LIMIT %s", (after or "", limit)).fetchall()
+        return [_public(row) for row in rows]
+
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         with self._connection() as conn:
-            row = conn.execute(PUBLIC + "AND e.id = %s", (str(entry_id),)).fetchone()
-        return _public(row) if row else None
+            row = conn.execute(PUBLIC_ONE + "AND e.id = %s", (str(entry_id),)).fetchone()
+        if row is None:
+            return None
+        return replace(_public(row[:-2]), text_uk=row[-2] or "", effects_record=_effects_record(row[-1]))
 
     def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
         with self._connection() as conn:
@@ -392,6 +417,20 @@ def _public(row: tuple) -> PublicEntry:
     return PublicEntry(
         id_, author_sub, category, show_author, latest, published, name_uk, name_en, facets, game_system
     )
+
+
+def _effects_record(found: dict) -> dict:
+    """`EFFECTS_SLICE`'s object as `effects_slice` gives it: the keys that are there, the features under
+    `homebrew.features` (a feature's `effects` only when it has a block)."""
+    data = {key: found[key] for key in SLICE_KEYS if found.get(key) is not None}
+    if found.get("features"):
+        data["homebrew"] = {
+            "features": [
+                {key: value for key, value in feature.items() if key != "effects" or value is not None}
+                for feature in found["features"]
+            ]
+        }
+    return {"data": data}
 
 
 def _entry(row: tuple) -> HomebrewEntry:

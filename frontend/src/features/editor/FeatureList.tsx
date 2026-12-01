@@ -1,7 +1,10 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import type { Draft } from "../../api/client";
 import { Button, Field } from "../../brand";
+import type { Errors } from "./draft";
+import { EffectsBlock } from "./effects/EffectsBlock";
+import { type Effects, effectsOf, idsOf } from "../effects/model";
 import { BoolField, BoundedIntField } from "./fields";
 import { RULES } from "./rules";
 
@@ -18,12 +21,13 @@ export const USES_SCALING = [
 export type UsesScaling = (typeof USES_SCALING)[number]["value"];
 
 /** One feature of a class, subclass or species, as the server's `Feature`: `uses` is per short or long rest, `count`
- * a number from 1 or a scaling (`USES_SCALING`). */
+ * a number from 1 or a scaling (`USES_SCALING`); `effects`, when it grants anything the sheet applies (from its level). */
 export interface Feature {
   name: string;
   level: number;
   text_uk: string;
   uses: { count: number | UsesScaling; per: "short" | "long" } | null;
+  effects?: Effects;
 }
 
 const NEW_NAME = "Нове вміння";
@@ -73,14 +77,35 @@ export interface FeatureListProps {
   /** The level a new feature starts at (a subclass's own level); otherwise the last feature's level, or 1. */
   firstLevel?: number | null;
   hint?: string;
+  /** The server's problems by path: a feature's effects show theirs (`features.<i>.effects…`). */
+  errors?: Errors;
+  /** Where the sheet says a feature's effects come from: «від підкласу «X»». */
+  source?: string;
 }
 
 /** The leveled features: name, level, text and, if the feature is limited, how many uses (a number, the proficiency
  * bonus or an ability modifier) per short or long rest. The sheet tracks the uses (`data.homebrew.features` of the published record). */
-export function FeatureList({ value, onChange, firstLevel, hint }: FeatureListProps) {
+export function FeatureList({ value, onChange, firstLevel, hint, errors = {}, source = "від уміння" }: FeatureListProps) {
   const change = (index: number, patch: Partial<Feature>) =>
     onChange(value.map((feature, at) => (at === index ? { ...feature, ...patch } : feature)));
+  /** A feature's effects; `null` takes the key out (a feature without effects stays as it was stored). */
+  const setEffects = (index: number, effects: Effects | null) =>
+    onChange(
+      value.map((feature, at) => {
+        if (at !== index) return feature;
+        const { effects: _old, ...rest } = feature;
+        return effects ? { ...rest, effects } : rest;
+      }),
+    );
+  /** The ids of the other features' effects: an id is unique in the whole record. */
+  const idsBesides = (index: number) => value.flatMap((feature, at) => (at === index ? [] : idsOf(effectsOf(feature.effects))));
   const titleId = useId();
+  // The features have no id: each fieldset keeps a key of its own across removals (a card's typed text and focus stay
+  // with its feature). A list changed from outside (a restored draft) gets new keys.
+  const counter = useRef(0);
+  const fresh = (n: number) => Array.from({ length: n }, () => (counter.current += 1));
+  const [keys, setKeys] = useState<number[]>(() => fresh(value.length));
+  if (keys.length !== value.length) setKeys(fresh(value.length));
   const nextLevel = value.length > 0 ? value[value.length - 1].level : (firstLevel ?? 1);
 
   return (
@@ -90,7 +115,7 @@ export function FeatureList({ value, onChange, firstLevel, hint }: FeatureListPr
       </h2>
       {hint ? <p className="vo-hint">{hint}</p> : null}
       {value.map((feature, index) => (
-        <fieldset key={index} className="vo-fieldset app-feature">
+        <fieldset key={keys[index] ?? `new-${index}`} className="vo-fieldset app-feature">
           <legend className="vo-label">Вміння {index + 1}</legend>
           <div className="app-feature-head">
             <NameInput value={feature.name} onChange={(name) => change(index, { name })} />
@@ -152,13 +177,26 @@ export function FeatureList({ value, onChange, firstLevel, hint }: FeatureListPr
               />
             </div>
           ) : null}
+          <EffectsBlock
+            nested
+            value={effectsOf(feature.effects)}
+            onChange={(effects) => setEffects(index, effects)}
+            path={`features.${index}.effects`}
+            errors={errors}
+            source={source}
+            takenIds={idsBesides(index)}
+            minLevel={feature.level}
+          />
           <div className="vo-actions">
             <Button
               type="button"
               variant="ghost"
               className="vo-btn-sm"
               aria-label={`Прибрати вміння «${feature.name}»`}
-              onClick={() => onChange(value.filter((_, at) => at !== index))}
+              onClick={() => {
+                setKeys(keys.filter((_, at) => at !== index));
+                onChange(value.filter((_, at) => at !== index));
+              }}
             >
               Прибрати
             </Button>
@@ -169,7 +207,10 @@ export function FeatureList({ value, onChange, firstLevel, hint }: FeatureListPr
         <Button
           type="button"
           variant="secondary"
-          onClick={() => onChange([...value, { name: NEW_NAME, level: nextLevel, text_uk: "", uses: null }])}
+          onClick={() => {
+            setKeys([...keys, ...fresh(1)]);
+            onChange([...value, { name: NEW_NAME, level: nextLevel, text_uk: "", uses: null }]);
+          }}
         >
           Додати вміння
         </Button>

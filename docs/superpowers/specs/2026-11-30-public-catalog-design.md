@@ -41,7 +41,8 @@ shop window: a visitor who is not signed in sees that there is real content and 
 
 - Meilisearch or any search service. The catalog's search goes through one port (`CatalogSearch`) so a service
   can replace it later without touching the API or the page.
-- Ratings, comments, complaints/moderation, collections, author pages, sorting by popularity.
+- Ratings, comments, complaints/moderation, collections, author pages. (Sorting by popularity was an anti-goal here;
+  the owner added «Найчастіше додають», by library count, on 2026-12-02: `2026-12-02-granted-effects-analysis.md` §5.4.)
 - Forks of others' entries from the catalog (stage 2 as before).
 
 ## Anti-goals

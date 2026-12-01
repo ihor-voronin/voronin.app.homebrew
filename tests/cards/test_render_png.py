@@ -186,3 +186,24 @@ def test_subclass_of_an_own_class_names_no_raw_id() -> None:
     values = {fact.label: fact.value for fact in facts(card(category="subclass", data=data))}
 
     assert values["Клас"] == "Клас автора (homebrew)"
+
+
+def test_an_item_with_a_base_and_charges_says_what_it_gives() -> None:
+    data = {
+        "item_type": "armor",
+        "rarity": "rare",
+        "item_base": {"kind": "armor", "key": "plate"},
+        "magic_bonus": 1,
+        "effects": {"format": 1, "charges": {"max": 7, "recharge": {"on": "dawn"}}, "grants": [], "coverage": "full"},
+    }
+
+    values = {fact.label: fact.value for fact in facts(card(category="item", data=data))}
+
+    assert values["Дає"] == "Обладунок +1 · 7 зарядів"
+    assert PillowCardRenderer().render(card(category="item", data=data)).startswith(bytes([0x89]) + b"PNG")
+
+
+def test_an_item_without_effects_has_no_gives_line() -> None:
+    labels = [fact.label for fact in facts(card(category="item", data={"item_type": "ring"}))]
+
+    assert "Дає" not in labels

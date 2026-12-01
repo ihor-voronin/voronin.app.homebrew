@@ -1,4 +1,4 @@
-`compendium-format.json`, `compendium-entry.schema.json`, `mechanics-format.json` and `fixtures/homebrew/` are byte copies of dnd-sheet `contract/` at commit `fa3b66b` (dnd main; its `contract/` differs from `a5f4f24` only in `wave2-library.json`).
+`compendium-format.json`, `compendium-entry.schema.json`, `mechanics-format.json`, `effects.schema.json` and `fixtures/homebrew/` are byte copies of dnd-sheet `contract/` at commit `8f15413` (dnd main; its `contract/` adds the effects contract to `fa3b66b`: `effects.schema.json`, `effects-library.json`, the `effects` section of `compendium-format.json`; `8f15413` allows a magic bonus on ammunition).
 
 # Format contract
 
@@ -12,6 +12,8 @@ entries, so the format is dnd-sheet's, not ours:
 | `mechanics-format.json` | the required fields of the class, species and background mechanics records, and the `rules` bounds and `skills` |
 | `fixtures/homebrew/records.json` | dnd-sheet's examples of homebrew records; every one passes our contract |
 | `fixtures/homebrew/wave2-library.json` | library items of format 2 (species, subspecies on a homebrew and on a dnd parent, subclasses with prepared and expanded spells), compendium and mechanics; checked by our contract |
+| `effects.schema.json` | JSON Schema 2020-12 of what a record grants a character: `$defs.effects` (`data.effects`, `data.homebrew.features[].effects`), `$defs.item_base`, `$defs.magic_bonus`; the rules the schema can't say are in `compendium-format.json → effects.rules` |
+| `fixtures/homebrew/effects-library.json` | records with effects (item with charges and spells, armor with a base and a bonus, feat with a choice, subclass feature effects, a partial item); checked by our contract and built by our builder |
 
 The copies are never edited here. `tests/authoring/test_contract.py` pins their SHA-256, so a
 changed byte fails the tests. To take a newer contract, copy the files again from a dnd-sheet commit

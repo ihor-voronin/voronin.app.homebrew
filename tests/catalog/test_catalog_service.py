@@ -1,15 +1,24 @@
 """`CatalogService` and its event handlers on an in-memory store and a fake source."""
 
+from collections.abc import Iterator
 from dataclasses import replace
 from datetime import UTC, datetime
 
 import pytest
 
-from homebrew.catalog.application.service import PAGE_SIZE, CatalogService, subscribe
+from homebrew.catalog.application.service import PAGE_SIZE, RECONCILE_BATCH, CatalogService, subscribe
 from homebrew.catalog.domain.catalog import CatalogEntry, CatalogQuery
 from homebrew.catalog.domain.errors import InvalidPage, SignInRequired
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
-from homebrew.shared.events import AccountsMerged, EntryArchived, EventBus, SharingChanged, VersionPublished
+from homebrew.shared.events import (
+    AccountsMerged,
+    EntryArchived,
+    EntrySaved,
+    EntryUnsaved,
+    EventBus,
+    SharingChanged,
+    VersionPublished,
+)
 
 ALICE, BOB = "sub-alice", "sub-bob"
 
@@ -29,21 +38,29 @@ def row(entry_id: str, author: str = ALICE, *, day: int = 1, **facets: str | int
 
 
 class FakeSource:
-    """What authoring says is public right now; tests flip entries in and out."""
+    """What authoring says is public right now; tests flip entries in and out. As authoring: one entry comes with
+    its description (`""` when it has none), the list of all of them without."""
 
     def __init__(self) -> None:
         self.public: dict[str, CatalogEntry] = {}
+        self.batch_sizes: list[int] = []
 
     def entry(self, entry_id: str) -> CatalogEntry | None:
-        return self.public.get(entry_id)
+        found = self.public.get(entry_id)
+        return replace(found, text_uk=found.text_uk or "") if found else None
 
-    def all(self) -> list[CatalogEntry]:
-        return list(self.public.values())
+    def batches(self, size: int) -> Iterator[list[CatalogEntry]]:
+        self.batch_sizes.append(size)
+        rows = [replace(entry, text_uk=None) for _, entry in sorted(self.public.items())]
+        for start in range(0, len(rows), size):
+            yield rows[start : start + size]
 
 
 class World:
     def __init__(self) -> None:
-        self.store = InMemoryCatalogStore()
+        #: Who holds each entry in their library.
+        self.saves: dict[str, set[str]] = {}
+        self.store = InMemoryCatalogStore(lambda entry_id: self.saves.get(entry_id, set()))
         self.source = FakeSource()
         self.reported: list[BaseException] = []
         self.service = CatalogService(self.store, self.source, self.reported.append)
@@ -198,3 +215,184 @@ def test_store_filters_and_sitemap(world: World) -> None:
     assert [e.entry_id for e in world.store.search(CatalogQuery(q="aaaa"), 10).items] == ["hb-aaaaaaaaaa"]
     assert [i for i, _ in world.store.sitemap(0, 1)] == ["hb-bbbbbbbbbb"]
     assert [i for i, _ in world.store.sitemap(1, 5)] == ["hb-aaaaaaaaaa"]
+
+
+# --- «Найчастіше додають» and the description search ----------------------------------------------------------------
+
+
+def counts(world: World) -> dict[str, int]:
+    return {e.entry_id: e.library_count for e in world.store.search(CatalogQuery(), 1000).items}
+
+
+def test_saves_and_unsaves_recount_the_row(world: World) -> None:
+    world.source.public["hb-aaaaaaaaaa"] = row("hb-aaaaaaaaaa", ALICE)
+    world.service.refresh("hb-aaaaaaaaaa")
+
+    world.saves["hb-aaaaaaaaaa"] = {BOB}
+    world.bus.publish(EntrySaved(sub=BOB, entry_id="hb-aaaaaaaaaa"))
+    assert counts(world) == {"hb-aaaaaaaaaa": 1}
+
+    world.saves["hb-aaaaaaaaaa"] = set()
+    world.bus.publish(EntryUnsaved(sub=BOB, entry_id="hb-aaaaaaaaaa"))
+    assert counts(world) == {"hb-aaaaaaaaaa": 0}
+
+    world.bus.publish(EntrySaved(sub=BOB, entry_id="hb-unknown000"))  # no row: nothing to count, no failure
+    assert counts(world) == {"hb-aaaaaaaaaa": 0}
+
+
+def test_the_authors_own_save_does_not_count(world: World) -> None:
+    world.saves["hb-aaaaaaaaaa"] = {ALICE, BOB, "sub-carol"}
+    world.source.public["hb-aaaaaaaaaa"] = row("hb-aaaaaaaaaa", ALICE)
+
+    world.service.refresh("hb-aaaaaaaaaa")  # a row written by a refresh is counted too
+
+    assert counts(world) == {"hb-aaaaaaaaaa": 2}
+
+
+def test_a_failing_recount_never_fails_the_save_and_is_reported(world: World) -> None:
+    def broken(entry_id: str) -> None:
+        raise RuntimeError("database down")
+
+    world.store.recount = broken  # type: ignore[method-assign]
+
+    world.bus.publish(EntrySaved(sub=BOB, entry_id="hb-aaaaaaaaaa"))  # no raise
+
+    assert [str(error) for error in world.reported] == ["database down"]
+
+
+def test_a_merge_counts_again_and_a_save_of_ones_own_entry_stops_counting(world: World) -> None:
+    world.source.public["hb-aaaaaaaaaa"] = row("hb-aaaaaaaaaa", ALICE)
+    world.saves["hb-aaaaaaaaaa"] = {BOB, "sub-carol"}
+    world.service.rebuild_if_empty()
+    assert counts(world) == {"hb-aaaaaaaaaa": 2}
+
+    world.saves["hb-aaaaaaaaaa"] = {ALICE, "sub-carol"}  # the library moved Bob's save to Alice first
+    world.bus.publish(AccountsMerged(from_sub=BOB, to_sub=ALICE))
+
+    assert counts(world) == {"hb-aaaaaaaaaa": 1}
+
+
+def test_reconcile_counts_every_row_and_fills_the_missing_descriptions(world: World) -> None:
+    world.store.upsert(row("hb-aaaaaaaaaa"))  # a row from before descriptions were searched
+    world.source.public["hb-aaaaaaaaaa"] = replace(row("hb-aaaaaaaaaa"), text_uk="Хмара отрути.")
+    world.source.public["hb-bbbbbbbbbb"] = replace(row("hb-bbbbbbbbbb", day=2), text_uk="Стіна вогню.")
+    world.saves["hb-bbbbbbbbbb"] = {BOB}
+
+    assert world.service.reconcile() == 2
+
+    assert counts(world) == {"hb-aaaaaaaaaa": 0, "hb-bbbbbbbbbb": 1}
+    assert world.store.unread() == set()
+    found = world.service.search(CatalogQuery(q="отрути", in_text=True), signed_in=False).items
+    assert [e.entry_id for e in found] == ["hb-aaaaaaaaaa"]
+
+
+def test_the_bulk_list_keeps_a_description_of_the_same_version_only(world: World) -> None:
+    world.source.public["hb-aaaaaaaaaa"] = replace(row("hb-aaaaaaaaaa"), text_uk="Хмара отрути.")
+    world.service.refresh("hb-aaaaaaaaaa")
+
+    world.store.upsert(replace(row("hb-aaaaaaaaaa"), text_uk=None))  # the same version without the text
+    assert world.store.unread() == set()
+
+    world.store.upsert(replace(row("hb-aaaaaaaaaa"), latest_version=2, text_uk=None))  # a newer one
+    assert world.store.unread() == {"hb-aaaaaaaaaa"}
+
+
+def test_popular_orders_fewer_than_five_players_as_none(world: World) -> None:
+    """One save and four saves both sort as none: the order must not tell one player's library; ties newest first."""
+    world.source.public["hb-aaaaaaaaaa"] = row("hb-aaaaaaaaaa", day=1)
+    world.source.public["hb-bbbbbbbbbb"] = row("hb-bbbbbbbbbb", day=2)
+    world.source.public["hb-cccccccccc"] = row("hb-cccccccccc", day=3)  # the newest
+    world.saves["hb-aaaaaaaaaa"] = {f"sub-{n}" for n in range(4)}
+    world.saves["hb-bbbbbbbbbb"] = {"sub-1"}
+    world.service.reconcile()
+
+    popular = world.service.search(CatalogQuery(sort="popular"), signed_in=False).items
+    assert [e.entry_id for e in popular] == ["hb-cccccccccc", "hb-bbbbbbbbbb", "hb-aaaaaaaaaa"]
+
+    world.saves["hb-aaaaaaaaaa"].add("sub-4")  # five: now it counts
+    world.service.recount("hb-aaaaaaaaaa")
+    popular = world.service.search(CatalogQuery(sort="popular"), signed_in=False).items
+    assert [e.entry_id for e in popular] == ["hb-aaaaaaaaaa", "hb-cccccccccc", "hb-bbbbbbbbbb"]
+
+
+def test_reconcile_reads_the_source_in_batches(world: World) -> None:
+    for n in range(RECONCILE_BATCH * 2 + 1):
+        world.source.public[f"hb-{n:010d}"] = row(f"hb-{n:010d}", day=1 + n % 28)
+
+    assert world.service.reconcile() == RECONCILE_BATCH * 2 + 1
+
+    assert world.source.batch_sizes == [RECONCILE_BATCH]
+    assert len(world.ids()) == RECONCILE_BATCH * 2 + 1
+
+
+def test_one_failing_description_does_not_stop_the_others(world: World) -> None:
+    class Flaky(FakeSource):
+        def entry(self, entry_id: str) -> CatalogEntry | None:
+            if entry_id == "hb-bbbbbbbbbb":
+                raise RuntimeError("one bad record")
+            return super().entry(entry_id)
+
+    source = Flaky()
+    for entry_id in ("hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-cccccccccc"):
+        source.public[entry_id] = replace(row(entry_id), text_uk="Опис.")
+    service = CatalogService(world.store, source, world.reported.append)
+
+    assert service.reconcile() == 3
+
+    assert world.store.unread() == {"hb-bbbbbbbbbb"}  # the others were read; it waits for the next start
+    assert [str(error) for error in world.reported] == ["one bad record"]
+    assert sorted(world.ids()) == ["hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-cccccccccc"]
+
+
+EFFECTS = {"coverage": "full", "effects": ["sense"], "tags": ["senses"], "spells": []}
+
+
+def test_the_bulk_list_keeps_the_effect_facets_of_the_same_version_only(world: World) -> None:
+    """A batch has only the category's own facets (no body): the row keeps the effect facets its version was read
+    with, and a newer version has none until it is read whole."""
+    item = replace(row("hb-aaaaaaaaaa", rarity="rare"), category="item")
+    world.source.public[item.entry_id] = replace(item, facets=item.facets | EFFECTS, text_uk="Окуляри.")
+    world.service.refresh(item.entry_id)
+
+    world.store.upsert(replace(item, facets={"rarity": "uncommon", "tags": ["batch"]}))  # the same version, a batch
+    [kept] = world.service.search(CatalogQuery(kind="item", effect="sense"), signed_in=False).items
+    assert kept.facets == EFFECTS | {"rarity": "uncommon", "tags": ["batch"]}  # the batch's own keys win
+
+    world.store.upsert(replace(item, latest_version=2))  # a newer version, from a batch
+    assert world.service.search(CatalogQuery(effect="sense"), signed_in=False).items == []
+    assert world.store.unread() == {item.entry_id}
+
+    world.source.public[item.entry_id] = replace(world.source.public[item.entry_id], latest_version=2)
+    world.service.reconcile()
+    assert [e.entry_id for e in world.service.search(CatalogQuery(effect="sense"), signed_in=False).items] == [
+        item.entry_id
+    ]
+
+
+def test_a_newer_read_revision_reads_every_row_again(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    world.source.public["hb-aaaaaaaaaa"] = replace(row("hb-aaaaaaaaaa"), text_uk="Опис.")
+    world.service.reconcile()
+    assert world.store.unread() == set()
+
+    monkeypatch.setattr("homebrew.catalog.infrastructure.memory.READ_REVISION", 99)
+
+    assert world.store.unread() == {"hb-aaaaaaaaaa"}
+    world.service.reconcile()
+    assert world.store.unread() == set()
+
+
+def test_effect_filters_search_the_facets(world: World) -> None:
+    world.source.public["hb-aaaaaaaaaa"] = replace(row("hb-aaaaaaaaaa"), category="feat", facets=dict(EFFECTS))
+    world.source.public["hb-bbbbbbbbbb"] = replace(
+        row("hb-bbbbbbbbbb"), category="item", facets={"coverage": "none", "effects": [], "charges": False}
+    )
+    world.service.reconcile()
+
+    def found(**query: object) -> list[str]:
+        return [e.entry_id for e in world.service.search(CatalogQuery(**query), signed_in=False).items]
+
+    assert found(effect="sense") == ["hb-aaaaaaaaaa"]
+    assert found(tag="senses", coverage="full") == ["hb-aaaaaaaaaa"]
+    assert found(coverage="none") == ["hb-bbbbbbbbbb"]
+    assert found(kind="item", charges=False) == ["hb-bbbbbbbbbb"]
+    assert found(kind="item", charges=True) == []

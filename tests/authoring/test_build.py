@@ -398,6 +398,38 @@ def test_normalize_data_orders_keys_homebrew_last():
     assert data["a"] == 3
 
 
+def test_normalize_data_puts_the_effects_keys_after_the_categorys():
+    data = {"effects": {}, "homebrew": {}, "zzz": 1, "magic_bonus": 1, "b": 2, "item_base": {}, "a": 3}
+
+    assert list(normalize_data(data, ("a", "b"))) == [
+        "a",
+        "b",
+        "item_base",
+        "magic_bonus",
+        "effects",
+        "zzz",
+        "homebrew",
+    ]
+
+
+def test_effects_build_in_the_contracts_order_however_the_draft_was_stored(contract):
+    effects = {
+        "grants": [{"value": 1, "type": "bonus", "target": "saving_throws", "id": "saves"}],
+        "coverage": "full",
+        "format": 1,
+    }
+    draft = fixture("item")
+    draft = replace(draft, data={"effects": effects, "item_base": {"key": "plate", "kind": "armor"}, **draft.data})
+
+    compendium, _ = build_records(ENTRY_ID, "item", draft, contract)
+
+    data = compendium["data"]
+    assert list(data)[-2:] == ["item_base", "effects"]
+    assert list(data["effects"]) == ["format", "grants", "coverage"]
+    assert list(data["effects"]["grants"][0]) == ["id", "type", "target", "value"]
+    assert list(data["item_base"]) == ["kind", "key"]
+
+
 def test_subclass_features_go_to_text_without_mechanics():
     record = build_compendium(ENTRY_ID, "subclass", fixture("subclass"))
 

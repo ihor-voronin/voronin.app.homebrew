@@ -43,3 +43,65 @@ def test_events_from_authoring_reach_the_catalog() -> None:
 def test_catalog_is_off_without_a_store() -> None:
     app = create_app(make_settings(), deps=fake_deps())
     assert app.state.catalog is None
+
+
+def test_library_saves_reach_the_catalog_count_and_the_description_is_searchable() -> None:
+    deps = fake_deps(FixedClock(at(2026, 11, 30)))
+    library = deps.library
+    deps.catalog_store = InMemoryCatalogStore(
+        lambda entry_id: {sub for sub, saved in library.rows if saved == entry_id}  # type: ignore[attr-defined]
+    )
+    app = create_app(make_settings(), deps=deps)
+    alice = TestClient(app, base_url="https://testserver")
+    alice.cookies.set("homebrew_session", app.state.auth.sign_in(IdProfile("sub-alice", "Аліса", None, "s1"), "t"))
+    bob = TestClient(app, base_url="https://testserver")
+    bob.cookies.set("homebrew_session", app.state.auth.sign_in(IdProfile("sub-bob", "Боб", None, "s2"), "t"))
+    entry_id = alice.post("/api/v1/entries", json={"category": "spell", "draft": SPELL}).json()["id"]
+    alice.post(f"/api/v1/entries/{entry_id}/publish")
+    alice.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "public", "show_author": True})
+
+    def count() -> int:
+        [row] = deps.catalog_store.search(CatalogQuery(), 24).items
+        return row.library_count
+
+    assert bob.post(f"/api/v1/library/{entry_id}").status_code == 204
+    assert count() == 1
+    assert alice.post(f"/api/v1/library/{entry_id}").status_code == 204  # one's own: a no-op, never counted
+    assert count() == 1
+    assert bob.delete(f"/api/v1/library/{entry_id}").status_code == 204
+    assert count() == 0
+
+    word = SPELL["text_uk"].split()[-1].strip(".")
+    assert deps.catalog_store.search(CatalogQuery(q=word), 24).total == 0
+    assert deps.catalog_store.search(CatalogQuery(q=word, in_text=True), 24).total == 1
+
+
+ITEM = json.loads((Path(__file__).parents[1] / "authoring" / "fixtures" / "item.json").read_text("utf-8"))
+
+
+def test_a_published_item_is_filtered_by_what_it_gives() -> None:
+    """Authoring's real record, read through the adapter's `record_effects`: the facets, the chips, the filters."""
+    deps = fake_deps(FixedClock(at(2026, 11, 30)))
+    deps.catalog_store = InMemoryCatalogStore()
+    app = create_app(make_settings(), deps=deps)
+    client = TestClient(app, base_url="https://testserver")
+    client.cookies.set("homebrew_session", app.state.auth.sign_in(IdProfile("sub-alice", "Аліса", None, "s"), "t"))
+    goggles = {
+        "format": 1,
+        "grants": [{"id": "dark", "type": "sense", "sense": "darkvision", "range": 60}],
+        "coverage": "full",
+    }
+    draft = ITEM | {"data": ITEM["data"] | {"effects": goggles}}
+    entry_id = client.post("/api/v1/entries", json={"category": "item", "draft": draft}).json()["id"]
+    assert client.post(f"/api/v1/entries/{entry_id}/publish").status_code == 200
+    client.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "public", "show_author": True})
+
+    [item] = client.get("/api/v1/catalog", params={"kind": "item", "effect": "sense", "attunement": "0"}).json()[
+        "items"
+    ]
+
+    assert item["id"] == entry_id
+    assert item["gives"]["coverage"] == "full"
+    assert item["gives"]["grants"] == [{"type": "sense", "sense": "darkvision", "range": 60}]
+    assert client.get("/api/v1/catalog", params={"tag": "senses"}).json()["total"] == 1
+    assert client.get("/api/v1/catalog", params={"coverage": "none"}).json()["total"] == 0

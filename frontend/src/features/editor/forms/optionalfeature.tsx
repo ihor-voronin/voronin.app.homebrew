@@ -1,4 +1,5 @@
 import type { FormProps } from "../draft";
+import { RecordEffects } from "../effects/RecordEffects";
 import { dataBinding, LowerField, NameFields, TextBody, TextField } from "./common";
 
 /** Kinds of optional class features, as the compendium names them. */
@@ -26,6 +27,7 @@ export function OptionalFeatureForm(props: FormProps) {
       />
       <TextField label="Передумова" note="необов'язково" hint="Наприклад: рівень чаклуна 5." {...data.text("prerequisite")} />
       <TextBody {...props} hint="Що дає ця додаткова риса." />
+      <RecordEffects {...props} category="optionalfeature" />
     </>
   );
 }

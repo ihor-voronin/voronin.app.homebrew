@@ -16,13 +16,15 @@ ENTRY_ID = "hb-abcdefgh23"
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 
-# SHA-256 of dnd-sheet `git show fa3b66b:contract/<file>`: the copies stay byte for byte.
-DND_SHEET_FA3B66B = {
-    "compendium-format.json": "e2f0d401ea380757688e72bb13b32586c5df312cf54e396959d4f284277a32a9",
+# SHA-256 of dnd-sheet `git show 8f15413:contract/<file>`: the copies stay byte for byte.
+DND_SHEET_8F15413 = {
+    "compendium-format.json": "b3b1b6d913ce25d9551454d87546054023d5a53b5efc59e881d2c2d405be38cf",
     "compendium-entry.schema.json": "482cb4ce31dcb62e1822d58b8be8b241dbb499249e6348ebc0ccc4067a0f99c3",
     "mechanics-format.json": "12a955dee9215bb9cfc29715a13571b64a67013e543e08ff3bd8859a6de59e45",
     "fixtures/homebrew/records.json": "bddb47ca902695e1b59afb6b906b76af02f989414a17d7deda1e29091f4c9c63",
     "fixtures/homebrew/wave2-library.json": "032158da738169b060b295929d76cfef9d7b5c4214155a41bf5f99ace9475bac",
+    "effects.schema.json": "5bc813eff41b7c86228f97727ffc486e1605a8e8f3a671d90e5da010a4cf719a",
+    "fixtures/homebrew/effects-library.json": "d3b7fabbcbbaf8dbec88fd17b99364995151f108fc06e350193c5f655594d85d",
 }
 
 
@@ -43,14 +45,14 @@ def paths(problems: list[Problem]) -> list[str]:
 
 
 def test_contract_files_are_byte_copies_of_dnd_sheet():
-    for name, digest in DND_SHEET_FA3B66B.items():
+    for name, digest in DND_SHEET_8F15413.items():
         assert hashlib.sha256((repo_contract_dir() / name).read_bytes()).hexdigest() == digest, name
 
 
 def test_readme_names_the_source_commit():
     first_line = (repo_contract_dir() / "README.md").read_text(encoding="utf-8").splitlines()[0]
 
-    assert "fa3b66b" in first_line
+    assert "8f15413" in first_line
     assert "dnd-sheet" in first_line
 
 
@@ -759,3 +761,75 @@ def test_the_uses_scaling_is_the_contracts():
     assert item["uses?"].startswith("int >= 1 | proficiency_bonus | <str|dex|con|int|wis|cha>_mod")
     expected = ("proficiency_bonus", *(f"{ability}_mod" for ability in ("str", "dex", "con", "int", "wis", "cha")))
     assert expected == USES_SCALING
+
+
+# --- effects: compendium-format.json → effects, effects.schema.json -----------------
+
+
+def effects_library() -> list[dict]:
+    path = repo_contract_dir() / "fixtures" / "homebrew" / "effects-library.json"
+    return json.loads(path.read_text(encoding="utf-8"))["entries"]
+
+
+def effects_record(name_en: str) -> dict:
+    return copy.deepcopy(next(item for item in effects_library() if item["compendium"]["name_en"] == name_en))
+
+
+@pytest.mark.parametrize("item", effects_library(), ids=lambda item: item["id"])
+def test_dnd_sheets_effects_examples_pass(contract, item):
+    assert contract.problems(item["category"], item["compendium"], item["mechanics"]) == []
+
+
+def test_the_effects_schema_is_checked_in_data(contract):
+    item = effects_record("Dawnforged Plate")
+    data = item["compendium"]["data"]
+    data["magic_bonus"] = 4
+    data["item_base"] = {"kind": "armor", "key": "longsword"}
+    data["effects"]["grants"][0]["damage"] = ["sunlight"]
+
+    found = contract.problems("item", item["compendium"], None)
+
+    assert [(problem.path, problem.code) for problem in found] == [
+        ("data.effects.grants.0.damage.0", "effect_invalid"),
+        ("data.item_base.key", "effect_invalid"),
+        ("data.magic_bonus", "effect_invalid"),
+    ]
+
+
+def test_the_effects_schema_is_checked_in_a_format_2_feature(contract):
+    item = effects_record("Silent Watch")
+    feature = item["compendium"]["data"]["homebrew"]["features"][0]
+    feature["effects"]["grants"][1]["range"] = 1000
+    del feature["effects"]["coverage"]
+
+    found = contract.problems("subclass", item["compendium"], None)
+
+    assert [problem.path for problem in found] == [
+        "data.homebrew.features.0.effects.coverage",
+        "data.homebrew.features.0.effects.grants.1.range",
+    ]
+    assert found[1].message_uk == "Має бути не більше 300"
+
+
+@pytest.mark.parametrize(
+    ("category", "key"),
+    [("spell", "effects"), ("class", "effects"), ("feat", "item_base"), ("background", "magic_bonus")],
+)
+def test_effects_keys_only_where_the_contract_puts_them(contract, category, key):
+    compendium, mechanics = records(category)
+    compendium["data"][key] = {"format": 1, "grants": [], "coverage": "full"} if key == "effects" else 1
+
+    assert (f"data.{key}", "Невідоме поле: у форматі категорії його немає") in [
+        (problem.path, problem.message_uk) for problem in contract.problems(category, compendium, mechanics)
+    ]
+
+
+def test_feature_effects_only_in_the_feature_categories(contract):
+    item = effects_record("Silent Watch")
+    feature = item["compendium"]["data"]["homebrew"]["features"][0]
+    feature["foo"] = 1
+
+    found = contract.problems("subclass", item["compendium"], None)
+
+    assert [problem.path for problem in found] == ["data.homebrew.features.0"]
+    assert "можна effects" in found[0].message_uk

@@ -74,7 +74,18 @@ def test_catalog_is_indexable(w: World) -> None:
     assert re.search(r'<meta name="description" content="[^"]{80,}"', response.text)
 
 
-@pytest.mark.parametrize("query", ["q=x", "page=2", "kind=spell&q=", "anything"])
+@pytest.mark.parametrize(
+    "query",
+    [
+        "q=x",
+        "page=2",
+        "kind=spell&q=",
+        "sort=popular",
+        "q=x&in_text=1",
+        "kind=item&effect=sense&charges=1",
+        "anything",
+    ],
+)
 def test_catalog_with_a_query_is_noindex_follow_and_canonical(w: World, query: str) -> None:
     response = w.anon.get(f"/catalog?{query}")
 

@@ -3,5 +3,5 @@
 import "./react-global";
 import "voronin.app.brand/components";
 
-export const { Avatar, Button, Card, Checkbox, Dialog, EmptyState, Field, Notice, Radio, Row, Rows, Section, SiteFooter, SiteHeader, Spinner, Tabs, Tag } =
+export const { Avatar, Button, Card, Checkbox, Dialog, EmptyState, Field, Notice, Radio, Row, Rows, Section, SiteFooter, SiteHeader, Spinner, Switch, Tabs, Tag } =
   window.Voronin;

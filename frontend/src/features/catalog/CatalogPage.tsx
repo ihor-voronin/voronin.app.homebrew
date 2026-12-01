@@ -3,15 +3,30 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { track } from "../../analytics";
-import { catalogQuery, type CatalogParams, SIGN_IN_REQUIRED, searchCatalog } from "../../api/catalog";
-import { ApiError } from "../../api/client";
+import {
+  type CatalogItem,
+  catalogQuery,
+  type CatalogParams,
+  type CatalogSort,
+  EFFECT_FILTERS,
+  SIGN_IN_REQUIRED,
+  SORTS,
+  searchCatalog,
+} from "../../api/catalog";
+import { ApiError, getReferenceSpells } from "../../api/client";
 import { loginUrl } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
-import { Button, EmptyState, Field, Notice, Row, Rows, Spinner, Tag } from "../../brand";
+import { Button, EmptyState, Field, Notice, Row, Rows, Spinner, Switch, Tag } from "../../brand";
 import { useMe } from "../../session";
+import type { PreviewLabels } from "../effects/effectsPreview";
+import { isObject } from "../effects/model";
+import { useReferenceKeys } from "../effects/useReferenceKeys";
 import { isCategory, KINDS } from "../kinds";
 import { systemMarker } from "../systems";
 import "./catalog.css";
+import { activeFilters, EffectFilters, filterValue } from "./EffectFilters";
+import { KindIcon } from "./KindIcon";
+import { CoverageBadge, RowDetail } from "./RowGives";
 
 const DEBOUNCE_MS = 300;
 const MAX_Q = 100;
@@ -33,20 +48,79 @@ const LEVELS = [
   ...Array.from({ length: 9 }, (_, index) => ({ value: String(index + 1), label: `${index + 1}-й рівень` })),
 ];
 const ANY_RARITY = [{ value: "", label: "Будь-яка" }, ...RARITIES];
+/** The sorts; `new` with a query is the best matches first (then the newest), so it says so. */
+function sortOptions(searching: boolean): { value: CatalogSort; label: string }[] {
+  return [
+    { value: "new", label: searching ? "Найкращі збіги" : "Нові" },
+    { value: "name", label: "За назвою" },
+    { value: "popular", label: "Найчастіше додають" },
+  ];
+}
+/** «додали N» from this many players up (the server sends nothing smaller: one player's library stays private). */
+const ADDED_SHOWN_FROM = 5;
 
-/** What the address says, made safe: an unknown kind, a level outside a spell search or a stray rarity is dropped. */
+function isSort(value: string | null): value is CatalogSort {
+  return SORTS.some((sort) => sort === value);
+}
+
+/** The line under a result's name: the kind's words, the author when shown, «додали N» when N ≥ 5. */
+function rowText(item: CatalogItem): string {
+  const added = item.added != null && item.added >= ADDED_SHOWN_FROM ? `додали ${item.added}` : null;
+  return [item.line, item.author, added].filter(Boolean).join(" · ");
+}
+
+/**
+ * What the address says, made safe: an unknown kind, a level outside a spell search, a stray rarity, an unknown sort
+ * or an effect filter the kind does not take (or with a value the server does not know) is dropped.
+ */
 export function paramsOf(search: URLSearchParams): CatalogParams {
   const kind = search.get("kind");
+  const category = isCategory(kind) ? kind : null;
+  const filters = Object.fromEntries(EFFECT_FILTERS.map((name) => [name, filterValue(name, search.get(name), category)]));
   const level = Number(search.get("level"));
   const rarity = search.get("rarity");
   const page = Number(search.get("page"));
+  const sort = search.get("sort");
   return {
     q: (search.get("q") ?? "").trim().slice(0, MAX_Q),
     kind: isCategory(kind) ? kind : null,
     level: kind === "spell" && /^\d$/.test(search.get("level") ?? "") && Number.isInteger(level) && level >= 0 && level <= 9 ? level : null,
     rarity: kind === "item" && RARITIES.some((entry) => entry.value === rarity) ? rarity : null,
     page: Number.isInteger(page) && page >= 1 && page <= 1000 ? page : 1,
+    in_text: search.get("in_text") === "1",
+    sort: isSort(sort) ? sort : "new",
+    ...(filters as Partial<CatalogParams>),
   };
+}
+
+/** The chips' words: dnd's labels and the book spells' Ukrainian names, asked for only when a result needs them. */
+function useChipLabels(items: CatalogItem[] | undefined): PreviewLabels {
+  const gives = (items ?? []).map((item) => item.gives).filter((found) => found != null);
+  const { keys } = useReferenceKeys(gives.length > 0);
+  const named = gives.some((found) => found.grants.some((grant) => isObject(grant.spell) && typeof grant.spell.name_en === "string"));
+  const book = useQuery({ queryKey: ["reference-spells"], queryFn: getReferenceSpells, staleTime: Infinity, retry: 1, enabled: named });
+  return {
+    keys,
+    spellName: (ref) => {
+      if (isObject(ref) && typeof ref.name_en === "string") {
+        const name = ref.name_en;
+        return book.data?.find((spell) => spell.name_en === name)?.name_uk || name;
+      }
+      return "закляття"; // a homebrew spell: its name is on its own card
+    },
+  };
+}
+
+/** The row's end: the badge of what the sheet applies, and an open material's system other than 5e 2014. */
+function rowEnd(item: CatalogItem) {
+  const system = systemMarker(item.game_system);
+  if (!item.gives && !system) return undefined;
+  return (
+    <span className="app-row-tags">
+      {item.gives ? <CoverageBadge gives={item.gives} /> : null}
+      {system ? <Tag tone="warn">{system}</Tag> : null}
+    </span>
+  );
 }
 
 function Pager({ page, pages, go }: { page: number; pages: number; go: (page: number) => void }) {
@@ -65,7 +139,8 @@ function Pager({ page, pages, go }: { page: number; pages: number; go: (page: nu
   );
 }
 
-/** «Каталог»: the public entries, searchable by text, kind, spell level and item rarity. The address holds the state. */
+/** «Каталог»: the public entries, searchable by text, kind, spell level, item rarity and what they give on the sheet.
+ * The address holds the state. */
 export function CatalogPage() {
   useTitle("Каталог");
   const [search, setSearch] = useSearchParams();
@@ -117,6 +192,7 @@ export function CatalogPage() {
     placeholderData: keepPreviousData,
     retry: false,
   });
+  const labels = useChipLabels(result.data?.items);
   const here = `/catalog${catalogQuery(params)}`;
   const guest = !me.isPending && !me.data;
 
@@ -152,7 +228,7 @@ export function CatalogPage() {
   } else if (!result.data) {
     body = <Spinner label="Завантажуємо каталог" />;
   } else if (result.data.items.length === 0) {
-    const filtered = Boolean(params.q || params.kind);
+    const filtered = Boolean(params.q || params.kind || activeFilters(params) > 0);
     body = filtered ? (
       <EmptyState title="Нічого не знайдено" text="Спробуйте інші слова або зніміть фільтри." />
     ) : (
@@ -175,10 +251,10 @@ export function CatalogPage() {
             <Row
               key={item.id}
               title={item.name_uk}
-              text={item.author ? `${item.line} · ${item.author}` : item.line}
-              detail={item.name_en ?? undefined}
+              text={rowText(item)}
+              detail={item.name_en || item.gives ? <RowDetail nameEn={item.name_en} gives={item.gives} labels={labels} /> : undefined}
               href={`/e/${encodeURIComponent(item.id)}`}
-              end={systemMarker(item.game_system) ? <Tag tone="warn">{systemMarker(item.game_system)}</Tag> : undefined}
+              end={rowEnd(item)}
             />
           ))}
         </Rows>
@@ -222,15 +298,34 @@ export function CatalogPage() {
           Шукати
         </Button>
       </form>
-      <div className="vo-cluster" role="group" aria-label="Тип запису">
+      <div className="app-catalog-options">
+        <Switch
+          label="Шукати й в описі"
+          checked={Boolean(params.in_text)}
+          onChange={(event: { target: { checked: boolean } }) => update({ in_text: event.target.checked })}
+        />
+        <Field
+          as="select"
+          label="Сортування"
+          className="app-catalog-select"
+          options={sortOptions(Boolean(params.q))}
+          value={params.sort ?? "new"}
+          onChange={(event: { target: { value: string } }) =>
+            update({ sort: isSort(event.target.value) ? event.target.value : "new" })
+          }
+        />
+      </div>
+      {/* One row of kinds: on a phone it scrolls sideways instead of wrapping. */}
+      <div className="app-kinds" role="group" aria-label="Тип запису">
         {KINDS.map((kind) => (
           <button
             key={kind.id}
-            className="vo-chip"
+            className="vo-chip app-kind"
             type="button"
             aria-pressed={params.kind === kind.id}
             onClick={() => update({ kind: params.kind === kind.id ? null : kind.id })}
           >
+            <KindIcon kind={kind.id} />
             {kind.plural}
           </button>
         ))}
@@ -257,6 +352,7 @@ export function CatalogPage() {
           onChange={(event: { target: { value: string } }) => update({ rarity: event.target.value || null })}
         />
       ) : null}
+      <EffectFilters key={params.kind ?? "all"} params={params} update={update} />
       <div aria-live="polite">{body}</div>
     </main>
   );

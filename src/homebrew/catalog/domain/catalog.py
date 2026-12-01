@@ -2,27 +2,46 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Any
 
 PAGE_SIZE = 24
 MAX_PAGE = 1000
+#: «додали N» is shown from this many players up: a smaller number could point at one player's library (spec
+#: 2026-12-02-granted-effects §5.4). «Найчастіше додають» orders a smaller number as 0 too, so the order cannot
+#: tell one player's save either: below it, ties go newest first.
+ADDED_SHOWN_FROM = 5
+#: The orders a visitor can pick: «Нові» (with a query: the best matches first, then the newest), «За назвою»,
+#: «Найчастіше додають» (ties: the newest first).
+SORTS = ("new", "name", "popular")
+#: The revision of what a row's full read makes (the description's lemmas, `effect_facets`): a row written by an
+#: older one is read again by the next reconcile (`CatalogStore.unread`). Bump it when `effect_facets` changes.
+READ_REVISION = 2
 
 
 @dataclass(frozen=True)
 class CatalogEntry:
     """A catalog row. Names and `facets` come from the latest published version; `facets` holds only the keys the
-    category has (spell `level`, `school`; item `rarity`, `type`)."""
+    category has (spell `level`, `school`; item `rarity`, `type`) and, once the version was read whole, its effect
+    facets (`effect_facets`)."""
 
     entry_id: str
     category: str
     name_uk: str
     name_en: str | None
-    facets: dict[str, str | int]
+    facets: dict[str, Any]
     author_sub: str
     show_author: bool
     latest_version: int
     published_at: datetime
     #: The game system of an open material (Open5e's key: `5e-2014`, `a5e`, `5e-2024`); `None` for a user's entry.
     game_system: str | None = None
+    #: The latest published version's description, when the source read the version whole (one entry: yes, and
+    #: `facets` has its effect facets; the reconcile's batches: `None`, so no batch holds descriptions or bodies).
+    #: Searched with `in_text`.
+    text_uk: str | None = None
+    #: How many players' libraries hold the entry now, its author's own not counted. The store keeps it from the
+    #: library (`recount`); what an upsert passes is ignored.
+    library_count: int = 0
 
 
 @dataclass(frozen=True)
@@ -32,6 +51,37 @@ class CatalogQuery:
     level: int | None = None
     rarity: str | None = None
     page: int = 1
+    #: Search the descriptions too; a name match still comes first. Without `q` it changes nothing.
+    in_text: bool = False
+    #: One of `SORTS`.
+    sort: str = "new"
+    #: The effect filters (`effect_facets.FILTERS` says which a kind takes; the API checks): a grant type, a tag, a
+    #: spell (`spell_key`), `coverage`; an item's `attunement`, `charges`, `magic_bonus`, `base`. `None`: any.
+    effect: str | None = None
+    coverage: str | None = None
+    tag: str | None = None
+    spell: str | None = None
+    attunement: bool | None = None
+    charges: bool | None = None
+    magic_bonus: int | None = None
+    base: str | None = None
+
+    def facets(self) -> dict[str, Any]:
+        """What a matching row's `facets` contain (`@>`): the spell level, the rarity and the effect filters."""
+        found: dict[str, Any] = {}
+        scalars = {
+            "level": self.level,
+            "rarity": self.rarity,
+            "coverage": self.coverage,
+            "attunement": self.attunement,
+            "charges": self.charges,
+            "magic_bonus": self.magic_bonus,
+            "base": self.base,
+        }
+        found |= {key: value for key, value in scalars.items() if value is not None}
+        lists = {"effects": self.effect, "tags": self.tag, "spells": self.spell}
+        found |= {key: [value] for key, value in lists.items() if value is not None}
+        return found
 
 
 @dataclass(frozen=True)

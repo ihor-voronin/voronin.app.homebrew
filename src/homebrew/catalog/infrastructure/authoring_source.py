@@ -1,8 +1,13 @@
 """`PublicEntrySource` over authoring's application service (wired in `homebrew.main`)."""
 
+from collections.abc import Iterator
+from dataclasses import replace
+
 from homebrew.authoring.application.service import AuthoringService
+from homebrew.authoring.domain.effects import record_effects
 from homebrew.authoring.domain.entry import PublicEntry
 from homebrew.catalog.domain.catalog import CatalogEntry
+from homebrew.catalog.domain.effect_facets import effect_facets
 
 
 class AuthoringCatalogSource:
@@ -10,11 +15,22 @@ class AuthoringCatalogSource:
         self._authoring = authoring
 
     def entry(self, entry_id: str) -> CatalogEntry | None:
+        """Read whole: with the description (`""` for a record without one: it has been read) and the effect facets
+        (`effect_facets` of `record_effects`, from the slice of the record authoring reads for one entry)."""
         public = self._authoring.public_entry(entry_id)
-        return _row(public) if public is not None else None
+        if public is None:
+            return None
+        row = _row(public)
+        record = public.effects_record or {"data": {}}
+        facets = effect_facets(row.category, row.facets.get("type"), record["data"], record_effects(record))
+        return replace(row, text_uk=public.text_uk or "", facets=row.facets | facets)
 
-    def all(self) -> list[CatalogEntry]:
-        return [_row(public) for public in self._authoring.public_entries()]
+    def batches(self, size: int) -> Iterator[list[CatalogEntry]]:
+        """Without descriptions (authoring's pages load no version body), a page of `size` by id at a time."""
+        after: str | None = None
+        while page := self._authoring.public_entries_after(after, size):
+            yield [_row(public) for public in page]
+            after = page[-1].id
 
 
 def _row(public: PublicEntry) -> CatalogEntry:

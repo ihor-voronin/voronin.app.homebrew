@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ME, NOT_SIGNED_IN, stubApi } from "../../test/api";
 import { PROBLEM, problemBody } from "../../test/fixtures";
 import { gtagEvents, grantConsent } from "../../test/gtag";
+import { REFERENCE_KEYS } from "../../test/referenceKeys";
 import { renderAt } from "../../test/render";
 import { CatalogPage, paramsOf } from "./CatalogPage";
 
@@ -132,6 +133,85 @@ describe("CatalogPage", () => {
     expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog$/);
   });
 
+  it("the kinds are one row of icon chips: the icon is decoration, the chip is named by its words", async () => {
+    open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } });
+    await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+    const row = screen.getByRole("group", { name: "Тип запису" });
+    expect(row).toHaveClass("app-kinds");
+    const chips = Array.from(row.querySelectorAll("button"));
+    expect(chips.map((chip) => chip.textContent)).toEqual([
+      "Закляття", "Предмети", "Риси", "Додаткові риси", "Передісторії", "Класи", "Підкласи", "Види",
+    ]);
+    for (const chip of chips) {
+      const icon = chip.querySelector("svg");
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+      expect(icon?.querySelectorAll("path").length).toBeGreaterThan(0);
+    }
+  });
+
+  it("«Шукати й в описі» sets ?in_text=1, asks the API for it, and goes back to page 1", async () => {
+    const user = userEvent.setup();
+    const fetchMock = open(
+      { ...SIGNED, "GET /api/v1/catalog": { status: 200, body: page({ pages: 3, total: 60 }) } },
+      "/catalog?q=вогонь&page=2",
+    );
+    await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+    const toggle = screen.getByRole("switch", { name: "Шукати й в описі" });
+    expect(toggle).not.toBeChecked();
+
+    await user.click(toggle);
+    expect(screen.getByTestId("where")).toHaveTextContent(`/catalog?q=${encodeURIComponent("вогонь")}&in_text=1`);
+    expect(toggle).toBeChecked();
+    await waitFor(() => expect(catalogCalls(fetchMock).some((url) => url.includes("in_text=1"))).toBe(true));
+
+    await user.click(toggle);
+    expect(screen.getByTestId("where")).toHaveTextContent(`/catalog?q=${encodeURIComponent("вогонь")}`);
+  });
+
+  it("the sort select: «Нові» by default, the others in ?sort=, an unknown one is «Нові»", async () => {
+    const user = userEvent.setup();
+    const fetchMock = open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=spell");
+    await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+    const select = screen.getByLabelText("Сортування");
+    expect(select).toHaveValue("new");
+    expect(Array.from((select as HTMLSelectElement).options).map((option) => option.text)).toEqual([
+      "Нові", "За назвою", "Найчастіше додають",
+    ]);
+
+    await user.selectOptions(select, "popular");
+    expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?kind=spell&sort=popular$/);
+    await waitFor(() => expect(catalogCalls(fetchMock).some((url) => url.includes("sort=popular"))).toBe(true));
+    await user.selectOptions(select, "new");
+    expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?kind=spell$/);
+
+    expect(paramsOf(new URLSearchParams("sort=name")).sort).toBe("name");
+    expect(paramsOf(new URLSearchParams("sort=rating")).sort).toBe("new");
+    expect(paramsOf(new URLSearchParams("in_text=yes")).in_text).toBe(false);
+  });
+
+  it("with a query the default sort says «Найкращі збіги»", async () => {
+    open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?q=вогонь");
+    await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+    const select = screen.getByLabelText("Сортування") as HTMLSelectElement;
+    expect(select).toHaveValue("new");
+    expect(Array.from(select.options).map((option) => option.text)).toEqual([
+      "Найкращі збіги", "За назвою", "Найчастіше додають",
+    ]);
+  });
+
+  it("«додали N» shows from five players up", async () => {
+    const held = { ...ITEM, id: "hb-cccccccccc", name_uk: "Улюблене", added: 42 };
+    const few = { ...OTHER, id: "hb-dddddddddd", name_uk: "Рідкісне", added: 4 };
+    const none = { ...OTHER, id: "hb-eeeeeeeeee", name_uk: "Нове", added: null };
+    open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page({ items: [held, few, none], total: 3 }) } });
+
+    expect(await screen.findByRole("link", { name: /Улюблене/ })).toHaveTextContent("Закляття, 2-й рівень, втілення · Ігор · додали 42");
+    expect(screen.getByRole("link", { name: /Рідкісне/ })).not.toHaveTextContent("додали");
+    expect(screen.getByRole("link", { name: /Нове/ })).not.toHaveTextContent("додали");
+  });
+
   it("shows the level select only for spells and the rarity select only for items", async () => {
     const user = userEvent.setup();
     open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } });
@@ -238,6 +318,152 @@ describe("CatalogPage", () => {
     expect(form).toHaveAttribute("role", "search");
   });
 
+  describe("what an entry gives", () => {
+    const WAND = {
+      ...OTHER,
+      gives: {
+        coverage: "full",
+        grants: [
+          { type: "spell", spell: { name_en: "Fireball" } },
+          { type: "sense", sense: "darkvision", range: 60 },
+          { type: "ability", ability: "str", mode: "bonus", value: 2 },
+        ],
+        more: 2,
+        charges: { max: 7, on: "dawn" },
+        base: "other",
+        base_key: null,
+        magic_bonus: null,
+      },
+    };
+    const PLATE = {
+      ...OTHER,
+      id: "hb-cccccccccc",
+      name_uk: "Світанкові лати",
+      gives: {
+        coverage: "partial",
+        grants: [{ type: "defense", mode: "resistance", damage: ["fire"] }],
+        more: 0,
+        charges: null,
+        base: "armor",
+        base_key: "plate",
+        magic_bonus: 1,
+      },
+    };
+    const WITH_GIVES = {
+      ...GUEST,
+      "GET /api/v1/catalog": { status: 200, body: page({ items: [ITEM, WAND, PLATE], total: 3 }) },
+      "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+      "GET /api/v1/reference/spells": { status: 200, body: [{ name_en: "Fireball", name_uk: "Вогняна куля" }] },
+    };
+
+    it("a result shows its chips and the badge «Автоматично на листі» or «Частково»; a text-only one neither", async () => {
+      open(WITH_GIVES);
+
+      const wand = await screen.findByRole("link", { name: /Жезл бурі/ });
+      await waitFor(() => expect(wand).toHaveTextContent("Вогняна куля"));
+      expect(wand).toHaveTextContent("Автоматично на листі");
+      expect(wand).toHaveTextContent("7 зарядів · світанок");
+      expect(wand).toHaveTextContent(/Темний зір 60 фт/i);
+      expect(wand).toHaveTextContent("Сила +2");
+      expect(wand).toHaveTextContent("ще 2");
+      const plate = screen.getByRole("link", { name: /Світанкові лати/ });
+      expect(plate).toHaveTextContent("Частково");
+      expect(plate).not.toHaveTextContent("Автоматично на листі");
+      expect(plate).toHaveTextContent(/\+1/);
+      expect(plate).toHaveTextContent(/Опір: вогонь/i);
+      const spell = screen.getByRole("link", { name: /Іскристий ланцюг/ });
+      expect(spell).not.toHaveTextContent(/Автоматично|Частково/);
+    });
+
+    it("no effects among the results: the labels are never asked for", async () => {
+      const fetchMock = open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } });
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+      const asked = fetchMock.mock.calls.map(([url]) => String(url));
+      expect(asked.some((url) => url.includes("/reference/"))).toBe(false);
+    });
+
+    it("the filters a kind takes: an item all of them, a feat the common ones, a spell none", async () => {
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=item");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await userEvent.setup().click(screen.getByText("Що дає на листі"));
+      for (const label of ["Що дає", "Автоматично на листі", "Тег", "Закляття, яке дає", "Налаштування", "Заряди", "Магічний бонус", "Базовий предмет"]) {
+        expect(screen.getByLabelText(label)).toBeInTheDocument();
+      }
+    });
+
+    it("a filter goes to the address and the API, back to page 1; a kind change drops the filters it does not take", async () => {
+      const user = userEvent.setup();
+      const fetchMock = open({ ...SIGNED, "GET /api/v1/catalog": { status: 200, body: page({ pages: 3 }) } }, "/catalog?kind=item&page=2");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await user.click(screen.getByText("Що дає на листі"));
+
+      await user.selectOptions(screen.getByLabelText("Що дає"), "sense");
+      await user.selectOptions(screen.getByLabelText("Налаштування"), "1");
+      await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?kind=item&effect=sense&attunement=1$/));
+      await waitFor(() => expect(catalogCalls(fetchMock).at(-1)).toBe("/api/v1/catalog?kind=item&effect=sense&attunement=1"));
+      expect(screen.getByText(/фільтрів: 2/)).toBeInTheDocument();
+
+      await user.click(screen.getByRole("button", { name: "Риси" }));
+      expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?kind=feat&effect=sense$/);
+      await user.click(screen.getByRole("button", { name: "Закляття" }));
+      expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?kind=spell$/);
+      expect(screen.queryByText("Що дає на листі")).not.toBeInTheDocument();
+    });
+
+    it("«Скинути фільтри» clears them all", async () => {
+      const user = userEvent.setup();
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=item&tag=charges&coverage=full");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+      await user.click(screen.getByRole("button", { name: "Скинути фільтри" }));  // open: a filter is set
+
+      expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?kind=item$/);
+    });
+
+    it("the address is made safe: an unknown value or a filter the kind does not take is dropped", () => {
+      expect(paramsOf(new URLSearchParams("kind=item&effect=flight&attunement=yes&magic_bonus=3&base=armor"))).toMatchObject({
+        effect: null,
+        attunement: null,
+        magic_bonus: "3",
+        base: "armor",
+      });
+      expect(paramsOf(new URLSearchParams("kind=feat&attunement=1&tag=movement"))).toMatchObject({ attunement: null, tag: "movement" });
+      expect(paramsOf(new URLSearchParams("kind=spell&effect=sense"))).toMatchObject({ effect: null });
+      expect(paramsOf(new URLSearchParams("coverage=none&spell=fireball&charges=1"))).toMatchObject({
+        coverage: "none",
+        spell: "fireball",
+        charges: null,
+      });
+      expect(paramsOf(new URLSearchParams("spell=<b>"))).toMatchObject({ spell: null });
+    });
+
+    it("the spell filter lists the book's spells in Ukrainian and sends the English name lowercased", async () => {
+      const user = userEvent.setup();
+      open({ ...WITH_GIVES, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=feat");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await user.click(screen.getByText("Що дає на листі"));
+      await screen.findByRole("option", { name: "Вогняна куля" });
+
+      await user.selectOptions(screen.getByLabelText("Закляття, яке дає"), "fireball");
+
+      expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?kind=feat&spell=fireball$/);
+    });
+
+    it("filters send nothing of their own to analytics", async () => {
+      grantConsent();
+      const user = userEvent.setup();
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=item");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await user.click(screen.getByText("Що дає на листі"));
+      await user.selectOptions(screen.getByLabelText("Тег"), "charges");
+      await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent(/tag=charges/));
+
+      expect(gtagEvents().some(([name]) => name === "catalog_search")).toBe(false);
+      expect(JSON.stringify(window.dataLayer)).not.toMatch(/charges|tag=/);
+    });
+  });
+
   describe("analytics", () => {
     it("reports the page as /catalog «Каталог» whatever the query, and a search as {kind} only", async () => {
       grantConsent();
@@ -251,6 +477,19 @@ describe("CatalogPage", () => {
 
       expect(gtagEvents().filter(([name]) => name === "catalog_search").at(-1)).toEqual(["catalog_search", { kind: "spell" }]);
       expect(JSON.stringify(window.dataLayer)).not.toMatch(/вогонь|секрет|level|hb-aaaaaaaaaa/);
+    });
+
+    it("the description toggle and the sort send nothing of their own", async () => {
+      grantConsent();
+      const user = userEvent.setup();
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?q=секрет");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await user.click(screen.getByRole("switch", { name: "Шукати й в описі" }));
+      await user.selectOptions(screen.getByLabelText("Сортування"), "popular");
+      await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent(/sort=popular/));
+
+      expect(gtagEvents().some(([name]) => name === "catalog_search")).toBe(false);
+      expect(JSON.stringify(window.dataLayer)).not.toMatch(/секрет|in_text|popular/);
     });
 
     it("a search without a kind carries no properties at all", async () => {

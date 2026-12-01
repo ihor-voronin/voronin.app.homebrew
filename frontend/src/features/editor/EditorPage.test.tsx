@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { nav } from "../../app/navigation";
 import { ME, stubApi } from "../../test/api";
 import { ID, PROBLEM, SPELL_DRAFT, draftState, problemBody } from "../../test/fixtures";
+import { REFERENCE_KEYS } from "../../test/referenceKeys";
 import { renderAt } from "../../test/render";
 import { EditorPage } from "./EditorPage";
 
@@ -140,6 +141,54 @@ describe("EditorPage", () => {
     // The summary says how many and carries what no field shows.
     expect(screen.getByText("Запис ще не можна опублікувати")).toBeInTheDocument();
     expect(screen.getByText(/Id має бути/)).toBeInTheDocument();
+  });
+
+  it("shows a feature's effects problems on its card, a record feature's other problems in the summary", async () => {
+    const subclass = {
+      name_uk: "Шлях бурі",
+      name_en: null,
+      text_uk: "",
+      data: { class: "barbarian", level: 3 },
+      mechanics: null,
+      features: [
+        { name: "Пізнє", level: 6, text_uk: "", uses: null },
+        {
+          name: "Раннє",
+          level: 3,
+          text_uk: "",
+          uses: null,
+          effects: { format: 1, grants: [{ id: "bonus-1", type: "bonus", value: 1 }], coverage: "full" },
+        },
+      ],
+    };
+    stubApi(
+      routes({
+        [`GET ${DRAFT}`]: { status: 200, body: { ...draftState(subclass), category: "subclass" } },
+        "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 422,
+          contentType: PROBLEM,
+          body: problemBody(422, "invalid", "Запис ще не можна опублікувати", {
+            problems: [
+              { path: "features.1.effects.grants.0.target", message: "Немає обовʼязкового поля", code: "effect_invalid" },
+              { path: "data.homebrew.features.1.text", message: "Текст уміння «Пізнє» порожній" },
+            ],
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    await nameField();
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+
+    const card = within(await screen.findByRole("group", { name: "Ефект 1: Бонус" }));
+    await waitFor(() => expect(card.getByLabelText("До чого")).toHaveAccessibleDescription(/Немає обовʼязкового поля/));
+    const summary = within(screen.getByText("Запис ще не можна опублікувати").closest(".vo-notice") as HTMLElement);
+    expect(summary.getByText("Текст уміння «Пізнє» порожній")).toBeInTheDocument();
+    expect(summary.queryByText("Немає обовʼязкового поля")).not.toBeInTheDocument();
   });
 
   it("shows a taken name on the name field with the clashing name (409 name_taken)", async () => {
