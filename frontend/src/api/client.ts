@@ -30,6 +30,8 @@ export interface Me {
 export interface FieldProblem {
   path: string;
   message: string;
+  /** What kind of problem, where the server names it (`name_taken`, `parent_not_public`, `subclass_spell_unavailable`). */
+  code?: string;
 }
 export interface MineEntry {
   id: string;
@@ -92,6 +94,21 @@ export interface Version {
 export interface SlotTables {
   spell_slots: Record<string, number[][]>;
   pact_slots: Record<string, number[][]>;
+}
+
+/** One of dnd's spells (`GET /reference/spells`): a subclass spell names it by `name_en`. */
+export interface ReferenceSpell {
+  name_uk: string | null;
+  name_en: string;
+}
+
+/** One of dnd's species (`GET /reference/species`): its key (a subspecies' `subrace_of`) and the numbers the builder
+ * merges into a subspecies of it, as dnd's mechanics record has them. */
+export interface ReferenceSpecies {
+  key: string;
+  name_uk: string | null;
+  name_en: string;
+  [field: string]: unknown;
 }
 
 /** What the server said went wrong (or `status` 0, `code` `network`: it could not be reached). */
@@ -238,4 +255,14 @@ export function unsave(id: string): Promise<void> {
 
 export function getSlotTables(): Promise<SlotTables> {
   return request("GET", "/meta/slot-tables");
+}
+
+/** dnd's spells, for the subclass spell picker (public, cached a day). */
+export function getReferenceSpells(): Promise<ReferenceSpell[]> {
+  return request("GET", "/reference/spells");
+}
+
+/** dnd's species with their numbers, for a subspecies' parent (public, cached a day). */
+export function getReferenceSpecies(): Promise<ReferenceSpecies[]> {
+  return request("GET", "/reference/species");
 }

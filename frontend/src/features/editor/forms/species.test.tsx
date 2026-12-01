@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { stubApi } from "../../../test/api";
 import { mine } from "../../../test/fixtures";
 import { renderForm } from "../../../test/form";
+import { emptyDraft } from "../draft";
 import { sharedFixture } from "../../../test/repo";
 
 const PARENT = "hb-parentaaaa";
@@ -43,6 +44,29 @@ const PARENT_VERSION = {
     granted_spells: [],
   },
 };
+/** dnd's halfling as `GET /reference/species` gives it. */
+const HALFLING = {
+  key: "halfling",
+  name_uk: "Напіврослик",
+  name_en: "Halfling",
+  subrace_of: null,
+  size: ["small"],
+  speed: 25,
+  ability_fixed: { dex: 2 },
+  ability_choice: null,
+  skill_proficiencies: [],
+  skill_any: 0,
+  weapon_proficiencies: [],
+  tool_proficiencies: [],
+  tools_any: 0,
+  languages: ["common", "halfling"],
+  languages_any_standard: 0,
+  darkvision: 0,
+  resistances: [],
+  shared_cantrips: [],
+  cantrip_choice: null,
+  granted_spells: [],
+};
 const data = (draft: Record<string, unknown>) => draft.data as Record<string, unknown>;
 const mech = (draft: Record<string, unknown>) => draft.mechanics as Record<string, unknown>;
 
@@ -58,7 +82,9 @@ beforeEach(() => {
         ],
       },
     },
+    [`GET /api/v1/entries/${PARENT}`]: { status: 200, body: { id: PARENT, category: "species", latest_version: 2 } },
     [`GET /api/v1/entries/${PARENT}/versions/2`]: { status: 200, body: PARENT_VERSION },
+    "GET /api/v1/reference/species": { status: 200, body: [HALFLING] },
   });
 });
 
@@ -90,28 +116,82 @@ describe("SpeciesForm", () => {
     expect(screen.getByLabelText("Швидкість")).toHaveAttribute("aria-required", "true");
   });
 
-  it("takes the fields of the author's own parent species into a subspecies (P3.2)", async () => {
+  it("a subspecies of a homebrew species shows the parent's numbers read-only and copies none into the draft", async () => {
     const form = renderForm("species");
 
-    expect(screen.queryByRole("button", { name: "Взяти поля з основного виду" })).not.toBeInTheDocument();
-    await screen.findByRole("option", { name: "Інеєрод", hidden: true });
+    expect(screen.queryByRole("region", { name: /від батьківського виду/ })).not.toBeInTheDocument();
+    await screen.findByRole("option", { name: "Інеєрод (ваш вид)", hidden: true });
     await userEvent.type(screen.getByLabelText("Основний вид"), `homebrew/species/${PARENT}`);
     expect(screen.getByText("Ваш вид «Інеєрод».")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Взяти поля з основного виду" }));
 
-    expect(await screen.findByText(/Поля взято з «Інеєрод»/)).toBeInTheDocument();
-    const { name_en: _n, source_id: _s, edition: _e, srd: _r, basic_rules: _b, ...fields } = PARENT_VERSION.mechanics;
-    expect(mech(form.last())).toEqual({ ...fields, subrace_of: `homebrew/species/${PARENT}` });
-    expect(data(form.last())).toEqual({ ...PARENT_VERSION.compendium.data, subrace_of: `homebrew/species/${PARENT}` });
-    expect(screen.getByLabelText("Темнозір")).toHaveValue(60);
+    const parent = within(await screen.findByRole("region", { name: "від батьківського виду Інеєрод" }));
+    expect(parent.getByText("Статура +2, Мудрість +1")).toBeInTheDocument();
+    expect(parent.getByText("60 футів")).toBeInTheDocument();
+    expect(parent.getByText("cold")).toBeInTheDocument();
+    expect(parent.getByText("common; ще 1 на вибір")).toBeInTheDocument();
+    expect(parent.getByText("Виживання")).toBeInTheDocument();
+    // The draft keeps the subspecies' own numbers only: the builder merges the parent's.
+    const { subrace_of: _m, ...ownMechanics } = mech(form.last());
+    const { subrace_of: _d, ...ownData } = data(form.last());
+    const empty = emptyDraft("species");
+    const { subrace_of: _em, ...emptyMechanics } = empty.mechanics as Record<string, unknown>;
+    const { subrace_of: _ed, ...emptyData } = empty.data as Record<string, unknown>;
+    expect(ownMechanics).toEqual(emptyMechanics);
+    expect(ownData).toEqual(emptyData);
+    expect(mech(form.last()).subrace_of).toBe(`homebrew/species/${PARENT}`);
+    expect(screen.getByLabelText("Темнозір")).toHaveValue(0);
   });
 
-  it("offers only the author's published species as parents", async () => {
+  it("a subspecies of dnd's species shows dnd's numbers, and its size and speed are its own or the parent's", async () => {
     renderForm("species");
 
-    await screen.findByRole("option", { name: "Інеєрод", hidden: true });
-    expect(screen.queryByRole("option", { name: "Чернетка", hidden: true })).not.toBeInTheDocument();
-    expect(screen.queryByRole("option", { name: "Закляття", hidden: true })).not.toBeInTheDocument();
+    expect(await screen.findByRole("option", { name: "Напіврослик", hidden: true })).toHaveAttribute("value", "halfling");
+    expect(screen.getByLabelText("Розмір")).toHaveAttribute("aria-required", "true");
+    await userEvent.type(screen.getByLabelText("Основний вид"), "halfling");
+
+    expect(screen.getByText("Книжковий вид «Напіврослик».")).toBeInTheDocument();
+    const parent = within(await screen.findByRole("region", { name: "від батьківського виду Напіврослик" }));
+    expect(parent.getByText("Малий")).toBeInTheDocument();
+    expect(parent.getByText("25 футів")).toBeInTheDocument();
+    expect(parent.getByText("Спритність +2")).toBeInTheDocument();
+    expect(screen.getByLabelText("Розмір")).not.toHaveAttribute("aria-required");
+    expect(screen.getByLabelText("Швидкість")).not.toHaveAttribute("aria-required");
+    expect(screen.getByLabelText("Швидкість")).toHaveAccessibleDescription(/як у батьківського виду \(25 футів\)/);
+  });
+
+  it("says a homebrew parent it cannot load is unavailable", async () => {
+    renderForm("species");
+
+    await userEvent.type(screen.getByLabelText("Основний вид"), "homebrew/species/hb-goneaaaaaa");
+
+    expect(await screen.findByText(/Батьківський вид недоступний/)).toBeInTheDocument();
+  });
+
+  it("the subspecies form gives the draft the backend merges with dnd's halfling into a valid record", async () => {
+    const form = renderForm("species");
+
+    await userEvent.type(screen.getByLabelText("Назва українською"), "Болотяний напіврослик");
+    await userEvent.type(screen.getByLabelText("Опис виду"), "Болотяні напіврослики живуть у плавнях.");
+    await screen.findByRole("option", { name: "Напіврослик", hidden: true });
+    await userEvent.type(screen.getByLabelText("Основний вид"), "halfling");
+    await userEvent.type(screen.getByLabelText("Статура"), "1");
+    await userEvent.type(screen.getByLabelText("Мови"), "primordial{Enter}");
+    await userEvent.click(screen.getByRole("button", { name: "Додати вміння" }));
+    await userEvent.clear(screen.getByLabelText("Назва вміння"));
+    await userEvent.type(screen.getByLabelText("Назва вміння"), "Дихання під водою");
+    await userEvent.type(screen.getByLabelText("Опис"), "Ви можете затримати подих на годину.");
+
+    expect(form.last()).toEqual(sharedFixture("tests/authoring/fixtures/subspecies-from-editor.json", form.last()));
+    expect(data(form.last())).toMatchObject({ subrace_of: "halfling", size: null, speed: null });
+    expect(mech(form.last())).toMatchObject({ subrace_of: "halfling", size: [], speed: null, ability_fixed: { con: 1 }, languages: ["primordial"] });
+  }, 30_000);
+
+  it("offers the author's published species and dnd's species as parents", async () => {
+    renderForm("species");
+
+    await screen.findByRole("option", { name: "Інеєрод (ваш вид)", hidden: true });
+    expect(screen.queryByRole("option", { name: /Чернетка/, hidden: true })).not.toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: /Закляття/, hidden: true })).not.toBeInTheDocument();
   });
 
   it("the whole form gives the draft the backend builds into a valid species record", async () => {

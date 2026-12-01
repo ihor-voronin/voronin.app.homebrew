@@ -1,0 +1,48 @@
+{
+  "name_uk": "Болотяний напіврослик",
+  "name_en": null,
+  "text_uk": "Болотяні напіврослики живуть у плавнях.",
+  "data": {
+    "ability_increases": {
+      "strength": null,
+      "dexterity": null,
+      "constitution": 1,
+      "intelligence": null,
+      "wisdom": null,
+      "charisma": null
+    },
+    "size": null,
+    "speed": null,
+    "subrace_of": "halfling"
+  },
+  "mechanics": {
+    "subrace_of": "halfling",
+    "size": [],
+    "speed": null,
+    "ability_fixed": {
+      "con": 1
+    },
+    "ability_choice": null,
+    "skill_proficiencies": [],
+    "skill_any": 0,
+    "weapon_proficiencies": [],
+    "tool_proficiencies": [],
+    "languages": [
+      "primordial"
+    ],
+    "languages_any_standard": 0,
+    "darkvision": 0,
+    "resistances": [],
+    "shared_cantrips": [],
+    "cantrip_choice": null,
+    "granted_spells": []
+  },
+  "features": [
+    {
+      "name": "Дихання під водою",
+      "level": 1,
+      "text_uk": "Ви можете затримати подих на годину.",
+      "uses": null
+    }
+  ]
+}

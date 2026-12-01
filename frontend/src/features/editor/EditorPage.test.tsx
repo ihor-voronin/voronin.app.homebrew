@@ -142,6 +142,28 @@ describe("EditorPage", () => {
     expect(screen.getByText(/Id має бути/)).toBeInTheDocument();
   });
 
+  it("shows a taken name on the name field with the clashing name (409 name_taken)", async () => {
+    const problems = [{ path: "name_uk", message: "Назва «Іскристий ланцюг» уже є у відкритому записі hb-otherentry: змініть назву", code: "name_taken" }];
+    stubApi(
+      routes({
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "public", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 409,
+          contentType: PROBLEM,
+          body: problemBody(409, "name_taken", "Назва «Іскристий ланцюг» уже зайнята", { problems, name: "Іскристий ланцюг", clash: "hb-otherentry" }),
+        },
+      }),
+    );
+    renderEditor();
+
+    const name = await nameField();
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+
+    await waitFor(() => expect(name).toHaveAccessibleDescription(/Назва «Іскристий ланцюг» уже є у відкритому записі/));
+    expect(name).toHaveAttribute("aria-invalid", "true");
+  });
+
   it("on 409 offers reload and keeps the local text", async () => {
     stubApi(
       routes({

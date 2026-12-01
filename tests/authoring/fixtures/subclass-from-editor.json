@@ -4,7 +4,20 @@
   "text_uk": "Майстри щита бачать у щиті зброю.",
   "data": {
     "class": "fighter",
-    "level": 3
+    "level": 3,
+    "subclass_spells": {
+      "mode": "prepared",
+      "by_level": {
+        "3": [
+          {
+            "name_en": "Shield of Faith"
+          },
+          {
+            "homebrew": "hb-stormbolta"
+          }
+        ]
+      }
+    }
   },
   "mechanics": null,
   "features": [
@@ -12,7 +25,10 @@
       "name": "Стіна щитів",
       "level": 3,
       "text_uk": "Реакцією ви даєте союзнику +2 до КЗ.",
-      "uses": null
+      "uses": {
+        "count": "proficiency_bonus",
+        "per": "long"
+      }
     }
   ]
 }

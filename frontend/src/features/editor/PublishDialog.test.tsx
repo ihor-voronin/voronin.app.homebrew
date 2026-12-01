@@ -126,4 +126,50 @@ describe("PublishDialog", () => {
     expect(onPublished).not.toHaveBeenCalled();
     expect(gtagEvents()).toEqual([]);
   });
+
+  it("hands a 409 name_taken to the editor as a problem of the name field", async () => {
+    const problems = [{ path: "name_uk", message: "Назва «Напіврослик» уже є у книзі гравця: змініть назву", code: "name_taken" }];
+    const { onProblems, onPublished } = setup({
+      [`PUT /api/v1/entries/${ID}/sharing`]: {
+        status: 409,
+        contentType: PROBLEM,
+        body: problemBody(409, "name_taken", "Назва «Напіврослик» уже зайнята", { problems, name: "Напіврослик", clash: "dnd" }),
+      },
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+
+    await waitFor(() => expect(onProblems).toHaveBeenCalledWith(problems));
+    expect(onPublished).not.toHaveBeenCalled();
+  });
+
+  it("hands a publish's 409 parent_not_public to the editor", async () => {
+    const problems = [{ path: "data.subrace_of", message: "Батьківський вид hb-parentaaaa не відкритий для всіх", code: "parent_not_public" }];
+    const { onProblems } = setup({
+      [`POST /api/v1/entries/${ID}/publish`]: {
+        status: 409,
+        contentType: PROBLEM,
+        body: problemBody(409, "parent_not_public", "Батьківський запис не відкритий для всіх", { problems }),
+      },
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+
+    await waitFor(() => expect(onProblems).toHaveBeenCalledWith(problems));
+  });
+
+  it("keeps another 409 in the dialog", async () => {
+    const { onProblems } = setup({
+      [`POST /api/v1/entries/${ID}/publish`]: {
+        status: 409,
+        contentType: PROBLEM,
+        body: problemBody(409, "conflict", "Публікація не вдалася"),
+      },
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+
+    expect(await screen.findByText(/Публікація не вдалася/)).toBeInTheDocument();
+    expect(onProblems).not.toHaveBeenCalled();
+  });
 });

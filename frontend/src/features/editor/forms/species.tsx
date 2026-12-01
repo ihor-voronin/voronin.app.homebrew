@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useId } from "react";
 
-import { ApiError, getVersion } from "../../../api/client";
-import { Button, Tag } from "../../../brand";
+import { getEntry, getReferenceSpecies, getVersion } from "../../../api/client";
+import { Tag } from "../../../brand";
 import { AbilityChips } from "../AbilityChips";
 import { dataOf, errorAt, type FormProps, mechanicsOf } from "../draft";
 import { featuresOf, FeatureList } from "../FeatureList";
@@ -11,7 +12,7 @@ import { compendiumId, useOwnPublished } from "../ownEntries";
 import { RefField } from "../RefField";
 import { RULES, SHORT_ABILITY, SIZE_OPTIONS } from "../rules";
 import { SKILLS } from "../skills";
-import { inheritFromParent, parentEntryId } from "../subspecies";
+import { parentEntryId, parentLines } from "../subspecies";
 import { IntField, LowerField, mechanicsBinding, NameFields, TextBody, TextField } from "./common";
 
 const SKILL_OPTIONS = SKILLS.map(({ key, label }) => ({ value: key, label }));
@@ -37,10 +38,38 @@ interface Choice {
   from: string[];
 }
 
+/** The parent a subspecies names: dnd's species by its key (`GET /reference/species`) or a homebrew species (its latest
+ * published version, the author's own or a public one), with the numbers the builder merges. */
+function useParent(subraceOf: string | null) {
+  const reference = useQuery({ queryKey: ["reference-species"], queryFn: getReferenceSpecies, staleTime: Infinity, retry: 1 });
+  const parentId = parentEntryId(subraceOf);
+  const homebrew = useQuery({
+    queryKey: ["parent-species", parentId],
+    queryFn: async () => {
+      const entry = await getEntry(parentId!);
+      const version = await getVersion(parentId!, entry.latest_version);
+      const name = typeof version.compendium.name_uk === "string" ? version.compendium.name_uk : null;
+      return { name, mechanics: version.mechanics ?? {} };
+    },
+    enabled: parentId !== null,
+    staleTime: 60_000,
+    retry: false,
+  });
+  const dnd = subraceOf && parentId === null ? (reference.data?.find((species) => species.key === subraceOf) ?? null) : null;
+  const found = parentId
+    ? (homebrew.data ?? null)
+    : dnd
+      ? { name: dnd.name_uk ?? dnd.name_en, mechanics: dnd as Record<string, unknown> }
+      : null;
+  const loading = parentId ? homebrew.isPending : subraceOf !== null && reference.isPending;
+  return { reference: reference.data ?? [], parentId, found, loading, failed: parentId !== null && homebrew.isError };
+}
+
 /**
  * A species or a subspecies. Size, speed and the fixed ability increases live twice in the records (the compendium
- * `data` and the mechanics) and are written from one field each, so the two never disagree (P3.3). A subspecies of the
- * author's own species can take the parent's fields (P3.2): dnd-sheet reads a subspecies record alone.
+ * `data` and the mechanics) and are written from one field each, so the two never disagree (P3.3). A subspecies says
+ * only its own numbers: the builder merges the parent's at publishing (dnd's species, or a homebrew base species), and
+ * the form shows the parent's beside them, read-only («від батьківського виду»).
  */
 export function SpeciesForm(props: FormProps) {
   const { draft, onChange } = props;
@@ -48,31 +77,21 @@ export function SpeciesForm(props: FormProps) {
   const data = dataOf(draft);
   const mechanics = mechanicsOf(draft);
   const own = useOwnPublished("species");
-  const [copied, setCopied] = useState<string | null>(null);
-  const [copying, setCopying] = useState(false);
+  const parentTitle = useId();
 
   /** One value to `data.<key>` and its mirror in the mechanics. */
   const both = (key: string, dataValue: unknown, mechanicsValue: unknown) =>
     onChange({ ...draft, data: { ...data, [key]: dataValue }, mechanics: { ...mechanics, [key]: mechanicsValue } });
 
   const subraceOf = typeof data.subrace_of === "string" ? data.subrace_of : null;
-  const parentId = parentEntryId(subraceOf);
-  const parent = own.find((entry) => entry.id === parentId) ?? null;
-
-  async function takeParent() {
-    if (!parent) return;
-    setCopying(true);
-    setCopied(null);
-    try {
-      const version = await getVersion(parent.id, parent.latest_version);
-      onChange(inheritFromParent(draft, version));
-      setCopied(`Поля взято з «${parent.name_uk}». Змініть те, чим підвид відрізняється.`);
-    } catch (error) {
-      setCopied(error instanceof ApiError ? `Не вдалося взяти поля: ${error.title}.` : "Не вдалося взяти поля.");
-    } finally {
-      setCopying(false);
-    }
-  }
+  const parent = useParent(subraceOf);
+  const sub = subraceOf !== null;
+  const lines = parent.found ? parentLines(parent.found.mechanics) : [];
+  const parentSays = (label: string) => lines.find((line) => line.label === label)?.value;
+  const asParent = (label: string) => {
+    const said = parentSays(label);
+    return said ? `Порожнє — як у батьківського виду (${said}).` : "Порожнє — як у батьківського виду.";
+  };
 
   const increases = (data.ability_increases ?? null) as Record<string, number | null> | null;
   function setIncreases(value: Record<string, number | null>) {
@@ -104,43 +123,56 @@ export function SpeciesForm(props: FormProps) {
 
       <RefField
         label="Основний вид"
-        hint="Лише для підвиду: англійська назва виду з книги (dwarf) або ваш опублікований вид зі списку."
-        options={own.map((entry) => ({ value: compendiumId(entry), label: entry.name_uk }))}
+        hint="Лише для підвиду: ключ виду з книги (halfling) або опублікований вид homebrew зі списку."
+        options={[
+          ...own.map((entry) => ({ value: compendiumId(entry), label: `${entry.name_uk} (ваш вид)` })),
+          ...parent.reference.map((species) => ({ value: species.key, label: species.name_uk ?? species.name_en })),
+        ]}
         describe={(value) => {
           const mine = own.find((entry) => compendiumId(entry) === value);
-          return mine ? `Ваш вид «${mine.name_uk}».` : null;
+          if (mine) return `Ваш вид «${mine.name_uk}».`;
+          const book = parent.reference.find((species) => species.key === value);
+          if (book) return `Книжковий вид «${book.name_uk ?? book.name_en}».`;
+          if (parentEntryId(value)) return parent.found?.name ? `Вид homebrew «${parent.found.name}».` : null;
+          return parent.reference.length > 0 ? "Такого виду немає в книзі гравця: перевірте англійський ключ." : null;
         }}
         value={subraceOf}
-        onChange={(value) => {
-          setCopied(null);
-          both("subrace_of", value, value);
-        }}
+        onChange={(value) => both("subrace_of", value, value)}
         error={mech.err("subrace_of")}
       />
-      {subraceOf ? (
-        <div className="vo-stack app-parent">
-          <p className="vo-hint">
-            Лист персонажа читає підвид сам по собі, тож у ньому мають бути всі поля основного виду, не лише відмінності.
-          </p>
-          {parent ? (
-            <div className="vo-actions">
-              <Button type="button" variant="secondary" className="vo-btn-sm" onClick={() => void takeParent()} aria-busy={copying || undefined}>
-                Взяти поля з основного виду
-              </Button>
-            </div>
-          ) : null}
-          {copied ? (
+      {sub ? (
+        <section className="vo-stack app-parent" aria-labelledby={parentTitle}>
+          <h3 className="vo-label" id={parentTitle}>
+            <Tag tone="quiet">від батьківського виду</Tag> {parent.found?.name ?? ""}
+          </h3>
+          {parent.found ? (
+            <dl className="app-parent-numbers">
+              {lines.map((line) => (
+                <div key={line.label}>
+                  <dt>{line.label}</dt>
+                  <dd>{line.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : parent.loading ? (
             <p className="vo-hint" role="status">
-              {copied}
+              Завантажуємо числа батьківського виду…
             </p>
+          ) : parent.failed ? (
+            <p className="vo-hint">Батьківський вид недоступний: він не опублікований або закритий для інших.</p>
           ) : null}
-        </div>
+          <p className="vo-hint">
+            Підвид успадковує ці числа. Нижче вкажіть лише те, що підвид додає чи змінює: бонуси характеристик і списки
+            додаються до батьківських, темнозір діє більший, а розмір і швидкість — батьківські, якщо порожні.
+          </p>
+        </section>
       ) : null}
 
       <h2 className="vo-h3 app-form-section">Основа</h2>
       <TextField
         label="Розмір"
-        required
+        required={!sub}
+        hint={sub ? asParent("Розмір") : undefined}
         options={SIZE_OPTIONS}
         value={size}
         onChange={(value) => both("size", value, value === null ? [] : [value])}
@@ -148,8 +180,8 @@ export function SpeciesForm(props: FormProps) {
       />
       <BoundedIntField
         label="Швидкість"
-        hint="У футах, як у книзі: 30."
-        required
+        hint={sub ? `У футах, як у книзі: 30. ${asParent("Швидкість")}` : "У футах, як у книзі: 30."}
+        required={!sub}
         min={RULES.speed.min}
         max={RULES.speed.max}
         value={speed}
@@ -158,14 +190,18 @@ export function SpeciesForm(props: FormProps) {
       />
       <AbilityIncreasesField
         label="Бонуси характеристик"
-        hint="Сталі бонуси виду. Порожнє — без бонусу."
+        hint={sub ? "Лише бонуси підвиду: вони додаються до батьківських. Порожнє — без бонусу." : "Сталі бонуси виду. Порожнє — без бонусу."}
         value={increases}
         onChange={setIncreases}
         error={errorOf(props, "data.ability_increases") ?? mech.err("ability_fixed")}
       />
       <BoolField
         label="Ще бонус на вибір"
-        hint="Як у напівельфа: +1 до двох характеристик на вибір гравця."
+        hint={
+          sub
+            ? "Як у напівельфа: +1 до двох характеристик на вибір гравця. Без свого діє бонус батьківського виду, якщо він є."
+            : "Як у напівельфа: +1 до двох характеристик на вибір гравця."
+        }
         value={choice !== null}
         onChange={(on) => mech.set("ability_choice")(on ? { count: 1, amount: 1, from: [] } : null)}
         error={mech.err("ability_choice")}
@@ -194,7 +230,7 @@ export function SpeciesForm(props: FormProps) {
       ) : null}
       <BoundedIntField
         label="Темнозір"
-        hint="У футах; 0 — без темнозору."
+        hint={sub ? "У футах; 0 — свого немає. Діє більший: підвиду чи батьківського виду." : "У футах; 0 — без темнозору."}
         min={RULES.darkvision.min}
         max={RULES.darkvision.max}
         nullable={false}
@@ -205,6 +241,7 @@ export function SpeciesForm(props: FormProps) {
       <LowerField label="Опори" hint="Типи шкоди англійською: fire, poison." suggestions={DAMAGE_TYPES} {...mech.lower("resistances")} />
 
       <h2 className="vo-h3 app-form-section">Володіння й мови</h2>
+      {sub ? <p className="vo-hint">Лише свої: вони додаються до батьківських.</p> : null}
       <LowerField label="Мови" hint="Англійською: common, elvish. Кілька через кому." {...mech.lower("languages")} />
       <IntField label="Мов на вибір" min={0} max={4} {...mech.int("languages_any_standard")} />
       <LowerField label="Навички" hint="Володіння навичками, які дає вид." options={SKILL_OPTIONS} {...mech.lower("skill_proficiencies")} />

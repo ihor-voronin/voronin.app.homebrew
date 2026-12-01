@@ -50,8 +50,13 @@ def contract() -> JsonFormatContract:
     return JsonFormatContract.load(repo_contract_dir())
 
 
+def is_subspecies(kind: str) -> bool:
+    """`subspecies` here and the editor's `subspecies-from-editor`: both name dnd's halfling as the parent."""
+    return kind.startswith("subspecies")
+
+
 def category(kind: str) -> str:
-    return "species" if kind == "subspecies" else kind.removesuffix("-from-editor")
+    return "species" if is_subspecies(kind) else kind.removesuffix("-from-editor")
 
 
 def test_the_reordering_is_real() -> None:
@@ -62,7 +67,7 @@ def test_the_reordering_is_real() -> None:
 
 @pytest.mark.parametrize("kind", sorted(DRAFTS))
 def test_every_kind_builds_the_same_from_jsonb_order(contract, kind: str) -> None:
-    parent = dnd_parent("halfling") if kind == "subspecies" else None
+    parent = dnd_parent("halfling") if is_subspecies(kind) else None
     as_sent = build_records(ENTRY, category(kind), Draft.from_json(copy.deepcopy(DRAFTS[kind])), contract, parent)
     as_stored = build_records(ENTRY, category(kind), Draft.from_json(jsonb_order(DRAFTS[kind])), contract, parent)
 
@@ -78,7 +83,7 @@ def test_content_hash_ignores_key_order() -> None:
     assert content_hash(jsonb_order(record), jsonb_order(mechanics)) == content_hash(record, mechanics)
 
 
-@pytest.mark.parametrize("kind", ["species", "species-from-editor", "subspecies"])
+@pytest.mark.parametrize("kind", ["species", "species-from-editor", "subspecies", "subspecies-from-editor"])
 def test_a_species_stored_in_jsonb_order_publishes(contract, kind: str) -> None:
     """Also what entries saved before the fix are: the stored draft is in jsonb order."""
     store = InMemoryEntryStore()

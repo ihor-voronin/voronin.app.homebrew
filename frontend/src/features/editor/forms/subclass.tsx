@@ -1,17 +1,19 @@
 import { CLASSES } from "../../card/facts";
-import type { FormProps } from "../draft";
+import { dataOf, type FormProps } from "../draft";
 import { featuresOf, FeatureList } from "../FeatureList";
 import { BoundedIntField } from "../fields";
 import { compendiumId, useOwnPublished } from "../ownEntries";
 import { RefField } from "../RefField";
 import { RULES } from "../rules";
+import { subclassSpellsOf, SubclassSpells } from "../SubclassSpells";
 import { dataBinding, NameFields, TextBody } from "./common";
 
 const BOOK_CLASSES = Object.entries(CLASSES).map(([value, label]) => ({ value, label }));
 
-/** A subclass: whose class (a book class by its key, or one of the author's published classes) and from what level. */
+/** A subclass: whose class (a book class by its key, or one of the author's published classes), from what level, its
+ * features and the spells it gives (`data.subclass_spells`, left out of the draft when it gives none). */
 export function SubclassForm(props: FormProps) {
-  const { draft, onChange } = props;
+  const { draft, onChange, errors } = props;
   const data = dataBinding(props);
   const own = useOwnPublished("class");
   const options = [
@@ -46,6 +48,15 @@ export function SubclassForm(props: FormProps) {
         firstLevel={level.value}
         onChange={(next) => onChange({ ...draft, features: next })}
         hint="Що підклас дає і на якому рівні класу."
+      />
+      <SubclassSpells
+        value={subclassSpellsOf(dataOf(draft).subclass_spells)}
+        firstLevel={level.value}
+        errors={errors}
+        onChange={(next) => {
+          const { subclass_spells: _old, ...rest } = dataOf(draft);
+          onChange({ ...draft, data: next === null ? rest : { ...rest, subclass_spells: next } });
+        }}
       />
     </>
   );

@@ -25,9 +25,13 @@ export interface PublishDialogProps {
   prepare?: () => Promise<boolean>;
   onClose: () => void;
   onPublished: (n: number) => void;
-  /** The server found the entry not ready (422): the problems by field. */
+  /** The server found the entry not ready (422), or not fit to be public as it is (409 `name_taken`: the name a
+   * player already sees; `parent_not_public`): the problems by field. */
   onProblems: (problems: FieldProblem[]) => void;
 }
+
+/** The 409s that are about a field (the sharing's or the publish's): shown on the field, like a 422. */
+const FIELD_CONFLICTS = new Set(["name_taken", "parent_not_public"]);
 
 /** «Опублікувати»: what others will see, who may open it, whether the name is shown; then sharing and publish. */
 export function PublishDialog({ open, id, kind, name, initial, prepare, latestVersion, onClose, onPublished, onProblems }: PublishDialogProps) {
@@ -49,7 +53,7 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, latestVe
       track("entry_publish", { kind });
       onPublished(n);
     } catch (failure) {
-      if (failure instanceof ApiError && failure.status === 422) {
+      if (failure instanceof ApiError && (failure.status === 422 || (failure.status === 409 && FIELD_CONFLICTS.has(failure.code)))) {
         onProblems(failure.problems);
         onClose();
       } else if (failure instanceof ApiError && failure.status === 401) {

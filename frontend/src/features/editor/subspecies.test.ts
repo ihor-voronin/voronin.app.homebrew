@@ -1,63 +1,71 @@
 import { describe, expect, it } from "vitest";
 
-import { emptyDraft } from "./draft";
-import { inheritFromParent, parentEntryId } from "./subspecies";
+import { parentEntryId, parentLines } from "./subspecies";
 
-const PARENT = {
-  compendium: {
-    data: {
-      ability_increases: { strength: null, dexterity: 2, constitution: null, intelligence: null, wisdom: null, charisma: null },
-      size: "medium",
-      speed: 30,
-      subrace_of: null,
-    },
-  },
-  mechanics: {
-    name_en: "Elfish",
-    source_id: "homebrew",
-    edition: "classic",
-    srd: false,
-    basic_rules: false,
-    subrace_of: null,
-    size: ["medium"],
-    speed: 30,
-    ability_fixed: { dex: 2 },
-    darkvision: 60,
-    languages: ["common", "elvish"],
-  },
+/** dnd's halfling as `GET /reference/species` gives it. */
+const HALFLING = {
+  key: "halfling",
+  name_uk: "Напіврослик",
+  name_en: "Halfling",
+  subrace_of: null,
+  size: ["small"],
+  speed: 25,
+  ability_fixed: { dex: 2 },
+  ability_choice: null,
+  skill_proficiencies: [],
+  skill_any: 0,
+  weapon_proficiencies: [],
+  tool_proficiencies: [],
+  tools_any: 0,
+  languages: ["common", "halfling"],
+  languages_any_standard: 0,
+  darkvision: 0,
+  resistances: [],
 };
 
 describe("subspecies", () => {
-  it("parentEntryId reads the entry id of an own species reference", () => {
+  it("parentEntryId reads the entry id of a homebrew species reference", () => {
     expect(parentEntryId("homebrew/species/hb-abcdefgh23")).toBe("hb-abcdefgh23");
     expect(parentEntryId("dwarf")).toBeNull();
     expect(parentEntryId(null)).toBeNull();
   });
 
-  it("takes the parent's mechanics (over the draft's defaults) and data, keeps the subspecies' own name, text, features and parent", () => {
-    const draft = {
-      ...emptyDraft("species", "Лісовий"),
-      text_uk: "Свій текст.",
-      features: [{ name: "Маска дикої природи", level: 1, text_uk: "", uses: null }],
-      data: { ...(emptyDraft("species").data as object), subrace_of: "homebrew/species/hb-abcdefgh23" },
-    };
+  it("parentLines says the parent's numbers in Ukrainian, leaving out empty lists", () => {
+    expect(parentLines(HALFLING)).toEqual([
+      { label: "Розмір", value: "Малий" },
+      { label: "Швидкість", value: "25 футів" },
+      { label: "Бонуси характеристик", value: "Спритність +2" },
+      { label: "Темнозір", value: "немає" },
+      { label: "Мови", value: "common, halfling" },
+    ]);
+  });
 
-    const next = inheritFromParent(draft, PARENT);
-
-    expect(next.name_uk).toBe("Лісовий");
-    expect(next.text_uk).toBe("Свій текст.");
-    expect(next.features).toEqual(draft.features);
-    expect(next.mechanics).toMatchObject({
-      subrace_of: "homebrew/species/hb-abcdefgh23",
-      size: ["medium"],
+  it("parentLines says a bonus to choose, the counts to choose and skills by their names", () => {
+    const lines = parentLines({
+      size: ["medium", "small"],
       speed: 30,
-      ability_fixed: { dex: 2 },
+      ability_fixed: { cha: 2 },
+      ability_choice: { count: 2, amount: 1, from: ["str", "dex"] },
       darkvision: 60,
-      languages: ["common", "elvish"],
-      resistances: [],
+      resistances: ["fire"],
+      languages: ["common"],
+      languages_any_standard: 1,
+      skill_proficiencies: ["perception"],
+      skill_any: 2,
+      tool_proficiencies: [],
+      tools_any: 1,
     });
-    expect(next.mechanics).not.toHaveProperty("name_en");
-    expect(next.mechanics).not.toHaveProperty("source_id");
-    expect(next.data).toEqual({ ...PARENT.compendium.data, subrace_of: "homebrew/species/hb-abcdefgh23" });
+
+    expect(lines).toEqual([
+      { label: "Розмір", value: "Середній або Малий" },
+      { label: "Швидкість", value: "30 футів" },
+      { label: "Бонуси характеристик", value: "Харизма +2" },
+      { label: "Бонус на вибір", value: "+1 до характеристик на вибір: 2 (з: Сила, Спритність)" },
+      { label: "Темнозір", value: "60 футів" },
+      { label: "Опори", value: "fire" },
+      { label: "Мови", value: "common; ще 1 на вибір" },
+      { label: "Навички", value: "Уважність; ще 2 на вибір" },
+      { label: "Інструменти", value: "ще 1 на вибір" },
+    ]);
   });
 });
