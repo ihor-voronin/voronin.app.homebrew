@@ -1,4 +1,4 @@
-`compendium-format.json`, `compendium-entry.schema.json`, `mechanics-format.json`, `effects.schema.json` and `fixtures/homebrew/` are byte copies of dnd-sheet `contract/` at commit `c473669` (dnd main; its `contract/` adds the effects contract to `fa3b66b`: `effects.schema.json`, `effects-library.json`, the `effects` section of `compendium-format.json`; `8f15413` allows a magic bonus on ammunition; `42ce73b` lists species under `data.effects`).
+`compendium-format.json`, `compendium-entry.schema.json`, `mechanics-format.json`, `effects.schema.json` and `fixtures/homebrew/` are byte copies of dnd-sheet `contract/` at commit `19aa517` (dnd main; its `contract/` adds the effects contract to `fa3b66b`: `effects.schema.json`, `effects-library.json`, the `effects` section of `compendium-format.json`; `8f15413` allows a magic bonus on ammunition; `42ce73b` lists species under `data.effects`; `19aa517` adds the rule that an effect in a feature never repeats the feature's `uses` and `per`).
 
 # Format contract
 
