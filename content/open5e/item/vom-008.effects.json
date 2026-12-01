@@ -1,0 +1,456 @@
+{
+  "notes": [
+    "Spells {\"open5e\": <source_key>} are wave-1 homebrew spells (content/open5e/spell): the import resolves each to {\"homebrew\": <entry id>} before building, as it does for subclass spells."
+  ],
+  "records": [
+    {
+      "source_key": "vom_constant-dagger",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_consuming-rod",
+      "item_base": {
+        "kind": "weapon",
+        "key": "mace"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 8,
+          "recharge": {
+            "on": "special"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "regains charges otherwise than daily: recharge «special»: «As a reaction, you can expend 1 charge to regain hit points equal to the piercing damage dealt.»"
+      ]
+    },
+    {
+      "source_key": "vom_copper-skeleton-key",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_corpsehunters-medallion",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "necrotic"
+            ]
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_countermelody-crystals",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «When you must make a saving throw against being charmed or frightened, the crystals vibrate, creating an eerie melody, and you have advantage on the saving throw.»"
+      ]
+    },
+    {
+      "source_key": "vom_crab-gloves",
+      "coverage": "partial",
+      "notes": [
+        "proficiency dnd has no key for (the claws): «You are proficient with the claws.»",
+        "advantage or disadvantage (left to the agents): «While wearing the gloves, you have disadvantage on Charisma and Dexterity checks, but you have advantage on checks while operating an apparatus of the crab and on attack rolls with the apparatus' c...»"
+      ]
+    },
+    {
+      "source_key": "vom_crafter-shabti",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_crawling-cloak",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_crimson-starfall-arrow",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base ammunition «arrow» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_crocodile-hide-armor",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "swim",
+            "mode": "equal_walk"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_crocodile-leather-armor",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "swim",
+            "mode": "equal_walk"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_crown-of-the-pharaoh",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "int",
+            "mode": "set",
+            "value": 25
+          },
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "fly",
+            "mode": "equal_walk"
+          },
+          {
+            "id": "armor-class-1",
+            "type": "armor_class",
+            "mode": "base",
+            "value": 16,
+            "add": [
+              "dex"
+            ],
+            "when": [
+              "unarmored",
+              "no_shield"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_crusaders-shield",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_crystal-skeleton-key",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_crystal-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Color Spray"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_confound-senses"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Confusion"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Hypnotic Pattern"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_prismatic-ray"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Prismatic Spray"
+            },
+            "cost": {
+              "charges": 7
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell dnd and the wave-1 spells don't have («jeweled fissure* (3 charges)»): «While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC and spellcasting ability: color spray (1 charge), co...»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_dagger-of-the-barbed-devil",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_dancing-floret",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "keys": [
+              "performance"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_dawn-shard-dagger",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_dawn-shard-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_dawn-shard-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_dawn-shard-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_dawn-shard-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_dawn-shard-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_deadfall-arrow",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "item_base ammunition «arrow» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_deaths-mirror",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_defender-shabti",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_deserters-boots",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "walk",
+            "mode": "bonus",
+            "value": 10
+          },
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "saving_throws:dex",
+            "value": 1
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_devil-shark-mask",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «In addition, you have advantage on Charisma (Intimidation) checks while wearing this mask.»",
+        "+1 magic bonus but no base item dnd knows"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "records": [
+    {
+      "source_key": "toh_circle-of-wind",
+      "features": [
+        {
+          "name": "Vizier of the Winds",
+          "level": 10,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Commune"
+                },
+                "uses": 1,
+                "per": "long"
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "toh_cold-blooded",
+      "coverage": "partial",
+      "notes": [
+        "Patterned Scales (1): advantage or disadvantage (left to the agents): «When you cast an illusion spell using a spell slot of 1st level or higher, you have advantage on Charisma (Deception) and Charisma (Persuasion) checks for the duration of the spell and for 10 minut...»"
+      ]
+    },
+    {
+      "source_key": "toh_college-of-echoes",
+      "coverage": "partial",
+      "notes": [
+        "Echolocation (3): blindsight with a condition or not yours: «As long as you can hear, you have blindsight out to a range of 10 feet, and you have disadvantage on saving throws against effects that would deafen you.»",
+        "Echolocation (3): advantage or disadvantage (left to the agents): «As long as you can hear, you have blindsight out to a range of 10 feet, and you have disadvantage on saving throws against effects that would deafen you.»"
+      ]
+    },
+    {
+      "source_key": "toh_college-of-investigation",
+      "coverage": "partial",
+      "notes": [
+        "Bonus Proficiencies (3): proficiency with a condition: «When you join the College of Investigation at 3rd level, you gain proficiency in the Insight skill and in two of the following skills of your choice: Acrobatics, Deception, Investigation, Performan...»",
+        "Quick Read (3): advantage or disadvantage (left to the agents): «You have disadvantage on this check if the target is not a humanoid, and the check automatically fails against creatures with an Intelligence score of 3 or lower.»",
+        "Quick Read (3): advantage or disadvantage (left to the agents): «* You have advantage on saving throws against the target's spells and magical effects for 1 minute.»",
+        "Quick Read (3): advantage or disadvantage (left to the agents): «* You have advantage on attack rolls against the target for 1 minute.»"
+      ]
+    },
+    {
+      "source_key": "toh_college-of-shadows",
+      "coverage": "partial",
+      "notes": [
+        "Bonus Proficiencies (3): proficiency with a condition: «When you join the College of Shadows at 3rd level, you gain proficiency in Stealth and in two other skills of your choice.»",
+        "Mantle of Shadows (3): advantage or disadvantage (left to the agents): «For the duration, you have advantage on Dexterity (Stealth) checks, and you can take the Dash action as a bonus action on each of your turns.»",
+        "Cunning Insight (6): advantage or disadvantage (left to the agents): «* You have advantage on your next attack roll against the target.»"
+      ]
+    },
+    {
+      "source_key": "toh_college-of-tactics",
+      "coverage": "partial",
+      "notes": [
+        "Combat Tactician (3): proficiency with a condition: «When you join the College of Tactics at 3rd level, you gain proficiency with medium armor, shields, and one martial weapon of your choice.»"
+      ]
+    },
+    {
+      "source_key": "toh_college-of-the-cat",
+      "coverage": "partial",
+      "notes": [
+        "Bonus Proficiencies (3): proficiency with a condition: «When you join the College of the Cat at 3rd level, you gain proficiency with the Acrobatics and Stealth skills and with thieves' tools if you don't already have them.»",
+        "Inspired Pounce (3): climb speed with a condition: «When you reach 6th level in this class, you gain a climbing speed equal to your walking speed, and when you use Inspired Pounce, you can move up to your speed as part of the reaction.»",
+        "Catlike Tread (14): advantage or disadvantage (left to the agents): «When you have no uses of Bardic Inspiration left, you have advantage on Dexterity (Stealth) checks.»"
+      ]
+    },
+    {
+      "source_key": "toh_courser-mage",
+      "features": [
+        {
+          "name": "Stalking Savant",
+          "level": 2,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "weapon",
+                "keys": [
+                  "longbow",
+                  "shortbow"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "stealth"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "toh_dawn-blade",
+      "features": [
+        {
+          "name": "Eyes of the Dawn",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "sense-1",
+                "type": "sense",
+                "sense": "darkvision",
+                "range": 60
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Eyes of the Dawn (3): a sense's range increased: «If you already have darkvision, the range increases by 30 feet.»",
+        "Radiant Beam (3): proficiency dnd has no key for (this beam): «You are proficient with this beam, and you don't have disadvantage on the ranged attack roll from being within 5 feet of the first creature (though you can still have disadvantage from other sources).»"
+      ]
+    }
+  ]
+}

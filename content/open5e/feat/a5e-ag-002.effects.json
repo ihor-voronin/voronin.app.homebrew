@@ -1,0 +1,201 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_resonant-bond",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «- If the resonant item is sentient, you have advantage on Charisma checks and saving throws made when resolving a conflict with the item.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_skillful",
+      "coverage": "partial",
+      "notes": [
+        "proficiency dnd has no key for (each of your three choices): «You gain proficiency with each of your three choices.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_skirmisher",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "walk",
+            "mode": "bonus",
+            "value": 10
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_spellbreaker",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Purge Magic maneuver and do not have to spend exertion to activate it.»",
+        "advantage or disadvantage (left to the agents): «- You have advantage on saving throws made against spells cast within 30 feet of you.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_stalwart",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "con",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_street-fighter",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "con"
+              ]
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency dnd has no key for (improvised weapons): «- You are proficient with improvised weapons.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_surgical-combatant",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "keys": [
+              "medicine"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Dangerous Strikes maneuver and do not have to spend exertion to activate it.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_swift-combatant",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "walk",
+            "mode": "bonus",
+            "value": 5
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Charge, Rapid Drink, and Swift Stance maneuvers, and do not have to spend exertion to activate them.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_tenacious",
+      "coverage": "partial",
+      "notes": [
+        "ability increase tied to an earlier choice: «The chosen ability score increases by 1, to a maximum of 20, and you gain proficiency in saving throws using it.»",
+        "proficiency dnd has no key for (saving throws using it): «The chosen ability score increases by 1, to a maximum of 20, and you gain proficiency in saving throws using it.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_thespian",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "cha",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «- You have advantage on Deception and Performance checks made when attempting to mimic another creature’s looks, mannerisms, or speech.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_weapons-specialist",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "weapon",
+            "choose": {
+              "count": 4,
+              "from": "any"
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_woodcraft-training",
+      "coverage": "partial",
+      "notes": [
+        "proficiency to choose among things of different kinds: «- You gain proficiency with the herbalism kit, navigator’s kit, a simple ranged weapon, or a martial ranged weapon.»"
+      ]
+    }
+  ]
+}

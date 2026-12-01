@@ -1,0 +1,527 @@
+{
+  "records": [
+    {
+      "source_key": "vom_venomous-fangs",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «At the GM's discretion, you have disadvantage on Charisma (Deception) or Charisma (Persuasion) checks against creatures that notice the fangs.»",
+        "+1 magic bonus but no base item dnd knows"
+      ]
+    },
+    {
+      "source_key": "vom_verses-of-vengeance",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_vestments-of-the-bleak-shinobi",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While wearing this armor, you can use an action to cast the darkness spell from it with a range of 30 feet.»",
+        "advantage or disadvantage (left to the agents): «You have advantage on Dexterity (Stealth) checks while you wear this armor.»"
+      ]
+    },
+    {
+      "source_key": "vom_vile-razor",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_void-touched-buckler",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_voidskin-cloak",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "necrotic"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_wand-of-accompaniment",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Otto’s Irresistible Dance"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": 17
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-bristles",
+      "coverage": "partial",
+      "notes": [
+        "charges without a count the parser could read: «A phantom giant boar charges 30 feet toward the creature.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-depth-detection",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_wand-of-direction",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand’s last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-drowning",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_wand-of-extinguishing",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-fermentation",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-flame-control",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-giggles",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-guidance",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Guidance"
+            },
+            "cost": {
+              "charges": 1
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-harrowing",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-ignition",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-plant-destruction",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-relieved-burdens",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-resistance",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Resistance"
+            },
+            "cost": {
+              "charges": 1
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-revealing",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_wand-of-tears",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-the-timekeeper",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «When you use it while playing a drum, you have advantage on Charisma (Performance) checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-treasure-finding",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-vapors",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While holding the wand, you can use an action to expend 1 or more of its charges to cast the fog cloud spell from it.»",
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_wand-of-windows",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_warding-icon",
+      "coverage": "partial",
+      "notes": [
+        "+2 bonus with a condition (note, not a number): «While wearing the stone, you have brief premonitions of danger and gain a +2 bonus to initiative if you aren't incapacitated.»"
+      ]
+    },
+    {
+      "source_key": "vom_warlocks-aegis",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_warrior-shabti",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_wave-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "coverage": "partial",
+      "notes": []
+    }
+  ]
+}

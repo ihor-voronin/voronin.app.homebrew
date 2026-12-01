@@ -1,0 +1,673 @@
+{
+  "notes": [
+    "Spells {\"open5e\": <source_key>} are wave-1 homebrew spells (content/open5e/spell): the import resolves each to {\"homebrew\": <entry id>} before building, as it does for subclass spells."
+  ],
+  "records": [
+    {
+      "source_key": "vom_tamers-whip",
+      "item_base": {
+        "kind": "weapon",
+        "key": "whip"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «When you attack a beast using this weapon, you have advantage on the attack roll.»"
+      ]
+    },
+    {
+      "source_key": "vom_tarian-graddfeydd-ddraig",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 2,
+      "coverage": "partial",
+      "notes": [
+        "resistance with a condition: «In addition, you have resistance to acid, cold, fire, lightning, necrotic, and poison damage dealt by the breath weapons of dragons.»"
+      ]
+    },
+    {
+      "source_key": "vom_tenebrous-flail-of-screams",
+      "item_base": {
+        "kind": "weapon",
+        "key": "flail"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_tenebrous-mantle",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "necrotic"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Darkness"
+            }
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Misty Step"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «Instead of a silvery mist when you cast misty step, you are engulfed in the darkness of the cloak and emerge from the cloak's darkness at your destination.»",
+        "a spell to choose among several: «- You can use an action to cast the black tentacles or living shadows (see Deep Magic for 5th Edition) spell from it.»",
+        "advantage or disadvantage (left to the agents): «While wearing it, you gain the following benefits: - You have advantage on Dexterity (Stealth) checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_thirsting-scalpel",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «You gain a +1 bonus to attack and damage rolls with this magic weapon, which deals slashing damage instead of piercing damage.»",
+        "advantage or disadvantage (left to the agents): «You have advantage on attack rolls with the scalpel until it is sated.»"
+      ]
+    },
+    {
+      "source_key": "vom_thirsting-thorn",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "necrotic"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If you have not damaged a creature with this sword within the past 24 hours, you have disadvantage on attack rolls with weapons other than this one as its hunger for blood drives you to slake its t...»"
+      ]
+    },
+    {
+      "source_key": "vom_timeworn-timepiece",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "regains charges at midnight: proposed as dawn: «The timepiece has 3 charges, and it regains 1d3 expended charges daily at midnight.»"
+      ]
+    },
+    {
+      "source_key": "vom_tipstaff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "club"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_tome-of-knowledge",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «If you spend 24 hours over a period of 3 days or fewer studying the tome and practicing its instructions, you gain proficiency in the Intelligence, Wisdom, or Charisma-based skill (such as History,...»"
+      ]
+    },
+    {
+      "source_key": "vom_torc-of-the-comet",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 4,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4"
+          }
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_tracking-dart",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dart"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_trident-of-the-vortex",
+      "coverage": "partial",
+      "notes": [
+        "the name says trident, Open5e's base item is «Whip»: left for review",
+        "+2 magic bonus but no base item dnd knows"
+      ]
+    },
+    {
+      "source_key": "vom_trident-of-the-yearning-tide",
+      "item_base": {
+        "kind": "weapon",
+        "key": "trident"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Conjure Animals"
+            },
+            "cost": {
+              "charges": 3
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_troll-skin-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «While wearing troll skin armor, you gain a +1 bonus to AC, and you stabilize whenever you are dying at the start of your turn.»"
+      ]
+    },
+    {
+      "source_key": "vom_troll-skin-leather",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «While wearing troll skin armor, you gain a +1 bonus to AC, and you stabilize whenever you are dying at the start of your turn.»"
+      ]
+    },
+    {
+      "source_key": "vom_tyrants-whip",
+      "item_base": {
+        "kind": "weapon",
+        "key": "whip"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «When you hit with an attack using this magic whip, you can use a bonus action to expend 1 of its charges to cast the command spell (save DC 13) from it on the creature you hit.»"
+      ]
+    },
+    {
+      "source_key": "vom_umbral-band",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "sense-1",
+            "type": "sense",
+            "sense": "darkvision",
+            "range": 30
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this ring, you have darkvision out to a range of 30 feet, and you have advantage on Dexterity (Stealth) checks while in an area of dim light or darkness.»"
+      ]
+    },
+    {
+      "source_key": "vom_umbral-chopper",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greataxe"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «You gain a +1 bonus to attack and damage rolls made with this weapon, which deals necrotic damage instead of slashing damage.»"
+      ]
+    },
+    {
+      "source_key": "vom_umbral-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 20,
+          "recharge": {
+            "on": "dawn",
+            "amount": "2d8+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "radiant"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_become-nightwing"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_black-hand"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_black-ribbons"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_black-well"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_cloak-of-shadow"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Darkvision"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "name_en": "Darkness"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-8",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_dark-dementing"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-9",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_dark-path"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-10",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_darkbolt"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-11",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_encroaching-shadows"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-12",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_night-terrors"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-13",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_shadow-armor"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-14",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_shadow-hands"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-15",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_shadow-puppets"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-16",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_slither"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «On a 1, the staff retains its ability to cast the claws of darkness*, douse light*, and shadow blindness* spells but loses all other properties.»",
+        "a spell to choose among several: «You can also use an action to cast the claws of darkness*, douse light*, or shadow blindness* spell from the staff without using any charges.»",
+        "regains charges at midnight: proposed as dawn: «It regains 2d8 + 4 expended charges daily at midnight.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_undine-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "swim",
+            "mode": "set",
+            "value": 40
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_unquiet-dagger",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_unseelie-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Charm Person"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Conjure Woodland Beings"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Confusion"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Invisibility"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Teleport"
+            },
+            "cost": {
+              "charges": 7
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Vicious Mockery"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding the staff, you have advantage on Charisma checks made to influence or interact socially with fey creatures.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_valkyries-bite",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "magic_bonus": 2,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While attuned to the scimitar, you have advantage on initiative rolls.»"
+      ]
+    },
+    {
+      "source_key": "vom_vengeful-coat",
+      "coverage": "partial",
+      "notes": [
+        "resistance with a condition: «While wearing this coat, you have resistance to slashing damage from nonmagical attacks.»",
+        "advantage or disadvantage (left to the agents): «When you take damage of that type, you have advantage on attack rolls until the end of your next turn.»",
+        "advantage or disadvantage (left to the agents): «When you take more than 10 damage of that type, you have advantage on your attack rolls for 2 rounds.»",
+        "advantage or disadvantage (left to the agents): «You have advantage on your attack rolls, as detailed above, then the coat's magic ceases to function until you finish a long rest.»"
+      ]
+    }
+  ]
+}

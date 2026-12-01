@@ -1,0 +1,455 @@
+{
+  "notes": [
+    "Spells {\"open5e\": <source_key>} are wave-1 homebrew spells (content/open5e/spell): the import resolves each to {\"homebrew\": <entry id>} before building, as it does for subclass spells."
+  ],
+  "records": [
+    {
+      "source_key": "vom_chillblain-half-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_chillblain-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_chillblain-ring-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_chillblain-scale-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_chillblain-splint",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_chronomancers-pocket-clock",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Haste"
+            },
+            "cost": {
+              "charges": 1
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "a charge count with a condition: «If the pendant is destroyed (AC 14, 15 hit points) while it has 3 charges, the creature that broke it gains the effects of the time stop spell.»",
+        "regains charges at midnight: proposed as dawn: «This golden pocketwatch has 3 charges and regains 1d3 expended charges daily at midnight.»"
+      ]
+    },
+    {
+      "source_key": "vom_cinch-of-the-wolfmother",
+      "coverage": "partial",
+      "notes": [
+        "a spell to choose among several: «While wearing this belt, you can use an action to cast the druidcraft or speak with animals spell from it at will.»",
+        "advantage or disadvantage (left to the agents): «In addition, you have advantage on Wisdom (Perception) checks that rely on hearing or smell.»"
+      ]
+    },
+    {
+      "source_key": "vom_circlet-of-holly",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «- **Friend of the Fey.** You have advantage on ability checks to interact socially with fey creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_circlet-of-persuasion",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this circlet, you have advantage on Charisma (Persuasion) checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_clacking-teeth",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_cloak-of-petals",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this cloak, you have advantage on Dexterity (Stealth) checks made to hide in areas containing flowering plants.»"
+      ]
+    },
+    {
+      "source_key": "vom_cloak-of-sails",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "armor-class-1",
+            "type": "armor_class",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "saving_throws",
+            "value": 1
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_cloak-of-squirrels",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_legion-of-rabid-squirrels"
+            },
+            "cost": {
+              "charges": 1
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_cloak-of-the-bearfolk",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "con",
+            "mode": "set",
+            "value": 15
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "keys": [
+              "athletics"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_cloak-of-the-eel",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "swim",
+            "mode": "set",
+            "value": 40
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_cloak-of-the-rat",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "passive:perception",
+            "value": 5
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_cloak-of-wicked-wings",
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While wearing this cloak, you can use your action to cast polymorph on yourself, transforming into a swarm of bats.»"
+      ]
+    },
+    {
+      "source_key": "vom_clockwork-gauntlet",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_clockwork-hand",
+      "coverage": "partial",
+      "notes": [
+        "bonus with a choice of targets: «While wearing this hand, you gain a +2 bonus to damage with melee weapon attacks made with this hand or weapons wielded in this hand.»"
+      ]
+    },
+    {
+      "source_key": "vom_clockwork-mace-of-divinity",
+      "item_base": {
+        "kind": "weapon",
+        "key": "mace"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency dnd has no key for (it): «While attuned to this magic weapon, you have proficiency with it.»"
+      ]
+    },
+    {
+      "source_key": "vom_clockwork-pendant",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "a spell to choose among several: «While holding this pendant, you can expend 1 charge as an action to cast the blur, haste, or slow spell (save DC 15) from it.»",
+        "a charge count with a condition: «If the pendant is destroyed (AC 14, 15 hit points) while it has 3 charges, it creates a temporal distortion for 1d4 rounds.»"
+      ]
+    },
+    {
+      "source_key": "vom_clockwork-spider-cloak",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_commanders-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "bonus with a choice of targets: «The target gains a +1 bonus to attack or damage rolls on its next turn.»"
+      ]
+    },
+    {
+      "source_key": "vom_commanders-visage",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this mask, you have advantage on saving throws against being frightened.»",
+        "regains charges at midnight: proposed as dawn: «The mask has 7 charges for the following properties, and it regains 1d6 + 1 expended charges daily at midnight.»"
+      ]
+    },
+    {
+      "source_key": "vom_communal-flute",
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «If you spend 10 minutes playing the flute over a dead creature, you can cast the speak with dead spell from the flute.»"
+      ]
+    }
+  ]
+}

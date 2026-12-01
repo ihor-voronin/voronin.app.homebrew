@@ -1,0 +1,393 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_athletic",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex"
+              ]
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_attentive",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "initiative",
+            "value": 5
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_combat-thievery",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Deceptive Stance and Painful Pickpocket maneuvers, and do not have to spend exertion to activate them.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_covert-training",
+      "coverage": "partial",
+      "notes": [
+        "proficiency to choose among things of different kinds: «- You gain proficiency with thieves' tools, the poisoner's kit, or a rare weapon with the stealthy property.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_crafting-expert",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with two tools of your choice.»",
+        "advantage or disadvantage (left to the agents): «- You gain advantage on checks made to craft, maintain, and repair that type of item.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_deadeye",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Farshot Stance and Ricochet maneuvers, and do not have to spend exertion to activate them.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_destinys-call",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": "any"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_dual-wielding-expert",
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «- While wielding a separate melee weapon in each hand, you gain a +1 bonus to Armor Class.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_dungeoneer",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «- You have advantage on Investigation and Perception checks made to detect secret doors.»",
+        "advantage or disadvantage (left to the agents): «- You have advantage on saving throws made against traps.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_empathic",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_fear-breaker",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Victory Pose maneuver and do not have to spend exertion to activate it.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_guarded-warrior",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Warning Strike maneuver and do not have to spend exertion to activate it.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_heavily-outfitted",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "armor",
+            "keys": [
+              "heavy"
+            ]
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_heavy-armor-expertise",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_heraldic-training",
+      "coverage": "partial",
+      "notes": [
+        "proficiency to choose among things of different kinds: «- You gain proficiency in your choice of one martial weapon, one rare weapon, or shields.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_intuitive",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20,
+            "choose": {
+              "count": 1,
+              "from": [
+                "int",
+                "wis"
+              ]
+            }
+          },
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "passive:perception",
+            "value": 5
+          },
+          {
+            "id": "bonus-2",
+            "type": "bonus",
+            "target": "passive:investigation",
+            "value": 5
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_keen-intellect",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "int",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_lightly-outfitted",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "armor",
+            "keys": [
+              "light"
+            ]
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_linguistics-expert",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "int",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_martial-scholar",
+      "coverage": "partial",
+      "notes": [
+        "proficiency dnd has no key for (a combat tradition): «- You gain proficiency in a combat tradition of your choice.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_moderately-outfitted",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "armor",
+            "keys": [
+              "medium",
+              "shield"
+            ]
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_monster-hunter",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Douse maneuver and do not have to spend exertion to activate it.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_mounted-warrior",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Lancer Strike maneuver and do not have to spend exertion to activate it.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_natural-warrior",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "walk",
+            "mode": "bonus",
+            "value": 5
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Bounding Strike maneuver and do not have to spend exertion to activate it.»"
+      ]
+    },
+    {
+      "source_key": "a5e-ag_powerful-attacker",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «- You gain proficiency with the Cleaving Swing maneuver and do not have to spend exertion to activate it.»",
+        "proficiency with a condition: «- Before you make a melee attack with a two-handed weapon or versatile weapon wielded with two hands, if you are proficient with the weapon and do not have disadvantage you can declare a powerful a...»"
+      ]
+    }
+  ]
+}

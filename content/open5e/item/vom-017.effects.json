@@ -1,0 +1,277 @@
+{
+  "records": [
+    {
+      "source_key": "vom_mountaineers-hand-crossbow",
+      "item_base": {
+        "kind": "weapon",
+        "key": "hand crossbow"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mountaineers-heavy-crossbow",
+      "item_base": {
+        "kind": "weapon",
+        "key": "heavy crossbow"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mountaineers-light-crossbow",
+      "item_base": {
+        "kind": "weapon",
+        "key": "light crossbow"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_muffled-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_muffled-half-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_muffled-padded",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_muffled-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_muffled-ring-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_muffled-scale-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_muffled-splint",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_murderous-bombard",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_mutineers-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_nullifiers-lexicon",
+      "coverage": "partial",
+      "notes": [
+        "proficiency dnd has no key for (Void Speech): «While you are attuned to the lexicon, you can speak, read, and write Void Speech, and you know the crushing curse* cantrip.»"
+      ]
+    },
+    {
+      "source_key": "vom_oakwood-wand",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While holding it, you can expend 1 charge as an action to cast the detect poison and disease spell from it.»"
+      ]
+    },
+    {
+      "source_key": "vom_odd-bodkin",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_oni-mask",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 6,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Charm Person"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Invisibility"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Sleep"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_orb-of-obfuscation",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_ouroboros-amulet",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Suggestion"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": 13
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this amulet, you have advantage on saving throws against being charmed.»"
+      ]
+    },
+    {
+      "source_key": "vom_padded-armor-of-the-leaf",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this armor in forest terrain, you have advantage on»"
+      ]
+    },
+    {
+      "source_key": "vom_padded-armor-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «padded» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_padded-armor-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «padded» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_padded-armor-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «padded» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    }
+  ]
+}

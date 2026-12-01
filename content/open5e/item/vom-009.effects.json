@@ -1,0 +1,355 @@
+{
+  "notes": [
+    "Spells {\"open5e\": <source_key>} are wave-1 homebrew spells (content/open5e/spell): the import resolves each to {\"homebrew\": <entry id>} before building, as it does for subclass spells."
+  ],
+  "records": [
+    {
+      "source_key": "vom_devils-barb",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 6,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d6"
+          }
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While holding the wand, you can expend 1 charge as an action to cast the darkvision spell on yourself.»",
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_digger-shabti",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_dimensional-net",
+      "item_base": {
+        "kind": "weapon",
+        "key": "net"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1: a bonus to attack rolls only (not damage): «You have a +1 bonus to attack rolls with this magic weapon.»"
+      ]
+    },
+    {
+      "source_key": "vom_dirgeblade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "magic_bonus": 3,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_dirk-of-daring",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding the dagger, you have advantage on saving throws against being frightened.»"
+      ]
+    },
+    {
+      "source_key": "vom_djinn-vessel",
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «If the vessel is empty, you can use an action to remove the stopper and cast the banishment spell (save DC 15) on a celestial, elemental, or fiend within 60 feet of you.»"
+      ]
+    },
+    {
+      "source_key": "vom_doppelganger-ointment",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While imitating that creature, you have advantage on Charisma checks made to convince others you are that specific creature, provided they didn't see you change form.»"
+      ]
+    },
+    {
+      "source_key": "vom_dragonstooth-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_dread-scarab",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 9,
+          "recharge": {
+            "on": "never"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «- You have advantage on saving throws against spells.»",
+        "what happens when the last charge is spent: «The scarab crumbles into dust and is destroyed when its last charge is expended.»"
+      ]
+    },
+    {
+      "source_key": "vom_earrings-of-the-agent",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 1,
+          "recharge": {
+            "on": "special"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "regains charges otherwise than daily: recharge «special»: «Each hoop regains its expended charge daily at dawn.»"
+      ]
+    },
+    {
+      "source_key": "vom_earrings-of-the-eclipse",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If you are in darkness when you use the Hide action, you have advantage on the Dexterity (Stealth) check.»"
+      ]
+    },
+    {
+      "source_key": "vom_earrings-of-the-storm-oyster",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "lightning",
+              "thunder"
+            ]
+          },
+          {
+            "id": "defense-2",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "deafened"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Sleet Storm"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": 15
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ebon-shards",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_living-shadows"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_maddening-whispers"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_void-strike"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_crushing-curse"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_eldritch-rod",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_elemental-wraps",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "resistance to a damage type to choose: «You have resistance to acid, cold, fire, lightning, or thunder damage while you wear these arm wraps.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-breastplate",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-chain-shirt",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-half-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-hide-armor",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-leather-armor",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    }
+  ]
+}

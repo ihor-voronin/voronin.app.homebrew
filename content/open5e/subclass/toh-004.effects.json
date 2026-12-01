@@ -1,0 +1,146 @@
+{
+  "records": [
+    {
+      "source_key": "toh_oath-of-the-guardian",
+      "coverage": "partial",
+      "notes": [
+        "Aura of Awareness (7): advantage or disadvantage (left to the agents): «You and friendly creatures within 10 feet of you have advantage on initiative rolls.»"
+      ]
+    },
+    {
+      "source_key": "toh_oath-of-the-hearth",
+      "features": [
+        {
+          "name": "Icewalker",
+          "level": 15,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "defense-1",
+                "type": "defense",
+                "mode": "resistance",
+                "damage": [
+                  "cold"
+                ]
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Aura of the Hearth (7): advantage or disadvantage (left to the agents): «Beginning at 7th level, you and friendly creatures within 10 feet of you have advantage on saving throws against spells and effects that deal cold damage.»",
+        "Aura of the Hearth (7): advantage or disadvantage (left to the agents): «In addition, you and friendly creatures within 10 feet of you have advantage on saving throws against the longterm effects of exposure to cold weather.»",
+        "Icewalker (15): condition immunity with a condition: «Starting at 15th level, you have resistance to cold damage, and you can't be restrained or petrified by cold or ice.»"
+      ]
+    },
+    {
+      "source_key": "toh_oath-of-the-plaguetouched",
+      "coverage": "partial",
+      "notes": [
+        "Aura of Radiant Energy (7): resistance with a condition: «Beginning at 7th level, you and your allies within 10 feet of you have resistance to necrotic damage.»",
+        "Bulwark Against Death and Disease (15): advantage or disadvantage (left to the agents): «In addition, your hit point maximum can't be reduced, and you have advantage on saving throws against effects from undead creatures that reduce your ability scores, such as a shadow's Strength Drain.»",
+        "Scourge of Undeath (20): advantage or disadvantage (left to the agents): «* You have advantage on attack rolls against undead.»"
+      ]
+    },
+    {
+      "source_key": "toh_old-wood",
+      "features": [
+        {
+          "name": "Forest's Defender",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "armor",
+                "keys": [
+                  "shield"
+                ]
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Predatory Grace",
+          "level": 6,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Pass without Trace"
+                },
+                "uses": 1,
+                "per": "short"
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "The Old Wood and Your Pact Boons (3): spell cast with a condition: «When you cast *shillelagh*, your Pact Blade is affected by the spell, regardless of the form your Pact Blade takes.»",
+        "Avatar of the Wood (14): proficiency with a condition: «You are proficient with the claws, and the claws count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.»"
+      ]
+    },
+    {
+      "source_key": "toh_path-of-mistwood",
+      "features": [
+        {
+          "name": "Bonus Proficiency",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "stealth"
+                ]
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Bonus Proficiency (3): proficiency with a condition: «If you are already proficient in Stealth, you gain proficiency in another barbarian class skill of your choice.»",
+        "From the Mist (6): spell cast without a cost or limit the parser could read: «In addition, you can cast the misty step spell, and you can make one attack with a thrown weapon as part of the same bonus action immediately before or immediately after you cast the spell.»",
+        "War Band's Passage (14): spell cast with a condition: «Starting at 14th level, when you use your From the Mist feature to cast misty step, you can bring up to two willing creatures within 5 feet of you along with you, as long as each creature isn't car...»"
+      ]
+    },
+    {
+      "source_key": "toh_path-of-the-dragon",
+      "coverage": "partial",
+      "notes": [
+        "Wyrm Teeth (3): proficiency dnd has no key for (the bite): «You are proficient with the bite.»",
+        "Aspect of the Dragon (10): blindsight with a condition or not yours: «You have blindsight out to a range of 60 feet.»",
+        "Aspect of the Dragon (10): fly speed with a condition: «While the wings are present, you have a flying speed of 30 feet.»"
+      ]
+    },
+    {
+      "source_key": "toh_path-of-the-herald",
+      "coverage": "partial",
+      "notes": [
+        "Oral Tradition (3): proficiency with a condition: «When you adopt this path at 3rd level, you gain proficiency in History and Performance.»",
+        "Lorekeeper (6): a spell to choose among several: «At 6th level, you can enter a trance and explore your people's sagas to cast the augury, comprehend languages, or identify spell, but only as a ritual.»"
+      ]
+    }
+  ]
+}

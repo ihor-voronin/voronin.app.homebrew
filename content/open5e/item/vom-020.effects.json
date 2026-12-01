@@ -1,0 +1,420 @@
+{
+  "records": [
+    {
+      "source_key": "vom_ring-of-the-frost-knight",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "resistance with a condition: «For 1 hour, your AC can't be less than 16, regardless of what kind of armor you are wearing, and you have resistance to cold damage.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-the-groves-guardian",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this ring, you have advantage on Wisdom (Perception) checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-the-jarl",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "immunity with a condition: «If you are also wearing boots of the winterlands, you are immune to cold damage instead.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-the-water-dancer",
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, while walking atop any liquid, your movement speed increases by 10 feet and you gain a +1 bonus to your AC.»",
+        "speed increase with a condition: «In addition, while walking atop any liquid, your movement speed increases by 10 feet and you gain a +1 bonus to your AC.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-ursa",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "bonus",
+            "value": 2,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «- You have advantage on Charisma (Persuasion) checks made to interact with bearfolk.»"
+      ]
+    },
+    {
+      "source_key": "vom_riverine-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 2,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While on a boat or while standing in any depth of water, you have advantage on Dexterity checks and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_rod-of-blade-bending",
+      "coverage": "partial",
+      "notes": [
+        "+1 magic bonus but no base item dnd knows"
+      ]
+    },
+    {
+      "source_key": "vom_rod-of-bubbles",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_rod-of-deflection",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_rod-of-ghastly-might",
+      "coverage": "partial",
+      "notes": [
+        "+2 bonus with a condition (note, not a number): «If you press **button 3**, a 2-foot blade springs from the tip of the rod's handle as the handle lengthens into a 5-foot haft, transforming the rod into a magic glaive that grants a +2 bonus to att...»",
+        "advantage or disadvantage (left to the agents): «While holding the rod, you and any undead allies within 30 feet of you have advantage on saving throws against effects that turn undead.»",
+        "+2 magic bonus but no base item dnd knows"
+      ]
+    },
+    {
+      "source_key": "vom_rod-of-hellish-grounding",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "sense-1",
+            "type": "sense",
+            "sense": "darkvision",
+            "range": 30
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding or carrying the rod, you have darkvision out to a range of 30 feet, and you have advantage on Dexterity (Acrobatics) checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_rod-of-icicles",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "immunity with a condition: «If you take fire damage while holding this rod, you become immune to fire damage for 1 minute, and the rod loses 2 charges.»",
+        "immunity with a condition: «If the rod has only 1 charge remaining when you take fire damage, you become immune to fire damage, as normal, but the rod melts into a puddle of water and is destroyed.»"
+      ]
+    },
+    {
+      "source_key": "vom_rod-of-reformation",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «You are proficient with the rod if you are proficient with clubs.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_rod-of-repossession",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_rod-of-swarming-skulls",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_rod-of-the-infernal-realms",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "attack:spell",
+            "value": 2
+          },
+          {
+            "id": "bonus-2",
+            "type": "bonus",
+            "target": "spell_dc",
+            "value": 2
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_rod-of-the-jester",
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While holding the rod, you can use an action to cast the hideous laughter spell (save DC 15) from it.»"
+      ]
+    },
+    {
+      "source_key": "vom_rod-of-the-mariner",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_rod-of-the-wastes",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding or carrying the rod, you have advantage on Wisdom (Perception) and Wisdom (Survival) checks made in badlands and wasteland terrain, and you have advantage on saving throws against bei...»",
+        "+2 magic bonus but no base item dnd knows"
+      ]
+    },
+    {
+      "source_key": "vom_rod-of-thorns",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Spike Growth"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 magic bonus but no base item dnd knows"
+      ]
+    },
+    {
+      "source_key": "vom_rogues-aces",
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «When you activate this card, you cast the knock spell from it on an object you can see within 60 feet of you.»",
+        "spell cast with a condition: «When you activate this card, you cast the calm emotions spell (save DC 15) from it.»",
+        "advantage or disadvantage (left to the agents): «In addition, you have advantage on Dexterity checks to pick locks using thieves’ tools for the next 24 hours.»",
+        "advantage or disadvantage (left to the agents): «In addition, you have advantage on Charisma (Deception) checks for the next 24 hours.»"
+      ]
+    },
+    {
+      "source_key": "vom_root-of-the-world-tree",
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «While your hit point maximum is reduced in this way, you gain a +1 bonus to attack and damage rolls made with this magic weapon, and, when you hit a fey or giant with this weapon, that creature tak...»",
+        "spell cast with a condition: «If you spend 1 minute anointing the rod with a flask of holy water, you can cast the augury spell from it.»"
+      ]
+    },
+    {
+      "source_key": "vom_rowan-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "special"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While holding this staff, you can use an action to expend 1 or more of its charges to cast animate dead, using your spell save DC and spellcasting ability.»",
+        "regains charges otherwise than daily: recharge «special»: «It regains 1d4 + 1 expended charges daily at midnight, though it regains all its charges if it is bathed in moonlight at midnight.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_rowdys-club",
+      "item_base": {
+        "kind": "weapon",
+        "key": "club"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If you do, you have advantage on your next Charisma (Intimidation) check.»"
+      ]
+    },
+    {
+      "source_key": "vom_ruby-crusher",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatclub"
+      },
+      "magic_bonus": 3,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_rust-monster-shell",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sacrificial-knife",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "records": [
+    {
+      "source_key": "vom_accursed-idol",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "language",
+            "keys": [
+              "deep speech"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Augury"
+            },
+            "uses": 1,
+            "per": "dusk"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_adamantine-spearbiter",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_agile-breastplate",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «breastplate» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_agile-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «chain mail» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_agile-chain-shirt",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «chain shirt» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_agile-half-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «half plate» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_agile-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «hide» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_agile-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «plate» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_agile-ring-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «ring mail» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_agile-scale-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «scale mail» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_agile-splint",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «splint» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_akaasit-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_alchemical-lantern",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dusk",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_amulet-of-memory",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «In addition, you have advantage on any skill check related to details or knowledge of the stored memory.»"
+      ]
+    },
+    {
+      "source_key": "vom_amulet-of-sustaining-health",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «In addition, you have advantage on saving throws against effects that would cause you to suffer a level of exhaustion.»"
+      ]
+    },
+    {
+      "source_key": "vom_amulet-of-whirlwinds",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 9,
+          "recharge": {
+            "on": "never"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_anchor-of-striking",
+      "item_base": {
+        "kind": "weapon",
+        "key": "war pick"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_angelic-earrings",
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «If you cast detect evil and good while wearing these earrings, the range increases to 60 feet, and the spell lasts 10 minutes without requiring concentration.»",
+        "advantage or disadvantage (left to the agents): «While wearing these earrings, you have advantage on Wisdom (Insight) checks to determine if a creature is lying or if it has an evil alignment.»"
+      ]
+    },
+    {
+      "source_key": "vom_animated-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "climb speed with a condition: «While the chains are active, you have a climbing speed equal to your walking speed, and your AC is reduced by 2.»"
+      ]
+    },
+    {
+      "source_key": "vom_ankh-of-aten",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_anointing-mace",
+      "item_base": {
+        "kind": "weapon",
+        "key": "mace"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_arcanaphage-stone",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While you hold or wear the stone, you have advantage on saving throws against spells.»"
+      ]
+    },
+    {
+      "source_key": "vom_armor-of-cushioning",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "bludgeoning"
+            ]
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_armor-of-the-ngobou",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «You automatically detect if an elephant has passed within 90 feet of your location within the last 24 hours, and you have advantage on any Wisdom (Perception) or Wisdom (Survival) checks you make t...»"
+      ]
+    },
+    {
+      "source_key": "vom_arrow-of-grabbing",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base ammunition «arrow» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_arrow-of-unpleasant-herbs",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base ammunition «arrow» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_ashwood-wand",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_asps-kiss",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "damage": [
+              "poison"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_aurochs-bracers",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "set",
+            "value": 19
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «In addition, when you use the Attack action to shove a creature, you have advantage on the Strength (Athletics) check.»"
+      ]
+    }
+  ]
+}

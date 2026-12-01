@@ -1,0 +1,217 @@
+{
+  "records": [
+    {
+      "source_key": "vom_pavilion-of-dreams",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «- If you are not surprised at the beginning of combat, you have advantage on the initiative roll.»",
+        "advantage or disadvantage (left to the agents): «- You have advantage on a single attack roll, ability check, or saving throw.»"
+      ]
+    },
+    {
+      "source_key": "vom_pearl-of-diving",
+      "coverage": "partial",
+      "notes": [
+        "resistance with a condition: «While underwater and grasping the pearl, you have resistance to cold damage and to bludgeoning damage from nonmagical attacks.»"
+      ]
+    },
+    {
+      "source_key": "vom_pestilent-spear",
+      "item_base": {
+        "kind": "weapon",
+        "key": "spear"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_phidjetz-spinner",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dart"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_phoenix-ember",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "special"
+          }
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "fire"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Revivify"
+            },
+            "cost": {
+              "charges": 1
+            }
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Raise Dead"
+            },
+            "cost": {
+              "charges": 2
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cost not read («resurrection (3 charges, the spell functions as long as some bit of the target’s body remains, even just ashes or dust)»): «While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it: revivify (1 charge), raise dead (2 charges), or resurrection (3 charges, the ...»",
+        "regains charges otherwise than daily: recharge «special»: «On any other roll, the stone regains 1d3 charges.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_pick-of-ice-breaking",
+      "item_base": {
+        "kind": "weapon",
+        "key": "war pick"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_pipes-of-madness",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «Each target must succeed on a DC 15 Wisdom saving throw or be affected as if you had cast the confusion spell on it.»"
+      ]
+    },
+    {
+      "source_key": "vom_pistol-of-the-umbral-court",
+      "item_base": {
+        "kind": "weapon",
+        "key": "hand crossbow"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_plate-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «plate» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_plate-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «plate» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_plate-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «plate» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_poison-strand",
+      "item_base": {
+        "kind": "weapon",
+        "key": "whip"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_primal-doom-of-anguish",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_primal-doom-of-pain",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_primal-doom-of-rage",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_primordial-scale",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "sense-1",
+            "type": "sense",
+            "sense": "darkvision",
+            "range": 60
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "a sense's range increased: «If you already have darkvision, wearing the armor increases its range by 60 feet, but you have disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight when you are in sunlight.»",
+        "advantage or disadvantage (left to the agents): «If you already have darkvision, wearing the armor increases its range by 60 feet, but you have disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight when you are in sunlight.»",
+        "advantage or disadvantage (left to the agents): «In addition, while wearing this armor, you have advantage on saving throws against spells cast by agents of the gods, such as celestials, fiends, clerics, and cultists.»"
+      ]
+    }
+  ]
+}

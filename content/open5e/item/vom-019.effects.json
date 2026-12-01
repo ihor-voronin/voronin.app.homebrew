@@ -1,0 +1,296 @@
+{
+  "records": [
+    {
+      "source_key": "vom_radiant-bracers",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "necrotic"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_rain-of-chaos",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longbow"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_rapier-of-fallen-saints",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ravagers-axe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greataxe"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_reef-splitter",
+      "item_base": {
+        "kind": "weapon",
+        "key": "warhammer"
+      },
+      "magic_bonus": 3,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_retribution-armor",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "resistance with a condition: «- You have resistance to necrotic damage, and you are immune to poison damage.»",
+        "immunity with a condition: «- You have resistance to necrotic damage, and you are immune to poison damage.»",
+        "condition immunity with a condition: «- You can't be charmed or poisoned, and you don't suffer from exhaustion.»",
+        "darkvision with a condition or not yours: «- You have darkvision out to a range of 60 feet.»",
+        "advantage or disadvantage (left to the agents): «In addition, if a creature scores a critical hit against you, you have advantage on any attacks against that creature until the end of your next turn or until you score a critical hit against that ...»",
+        "advantage or disadvantage (left to the agents): «- You have advantage on saving throws against effects that turn undead.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-mail-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «ring mail» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_ring-mail-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «ring mail» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_ring-mail-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «ring mail» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-arcane-adjustment",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ring-of-bravado",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ring-of-dragons-discernment",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «You have advantage on Intelligence (Investigation) and Wisdom (Perception) checks, and you can take the Search action as a bonus action.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-imperious-command",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this ring, you have advantage on Charisma (Intimidation) checks, and you can project your voice up to 300 feet with perfect clarity.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-lights-comfort",
+      "coverage": "partial",
+      "notes": [
+        "condition immunity with a condition: «In addition, you can't be charmed, frightened, or possessed by undead or lycanthropes.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-nights-solace",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «In addition, you have advantage on saving throws against being blinded.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-powerful-summons",
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When you summon a creature with a conjuration spell while wearing this ring, the creature gains a +1 bonus to attack and damage rolls and 1d4 + 4 temporary hit points.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-remembrance",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If you do so, you have advantage on the next Intelligence check you make to recall information.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-sealing",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ring-of-shadows",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this ebony ring in dim light or darkness, you have advantage on Dexterity (Stealth) checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-small-mercies",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Spare the Dying"
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ring-of-stored-vitality",
+      "coverage": "partial",
+      "notes": [
+        "a charge count with a condition: «As the ring increases in charges, its color reddens, becoming a deep red when it has 3 charges.»",
+        "charges without a count the parser could read: «The ring can store up to 3 charges.»"
+      ]
+    },
+    {
+      "source_key": "vom_ring-of-the-dolphin",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "swim",
+            "mode": "set",
+            "value": 40
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ring-of-the-frog",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "swim",
+            "mode": "set",
+            "value": 20
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

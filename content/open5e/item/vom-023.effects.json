@@ -1,0 +1,1373 @@
+{
+  "notes": [
+    "Spells {\"open5e\": <source_key>} are wave-1 homebrew spells (content/open5e/spell): the import resolves each to {\"homebrew\": <entry id>} before building, as it does for subclass spells."
+  ],
+  "records": [
+    {
+      "source_key": "vom_soldras-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Faerie Fire"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Gust of Wind"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_soul-bond-chalice",
+      "coverage": "partial",
+      "notes": [
+        "proficiency dnd has no key for (each saving throw that your bonded partner is proficient i): «You and your bonded partner each gain the following benefits: - You are proficient in each saving throw that your bonded partner is proficient in.»"
+      ]
+    },
+    {
+      "source_key": "vom_spear-of-the-north",
+      "item_base": {
+        "kind": "weapon",
+        "key": "spear"
+      },
+      "magic_bonus": 2,
+      "coverage": "partial",
+      "notes": [
+        "walk speed with a condition: «While wearing the snow skis, you have a walking speed of 40 feet when you walk across snow or ice, and you can walk across icy surfaces without needing to make an ability check.»"
+      ]
+    },
+    {
+      "source_key": "vom_spear-of-the-stilled-heart",
+      "item_base": {
+        "kind": "weapon",
+        "key": "spear"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dusk",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_spear-of-the-western-whale",
+      "item_base": {
+        "kind": "weapon",
+        "key": "spear"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While you carry this spear, you have advantage on any Wisdom (Survival) checks to acquire food via fishing, and you have advantage on all Strength (Athletics) checks to swim.»"
+      ]
+    },
+    {
+      "source_key": "vom_spearbiter",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_spectral-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «You gain a +1 bonus to attack and damage rolls made with this magic weapon, and you can choose for its attacks to deal force damage instead of piercing damage.»"
+      ]
+    },
+    {
+      "source_key": "vom_spider-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Giant Insect"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Spider Climb"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Web"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_splint-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «splint» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_splint-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «splint» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_splint-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «splint» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_splinter-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_staff-of-binding",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Arcane Lock"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Hold Monster"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Hold Person"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_lock-armor"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Planar Binding"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-camazotz",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Darkness"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Dominate Monster"
+            },
+            "cost": {
+              "charges": 8
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Flame Strike"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_staff-of-channeling",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «For example, if you are a 7th-level wizard, and you cast magic missile, expending a 2nd-level spell slot, you can expend 3 of the staff 's charges to cast the spell as a 4th-level spell, but you ca...»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-desolation",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Thunderwave"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Shatter"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Circle of Death"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Disintegrate"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Earthquake"
+            },
+            "cost": {
+              "charges": 8
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-dissolution",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "necrotic"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Blight"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Disintegrate"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Shatter"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-fate",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spells cast with a condition: «While holding the staff, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC: augury (2 charges), bane (1 charge), bless (...»",
+        "spell cast with a condition: «You can also use an action to cast the guidance spell from the staff without using any charges.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-feathers",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Fly"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Gust of Wind"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cost not read («conjure animals (2 giant eagles only, 3 charges)»): «While holding the staff, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC: conjure animals (2 giant eagles only, 3 char...»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-giantkin",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "set",
+            "value": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-ice-and-fire",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Flaming Sphere"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Otiluke’s Freezing Sphere"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Sleet Storm"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Wall of Fire"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-master-lu-po",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 12,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Scorching Ray"
+            },
+            "cost": {
+              "charges": 1
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1: a bonus to attack and damage rolls not of this item: «On a 1, the staff retains its +1 bonus to attack and damage rolls, loses all other properties, and the next time you roll a 20 on an attack roll using the staff, it explodes, dealing an extra 6d6 f...»",
+        "spell cast with a condition: «If you are holding the staff and it has at least 1 charge, you can cast the jump spell from it as a bonus action at will without using any charges, but you can target only yourself when you do so.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-midnight",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Circle of Death"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Darkness"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Vampiric Touch"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Chill Touch"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «While holding it and in dim light or darkness, you gain a +1 bonus to AC and saving throws.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-minor-curses",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-parzelon",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 20,
+          "recharge": {
+            "on": "dusk",
+            "amount": "2d8+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "attack:spell",
+            "value": 2
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Charm Person"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Dominate Person"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Lightning Bolt"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Locate Creature"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Locate Object"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Magic Missile"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "name_en": "Scrying"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-8",
+            "type": "spell",
+            "spell": {
+              "name_en": "Suggestion"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-9",
+            "type": "spell",
+            "spell": {
+              "name_en": "Comprehend Languages"
+            }
+          },
+          {
+            "id": "spell-10",
+            "type": "spell",
+            "spell": {
+              "name_en": "Detect Evil and Good"
+            }
+          },
+          {
+            "id": "spell-11",
+            "type": "spell",
+            "spell": {
+              "name_en": "Detect Magic"
+            }
+          },
+          {
+            "id": "spell-12",
+            "type": "spell",
+            "spell": {
+              "name_en": "Identify"
+            }
+          },
+          {
+            "id": "spell-13",
+            "type": "spell",
+            "spell": {
+              "name_en": "Message"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-portals",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Arcane Lock"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Dimension Door"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Knock"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Passwall"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «This iron-shod wooden staff is heavily worn, and it can be wielded as a quarterstaff that grants a +1 bonus to attack and damage rolls made with it.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-scrying",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Detect Thoughts"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Locate Creature"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Locate Object"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Scrying"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "True Seeing"
+            },
+            "cost": {
+              "charges": 6
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-spores",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Speak with Plants"
+            },
+            "cost": {
+              "charges": 1
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-the-armada",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d8+2"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Control Water"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Fog Cloud"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Gust of Wind"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Water Walk"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Ray of Frost"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-the-artisan",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Animate Objects"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Fabricate"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Tenser’s Floating Disk"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Mending"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «You can’t create items that ordinarily require a high degree of craftsmanship, such as jewelry, weapons, glass, or armor, unless you have proficiency with the type of artisan’s tools used to craft ...»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_staff-of-the-cephalopod",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "swim",
+            "mode": "set",
+            "value": 30
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Evard’s Black Tentacles"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Darkness"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Water Breathing"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cost not read («conjure animals (only beasts that can breathe water, 3 charges)»): «While holding this staff, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC and spellcasting ability: black tentacles (4...»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    }
+  ]
+}

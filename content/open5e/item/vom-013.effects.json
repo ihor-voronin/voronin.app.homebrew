@@ -1,0 +1,418 @@
+{
+  "records": [
+    {
+      "source_key": "vom_hair-pick-of-protection",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "armor-class-1",
+            "type": "armor_class",
+            "mode": "bonus",
+            "value": 2
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this pick, you gain a +2 bonus to AC, and you have advantage on saving throws against spells.»"
+      ]
+    },
+    {
+      "source_key": "vom_half-plate-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «half plate» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_half-plate-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «half plate» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_half-plate-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «half plate» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_hallowed-effigy",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If the last charge is expended, it can't regain charges again until a druid performs a 24-hour ritual, which involves the sacrifice of a Tiny woodland beast.»"
+      ]
+    },
+    {
+      "source_key": "vom_hammer-of-decrees",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While attuned to this hammer, you have advantage on ability checks using smith's tools, and the time it takes you to craft an item with your smith's tools is halved.»"
+      ]
+    },
+    {
+      "source_key": "vom_hammer-of-throwing",
+      "item_base": {
+        "kind": "weapon",
+        "key": "light hammer"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_hangmans-noose",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Hold Monster"
+            },
+            "cost": {
+              "charges": 1
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_harmonizing-instrument",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_hat-of-mental-acuity",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «If you are proficient in an Intelligence or Wisdom-based skill, you double your proficiency bonus for the skill.»",
+        "spell cast with a condition: «If you cast comprehend languages on them, they read, “They that are guided go not astray.” While wearing the hat, you have advantage on all Intelligence and Wisdom checks.»",
+        "advantage or disadvantage (left to the agents): «If you cast comprehend languages on them, they read, “They that are guided go not astray.” While wearing the hat, you have advantage on all Intelligence and Wisdom checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_hazelwood-wand",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «When you cast the goodberry spell while using this wand as your spellcasting focus, you can expend 1 of the wand's charges to transform the berries into hazelnuts, which restore 2 hit points instea...»"
+      ]
+    },
+    {
+      "source_key": "vom_headdress-of-majesty",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While you wear this headdress, you have advantage on Charisma (Intimidation) and Charisma (Persuasion) checks.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_headscarf-of-the-oasis",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this headscarf over your mouth and nose, you have advantage on ability checks and saving throws against being blinded and against extended exposure to hot weather and hot environments.»"
+      ]
+    },
+    {
+      "source_key": "vom_healer-shabti",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_heliotrope-heart",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "False Life"
+            },
+            "cast_level": 2,
+            "uses": 1,
+            "per": "dusk"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_hexen-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Disguise Self"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Hypnotic Pattern"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Mirror Image"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": 15
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_hidden-armament",
+      "item_base": {
+        "kind": "weapon",
+        "key": "net"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_hide-armor-of-the-leaf",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this armor in forest terrain, you have advantage on»"
+      ]
+    },
+    {
+      "source_key": "vom_hide-armor-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «hide» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_hide-armor-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «hide» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_hide-armor-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «hide» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_honey-lamp",
+      "coverage": "partial",
+      "notes": [
+        "darkvision with a condition or not yours: «Eating the honey while it is still glowing grants darkvision out to a range of 30 feet for 1 week and 1 day.»"
+      ]
+    },
+    {
+      "source_key": "vom_honey-trap",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the jar's last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_howling-rod",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_humble-cudgel-of-temperance",
+      "item_base": {
+        "kind": "weapon",
+        "key": "club"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «When you attack a poisoned creature with this magic weapon, you have advantage on the attack roll.»"
+      ]
+    },
+    {
+      "source_key": "vom_hunters-charm-1",
+      "coverage": "partial",
+      "notes": [
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_hunters-charm-2",
+      "coverage": "partial",
+      "notes": [
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_hunters-charm-3",
+      "coverage": "partial",
+      "notes": [
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "records": [
+    {
+      "source_key": "toh_snake-speaker",
+      "coverage": "partial",
+      "notes": [
+        "Scaly Transition (3): resistance with a condition: «***Poison Resistance.*** You have resistance to poison damage.»",
+        "Scaly Transition (3): climb speed with a condition: «***Serpentine Movement.*** You have a climbing speed of 30 feet.»",
+        "Scaly Transition (3): proficiency with a condition: «You are proficient with the fangs, which deal piercing damage equal to 1d4 + your Strength or Dexterity modifier (your choice) plus 1d8 poison damage on a hit.»",
+        "Scaly Transition (3): advantage or disadvantage (left to the agents): «You have advantage on Wisdom (Perception) checks that rely on scent and on Wisdom (Insight) checks.»",
+        "Serpent Shape (7): spell cast with a condition: «When you reach 7th level, you can use an action to cast *polymorph* on yourself, assuming the shape of a giant constrictor snake, flying snake, or giant poisonous snake.»"
+      ]
+    },
+    {
+      "source_key": "toh_soulspy",
+      "coverage": "partial",
+      "notes": [
+        "Bonus Proficiency (3): proficiency with a condition: «When you choose this archetype at 3rd level, you gain proficiency in the Religion skill, if you don-t already have it.»",
+        "Spellcasting (3): spell cast with a condition: «For example, if you know the 1st-level spell *inflict wounds* and have a 1st-level and a 2nd-level spell slot available, you can cast *inflict wounds* using either slot.»"
+      ]
+    },
+    {
+      "source_key": "toh_spear-of-the-weald",
+      "coverage": "partial",
+      "notes": [
+        "Weald Spear (3): proficiency dnd has no key for (the weapon): «You are proficient with the weapon while you wield it.»"
+      ]
+    },
+    {
+      "source_key": "toh_spellsmith",
+      "coverage": "partial",
+      "notes": [
+        "Spell Reversion (10): advantage or disadvantage (left to the agents): «When you must make a saving throw to end an ongoing effect, such as the frightened condition of the fear spell or the slowing effect of a copper dragon's slowing breath, you have advantage on the s...»"
+      ]
+    },
+    {
+      "source_key": "toh_spore-sorcery",
+      "features": [
+        {
+          "name": "Spore Form",
+          "level": 18,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "defense-1",
+                "type": "defense",
+                "mode": "immunity",
+                "damage": [
+                  "poison"
+                ]
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Nature Magic (1): spell cast with a condition: «In addition, when you reach 5th level in this class, you can cast *speak with plants* without expending a spell slot a number of times equal to your proficiency bonus.»"
+      ]
+    },
+    {
+      "source_key": "toh_tunnel-watcher",
+      "features": [
+        {
+          "name": "Bonus Proficiencies",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "tool",
+                "keys": [
+                  "thieves' tools",
+                  "mason's tools"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Safe Passage (7): advantage or disadvantage (left to the agents): «Starting at 7th level, you have advantage on saving throws against traps, natural hazards, and lair actions.»",
+        "Steadfast (10): advantage or disadvantage (left to the agents): «At 10th level, you have advantage on saving throws against effects that cause the frightened condition and effects that would move you against your will, including teleportation effects.»"
+      ]
+    },
+    {
+      "source_key": "toh_underfoot",
+      "coverage": "partial",
+      "notes": [
+        "Spell Slots (1): spell cast with a condition: «For example, if you know the 1st-level spell *longstrider* and have a 1st-level and a 2nd-level spell slot available, you can cast *longstrider* using either slot.»",
+        "Versatile Shillelagh (3): spell cast with a condition: «Beginning at 3rd level, when you cast *shillelagh*, the spell is modified in the following ways:»"
+      ]
+    },
+    {
+      "source_key": "toh_vermin-domain",
+      "features": [
+        {
+          "name": "The Unseen",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "stealth",
+                  "survival"
+                ]
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "The Unseen (1): proficiency with a condition: «When you choose this domain at 1st level, you gain proficiency with shortswords and hand crossbows.»"
+      ]
+    },
+    {
+      "source_key": "toh_wasteland-strider",
+      "coverage": "partial",
+      "notes": [
+        "Stalwart Psyche (7): advantage or disadvantage (left to the agents): «You have advantage on saving throws against being charmed or frightened and on ability checks and saving throws to discern illusions.»",
+        "Dimensional Step (15): spell cast without a cost or limit the parser could read: «You can cast the *dimension door* spell without expending a spell slot.»"
+      ]
+    }
+  ]
+}

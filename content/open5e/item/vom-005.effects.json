@@ -1,0 +1,337 @@
+{
+  "records": [
+    {
+      "source_key": "vom_boots-of-quaking",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Earthquake"
+            },
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «In addition, while wearing these boots, you can cast earthquake, requiring no concentration, by speaking a command word and jumping on a point on the ground.»"
+      ]
+    },
+    {
+      "source_key": "vom_boots-of-the-grandmother",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "keys": [
+              "stealth"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_boots-of-the-swift-striker",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "walk",
+            "mode": "bonus",
+            "value": 10
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_braid-whip-clasp",
+      "coverage": "partial",
+      "notes": [
+        "+1 magic bonus but no base item dnd knows"
+      ]
+    },
+    {
+      "source_key": "vom_brass-clockwork-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_brawlers-leather",
+      "coverage": "partial",
+      "notes": [
+        "+1: a bonus to attack and damage rolls not of this item: «Once fitted, you gain a +1 bonus to attack and damage rolls made with unarmed strikes.»"
+      ]
+    },
+    {
+      "source_key": "vom_brawn-armor",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing it, you gain a +1 bonus to AC, and you have advantage on grapple checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_brazen-bulwark",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_breaker-lance",
+      "item_base": {
+        "kind": "weapon",
+        "key": "lance"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_breastplate-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «breastplate» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_breastplate-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «breastplate» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_breastplate-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «breastplate» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_briarthorn-bracers",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "armor-class-1",
+            "type": "armor_class",
+            "mode": "bonus",
+            "value": 1,
+            "when": [
+              "no_shield"
+            ]
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_broken-fang-talisman",
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While wearing the talisman, you can use an action to cast the encrypt / decrypt (see Deep Magic for 5th Edition) spell.»"
+      ]
+    },
+    {
+      "source_key": "vom_brotherhood-of-fezzes",
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «While three creatures of the same size wear these fezzes within 60 feet of each other, each creature can use its action to cast the alter self spell from it at will.»"
+      ]
+    },
+    {
+      "source_key": "vom_brown-honey-buckle",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_buckle-of-blasting",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "force"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bullseye-arrow",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base ammunition «arrow» taken from the name",
+        "+1: a bonus to attack rolls only (not damage): «You gain a +1 bonus to attack rolls made with this magic arrow.»"
+      ]
+    },
+    {
+      "source_key": "vom_butter-of-disbelief",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Grease"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 13
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, the butter disappears.»"
+      ]
+    },
+    {
+      "source_key": "vom_buzzing-battleaxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "battleaxe"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_buzzing-greataxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greataxe"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_buzzing-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_buzzing-handaxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "handaxe"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_buzzing-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    }
+  ]
+}

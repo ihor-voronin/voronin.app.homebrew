@@ -1,0 +1,256 @@
+{
+  "records": [
+    {
+      "source_key": "vom_encouraging-padded-armor",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-ring-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-scale-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-splint",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_encouraging-studded-leather",
+      "item_base": {
+        "kind": "armor",
+        "key": "studded leather"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «In addition, each friendly creature within 10 feet of you that can see you gains a +1 bonus to attack rolls and saving throws.»"
+      ]
+    },
+    {
+      "source_key": "vom_entrenching-mattock",
+      "item_base": {
+        "kind": "weapon",
+        "key": "war pick"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_explosive-orb-of-obfuscation",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_exsanguinating-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "charges without a count the parser could read: «You can use a bonus action to expend 1 charge from the dagger to cause one of the following effects: - You or a creature you touch with the blade regains 2d8 hit points.»"
+      ]
+    },
+    {
+      "source_key": "vom_eye-of-horus",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing it, you have advantage on saving throws against illusion spells and against being frightened.»"
+      ]
+    },
+    {
+      "source_key": "vom_eye-of-the-golden-god",
+      "coverage": "partial",
+      "notes": [
+        "condition immunity with a condition: «While wearing this amulet, you can't be frightened and you don't suffer from exhaustion.»"
+      ]
+    },
+    {
+      "source_key": "vom_eyes-of-the-outer-dark",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "sense-1",
+            "type": "sense",
+            "sense": "darkvision",
+            "range": 60
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "a sense's range increased: «If you already have darkvision, its range is extended by 60 feet.»"
+      ]
+    },
+    {
+      "source_key": "vom_farmer-shabti",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_feather-token",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_fellforged-armor",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "bonus",
+            "value": 2
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Speak with Dead"
+            },
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While wearing this steam-powered magic armor, you gain a +1 bonus to AC, your Strength score increases by 2, and you gain the ability to cast speak with dead as an action.»"
+      ]
+    },
+    {
+      "source_key": "vom_figurehead-of-prowess",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_figurine-of-wondrous-power-amber-bee",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_figurine-of-wondrous-power-basalt-cockatrice",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_figurine-of-wondrous-power-coral-shark",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_figurine-of-wondrous-power-hematite-aurochs",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_figurine-of-wondrous-power-lapis-camel",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_figurine-of-wondrous-power-marble-mistwolf",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_figurine-of-wondrous-power-tin-dog",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_figurine-of-wondrous-power-violet-octopoid",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_flask-of-epiphanies",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «During this time, you have advantage on all Intelligence (Arcana) and Inteligence (Religion) checks.»"
+      ]
+    }
+  ]
+}

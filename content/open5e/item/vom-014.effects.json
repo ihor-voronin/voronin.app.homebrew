@@ -1,0 +1,450 @@
+{
+  "records": [
+    {
+      "source_key": "vom_iceblink-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_iceblink-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_iceblink-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_iceblink-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_iceblink-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impact-club",
+      "item_base": {
+        "kind": "weapon",
+        "key": "club"
+      },
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If you roll a 20 on your attack roll with the club, you have advantage on your Strength (Athletics) check to shove the target, and you can push the target up to 10 feet away.»"
+      ]
+    },
+    {
+      "source_key": "vom_impaling-lance",
+      "item_base": {
+        "kind": "weapon",
+        "key": "lance"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impaling-morningstar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "morningstar"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impaling-pike",
+      "item_base": {
+        "kind": "weapon",
+        "key": "pike"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impaling-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_impaling-warpick",
+      "item_base": {
+        "kind": "weapon",
+        "key": "war pick"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ivy-crown-of-prophecy",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Divination"
+            },
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_jewelers-anvil",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If your proficiency bonus is already doubled, you have advantage on the check instead.»"
+      ]
+    },
+    {
+      "source_key": "vom_knockabout-billet",
+      "item_base": {
+        "kind": "weapon",
+        "key": "club"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_kobold-firework",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_kraken-clutch-ring",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "special"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Evard’s Black Tentacles"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Call Lightning"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Control Weather"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": 15
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If the ring has at least 1 charge, you have advantage on grapple checks.»",
+        "regains charges otherwise than daily: recharge «special»: «The ring has 5 charges, and it regains 1d4 + 1 expended charges daily at dawn, as long as it was immersed in water for at least 1 hour since the previous dawn.»"
+      ]
+    },
+    {
+      "source_key": "vom_kyshaarths-fang",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_labrys-of-the-raging-bull-battleaxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "battleaxe"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While you wield the axe, you have advantage on Strength (Athletics) checks to shove a creature, and you can shove a creature up to two sizes larger than you.»"
+      ]
+    },
+    {
+      "source_key": "vom_labrys-of-the-raging-bull-greataxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greataxe"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While you wield the axe, you have advantage on Strength (Athletics) checks to shove a creature, and you can shove a creature up to two sizes larger than you.»"
+      ]
+    },
+    {
+      "source_key": "vom_language-pyramid",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_lantern-of-judgment",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding the lantern, you have advantage on Wisdom (Insight) and Intelligence (Investigation) checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_larkmail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While you wear this armor, you have advantage on Charisma (Performance) checks made with an instrument.»"
+      ]
+    },
+    {
+      "source_key": "vom_leaf-bladed-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Barkskin"
+            },
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leaf-bladed-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Barkskin"
+            },
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leaf-bladed-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Barkskin"
+            },
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leaf-bladed-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Barkskin"
+            },
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leaf-bladed-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Barkskin"
+            },
+            "uses": 1,
+            "per": "dawn"
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_leather-armor-of-the-leaf",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this armor in forest terrain, you have advantage on»"
+      ]
+    },
+    {
+      "source_key": "vom_leather-armor-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «leather» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_leather-armor-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «leather» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    }
+  ]
+}

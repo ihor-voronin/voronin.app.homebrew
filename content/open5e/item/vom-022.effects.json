@@ -1,0 +1,402 @@
+{
+  "notes": [
+    "Spells {\"open5e\": <source_key>} are wave-1 homebrew spells (content/open5e/spell): the import resolves each to {\"homebrew\": <entry id>} before building, as it does for subclass spells."
+  ],
+  "records": [
+    {
+      "source_key": "vom_shark-tooth-crown",
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «In addition, you can use a bonus action to cast the command spell (save DC 15) from the crown.»",
+        "advantage or disadvantage (left to the agents): «While wearing this headband, you have advantage on Wisdom (Survival) checks to find your way when in a large body of saltwater or pilot a vessel on a large body of saltwater.»"
+      ]
+    },
+    {
+      "source_key": "vom_sharkskin-vest",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While wearing this armor underwater, you can use an action to cast polymorph on yourself, transforming into a reef shark.»",
+        "advantage or disadvantage (left to the agents): «While wearing this armor, you gain a +1 bonus to AC, and you have advantage on Strength (Athletics) checks made to swim.»"
+      ]
+    },
+    {
+      "source_key": "vom_shepherds-flail",
+      "item_base": {
+        "kind": "weapon",
+        "key": "flail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "ability increase with a condition: «While you are attuned to this weapon and holding it, your Charisma score increases by 4 and can exceed 20, but not 30.»"
+      ]
+    },
+    {
+      "source_key": "vom_shield-of-gnawing",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shield-of-missile-reversal",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shield-of-the-fallen",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shimmer-ring",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 6,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "resistance with a condition: «While you are surrounded in this light, you have resistance to radiant damage.»"
+      ]
+    },
+    {
+      "source_key": "vom_shoes-of-the-shingled-canopy",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "keys": [
+              "acrobatics"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «In addition, while falling, you can use a reaction to cast the feather fall spell by holding your nose.»"
+      ]
+    },
+    {
+      "source_key": "vom_shortbow-of-accuracy",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortbow"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_shortsword-of-fallen-saints",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sickle-of-thorns",
+      "item_base": {
+        "kind": "weapon",
+        "key": "sickle"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_siege-arrow",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "coverage": "full",
+      "notes": [
+        "item_base ammunition «arrow» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_signet-of-the-magister",
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «If you are also attuned to and wearing a Justicar’s mask (see page 149), you can cast the locate creature to detect a branded creature at will from the ring.»",
+        "advantage or disadvantage (left to the agents): «While wearing the ring, you have advantage on saving throws against enchantment spells and effects.»"
+      ]
+    },
+    {
+      "source_key": "vom_silver-skeleton-key",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_silver-string",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «You have advantage on Charisma (Performance) checks made when playing the instrument.»"
+      ]
+    },
+    {
+      "source_key": "vom_skalds-harp",
+      "coverage": "partial",
+      "notes": [
+        "resistance with a condition: «When you play this harp as part of your Countercharm performance, you and any friendly creatures within 30 feet of you also have resistance to thunder damage and have advantage on saving throws aga...»"
+      ]
+    },
+    {
+      "source_key": "vom_skullcap-of-deep-wisdom",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 9,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d8+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_destructive-resonance"
+            },
+            "cost": {
+              "charges": 2
+            }
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_nether-weapon"
+            },
+            "cost": {
+              "charges": 4
+            }
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_protection-from-the-void"
+            },
+            "cost": {
+              "charges": 1
+            }
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_void-strike"
+            },
+            "cost": {
+              "charges": 3
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell save DC «whichever is higher»: left for review: «While wearing it, you can use an action and expend 1 or more of its charges to cast one of the following spells, using your spell save DC or save DC 15, whichever is higher: destructive resonance (...»",
+        "regains charges at midnight: proposed as dawn: «It regains 1d8 + 1 expended charges daily at midnight.»"
+      ]
+    },
+    {
+      "source_key": "vom_slatelight-ring",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "sense-1",
+            "type": "sense",
+            "sense": "darkvision",
+            "range": 60
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Faerie Fire"
+            },
+            "uses": 1,
+            "per": "dawn",
+            "dc": 15
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "a sense's range increased: «If you already have darkvision, wearing this ring increases its range by 60 feet.»"
+      ]
+    },
+    {
+      "source_key": "vom_slick-cuirass",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing the armor, you have advantage on ability checks and saving throws made to escape a grapple.»"
+      ]
+    },
+    {
+      "source_key": "vom_slimeblade-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding this sword, you can communicate telepathically with ooze creatures, and you have advantage on Charisma (Deception, Intimidation, and Persuasion) checks against ooze creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_slimeblade-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding this sword, you can communicate telepathically with ooze creatures, and you have advantage on Charisma (Deception, Intimidation, and Persuasion) checks against ooze creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_slimeblade-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding this sword, you can communicate telepathically with ooze creatures, and you have advantage on Charisma (Deception, Intimidation, and Persuasion) checks against ooze creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_slimeblade-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding this sword, you can communicate telepathically with ooze creatures, and you have advantage on Charisma (Deception, Intimidation, and Persuasion) checks against ooze creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_slimeblade-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding this sword, you can communicate telepathically with ooze creatures, and you have advantage on Charisma (Deception, Intimidation, and Persuasion) checks against ooze creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_slippers-of-the-cat",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While you wear these fine, black cloth slippers, you have advantage on Dexterity (Acrobatics) checks to keep your balance.»"
+      ]
+    },
+    {
+      "source_key": "vom_slipshod-hammer",
+      "item_base": {
+        "kind": "weapon",
+        "key": "light hammer"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sloughide-bombard",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_smoking-plate-of-heithmir",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "magic_bonus": 3,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    }
+  ]
+}

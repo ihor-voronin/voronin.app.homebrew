@@ -1,0 +1,185 @@
+{
+  "records": [
+    {
+      "source_key": "toh_pugilist",
+      "coverage": "partial",
+      "notes": [
+        "Opportunistic Brawler (18): advantage or disadvantage (left to the agents): «You have advantage on initiative rolls.»"
+      ]
+    },
+    {
+      "source_key": "toh_radiant-pikeman",
+      "coverage": "partial",
+      "notes": [
+        "The Sun's Protection (18): advantage or disadvantage (left to the agents): «At 18th level, you have advantage on saving throws against spells.»"
+      ]
+    },
+    {
+      "source_key": "toh_resonant-body",
+      "features": [
+        {
+          "name": "Reverberating Quintessence",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "defense-1",
+                "type": "defense",
+                "mode": "immunity",
+                "conditions": [
+                  "deafened"
+                ]
+              },
+              {
+                "id": "sense-1",
+                "type": "sense",
+                "sense": "tremorsense",
+                "range": 10
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Signature Sound",
+          "level": 1,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Alarm"
+                },
+                "uses": 1,
+                "per": "long"
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Reverberating Quintessence (1): resistance with a condition: «When you reach 3rd level in this class, you have resistance to thunder damage, and at 6th level, your tremorsense extends to 20 feet.»",
+        "Reverberating Quintessence (1): advantage or disadvantage (left to the agents): «In addition, you have advantage on saving throws against effects that deal thunder damage.»",
+        "Signature Sound (1): spell cast with a condition: «When you reach 3rd level in this class, you can expend 3 sorcery points to cast the *shatter* or *silence* spell without expending a spell slot or requiring material components.»"
+      ]
+    },
+    {
+      "source_key": "toh_sapper",
+      "coverage": "partial",
+      "notes": [
+        "Combat Engineer (3): proficiency with a condition: «When you select this archetype at 3rd level, you gain proficiency in alchemist's supplies, carpenter's tools, mason's tools, and tinker's tools.»",
+        "Clear the Path (13): advantage or disadvantage (left to the agents): «At 13th level, you have advantage on checks to disarm traps.»"
+      ]
+    },
+    {
+      "source_key": "toh_serpent-domain",
+      "features": [
+        {
+          "name": "Envenomed",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "deception"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "tool",
+                "keys": [
+                  "poisoner's kit"
+                ]
+              }
+            ],
+            "coverage": "partial"
+          }
+        },
+        {
+          "name": "Serpent's Blood",
+          "level": 6,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "defense-1",
+                "type": "defense",
+                "mode": "immunity",
+                "conditions": [
+                  "poisoned"
+                ]
+              },
+              {
+                "id": "defense-2",
+                "type": "defense",
+                "mode": "resistance",
+                "damage": [
+                  "poison"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Envenomed (1): proficiency dnd has no key for (with martial weapons that have the Finesse property): «In addition, you gain proficiency in the Deception skill, with a poisoner's kit, and with martial weapons that have the Finesse property.»"
+      ]
+    },
+    {
+      "source_key": "toh_shadow-domain",
+      "coverage": "partial",
+      "notes": [
+        "Cover of Night (1): darkvision with a condition or not yours: «When you choose this domain at 1st level, you gain proficiency in the Stealth skill and darkvision out to a range of 60 feet.»",
+        "Cover of Night (1): a sense's range increased: «If you already have darkvision, its range increases by 30 feet.»",
+        "Cover of Night (1): proficiency with a condition: «When you choose this domain at 1st level, you gain proficiency in the Stealth skill and darkvision out to a range of 60 feet.»"
+      ]
+    },
+    {
+      "source_key": "toh_smuggler",
+      "features": [
+        {
+          "name": "Slippery as an Eel",
+          "level": 17,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "speed-1",
+                "type": "speed",
+                "movement": "walk",
+                "mode": "bonus",
+                "value": 10
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Dab-handed Dealer (3): proficiency with a condition: «When you choose this archetype at 3rd level, you gain proficiency with vehicles (land and water) and with your choice of either the disguise kit or navigator-s tools.»",
+        "Dab-handed Dealer (3): advantage or disadvantage (left to the agents): «Starting at this level, you also have advantage on Dexterity (Sleight of Hand) checks to hide objects on vehicles, and you can use the bonus action granted by your Cunning Action to make a check to...»",
+        "Hypervigilance (9): advantage or disadvantage (left to the agents): «Starting at 9th level, you have advantage on Wisdom (Perception) checks that rely on sight or hearing, and you can-t be surprised while you are conscious.»",
+        "Hypervigilance (9): advantage or disadvantage (left to the agents): «In addition, you have developed an awareness for avoiding social or legal entrapment, and you have advantage on Intelligence (Investigation) checks to discern loopholes and traps in legal documents...»",
+        "Slippery as an Eel (17): advantage or disadvantage (left to the agents): «Your speed increases by 10 feet, you ignore difficult terrain, and you have advantage on initiative rolls.»"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "records": [
+    {
+      "source_key": "vom_master-anglers-tackle",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «You have advantage on any Wisdom (Survival) checks made to catch fish or other seafood when using it.»"
+      ]
+    },
+    {
+      "source_key": "vom_matryoshka-dolls",
+      "coverage": "partial",
+      "notes": [
+        "charges without a count the parser could read: «The dolls have a combined total of 5 charges, and the dolls regain all expended charges daily at dawn.»"
+      ]
+    },
+    {
+      "source_key": "vom_medal-of-valor",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "frightened"
+            ]
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_meteoric-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mindshatter-bombard",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_mirror-of-eavesdropping",
+      "coverage": "partial",
+      "notes": [
+        "darkvision with a condition or not yours: «While active, the mirror of eavesdropping displays visual information from the connected mirror, which has normal vision and darkvision out to 30 feet.»"
+      ]
+    },
+    {
+      "source_key": "vom_mirrored-breastplate",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mirrored-half-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mirrored-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_molten-hellfire-breastplate",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_molten-hellfire-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_molten-hellfire-chain-shirt",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_molten-hellfire-half-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_molten-hellfire-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_molten-hellfire-ring-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_molten-hellfire-scale-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_molten-hellfire-splint",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_moonfield-lens",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 4,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_moonsteel-dagger",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_moonsteel-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mordant-battleaxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "battleaxe"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mordant-glaive",
+      "item_base": {
+        "kind": "weapon",
+        "key": "glaive"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mordant-greataxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greataxe"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mordant-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mordant-halberd",
+      "item_base": {
+        "kind": "weapon",
+        "key": "halberd"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mordant-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mordant-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mordant-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mordant-sickle",
+      "item_base": {
+        "kind": "weapon",
+        "key": "sickle"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mordant-whip",
+      "item_base": {
+        "kind": "weapon",
+        "key": "whip"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mountain-hewer",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greataxe"
+      },
+      "magic_bonus": 2,
+      "coverage": "partial",
+      "notes": []
+    }
+  ]
+}

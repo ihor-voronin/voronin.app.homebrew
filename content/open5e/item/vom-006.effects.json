@@ -1,0 +1,347 @@
+{
+  "records": [
+    {
+      "source_key": "vom_buzzing-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_buzzing-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_buzzing-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_candied-axe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "battleaxe"
+      },
+      "magic_bonus": 2,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_candle-of-communion",
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «Alternatively, when you light the candle for the first time, you can cast the speak with dead spell with it.»"
+      ]
+    },
+    {
+      "source_key": "vom_candle-of-summoning",
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «Alternatively, when you light the candle for the first time, you can cast the spirit guardians spell (save DC 15) with it.»"
+      ]
+    },
+    {
+      "source_key": "vom_candle-of-visions",
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «Alternatively, when you light the candle for the first time, you can cast the augury spell with it, which reveals its otherworldly omen in the candle's smoke.»"
+      ]
+    },
+    {
+      "source_key": "vom_cape-of-targeting",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "armor-class-1",
+            "type": "armor_class",
+            "mode": "bonus",
+            "value": 1
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_cephalopod-breastplate",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_ceremonial-sacrificial-knife",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_chain-mail-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «chain mail» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_chain-mail-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «chain mail» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_chain-mail-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «chain mail» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_chain-shirt-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «chain shirt» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_chain-shirt-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «chain shirt» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_chain-shirt-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «chain shirt» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_chainbreaker-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «When you use this weapon to attack or break chains, manacles, or similar metal objects restraining creatures, you have advantage on the attack roll or ability check.»"
+      ]
+    },
+    {
+      "source_key": "vom_chainbreaker-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «When you use this weapon to attack or break chains, manacles, or similar metal objects restraining creatures, you have advantage on the attack roll or ability check.»"
+      ]
+    },
+    {
+      "source_key": "vom_chainbreaker-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «When you use this weapon to attack or break chains, manacles, or similar metal objects restraining creatures, you have advantage on the attack roll or ability check.»"
+      ]
+    },
+    {
+      "source_key": "vom_chainbreaker-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «When you use this weapon to attack or break chains, manacles, or similar metal objects restraining creatures, you have advantage on the attack roll or ability check.»"
+      ]
+    },
+    {
+      "source_key": "vom_chainbreaker-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «When you use this weapon to attack or break chains, manacles, or similar metal objects restraining creatures, you have advantage on the attack roll or ability check.»"
+      ]
+    },
+    {
+      "source_key": "vom_chalice-of-forbidden-ecstasies",
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «In addition, you can use an action to cast the suggestion spell, using your spell save DC, on a creature that has drunk blood from the chalice within the past 24 hours.»"
+      ]
+    },
+    {
+      "source_key": "vom_chalk-of-exodus",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "never"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «The chalk becomes nonmagical when you use the last charge.»"
+      ]
+    },
+    {
+      "source_key": "vom_charlatans-veneer",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If you do so, you have advantage on the next Charisma (Persuasion) check you make against a humanoid while you are in an area containing 12 or more humanoids.»"
+      ]
+    },
+    {
+      "source_key": "vom_chieftains-axe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "battleaxe"
+      },
+      "magic_bonus": 2,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_chillblain-breastplate",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_chillblain-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_chillblain-chain-shirt",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    }
+  ]
+}

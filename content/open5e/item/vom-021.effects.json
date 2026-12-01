@@ -1,0 +1,474 @@
+{
+  "notes": [
+    "Spells {\"open5e\": <source_key>} are wave-1 homebrew spells (content/open5e/spell): the import resolves each to {\"homebrew\": <entry id>} before building, as it does for subclass spells."
+  ],
+  "records": [
+    {
+      "source_key": "vom_saddle-of-the-cavalry-casters",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While you sit astride this saddle, you have advantage on any checks to remain mounted and on Constitution saving throws to maintain concentration on a spell when you take damage.»"
+      ]
+    },
+    {
+      "source_key": "vom_sand-arrow",
+      "item_base": {
+        "kind": "ammunition",
+        "key": "arrow"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base ammunition «arrow» taken from the name"
+      ]
+    },
+    {
+      "source_key": "vom_sand-suit",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sandals-of-the-desert-wanderer",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "fire"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_sanguine-lance",
+      "item_base": {
+        "kind": "weapon",
+        "key": "lance"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scale-mail-of-warding-1",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «scale mail» taken from the name",
+        "the name says +1, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_scale-mail-of-warding-2",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «scale mail» taken from the name",
+        "the name says +2, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_scale-mail-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «scale mail» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_scepter-of-majesty",
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While holding this bejeweled, golden rod, you can use an action to cast the enthrall spell (save DC 15) from it, exhorting those in range to follow you and obey your commands.»"
+      ]
+    },
+    {
+      "source_key": "vom_scimitar-of-fallen-saints",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scimitar-of-the-desert-winds",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_scorpion-feet",
+      "coverage": "partial",
+      "notes": [
+        "immunity with a condition: «- You have immunity to poison damage and advantage on saving throws against being poisoned.»",
+        "advantage or disadvantage (left to the agents): «- You have advantage on all ability checks and saving throws against natural hazards where sand is a threatening element.»"
+      ]
+    },
+    {
+      "source_key": "vom_scoundrels-gambit",
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While holding this tube, you can use an action to cast the magic missile spell from it.»",
+        "spell cast with a condition: «Once used, the tube can't be used to cast magic missile again until 12 hours have passed.»"
+      ]
+    },
+    {
+      "source_key": "vom_scourge-of-devotion",
+      "item_base": {
+        "kind": "weapon",
+        "key": "flail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «You gain a +1 bonus to attack and damage rolls made with this magic weapon, and the weapon deals slashing damage instead of bludgeoning damage.»",
+        "advantage or disadvantage (left to the agents): «In addition, you have advantage on Constitution saving throws that you make to maintain your concentration on a spell when you take damage while your hit point maximum is reduced.»"
+      ]
+    },
+    {
+      "source_key": "vom_scrimshaw-comb",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «As an action, you can expend a charge to cast invisibility.»"
+      ]
+    },
+    {
+      "source_key": "vom_scrimshaw-parrot",
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «- You can use an action to cast the comprehend languages spell from it at will.»",
+        "advantage or disadvantage (left to the agents): «While the parrot is affixed, you gain the following benefits: - You have advantage on Wisdom (Perception) checks that rely on sight.»"
+      ]
+    },
+    {
+      "source_key": "vom_sea-witchs-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_searing-whip",
+      "item_base": {
+        "kind": "weapon",
+        "key": "whip"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "special"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If the target is undead, you have advantage on the attack roll.»",
+        "regains charges otherwise than daily: recharge «special»: «The whip has 3 charges, and it regains 1d3 expended charges daily at dawn or when exposed to a daylight spell for 1 minute.»"
+      ]
+    },
+    {
+      "source_key": "vom_seelie-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Charm Person"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Conjure Woodland Beings"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Disguise Self"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Pass without Trace"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Tree Stride"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Vicious Mockery"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While holding the staff, you have advantage on Charisma checks made to influence or interact socially with fey creatures.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_selkets-bracer",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 4,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4"
+          }
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "poisoned"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "tremorsense with a condition or not yours: «You can expend 1 charge as a bonus action to gain tremorsense out to a range of 30 feet for 1 minute.»"
+      ]
+    },
+    {
+      "source_key": "vom_serpent-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "poison"
+            ]
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Cloudkill"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Detect Poison and Disease"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "open5e": "deepm_poisoned-volley"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Protection from Poison"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Poison Spray"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While holding the staff, you can use an action cast polymorph on yourself, transforming into a serpent or snake that has a challenge rating of 2 or lower.»",
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_serpentine-bracers",
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «While wearing both bracers, you gain a +1 bonus to AC if you are wearing no armor and using no shield.»"
+      ]
+    },
+    {
+      "source_key": "vom_serpents-scales",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "poison"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While wearing the armor, you can use an action to cast polymorph on yourself, transforming into a giant poisonous snake.»"
+      ]
+    },
+    {
+      "source_key": "vom_serpents-tooth",
+      "item_base": {
+        "kind": "weapon",
+        "key": "spear"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «In addition, while you hold the spear, you have advantage on Dexterity (Acrobatics) checks.»"
+      ]
+    }
+  ]
+}

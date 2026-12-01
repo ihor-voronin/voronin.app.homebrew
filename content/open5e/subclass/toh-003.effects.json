@@ -1,0 +1,108 @@
+{
+  "records": [
+    {
+      "source_key": "toh_familiar-master",
+      "coverage": "partial",
+      "notes": [
+        "Familiar Savant (2): spell cast with a condition: «When you cast *find familiar*, the casting time is 1 action, and it requires no material components.»",
+        "Familiar Savant (2): spell cast without a cost or limit the parser could read: «You can cast *find familiar* without expending a spell slot.»",
+        "Familiar Savant (2): spell cast with a condition: «In addition, when you cast the *find familiar* spell, you can choose for your familiar to take the form of any Small or smaller beast that is CR 1/4 or lower, such as a flying snake, giant moth (se...»",
+        "Greater Familiar (2): spell cast with a condition: «Also at 2nd level, when you cast *find familiar*, your familiar gains the following additional benefits:»"
+      ]
+    },
+    {
+      "source_key": "toh_gravebinding",
+      "features": [
+        {
+          "name": "Gravebinder Lore",
+          "level": 2,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "religion"
+                ]
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Gravebinder Lore (2): advantage or disadvantage (left to the agents): «In addition, you have proficiency in the Religion skill if you don't already have it, and you have advantage on Intelligence (Religion) checks made to recall lore about deities of death, burial pra...»"
+      ]
+    },
+    {
+      "source_key": "toh_grove-warden",
+      "coverage": "partial",
+      "notes": [
+        "Wrath of the Forest (11): proficiency dnd has no key for (the attack, it counts as magical): «You are proficient with the attack, it counts as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage, and you add your Dexterity modifier to the attack an...»"
+      ]
+    },
+    {
+      "source_key": "toh_haunted-warden",
+      "coverage": "partial",
+      "notes": [
+        "Guardian Geist (11): advantage or disadvantage (left to the agents): «In addition, when your spirit usher dies, you have advantage on attack rolls until the end of your next turn.»"
+      ]
+    },
+    {
+      "source_key": "toh_hunter-in-darkness",
+      "features": [
+        {
+          "name": "Strike from the Dark",
+          "level": 10,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "defense-1",
+                "type": "defense",
+                "mode": "immunity",
+                "conditions": [
+                  "frightened"
+                ]
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Step Into Shadow (6): advantage or disadvantage (left to the agents): «If that creature is frightened and you attack it, you have advantage on the attack roll.»"
+      ]
+    },
+    {
+      "source_key": "toh_legionary",
+      "coverage": "partial",
+      "notes": [
+        "Bonus Proficiency (3): proficiency with a condition: «When you choose this archetype at 3rd level, you gain proficiency in the Insight, Nature, or Survival skill (your choice).»",
+        "Coordinated Fighting (3): +1: a bonus to attack and damage rolls not of this item: «On your first attack each round, you gain a +1 bonus to the attack and damage rolls if at least one friendly creature is within 5 feet of you.»",
+        "Massed Fighting (7): +1: a bonus to attack and damage rolls not of this item: «On your first attack each round, you gain a +1 bonus to the attack and damage rolls for each friendly creature within 5 feet of you, up to a maximum bonus equal to your proficiency bonus.»",
+        "Massed Fighting (7): +2 bonus with a condition (note, not a number): «In addition, when you use your Action Surge feature, each friendly creature within 15 feet of you (except you) gains a +2 bonus to AC and to Dexterity saving throws for 1 minute.»"
+      ]
+    },
+    {
+      "source_key": "toh_oath-of-justice",
+      "coverage": "partial",
+      "notes": [
+        "Avatar of Perfect Order (20): immunity with a condition: «* You are immune to bludgeoning, piercing, and slashing damage.»"
+      ]
+    },
+    {
+      "source_key": "toh_oath-of-the-elements",
+      "coverage": "partial",
+      "notes": [
+        "Elemental Champion (20): resistance with a condition: «* You have resistance to acid, cold, fire, lightning, and thunder damage.»"
+      ]
+    }
+  ]
+}

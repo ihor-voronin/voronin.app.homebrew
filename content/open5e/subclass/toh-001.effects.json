@@ -1,0 +1,126 @@
+{
+  "records": [
+    {
+      "source_key": "toh_ancient-dragons",
+      "features": [
+        {
+          "name": "Dragon Tongue",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "language",
+                "keys": [
+                  "draconic"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Wyrmling Blessing (1): darkvision with a condition or not yours: «***Draconic Sight.*** You gain darkvision out to a range of 60 feet.»",
+        "Wyrmling Blessing (1): a sense's range increased: «If you already have darkvision, this blessing increases its range by 30 feet.»",
+        "Wyrmling Blessing (1): swim speed with a condition: «***Aquatic Affinity.*** You gain a swimming speed equal to your walking speed, and you can breathe underwater.»",
+        "Wyrmling Blessing (1): spell cast with a condition: «In addition, you can communicate with beasts that can breathe water as if you had cast the *speak with animals* spell.»",
+        "Ascended Blessing (10): blindsight with a condition or not yours: «You have blindsight out to a range of 15 feet, and you have advantage on Wisdom (Perception) checks.»",
+        "Ascended Blessing (10): spell cast with a condition: «You can cast the *control water* and *dominate beast* spells without expending spell slots.»",
+        "Ascended Blessing (10): spell cast with a condition: «When you cast the *dominate beast* spell, you can target only beasts that can breathe water.»",
+        "Ascended Blessing (10): advantage or disadvantage (left to the agents): «You have blindsight out to a range of 15 feet, and you have advantage on Wisdom (Perception) checks.»"
+      ]
+    },
+    {
+      "source_key": "toh_beast-trainer",
+      "features": [
+        {
+          "name": "Beast Whisperer",
+          "level": 3,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "animal_handling"
+                ]
+              }
+            ],
+            "coverage": "partial"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "toh_cat-burglar",
+      "coverage": "partial",
+      "notes": [
+        "Artful Dodger (3): advantage or disadvantage (left to the agents): «At 3rd level, alert to the dangers posed by hidden traps and wards, you have advantage on saving throws made to avoid or resist a trap or a magic effect with a trigger, such as the *glyph of wardin...»",
+        "Up, Over, and In (3): climb speed with a condition: «Beginning when you choose this archetype at 3rd level, you have a climbing speed equal to your walking speed.»",
+        "Cat's Eye (9): advantage or disadvantage (left to the agents): «Starting at 9th level, you have advantage on Wisdom (Perception) or Intelligence (Investigation) checks made to find or disarm traps, locate secret or hidden doors, discern the existence of an illu...»",
+        "Breaking and Entering (13): advantage or disadvantage (left to the agents): «At 13th level, when you make an attack against a door, gate, window, shutters, bars, or similar object or structure that is blocking or barring an egress, you have advantage on the attack roll, and...»",
+        "Breaking and Entering (13): advantage or disadvantage (left to the agents): «As normal, you can't use Sneak Attack if you have disadvantage on the attack roll.»"
+      ]
+    },
+    {
+      "source_key": "toh_chaplain",
+      "coverage": "partial",
+      "notes": [
+        "Student of Faith (3): proficiency with a condition: «When you choose this archetype at 3rd level, you gain proficiency in the Insight, Medicine, or Religion skill (your choice).»"
+      ]
+    },
+    {
+      "source_key": "toh_circle-of-ash",
+      "coverage": "partial",
+      "notes": [
+        "Firesight (2): advantage or disadvantage (left to the agents): «In addition, you have advantage on saving throws against gas or cloud-based effects, such as from the *cloudkill* or *stinking cloud* spells, a gorgon's petrifying breath, or a kraken's ink cloud.»"
+      ]
+    },
+    {
+      "source_key": "toh_circle-of-crystals",
+      "coverage": "partial",
+      "notes": [
+        "Resonant Crystal (2): resistance with a condition: «* **Cleansing.** You have advantage on saving throws against being poisoned, and you have resistance to poison damage.»",
+        "Resonant Crystal (2): advantage or disadvantage (left to the agents): «* **Clarity.** You have advantage on saving throws against being frightened or charmed.»",
+        "Resonant Crystal (2): advantage or disadvantage (left to the agents): «* **Cleansing.** You have advantage on saving throws against being poisoned, and you have resistance to poison damage.»",
+        "Resonant Crystal (2): advantage or disadvantage (left to the agents): «* **Focus.** You have advantage on Constitution saving throws that you make to maintain concentration on a spell when you take damage.»",
+        "Crystalline Skin (6): resistance with a condition: «While your skin is crystalline, you have resistance to cold damage, radiant damage and bludgeoning, piercing, and slashing damage from nonmagical attacks, including to the triggering damage if it i...»",
+        "Crystalline Form (14): resistance with a condition: «* You have resistance to cold damage, radiant damage, and bludgeoning, piercing, and slashing damage from nonmagical attacks.»",
+        "Crystalline Form (14): advantage or disadvantage (left to the agents): «* You have advantage on saving throws against spells and other magical effects.»"
+      ]
+    },
+    {
+      "source_key": "toh_circle-of-sand",
+      "coverage": "partial",
+      "notes": [
+        "Sand Form (2): advantage or disadvantage (left to the agents): «Because your body is mostly sand, you can move through a space as narrow as 1 inch wide without squeezing, and you have advantage on ability checks and saving throws to escape a grapple or the rest...»",
+        "Echo of the Dunes (10): condition immunity with a condition: «While in whirlwind form, you have resistance to all damage, and you can't be grappled, petrified, knocked prone, restrained, or stunned, but you also can't cast spells, can't make attacks, and can'...»"
+      ]
+    },
+    {
+      "source_key": "toh_circle-of-the-green",
+      "coverage": "partial",
+      "notes": [
+        "Spirit Symbiosis (14): climb speed with a condition: «* You gain a climbing speed of 30 feet.»",
+        "Spirit Symbiosis (14): advantage or disadvantage (left to the agents): «* You have advantage on Constitution saving throws.»"
+      ]
+    },
+    {
+      "source_key": "toh_circle-of-the-shapeless",
+      "coverage": "partial",
+      "notes": [
+        "Ooze Form (2): climb speed with a condition: «* **Climber.** You have a climbing speed of 20 feet.»"
+      ]
+    }
+  ]
+}

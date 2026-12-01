@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "source_key": "tdcs_blood-domain",
+      "features": [
+        {
+          "name": "Bonus Proficiencies",
+          "level": 1,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "weapon",
+                "keys": [
+                  "martial"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "tdcs_path-of-the-juggernaut",
+      "coverage": "partial",
+      "notes": [
+        "Unstoppable (14): condition immunity with a condition: «If you do so, for the duration of the rage your speed cannot be reduced, and you are immune to the frightened, paralyzed, and stunned conditions.»"
+      ]
+    },
+    {
+      "source_key": "tdcs_runechild",
+      "coverage": "partial",
+      "notes": [
+        "Arcane Exemplar Form (18): fly speed with a condition: «* You have a flying speed of 40 feet.»"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "records": [
+    {
+      "source_key": "vom_leather-armor-of-warding-3",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base armor «leather» taken from the name",
+        "the name says +3, the text no unconditional bonus: magic bonus left for review"
+      ]
+    },
+    {
+      "source_key": "vom_leonino-wings",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «The wings give you a flying speed equal to your walking speed, and you have advantage on Dexterity (Stealth) checks made while flying in forests and urban settings.»"
+      ]
+    },
+    {
+      "source_key": "vom_lightning-rod",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "damage": [
+              "lightning"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "resistance with a condition: «While the rod has 6 charges, you have resistance to lightning damage instead of immunity.»",
+        "a charge count with a condition: «The rod can hold up to 6 charges, but it has 0 charges when you first attune to it.»",
+        "a charge count with a condition: «While the rod has 6 charges, you have resistance to lightning damage instead of immunity.»",
+        "charges without a count the parser could read: «The rod can hold up to 6 charges, but it has 0 charges when you first attune to it.»",
+        "+1 magic bonus but no base item dnd knows"
+      ]
+    },
+    {
+      "source_key": "vom_living-juggernaut",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_lockbreaker",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_locket-of-dragon-vitality",
+      "coverage": "partial",
+      "notes": [
+        "a charge count with a condition: «The vial holds 3 charges of dragon blood that are automatically expended when you reach certain health thresholds.»",
+        "charges without a count the parser could read: «The vial holds 3 charges of dragon blood that are automatically expended when you reach certain health thresholds.»"
+      ]
+    },
+    {
+      "source_key": "vom_longbow-of-accuracy",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longbow"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_longsword-of-fallen-saints",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_longsword-of-volsung",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 2,
+      "coverage": "partial",
+      "notes": [
+        "+3 bonus with a condition (note, not a number): «For 24 hours, you gain a +3 bonus to attack and damage rolls with this magic sword, and when you hit a dragon with an attack using this sword, that creature takes an extra 3d6 slashing damage.»",
+        "charges without a count the parser could read: «If you have performed the Dragon Heart Ritual, you can use a bonus action to expend 2 of the sword’s charges to activate this property, and you can use this property as often as you want, as long a...»"
+      ]
+    },
+    {
+      "source_key": "vom_lucky-coin",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 6,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a 1d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_lucky-eyepatch",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "saving_throws",
+            "value": 1
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_lupine-crown",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "armor-class-1",
+            "type": "armor_class",
+            "mode": "bonus",
+            "value": 1
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this helm, you gain a +1 bonus to AC, and you have advantage on Dexterity (Stealth) and Wisdom (Survival) checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_magma-mantle",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mail-of-the-sword-master",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+2 bonus with a condition (note, not a number): «While wearing this armor, if you are wielding a sword and no other weapons, you gain a +2 bonus to damage rolls with that sword.»"
+      ]
+    },
+    {
+      "source_key": "vom_manticores-tail",
+      "item_base": {
+        "kind": "weapon",
+        "key": "pike"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mantle-of-blood-vengeance",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mantle-of-the-forest-lord",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Tree Stride"
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mantle-of-the-lion",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "walk",
+            "mode": "bonus",
+            "value": 10
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mantle-of-the-void",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "saving_throws",
+            "value": 1
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_manual-of-exercise",
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «If you spend 24 hours over a period of 3 days or fewer studying the tome and practicing its instructions, you gain proficiency in the Strength or Dexterity-based skill (such as Athletics or Stealth...»"
+      ]
+    },
+    {
+      "source_key": "vom_masher-basher",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatclub"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mask-of-the-leaping-gazelle",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "walk",
+            "mode": "bonus",
+            "value": 10
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_mask-of-the-war-chief",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    }
+  ]
+}

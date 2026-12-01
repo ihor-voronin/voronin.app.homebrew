@@ -1,0 +1,316 @@
+{
+  "records": [
+    {
+      "source_key": "vom_badger-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "burrow",
+            "mode": "set",
+            "value": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this hairy, black and white armor, you have a burrowing speed of 20 feet, and you have advantage on Wisdom (Perception) checks that rely on smell.»"
+      ]
+    },
+    {
+      "source_key": "vom_baleful-wardrums",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bandana-of-brachiation",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "speed-1",
+            "type": "speed",
+            "movement": "climb",
+            "mode": "set",
+            "value": 30
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bandana-of-bravado",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this bright red bandana, you have advantage on Charisma (Intimidation) checks and on saving throws against being frightened.»"
+      ]
+    },
+    {
+      "source_key": "vom_bear-paws",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing these gloves, you have advantage on grapple checks.»",
+        "advantage or disadvantage (left to the agents): «In addition, creatures grappled by you have disadvantage on any checks made to escape your grapple.»"
+      ]
+    },
+    {
+      "source_key": "vom_bed-of-spikes",
+      "coverage": "partial",
+      "notes": [
+        "resistance with a condition: «When you finish a long rest on the bed, you have resistance to piercing damage and advantage on Constitution saving throws to maintain your concentration on spells you cast for 8 hours or until you...»"
+      ]
+    },
+    {
+      "source_key": "vom_belt-of-the-wilds",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing the cord, you have advantage on Wisdom (Survival) checks to follow tracks left by beasts, giants, and humanoids.»"
+      ]
+    },
+    {
+      "source_key": "vom_berserkers-kilt-bear",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_berserkers-kilt-elk",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_berserkers-kilt-wolf",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_big-dipper",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the rod's last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_bituminous-orb",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 6,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6"
+          }
+        },
+        "grants": [
+          {
+            "id": "sense-1",
+            "type": "sense",
+            "sense": "darkvision",
+            "range": 60
+          },
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "damage": [
+              "necrotic"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «In addition, you have immunity to necrotic damage, and you have advantage on saving throws against spells and effects that deal radiant damage.»"
+      ]
+    },
+    {
+      "source_key": "vom_black-and-white-daggers",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1: a bonus to attack and damage rolls not of this item: «You gain a +1 bonus to attack and damage rolls with both magic weapons.»"
+      ]
+    },
+    {
+      "source_key": "vom_black-honey-buckle",
+      "coverage": "partial",
+      "notes": [
+        "the text describes several versions of the item: effects left for review"
+      ]
+    },
+    {
+      "source_key": "vom_black-phial",
+      "coverage": "partial",
+      "notes": [
+        "charges without a count the parser could read: «This black stone phial has a tightly fitting stopper and 3 charges.»"
+      ]
+    },
+    {
+      "source_key": "vom_blackguards-dagger",
+      "item_base": {
+        "kind": "weapon",
+        "key": "dagger"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «You have advantage on attack rolls made with this weapon against a target if another enemy of the target is within 5 feet of it, and it has no allies within 5 feet of it.»"
+      ]
+    },
+    {
+      "source_key": "vom_blackguards-handaxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "handaxe"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «When you draw this weapon, you can use a bonus action to cast the thaumaturgy spell from it.»"
+      ]
+    },
+    {
+      "source_key": "vom_blackguards-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «You have advantage on attack rolls made with this weapon against a target if another enemy of the target is within 5 feet of it, and it has no allies within 5 feet of it.»"
+      ]
+    },
+    {
+      "source_key": "vom_blacktooth",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast without a cost or limit the parser could read: «While holding it, you can use an action to expend 1 or more of its charges to cast the guiding bolt spell from it, using an attack bonus of +7.»"
+      ]
+    },
+    {
+      "source_key": "vom_blade-of-petals",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "magic_bonus": 2,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blade-of-the-dervish",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «For every 10 feet you move before making an attack, you gain a +1 bonus to the attack and damage rolls of that attack, and the scimitar deals an extra 1d6 slashing damage if the attack hits (maximu...»"
+      ]
+    },
+    {
+      "source_key": "vom_blade-of-the-temple-guardian",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_blood-mark",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 1,
+          "recharge": {
+            "on": "special"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "regains charges otherwise than daily: recharge «special»: «While holding the coin, you can use an action to expend 1 charge and regain 1d3 hit points.»"
+      ]
+    },
+    {
+      "source_key": "vom_blood-soaked-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_bloodbow",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longbow"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When you make a ranged attack roll with this magic weapon against a creature of that type, you have a +1 bonus to the attack and damage rolls.»"
+      ]
+    }
+  ]
+}

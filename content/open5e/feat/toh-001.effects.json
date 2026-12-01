@@ -1,0 +1,215 @@
+{
+  "records": [
+    {
+      "source_key": "toh_boundless-reserves",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "wis",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "toh_diehard",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "con",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «- You have advantage on saving throws against effects that cause you to suffer a level of exhaustion.»",
+        "advantage or disadvantage (left to the agents): «- You have advantage on death saving throws.»"
+      ]
+    },
+    {
+      "source_key": "toh_floriographer",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20,
+            "choose": {
+              "count": 1,
+              "from": [
+                "int",
+                "wis"
+              ]
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «You have advantage on Intelligence (Investigation) and Wisdom (Insight) checks to notice and discern hidden messages of a visual nature, such as the runes of a magic trap or the subtle hand signals...»"
+      ]
+    },
+    {
+      "source_key": "toh_forest-denizen",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "wis",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «- You have advantage on Strength (Athletics) and Dexterity (Acrobatics) checks you make to escape from being grappled or restrained as long as you are being grappled or restrained by nonmagical veg...»"
+      ]
+    },
+    {
+      "source_key": "toh_giant-foe",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "toh_harrier",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex"
+              ]
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "spell cast with a condition: «- When you use your Shadow Traveler trait or cast misty step, you have advantage on the next attack you make before the end of your turn.»",
+        "advantage or disadvantage (left to the agents): «- When you use your Shadow Traveler trait or cast misty step, you have advantage on the next attack you make before the end of your turn.»"
+      ]
+    },
+    {
+      "source_key": "toh_inner-resilience",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "wis",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "toh_part-of-the-pack",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While at least one wolf is with you, you have advantage on Wisdom (Survival) checks to hunt for food or to find shelter.»"
+      ]
+    },
+    {
+      "source_key": "toh_rimecaster",
+      "coverage": "partial",
+      "notes": [
+        "resistance with a condition: «- When you cast a spell that deals cold damage, you gain resistance to cold damage until the start of your next turn.»",
+        "immunity with a condition: «If you already have resistance to cold damage, you are immune to cold damage until the start of your next turn instead.»"
+      ]
+    },
+    {
+      "source_key": "toh_sorcerous-vigor",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "cha",
+            "mode": "bonus",
+            "value": 1,
+            "cap": 20
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "toh_stalker",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "keys": [
+              "stealth",
+              "survival"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «- You have advantage on Wisdom (Survival) checks made to track a creature you have seen in the past 24 hours.»"
+      ]
+    }
+  ]
+}

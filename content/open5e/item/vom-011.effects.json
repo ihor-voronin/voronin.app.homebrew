@@ -1,0 +1,396 @@
+{
+  "records": [
+    {
+      "source_key": "vom_fly-whisk-of-authority",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If you use an action to flick this fly whisk, you have advantage on Charisma (Intimidation) and Charisma (Persuasion) checks for 10 minutes.»"
+      ]
+    },
+    {
+      "source_key": "vom_forgefire-maul",
+      "item_base": {
+        "kind": "weapon",
+        "key": "maul"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_forgefire-warhammer",
+      "item_base": {
+        "kind": "weapon",
+        "key": "warhammer"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_fountmail",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "magic_bonus": 3,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "frightened"
+            ]
+          },
+          {
+            "id": "defense-2",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "necrotic"
+            ]
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_freerunner-rod",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_frost-pellet",
+      "coverage": "partial",
+      "notes": [
+        "immunity with a condition: «When you consume the pellet, you feel bloated, and you are immune to cold damage for 1 hour.»"
+      ]
+    },
+    {
+      "source_key": "vom_frungilator",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_fulminar-bracers",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "all"
+          }
+        },
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "lightning",
+              "thunder"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_gale-javelin",
+      "item_base": {
+        "kind": "weapon",
+        "key": "javelin"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_garments-of-winters-knight",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "charmed"
+            ]
+          },
+          {
+            "id": "defense-2",
+            "type": "defense",
+            "mode": "immunity",
+            "damage": [
+              "cold"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_gauntlet-of-the-iron-sphere",
+      "coverage": "partial",
+      "notes": [
+        "+1: a bonus to attack and damage rolls not of this item: «While wearing this gauntlet, your unarmed strikes deal 1d8 bludgeoning damage, instead of the damage normal for an unarmed strike, and you gain a +1 bonus to attack and damage rolls with unarmed st...»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-breastplate",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-chain-shirt",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-half-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-leather",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-padded",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-ring-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-scale-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-splint",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_ghost-barding-studded-leather",
+      "item_base": {
+        "kind": "armor",
+        "key": "studded leather"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 bonus with a condition (note, not a number): «When a beast wears this armor, the beast gains a +1 bonus to AC against attacks by undead creatures, and it has advantage on saving throws against the spells and special abilities of undead creatures.»"
+      ]
+    },
+    {
+      "source_key": "vom_glass-wand-of-leng",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Arcane Lock"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": 17
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Disguise Self"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 17
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Tongues"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": 17
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "+1 magic bonus but no base item dnd knows"
+      ]
+    },
+    {
+      "source_key": "vom_glazed-battleaxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "battleaxe"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
+      ]
+    },
+    {
+      "source_key": "vom_glazed-greataxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greataxe"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
+      ]
+    },
+    {
+      "source_key": "vom_glazed-greatsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
+      ]
+    }
+  ]
+}

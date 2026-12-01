@@ -1,0 +1,439 @@
+{
+  "records": [
+    {
+      "source_key": "vom_glazed-handaxe",
+      "item_base": {
+        "kind": "weapon",
+        "key": "handaxe"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
+      ]
+    },
+    {
+      "source_key": "vom_glazed-longsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
+      ]
+    },
+    {
+      "source_key": "vom_glazed-rapier",
+      "item_base": {
+        "kind": "weapon",
+        "key": "rapier"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
+      ]
+    },
+    {
+      "source_key": "vom_glazed-scimitar",
+      "item_base": {
+        "kind": "weapon",
+        "key": "scimitar"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
+      ]
+    },
+    {
+      "source_key": "vom_glazed-shortsword",
+      "item_base": {
+        "kind": "weapon",
+        "key": "shortsword"
+      },
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While it is on your person, you have advantage on Charisma (Persuasion) checks made to interact with humanoids and fey.»"
+      ]
+    },
+    {
+      "source_key": "vom_gloomflower-corsage",
+      "coverage": "partial",
+      "notes": [
+        "blindsight with a condition or not yours: «While wearing the flower, you can use an action to speak one of three command words to invoke the corsage's power and cause one of the following effects: - When you speak the first command word, yo...»",
+        "advantage or disadvantage (left to the agents): «While wearing it, you have advantage on saving throws against being blinded, deafened, or frightened.»"
+      ]
+    },
+    {
+      "source_key": "vom_gloves-of-the-magister",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Mage Hand"
+            }
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_gloves-of-the-walking-shade",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "necrotic"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_gnawing-spear",
+      "item_base": {
+        "kind": "weapon",
+        "key": "spear"
+      },
+      "magic_bonus": 1,
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_goblin-shield",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "proficiency with a condition: «You have proficiency with this attack if you are proficient with shields.»"
+      ]
+    },
+    {
+      "source_key": "vom_goggles-of-shade",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing these dark lenses, you have advantage on Charisma (Deception) checks.»"
+      ]
+    },
+    {
+      "source_key": "vom_golden-bolt",
+      "item_base": {
+        "kind": "weapon",
+        "key": "heavy crossbow"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_gorgon-scale",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "immunity",
+            "conditions": [
+              "petrified"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grasping-cap",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «While wearing this cap, you have advantage on Strength (Athletics) checks made to climb, and the cap deflects the first ranged attack made against you each round.»"
+      ]
+    },
+    {
+      "source_key": "vom_grasping-cloak",
+      "coverage": "partial",
+      "notes": [
+        "advantage or disadvantage (left to the agents): «If you do so, you have advantage on your next attack roll made to grapple a creature.»",
+        "advantage or disadvantage (left to the agents): «While grappling a creature in this way, you have advantage on the contested check if a creature attempts to escape your grapple.»"
+      ]
+    },
+    {
+      "source_key": "vom_grasping-shield",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-breastplate",
+      "item_base": {
+        "kind": "armor",
+        "key": "breastplate"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-chain-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain mail"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-chain-shirt",
+      "item_base": {
+        "kind": "armor",
+        "key": "chain shirt"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-half-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "half plate"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-hide",
+      "item_base": {
+        "kind": "armor",
+        "key": "hide"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-leather",
+      "item_base": {
+        "kind": "armor",
+        "key": "leather"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-padded",
+      "item_base": {
+        "kind": "armor",
+        "key": "padded"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-plate",
+      "item_base": {
+        "kind": "armor",
+        "key": "plate"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-ring-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "ring mail"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-scale-mail",
+      "item_base": {
+        "kind": "armor",
+        "key": "scale mail"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-splint",
+      "item_base": {
+        "kind": "armor",
+        "key": "splint"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_grave-ward-studded-leather",
+      "item_base": {
+        "kind": "armor",
+        "key": "studded leather"
+      },
+      "coverage": "partial",
+      "notes": []
+    },
+    {
+      "source_key": "vom_greatsword-of-fallen-saints",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "magic_bonus": 1,
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "vom_greatsword-of-volsung",
+      "item_base": {
+        "kind": "weapon",
+        "key": "greatsword"
+      },
+      "magic_bonus": 2,
+      "coverage": "partial",
+      "notes": [
+        "+3 bonus with a condition (note, not a number): «For 24 hours, you gain a +3 bonus to attack and damage rolls with this magic sword, and when you hit a dragon with an attack using this sword, that creature takes an extra 3d6 slashing damage.»",
+        "charges without a count the parser could read: «If you have performed the Dragon Heart Ritual, you can use a bonus action to expend 2 of the sword’s charges to activate this property, and you can use this property as often as you want, as long a...»"
+      ]
+    },
+    {
+      "source_key": "vom_green-mantle",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "radiant"
+            ]
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "condition immunity with a condition: «- You have immunity to the poisoned condition and poison damage that originates from a plant, moss, fungus, or plant creature.»"
+      ]
+    },
+    {
+      "source_key": "vom_gremlins-paw",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d4+1"
+          }
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Bane"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Bestow Curse"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Tasha’s Hideous Laughter"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "what happens when the last charge is spent: «If you expend the wand's last charge, roll a d20.»"
+      ]
+    },
+    {
+      "source_key": "vom_grim-escutcheon",
+      "item_base": {
+        "kind": "shield",
+        "key": "shield"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Fear"
+            },
+            "uses": 1,
+            "per": "dusk",
+            "dc": 13
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}
