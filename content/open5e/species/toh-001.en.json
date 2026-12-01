@@ -1,0 +1,605 @@
+{
+  "records": [
+    {
+      "source_key": "toh_alseid",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Alseid",
+        "name_en": "Alseid",
+        "text_uk": "Your alseid character has certain characteristics in common with all other alseid.\n\n**Ability Score Increase.** Your Dexterity score increases by 2, and your Wisdom score increases by 1.\n\n**Speed.** Alseid are fast for their size, with a base walking speed of 40 feet.\n\n**Darkvision.** Accustomed to the limited light beneath the forest canopy, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n**Age.** Alseid reach maturity by the age of 20. They can live well beyond 100 years, but it is unknown just how old they can become.\n\n**Alignment.** Alseid are generally chaotic, flowing with the unpredictable whims of nature, though variations are common, particularly among those rare few who leave their people.\n\n**Size.** Alseid stand over 6 feet tall and weigh around 300 pounds. Your size is Medium.\n\n**Languages.** You can speak, read, and write Common and Elvish.\n\n**Alseid Weapon Training.** You have proficiency with spears and shortbows.\n\n**Light Hooves.** You have proficiency in the Stealth skill.\n\n**Quadruped.** The mundane details of the structures of humanoids can present considerable obstacles for you. You have to squeeze when moving through trapdoors, manholes, and similar structures even when a Medium humanoid wouldn't have to squeeze. In addition, ladders, stairs, and similar structures are difficult terrain for you.\n\n**Woodfriend.** When in a forest, you leave no tracks and can automatically discern true north.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 2,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 1,
+            "charisma": 0
+          },
+          "size": "medium",
+          "speed": 40,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [
+            "medium"
+          ],
+          "speed": 40,
+          "ability_fixed": {
+            "dex": 2,
+            "wis": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [
+            "stealth"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [
+            "spear",
+            "shortbow"
+          ],
+          "tool_proficiencies": [],
+          "languages": [
+            "common",
+            "elvish"
+          ],
+          "languages_any_standard": 0,
+          "darkvision": 60,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_alseid"
+      }
+    },
+    {
+      "source_key": "toh_catfolk",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Catfolk",
+        "name_en": "Catfolk",
+        "text_uk": "Your catfolk character has the following traits.\n\n**Ability Score Increase.** Your Dexterity score increases by 2.\n\n**Speed.** Your base walking speed is 30 feet.\n\n**Darkvision.** You have a cat's keen senses, especially in the dark. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n**Age.** Catfolk mature at the same rate as humans and can live just past a century.\n\n**Alignment.** Catfolk tend toward two extremes. Some are free-spirited and chaotic, letting impulse and fancy guide their decisions. Others are devoted to duty and personal honor. Typically, catfolk deem concepts such as good and evil as less important than freedom or their oaths.\n\n**Size.** Catfolk have a similar stature to humans but are generally leaner and more muscular. Your size is Medium\n\n**Languages.** You can speak, read, and write Common.\n\n**Cat's Claws.** Your sharp claws can cut with ease. Your claws are natural melee weapons, which you can use to make unarmed strikes. When you hit with a claw, your claw deals slashing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.\n\n**Hunter's Senses.** You have proficiency in the Perception and Stealth skills.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 2,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": "medium",
+          "speed": 30,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [
+            "medium"
+          ],
+          "speed": 30,
+          "ability_fixed": {
+            "dex": 2
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [
+            "perception",
+            "stealth"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [
+            "common"
+          ],
+          "languages_any_standard": 0,
+          "darkvision": 60,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_catfolk"
+      }
+    },
+    {
+      "source_key": "toh_derro",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Derro",
+        "name_en": "Derro",
+        "text_uk": "Your derro character has certain characteristics in common with all other derro.\n\n**Ability Score Increase.** Your Dexterity score increases by 2.\n\n**Speed.** Derro are fast for their size. Your base walking speed is 30 feet.\n\n**Superior Darkvision.** Accustomed to life underground, you can see in dim light within 120 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n**Age.** Derro reach maturity by the age of 15 and live to be around 75.\n\n**Alignment.** The derro's naturally unhinged minds are nearly always chaotic, and many, but not all, are evil.\n\n**Size.** Derro stand between 3 and 4 feet tall with slender limbs and wide shoulders. Your size is Small.\n\n**Languages.** You can speak, read, and write Dwarvish and your choice of Common or Undercommon.\n\n**Eldritch Resilience.** You have advantage on Constitution saving throws against spells.\n\n**Sunlight Sensitivity.** You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 2,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": "small",
+          "speed": 30,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [
+            "small"
+          ],
+          "speed": 30,
+          "ability_fixed": {
+            "dex": 2
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [
+            "dwarvish"
+          ],
+          "languages_any_standard": 0,
+          "darkvision": 120,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_derro"
+      }
+    },
+    {
+      "source_key": "toh_erina",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Erina",
+        "name_en": "Erina",
+        "text_uk": "Your erina character has traits which complement its curiosity, sociability, and fierce nature.\n\n**Ability Score Increase.** Your Dexterity score increases by 2, and you can choose to increase either your Wisdom or Charisma score by 1.\n\n**Speed.** Your base walking speed is 25 feet.\n\n**Darkvision.** Accustomed to life in the dark burrows of your people, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n**Age.** Erina reach maturity around 15 years and can live up to 60 years, though some erina burrow elders have memories of events which suggest erina can live much longer.\n\n**Alignment.** Erina are good-hearted and extremely social creatures who have a difficult time adapting to the laws of other species.\n\n**Size.** Erina average about 3 feet tall and weigh about 50 pounds. Your size is Small.\n\n**Languages.** You can speak Erina and either Common or Sylvan.\n\n**Hardy.** The erina diet of snakes and venomous insects has made them hardy. You have advantage on saving throws against poison, and you have resistance against poison damage.\n\n**Spines.** Erina grow needle-sharp spines in small clusters atop their heads and along their backs. While you are grappling a creature or while a creature is grappling you, the creature takes 1d4 piercing damage at the start of your turn.\n\n**Keen Senses.** You have proficiency in the Perception skill.\n\n**Digger.** You have a burrowing speed of 20 feet, but you can use it to move through only earth and sand, not mud, ice, or rock.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 2,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": "small",
+          "speed": 25,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [
+            "small"
+          ],
+          "speed": 25,
+          "ability_fixed": {
+            "dex": 2
+          },
+          "ability_choice": {
+            "count": 1,
+            "amount": 1,
+            "from": [
+              "wis",
+              "cha"
+            ]
+          },
+          "skill_proficiencies": [
+            "perception"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [
+            "erina"
+          ],
+          "languages_any_standard": 0,
+          "darkvision": 60,
+          "resistances": [
+            "poison"
+          ],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_erina"
+      }
+    },
+    {
+      "source_key": "toh_far-touched",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Far-Touched",
+        "name_en": "Far-Touched",
+        "text_uk": "You grew up firmly ensconced in the mad traditions of the derro, your mind touched by the raw majesty and power of your society's otherworldly deities. Your abilities in other areas have made you more than a typical derro, of course. But no matter how well-trained and skilled you get in other magical or martial arts, the voices of your gods forever reverberate in your ears, driving you forward to do great or terrible things.\n\n**Ability Score Increase.** Your Charisma score increases by 1.\n\n**Insanity.** You have advantage on saving throws against being charmed or frightened. In addition, you can read and understand Void Speech, but you can speak only a few words of the dangerous and maddening language—the words necessary for using the spells in your Mad Fervor trait.\n\n**Mad Fervor.** The driving force behind your insanity has blessed you with a measure of its power. You know the vicious mockery cantrip. When you reach 3rd level, you can cast the enthrall spell with this trait, and starting at 5th level, you can cast the fear spell with it. Once you cast a non-cantrip spell with this trait, you can't do so again until you finish a long rest. Charisma is your spellcasting ability for these spells. If you are using Deep Magic for 5th Edition, these spells are instead crushing curse, maddening whispers, and alone, respectively.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 1
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "cha": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [
+            "vicious mockery"
+          ],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_far-touched"
+      },
+      "parent_key": "toh_derro"
+    },
+    {
+      "source_key": "toh_malkin",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Malkin",
+        "name_en": "Malkin",
+        "text_uk": "It's often said curiosity killed the cat, and this applies with equal frequency to catfolk. As a malkin catfolk you are adept at finding clever solutions to escape difficult situations, even (or perhaps especially) situations of your own making. Your diminutive size also gives you an uncanny nimbleness that helps you avoid the worst consequences of your intense inquisitiveness. Most often found in densely populated regions, these catfolk are as curious about the comings and goings of other humanoids as they are about natural or magical phenomena and artifacts. While malkins are sometimes referred to as \"housecats\" by other humanoids and even by other catfolk, doing so in a malkin's hearing is a surefire way to get a face full of claws…\n\n**Ability Score Increase.** Your Intelligence score increases by 1.\n\n**Curiously Clever.** You have proficiency in the Investigation skill.\n\n**Charmed Curiosity.** When you roll a 1 on the d20 for a Dexterity check or saving throw, you can reroll the die and must use the new roll.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 1,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "int": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [
+            "investigation"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_malkin"
+      },
+      "parent_key": "toh_catfolk"
+    },
+    {
+      "source_key": "toh_mutated",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Mutated",
+        "name_en": "Mutated",
+        "text_uk": "Most derro go through the process of indoctrination into their society and come out of it with visions and delusion, paranoia and mania. You, on the other hand, were not affected as much mentally as you were physically. The connection to the dark deities of your people made you stronger and gave you a physical manifestation of their gift that other derro look upon with envy and awe.\n\n**Ability Score Increase.** Your Strength score increases by 1.\n\n**Athletic Training.** You have proficiency in the Athletics skill, and you are proficient with two martial weapons of your choice.",
+        "data": {
+          "ability_increases": {
+            "strength": 1,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "str": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [
+            "athletics"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": [
+          {
+            "name": "Otherworldly Influence",
+            "level": 1,
+            "text_uk": "Your close connection to the strange powers that your people worship has mutated your form. Choose one of the following:\n\n**Alien Appendage.** You have a tentacle-like growth on your body. This tentacle is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your tentacle deals bludgeoning damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. This tentacle has a reach of 5 feet and can lift a number of pounds equal to double your Strength score. The tentacle can't wield weapons or shields or perform tasks that require manual precision, such as performing the somatic components of a spell, but it can perform simple tasks, such as opening an unlocked door or container, stowing or retrieving an object, or pouring the contents out of a vial.\n**Tainted Blood.** Your blood is tainted by your connection with otherworldly entities. When you take piercing or slashing damage, you can use your reaction to force your blood to spray out of the wound. You and each creature within 5 feet of you take necrotic damage equal to your level. Once you use this trait, you can't use it again until you finish a short or long rest.\n**Tenebrous Flesh.** Your skin is rubbery and tenebrous, granting you a +1 bonus to your Armor Class.",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_mutated"
+      },
+      "parent_key": "toh_derro"
+    },
+    {
+      "source_key": "toh_pantheran",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Pantheran",
+        "name_en": "Pantheran",
+        "text_uk": "Pantheran catfolk are a wise, observant, and patient people who pride themselves on being resourceful and self-sufficient. Less social than many others of their kind, these catfolk typically dwell in small, close-knit family groups in the forests, jungles, and grasslands of the world, away from larger population centers or cities. Their family clans teach the importance of living off of and protecting the natural world, and pantherans act swiftly and mercilessly when their forest homes are threatened by outside forces. Conversely, pantherans can be the most fierce and loyal of neighbors to villages who respect nature and who take from the land and forest no more than they need. As a pantheran, you value nature and kinship, and your allies know they can count on your wisdom and, when necessary, your claws.\n\n**Ability Score Increase.** Your Wisdom score increases by 1.\n\n**One With the Wilds.** You have proficiency in one of the following skills of your choice: Insight, Medicine, Nature, or Survival.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 1,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "wis": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": [
+          {
+            "name": "Hunter's Charge",
+            "level": 1,
+            "text_uk": "Once per turn, if you move at least 10 feet toward a target and hit it with a melee weapon attack in the same turn, you can use a bonus action to attack that creature with your Cat's Claws. You can use this trait a number of times per day equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_pantheran"
+      },
+      "parent_key": "toh_catfolk"
+    },
+    {
+      "source_key": "toh_satarre",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Satarre",
+        "name_en": "Satarre",
+        "text_uk": "Your satarre heritage is apparent in a variety of traits you share with other satarre.\n\n**Ability Score Increase.** Your Constitution score increases by 2, and your Intelligence score increases by 1.\n\n**Speed.** Your base walking speed is 30 feet.\n\n**Darkvision.** Thanks to your dark planar parentage, you have superior vision in darkness. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\n**Age.** Satarre grow quickly, walking soon after hatching and reaching the development of a 15-year-old human by age 6. They maintain the same appearance until about 50, then begin a rapid decline. Satarre often die violently, but those who live longer survive to no more than 65 years of age.\n\n**Alignment.** Satarre are born with a tendency toward evil akin to that of rapacious dragons, and, when raised among other satarre or darakhul, they are usually evil. Those raised among other cultures tend toward the norm for those cultures.\n\n**Size.** Satarre are tall but thin, from 6 to 7 feet tall with peculiar, segmented limbs. Your size is Medium.\n\n**Languages.** You can speak, read, and write Common and one of the following: Abyssal, Infernal, or Void Speech. Void Speech is a language of dark gods and ancient blasphemies, and the mere sound of its sibilant tones makes many other creatures quite uncomfortable.\n\n**A Friend to Death.** You have resistance to necrotic damage.\n\n**Keeper of Secrets.** You have proficiency in the Arcana skill, and you have advantage on Intelligence (Arcana) checks related to the planes and planar travel. In addition, you have proficiency in one of the following skills of your choice: History, Insight, and Religion.\n\n**Carrier of Rot.** You can use your action to inflict rot on a creature you can see within 10 feet of you. The creature must make a Constitution saving throw. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 1d4 necrotic damage on a failed save, and half as much damage on a successful one. A creature that fails the saving throw also rots for 1 minute. A rotting creature takes 1d4 necrotic damage at the end of each of its turns. The target or a creature within 5 feet of it can use an action to excise the rot with a successful Wisdom (Medicine) check. The DC for the check equals the rot's Constitution saving throw DC. The rot also disappears if the target receives magical healing. The damage for the initial action and the rotting increases to 2d4 at 6th level, 3d4 at 11th level, and 4d4 at 16th level. After you use your Carrier of Rot trait, you can't use it again until you complete a short or long rest.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 2,
+            "intelligence": 1,
+            "wisdom": 0,
+            "charisma": 0
+          },
+          "size": "medium",
+          "speed": 30,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [
+            "medium"
+          ],
+          "speed": 30,
+          "ability_fixed": {
+            "con": 2,
+            "int": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [
+            "arcana"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [
+            "common"
+          ],
+          "languages_any_standard": 0,
+          "darkvision": 60,
+          "resistances": [
+            "necrotic"
+          ],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_satarre"
+      }
+    },
+    {
+      "source_key": "toh_uncorrupted",
+      "kind": "species",
+      "draft": {
+        "name_uk": "Uncorrupted",
+        "name_en": "Uncorrupted",
+        "text_uk": "Someone in your past failed to do their job of driving you to the brink of insanity. It might have been a doting parent that decided to buck tradition. It might have been a touched seer who had visions of your future without the connections to the mad gods your people serve. It might have been a whole outcast community of derro rebels who refused to serve the madness of your ancestors. Whatever happened in your past, you are quite sane—or at least quite sane for a derro.\n\n**Ability Score Increase.** Your Wisdom score increases by 1.\n\n**Psychic Barrier.** Your time among your less sane brethren has inured you to their madness. You have resistance to psychic damage, and you have advantage on ability checks and saving throws made against effects that inflict insanity, such as spells like contact other plane and symbol, and effects that cause short-term, long-term, or indefinite madness.\n\n**Studied Insight.** You are skilled at discerning other creature's motives and intentions. You have proficiency in the Insight skill, and, if you study a creature for at least 1 minute, you have advantage on any initiative checks in combat against that creature for the next hour.",
+        "data": {
+          "ability_increases": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 1,
+            "charisma": 0
+          },
+          "size": null,
+          "speed": null,
+          "subrace_of": null
+        },
+        "mechanics": {
+          "subrace_of": null,
+          "size": [],
+          "speed": null,
+          "ability_fixed": {
+            "wis": 1
+          },
+          "ability_choice": null,
+          "skill_proficiencies": [
+            "insight"
+          ],
+          "skill_any": 0,
+          "weapon_proficiencies": [],
+          "tool_proficiencies": [],
+          "languages": [],
+          "languages_any_standard": 0,
+          "darkvision": 0,
+          "resistances": [
+            "psychic"
+          ],
+          "shared_cantrips": [],
+          "cantrip_choice": null,
+          "granted_spells": []
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/species/toh_uncorrupted"
+      },
+      "parent_key": "toh_derro"
+    }
+  ]
+}

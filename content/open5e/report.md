@@ -17,17 +17,30 @@ Do not edit: run the mapper again.
 | toh | feat | 13 | 13 | 0 | 0 | 0 |
 | tdcs | feat | 1 | 1 | 0 | 0 | 0 |
 | a5e-ag | feat | 59 | 59 | 0 | 0 | 0 |
+| toh | species | 40 | 10 | 7 | 0 | 23 |
+| open5e | species | 1 | 0 | 1 | 0 | 0 |
+| a5e-ag | class | 1 | 0 | 0 | 0 | 1 |
+| toh | subclass | 76 | 70 | 0 | 0 | 6 |
+| tdcs | subclass | 4 | 4 | 0 | 0 | 0 |
+| a5e-ag | subclass | 3 | 0 | 0 | 0 | 3 |
+| open5e | subclass | 17 | 0 | 17 | 0 | 0 |
 | **all** | **spell** | **1159** | **837** | **322** | **0** | **0** |
 | **all** | **item** | **1063** | **1063** | **0** | **0** | **0** |
 | **all** | **feat** | **73** | **73** | **0** | **0** | **0** |
+| **all** | **species** | **41** | **10** | **8** | **0** | **23** |
+| **all** | **class** | **1** | **0** | **0** | **0** | **1** |
+| **all** | **subclass** | **100** | **74** | **17** | **0** | **9** |
 
-## Batches (54 files)
+## Batches (63 files)
 
 - `content/open5e/spell/`: 23
 - `content/open5e/item/`: 27
 - `content/open5e/feat/`: 4
+- `content/open5e/species/`: 1
+- `content/open5e/class/`: 0
+- `content/open5e/subclass/`: 8
 
-## Skipped: dnd-sheet already has the name (322)
+## Skipped: dnd-sheet already has it (347)
 
 ### spell (322)
 
@@ -354,13 +367,84 @@ Do not edit: run the mapper again.
 - `open5e_eye-bite` Eye bite: dnd-sheet has a spell named 'Eyebite'
 - `open5e_ray-of-sickness` Ray of Sickness: dnd-sheet has a spell named 'Ray of Sickness'
 
+### species (8)
+
+- `open5e_stoor-halfling` Stoor Halfling: the PHB's Stout Halfling, which dnd-sheet has
+- `toh_bhain-kwai` Bhain Kwai: a subspecies of `toh_minotaur`: dnd-sheet offers that people as its species «Minotaur»
+- `toh_boghaid` Boghaid: a subspecies of `toh_minotaur`: dnd-sheet offers that people as its species «Minotaur»
+- `toh_delver` Delver: a subspecies of `toh_drow`: dnd-sheet offers that people as its species «Dark Elf (Drow)»
+- `toh_drow` Drow: dnd-sheet offers this people as its species «Dark Elf (Drow)»
+- `toh_fever-bit` Fever-Bit: a subspecies of `toh_drow`: dnd-sheet offers that people as its species «Dark Elf (Drow)»
+- `toh_minotaur` Minotaur: dnd-sheet offers this people as its species «Minotaur»
+- `toh_purified` Purified: a subspecies of `toh_drow`: dnd-sheet offers that people as its species «Dark Elf (Drow)»
+
+### subclass (17)
+
+- `open5e_abjurationist` Abjurationist: an Open5e Original re-creating a subclass dnd-sheet has («Defend Allies and Disable Enemy Magic. Compare to the core book’s Abjurer.»)
+- `open5e_arcane-warrior` Arcane Warrior: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's Eldritch Knight»)
+- `open5e_circle-of-the-many` Circle of the Many: an Open5e Original re-creating a subclass dnd-sheet has («Compare to core book’s Circle of the Moon»)
+- `open5e_college-of-skalds` College of Skalds: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's College of Valor»)
+- `open5e_demise-domain` Demise Domain: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book’s Death Domain»)
+- `open5e_eldritch-trickster` Eldritch Trickster: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's Arcane Trickster»)
+- `open5e_mischief-domain` Mischief Domain: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's Trickery Domain»)
+- `open5e_oathless-betrayer` Oathless Betrayer: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's Oathbreaker»)
+- `open5e_school-of-abjuring-and-warding` School of Abjuring and Warding: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book’s school of Abjuration»)
+- `open5e_school-of-divining-and-soothsaying` School of Divining and Soothsaying: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's School of Divination»)
+- `open5e_school-of-illusions-and-phantasms` School of Illusions and Phantasms: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's School of Illusion»)
+- `open5e_school-of-necrotic-arts` School of Necrotic Arts: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book’s school of Necromancy»)
+- `open5e_storm-domain` Storm Domain: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's Tempest Domain»)
+- `open5e_the-ancient-fey-court` The Ancient Fey Court: an Open5e Original re-creating a subclass dnd-sheet has («Compare to core book’s Pact of the Archfey»)
+- `open5e_the-great-elder-thing` The Great Elder Thing: an Open5e Original re-creating a subclass dnd-sheet has («Compare to core book’s Pact of the Great Old One»)
+- `open5e_way-of-shadowdancing` Way of Shadowdancing: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's Way of Shadow»)
+- `open5e_wyrd-magic` Wyrd Magic: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's Wild Magic»)
+
 ## Skipped: the same name in another taken document (0)
 
 None.
 
-## Unmappable (0)
+## Unmappable (33)
 
-None.
+### species (23)
+
+- `toh_acid-cap` Acid Cap: its parent `toh_mushroomfolk` is not imported: no size in its traits
+- `toh_darakhul` Darakhul: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_derro-heritage` Derro Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_dragonborn-heritage` Dragonborn Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_drow-heritage` Drow Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_dwarf-chassis` Dwarf Chassis: its parent `toh_gearforged` is not imported: language not read: «Machine Speech» in «You can speak, read, and write Common, Machine Speech»
+- `toh_dwarf-heritage` Dwarf Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_elfshadow-fey-heritage` Elf/Shadow Fey Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_favored` Favored: its parent `toh_mushroomfolk` is not imported: no size in its traits
+- `toh_gearforged` Gearforged: language not read: «Machine Speech» in «You can speak, read, and write Common, Machine Speech»
+- `toh_gnome-chassis` Gnome Chassis: its parent `toh_gearforged` is not imported: language not read: «Machine Speech» in «You can speak, read, and write Common, Machine Speech»
+- `toh_gnome-heritage` Gnome Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_halfling-heritage` Halfling Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_human-chassis` Human Chassis: its parent `toh_gearforged` is not imported: language not read: «Machine Speech» in «You can speak, read, and write Common, Machine Speech»
+- `toh_humanhalf-elf-heritage` Human/Half-Elf Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_kobold-chassis` Kobold Chassis: its parent `toh_gearforged` is not imported: language not read: «Machine Speech» in «You can speak, read, and write Common, Machine Speech»
+- `toh_kobold-heritage` Kobold Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_morel` Morel: its parent `toh_mushroomfolk` is not imported: no size in its traits
+- `toh_mushroomfolk` Mushroomfolk: no size in its traits
+- `toh_ravenfolk` Ravenfolk: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_shade` Shade: no traits in Open5e's data
+- `toh_tiefling-heritage` Tiefling Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+- `toh_trollkin-heritage` Trollkin Heritage: its parent `toh_darakhul` is not imported: language not read: «a language associated with your Heritage Subrace» in «You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace»
+
+### class (1)
+
+- `a5e_marshal` Marshal: class mechanics not read without guessing: saving throws: Constitution, Wisdom in its data, Wisdom, Charisma in its text; multiclass requirements: not in Open5e's data; starting equipment: prose packages only
+
+### subclass (9)
+
+- `a5e_gambling-general` Gambling General: its class `a5e_marshal` is not imported: class mechanics not read without guessing: saving throws: Constitution, Wisdom in its data, Wisdom, Charisma in its text; multiclass requirements: not in Open5e's data; starting equipment: prose packages only
+- `a5e_swift-strategist` Swift Strategist: its class `a5e_marshal` is not imported: class mechanics not read without guessing: saving throws: Constitution, Wisdom in its data, Wisdom, Charisma in its text; multiclass requirements: not in Open5e's data; starting equipment: prose packages only
+- `a5e_talented-tactician` Talented Tactician: its class `a5e_marshal` is not imported: class mechanics not read without guessing: saving throws: Constitution, Wisdom in its data, Wisdom, Charisma in its text; multiclass requirements: not in Open5e's data; starting equipment: prose packages only
+- `toh_animal-lords` Animal Lords: a spell table of 5 columns: Spell Level | Animal Lord Spells | Air Spells | Earth Spells | Water Spells
+- `toh_circle-of-bees` Circle of Bees: spells neither dnd-sheet nor wave 1 has: bombardment of stings
+- `toh_hunt-domain` Hunt Domain: spells neither dnd-sheet nor wave 1 has: bloodbound
+- `toh_mercy-domain` Mercy Domain: spells neither dnd-sheet nor wave 1 has: bardo
+- `toh_path-of-hellfire` Path of Hellfire: no features in Open5e's data
+- `toh_portal-domain` Portal Domain: spells neither dnd-sheet nor wave 1 has: pierce the veil
 
 ## Imported although the name is shared (each keeps its own name) (10)
 
@@ -379,6 +463,10 @@ None.
 
 - `vom_feather-token` Feather Token: dnd-sheet has a item named 'Feather Token', but this is another one: new kinds of feather token (Cloud, ...), not the DMG's Feather Token
 - `vom_spider-staff` Spider Staff: dnd-sheet has a item named 'Spider Staff', but this is another one: a staff of spider-web carving with charges, not Princes of the Apocalypse's Spider Staff
+
+## Imported with a remark (0)
+
+None.
 
 ## Authors and source text
 

@@ -1,0 +1,839 @@
+{
+  "records": [
+    {
+      "source_key": "toh_familiar-master",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Familiar Master",
+        "name_en": "Familiar Master",
+        "text_uk": "Each wizard has a strong connection with their familiar, but some mages eschew specializing in a school of magic in favor of forming a powerful bond with a familiar. This bond allows the two to work in tandem in ways that few arcane practitioners could even dream of. Those who encounter such a familiar never look at a rodent or bird the same way again.",
+        "data": {
+          "class": "wizard",
+          "level": 2
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Familiar Savant",
+            "level": 2,
+            "text_uk": "Beginning when you select this arcane tradition at 2nd level, you learn the *find familiar* spell if you don't know it already. You innately know this spell and don't need to have it scribed in your spellbook or prepared in order to cast it. When you cast *find familiar*, the casting time is 1 action, and it requires no material components.\n  You can cast *find familiar* without expending a spell slot. You can do so a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.\n  In addition, when you cast the *find familiar* spell, you can choose for your familiar to take the form of any Small or smaller beast that is CR 1/4 or lower, such as a flying snake, giant moth (see *Creature Codex*), or giant armadillo (see *Tome of Beasts 2*). The familiar has the statistics of the chosen beast form, but it is a celestial, fey, or fiend (your choice) instead of a beast.\n  When you reach 6th level in this class, your familiar can take the form of any Small or smaller beast that is CR 1 or lower. Alternatively, at the GM's discretion, your familiar can be any Tiny celestial, dragon, fey, or fiend that is CR 1 or lower.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Greater Familiar",
+            "level": 2,
+            "text_uk": "Also at 2nd level, when you cast *find familiar*, your familiar gains the following additional benefits:\n* Your familiar adds your proficiency bonus to its Armor Class, and it uses your proficiency bonus in place of its own when making ability checks and saving throws. It is proficient in any saving throw in which you are proficient.\n* Your familiar's hit points equal its normal hit point maximum or 1 + your Intelligence modifier + three times your wizard level, whichever is higher. It has a number of Hit Dice (d4s) equal to your wizard level.\n* In combat, your familiar shares your initiative and takes its turn immediately after yours. It can move and use its reaction on its own, but, if you don't issue any commands to it, the only action it takes is the Dodge action. You can use your bonus action to direct it to take any action in its stat block or some other action. If you are incapacitated, the familiar can take any action of its choice, not just Dodge.\n* Your familiar's attacks are enhanced by the magic bond you share with it. When making attack rolls, your familiar uses your spell attack bonus or its normal attack bonus, whichever is higher. In addition, when your familiar hits with an attack, the attack deals force damage equal to 1d4 + its Strength or Dexterity modifier (your choice) + your proficiency bonus instead of its normal damage. If the familiar's attack normally deals additional damage, such as a flying snake's poison, or has an additional effect, such as an octopus's grapple, the familiar's attack still has that additional damage or effect.\n* Your familiar's Intelligence increases to 8 unless it is already higher. It can understand and speak Common and either Celestial (if celestial), Sylvan (if fey), or Abyssal or Infernal (if fiend).",
+            "uses": null
+          },
+          {
+            "name": "Strengthened Bond",
+            "level": 6,
+            "text_uk": "Starting at 6th level, your magical bond with your familiar grows stronger. If your familiar has a trait or action that forces a creature to make a saving throw, it uses your spell save DC. In addition, you can access your familiar's senses by using either an action or a bonus action, and whenever your familiar is within 100 feet of you, it can expend its reaction to deliver any wizard spell you cast. If the spell has a range of 5 feet or more, you must be sharing your familiar's senses before casting the spell. If the spell requires an attack roll, ability check, or saving throw, you use your own statistics to adjudicate the result.",
+            "uses": null
+          },
+          {
+            "name": "Arcane Amplification",
+            "level": 10,
+            "text_uk": "Starting at 10th level, you can add your Intelligence modifier to one damage roll of any wizard spell you cast through your familiar. In addition, your familiar has advantage on saving throws against spells and other magical effects.",
+            "uses": null
+          },
+          {
+            "name": "Companion Concentration",
+            "level": 14,
+            "text_uk": "Starting at 14th level, when you are concentrating on a spell of 3rd level or lower, you can use an action to draw on your connection with your familiar to pass the burden of concentration onto it, freeing you up to concentrate on a different spell. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_familiar-master"
+      }
+    },
+    {
+      "source_key": "toh_gravebinding",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Gravebinding",
+        "name_en": "Gravebinding",
+        "text_uk": "While most wizards who desire power over the dead focus their efforts on necromancy, there are other, rarer, paths one can choose. Gravebinders focus their efforts on safeguarding tombs and graveyards to ensure the dead remain at rest and the living remain safe from the dead. When undead rise to prey upon the living, a gravebinder hunts downs the abominations and returns them to their eternal slumber.\n\n### Restriction: The Dead Must Rest\n\nWhen you choose this wizard arcane tradition, you can no longer cast spells that animate, conjure, or create undead, and, if any such spells are copied in your spellbook, they fade from the book within 24 hours, leaving blank pages where the spells were.",
+        "data": {
+          "class": "wizard",
+          "level": 2
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Gravebinder Lore",
+            "level": 2,
+            "text_uk": "At 2nd level, you can use an action to inscribe a small rune on a corpse. While this rune remains, the corpse can't become undead. You can use this feature a number of times equal to your Intelligence modifier (a minimum of once). You regain all expended uses when you finish a long rest.\n  In addition, you have proficiency in the Religion skill if you don't already have it, and you have advantage on Intelligence (Religion) checks made to recall lore about deities of death, burial practices, and the afterlife.",
+            "uses": {
+              "count": "int_mod",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Hunter of the Dead",
+            "level": 2,
+            "text_uk": "Starting at 2nd level, you gain access to spells passed down by generations of gravebinders. The *heart to heart* (2nd), *dead walking* (3rd), *gird the spirit* (3rd), *life from death* (5th), and *lay to rest* (9th) spells are wizard spells for you, and you add them to your spellbook at the indicated wizard levels (see the Magic and Spells chapter for details on these spells). Once you gain access to one of these spells, you always have it prepared, and it doesn't count against the number of spells you can prepare each day.\n  Also at 2nd level, you can use your action and expend one wizard spell slot to focus your awareness on the region around you. For 1 minute per level of the spell slot you expend, you can sense whether undead are present within 1 mile of you. You know the general direction of the undead creatures, though not their exact locations or numbers, and you know the direction of the most powerful undead within range.",
+            "uses": null
+          },
+          {
+            "name": "Ward Against the Risen",
+            "level": 6,
+            "text_uk": "Starting at 6th level, when an undead creature you can see within 30 feet of you targets an ally with an attack or spell, you can use your reaction to hamper the attack or spell. The undead has disadvantage on its attack roll or your ally has advantage on its saving throw against the undead's spell. You can use this feature a number of times equal to your Intelligence modifier (a minimum of once). You regain all expended uses when you finish a long rest.",
+            "uses": {
+              "count": "int_mod",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Disruptive Touch",
+            "level": 10,
+            "text_uk": "Beginning at 10th level, when an undead creature takes damage from a 1st-level or higher spell you cast, it takes an extra 4d6 radiant damage. Undead creatures you kill using this feature are destroyed in a puff of golden motes.",
+            "uses": null
+          },
+          {
+            "name": "Radiant Nimbus",
+            "level": 14,
+            "text_uk": "At 14th level, you can use your action to envelope yourself in a shroud of golden flames for 1 minute. While enveloped, you gain the following benefits:\n* When you summon the flames and as an action on each of your turns while the flames are active, you can frighten undead within 30 feet of you. Each undead creature in the area must succeed on a Wisdom saving throw or be frightened of you until the flames fade or until it takes damage. An undead creature with sunlight sensitivity (or hypersensitivity, in the case of vampires) also takes 4d6 radiant damage if it fails the saving throw.\n* You shed bright light in a 30-foot radius and dim light for an additional 30 feet. This light is sunlight.\n* When an undead creature hits you with a melee weapon attack, it takes 2d10 radiant damage.\nOnce you use this feature, you can't use it again until you finish a long rest.",
+            "uses": {
+              "count": 1,
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_gravebinding"
+      }
+    },
+    {
+      "source_key": "toh_grove-warden",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Grove Warden",
+        "name_en": "Grove Warden",
+        "text_uk": "Fiercely protective of their territory, alseid herds form close bonds with their home forests. In return for their diligent protection, the forests offer their blessings to dedicated alseid rangers. In recent years, woodsy adventurers of other races who have earned the forests' trust also received this blessing, though their numbers are scant. These Grove Wardens can tap into the living magic of ancient forests. Your senses travel through the plants and earth of the woods, and the very land rises up to strike down your enemies.",
+        "data": {
+          "class": "ranger",
+          "level": 3,
+          "subclass_spells": {
+            "mode": "prepared",
+            "by_level": {
+              "3": [
+                {
+                  "name_en": "Entangle"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Branding Smite"
+                }
+              ],
+              "9": [
+                {
+                  "name_en": "Speak with Plants"
+                }
+              ],
+              "13": [
+                {
+                  "name_en": "Hallucinatory Terrain"
+                }
+              ],
+              "17": [
+                {
+                  "name_en": "Animate Objects"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Forest's Will",
+            "level": 3,
+            "text_uk": "At 3rd level, you can magically draw on the living essence of the land to hamper your foes. As a bonus action, choose one creature you can see within 60 feet of you. Your next weapon attack against that creature has advantage. If that attack hits, the creature's speed is reduced by 10 feet until the start of your next turn. When you reach 11th level in this class, if that attack hits, the creature's speed is instead halved until the start of your next turn.",
+            "uses": null
+          },
+          {
+            "name": "Grove Warden Magic",
+            "level": 3,
+            "text_uk": "Starting at 3rd level, you learn an additional spell when you reach certain levels in this class, as shown in the Grove Warden Spells table. The spell counts as a ranger spell for you, but it doesn't count against the number of ranger spells you know.\n\n**Grove Warden Spells**\n| Ranger Level  | Spells                  |\n|---------------|-------------------------|\n| 3rd           | *entangle*              |\n| 5th           | *branding smite*        |\n| 9th           | *speak with plants*     |\n| 13th          | *hallucinatory terrain* |\n| 17th          | *animate objects*       |",
+            "uses": null
+          },
+          {
+            "name": "Whispers of the Forest",
+            "level": 3,
+            "text_uk": "At 3rd level, when you use your Primeval Awareness feature while within a forest, you add humanoids to the list of creature types you can sense. When sensing humanoids, you know the general direction of the creatures, and you know if a humanoid is solitary, in a small group of up to 5 humanoids, or a pack of more than 5 humanoids.",
+            "uses": null
+          },
+          {
+            "name": "Intruder's Bane",
+            "level": 7,
+            "text_uk": "At 7th level, you can command the land around you to come to your aid. As a bonus action, choose a point you can see on the ground within 60 feet. You cause the area within 15 feet of that point to undulate and warp. Each creature in the area must make a Dexterity saving throw against your spell save DC. On a failure, a creature is pushed up to 15 feet in a direction of your choice and knocked prone. Once you use this feature, you can't use it again until you finish a short or long rest.",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          },
+          {
+            "name": "Wrath of the Forest",
+            "level": 11,
+            "text_uk": "At 11th level, you can call on the land in your vicinity to strike at your enemies. When you take the Attack action, you can use a bonus action to make a rock, branch, root, or other small natural object attack a creature within 30 feet of you. You are proficient with the attack, it counts as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage, and you add your Dexterity modifier to the attack and damage rolls. The damage is of a type appropriate to the object, such as piercing for a thorny branch or bludgeoning for a rock, and the damage die is a d8.",
+            "uses": null
+          },
+          {
+            "name": "Living Bulwark",
+            "level": 15,
+            "text_uk": "Starting at 15th level, the land around you comes to your aid when you are in danger, interposing rocks, branches, vines, roots, or even the ground itself between you and your foes. When a creature you can see targets you with an attack, you can use your reaction to roll a d8 and add it to your AC against the attack.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_grove-warden"
+      }
+    },
+    {
+      "source_key": "toh_haunted-warden",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Haunted Warden",
+        "name_en": "Haunted Warden",
+        "text_uk": "It is no secret the wilds are dangerous and that many an intrepid adventurer has met an untimely end while exploring them. Haunted wardens are rangers who have come face to face with the restless spirit of one of those lost wanderers. Somehow during the course of this meeting, the yearning phantom tethers its spirit to the warden's in order to put its unfinished business to rest. Even after its final wishes are met, or in the tragic instance they can't come to fruition, your companion remains with you until you meet your end, both as a constant confidante and a reminder that the veil between life and death is thin indeed.\n\n### Haunted Warden Magic\n\nYou learn an additional spell when you reach certain levels in this class, as shown in the Haunted Warden Spells table. Each spell counts as a ranger spell for you, but it doesn't count against the number of ranger spells you know.\n\n**Haunted Warden Spells**\n| Ranger Level  | Spells                 |\n|---------------|------------------------|\n| 3rd           | *false life*           |\n| 5th           | *invisibility*         |\n| 9th           | *speak with dead*      |\n| 13th          | *death ward*           |\n| 17th          | *dispel evil and good* |",
+        "data": {
+          "class": "ranger",
+          "level": 3,
+          "subclass_spells": {
+            "mode": "prepared",
+            "by_level": {
+              "3": [
+                {
+                  "name_en": "False Life"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Invisibility"
+                }
+              ],
+              "9": [
+                {
+                  "name_en": "Speak with Dead"
+                }
+              ],
+              "13": [
+                {
+                  "name_en": "Death Ward"
+                }
+              ],
+              "17": [
+                {
+                  "name_en": "Dispel Evil and Good"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Beyond the Pale",
+            "level": 3,
+            "text_uk": "Starting when you choose this archetype at 3rd level, you can use a bonus action to see into the Ethereal Plane for 1 minute. Ethereal creatures and objects appear ghostly and translucent.\n  You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Spirit Usher",
+            "level": 3,
+            "text_uk": "At 3rd level, you gain an undead spirit that anchors itself to you and accompanies you on your journeys. The spirit is friendly to you and your companions and obeys your commands. See the spirit's game statistics in the Spirit Usher stat block, which uses your proficiency bonus (PB) in several places.\n\nYou determine the spirit's appearance, name, and personality. You should choose a personality trait, ideal, bond, and flaw for it, and you should work with your GM to decide on a background story for the spirit that fits the campaign.\n  In combat, the spirit shares your initiative count, but it takes its turn immediately after yours. It can move and use its reaction on its own, but, if you don't issue any commands to it, the only action it takes is the Dodge action. You can use your bonus action to direct it to take the Attack, Dash, Disengage, Help, Hide, or Search action or an action listed in its statistics. If you are incapacitated, the spirit can take any action of its choice, not just Dodge.\n  When it joins with you, the spirit learns three cantrips it can cast at will, which you select from the following lists. At the end of a long rest, you can change which cantrips the spirit knows.\n* Choose one of *chill touch*, *ray of frost*, *sacred flame*, or *vicious mockery*. Use your level when determining the damage of the chosen cantrip.\n* Choose one of *druidcraft*, *prestidigitation*, or *thaumaturgy*.\n* Choose one of *dancing lights*, *message*, or *minor illusion*.\nThe spirit is bonded to you. It can't be turned or destroyed, such as with the cleric's Turn Undead feature. When the spirit usher dies, it retreats to the Ethereal Plane to restore itself and returns to an unoccupied space within 5 feet of you when you finish a long rest. If the spirit usher died within the last hour, you can use your action to expend a spell slot of 1st level or higher to return it to life after 1 minute with all its hit points restored.",
+            "uses": null
+          },
+          {
+            "name": "Merge Spirit",
+            "level": 7,
+            "text_uk": "Starting at 7th level, you can use an action to cause your spirit usher to join its essence with you for 1 minute. While merged, you gain the spirit usher's Ethereal Sight trait and can interact with creatures and objects on both the Ethereal and Material Planes. In addition, while you are merged, you become less substantial and gain the spirit usher's damage resistances and damage immunities.\n  Once you use this feature, you shouldn't use it again until you finish a short or long rest. Each time you use it again, you suffer one level of exhaustion.",
+            "uses": null
+          },
+          {
+            "name": "Guardian Geist",
+            "level": 11,
+            "text_uk": "At 11th level, when you take damage that would reduce you to 0 hit points, you can use your reaction to call out to your spirit usher. If you do, your spirit usher teleports to an unoccupied space within 5 feet of you and takes half the damage dealt to you, potentially preventing your death.\n  In addition, when your spirit usher dies, you have advantage on attack rolls until the end of your next turn.",
+            "uses": null
+          },
+          {
+            "name": "True Psychopomp",
+            "level": 15,
+            "text_uk": "At 15th level, you can use your Merge Sprit feature as a bonus action instead of an action. When you and your spirit usher merge forms, you gain its Incorporeal Movement trait and Etherealness action, and you are considered to be undead for the purposes of determining whether or not spells or other magical effects can affect you.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_haunted-warden"
+      }
+    },
+    {
+      "source_key": "toh_hungering",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Hungering",
+        "name_en": "Hungering",
+        "text_uk": "Your innate magic comes from a deep, primal source of hunger and craving. Perhaps your line was cursed for its greed by a god of plenty or generosity. Perhaps one of your forebears was marked by the hungering undead. Sorcerers with this origin have an unyielding appetite for arcana and go to nearly any length to satiate their desire to increase their magical power.",
+        "data": {
+          "class": "sorcerer",
+          "level": 1
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Hungry Eyes",
+            "level": 1,
+            "text_uk": "At 1st level, you can sense when a creature is nearing death. You know if a creature you can see that isn't undead or a construct within 30 feet of you is below half its hit point maximum. Your spell attacks ignore half cover and three-quarters cover when targeting creatures you sense with this feature.",
+            "uses": null
+          },
+          {
+            "name": "Thirsty Soul",
+            "level": 1,
+            "text_uk": "Beginning at 1st level, when you reduce a hostile creature to 0 hit points, you regain hit points equal to your sorcerer level + your Charisma modifier (minimum of 1). This feature can restore you to no more than half your hit point maximum.",
+            "uses": null
+          },
+          {
+            "name": "Feast of Arcana",
+            "level": 6,
+            "text_uk": "Starting at 6th level, when you reduce one or more hostile creatures to 0 hit points with one spell of 1st level or higher, you regain 1 spent sorcery point.",
+            "uses": null
+          },
+          {
+            "name": "Glutton for Punishment",
+            "level": 14,
+            "text_uk": "Starting at 14th level, you can use your reaction to intentionally fail a saving throw against a spell that deals damage and that was cast by a hostile creature. If you do so, you regain a number of spent sorcery points equal to half your Charisma modifier (minimum of 1).",
+            "uses": null
+          },
+          {
+            "name": "Greedy Heart",
+            "level": 18,
+            "text_uk": "At 18th level, when you spend sorcery points to create spell slots or use metamagic, you reduce the cost by 1 sorcery point (this can't reduce the cost below 1).",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_hungering"
+      }
+    },
+    {
+      "source_key": "toh_hunter-in-darkness",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Hunter in Darkness",
+        "name_en": "Hunter in Darkness",
+        "text_uk": "The Hunter in Darkness is an entity that sees all creatures as prey and enjoys instilling fear in its prey. It prefers intelligent prey over mere beasts, as their fear tastes so much sweeter. Hunters who display impressive prowess for hunting pique its interest. The Hunter in Darkness often bestows its power on such individuals to spread fear further than the Hunter can by itself.\n  Though your patron isn't mindless, it cares only for the thrill of the hunt and the spreading of fear. It cares not what you do with the power it grants you beyond that. Your connection with the Hunter can sometimes cause changes in your worldview. You might view every creature you meet as either predator or prey, or you might face problems with a “kill or be killed” attitude.\n\n### Expanded Spell List\n\nThe Hunter in Darkness lets you choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you.\n\n**Hunters in Darkness Expanded Spells (table)**\n| Spell Level   | Spells                             |\n|---------------|------------------------------------|\n| 1st           | *bloodhound*, *hunter's endurance* |\n| 2nd           | *instant snare*, *mark prey*       |\n| 3rd           | *clairvoyance*, *nondetection*     |\n| 4th           | *harry*, *heart-seeking arrow*     |\n| 5th           | *killing fields*, *legend lore*    |",
+        "data": {
+          "class": "warlock",
+          "level": 1,
+          "subclass_spells": {
+            "mode": "expanded",
+            "by_level": {
+              "1": [
+                {
+                  "open5e": "deepm_bloodhound"
+                },
+                {
+                  "open5e": "deepm_hunters-endurance"
+                }
+              ],
+              "3": [
+                {
+                  "open5e": "deepm_instant-snare"
+                },
+                {
+                  "open5e": "deepm_mark-prey"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Clairvoyance"
+                },
+                {
+                  "name_en": "Nondetection"
+                }
+              ],
+              "7": [
+                {
+                  "open5e": "deepm_harry"
+                },
+                {
+                  "open5e": "deepm_heart-seeking-arrow"
+                }
+              ],
+              "9": [
+                {
+                  "open5e": "deepm_killing-fields"
+                },
+                {
+                  "name_en": "Legend Lore"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Savage Hunter",
+            "level": 1,
+            "text_uk": "Starting at 1st level, when you reduce a hostile creature to 0 hp, its nearest ally within 30 feet of you must succeed on a Wisdom saving throw against your warlock spell save DC or be frightened of you until the end of its next turn.",
+            "uses": null
+          },
+          {
+            "name": "The Hunter in Darkness and Your Pact Boons",
+            "level": 3,
+            "text_uk": "When you select your pact boon at 3rd level, it is altered by your patron in the following ways.\n\n***Pact of the Chain.*** Your familiar is a hunting hound made of shadow, and it uses the statistics of a wolf.\n\n***Pact of the Blade.*** Your pact weapon can be a longbow or shortbow in addition to a melee weapon. You must provide arrows for the weapon.\n\n***Pact of the Tome.*** Your tome contains descriptions of tracks made by a multitude of creatures. If you consult your tome for 1 minute while inspecting tracks, you can identify the type of creature that left the tracks (such as a winter wolf), though not the creature's name or specific appearance (such as Frosttooth, the one-eyed leader of a notorious pack of winter wolves that terrorizes the area).",
+            "uses": null
+          },
+          {
+            "name": "Step Into Shadow",
+            "level": 6,
+            "text_uk": "Beginning at 6th level, you can disappear into darkness and reappear next to an enemy. As a bonus action while in dim light or darkness, you can disappear in a puff of inky smoke and reappear in an unoccupied space that is also in dim light or darkness within 5 feet of a creature within 30 feet of you. If that creature is frightened and you attack it, you have advantage on the attack roll. Once you use this feature, you can't use it again until you finish a short or long rest.",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          },
+          {
+            "name": "Strike from the Dark",
+            "level": 10,
+            "text_uk": "Beginning at 10th level, your patron's constant hunger for fear inures you to it. You are immune to being frightened. In addition, when you are in dim light or darkness and you hit a creature with a weapon attack, it must succeed on a Wisdom saving throw against your warlock spell save DC or be frightened of you for 1 minute or until it takes any damage.",
+            "uses": null
+          },
+          {
+            "name": "Avatar of Death",
+            "level": 14,
+            "text_uk": "Starting at 14th level, if you reduce a target to 0 hp with a weapon attack, you can use a bonus action to force each ally of the target within 30 feet of you to make a Wisdom saving throw against your warlock spell save DC. On a failure, the creature is frightened of you for 1 minute or until it takes any damage. If a creature is immune to being frightened, it is instead stunned until the end of its next turn. Once you use this feature, you can't use it again until you finish a short or long rest.",
+            "uses": {
+              "count": 1,
+              "per": "short"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_hunter-in-darkness"
+      }
+    },
+    {
+      "source_key": "toh_legionary",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Legionary",
+        "name_en": "Legionary",
+        "text_uk": "A legionary follows the techniques of close-quarters combat developed by soldiers fighting shoulder to shoulder with their allies. This style of fighting spread far and wide, finding an honored place among the armies and mercenary companies of other races. True legionaries scoff at the image of the storybook hero standing alone against impossible odds, knowing together they can face any danger and emerge victorious.",
+        "data": {
+          "class": "fighter",
+          "level": 3
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Bonus Proficiency",
+            "level": 3,
+            "text_uk": "When you choose this archetype at 3rd level, you gain proficiency in the Insight, Nature, or Survival skill (your choice).",
+            "uses": null
+          },
+          {
+            "name": "Coordinated Fighting",
+            "level": 3,
+            "text_uk": "Starting at 3rd level, you learn techniques and strategies for close-quarter combat. On your first attack each round, you gain a +1 bonus to the attack and damage rolls if at least one friendly creature is within 5 feet of you.",
+            "uses": null
+          },
+          {
+            "name": "Move As One",
+            "level": 3,
+            "text_uk": "At 3rd level, at any point while moving on your turn, you can command a number of willing, friendly creatures within 5 feet of you up to your proficiency bonus to move with you. Each creature that chooses to move with you can use a reaction to move up to its speed alongside you, remaining within 5 feet of you while moving. This movement doesn't provoke opportunity attacks. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses of it when you finish a long rest.",
+            "uses": {
+              "count": "proficiency_bonus",
+              "per": "long"
+            }
+          },
+          {
+            "name": "Massed Fighting",
+            "level": 7,
+            "text_uk": "Starting at 7th level, you learn better techniques and strategies for fighting closely alongside your allies. On your first attack each round, you gain a +1 bonus to the attack and damage rolls for each friendly creature within 5 feet of you, up to a maximum bonus equal to your proficiency bonus.\n  In addition, when you use your Action Surge feature, each friendly creature within 15 feet of you (except you) gains a +2 bonus to AC and to Dexterity saving throws for 1 minute.",
+            "uses": null
+          },
+          {
+            "name": "Vigilance",
+            "level": 10,
+            "text_uk": "At 10th level, when a friendly creature you can see is reduced to 0 hit points, you can use your reaction to move up to your speed toward it. This movement doesn't provoke opportunity attacks.",
+            "uses": null
+          },
+          {
+            "name": "Tactical Positioning",
+            "level": 15,
+            "text_uk": "At 15th level, moving through a hostile creature's space is not difficult terrain for you, and you can move through a hostile creature's space even if it is only one size larger or smaller than you. As normal, you can't end your move in a hostile creature's space.",
+            "uses": null
+          },
+          {
+            "name": "Cooperative Strike",
+            "level": 18,
+            "text_uk": "Starting at 18th level, when you use the Attack action and attack with a weapon while at least one friendly creature is within 5 feet of you, you can use a bonus action to make one additional attack with that weapon.",
+            "uses": null
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_legionary"
+      }
+    },
+    {
+      "source_key": "toh_oath-of-justice",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Oath of Justice",
+        "name_en": "Oath of Justice",
+        "text_uk": "The Oath of Justice is a commitment not to the tenets of good or evil but a holy vow sworn to uphold the laws of a nation, a city, or even a tiny village. When lawlessness threatens the peace, those who swear to uphold the Oath of Justice intervene to maintain order, for if order falls to lawlessness, it is only a matter of time before all of civilization collapses into anarchy.\n\nWhile many young paladins take this oath to protect their country and the people close to them from criminals, some older adherents to this oath know that what is just is not necessarily what is right.\n\n### Tenets of Justice\n\nAll paladins of justice uphold the law in some capacity, but their oath differs depending on their station. A paladin who serves a queen upholds slightly different tenets than one who serves a small town.\n\n***Uphold the Law.*** The law represents the triumph of civilization over the untamed wilds. It must be preserved at all costs.\n\n***Punishment Fits the Crime.*** The severity of justice acts in equal measure to the severity of a wrongdoer's transgressions. Oath Spells You gain oath spells at the paladin levels listed in the Oath of Justice Spells table. See the Sacred Oath class feature for how oath spells work.\n\n**Oath of Justice Spells (table)**\n| Paladin Level  | Spells                              |\n|----------------|-------------------------------------|\n| 3rd            | *color spray*, *guiding bolt*       |\n| 5th            | *guiding bolt*, *zone of truth*     |\n| 9th            | *lightning bolt*, *slow*            |\n| 13th           | *faithful hound*, *locate creature* |\n| 17th           | *arcane hand*, *hold monster*       |",
+        "data": {
+          "class": "paladin",
+          "level": 3,
+          "subclass_spells": {
+            "mode": "prepared",
+            "by_level": {
+              "3": [
+                {
+                  "name_en": "Color Spray"
+                },
+                {
+                  "name_en": "Guiding Bolt"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Guiding Bolt"
+                },
+                {
+                  "name_en": "Zone of Truth"
+                }
+              ],
+              "9": [
+                {
+                  "name_en": "Lightning Bolt"
+                },
+                {
+                  "name_en": "Slow"
+                }
+              ],
+              "13": [
+                {
+                  "name_en": "Mordenkainen’s Faithful Hound"
+                },
+                {
+                  "name_en": "Locate Creature"
+                }
+              ],
+              "17": [
+                {
+                  "name_en": "Bigby’s Hand"
+                },
+                {
+                  "name_en": "Hold Monster"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Channel Divinity",
+            "level": 3,
+            "text_uk": "When you take this oath at 3rd level, you gain the following two Channel Divinity options. See the Sacred Oath class feature for how Channel Divinity works.\n\n***Tether of Righteousness.*** You can use your Channel Divinity to bind your target to you. As an action, you extend a line of energy toward a creature you can see within 30 feet of you. That creature must make a Dexterity saving throw. On a failure, it is tethered and can't move more than 30 feet away from you for 1 minute. While tethered, the target takes lightning damage equal to your Charisma modifier (minimum of 1) at the end of each of its turns. You can use an action to make a Strength (Athletics) check opposed by the tethered creature's Strength (Athletics) or Dexterity (Acrobatics) check (the creature's choice). On a success, you can pull the creature up to 15 feet in a straight line toward you. As an action, the tethered creature can make a Strength check against your spell save DC. On a success, it breaks the tether.\n\n***Justicar's Celerity.*** You can use your Channel Divinity to respond to danger with lightning speed. When a creature that you can see is attacked, you can move up to your speed as a reaction. If you end your movement within 5 feet of the attacker, you can make one melee attack against it as part of this reaction. If you end your movement within 5 feet of the target of the attack, you can become the target of the attack instead as part of this reaction.",
+            "uses": null
+          },
+          {
+            "name": "Disciplined Pursuant",
+            "level": 7,
+            "text_uk": "At 7th level, you can bend the laws of magic to parallel the laws of civilization. When you reduce a creature to 0 hit points with a spell or Divine Smite, you can choose to knock out the creature instead of killing it. The creature falls unconscious and is stable.\n  In addition, once per turn when you deal radiant damage to a creature, you can force it to make a Constitution saving throw. On a failure, its speed is halved until the end of its next turn. If you deal radiant damage to more than one creature, you can choose only one creature to be affected by this feature.",
+            "uses": null
+          },
+          {
+            "name": "Shackles of Light",
+            "level": 15,
+            "text_uk": "Starting at 15th level, once per turn when you deal radiant damage to a creature, it must make a Constitution saving throw. On a failure, it is restrained by golden, spectral chains until the end of its next turn. If you deal radiant damage to more than one creature, you can choose only one such creature to be affected by this feature. The target of this feature can be different from the target of your Disciplined Pursuant feature.",
+            "uses": null
+          },
+          {
+            "name": "Avatar of Perfect Order",
+            "level": 20,
+            "text_uk": "At 20th level, you can take on the appearance of justice itself. As an action, you become wreathed in a garment of cold light. For 1 minute, you benefit from the following effects:\n* You are immune to bludgeoning, piercing, and slashing damage.\n* You can use your Justicar's Celerity feature without expending a use of Channel Divinity.\n* When a creature you can see takes the Attack or Cast a Spell action, you can use your reaction to force it to make a Wisdom saving throw. On a failure, it must take a different action of your choice instead.\nOnce you use this feature, you can't use it again until you finish a long rest.",
+            "uses": {
+              "count": 1,
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_oath-of-justice"
+      }
+    },
+    {
+      "source_key": "toh_oath-of-safeguarding",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Oath of Safeguarding",
+        "name_en": "Oath of Safeguarding",
+        "text_uk": "Paladins who choose the Oath of Safeguarding spend their lives in service to others, conserving the people and places they vow to protect. They take missions to guard against assassination attempts, safely transport a person or group through treacherous lands, and stand as bastions for locations under attack. These paladins are no mere mercenaries, however, as they view their missions as sacred vows.\n\n### Oath Spells\n\nYou gain oath spells at the paladin levels listed in the Oath of Safeguarding Spells table. See the Sacred Oath class feature for how oath spells work.\n\n **Oath of Safeguarding Spells (table)**\n| Paladin Level  | Spells                                 |\n|----------------|----------------------------------------|\n| 3rd            | *longstrider,*, *shield of faith*      |\n| 5th            | *hold person*, *spike growth*          |\n| 9th            | *beacon of hope*, *spirit guardians*   |\n| 13th           | *dimension door*, *stoneskin*          |\n| 17th           | *greater restoration*, *wall of stone* |\n\n### Tenets of Safeguarding\n\nPaladins undertaking the Oath of Safeguarding take their responsibilities seriously and are most likely to seek atonement should they fail in their duties. However, they have no qualms about terminating their protection when their charges prove nefarious. In these cases, they won't leave people stranded in a hostile environment or situation, but they also focus their efforts on their allies over unworthy, former charges. Even when these paladins serve no charge, they seek opportunities to shield others from harm. In combat, they rush to aid their allies and stand alone to allow others to flee from battle.\n\n***Last Line of Defense.*** When your allies must retreat or regroup, you remain to ensure they have ample time to withdraw before withdrawing yourself. If your mission requires you to guard a building, you are the final obstacle the attackers face before breaching the building.\n\n***Protect the Charge.*** You pledge to preserve the lives of people you protect and the sanctity of all structures you guard, even if it means endangering yourself. When you must rest, you ensure your charge is as safe as possible, turning to trusted allies to aid you.\n\n***Shield All Innocents.*** In the absence of a sacred charge to protect, you endeavor to keep all those who can't defend themselves safe from harm. In cases where your charge must take priority, you do what you can to defend the helpless.\n\n***Uphold the Vow.*** You acknowledge the person you protect may reveal themselves as unworthy, such as by committing nefarious acts or exploiting your protection and fidelity, or the location you guard may become a site of terrible acts. When you witness this, you are free to terminate your guardianship. However, you don't leave your now-former charge in any present danger, if only for the possibility of future atonement.\n\n ***Unwavering.*** Nothing shall distract you from your mission. If you are magically compelled to desert your post, you do your utmost to resume your duty. Failing that, you take out your vengeance on the party responsible for your dereliction.",
+        "data": {
+          "class": "paladin",
+          "level": 3,
+          "subclass_spells": {
+            "mode": "prepared",
+            "by_level": {
+              "3": [
+                {
+                  "name_en": "Longstrider"
+                },
+                {
+                  "name_en": "Shield of Faith"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Hold Person"
+                },
+                {
+                  "name_en": "Spike Growth"
+                }
+              ],
+              "9": [
+                {
+                  "name_en": "Beacon of Hope"
+                },
+                {
+                  "name_en": "Spirit Guardians"
+                }
+              ],
+              "13": [
+                {
+                  "name_en": "Dimension Door"
+                },
+                {
+                  "name_en": "Stoneskin"
+                }
+              ],
+              "17": [
+                {
+                  "name_en": "Greater Restoration"
+                },
+                {
+                  "name_en": "Wall of Stone"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Channel Divinity",
+            "level": 3,
+            "text_uk": "When you take this oath at 3rd level, you gain the following two Channel Divinity options. See the Sacred Oath class feature for how Channel Divinity works.\n\n***Insurmountable Passage.*** As an action, you can use your Channel Divinity and stamp one foot on the ground. The ground within 60 feet of you magically becomes difficult terrain for 1 minute. When you use this feature, you can designate up to 10 creatures that can ignore the difficult terrain.\n\n***Protect from Harm.*** As an action, you can use your Channel Divinity and speak reassuring words. For 1 minute, each friendly creature within 30 feet of you that can see or hear you has advantage on saving throws against spells and abilities that deal damage. In addition, each hostile creature within 30 feet of you that can hear you must succeed on a Wisdom saving throw or have disadvantage on its attack rolls until the end of its next turn.",
+            "uses": null
+          },
+          {
+            "name": "Aura of Preservation",
+            "level": 7,
+            "text_uk": "Beginning at 7th level, you emit an aura of safety while you're not incapacitated. The aura extends 10 feet from you in every direction. The first time you or a friendly creature within the aura would take damage from a weapon attack between the end of your previous turn and the start of your next turn, the target of the attack has resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks. In addition, each friendly creature within the aura has advantage on death saving throws.\n  When you reach 18th level in this class, the range of this aura increases to 30 feet, and friendly creatures within 10 feet of you have resistance to all bludgeoning, piercing, and slashing damage.",
+            "uses": null
+          },
+          {
+            "name": "Battlefield Controller",
+            "level": 15,
+            "text_uk": "Starting at 15th level, you can't be shoved. When a hostile creature within 10 feet of you moves more than 10 feet away from you, you can use your reaction to move up to 10 feet and make an attack against that creature.",
+            "uses": null
+          },
+          {
+            "name": "Redoubtable Defender",
+            "level": 20,
+            "text_uk": "At 20th level, as an action, you can touch your charge, typically a creature or structure, and create a magical link between you, which appears as a razor-thin, ghostly silver tether. For 1 hour, you gain the following benefits:\n* You know the general status and well-being of your charge, such as if your charge is wounded or experiencing a particularly strong emotion, or, in the case of an object or structure, if it is damaged.\n* As an action, you can teleport to an unoccupied space within 5 feet of your charge, if it is a person or object. If the charge is a structure, you can choose to teleport to any unoccupied space within the structure.\n* You are immune to spells and effects that cause you to be charmed or might otherwise influence you to harm your charge.\n* If your charge is a creature and within 5 feet of you, the charge is immune to nonmagical bludgeoning, piercing, and slashing damage, and it has advantage on all saving throws.\n* You can use an action to erect a barrier for 1 minute, similar to a *wall of force*, to protect your charge. The wall can be a hemispherical dome or a sphere with a radius of up to 5 feet, or four contiguous 10-foot-by-10-foot panels. If your charge is a structure, the barrier can cut through portions of the structure without harming it.\nOnce you use this feature, you can't use it again until you finish a long rest.",
+            "uses": {
+              "count": 1,
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_oath-of-safeguarding"
+      }
+    },
+    {
+      "source_key": "toh_oath-of-the-elements",
+      "kind": "subclass",
+      "draft": {
+        "name_uk": "Oath of the Elements",
+        "name_en": "Oath of the Elements",
+        "text_uk": "The Oath of the Elements is taken by those paladins who have dedicated their lives to serving the awakened spirits of air, earth, fire, and water. Such paladins might also serve a genie, elemental deity, or other powerful elemental creature.\n\n### Elemental Strike\n\nAs a bonus action, you can use your Channel Divinity to magically imbue one weapon you are holding with the power of the elements. Choose air, earth, fire, or water. For 1 minute, you gain a bonus to damage rolls equal to your Charisma modifier (minimum of +1) on attacks made with the weapon. The type of damage is based on the element you chose: lightning or thunder (air), acid (earth), fire (fire), or cold (water). While your weapon is imbued with an element, you can choose to deal its damage type instead of radiant damage when you use your Divine Smite.\n  You can end this effect on your turn as part of any other action. If you are no longer holding or carrying this weapon, or if you fall unconscious, this effect ends.\n\n### Oath Spells\n\nYou gain oath spells at the paladin levels listed in the Oath of the Elements Spells table. See the Sacred Oath class feature for how oath spells work.\n\n**Oath of the Elements Spells (table)**\n| Paladin Level  | Spells                                     |\n|----------------|--------------------------------------------|\n| 3rd            | *burning hands*, *thunderwave*            |\n| 5th            | *acid arrow*, *flaming sphere*             |\n| 9th            | *call lightning*, *protection from energy* |\n| 13th           | *conjure minor elementals*, *ice storm*    |\n| 17th           | *conjure elemental*, *wall of stone*       |\n\n### Tenets of the Elements\n\nThough exact interpretations and words of the Oath of the Elements vary between those who serve the subtle, elemental spirits of the world and those who serve elemental deities or genies, paladins of this oath share these tenets.\n\n***Defend the Natural World.*** Every mountaintop, valley, cave, stream, and spring is sacred. You would fight to your last breath to protect natural places from harm.\n\n***Lead the Line.*** You stand at the forefront of every battle as a beacon of hope to lead your allies to victory.\n\n ***Act Wisely, Act Decisively.*** You weigh your actions carefully and offer counsel to those who would behave impulsively. When the time is right, you unleash the fury of the elements upon your enemies.\n\n ***Integrity.*** Your word is your bond. You don't lie or deceive others and always treat them with fairness.",
+        "data": {
+          "class": "paladin",
+          "level": 3,
+          "subclass_spells": {
+            "mode": "prepared",
+            "by_level": {
+              "3": [
+                {
+                  "name_en": "Burning Hands"
+                },
+                {
+                  "name_en": "Thunderwave"
+                }
+              ],
+              "5": [
+                {
+                  "name_en": "Melf’s Acid Arrow"
+                },
+                {
+                  "name_en": "Flaming Sphere"
+                }
+              ],
+              "9": [
+                {
+                  "name_en": "Call Lightning"
+                },
+                {
+                  "name_en": "Protection from Energy"
+                }
+              ],
+              "13": [
+                {
+                  "name_en": "Conjure Minor Elementals"
+                },
+                {
+                  "name_en": "Ice Storm"
+                }
+              ],
+              "17": [
+                {
+                  "name_en": "Conjure Elemental"
+                },
+                {
+                  "name_en": "Wall of Stone"
+                }
+              ]
+            }
+          }
+        },
+        "mechanics": null,
+        "features": [
+          {
+            "name": "Channel Divinity",
+            "level": 3,
+            "text_uk": "At 3rd level, you gain the following two Channel Divinity options. See the Sacred Oath class feature for how Channel Divinity works.\n\n***Abjure the Otherworldly.*** You can use your Channel Divinity to rebuke elementals and fiends. As an action, you present your holy symbol and recite ancient edicts from when the elements ruled the world. Each elemental or fiend that can see or hear you within 30 feet of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes damage.\n  A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action.",
+            "uses": null
+          },
+          {
+            "name": "Elemental Language",
+            "level": 3,
+            "text_uk": "When you take this oath at 3rd level, you learn to speak, read, and write Primordial.",
+            "uses": null
+          },
+          {
+            "name": "Aura of Resistance",
+            "level": 7,
+            "text_uk": "Beginning at 7th level, your power over the elements forms a magical ward around you. Choose acid, cold, fire, lightning, or thunder damage when you finish a short or long rest. You and friendly creatures within 10 feet of you have resistance to damage of this type. When you reach 18th level in this class, the range of this aura increases to 30 feet.",
+            "uses": null
+          },
+          {
+            "name": "Elemental Companion",
+            "level": 15,
+            "text_uk": "At 15th level, you can call upon the service of an elemental companion to aid you on your quests. As an action, you can summon an elemental of challenge rating 2 or lower, which appears in an unoccupied space you can see within 30 feet of you. The elemental is friendly to you and your companions, and it obeys any verbal commands you issue to it. If you don't issue any commands to it, it defends itself from hostile creatures but otherwise takes no actions. It rolls its own initiative and has its own turns in combat.\n  You can have only one elemental companion at a time. If you summon a new one, the previous one disappears. In addition, you can't have a creature magically bound to you or your service, such as through the *conjure elemental* or *dominate person* spells or similar magic, while you have an elemental companion, but you can still have the willing service of a creature that isn't magically bound to you.\n  The elemental continues to serve you until you dismiss it as a bonus action or it is reduced to 0 hit points, which causes it to disappear. Once you summon an elemental companion, you can't summon another one until you finish a long rest.",
+            "uses": null
+          },
+          {
+            "name": "Elemental Champion",
+            "level": 20,
+            "text_uk": "At 20th level, you can use a bonus action to manifest the unchained power of the elements. Your eyes glow with fire, your hair and clothes move as if blown by a strong wind, droplets of rain float in a watery halo around you, and the ground trembles with your every step. For 1 minute, you gain the following benefits:\n* You gain the flying speed of an air elemental (90 feet with hover), the Earth Glide trait and burrowing speed of an earth elemental (30 feet), or the swimming speed of a water elemental (90 feet).\n* You have resistance to acid, cold, fire, lightning, and thunder damage.\n* Any weapon you hold is imbued with the power of the elements. Choose an element, as with Elemental Strike. Your weapon deals an extra 3d6 damage to any creature you hit. The type of damage is based on the element you chose: lightning or thunder (air), acid (earth), fire (fire), or cold (water). While your weapon is imbued with an element, you can choose to deal its damage type in place of radiant damage when you use your Divine Smite.\nOnce you use this feature, you can't use it again until you finish a long rest.",
+            "uses": {
+              "count": 1,
+              "per": "long"
+            }
+          }
+        ]
+      },
+      "source": {
+        "document_key": "toh",
+        "document_title": "Tome of Heroes",
+        "publisher": "Kobold Press",
+        "authors": "Kelly Pawlik, Ben McFarland, and Brian Suskind",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/classes/toh_oath-of-the-elements"
+      }
+    }
+  ]
+}
