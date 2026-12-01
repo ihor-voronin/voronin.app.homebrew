@@ -23,6 +23,11 @@ class FormatContract(Protocol):
         """The category's compendium `data` keys in the contract's order."""
         ...
 
+    def effect_keys(self) -> dict:
+        """The closed key lists of the effects schema, by the names of `effect_labels.SIMPLE` and `TARGET_LISTS` (and
+        `item_base` by kind): what the editor offers for each key an effect names."""
+        ...
+
     def problems(self, category: str, compendium: dict, mechanics: dict | None) -> list[Problem]:
         """Everything the compendium and mechanics records break; empty means dnd-sheet can read them."""
         ...

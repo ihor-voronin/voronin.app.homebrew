@@ -720,6 +720,10 @@ class AuthoringService:
                 if version is not None:
                     yield readable[key[0]], version
 
+    def effect_keys(self) -> dict:
+        """The contract's closed key lists for effects (`FormatContract.effect_keys`)."""
+        return self._contract.effect_keys()
+
     def mine(self, sub: str) -> list[MineRow]:
         """The author's live entries with their states, from summaries: one query, no draft is loaded (except once
         per published entry whose stored hash does not count, see `_backfill`)."""

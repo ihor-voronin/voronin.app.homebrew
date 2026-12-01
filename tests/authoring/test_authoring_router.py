@@ -499,3 +499,21 @@ def test_bad_sharing_body_422(w: World) -> None:
     response = w.alice.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "everyone", "show_author": True})
 
     assert_problem(response, 422, "invalid")
+
+
+def test_the_endpoint_serves_keys_with_labels_publicly(w: World) -> None:
+    response = w.anon.get("/api/v1/reference/keys")
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "public, max-age=86400"
+    body = response.json()
+    assert body["abilities"][0] == {"key": "str", "label": "Сила"}
+    assert {"key": "darkvision", "label": "темний зір"} in body["senses"]
+    assert {"key": "blinded", "label": "засліплений"} in body["conditions"]
+    assert {"key": "acid", "label": "кислота"} in body["damage_types"]
+    assert {"key": "athletics", "label": "Атлетика"} in body["skills"]
+    assert {"key": "simple", "label": "проста зброя"} in body["weapons"]
+    assert body["item_base"]["ammunition"][0] == {"key": "arrow", "label": "стріла"}
+    assert set(body["item_base"]) == {"armor", "shield", "weapon", "ammunition"}
+    assert {"key": "saving_throws:dex", "label": "Рятівні кидки: Спритність"} in body["bonus_targets"]
+    assert all(item["label"] != item["key"] for name, items in body.items() if name != "item_base" for item in items)

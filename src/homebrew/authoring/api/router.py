@@ -14,6 +14,7 @@ from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.build import CATEGORIES, SPECIES_FIELDS, slot_tables
 from homebrew.authoring.domain.dnd_reference import dnd_names, dnd_species, dnd_species_keys, dnd_spells
 from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.effect_labels import reference_keys
 from homebrew.authoring.domain.entry import EntrySource, HomebrewEntry, Visibility, source_json
 from homebrew.authoring.domain.errors import NotFound
 from homebrew.identity.application.auth import SESSION_COOKIE, AuthService, CurrentUser
@@ -290,3 +291,13 @@ def get_reference_species(response: Response) -> list[dict]:
         numbers = {field: record.get(field) for field in REFERENCE_SPECIES_FIELDS}
         found.append({"key": key, "name_uk": shown.get(name_en), "name_en": name_en, **numbers})
     return found
+
+
+@router.get("/reference/keys")
+def get_reference_keys(request: Request, response: Response) -> dict:
+    """The keys an effect may name, from the pinned effects schema, each with its Ukrainian label as dnd-sheet names
+    it: `{abilities, skills, damage_types, conditions, senses, movements, armor, weapons, tools, languages,
+    note_places, bonus_targets, advantage_targets: [{key, label}], item_base: {armor, shield, weapon, ammunition:
+    [{key, label}]}}`. The editor's pickers; no session needed."""
+    response.headers.update(DAILY)
+    return reference_keys(_service(request).effect_keys())

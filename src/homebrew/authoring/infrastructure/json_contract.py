@@ -4,6 +4,7 @@
 (`data.effects`, `data.item_base`, `data.magic_bonus`, the features' `effects`) against `effects.schema.json` where
 `compendium-format.json` → `effects.where` allows them. Messages are for the author, in Ukrainian."""
 
+import copy
 import hashlib
 import json
 import re
@@ -98,6 +99,7 @@ class JsonFormatContract:
             "species": files["origin"]["required_species"],
             "background": files["origin"]["required_background"],
         }
+        self._effect_keys = _effect_keys(effects_schema["$defs"])
         self._rules: dict[str, Any] = mechanics_spec["rules"]
         self.skills: tuple[str, ...] = tuple(self._rules["skills"])
         self._mechanics_checks = _mechanics_checks(self._rules)
@@ -112,6 +114,9 @@ class JsonFormatContract:
 
     def data_keys(self, category: str) -> tuple[str, ...]:
         return tuple(self._data_kinds[category])
+
+    def effect_keys(self) -> dict:
+        return copy.deepcopy(self._effect_keys)
 
     def problems(self, category: str, compendium: dict, mechanics: dict | None) -> list[Problem]:
         if category not in CATEGORIES:
@@ -439,6 +444,40 @@ class _HomebrewBlock:
         if self._dnd_parent.fullmatch(value):
             return True
         return bool(self._homebrew_parent.fullmatch(value)) and value.split("/")[1] == PARENT_KEYS[key]
+
+
+def _effect_keys(defs: dict) -> dict:
+    """The closed key lists of `effects.schema.json` → `$defs`, found by what they constrain (the proficiency
+    category, the item kind), so a re-pin that adds a key adds it here."""
+
+    def then_enum(schema: dict, field: str, value: str, *path: str) -> list[str]:
+        for branch in schema["allOf"]:
+            if branch["if"]["properties"][field]["const"] == value:
+                found: Any = branch["then"]["properties"]
+                for step in path:
+                    found = found[step]
+                return list(found.get("enum", [found["const"]] if "const" in found else []))
+        raise ValueError(f"{EFFECTS_FILE}: no branch for {field} {value!r}")
+
+    proficiency, item = defs["grant_proficiency"], defs["item_base"]
+    return {
+        "abilities": list(defs["ability"]["enum"]),
+        "skills": then_enum(proficiency, "category", "skill", "keys", "items"),
+        "damage_types": list(defs["damage"]["enum"]),
+        "conditions": list(defs["condition"]["enum"]),
+        "senses": list(defs["grant_sense"]["properties"]["sense"]["enum"]),
+        "movements": list(defs["grant_speed"]["properties"]["movement"]["enum"]),
+        "armor": then_enum(proficiency, "category", "armor", "keys", "items"),
+        "weapons": then_enum(proficiency, "category", "weapon", "keys", "items"),
+        "tools": then_enum(proficiency, "category", "tool", "keys", "items"),
+        "languages": then_enum(proficiency, "category", "language", "keys", "items"),
+        "item_base": {
+            kind: then_enum(item, "kind", kind, "key") for kind in ("armor", "shield", "weapon", "ammunition")
+        },
+        "note_places": list(defs["grant_note"]["properties"]["place"]["enum"]),
+        "bonus_targets": list(defs["grant_bonus"]["properties"]["target"]["enum"]),
+        "advantage_targets": list(defs["grant_advantage"]["properties"]["on"]["enum"]),
+    }
 
 
 # --- effects: compendium-format.json → effects, effects.schema.json ------------
