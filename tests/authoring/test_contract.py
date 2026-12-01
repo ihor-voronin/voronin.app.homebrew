@@ -16,9 +16,9 @@ ENTRY_ID = "hb-abcdefgh23"
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 
-# SHA-256 of dnd-sheet `git show 8f15413:contract/<file>`: the copies stay byte for byte.
-DND_SHEET_8F15413 = {
-    "compendium-format.json": "b3b1b6d913ce25d9551454d87546054023d5a53b5efc59e881d2c2d405be38cf",
+# SHA-256 of dnd-sheet `git show c473669:contract/<file>`: the copies stay byte for byte.
+DND_SHEET_C473669 = {
+    "compendium-format.json": "79d552d9e041cb4f632e522e9cf3e24235be1923e2cf5f8cda2b205e5782b08d",
     "compendium-entry.schema.json": "482cb4ce31dcb62e1822d58b8be8b241dbb499249e6348ebc0ccc4067a0f99c3",
     "mechanics-format.json": "12a955dee9215bb9cfc29715a13571b64a67013e543e08ff3bd8859a6de59e45",
     "fixtures/homebrew/records.json": "bddb47ca902695e1b59afb6b906b76af02f989414a17d7deda1e29091f4c9c63",
@@ -45,14 +45,14 @@ def paths(problems: list[Problem]) -> list[str]:
 
 
 def test_contract_files_are_byte_copies_of_dnd_sheet():
-    for name, digest in DND_SHEET_8F15413.items():
+    for name, digest in DND_SHEET_C473669.items():
         assert hashlib.sha256((repo_contract_dir() / name).read_bytes()).hexdigest() == digest, name
 
 
 def test_readme_names_the_source_commit():
     first_line = (repo_contract_dir() / "README.md").read_text(encoding="utf-8").splitlines()[0]
 
-    assert "8f15413" in first_line
+    assert "c473669" in first_line
     assert "dnd-sheet" in first_line
 
 
