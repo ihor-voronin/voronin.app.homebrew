@@ -83,8 +83,9 @@ ENTRY_ID = "hb-checker23"
 #: The keys whose numbers are no claim of the text: the format's version, a grant's id, a spell's name or key, a base
 #: item's key (`item_base` is named by dnd's keys, `arrows-20`).
 NOT_NUMBERS = frozenset({"format", "id", "name_en", "open5e", "homebrew", "kind", "key"})
-#: Counts: 1 needs no word in the text («once a day», «a creature», «can't … again»).
-COUNTS = frozenset({"uses", "count"})
+#: Counts and a cost in charges: 1 needs no word in the text («once a day», «a creature», «can't … again», «expend a
+#: charge»).
+COUNTS = frozenset({"uses", "count", "charges"})
 #: What may be a word of the text («three charges», «expend two charges», «regains one charge»): counts, charges
 #: (`charges.max`, `cost.charges`) and a recharge (`recharge.amount`).
 WORDED = COUNTS | {"max", "charges", "amount"}
@@ -93,12 +94,15 @@ LEVELS = frozenset({"level", "level_max"})
 #: Words for numbers beyond `NUMBER_WORDS` («a»/«an» are not: they are in every text).
 MORE_WORDS = {"once": 1, "twice": 2, "thrice": 3, "eleven": 11, "twelve": 12}
 _DIGITS = re.compile(r"\d+")
-#: A whole number: with thousands separators («1,000», «1 000») or without.
-_NUMBER = re.compile(r"(?<![\d,])\d{1,3}(?:[,\u00a0\u202f ]\d{3})+(?!\d)|\d+")
+#: A whole number: with thousands separators («1,000», «1 000») or without. A plain space joins groups only when the
+#: last is not followed by a hyphen or a digit (M5: «2 100-foot» is 2 and 100, never 2100).
+_NUMBER = re.compile(r"(?<![\d,])\d{1,3}(?:(?:[,\u00a0\u202f]\d{3})+(?!\d)|(?: \d{3})+(?![\d\-\u2011]))|\d+")
 #: Whole dice: not inside a longer number, the sides not cut short, the modifier a whole term (not the next dice).
 _TEXT_DICE = re.compile(r"(?<![\d.])(\d+)\s*d\s*(\d+)(?!\d)(?:\s*([+\-\u2212])\s*(\d+)(?![\dd]))?", re.IGNORECASE)
-#: A number with its minus («-2», «−2», «–2»), and a «penalty» with the numbers near it.
-_MINUS = re.compile(r"[-\u2212\u2013]\s?(\d+)(?!\d)")
+#: A number with its minus («-2», «−2», «–2»), not a range's or a compound's dash (M2: «1–5», «11-20» stay
+#: positive); a «penalty» with the numbers near it; «reduced/decreased/lowered by N».
+_MINUS = re.compile(r"(?<![\w\d])[-\u2212\u2013]\s?(\d+)(?!\d)")
+_REDUCED = re.compile(r"\b(?:reduc|decreas|lower)\w*\s+by\s+(\d+)(?!\d)", re.IGNORECASE)
 _PENALTY = re.compile(r"penalt(?:y|ies)", re.IGNORECASE)
 _NEAR = 40
 _WORD = re.compile(r"[a-z]+")
@@ -364,11 +368,12 @@ def _texts(draft: dict) -> Texts:
     text = " ".join([draft.get("text_uk") or "", *(feature.get("text_uk") or "" for feature in features)])
     words = {**NUMBER_WORDS, **MORE_WORDS}
     words.pop("a"), words.pop("an")
-    negatives = {int(digits) for digits in _MINUS.findall(text)}
+    negatives = {int(digits) for digits in (*_MINUS.findall(text), *_REDUCED.findall(text))}
     for penalty in _PENALTY.finditer(text):
         negatives |= set(numbers_of(text[max(0, penalty.start() - _NEAR) : penalty.end() + _NEAR]))
     return Texts(
-        digits=frozenset(numbers_of(text)),
+        # A die's count and sides are no number of the text (M1): `1d6` states no 6.
+        digits=frozenset(numbers_of(_TEXT_DICE.sub(" ", text))),
         words=frozenset(words[word] for word in _WORD.findall(text.lower()) if word in words),
         dice=frozenset(dice_of(text)),
         negatives=frozenset(negatives),
@@ -378,7 +383,11 @@ def _texts(draft: dict) -> Texts:
 
 def numbers_of(text: str) -> list[int]:
     """The whole numbers of a text, a thousands separator taken out («1,000» is 1000)."""
-    return [int(re.sub(r"\D", "", found)) for found in _NUMBER.findall(text)]
+    return [number for _, number in _numbers_at(text)]
+
+
+def _numbers_at(text: str) -> list[tuple[re.Match[str], int]]:
+    return [(found, int(re.sub(r"\D", "", found[0]))) for found in _NUMBER.finditer(text)]
 
 
 def dice_of(text: str) -> list[str]:
@@ -409,7 +418,12 @@ def _stated(value: object, key: str) -> list[int | str]:
     if isinstance(value, str):
         if dice(value) is not None:
             return [value]
-        return numbers_of(value)
+        # A sheet text's dice are whole dice of the text, its other numbers keep their signs (M4): «−2 до КЗ» states
+        # −2, which needs its minus in the English text.
+        rest = _TEXT_DICE.sub(" ", value)
+        minus = {match.start(1) for match in _MINUS.finditer(rest)}
+        signed = [-number if found.start() in minus else number for found, number in _numbers_at(rest)]
+        return [*dice_of(value), *signed]
     return []
 
 
