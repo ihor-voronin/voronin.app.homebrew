@@ -138,7 +138,7 @@ export function SpeciesForm(props: FormProps) {
         }}
         value={subraceOf}
         onChange={(value) => both("subrace_of", value, value)}
-        error={mech.err("subrace_of")}
+        error={mech.err("subrace_of") ?? errorOf(props, "data.subrace_of")}
       />
       {sub ? (
         <section className="vo-stack app-parent" aria-labelledby={parentTitle}>

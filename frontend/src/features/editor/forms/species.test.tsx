@@ -159,6 +159,15 @@ describe("SpeciesForm", () => {
     expect(screen.getByLabelText("Швидкість")).toHaveAccessibleDescription(/як у батьківського виду \(25 футів\)/);
   });
 
+  it("shows the publish's problem of the parent (data.subrace_of) on the parent field", () => {
+    const draft = { ...emptyDraft("species"), data: { ...(emptyDraft("species").data as object), subrace_of: "homebrew/species/hb-goneaaaaaa" } };
+    renderForm("species", draft, { "data.subrace_of": "Батьківський вид недоступний" });
+
+    const field = screen.getByLabelText("Основний вид");
+    expect(field).toHaveAccessibleDescription(/Батьківський вид недоступний/);
+    expect(field).toHaveAttribute("aria-invalid", "true");
+  });
+
   it("says a homebrew parent it cannot load is unavailable", async () => {
     renderForm("species");
 

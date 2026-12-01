@@ -98,6 +98,34 @@ describe("SubclassSpells", () => {
     expect(last()?.by_level).toEqual({ "1": [{ homebrew: HB_SPELL }] });
   });
 
+  it("says dnd's list is unavailable when it could not be loaded, and still finds homebrew spells", async () => {
+    stubApi({
+      "GET /api/v1/reference/spells": { status: 503, body: { status: 503, title: "Сервіс тимчасово недоступний" }, contentType: "application/problem+json" },
+      "GET /api/v1/catalog": { status: 200, body: { items: [], page: 1, pages: 0, total: 0 } },
+    });
+    renderSpells({ mode: "prepared", by_level: { "1": [] } });
+
+    await userEvent.type(screen.getByLabelText("Знайти закляття для 1-го рівня"), "bless");
+
+    expect(await screen.findByText("Список заклять із книги зараз недоступний. У каталозі homebrew нічого не знайдено.")).toBeInTheDocument();
+    expect(screen.queryByText(/У книзі такого закляття немає/)).not.toBeInTheDocument();
+  });
+
+  it("asks before dropping the picked spells, and keeps them on «Залишити»", async () => {
+    const last = renderSpells({ mode: "prepared", by_level: { "1": [{ name_en: "Bless" }], "3": [{ name_en: "Spiritual Weapon" }] } });
+
+    await userEvent.click(screen.getByRole("checkbox", { name: /Підклас дає закляття/ }));
+    expect(screen.getByText("Прибрати всі закляття підкласу (2)? Їх доведеться обирати знову.")).toBeInTheDocument();
+    expect(last()?.by_level).toEqual({ "1": [{ name_en: "Bless" }], "3": [{ name_en: "Spiritual Weapon" }] });
+    await userEvent.click(screen.getByRole("button", { name: "Залишити" }));
+    expect(screen.queryByText(/Прибрати всі закляття/)).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: /Підклас дає закляття/ })).toBeChecked();
+
+    await userEvent.click(screen.getByRole("checkbox", { name: /Підклас дає закляття/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати закляття" }));
+    expect(last()).toBeNull();
+  });
+
   it("names a homebrew spell picked earlier by its published name", async () => {
     renderSpells({ mode: "expanded", by_level: { "3": [{ homebrew: OLD_SPELL }, { name_en: "Spiritual Weapon" }] } });
 

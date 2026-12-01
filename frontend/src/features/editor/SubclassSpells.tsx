@@ -51,9 +51,10 @@ function ordered(byLevel: Record<string, SpellRef[]>): Record<string, SpellRef[]
   return Object.fromEntries(levelsOf(byLevel).map((level) => [String(level), byLevel[String(level)]]));
 }
 
-function useReferenceSpells(): ReferenceSpell[] {
+/** dnd's spells, and whether their list could not be loaded (the search then says so, not «no such spell»). */
+function useReferenceSpells(): { spells: ReferenceSpell[]; failed: boolean } {
   const spells = useQuery({ queryKey: ["reference-spells"], queryFn: getReferenceSpells, staleTime: Infinity, retry: 1 });
-  return spells.data ?? [];
+  return { spells: spells.data ?? [], failed: spells.isError };
 }
 
 /** The Ukrainian name of a published homebrew spell (its latest version), for a pick made earlier. */
@@ -98,7 +99,20 @@ function PickedSpell({ spell, level, spells, onRemove }: { spell: SpellRef; leve
 }
 
 /** The search of one level: dnd's spells (filtered here) and published public homebrew spells (the catalog). */
-function SpellSearch({ level, picked, spells, onPick }: { level: number; picked: SpellRef[]; spells: ReferenceSpell[]; onPick: (ref: SpellRef) => void }) {
+function SpellSearch({
+  level,
+  picked,
+  spells,
+  bookFailed,
+  onPick,
+}: {
+  level: number;
+  picked: SpellRef[];
+  spells: ReferenceSpell[];
+  /** dnd's list could not be loaded: only homebrew spells can be found. */
+  bookFailed: boolean;
+  onPick: (ref: SpellRef) => void;
+}) {
   const id = useId();
   const queryClient = useQueryClient();
   const [text, setText] = useState("");
@@ -137,15 +151,20 @@ function SpellSearch({ level, picked, spells, onPick }: { level: number; picked:
   }
 
   const found = fromDnd.length + fromHomebrew.length;
+  const catalogSays = homebrew.isError
+    ? "Каталог homebrew теж недоступний: спробуйте за хвилину."
+    : "У каталозі homebrew нічого не знайдено.";
   const status = !searching
     ? null
     : homebrew.isFetching && found === 0
       ? "Шукаємо…"
-      : found === 0
-        ? homebrew.isError
-          ? "У книзі такого закляття немає, а каталог зараз недоступний."
-          : "Нічого не знайдено. Закляття homebrew мають бути опубліковані для всіх."
-        : null;
+      : bookFailed
+        ? `Список заклять із книги зараз недоступний.${found === 0 ? ` ${catalogSays}` : ""}`
+        : found === 0
+          ? homebrew.isError
+            ? "У книзі такого закляття немає, а каталог зараз недоступний."
+            : "Нічого не знайдено. Закляття homebrew мають бути опубліковані для всіх."
+          : null;
 
   return (
     <div className="vo-field app-spell-search">
@@ -206,7 +225,8 @@ export interface SubclassSpellsProps {
  */
 export function SubclassSpells({ value, onChange, firstLevel, errors }: SubclassSpellsProps) {
   const titleId = useId();
-  const spells = useReferenceSpells();
+  const { spells, failed: bookFailed } = useReferenceSpells();
+  const [confirming, setConfirming] = useState(false);
   const start = firstLevel ?? 1;
 
   const whole = [errors[PATH], errors[`${PATH}.by_level`]].filter(Boolean).join(" ") || undefined;
@@ -218,6 +238,7 @@ export function SubclassSpells({ value, onChange, firstLevel, errors }: Subclass
     return LEVELS.find((level) => !levels.includes(level)) ?? null;
   };
   const free = nextLevel();
+  const picks = value ? Object.values(value.by_level).reduce((sum, refs) => sum + (Array.isArray(refs) ? refs.length : 0), 0) : 0;
 
   return (
     <section className="vo-stack app-subclass-spells" aria-labelledby={titleId}>
@@ -228,9 +249,36 @@ export function SubclassSpells({ value, onChange, firstLevel, errors }: Subclass
         label="Підклас дає закляття"
         hint="Закляття домену, клятви чи покровителя на рівнях класу."
         value={value !== null}
-        onChange={(on) => onChange(on ? { mode: "prepared", by_level: { [String(start)]: [] } } : null)}
+        onChange={(on) => {
+          if (on) onChange({ mode: "prepared", by_level: { [String(start)]: [] } });
+          else if (picks > 0) setConfirming(true);
+          else onChange(null);
+        }}
         error={value === null ? whole : undefined}
       />
+      {confirming && value ? (
+        <div className="vo-stack app-confirm" role="group" aria-labelledby={`${titleId}-confirm`}>
+          <p className="vo-hint" id={`${titleId}-confirm`} role="status">
+            Прибрати всі закляття підкласу ({picks})? Їх доведеться обирати знову.
+          </p>
+          <div className="vo-actions">
+            <Button
+              type="button"
+              variant="secondary"
+              className="vo-btn-sm"
+              onClick={() => {
+                setConfirming(false);
+                onChange(null);
+              }}
+            >
+              Прибрати закляття
+            </Button>
+            <Button type="button" variant="ghost" className="vo-btn-sm" onClick={() => setConfirming(false)}>
+              Залишити
+            </Button>
+          </div>
+        </div>
+      ) : null}
       {value ? (
         <>
           <fieldset className="vo-fieldset">
@@ -285,7 +333,7 @@ export function SubclassSpells({ value, onChange, firstLevel, errors }: Subclass
                   <p className="vo-hint">Додайте закляття цього рівня або приберіть рівень.</p>
                 )}
                 {error ? <p className="vo-error">{error}</p> : null}
-                <SpellSearch level={level} picked={picked} spells={spells} onPick={(ref) => set({ ...value.by_level, [key]: [...picked, ref] })} />
+                <SpellSearch level={level} picked={picked} spells={spells} bookFailed={bookFailed} onPick={(ref) => set({ ...value.by_level, [key]: [...picked, ref] })} />
                 <div className="vo-actions">
                   <Button
                     type="button"
