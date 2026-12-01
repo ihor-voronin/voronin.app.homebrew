@@ -69,6 +69,8 @@ MERGED_COUNTS = ("skill_any", "tools_any", "languages_any_standard")
 #: The problem of a subspecies whose parent the caller could not give: never a record without the parent's numbers.
 SUBRACE_OF = "data.subrace_of"
 PARENT_UNAVAILABLE = "Батьківський вид недоступний"
+#: dnd's wizard nests one level: a homebrew parent must be a base species (its `subrace_of` null).
+PARENT_IS_SUBSPECIES = "Батьківський вид сам є підвидом"
 
 
 @dataclass(frozen=True)
@@ -105,12 +107,15 @@ def build_records(
     order), or everything that stops them: the builder's error, what is incomplete, and what the contract refuses
     (a path already named as incomplete is not repeated). A subspecies is merged with `parent`, which must be the
     species its `subrace_of` names: without it nothing is built (`PARENT_UNAVAILABLE`, or what is wrong with the
-    name). Its code is part of the build key, with this module."""
+    name); a homebrew parent must be a base species itself (`PARENT_IS_SUBSPECIES`). Its code is part of the build
+    key, with this module."""
     if category != "species":
         parent = None
     elif (ref := _subrace_of(draft)) is not None and (parent is None or parent.ref != ref):
         named = [problem for problem in completeness_problems(category, draft) if problem.path == SUBRACE_OF]
         return named or [Problem(SUBRACE_OF, PARENT_UNAVAILABLE)]
+    elif parent is not None and HOMEBREW_SPECIES.fullmatch(parent.ref) and _is_subspecies(parent):
+        return [Problem(SUBRACE_OF, PARENT_IS_SUBSPECIES)]
     try:
         compendium = build_compendium(entry_id, category, draft, parent)
         mechanics = build_mechanics(entry_id, category, draft, parent)
@@ -315,6 +320,11 @@ def _subrace_of(draft: Draft) -> Any:
     """The species' parent as its draft names it (`data.subrace_of`); null when blank."""
     value = draft.data.get("subrace_of")
     return None if blank(value) else value
+
+
+def _is_subspecies(parent: ParentSpecies) -> bool:
+    """Whether the parent's records name a parent of their own (`data.subrace_of` or `mechanics.subrace_of`)."""
+    return not blank(parent.data.get("subrace_of")) or not blank(parent.mechanics.get("subrace_of"))
 
 
 def _parent_version(parent: ParentSpecies | None) -> int | None:

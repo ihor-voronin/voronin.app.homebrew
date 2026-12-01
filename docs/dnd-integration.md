@@ -124,7 +124,7 @@ The latest version number of the given entries, to tell a player an update exist
   parent as dnd's `merge_standard` merges (`ability_fixed` with the parent's, `own_ability_fixed` its own, lists
   joined, counts added, the larger darkvision, the parent's size, speed and choices where it has none), its `data`
   with the merged size, speed and `ability_increases`, and `data.homebrew.parent_version` the version of a homebrew
-  parent it was merged with. Without its parent (unknown, archived, unpublished, another's not public) it is not
+  parent it was merged with. A homebrew parent is a base species (its own `subrace_of` null). Without its parent (unknown, archived, unpublished, another's not public) it is not
   published. Format 1 (no `format`, versions built before wave 2, and dnd reads both):
   only the features with uses, `{"name", "level", "uses": {"count", "per"}}`, `data.homebrew` absent when there are
   none. The other categories have no `data.homebrew`.

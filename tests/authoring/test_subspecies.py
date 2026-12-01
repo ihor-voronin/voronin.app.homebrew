@@ -12,6 +12,7 @@ from authoring.fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
 
 from homebrew.authoring.application.service import SPELL_UNAVAILABLE, AuthoringService
 from homebrew.authoring.domain.build import (
+    PARENT_IS_SUBSPECIES,
     PARENT_UNAVAILABLE,
     ParentSpecies,
     build_compendium,
@@ -353,6 +354,33 @@ def test_parent_archived_refused(service, store, make):
         ("data.subrace_of", PARENT_UNAVAILABLE)
     ]
     assert store.latest(entry.id) is None
+
+
+def test_parent_that_is_a_subspecies_refused(service, store):
+    """dnd's wizard nests one level: a homebrew parent must be a base species."""
+    base_id = a_parent(service)
+    middle = service.create(ALICE, "species", subspecies(f"homebrew/species/{base_id}"))
+    assert service.publish(ALICE, middle.id).problems == []
+    service.set_sharing(ALICE, middle.id, Visibility.PUBLIC, True)
+    entry = service.create(ALICE, "species", subspecies(f"homebrew/species/{middle.id}"))
+
+    result = service.publish(ALICE, entry.id)
+
+    assert [(problem.path, problem.message_uk) for problem in result.problems] == [
+        ("data.subrace_of", PARENT_IS_SUBSPECIES)
+    ]
+    assert store.latest(entry.id) is None
+
+
+def test_parent_is_subspecies_read_from_either_record(contract):
+    on_data = replace(parent_species(), data={"size": "medium", "speed": 30, "subrace_of": "elf"})
+    on_mechanics = parent_species(subrace_of="homebrew/species/hb-qqqqqqqqqq")
+    draft = subspecies("homebrew/species/hb-pppppppppp")
+
+    for parent in (on_data, on_mechanics):
+        built = build_records(ENTRY_ID, "species", draft, contract, parent)
+        assert problems_of(built) == [("data.subrace_of", PARENT_IS_SUBSPECIES)]
+    assert isinstance(build_records(ENTRY_ID, "species", draft, contract, parent_species(subrace_of=None)), tuple)
 
 
 def test_parent_archived_later_stops_the_next_publish(service, store):
