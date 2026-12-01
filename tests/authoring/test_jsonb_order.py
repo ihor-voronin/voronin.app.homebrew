@@ -10,7 +10,7 @@ import pytest
 from authoring.fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
 
 from homebrew.authoring.application.service import AuthoringService
-from homebrew.authoring.domain.build import ABILITIES, build_records
+from homebrew.authoring.domain.build import ABILITIES, build_records, dnd_parent
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import content_hash
 from homebrew.authoring.infrastructure.json_contract import LONG_ABILITIES, JsonFormatContract, repo_contract_dir
@@ -38,7 +38,7 @@ def subspecies() -> dict:
     """A subspecies as the editor makes one: a species with `subrace_of` set."""
     draft = fixture("species")
     draft["name_uk"], draft["name_en"] = "Гірський інеєрод", "Mountain Frostborn"
-    draft["data"]["subrace_of"] = draft["mechanics"]["subrace_of"] = "Frostborn"
+    draft["data"]["subrace_of"] = draft["mechanics"]["subrace_of"] = "halfling"  # a dnd species key
     return draft
 
 
@@ -50,8 +50,13 @@ def contract() -> JsonFormatContract:
     return JsonFormatContract.load(repo_contract_dir())
 
 
+def is_subspecies(kind: str) -> bool:
+    """`subspecies` here and the editor's `subspecies-from-editor`: both name dnd's halfling as the parent."""
+    return kind.startswith("subspecies")
+
+
 def category(kind: str) -> str:
-    return "species" if kind == "subspecies" else kind.removesuffix("-from-editor")
+    return "species" if is_subspecies(kind) else kind.removesuffix("-from-editor")
 
 
 def test_the_reordering_is_real() -> None:
@@ -62,8 +67,9 @@ def test_the_reordering_is_real() -> None:
 
 @pytest.mark.parametrize("kind", sorted(DRAFTS))
 def test_every_kind_builds_the_same_from_jsonb_order(contract, kind: str) -> None:
-    as_sent = build_records(ENTRY, category(kind), Draft.from_json(copy.deepcopy(DRAFTS[kind])), contract)
-    as_stored = build_records(ENTRY, category(kind), Draft.from_json(jsonb_order(DRAFTS[kind])), contract)
+    parent = dnd_parent("halfling") if is_subspecies(kind) else None
+    as_sent = build_records(ENTRY, category(kind), Draft.from_json(copy.deepcopy(DRAFTS[kind])), contract, parent)
+    as_stored = build_records(ENTRY, category(kind), Draft.from_json(jsonb_order(DRAFTS[kind])), contract, parent)
 
     assert isinstance(as_sent, tuple), as_sent
     assert isinstance(as_stored, tuple), as_stored  # no problems: publishable
@@ -77,7 +83,7 @@ def test_content_hash_ignores_key_order() -> None:
     assert content_hash(jsonb_order(record), jsonb_order(mechanics)) == content_hash(record, mechanics)
 
 
-@pytest.mark.parametrize("kind", ["species", "species-from-editor", "subspecies"])
+@pytest.mark.parametrize("kind", ["species", "species-from-editor", "subspecies", "subspecies-from-editor"])
 def test_a_species_stored_in_jsonb_order_publishes(contract, kind: str) -> None:
     """Also what entries saved before the fix are: the stored draft is in jsonb order."""
     store = InMemoryEntryStore()
@@ -91,3 +97,24 @@ def test_a_species_stored_in_jsonb_order_publishes(contract, kind: str) -> None:
     increases = store.latest(entry.id).compendium["data"]["ability_increases"]
     assert list(increases) == list(LONG_ABILITIES)
     assert [row.state for row in service.mine("sub-alice")] == ["published"]
+
+
+@pytest.mark.parametrize("subrace_of", [None, "halfling"])
+def test_ability_increases_in_jsonb_order_build_in_the_six_ability_order(contract, subrace_of: str | None) -> None:
+    """Only `data.ability_increases` as jsonb gives it back (shorter keys first: wisdom, charisma, strength…), with
+    and without a parent: the built record has the six abilities in order, and the same hash as the author's order."""
+    sent = fixture("species")
+    sent["data"]["subrace_of"] = sent["mechanics"]["subrace_of"] = subrace_of
+    stored = copy.deepcopy(sent)
+    stored["data"]["ability_increases"] = jsonb_order(sent["data"]["ability_increases"])
+    assert list(stored["data"]["ability_increases"])[:2] == ["wisdom", "charisma"]
+    parent = None if subrace_of is None else dnd_parent(subrace_of)
+
+    as_sent = build_records(ENTRY, "species", Draft.from_json(sent), contract, parent)
+    as_stored = build_records(ENTRY, "species", Draft.from_json(stored), contract, parent)
+
+    assert isinstance(as_sent, tuple), as_sent
+    assert isinstance(as_stored, tuple), as_stored
+    assert list(as_stored[0]["data"]["ability_increases"]) == list(ABILITIES)
+    assert as_stored[0]["data"]["ability_increases"] == as_sent[0]["data"]["ability_increases"]
+    assert content_hash(*as_stored) == content_hash(*as_sent)

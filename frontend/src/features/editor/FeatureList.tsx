@@ -5,15 +5,32 @@ import { Button, Field } from "../../brand";
 import { BoolField, BoundedIntField } from "./fields";
 import { RULES } from "./rules";
 
-/** One feature of a class, subclass or species, as the server's `Feature`: `uses` is per short or long rest. */
+/** How many uses grow with the character (the server's `USES_SCALING`): the sheet counts at least 1. */
+export const USES_SCALING = [
+  { value: "proficiency_bonus", label: "бонус майстерності" },
+  { value: "str_mod", label: "модифікатор Сили" },
+  { value: "dex_mod", label: "модифікатор Спритності" },
+  { value: "con_mod", label: "модифікатор Статури" },
+  { value: "int_mod", label: "модифікатор Інтелекту" },
+  { value: "wis_mod", label: "модифікатор Мудрості" },
+  { value: "cha_mod", label: "модифікатор Харизми" },
+] as const;
+export type UsesScaling = (typeof USES_SCALING)[number]["value"];
+
+/** One feature of a class, subclass or species, as the server's `Feature`: `uses` is per short or long rest, `count`
+ * a number from 1 or a scaling (`USES_SCALING`). */
 export interface Feature {
   name: string;
   level: number;
   text_uk: string;
-  uses: { count: number; per: "short" | "long" } | null;
+  uses: { count: number | UsesScaling; per: "short" | "long" } | null;
 }
 
 const NEW_NAME = "Нове вміння";
+/** «Скільки разів»: a fixed number (then the number field) or a scaling. */
+const FIXED = "number";
+const COUNT_OPTIONS = [{ value: FIXED, label: "стале число" }, ...USES_SCALING];
+const isScaling = (value: string): value is UsesScaling => USES_SCALING.some((option) => option.value === value);
 const REST_OPTIONS = [
   { value: "short", label: "Короткого відпочинку" },
   { value: "long", label: "Тривалого відпочинку" },
@@ -58,8 +75,8 @@ export interface FeatureListProps {
   hint?: string;
 }
 
-/** The leveled features: name, level, text and, if the feature is limited, how many uses per short or long rest.
- * The sheet tracks the uses (`data.homebrew.features` of the published record). */
+/** The leveled features: name, level, text and, if the feature is limited, how many uses (a number, the proficiency
+ * bonus or an ability modifier) per short or long rest. The sheet tracks the uses (`data.homebrew.features` of the published record). */
 export function FeatureList({ value, onChange, firstLevel, hint }: FeatureListProps) {
   const change = (index: number, patch: Partial<Feature>) =>
     onChange(value.map((feature, at) => (at === index ? { ...feature, ...patch } : feature)));
@@ -101,15 +118,29 @@ export function FeatureList({ value, onChange, firstLevel, hint }: FeatureListPr
           />
           {feature.uses ? (
             <div className="app-feature-uses">
-              <BoundedIntField
+              <Field
+                as="select"
                 label="Скільки разів"
-                bound="Кількість використань"
-                min={1}
-                max={99}
-                nullable={false}
-                value={feature.uses.count}
-                onChange={(count) => count !== null && change(index, { uses: { ...feature.uses!, count } })}
+                hint="Бонус майстерності чи модифікатор росте з персонажем; лист рахує щонайменше 1."
+                options={COUNT_OPTIONS}
+                value={typeof feature.uses.count === "number" ? FIXED : feature.uses.count}
+                onChange={(event) => {
+                  const picked = event.target.value;
+                  const count = isScaling(picked) ? picked : typeof feature.uses!.count === "number" ? feature.uses!.count : 1;
+                  change(index, { uses: { ...feature.uses!, count } });
+                }}
               />
+              {typeof feature.uses.count === "number" ? (
+                <BoundedIntField
+                  label="Число використань"
+                  bound="Кількість використань"
+                  min={1}
+                  max={99}
+                  nullable={false}
+                  value={feature.uses.count}
+                  onChange={(count) => count !== null && change(index, { uses: { ...feature.uses!, count } })}
+                />
+              ) : null}
               <Field
                 as="select"
                 label="До відпочинку"

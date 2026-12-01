@@ -15,6 +15,7 @@ from homebrew.authoring.application.service import (
     MAX_PUBLISHES_PER_DAY,
 )
 from homebrew.authoring.domain.build import slot_tables
+from homebrew.authoring.domain.dnd_reference import dnd_species, dnd_spells
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import HomebrewEntry
 from homebrew.identity.domain.user import IdProfile
@@ -223,6 +224,33 @@ def test_slot_tables_are_the_builders_own(w: World) -> None:
     assert response.headers["cache-control"] == "public, max-age=3600"
 
 
+def test_reference_spells_are_dnds_names_for_anyone(w: World) -> None:
+    response = w.anon.get("/api/v1/reference/spells")
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "public, max-age=86400"
+    spells = response.json()
+    assert spells == [{"name_uk": uk, "name_en": en} for uk, en in dnd_spells()]
+    assert {"name_uk": "Благословення", "name_en": "Bless"} in spells
+
+
+def test_reference_species_are_dnds_keys_with_the_numbers_a_subspecies_merges(w: World) -> None:
+    response = w.anon.get("/api/v1/reference/species")
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "public, max-age=86400"
+    species = {item["key"]: item for item in response.json()}
+    halfling = species["halfling"]
+    assert halfling["name_en"] == "Halfling"
+    assert halfling["name_uk"] is not None
+    assert halfling["size"] == ["small"]
+    assert halfling["speed"] == dnd_species("halfling")["speed"]
+    assert halfling["ability_fixed"] == dnd_species("halfling")["ability_fixed"]
+    assert "own_ability_fixed" not in halfling
+    assert "source_id" not in halfling
+    assert species["bullywug"]["name_uk"] is None
+
+
 def test_version_of_private_entry_for_author_is_not_cacheable(w: World) -> None:
     entry_id = w.create()
     w.publish(entry_id)
@@ -393,6 +421,17 @@ def test_invalid_publish_422_lists_problems(w: World) -> None:
         assert set(item) == {"path", "message"}
         assert item["path"] and item["message"]
     assert w.alice.get(f"/api/v1/entries/{entry_id}").json()["latest_version"] == 0
+
+
+def test_unavailable_subclass_spell_422_has_its_code(w: World) -> None:
+    spells = {"mode": "prepared", "by_level": {"3": [{"homebrew": "hb-aaaaaaaaaa"}]}}
+    entry_id = w.create(category="subclass", data={"class": "fighter", "level": 3, "subclass_spells": spells})
+
+    body = assert_problem(w.alice.post(f"/api/v1/entries/{entry_id}/publish"), 422, "invalid")
+
+    assert [(item["path"], item["code"]) for item in body["problems"]] == [
+        ("data.subclass_spells.by_level.3", "subclass_spell_unavailable")
+    ]
 
 
 def test_malformed_draft_422_with_draft_path(w: World) -> None:

@@ -1,13 +1,15 @@
 """`uv run python -m tools.open5e.map`: the fetched Open5e records → homebrew's English batch files and a report.
 
 Reads what `tools.open5e.fetch` wrote (`var/open5e/raw/`) and writes `content/open5e/<kind>/<document>-NNN.en.json`
-(at most `BATCH_SIZE` records each, sorted by `source_key`, in the import command's format with the draft still in
-English: `name_uk` and `text_uk` hold the English to translate) and `content/open5e/report.md`. Every record ends up
-in exactly one place:
+(at most `BATCH_SIZE` records each, `BATCH_SIZES` for species, subclasses and classes; sorted by `source_key`, in the
+import command's format with the draft still in English: `name_uk` and `text_uk` hold the English to translate; a
+record whose parent is another Open5e record of the run has its `parent_key`) and `content/open5e/report.md`. Every
+record ends up in exactly one place:
 
 - `mapped`: in a batch. Its draft builds and passes dnd-sheet's contract with homebrew's own builder, and the record
   passes the import command's own parser, so a batch never carries a record the import would refuse for its shape.
-- `skipped-dnd`: dnd-sheet's compendium has an entry of the same kind with the same (normalised) English name.
+- `skipped-dnd`: dnd-sheet's compendium has an entry of the same kind with the same (normalised) English name, or
+  dnd-sheet offers it under another name (an Open5e Original, `DND_HAS`, `DND_PEOPLE`).
 - `skipped-dup`: another taken document has the same name; the one listed first in `INCLUDED` keeps it.
 - `unmappable`: the mapper cannot say it in homebrew's format (an unknown school, no level, …): listed with the reason.
 
@@ -18,6 +20,7 @@ English `*.en.json` batches no run writes any more are deleted; translations (`*
 
 import argparse
 import difflib
+import functools
 import json
 import logging
 import re
@@ -30,17 +33,23 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from homebrew.authoring.application.service import MAX_DRAFT_BYTES
-from homebrew.authoring.domain.build import build_records
-from homebrew.authoring.domain.contract import FormatContract
+from homebrew.authoring.domain.build import ParentSpecies, build_records, dnd_parent
+from homebrew.authoring.domain.contract import FormatContract, Problem
+from homebrew.authoring.domain.dnd_reference import dnd_class, dnd_names, dnd_spells
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
-from homebrew.imports.open5e import SOURCE_FIELDS, parse_record
+from homebrew.imports.open5e import SOURCE_FIELDS, parse_record, resolve
 from tools.open5e.common import (
     AUTHORS,
+    CATEGORIES,
+    CLASS,
+    DND_HAS,
     DND_NAMES,
+    DND_PEOPLE,
     INCLUDED,
     KINDS,
     OUT_DIR,
+    PINNED_NAME_KINDS,
     RAW_DIR,
     SAME_NAME_AS_DND,
     SRD_SPELL_NAMES,
@@ -56,6 +65,8 @@ from tools.open5e.common import (
 logger = logging.getLogger("tools.open5e.map")
 
 BATCH_SIZE = 40
+#: Fewer records a file where the texts are long (a subclass's features, a class's whole chapter), for translators.
+BATCH_SIZES = {"species": 20, "subclass": 10, CLASS: 1}
 #: An English draft may take half of the import's size limit: Ukrainian letters take two bytes in UTF-8.
 MAX_ENGLISH_BYTES = MAX_DRAFT_BYTES // 2
 
@@ -349,6 +360,602 @@ def normalise_prerequisite(raw: object) -> str | None:
     return None if text.lower().rstrip(".") in NO_PREREQUISITE else text
 
 
+# --- uses ---------------------------------------------------------------------
+
+#: The anchored phrases a limited use is read from; anything else leaves a feature without uses (its text says it).
+#: A count: `a number of times equal to your proficiency bonus` or `… your Wisdom modifier (minimum of once)`, with
+#: its rest from `you regain all expended uses when you finish a long rest`; or once per rest: `Once you use this
+#: feature, you can't use it again until you finish a short or long rest`.
+USES_COUNT = re.compile(
+    r"a number of times (?:per day )?equal to your (?:(proficiency bonus)|(\w+) modifier \((?:a )?minimum of once\))"
+)
+USES_REGAIN = re.compile(
+    r"regain (?:all |any )?expended uses(?: of (?:it|this feature|this trait))? when you finish a "
+    r"(short or long|long|short) rest"
+)
+USES_ONCE = re.compile(
+    r"Once you use this (?:feature|trait), you can't use it again until you finish a (short or long|long) rest"
+)
+#: `short or long` is spent on a short rest.
+RESTS = {"short or long": "short", "short": "short", "long": "long"}
+_TYPOGRAPHIC = str.maketrans({"’": "'", "‘": "'", "ʼ": "'"})
+
+
+def plain(text: str) -> str:
+    """`text` as the anchored phrases are written: typographic apostrophes as `'` (`can’t` = `can't`)."""
+    return text.translate(_TYPOGRAPHIC)
+
+
+def read_uses(text: str) -> dict | None:
+    """The draft's `uses` (`{count, per}`; `count` an int or `proficiency_bonus` / `<abbr>_mod`) from one anchored
+    phrase of `text`; None when there is none, or more than one (two counts, two rests: not guessed)."""
+    text = plain(text)
+    counts, regains, once = USES_COUNT.findall(text), USES_REGAIN.findall(text), USES_ONCE.findall(text)
+    if len(counts) == 1 and not once and len(regains) == 1:
+        bonus, ability = counts[0]
+        count = "proficiency_bonus" if bonus else ABILITY_KEYS.get(ability.lower())
+        if count is None:
+            return None
+        return {"count": count if bonus else f"{count}_mod", "per": RESTS[regains[0]]}
+    if len(once) == 1 and not counts and not regains:
+        return {"count": 1, "per": RESTS[once[0]]}
+    return None
+
+
+# --- species ------------------------------------------------------------------
+
+#: The abilities as Open5e's prose names them → dnd-sheet's keys, in dnd-sheet's order.
+ABILITY_KEYS = {
+    "strength": "str",
+    "dexterity": "dex",
+    "constitution": "con",
+    "intelligence": "int",
+    "wisdom": "wis",
+    "charisma": "cha",
+}
+SIZES = ("tiny", "small", "medium", "large", "huge", "gargantuan")
+#: dnd-sheet's skill keys (`mechanics-format.json` `rules.skills`), by the name the prose writes.
+SKILLS = {
+    key.replace("_", " "): key
+    for key in (
+        "athletics",
+        "acrobatics",
+        "sleight_of_hand",
+        "stealth",
+        "arcana",
+        "history",
+        "investigation",
+        "nature",
+        "religion",
+        "animal_handling",
+        "insight",
+        "medicine",
+        "perception",
+        "survival",
+        "deception",
+        "intimidation",
+        "performance",
+        "persuasion",
+    )
+}
+DAMAGE_TYPES = frozenset(
+    (
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "force",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "psychic",
+        "radiant",
+        "slashing",
+        "thunder",
+    )
+)
+#: A species' own mechanics: dnd-sheet's `required_species` (`contract/mechanics-format.json`) without what the
+#: builder writes itself (`name_en`, `source_id`, `edition`), in that order.
+SPECIES_FIELDS = (
+    "subrace_of",
+    "size",
+    "speed",
+    "ability_fixed",
+    "ability_choice",
+    "skill_proficiencies",
+    "skill_any",
+    "weapon_proficiencies",
+    "tool_proficiencies",
+    "languages",
+    "languages_any_standard",
+    "darkvision",
+    "resistances",
+    "shared_cantrips",
+    "cantrip_choice",
+    "granted_spells",
+)
+
+#: The ability score increase, read whole or not at all (a number left unread makes the species unmappable).
+ASI_EITHER = re.compile(r"\byour (\w+) or (\w+) score increases by (\d+)", re.IGNORECASE)
+ASI_CHOOSE = re.compile(r"\byou can choose to increase either your (\w+) or (\w+) score by (\d+)", re.IGNORECASE)
+ASI_ANY = re.compile(
+    r"\b(one|two|three) (?:different )?ability scores? of your choice(?:, other than (\w+),)? increases? by (\d+)",
+    re.IGNORECASE,
+)
+ASI_FIXED = re.compile(r"\byour (\w+) score increases by (\d+)", re.IGNORECASE)
+COUNT_WORDS = {"one": 1, "two": 2, "three": 3}
+#: The other numbers and lists, each from one anchored phrase of a trait.
+WALKING_SPEED = re.compile(r"\bwalking speed (?:of|is) (\d+) feet")
+SIZE = re.compile(r"\bYour size is (\w+)")
+#: Darkvision within one sentence; in a trait named «… Darkvision», its `see in dim light within N feet` (unmappable
+#: without it).
+DARKVISION = re.compile(r"darkvision\b[^.]*?\bwithin (\d+) feet", re.IGNORECASE)
+DIM_LIGHT = re.compile(r"\bsee in dim light within (\d+) feet")
+SKILL_PROFICIENCY = re.compile(r"\bproficiency in the (.+?) skills?\b")
+LANGUAGES = re.compile(r"\byou can speak(?:, read, and write)? ([\w ,]+)", re.IGNORECASE)
+#: A language fragment that is a choice the player makes: it stays text.
+LANGUAGE_CHOICE = re.compile(r"(?:your choice of|either|one of the following)\b.*", re.IGNORECASE)
+#: A fragment that is one standard language of the player's choice (`languages_any_standard`).
+LANGUAGE_ANY = re.compile(r"one (?:other|extra) language(?: of your choice)?", re.IGNORECASE)
+#: An unconditional resistance (`You have resistance to necrotic damage and poison damage`); a sentence with a
+#: condition (`while`, `when`, `if`, …) stays text, any other resistance wording is unmappable.
+RESISTANCE = re.compile(r"\byou have resistance (?:to|against) (\w+) damage(?: and (\w+) damage)?", re.IGNORECASE)
+CONDITION = re.compile(r"\b(?:while|when|whenever|if|until|during|as long as|unless)\b", re.IGNORECASE)
+_SENTENCE = re.compile(r"(?<=[.!?])\s+")
+_AND = re.compile(r",\s*(?:and\s+)?|\s+and\s+")
+
+
+def map_species(record: dict) -> tuple[dict, str | None]:
+    """The species' draft with its own numbers, and the Open5e key of its parent species (a subspecies of a book
+    species; its numbers are merged with the parent's when it is built). A base species must have a size and a
+    walking speed."""
+    draft = read_species(record)
+    parent = _key_of(record.get("subspecies_of"))
+    if record.get("is_subspecies") or parent:
+        if not parent:
+            raise Unmappable("a subspecies without its parent species")
+        if match := re.fullmatch(r"srd(?:-2024)?_(.+)", parent):
+            raise Unmappable(f"a subspecies of the SRD's {match[1]}: dnd-sheet's own parents are not taken")
+        return draft, parent
+    if not draft["mechanics"]["size"]:
+        raise Unmappable("no size in its traits")
+    if draft["mechanics"]["speed"] is None:
+        raise Unmappable("no walking speed in its traits")
+    return draft, None
+
+
+def read_species(record: dict) -> dict:
+    """The draft: the numbers its traits state in anchored phrases (`mechanics`, and `data` as the compendium has
+    them), the traits with an anchored limited use as features, every other trait in the text."""
+    name = _name(record)
+    traits = [(_str(trait.get("name")) or "", _trait_text(trait)) for trait in record.get("traits") or []]
+    if not traits:
+        raise Unmappable("no traits in Open5e's data")
+    fixed: dict[str, int] = {}
+    choice = None
+    found: dict[str, set] = defaultdict(set)
+    skills: list[str] = []
+    languages: list[str] = []
+    resistances: list[str] = []
+    paragraphs, features = [_text(record.get("desc"))], []
+    any_language = 0
+    for trait_name, text in traits:
+        if trait_name.lower().startswith("ability score increase"):
+            fixed, choice = _ability_increase(plain(text))
+        else:
+            _read_trait(trait_name, plain(text), found)
+            skills += _skills(plain(text))
+            named, extra = _languages(trait_name, plain(text))
+            languages += named
+            any_language += extra
+            resistances += _resistances(plain(text))
+        uses = read_uses(text)
+        if uses is not None:
+            features.append({"name": trait_name.rstrip("."), "level": 1, "text_uk": text, "uses": uses})
+        else:
+            paragraphs.append(f"**{trait_name.rstrip('.')}.** {text}" if trait_name else text)
+    for what, values in found.items():
+        if len(values) > 1:
+            raise Unmappable(f"{what}: " + " or ".join(str(value) for value in sorted(values)))
+    size = next(iter(found["size"]), None)
+    speed = next(iter(found["walking speed"]), None)
+    mechanics = {
+        "subrace_of": None,
+        "size": [size] if size else [],
+        "speed": speed,
+        "ability_fixed": {key: fixed[key] for key in ABILITY_KEYS.values() if key in fixed},
+        "ability_choice": choice,
+        "skill_proficiencies": list(dict.fromkeys(skills)),
+        "skill_any": 0,
+        "weapon_proficiencies": [],
+        "tool_proficiencies": [],
+        "languages": list(dict.fromkeys(languages)),
+        "languages_any_standard": any_language,
+        "darkvision": next(iter(found["darkvision"]), 0),
+        "resistances": list(dict.fromkeys(resistances)),
+        "shared_cantrips": [],
+        "cantrip_choice": None,
+        "granted_spells": [],
+    }
+    assert tuple(mechanics) == SPECIES_FIELDS
+    data = {
+        "ability_increases": {long: fixed.get(short, 0) for long, short in ABILITY_KEYS.items()},
+        "size": size,
+        "speed": speed,
+        "subrace_of": None,
+    }
+    text = "\n\n".join(part for part in paragraphs if part)
+    return {
+        "name_uk": name,
+        "name_en": name,
+        "text_uk": text,
+        "data": data,
+        "mechanics": mechanics,
+        "features": features,
+    }
+
+
+def _trait_text(trait: dict) -> str:
+    """The trait's text without a bold label repeating its name (`**_Ability Score Increase._** Your …`)."""
+    text = _text(trait.get("desc"))
+    label = re.match(r"\*\*_?([^*_]+?)\.?_?\*\*\s*", text)
+    if label and normalise_name(label[1]) == normalise_name(trait.get("name") or ""):
+        return text[label.end() :]
+    return text
+
+
+def _ability(word: str, text: str) -> str:
+    key = ABILITY_KEYS.get(word.lower())
+    if key is None:
+        raise Unmappable(f"ability score increase not read: «{text}» (no ability {word!r})")
+    return key
+
+
+def _ability_increase(text: str) -> tuple[dict[str, int], dict | None]:
+    """The fixed increases and the one choice of an «Ability Score Increase» trait; `Unmappable` when any number of
+    it is left unread (or there are two choices)."""
+    rest, fixed, choices = text, {}, []
+
+    def take(match: re.Match[str]) -> str:
+        return " " * len(match[0])
+
+    for pattern in (ASI_EITHER, ASI_CHOOSE):
+        for match in pattern.finditer(rest):
+            choices.append(
+                {"count": 1, "amount": int(match[3]), "from": [_ability(match[1], text), _ability(match[2], text)]}
+            )
+        rest = pattern.sub(take, rest)
+    for match in ASI_ANY.finditer(rest):
+        excluded = _ability(match[2], text) if match[2] else None
+        keys = [key for key in ABILITY_KEYS.values() if key != excluded]
+        choices.append({"count": COUNT_WORDS[match[1].lower()], "amount": int(match[3]), "from": keys})
+    rest = ASI_ANY.sub(take, rest)
+    for match in ASI_FIXED.finditer(rest):
+        key = _ability(match[1], text)
+        if key in fixed:
+            raise Unmappable(f"ability score increase not read: «{text}» ({match[1]} twice)")
+        fixed[key] = int(match[2])
+    rest = ASI_FIXED.sub(take, rest)
+    if re.search(r"\d", rest) or len(choices) > 1 or (not fixed and not choices):
+        raise Unmappable(f"ability score increase not read: «{text}»")
+    return fixed, choices[0] if choices else None
+
+
+def _read_trait(name: str, text: str, found: dict[str, set]) -> None:
+    if match := WALKING_SPEED.search(text):
+        found["walking speed"].add(int(match[1]))
+    if (match := SIZE.search(text)) and match[1].lower() in SIZES:
+        found["size"].add(match[1].lower())
+    darkvision_trait = "darkvision" in name.lower()
+    matches = list((DIM_LIGHT if darkvision_trait else DARKVISION).finditer(text))
+    if darkvision_trait and not matches:
+        raise Unmappable(f"darkvision range not read: «{name}»")
+    for match in matches:
+        found["darkvision"].add(int(match[1]))
+
+
+def _skills(text: str) -> list[str]:
+    """The skills of `proficiency in the X (and Y) skill(s)`; a fragment that is no skill is unmappable."""
+    found = []
+    for match in SKILL_PROFICIENCY.finditer(text):
+        for name in _AND.split(match[1]):
+            if name.strip().lower() not in SKILLS:
+                raise Unmappable(f"skill proficiency not read: «{match[0]}»")
+            found.append(SKILLS[name.strip().lower()])
+    return found
+
+
+def _languages(name: str, text: str) -> tuple[list[str], int]:
+    """The languages named one word each (`Common and Elvish`) and how many standard languages of the player's choice
+    (`one other language of your choice`); a choice among named ones (`your choice of Common or Undercommon`, `either
+    Common or Sylvan`, `one of the following: …`) stays text. Any other fragment, or a «Languages» trait without the
+    phrase, is unmappable. Only the «Languages» trait is read (`you can speak only a few words of …` elsewhere is no
+    language list)."""
+    if not name.lower().startswith("language"):
+        return [], 0
+    named, extra, matches = [], 0, list(LANGUAGES.finditer(text))
+    if not matches:
+        raise Unmappable(f"languages not read: «{text}»")
+    for match in matches:
+        for fragment in (part.strip() for part in _AND.split(match[1].strip())):
+            if re.fullmatch(r"[A-Z][a-z]+", fragment):
+                named.append(fragment.lower())
+            elif LANGUAGE_ANY.fullmatch(fragment):
+                extra += 1
+            elif not LANGUAGE_CHOICE.match(fragment):
+                raise Unmappable(f"language not read: «{fragment}» in «{match[0].strip()}»")
+    return named, extra
+
+
+def _resistances(text: str) -> list[str]:
+    """The damage types of unconditional `You have resistance to X damage (and Y damage)`. A sentence with a
+    condition stays text (not always-on); any other resistance wording, or an unknown damage type, is unmappable."""
+    found = []
+    for sentence in _SENTENCE.split(text):
+        if "resistan" not in sentence.lower() or CONDITION.search(sentence):
+            continue
+        kinds = [kind for match in RESISTANCE.finditer(sentence) for kind in match.groups() if kind]
+        rest = RESISTANCE.sub(" ", sentence)
+        if not kinds or "resistan" in rest.lower() or any(kind.lower() not in DAMAGE_TYPES for kind in kinds):
+            raise Unmappable(f"resistance not read: «{sentence}»")
+        found += [kind.lower() for kind in kinds]
+    return found
+
+
+# --- subclasses ---------------------------------------------------------------
+
+#: An Open5e Original: an open re-creation of a core subclass, which says so in its first italic line («*Compare to the
+#: core book's Tempest Domain*», «*Defend Allies … Compare to the core book's Abjurer.*»). dnd-sheet has the originals.
+ORIGINAL = re.compile(r"\A\s*\*([^*]*\bCompare to (?:the )?core book[^*]*)\*", re.IGNORECASE)
+#: A subclass of a class dnd-sheet has (`srd_cleric`, `srd-2024_wizard`).
+SRD_CLASS = re.compile(r"srd(?:-2024)?_([a-z]+)")
+#: The features whose table lists the subclass spells: always prepared (domain, oath, circle), or added to the class's
+#: list (a patron's expanded list).
+PREPARED_SPELLS = re.compile(r"(?:.+ )?Domain Spells(?: \(table\))?|Oath Spells|Circle Spells|.+ Spells \(table\)")
+EXPANDED_SPELLS = "Expanded Spell List"
+#: A spell table's level cell (`1st`, `13th`, `3`).
+LEVEL_CELL = re.compile(r"(\d+)(?:st|nd|rd|th)?")
+#: A comma between spells (not one inside a note in parentheses).
+SPELL_SEPARATOR = re.compile(r",(?![^(]*\))")
+
+
+@dataclass(frozen=True)
+class SpellBook:
+    """Where a subclass spell's name points: dnd-sheet's spell (`{"name_en"}`), else a wave-1 spell of this run
+    (`{"open5e": <source_key>}`; the import resolves it to the entry's id). `open5e`: by `normalise_name` of the
+    English name; None for a name wave 1 has more than once (not guessed)."""
+
+    open5e: dict[str, str | None]
+    _compact: dict[str, str | None] = field(init=False, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "_compact", _by_compact_name(self.open5e))
+
+    def ref(self, name: str) -> dict | None:
+        """dnd-sheet's spell by the name as it is, else by the name with its spaces gone; then wave 1's the same way. A
+        key two spells share is None: never a ref (reported as missing)."""
+        dnd = _dnd_spells()
+        for key in (normalise_name(name), compact_name(name)):
+            if key in dnd:
+                return {"name_en": dnd[key]} if dnd[key] else None
+        exact = normalise_name(name)
+        source = self.open5e[exact] if exact in self.open5e else self._compact.get(compact_name(name))
+        return {"open5e": source} if source else None
+
+
+def _by_compact_name(names: dict[str, str | None]) -> dict[str, str | None]:
+    """`names` by `compact_name`; None where two of them meet."""
+    found: dict[str, str | None] = {}
+    for name, value in names.items():
+        key = compact_name(name)
+        found[key] = None if key in found and found[key] != value else value
+    return found
+
+
+@functools.cache
+def _dnd_spells() -> dict[str, str]:
+    """dnd-sheet's spell names (`name_en`) by `normalise_name`, SRD names included, and by `compact_name` (None where
+    two different spells meet)."""
+    names: dict[str, str | None] = {}
+    for _, name in sorted(dnd_spells(), key=lambda pair: pair[1]):
+        names.setdefault(normalise_name(name), name)
+    for srd, book in SRD_SPELL_NAMES.items():
+        if found := names.get(normalise_name(book)):
+            names.setdefault(normalise_name(srd), found)
+    compact = _by_compact_name(names)
+    return {**{key: value for key, value in compact.items() if key not in names}, **names}
+
+
+def map_subclass(record: dict, book: SpellBook) -> tuple[dict, str | None]:
+    """The subclass's draft and the Open5e key of its class when that is a book class (A5E's Marshal), not dnd-sheet's.
+    Each level a feature is gained at is a feature; a feature at no level goes to the text. Subclass spells come from
+    the spell feature's table, named as `book` finds them."""
+    name = _name(record)
+    raw_features = record.get("features") or []
+    if not raw_features:
+        raise Unmappable("no features in Open5e's data")
+    parent = _key_of(record.get("subclass_of"))
+    if match := SRD_CLASS.fullmatch(parent or ""):
+        if not dnd_class(match[1]):
+            raise Unmappable(f"a subclass of the class {match[1]!r}, which dnd-sheet has not")
+        dnd, parent = match[1], None
+    else:
+        dnd = None
+    features, prose = [], [_text(record.get("desc"))]
+    for feature in raw_features:
+        feature_name = (_str(feature.get("name")) or "").rstrip(".").strip()
+        text = _text(feature.get("desc"))
+        levels = sorted({at["level"] for at in feature.get("gained_at") or [] if _level(at.get("level"))})
+        for level in levels:
+            features.append({"name": feature_name, "level": level, "text_uk": text, "uses": read_uses(text)})
+        if not levels:
+            prose.append(f"### {feature_name}\n\n{text}" if text else f"### {feature_name}")
+    if not features:
+        raise Unmappable("no feature gained at a level")
+    features.sort(key=lambda feature: feature["level"])
+    data: dict = {"class": dnd, "level": features[0]["level"]}
+    if spells := _subclass_spells(raw_features, dnd, book):
+        data["subclass_spells"] = spells
+    text = "\n\n".join(part for part in prose if part)
+    return {
+        "name_uk": name,
+        "name_en": name,
+        "text_uk": text,
+        "data": data,
+        "mechanics": None,
+        "features": features,
+    }, parent
+
+
+def _spells_header(text: str) -> bool:
+    """The text's first table is headed like a spell list: a `… Level` column, then a column of `… Spells` (not a
+    spellcasting progression's `Spells Known`)."""
+    first = next((line for line in text.splitlines() if "|" in line), None)
+    cells = _cells(first) if first is not None else []
+    spells = any(cell.lower().endswith("spells") for cell in cells[1:])
+    return len(cells) >= 2 and cells[0].lower().endswith("level") and spells
+
+
+def _spell_mode(feature: dict) -> str | None:
+    """`expanded` for «Expanded Spell List», `prepared` for a domain/oath/circle spells name or for any other feature
+    whose table is a readable `… Level | Spells` list (a ranger's «… Magic», tenets carrying the oath's table); None
+    for a feature without a spell list (or with a spell-list table that cannot be read: `unread_spell_tables`)."""
+    name = (_str(feature.get("name")) or "").rstrip(".").strip()
+    if name == EXPANDED_SPELLS:
+        return "expanded"
+    if PREPARED_SPELLS.fullmatch(name):
+        return "prepared"
+    text = _text(feature.get("desc"))
+    if not _spells_header(text):
+        return None
+    try:
+        spell_table(text)
+    except Unmappable:
+        return None
+    return "prepared"
+
+
+def unread_spell_tables(record: dict) -> list[str]:
+    """The features (not named as a spell list) with a table headed like a spell list that cannot be read: their
+    spells stay in the feature's text only (the report says so)."""
+    found = []
+    for feature in record.get("features") or []:
+        text = _text(feature.get("desc"))
+        if _spell_mode(feature) is None and _spells_header(text):
+            found.append((_str(feature.get("name")) or "").rstrip(".").strip())
+    return found
+
+
+def _level(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and 1 <= value <= 20
+
+
+def _subclass_spells(features: list[dict], dnd: str | None, book: SpellBook) -> dict | None:
+    """`{mode, by_level}` from the spell features' tables (class levels as keys), or None when there are none;
+    `Unmappable` when a table cannot be read or a spell is neither dnd-sheet's nor wave 1's."""
+    modes, by_level, missing = set(), {}, []
+    for feature in features:
+        mode = _spell_mode(feature)
+        if mode is None:
+            continue
+        modes.add(mode)
+        header, rows = spell_table(_text(feature.get("desc")))
+        for level, names in rows:
+            class_level = _class_level(header, level, dnd)
+            for spell in names:
+                ref = book.ref(spell)
+                if ref is None:
+                    missing.append(spell + (" (wave 1 has several)" if normalise_name(spell) in book.open5e else ""))
+                else:
+                    by_level.setdefault(str(class_level), []).append(ref)
+    if not modes:
+        return None
+    if len(modes) > 1:
+        raise Unmappable("both prepared and expanded subclass spells")
+    if missing:
+        raise Unmappable("spells neither dnd-sheet nor wave 1 has: " + ", ".join(missing))
+    return {"mode": modes.pop(), "by_level": by_level}
+
+
+def _class_level(header: str, level: int, dnd: str | None) -> int:
+    """The class level a table row's spells come at. A patron's table by spell level (`Spell Level`: 1st–5th) is a
+    warlock's, who gets spells of level n at warlock level 2n − 1."""
+    if not header.lower().endswith("level"):
+        raise Unmappable(f"a spell table by {header!r}")
+    if header.lower() != "spell level":
+        return level
+    if dnd != "warlock" or not 1 <= level <= 5:
+        raise Unmappable(f"a spell table by spell level for a {dnd or 'class not dnd-sheet’s'}")
+    return 2 * level - 1
+
+
+def spell_table(text: str) -> tuple[str, list[tuple[int, list[str]]]]:
+    """The spell table of a feature's Markdown: the level column's header and (level, spell names) per row. A row
+    with no letter or digit is a separator (Open5e garbles some); the first table line is the header, with or
+    without its leading pipe."""
+    lines = [line.strip() for line in text.splitlines() if "|" in line]
+    if not lines:
+        raise Unmappable("no spell table")
+    header = _cells(lines[0])
+    if len(header) != 2:
+        raise Unmappable(f"a spell table of {len(header)} columns: {' | '.join(header)}")
+    rows = []
+    for line in lines[1:]:
+        cells = _cells(line)
+        if not any(re.search(r"[A-Za-z0-9]", cell) for cell in cells):
+            continue
+        match = LEVEL_CELL.fullmatch(cells[0]) if len(cells) == 2 else None
+        if match is None:
+            raise Unmappable(f"a spell table row not read: {line}")
+        names = [spell for spell in map(_spell_name, SPELL_SEPARATOR.split(cells[1])) if spell]
+        rows.append((int(match[1]), names))
+    if not rows:
+        raise Unmappable("an empty spell table")
+    return header[0], rows
+
+
+def _cells(line: str) -> list[str]:
+    cells = line.strip().split("|")
+    if cells and not cells[0].strip():
+        cells = cells[1:]
+    if cells and not cells[-1].strip():
+        cells = cells[:-1]
+    return [cell.strip() for cell in cells]
+
+
+def _spell_name(text: str) -> str:
+    """`*find familiar* (snakes only)` → `find familiar`; `*longstrider,*` → `longstrider` (the note stays in the
+    text)."""
+    return re.sub(r"\([^)]*\)", " ", text).replace("*", " ").replace("_", " ").strip(" \t,.;")
+
+
+# --- classes ------------------------------------------------------------------
+
+SAVES_IN_TEXT = re.compile(r"\*\*Saving Throws:\*\*\s*([^\n]+)")
+
+
+def map_class(record: dict) -> dict:
+    """A class: never guessed. Open5e has no structured multiclass requirements or starting equipment (its equipment is
+    prose packages), so a class is always unmappable; the reason lists everything that cannot be read, its saving
+    throws included where its data and its text disagree."""
+    _name(record)
+    problems = []
+    hit_die = record.get("hit_dice")
+    if not (isinstance(hit_die, str) and re.fullmatch(r"[dD]\d+", hit_die)):
+        problems.append(f"hit die: {hit_die!r}")
+    saves = [_str(save.get("name")) or "" for save in record.get("saving_throws") or []]
+    for feature in record.get("features") or []:
+        if match := SAVES_IN_TEXT.search(feature.get("desc") or ""):
+            in_text = [name.strip() for name in _AND.split(match[1].strip().rstrip("."))]
+            if sorted(in_text) != sorted(saves):
+                problems.append(f"saving throws: {', '.join(saves)} in its data, {', '.join(in_text)} in its text")
+    if (record.get("caster_type") or "NONE") != "NONE":
+        problems.append(f"spellcasting ({record['caster_type']}): no spells known or slots in its data")
+    problems += ["multiclass requirements: not in Open5e's data", "starting equipment: prose packages only"]
+    raise Unmappable("class mechanics not read without guessing: " + "; ".join(problems))
+
+
 MAPPERS: dict[str, Callable[[dict], dict]] = {"spell": map_spell, "item": map_item, "feat": map_feat}
 
 
@@ -369,6 +976,11 @@ def _name(record: dict) -> str:
 
 def _key(value: object) -> str | None:
     return _str(value.get("key")) if isinstance(value, dict) else None
+
+
+def _key_of(value: object) -> str | None:
+    """An Open5e reference: `{"key": …}` or the key itself (`subspecies_of` is a plain key)."""
+    return _str(value) if isinstance(value, str) else _key(value)
 
 
 def _str(value: object) -> str | None:
@@ -551,22 +1163,66 @@ class Outcome:
     facts: str = ""  # what a duplicate's reason compares: level and school, type and rarity, prerequisite
     text: str = ""
     note: str = ""  # a mapped record sharing its name with another one: why it is imported all the same
+    remark: str = ""  # a mapped record with something the reader should know (a spell table not read)
 
 
-def check_record(record: dict, contract: FormatContract) -> list[str]:
+def check_record(record: dict, contract: FormatContract, parents: dict[str, dict] | None = None) -> list[str]:
     """Why the import would refuse this batch record (its parser, the draft's size, the builder and the contract),
-    or nothing."""
+    or nothing. The record is checked as the import will take it (`as_imported`); `parents` are the batch records
+    of this run by source key. A subspecies is built merged with its parent as the import will merge it: a parent
+    of this run as its batch record builds (version 1, a new entry's), dnd's own species from the pinned copy."""
     try:
-        parsed = parse_record(record)
+        built = _built(record, contract, parents or {})
     except ValueError as error:
         return [str(error)]
-    size = len(json.dumps(parsed.draft.to_json(), ensure_ascii=False).encode())
-    if size > MAX_ENGLISH_BYTES:
-        return [f"the English draft takes {size} bytes, more than {MAX_ENGLISH_BYTES} (half the import's limit)"]
-    built = build_records(source_entry_id(record["source_key"]), parsed.category, parsed.draft, contract)
     if isinstance(built, list):
         return [f"{problem.path}: {problem.message_uk}" for problem in built]
     return []
+
+
+def _built(record: dict, contract: FormatContract, parents: dict[str, dict], depth: int = 0) -> tuple | list[Problem]:
+    """`build_records` of the batch record as imported, a subspecies merged with its parent (`_parent`)."""
+    imported = as_imported(record)
+    parsed = parse_record(imported)
+    size = len(json.dumps(parsed.draft.to_json(), ensure_ascii=False).encode())
+    if size > MAX_ENGLISH_BYTES:
+        raise ValueError(
+            f"the English draft takes {size} bytes, more than {MAX_ENGLISH_BYTES} (half the import's limit)"
+        )
+    parent = _parent(record, parsed.draft.data.get("subrace_of"), contract, parents, depth)
+    entry_id = source_entry_id(imported["source_key"])
+    return build_records(entry_id, parsed.category, parsed.draft, contract, parent)
+
+
+def _parent(
+    record: dict, ref: object, contract: FormatContract, parents: dict[str, dict], depth: int
+) -> ParentSpecies | None:
+    """The `ParentSpecies` a species' `subrace_of` names: its parent of this run (`parent_key`) as that one builds,
+    version 1; else dnd's species of that key. None when there is none (or it does not build)."""
+    if record.get("kind") != "species" or not isinstance(ref, str):
+        return None
+    key = record.get("parent_key")
+    if key is None:
+        return dnd_parent(ref)
+    found = parents.get(key)
+    if found is None or depth > 1:  # Open5e's subspecies are one level deep
+        return None
+    try:
+        built = _built(found, contract, parents, depth + 1)
+    except ValueError:
+        return None
+    if isinstance(built, list) or built[1] is None:
+        return None
+    compendium, mechanics = built
+    return ParentSpecies(ref, mechanics, compendium["data"], 1)
+
+
+def as_imported(record: dict) -> dict:
+    """A copy of the batch record with what the import resolves resolved (`homebrew.imports.open5e.resolve`), ids as
+    the import makes them for a new entry (`source_entry_id`): `parent_key` becomes the parent's entry (`data.class`
+    of a subclass, `subrace_of` of a subspecies) and a wave-1 spell ref `{"open5e": key}` its `{"homebrew": id}`. A
+    subspecies keeps its own numbers: the builder merges it with its parent (`check_record`)."""
+    return resolve(record, source_entry_id)
 
 
 def map_records(
@@ -575,32 +1231,92 @@ def map_records(
     dnd_names: dict[str, dict[str, str]],
     contract: FormatContract,
 ) -> list[Outcome]:
-    """Every fetched record's outcome. `raw`: records by (endpoint, document)."""
+    """Every fetched record's outcome. `raw`: records by (endpoint, document). Spells, items and feats first (their
+    reprints settled), so a subclass's spells can name this run's wave-1 spells; within species and classes, the
+    records with no parent first, so a subspecies or a subclass of a book class knows whether its parent is
+    imported."""
     outcomes: list[Outcome] = []
-    seen_keys: dict[str, str] = {}
+    by_key: dict[str, Outcome] = {}
+    book: SpellBook | None = None
     for kind in KINDS:
-        for document in INCLUDED:
-            for record in sorted(raw.get((kind.endpoint, document), []), key=lambda r: r["key"]):
-                outcome = _map_one(kind, record, documents[document], dnd_names, contract)
-                if outcome.key in seen_keys:  # source keys must be unique across kinds: the entry id hashes it
-                    outcome.status, outcome.reason, outcome.record = (
-                        "unmappable",
-                        f"its key is also a {seen_keys[outcome.key]}'s",
-                        None,
-                    )
-                seen_keys.setdefault(outcome.key, kind.category)
-                outcomes.append(outcome)
+        if kind.category not in PINNED_NAME_KINDS and book is None:
+            _skip_duplicates(outcomes)
+            book = SpellBook(wave1_spells(outcomes))
+        records = [
+            (document, record)
+            for document in INCLUDED
+            for record in sorted(raw.get((kind.endpoint, document), []), key=lambda r: r["key"])
+        ]
+        records.sort(key=lambda pair: _parent_of(kind, pair[1]) is not None)  # stable: parents first
+        for document, record in records:
+            context = Context(dnd_names, contract, book or SpellBook({}), by_key)
+            outcome = _map_one(kind, record, documents[document], context)
+            if outcome.key in by_key:  # source keys must be unique across kinds: the entry id hashes it
+                outcome.status, outcome.reason, outcome.record = (
+                    "unmappable",
+                    f"its key is also a {by_key[outcome.key].category}'s",
+                    None,
+                )
+            by_key.setdefault(outcome.key, outcome)
+            outcomes.append(outcome)
     _skip_duplicates(outcomes)
+    _drop_orphans(outcomes, by_key)
     return outcomes
 
 
-def _map_one(
-    kind: Kind, record: dict, document: Document, dnd_names: dict[str, dict[str, str]], contract: FormatContract
-) -> Outcome:
-    category = kind.category
+def _drop_orphans(outcomes: list[Outcome], by_key: dict[str, Outcome]) -> None:
+    """A mapped child whose parent ended up not imported (the last reprint check skipped it) is not imported either,
+    nor its own children in turn."""
+    changed = True
+    while changed:
+        changed = False
+        for outcome in outcomes:
+            parent = (outcome.record or {}).get("parent_key")
+            if outcome.status != "mapped" or parent is None:
+                continue
+            if reason := _parent_missing(outcome.category, parent, by_key):
+                outcome.status, outcome.reason, outcome.record, changed = "unmappable", reason, None, True
+
+
+def wave1_spells(outcomes: Iterable[Outcome]) -> dict[str, str | None]:
+    """This run's mapped spells (what the spell batches hold) by `normalise_name` of the English name; None for a
+    name two of them share (a ref to it would be a guess)."""
+    found: dict[str, str | None] = {}
+    for outcome in outcomes:
+        if outcome.category == "spell" and outcome.status == "mapped" and outcome.record is not None:
+            name = normalise_name(outcome.record["draft"]["name_en"])
+            found[name] = None if name in found else outcome.key
+    return found
+
+
+@dataclass(frozen=True)
+class Context:
+    """What mapping one record may consult: dnd-sheet's names, the contract, the spells a subclass may name and the
+    outcomes so far by source key (a parent's)."""
+
+    dnd_names: dict[str, dict[str, str]]
+    contract: FormatContract
+    book: SpellBook
+    outcomes: dict[str, Outcome]
+
+
+def _category(kind: Kind, record: dict) -> str:
+    return CLASS if kind.endpoint == "classes" and not _key_of(record.get("subclass_of")) else kind.category
+
+
+def _parent_of(kind: Kind, record: dict) -> str | None:
+    """The Open5e key of the record's parent that this run maps too (a book species, a book class), or None."""
+    if kind.endpoint == "species":
+        return _key_of(record.get("subspecies_of"))
+    parent = _key_of(record.get("subclass_of")) if kind.endpoint == "classes" else None
+    return None if parent is None or SRD_CLASS.fullmatch(parent) else parent
+
+
+def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> Outcome:
+    category = _category(kind, record)
     name = (record.get("name") or "").strip()
     outcome = Outcome(category, document.key, record["key"], name)
-    if reason := _dnd_has(category, name, dnd_names.get(category, {})):
+    if reason := _dnd_offers(kind, record) or _dnd_has(category, name, context.dnd_names.get(category, {})):
         if record["key"] not in SAME_NAME_AS_DND:
             outcome.status, outcome.reason = "skipped-dnd", reason
             return outcome
@@ -611,8 +1327,19 @@ def _map_one(
             f"the document's licenses {list(document.licenses)} are not open",
         )
         return outcome
+    parent = _parent_of(kind, record)
+    if parent is not None and (reason := _parent_missing(category, parent, context.outcomes)):
+        outcome.status, outcome.reason = "unmappable", reason
+        return outcome
     try:
-        draft = MAPPERS[category](record)
+        if category == "species":
+            draft, parent = map_species(record)
+        elif category == "subclass":
+            draft, parent = map_subclass(record, context.book)
+        elif category == CLASS:
+            draft = map_class(record)
+        else:
+            draft = MAPPERS[category](record)
     except Unmappable as error:
         outcome.status, outcome.reason = "unmappable", str(error)
         return outcome
@@ -622,14 +1349,46 @@ def _map_one(
         "draft": draft,
         "source": source_of(kind, record, document),
     }
-    problems = check_record(batch_record, contract)
+    if parent is not None:
+        batch_record["parent_key"] = parent
+    parents = {key: found.record for key, found in context.outcomes.items() if found.record is not None}
+    problems = check_record(batch_record, context.contract, parents)
     if problems:
         outcome.status, outcome.reason = "unmappable", "; ".join(problems)
         return outcome
     outcome.record = batch_record
+    if category == "subclass" and (tables := unread_spell_tables(record)):
+        outcome.remark = "a spell table not read, left in the text: " + ", ".join(f"«{name}»" for name in tables)
     outcome.facts = _facts(category, draft["data"])
     outcome.text = draft["text_uk"]
     return outcome
+
+
+def _dnd_offers(kind: Kind, record: dict) -> str | None:
+    """Why dnd-sheet already offers this record under another name (an Open5e Original, the PHB's Stout Halfling, a
+    people dnd-sheet has as a species, with its subspecies), or None."""
+    if record["key"] in DND_HAS:
+        return DND_HAS[record["key"]]
+    if kind.endpoint == "classes" and (match := ORIGINAL.match(record.get("desc") or "")):
+        return f"an Open5e Original re-creating a subclass dnd-sheet has («{' '.join(match[1].split())}»)"
+    if kind.endpoint == "species":
+        if record["key"] in DND_PEOPLE:
+            return f"dnd-sheet offers this people as its species «{DND_PEOPLE[record['key']]}»"
+        parent = _key_of(record.get("subspecies_of"))
+        if parent in DND_PEOPLE:
+            return f"a subspecies of `{parent}`: dnd-sheet offers that people as its species «{DND_PEOPLE[parent]}»"
+    return None
+
+
+def _parent_missing(category: str, parent: str, outcomes: dict[str, Outcome]) -> str | None:
+    """Why the record's parent will not be there for the import to resolve, or None."""
+    what = "class" if category == "subclass" else "parent"
+    found = outcomes.get(parent)
+    if found is None:
+        return f"its {what} `{parent}` is in none of the taken documents"
+    if found.status != "mapped":
+        return f"its {what} `{parent}` is not imported: {found.reason}"
+    return None
 
 
 _SRD_BOOK_NAMES = {normalise_name(srd): book for srd, book in SRD_SPELL_NAMES.items()}
@@ -642,6 +1401,8 @@ def _dnd_has(category: str, name: str, dnd_names: dict[str, str]) -> str | None:
         return None
     if found := dnd_names.get(normalise_name(name)) or dnd_names.get(compact_name(name)):
         return f"dnd-sheet has a {category} named '{found}'"
+    if category == CLASS and dnd_class(name.casefold()):
+        return f"dnd-sheet has a class named '{name}'"
     book_name = _SRD_BOOK_NAMES.get(normalise_name(name)) if category == "spell" else None
     if book_name and (found := dnd_names.get(normalise_name(book_name))):
         return f"dnd-sheet has a spell named '{found}' (the SRD calls it '{name}')"
@@ -653,6 +1414,10 @@ def _facts(category: str, data: dict) -> str:
         return f"level {data['level']} {data['school']}"
     if category == "item":
         return f"{data['item_type']}, {data['rarity']}"
+    if category == "species":
+        return f"size {data['size']}, speed {data['speed']}"
+    if category in ("subclass", CLASS):
+        return f"class {data.get('class')}"
     return f"prerequisite {data['prerequisite']}"
 
 
@@ -711,16 +1476,19 @@ def load_raw(raw_dir: Path) -> dict[tuple[str, str], list[dict]]:
 
 
 def load_dnd_names(path: Path) -> tuple[dict[str, dict[str, str]], str]:
-    """dnd-sheet's names per kind (by `normalise_name` and by `compact_name` → as dnd-sheet spells it; the first in
-    sorted order when several spellings normalise alike) and the dnd-sheet commit they were taken at."""
+    """dnd-sheet's English names per kind (by `normalise_name` and by `compact_name` → as dnd-sheet spells it; the
+    first in sorted order when several spellings normalise alike) and the dnd-sheet commit they were taken at:
+    spells, items and feats from `path` (`tools.open5e.dnd`), species and subclasses from the pinned dnd reference."""
     content = read_json(path)
     assert isinstance(content, dict)
+    found = {category: content.get(category, []) for category in PINNED_NAME_KINDS}
+    found |= {category: [en for _, en in dnd_names(category)] for category in ("species", "subclass")}
     names: dict[str, dict[str, str]] = {}
-    for kind in KINDS:
-        names[kind.category] = {}
-        for name in sorted(content.get(kind.category, [])):
-            names[kind.category].setdefault(normalise_name(name), name)
-            names[kind.category].setdefault(compact_name(name), name)
+    for category, listed in found.items():
+        names[category] = {}
+        for name in sorted(listed):
+            names[category].setdefault(normalise_name(name), name)
+            names[category].setdefault(compact_name(name), name)
     return names, str(content.get("dnd_sheet_commit", "?"))
 
 
@@ -733,12 +1501,13 @@ def write_batches(out_dir: Path, outcomes: Iterable[Outcome]) -> list[Path]:
     written: list[Path] = []
     for (category, document), records in sorted(by_file.items()):
         records.sort(key=lambda r: r["source_key"])
-        for start in range(0, len(records), BATCH_SIZE):
-            path = out_dir / category / f"{document}-{start // BATCH_SIZE + 1:03d}.en.json"
-            write_json(path, {"records": records[start : start + BATCH_SIZE]})
+        size = BATCH_SIZES.get(category, BATCH_SIZE)
+        for start in range(0, len(records), size):
+            path = out_dir / category / f"{document}-{start // size + 1:03d}.en.json"
+            write_json(path, {"records": records[start : start + size]})
             written.append(path)
-    for kind in KINDS:
-        for stale in sorted((out_dir / kind.category).glob("*.en.json")):
+    for category in CATEGORIES:
+        for stale in sorted((out_dir / category).glob("*.en.json")):
             if stale not in written:
                 stale.unlink()
     return written
@@ -766,19 +1535,19 @@ def report(
         head,
         "|---|---|---:|---:|---:|---:|---:|",
     ]
-    for kind in KINDS:
+    for category in CATEGORIES:
         for document in INCLUDED:
-            row = counts.get((document, kind.category))
+            row = counts.get((document, category))
             if row:
-                lines.append(_count_row(document, kind.category, row))
-    for kind in KINDS:
-        total = sum((row for (_, category), row in counts.items() if category == kind.category), Counter())
-        lines.append(_count_row("**all**", f"**{kind.category}**", total, bold=True))
+                lines.append(_count_row(document, category, row))
+    for category in CATEGORIES:
+        total = sum((row for (_, found), row in counts.items() if found == category), Counter())
+        lines.append(_count_row("**all**", f"**{category}**", total, bold=True))
     lines += ["", f"## Batches ({len(batches)} files)", ""]
     per_dir = Counter(path.parent.name for path in batches)
-    lines += [f"- `content/open5e/{kind.category}/`: {per_dir.get(kind.category, 0)}" for kind in KINDS]
+    lines += [f"- `content/open5e/{category}/`: {per_dir.get(category, 0)}" for category in CATEGORIES]
     sections = (
-        ("skipped-dnd", "Skipped: dnd-sheet already has the name"),
+        ("skipped-dnd", "Skipped: dnd-sheet already has it"),
         ("skipped-dup", "Skipped: the same name in another taken document"),
         ("unmappable", "Unmappable"),
     )
@@ -787,6 +1556,8 @@ def report(
         _list_section(lines, title, found, lambda o: o.reason)
     noted = [outcome for outcome in outcomes if outcome.status == "mapped" and outcome.note]
     _list_section(lines, "Imported although the name is shared (each keeps its own name)", noted, lambda o: o.note)
+    remarked = [outcome for outcome in outcomes if outcome.status == "mapped" and outcome.remark]
+    _list_section(lines, "Imported with a remark", remarked, lambda o: o.remark)
     _authors_section(lines, outcomes, documents or {})
     return "\n".join(lines) + "\n"
 
@@ -817,10 +1588,10 @@ def _list_section(lines: list[str], title: str, found: list[Outcome], why: Calla
     lines += ["", f"## {title} ({len(found)})", ""]
     if not found:
         lines.append("None.")
-    for kind in KINDS:
-        of_kind = [outcome for outcome in found if outcome.category == kind.category]
+    for category in CATEGORIES:
+        of_kind = [outcome for outcome in found if outcome.category == category]
         if of_kind:
-            lines += [f"### {kind.category} ({len(of_kind)})", ""]
+            lines += [f"### {category} ({len(of_kind)})", ""]
             lines += [f"- `{o.key}` {o.name}: {why(o)}" for o in sorted(of_kind, key=lambda o: o.key)]
             lines.append("")
     if lines[-1] == "":
@@ -857,8 +1628,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
     outcomes = run_map(args.raw_dir, args.out_dir, args.dnd_names)
     tally = Counter((o.category, o.status) for o in outcomes)
-    for kind in KINDS:
-        logger.info("%s: %s", kind.category, ", ".join(f"{s} {tally.get((kind.category, s), 0)}" for s in STATUSES))
+    for category in CATEGORIES:
+        logger.info("%s: %s", category, ", ".join(f"{s} {tally.get((category, s), 0)}" for s in STATUSES))
     logger.info("written to %s (report.md)", args.out_dir)
     return 0
 

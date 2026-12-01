@@ -455,3 +455,81 @@ def test_latest_numbers_of_what_the_reader_may_read(service):
     # Archived entries keep their last version (a character may have taken it), like `published_version`.
     assert service.latest_numbers(BOB, ids) == {shared.id: 2, own.id: 1, archived.id: 1}
     assert service.latest_numbers(ALICE, ids) == {shared.id: 2, hidden.id: 1, archived.id: 1}
+
+
+# --- subclass spells naming homebrew spells (Review Focus 4) ----------------------
+
+
+def subclass_naming(spell_id: str) -> Draft:
+    draft = fixture("subclass")
+    by_level = {"1": [{"name_en": "Bless"}], "3": [{"homebrew": spell_id}]}
+    return replace(draft, data={**draft.data, "subclass_spells": {"mode": "prepared", "by_level": by_level}})
+
+
+def a_spell(service, sub: str, visibility: Visibility = Visibility.PUBLIC, *, publish: bool = True) -> str:
+    entry = service.create(sub, "spell", spell())
+    if publish:
+        service.publish(sub, entry.id)
+    service.set_sharing(sub, entry.id, visibility, True)
+    return entry.id
+
+
+def test_subclass_spells_public_homebrew_spell_accepted(service, store):
+    spell_id = a_spell(service, BOB)
+    entry = service.create(ALICE, "subclass", subclass_naming(spell_id))
+
+    result = service.publish(ALICE, entry.id)
+
+    assert (result.n, result.changed, result.problems) == (1, True, [])
+    by_level = store.version(entry.id, 1).compendium["data"]["subclass_spells"]["by_level"]
+    assert by_level["3"] == [{"homebrew": spell_id}]
+
+
+@pytest.mark.parametrize(
+    "make",
+    [
+        pytest.param(lambda service: a_spell(service, ALICE, Visibility.PRIVATE), id="own-private"),
+        pytest.param(lambda service: a_spell(service, BOB, Visibility.PRIVATE), id="others-private"),
+        pytest.param(lambda service: a_spell(service, BOB, Visibility.LINK), id="by-link"),
+        pytest.param(lambda service: a_spell(service, BOB, publish=False), id="unpublished"),
+        pytest.param(lambda service: _archived(a_spell(service, BOB), service), id="archived"),
+        pytest.param(lambda service: _published(service.create(BOB, "feat", fixture("feat")).id, service), id="feat"),
+        pytest.param(lambda service: "hb-aaaaaaaaaa", id="unknown"),
+    ],
+)
+def test_subclass_spells_private_homebrew_spell_refused(service, store, make):
+    spell_id = make(service)
+    entry = service.create(ALICE, "subclass", subclass_naming(spell_id))
+
+    result = service.publish(ALICE, entry.id)
+
+    assert (result.n, result.changed) == (0, False)
+    assert [(p.path, p.code) for p in result.problems] == [
+        ("data.subclass_spells.by_level.3", "subclass_spell_unavailable")
+    ]
+    assert spell_id in result.problems[0].message_uk
+    assert store.latest(entry.id) is None
+
+
+def test_a_spell_made_private_later_stops_the_next_publish(service):
+    spell_id = a_spell(service, BOB)
+    entry = service.create(ALICE, "subclass", subclass_naming(spell_id))
+    assert service.publish(ALICE, entry.id).n == 1
+    service.set_sharing(BOB, spell_id, Visibility.PRIVATE, True)
+    service.edit(ALICE, entry.id, replace(subclass_naming(spell_id), name_uk="Інша назва"), entry.draft_rev)
+
+    result = service.publish(ALICE, entry.id)
+
+    assert result.n == 1
+    assert [p.code for p in result.problems] == ["subclass_spell_unavailable"]
+
+
+def _archived(entry_id: str, service) -> str:
+    service.archive(BOB, entry_id)
+    return entry_id
+
+
+def _published(entry_id: str, service) -> str:
+    service.publish(BOB, entry_id)
+    service.set_sharing(BOB, entry_id, Visibility.PUBLIC, True)
+    return entry_id

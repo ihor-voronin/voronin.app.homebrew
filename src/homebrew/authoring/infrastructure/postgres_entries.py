@@ -2,8 +2,8 @@
 `connection`: a `ConnectionPool.connection` or any callable returning a connection context manager that commits
 on exit (`lambda: psycopg.connect(url)`)."""
 
-from collections.abc import Callable
-from contextlib import AbstractContextManager
+from collections.abc import Callable, Collection, Iterator
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from datetime import datetime
 
 import psycopg
@@ -44,16 +44,32 @@ PUBLIC = (
     "SELECT e.id, e.author_sub, e.category, e.show_author, e.latest_version, v.published_at, "
     "v.compendium->>'name_uk', v.compendium->>'name_en', "
     "v.compendium->'data'->>'level', v.compendium->'data'->>'school', "
-    "v.compendium->'data'->>'rarity', v.compendium->'data'->>'item_type', s.game_system "
+    "v.compendium->'data'->>'rarity', v.compendium->'data'->>'item_type', s.game_system, "
+    "v.compendium->'data'->>'class', v.compendium->'data'->>'subrace_of', "
+    "v.compendium->'data'->'homebrew'->>'format' "
     "FROM entries e JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
     "LEFT JOIN entry_sources s ON s.entry_id = e.id "
     "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
 )
-#: The facet keys each category has: facet name -> key in the record's `data`.
+#: The names of the latest version of the public, published, live entries of one category (`public_names`).
+PUBLIC_NAMES = (
+    "SELECT e.id, v.compendium->>'name_uk', v.compendium->>'name_en' "
+    "FROM entries e JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
+    "WHERE e.category = %s AND e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
+    "ORDER BY e.id"
+)
+#: The key of a category's name lock (`name_lock`): a transaction-level advisory lock on its `hashtext`.
+NAME_LOCK = "homebrew-names:"
+#: The facet keys each category has: facet name -> key (path) in the record's `data`. A species' or subclass'
+#: parent and the builder's format are what dnd's catalog lists (`PublishingService.catalog`).
 FACET_KEYS = {
     "spell": {"level": "level", "school": "school"},
     "item": {"rarity": "rarity", "type": "item_type"},
+    "species": {"subrace_of": "subrace_of", "format": "homebrew.format"},
+    "subclass": {"class": "class", "format": "homebrew.format"},
 }
+#: Facets that are numbers (jsonb's `->>` gives text).
+INT_FACETS = frozenset({"level", "format"})
 
 
 class PostgresEntryStore:
@@ -169,15 +185,29 @@ class PostgresEntryStore:
             rows = conn.execute(SUMMARY + "WHERE e.id = ANY(%s)", (build, [str(i) for i in ids])).fetchall()
         return [EntrySummary(*row) for row in rows]
 
-    def public_entries(self) -> list[PublicEntry]:
+    def public_entries(self, categories: Collection[str] | None = None) -> list[PublicEntry]:
+        where, params = ("", ()) if categories is None else ("AND e.category = ANY(%s) ", (list(categories),))
         with self._connection() as conn:
-            rows = conn.execute(PUBLIC + "ORDER BY v.published_at DESC, e.id").fetchall()
+            rows = conn.execute(PUBLIC + where + "ORDER BY v.published_at DESC, e.id", params).fetchall()
         return [_public(row) for row in rows]
 
     def public_entry(self, entry_id: str) -> PublicEntry | None:
         with self._connection() as conn:
             row = conn.execute(PUBLIC + "AND e.id = %s", (str(entry_id),)).fetchone()
         return _public(row) if row else None
+
+    def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
+        with self._connection() as conn:
+            rows = conn.execute(PUBLIC_NAMES, (category,)).fetchall()
+        return [(row[0], row[1], row[2]) for row in rows]
+
+    @contextmanager
+    def name_lock(self, category: str) -> Iterator["PostgresEntryStore"]:
+        """`pg_advisory_xact_lock` of `NAME_LOCK || category`, taken first in the transaction and held until it
+        ends: the second holder waits, then reads what the first committed (READ COMMITTED reads per statement)."""
+        with self._connection() as conn, conn.transaction():
+            conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (NAME_LOCK + category,))
+            yield PostgresEntryStore(lambda: nullcontext(conn))
 
     def versions_of(self, wanted: list[tuple[str, int]]) -> list[EntryVersion]:
         if not wanted:
@@ -338,13 +368,27 @@ def _hash_columns(draft_hash: DraftHash | None, draft_rev: int) -> tuple[str | N
 
 def _public(row: tuple) -> PublicEntry:
     id_, author_sub, category, show_author, latest, published, name_uk, name_en = row[:8]
-    level, school, rarity, item_type, game_system = row[8:]
-    found = {"level": level, "school": school, "rarity": rarity, "type": item_type}
+    level, school, rarity, item_type, game_system, dnd_class, subrace_of, record_format = row[8:]
+    found = {
+        "level": level,
+        "school": school,
+        "rarity": rarity,
+        "type": item_type,
+        "class": dnd_class,
+        "subrace_of": subrace_of,
+        "format": record_format,
+    }
     facets: dict[str, str | int] = {}
     for facet in FACET_KEYS.get(category, {}):
         value = found[facet]
-        if value is not None:
-            facets[facet] = int(value) if facet == "level" else value
+        if value is None:
+            continue
+        if facet in INT_FACETS:
+            if not value.lstrip("-").isdigit():
+                continue  # not a whole number (the builder writes one; a hand-made record may not)
+            facets[facet] = int(value)
+        else:
+            facets[facet] = value
     return PublicEntry(
         id_, author_sub, category, show_author, latest, published, name_uk, name_en, facets, game_system
     )

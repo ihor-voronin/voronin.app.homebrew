@@ -1,0 +1,1405 @@
+[
+  {
+    "key": "toh_alseid",
+    "is_subspecies": false,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Dexterity score increases by 2, and your Wisdom score increases by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Speed",
+        "desc": "Alseid are fast for their size, with a base walking speed of 40 feet.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Darkvision",
+        "desc": "Accustomed to the limited light beneath the forest canopy, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Age",
+        "desc": "Alseid reach maturity by the age of 20. They can live well beyond 100 years, but it is unknown just how old they can become.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Alignment",
+        "desc": "Alseid are generally chaotic, flowing with the unpredictable whims of nature, though variations are common, particularly among those rare few who leave their people.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Size",
+        "desc": "Alseid stand over 6 feet tall and weigh around 300 pounds. Your size is Medium.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Languages",
+        "desc": "You can speak, read, and write Common and Elvish.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Alseid Weapon Training",
+        "desc": "You have proficiency with spears and shortbows.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Light Hooves",
+        "desc": "You have proficiency in the Stealth skill.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Quadruped",
+        "desc": "The mundane details of the structures of humanoids can present considerable obstacles for you. You have to squeeze when moving through trapdoors, manholes, and similar structures even when a Medium humanoid wouldn't have to squeeze. In addition, ladders, stairs, and similar structures are difficult terrain for you.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Woodfriend",
+        "desc": "When in a forest, you leave no tracks and can automatically discern true north.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Alseid",
+    "desc": "Your alseid character has certain characteristics in common with all other alseid.",
+    "subspecies_of": null,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_catfolk",
+    "is_subspecies": false,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Dexterity score increases by 2.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Speed",
+        "desc": "Your base walking speed is 30 feet.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Darkvision",
+        "desc": "You have a cat's keen senses, especially in the dark. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Age",
+        "desc": "Catfolk mature at the same rate as humans and can live just past a century.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Alignment",
+        "desc": "Catfolk tend toward two extremes. Some are free-spirited and chaotic, letting impulse and fancy guide their decisions. Others are devoted to duty and personal honor. Typically, catfolk deem concepts such as good and evil as less important than freedom or their oaths.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Size",
+        "desc": "Catfolk have a similar stature to humans but are generally leaner and more muscular. Your size is Medium",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Languages",
+        "desc": "You can speak, read, and write Common.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Cat's Claws",
+        "desc": "Your sharp claws can cut with ease. Your claws are natural melee weapons, which you can use to make unarmed strikes. When you hit with a claw, your claw deals slashing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Hunter's Senses",
+        "desc": "You have proficiency in the Perception and Stealth skills.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Catfolk",
+    "desc": "Your catfolk character has the following traits.",
+    "subspecies_of": null,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_malkin",
+    "is_subspecies": true,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Intelligence score increases by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Curiously Clever",
+        "desc": "You have proficiency in the Investigation skill.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Charmed Curiosity",
+        "desc": "When you roll a 1 on the d20 for a Dexterity check or saving throw, you can reroll the die and must use the new roll.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Malkin",
+    "desc": "It's often said curiosity killed the cat, and this applies with equal frequency to catfolk. As a malkin catfolk you are adept at finding clever solutions to escape difficult situations, even (or perhaps especially) situations of your own making. Your diminutive size also gives you an uncanny nimbleness that helps you avoid the worst consequences of your intense inquisitiveness. Most often found in densely populated regions, these catfolk are as curious about the comings and goings of other humanoids as they are about natural or magical phenomena and artifacts. While malkins are sometimes referred to as \"housecats\" by other humanoids and even by other catfolk, doing so in a malkin's hearing is a surefire way to get a face full of claws…",
+    "subspecies_of": "toh_catfolk",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_pantheran",
+    "is_subspecies": true,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Wisdom score increases by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Hunter's Charge",
+        "desc": "Once per turn, if you move at least 10 feet toward a target and hit it with a melee weapon attack in the same turn, you can use a bonus action to attack that creature with your Cat's Claws. You can use this trait a number of times per day equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "One With the Wilds",
+        "desc": "You have proficiency in one of the following skills of your choice: Insight, Medicine, Nature, or Survival.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Pantheran",
+    "desc": "Pantheran catfolk are a wise, observant, and patient people who pride themselves on being resourceful and self-sufficient. Less social than many others of their kind, these catfolk typically dwell in small, close-knit family groups in the forests, jungles, and grasslands of the world, away from larger population centers or cities. Their family clans teach the importance of living off of and protecting the natural world, and pantherans act swiftly and mercilessly when their forest homes are threatened by outside forces. Conversely, pantherans can be the most fierce and loyal of neighbors to villages who respect nature and who take from the land and forest no more than they need. As a pantheran, you value nature and kinship, and your allies know they can count on your wisdom and, when necessary, your claws.",
+    "subspecies_of": "toh_catfolk",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_minotaur",
+    "is_subspecies": false,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Strength score increases by 2, and your Constitution score increases by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Speed",
+        "desc": "Your base walking speed is 30 feet.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Darkvision",
+        "desc": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Age",
+        "desc": "Minotaurs age at roughly the same rate as humans but mature 3 years earlier. Childhood ends around the age of 10 and adulthood is celebrated at 15.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Alignment",
+        "desc": "Minotaurs possess a wide range of alignments, just as humans do. Mixing a love for personal freedom and respect for history and tradition, the majority of minotaurs fall into neutral alignments.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Size",
+        "desc": "Adult males can reach a height of 7 feet, with females averaging 3 inches shorter. Your size is Medium.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Languages",
+        "desc": "You can speak, read, and write Common and Minotaur.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Natural Attacks",
+        "desc": "Your horns are sturdy and sharp. Your horns are a natural melee weapon, which you can use to make unarmed strikes. When you hit with your horns, they deal piercing damage equal to 1d6 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Charge",
+        "desc": "Once per turn, if you move at least 10 feet toward a target and hit it with a horn attack in the same turn, you deal an extra 1d6 piercing damage and you can shove the target up to 5 feet as a bonus action. At 11th level, when you shove a creature with Charge, you can push it up to 10 feet instead. You can use this trait a number of times per day equal to your Constitution modifier (minimum of once), and you regain all expended uses when you finish a long rest.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Labyrinth Sense",
+        "desc": "You can retrace without error any path you have previously taken, with no ability check.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Minotaur",
+    "desc": "Your minotaur character has certain characteristics in common with all other minotaurs.",
+    "subspecies_of": null,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_bhain-kwai",
+    "is_subspecies": true,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Constitution score increases by 2, and your Strength score increases by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Strong Back",
+        "desc": "Your carrying capacity is your Strength score multiplied by 20, instead of by 15.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Wetland Dweller",
+        "desc": "You are adapted to your home terrain. Difficult terrain composed of mud or from wading through water up to waist deep doesn't cost you extra movement. You have a swimming speed of 25 feet.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Bhain Kwai",
+    "desc": "You are a minotaur adapted to life in the bogs and wetlands of the world.",
+    "subspecies_of": "toh_minotaur",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_drow",
+    "is_subspecies": false,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Intelligence score increases by 2.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Speed",
+        "desc": "Your base walking speed is 30 feet.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Superior Darkvision",
+        "desc": "Accustomed to life in the darkest depths of the world, you can see in dim light within 120 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Age",
+        "desc": "Drow physically mature at the same rate as humans, but they aren't considered adults until they reach the age of 50. They typically live to be around 500.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Alignment",
+        "desc": "Drow believe in reason and rationality, which leads them to favor lawful activities. However, their current dire situation makes them more prone than their ancestors to chaotic behavior. Their vicious fight for survival makes them capable of doing great evil in the name of self-preservation, although they are not, by nature, prone to evil in other circumstances.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Size",
+        "desc": "Drow are slightly shorter and slimmer than humans. Your size is Medium.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Languages",
+        "desc": "You can speak, read, and write Elvish and your choice of Common or Undercommon.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Fey Ancestry",
+        "desc": "You have advantage on saving throws against being charmed, and magic can't put you to sleep.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Mind of Steel",
+        "desc": "You understand the complexities of minds, as well as the magic that can affect them. You have advantage on Wisdom, Intelligence, and Charisma saving throws against spells.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Sunlight Sensitivity",
+        "desc": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Drow",
+    "desc": "Your drow character has certain characteristics in common with all other drow.",
+    "subspecies_of": null,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_delver",
+    "is_subspecies": true,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Strength or Dexterity score increases by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Rapport with Insects",
+        "desc": "Your caste's years of working alongside the giant spiders and beetles that your people utilized in building and defending cities has left your caste with an innate affinity with the creatures. You can communicate simple ideas with insect-like beasts with an Intelligence of 3 or lower, such as spiders, beetles, wasps, scorpions, and centipedes. You can understand them in return, though this understanding is often limited to knowing the creature's current or most recent state, such as “hungry,” “content,” or “in danger.” Delver drow often keep such creatures as pets, mounts, or beasts of burden.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Specialized Training",
+        "desc": "You are proficient in one skill and one tool of your choice.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Martial Excellence",
+        "desc": "You are proficient with one martial weapon of your choice and with light armor.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Delver",
+    "desc": "You are one of the workers whose labors prop up most of drow society. You were trained from birth to follow orders and serve the collective. You learned your trade well, whether it was building or fighting or erecting the traps that protected passages to your population centers.",
+    "subspecies_of": "toh_drow",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_mushroomfolk",
+    "is_subspecies": false,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Wisdom score increases by 2.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Speed",
+        "desc": "Your base walking speed is 30 feet.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Darkvision",
+        "desc": "Accustomed to life underground, you can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Age",
+        "desc": "Mushroomfolk reach maturity by the age of 5 and rarely live longer than 50 years.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Alignment",
+        "desc": "The limited interaction mushroomfolk have with other creatures leaves them with a fairly neutral view of the world in terms of good and evil, while their societal structure makes them more prone to law than chaos.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Size",
+        "desc": "A mushroomfolk's size is determined by its subrace.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Languages",
+        "desc": "You can speak, read, and write Mushroomfolk and your choice of Common or Undercommon.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Fungoid Form",
+        "desc": "You are a humanoid, though the fungal nature of your body and your unique diet of decayed vegetable and animal matter marks you with some plant-like characteristics. You have advantage on saving throws against poison, and you have resistance to poison damage. In addition, you are immune to disease.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Hardy Survivor",
+        "desc": "Your upbringing in mushroomfolk society has taught you how to defend yourself and find food. You have proficiency in the Survival skill.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Subrace",
+        "desc": "Three subraces of mushroomfolk are known to wander the world: acid cap, favored, and morel. Choose one of these subraces.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Mushroomfolk",
+    "desc": "Your mushroomfolk character has characteristics in common with all other mushroomfolk.",
+    "subspecies_of": null,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_acid-cap",
+    "is_subspecies": true,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Strength score increases by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Acid Cap Resistance",
+        "desc": "You have resistance to acid damage.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Acid Spores",
+        "desc": "When you are hit by a melee weapon attack within 5 feet of you, you can use your reaction to emit acidic spores. If you do, the attacker takes acid damage equal to half your level (rounded up). You can use your acid spores a number of times equal to your Constitution modifier (a minimum of once). You regain any expended uses when you finish a long rest.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Clan Athlete",
+        "desc": "You have proficiency in the Athletics skill.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Acid Cap",
+    "desc": "You were one of the warriors and guardians of your clan, using your strength and acid spores to protect your clanmates and your territory.",
+    "subspecies_of": "toh_mushroomfolk",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_erina",
+    "is_subspecies": false,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Dexterity score increases by 2, and you can choose to increase either your Wisdom or Charisma score by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Speed",
+        "desc": "Your base walking speed is 25 feet.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Darkvision",
+        "desc": "Accustomed to life in the dark burrows of your people, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Age",
+        "desc": "Erina reach maturity around 15 years and can live up to 60 years, though some erina burrow elders have memories of events which suggest erina can live much longer.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Alignment",
+        "desc": "Erina are good-hearted and extremely social creatures who have a difficult time adapting to the laws of other species.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Size",
+        "desc": "Erina average about 3 feet tall and weigh about 50 pounds. Your size is Small.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Languages",
+        "desc": "You can speak Erina and either Common or Sylvan.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Hardy",
+        "desc": "The erina diet of snakes and venomous insects has made them hardy. You have advantage on saving throws against poison, and you have resistance against poison damage.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Spines",
+        "desc": "Erina grow needle-sharp spines in small clusters atop their heads and along their backs. While you are grappling a creature or while a creature is grappling you, the creature takes 1d4 piercing damage at the start of your turn.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Keen Senses",
+        "desc": "You have proficiency in the Perception skill.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Digger",
+        "desc": "You have a burrowing speed of 20 feet, but you can use it to move through only earth and sand, not mud, ice, or rock.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Erina",
+    "desc": "Your erina character has traits which complement its curiosity, sociability, and fierce nature.",
+    "subspecies_of": null,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_gearforged",
+    "is_subspecies": false,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Two different ability scores of your choice increase by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Speed",
+        "desc": "Your base walking speed is determined by your Race Chassis.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Age",
+        "desc": "The soul inhabiting a gearforged can be any age. As long as its new body is kept in good repair, there is no known limit to how long it can function.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Alignment",
+        "desc": "No single alignment typifies gearforged, but most gearforged maintain the alignment they had before becoming gearforged.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Size",
+        "desc": "Your size is determined by your Race Chassis.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Languages",
+        "desc": "You can speak, read, and write Common, Machine Speech (a whistling, clicking language that's incomprehensible to non-gearforged), and a language associated with your Race Chassis.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Construct Resilience",
+        "desc": "Your body is constructed, which frees you from some of the limits of fleshand- blood creatures. You have resistance to poison damage, you are immune to disease, and you have advantage on saving throws against being poisoned.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Construct Vitality",
+        "desc": "You don't need to eat, drink, or breathe, and you don't sleep the way most creatures do. Instead, you enter a dormant state where you resemble a statue and remain semiconscious for 6 hours a day. During this time, the magic in your soul gem and everwound springs slowly repairs the day's damage to your mechanical body. While in this dormant state, you have disadvantage on Wisdom (Perception) checks. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Living Construct",
+        "desc": "Your consciousness and soul reside within a soul gem to animate your mechanical body. As such, you are a living creature with some of the benefits and drawbacks of a construct. Though you can regain hit points from spells like cure wounds, you can also be affected by game effects that specifically target constructs, such as the shatter spell. As long as your soul gem remains intact, game effects that raise a creature from the dead work on you as normal, repairing the damaged pieces of your mechanical body (restoring lost sections only if the spell normally restores lost limbs) and returning you to life as a gearforged. Alternatively, if your body is destroyed but your soul gem and memory gears are intact, they can be installed into a new body with a ritual that takes one day and 10,000 gp worth of materials. If your soul gem is destroyed, only a wish spell can restore you to life, and you return as a fully living member of your original race.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Race Chassis",
+        "desc": "Four races are known to create unique gearforged, building mechanical bodies similar in size and shape to their people: dwarf, gnome, human, and kobold. Choose one of these forms.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Gearforged",
+    "desc": "The range of gearforged anatomy in all its variants is remarkable, but all gearforged share some common parts.",
+    "subspecies_of": null,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_human-chassis",
+    "is_subspecies": true,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "One ability score of your choice increases by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Adaptable Acumen",
+        "desc": "You gain proficiency in two skills or tools of your choice. Choose one of those skills or tools or another skill or tool proficiency you have. Your proficiency bonus is doubled for any ability check you make that uses the chosen skill or tool.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Inspired Ingenuity",
+        "desc": "When you roll a 9 or lower on the d20 for an ability check, you can use a reaction to change the roll to a 10. You can't use this trait again until you finish a short or long rest.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Human Chassis",
+    "desc": "As humans invented the first gearforged, it should be no surprise that the human chassis remains the one that is most frequently encountered. However, it would be a mistake to assume that simply because the original chassis is more commonplace that there is anything common about them. While dwarves, gnomes, and kobolds have made clever additions and changes to the base model, the human chassis remains extremely versatile and is battle-proven.",
+    "subspecies_of": "toh_gearforged",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_shade",
+    "is_subspecies": false,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [],
+    "name": "Shade",
+    "desc": "Your shade character has a number of traits that arise from being a shade as well as a few drawn from life.",
+    "subspecies_of": null,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "open5e_stoor-halfling",
+    "is_subspecies": true,
+    "document": {
+      "name": "Open5e Originals",
+      "key": "open5e",
+      "type": "SOURCE",
+      "display_name": "Open5e Originals",
+      "publisher": {
+        "name": "Open5e",
+        "key": "open5e"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://open5e.com/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "**_Ability Score Increase._** Your Constitution score increases by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Stoor Hardiness",
+        "desc": "You gain resistance to poison damage, and you make saving throws against poison with advantage.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Stoor Halfling",
+    "desc": "Stoor halflings earn their moniker from an archaic word for \"strong\" or \"large,\" and indeed the average stoor towers some six inches taller than their lightfoot cousins. They are also particularly hardy by halfling standards, famous for being able to hold down the strongest dwarven ales, for which they have also earned a reputation of relative boorishness. Still, most stoor halflings are good natured and simple folk, and any lightfoot would be happy to have a handful of stoor cousins to back them up in a barroom brawl.",
+    "subspecies_of": "srd_halfling",
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_derro",
+    "is_subspecies": false,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Dexterity score increases by 2.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Speed",
+        "desc": "Derro are fast for their size. Your base walking speed is 30 feet.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Superior Darkvision",
+        "desc": "Accustomed to life underground, you can see in dim light within 120 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Age",
+        "desc": "Derro reach maturity by the age of 15 and live to be around 75.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Alignment",
+        "desc": "The derro's naturally unhinged minds are nearly always chaotic, and many, but not all, are evil.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Size",
+        "desc": "Derro stand between 3 and 4 feet tall with slender limbs and wide shoulders. Your size is Small.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Languages",
+        "desc": "You can speak, read, and write Dwarvish and your choice of Common or Undercommon.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Eldritch Resilience",
+        "desc": "You have advantage on Constitution saving throws against spells.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Sunlight Sensitivity",
+        "desc": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Derro",
+    "desc": "Your derro character has certain characteristics in common with all other derro.",
+    "subspecies_of": null,
+    "crossreferences": {
+      "to": []
+    }
+  },
+  {
+    "key": "toh_far-touched",
+    "is_subspecies": true,
+    "document": {
+      "name": "Tome of Heroes",
+      "key": "toh",
+      "type": "SOURCE",
+      "display_name": "Tome of Heroes",
+      "publisher": {
+        "name": "Kobold Press",
+        "key": "kobold-press"
+      },
+      "gamesystem": {
+        "name": "5th Edition 2014",
+        "key": "5e-2014"
+      },
+      "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/"
+    },
+    "traits": [
+      {
+        "name": "Ability Score Increase",
+        "desc": "Your Charisma score increases by 1.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Insanity",
+        "desc": "You have advantage on saving throws against being charmed or frightened. In addition, you can read and understand Void Speech, but you can speak only a few words of the dangerous and maddening language—the words necessary for using the spells in your Mad Fervor trait.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      },
+      {
+        "name": "Mad Fervor",
+        "desc": "The driving force behind your insanity has blessed you with a measure of its power. You know the vicious mockery cantrip. When you reach 3rd level, you can cast the enthrall spell with this trait, and starting at 5th level, you can cast the fear spell with it. Once you cast a non-cantrip spell with this trait, you can't do so again until you finish a long rest. Charisma is your spellcasting ability for these spells. If you are using Deep Magic for 5th Edition, these spells are instead crushing curse, maddening whispers, and alone, respectively.",
+        "type": null,
+        "order": null,
+        "crossreferences": {
+          "to": []
+        }
+      }
+    ],
+    "name": "Far-Touched",
+    "desc": "You grew up firmly ensconced in the mad traditions of the derro, your mind touched by the raw majesty and power of your society's otherworldly deities. Your abilities in other areas have made you more than a typical derro, of course. But no matter how well-trained and skilled you get in other magical or martial arts, the voices of your gods forever reverberate in your ears, driving you forward to do great or terrible things.",
+    "subspecies_of": "toh_derro",
+    "crossreferences": {
+      "to": []
+    }
+  }
+]

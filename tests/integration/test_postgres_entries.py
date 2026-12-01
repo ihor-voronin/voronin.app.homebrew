@@ -4,6 +4,8 @@ The store connects as the app role: what works here works in production."""
 from __future__ import annotations
 
 import json
+import threading
+import time
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,10 +23,12 @@ from homebrew.authoring.domain.entry import (
     Visibility,
     source_entry_id,
 )
-from homebrew.authoring.domain.errors import StaleDraft, VersionConflict
+from homebrew.authoring.domain.errors import NameTaken, StaleDraft, VersionConflict
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
-from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore
+from homebrew.authoring.infrastructure.postgres_entries import NAME_LOCK, PostgresEntryStore
 from homebrew.db import migrate as migrations
+from homebrew.publishing.application.service import PublishingService
+from homebrew.publishing.domain.errors import NotServed
 from homebrew.shared.clock import SystemClock
 from homebrew.shared.events import EventBus
 from homebrew.shared.system_authors import OPEN_MATERIALS_SUB
@@ -190,6 +194,79 @@ def test_reassign(store: PostgresEntryStore) -> None:
     assert store.count_by_author(ALICE) == 0
     assert store.count_by_author(BOB) == 2
     assert store.get("hb-aaaaaaaaaa").author_sub == BOB
+
+
+def test_public_entries_of_species_and_subclasses_carry_parent_and_format(store: PostgresEntryStore) -> None:
+    """dnd's catalog reads these facets (`PublishingService.catalog`), picked out of the jsonb in SQL; the category
+    filter scans only what a catalog query needs."""
+    moment = datetime(2026, 11, 30, 9, tzinfo=UTC)
+    base = {"name_uk": "Інеєрод", "data": {"subrace_of": None, "homebrew": {"format": 2, "features": []}}}
+    child = {"name_uk": "Глибинний", "data": {"subrace_of": "homebrew/species/hb-aaaaaaaaaa", "homebrew": {}}}
+    sub = {"name_uk": "Сторож", "data": {"class": "fighter", "level": 3, "homebrew": {"format": 2}}}
+    spell = {"name_uk": "Назва", "data": {"level": 2, "school": "evocation"}}
+    rows = {
+        "hb-aaaaaaaaaa": ("species", base),
+        "hb-aaaaaaaaab": ("species", child),
+        "hb-aaaaaaaaac": ("subclass", sub),
+        "hb-aaaaaaaaad": ("spell", spell),
+    }
+    for entry_id, (category, compendium) in rows.items():
+        store.create(replace(new_entry(entry_id, visibility=Visibility.PUBLIC), category=category))
+        store.add_version(EntryVersion(entry_id, 1, compendium, None, f"h{entry_id}", moment))
+
+    found = {p.id: p.facets for p in store.public_entries()}
+    species = {p.id for p in store.public_entries(["species"])}
+    subclasses = {p.id for p in store.public_entries(("subclass", "class"))}
+
+    assert found == {
+        "hb-aaaaaaaaaa": {"format": 2},
+        "hb-aaaaaaaaab": {"subrace_of": "homebrew/species/hb-aaaaaaaaaa"},
+        "hb-aaaaaaaaac": {"class": "fighter", "format": 2},
+        "hb-aaaaaaaaad": {"level": 2, "school": "evocation"},
+    }
+    assert species == {"hb-aaaaaaaaaa", "hb-aaaaaaaaab"}
+    assert subclasses == {"hb-aaaaaaaaac"}
+    assert store.public_entries([]) == []
+
+
+def test_dnd_catalog_and_record_on_postgres(store: PostgresEntryStore) -> None:
+    """The catalog list and a record through the publishing service, on the real store."""
+    contract = JsonFormatContract.load(repo_contract_dir())
+    authoring = AuthoringService(store, contract, SystemClock(), EventBus())
+    publishing = PublishingService(_NoLibrary(), authoring, None)
+    parent = authoring.create(ALICE, "species", fixture("species"))
+    assert authoring.publish(ALICE, parent.id).problems == []
+    authoring.set_sharing(ALICE, parent.id, Visibility.PUBLIC, True)
+    draft = fixture("species")
+    child_draft = replace(
+        draft,
+        name_uk="Глибинний інеєрод",
+        name_en="Deep Frostborn",
+        data={**draft.data, "subrace_of": f"homebrew/species/{parent.id}", "size": None, "speed": None},
+        mechanics={**draft.mechanics, "subrace_of": f"homebrew/species/{parent.id}", "size": [], "speed": None},
+    )
+    child = authoring.create(ALICE, "species", child_draft)
+    assert authoring.publish(ALICE, child.id).problems == []
+    authoring.set_sharing(ALICE, child.id, Visibility.PUBLIC, True)
+
+    listed = publishing.catalog("species", None)
+
+    assert [(item.id, item.subrace_of) for item in listed.items] == sorted(
+        [(parent.id, None), (child.id, f"homebrew/species/{parent.id}")]
+    )
+    record = publishing.entry("dnd-catalog", child.id, 1)
+    assert record.compendium["data"]["homebrew"]["format"] == 2
+    authoring.set_sharing(ALICE, parent.id, Visibility.LINK, True)
+    assert [item.id for item in publishing.catalog("species", None).items] == []
+    with pytest.raises(NotServed):
+        publishing.entry("dnd-catalog", parent.id, 1)
+
+
+class _NoLibrary:
+    """The catalog and the record never read a player's library (the service's `LibraryService`)."""
+
+    def __getattr__(self, name: str):
+        raise AssertionError(f"library store used: {name}")
 
 
 def test_service_on_postgres(store: PostgresEntryStore) -> None:
@@ -368,3 +445,82 @@ def test_credits_of_many_entries_in_one_go_on_postgres(store: PostgresEntryStore
     }
     assert store.credits(["hb-cccccccccc"], 1) == {}  # out of reach
     assert store.credits([], 20) == {}
+
+
+# --- names of public species and subclasses (wave 2) -----------------------------------------------------------------
+
+
+def test_public_names(store: PostgresEntryStore) -> None:
+    moment = datetime(2026, 12, 1, 9, tzinfo=UTC)
+    ids = {key: f"hb-aaaaaaaaa{key}" for key in "abcdef"}
+    kinds = {"a": Visibility.PUBLIC, "b": Visibility.PRIVATE, "c": Visibility.LINK, "d": Visibility.PUBLIC}
+    for key, visibility in kinds.items():
+        store.create(replace(new_entry(ids[key], visibility=visibility), category="species"))
+        store.add_version(EntryVersion(ids[key], 1, {"name_uk": "Вид", "name_en": "Kind"}, None, f"h{key}", moment))
+    store.add_version(EntryVersion(ids["a"], 2, {"name_uk": "Нова", "name_en": "New"}, None, "ha2", moment))
+    store.archive(ids["d"], moment)
+    store.create(replace(new_entry(ids["e"], visibility=Visibility.PUBLIC), category="species"))  # unpublished
+    store.create(replace(new_entry(ids["f"], visibility=Visibility.PUBLIC), category="subclass"))
+    store.add_version(EntryVersion(ids["f"], 1, {"name_uk": "Підклас"}, None, "hf", moment))
+
+    assert store.public_names("species") == [(ids["a"], "Нова", "New")]  # the latest version's names
+    assert store.public_names("subclass") == [(ids["f"], "Підклас", None)]
+    assert store.public_names("class") == []
+
+
+def test_name_lock_is_one_transaction(store: PostgresEntryStore) -> None:
+    store.create(new_entry("hb-aaaaaaaaaa"))
+
+    with pytest.raises(RuntimeError), store.name_lock("species") as held:
+        held.set_sharing("hb-aaaaaaaaaa", Visibility.PUBLIC, True)
+        assert held.get("hb-aaaaaaaaaa").visibility is Visibility.PUBLIC  # its own write
+        assert store.get("hb-aaaaaaaaaa").visibility is Visibility.LINK  # not committed yet
+        raise RuntimeError("refused")
+    assert store.get("hb-aaaaaaaaaa").visibility is Visibility.LINK  # rolled back
+
+    with store.name_lock("species") as held:
+        held.set_sharing("hb-aaaaaaaaaa", Visibility.PUBLIC, True)
+    assert store.get("hb-aaaaaaaaaa").visibility is Visibility.PUBLIC
+
+
+def _waiting_on_advisory_locks(pg: Postgres) -> int:
+    with psycopg.connect(pg.app_url, autocommit=True) as connection:
+        query = "SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND NOT granted"
+        return connection.execute(query).fetchone()[0]
+
+
+def test_two_concurrent_publishes_of_one_name_one_refused(store: PostgresEntryStore, pg: Postgres) -> None:
+    """Review Focus 2: the name check and the version share one transaction under the category's lock. Both
+    publishes are held at the lock (after building and reading what they can outside it), then let go together:
+    the second to take it reads the first's committed version and is refused."""
+    service = AuthoringService(store, JsonFormatContract.load(repo_contract_dir()), SystemClock(), EventBus())
+    entries = []
+    for sub in (ALICE, BOB):
+        entry = service.create(sub, "species", fixture("species"))
+        service.set_sharing(sub, entry.id, Visibility.PUBLIC, True)  # nothing published yet: nothing checked
+        entries.append((sub, entry.id))
+    outcomes: list[object] = []
+
+    def publish(sub: str, entry_id: str) -> None:
+        try:
+            outcomes.append(service.publish(sub, entry_id).n)
+        except NameTaken as taken:
+            outcomes.append(taken)
+
+    threads = [threading.Thread(target=publish, args=pair) for pair in entries]
+    with psycopg.connect(pg.app_url) as holder:  # holds the species name lock until it commits
+        holder.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (NAME_LOCK + "species",))
+        for thread in threads:
+            thread.start()
+        deadline = time.monotonic() + 30
+        while _waiting_on_advisory_locks(pg) < 2 and time.monotonic() < deadline:
+            time.sleep(0.05)
+        assert _waiting_on_advisory_locks(pg) == 2
+    for thread in threads:
+        thread.join(30)
+
+    assert sorted(type(outcome).__name__ for outcome in outcomes) == ["NameTaken", "int"]
+    [refused] = [outcome for outcome in outcomes if isinstance(outcome, NameTaken)]
+    assert refused.name == "Інеєрод"
+    assert len(store.public_names("species")) == 1
+    assert sum(store.latest(entry_id) is not None for _, entry_id in entries) == 1

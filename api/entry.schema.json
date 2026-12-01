@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homebrew.voronin.app/api/entry.schema.json",
+  "title": "dnd entry record",
+  "description": "GET /api/v1/dnd/entries/{id}?version=n: one published version of a public entry, any category; exactly an item of GET /api/v1/library. The records themselves follow dnd's contract (compendium-entry and mechanics formats, pinned in this repo's contract/). compendium and mechanics never change for a version (Cache-Control: private, max-age=31536000, immutable); source/based_on can be corrected without a new version: keep the credit validated at pick time, take current credits from the list or /library.",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "version",
+    "compendium",
+    "mechanics"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^hb-[a-z2-7]{10}$"
+    },
+    "category": {
+      "enum": [
+        "class",
+        "subclass",
+        "species",
+        "background",
+        "feat",
+        "optionalfeature",
+        "spell",
+        "item"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "compendium": {
+      "type": "object",
+      "description": "The compendium record (dnd's compendium-entry/1); species and subclasses of the current builder carry data.homebrew.format = 2.",
+      "required": [
+        "id",
+        "category",
+        "name_uk"
+      ]
+    },
+    "mechanics": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The mechanics record, null for categories without one (spells, items, …)."
+    },
+    "source": {
+      "$ref": "#/$defs/credit",
+      "description": "Present only for an open material."
+    },
+    "based_on": {
+      "$ref": "#/$defs/credit",
+      "description": "Present only for a user's fork of an open material."
+    }
+  },
+  "$defs": {
+    "credit": {
+      "type": "object",
+      "description": "What an open license asks to credit; document_key anchors https://homebrew.voronin.app/licenses.",
+      "required": [
+        "document_key",
+        "document_title",
+        "publisher",
+        "authors",
+        "game_system",
+        "license",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string",
+          "description": "May be empty."
+        },
+        "authors": {
+          "type": "string",
+          "description": "One string as the source gives it (may be empty), not a list."
+        },
+        "game_system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "enum": [
+            "CC-BY-4.0",
+            "OGL-1.0a",
+            "ORC"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        }
+      }
+    }
+  }
+}

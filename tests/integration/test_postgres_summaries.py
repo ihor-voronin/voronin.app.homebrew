@@ -17,8 +17,9 @@ from conftest import Postgres
 from psycopg.types.json import Jsonb
 
 from homebrew.authoring.application.service import VERSIONS_PER_QUERY, AuthoringService
+from homebrew.authoring.domain.build import ABILITIES, build_records, dnd_parent
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.entry import NO_BUILD, DraftHash, EntryVersion, HomebrewEntry, Visibility
+from homebrew.authoring.domain.entry import NO_BUILD, DraftHash, EntryVersion, HomebrewEntry, Visibility, content_hash
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore
 from homebrew.db import migrate as migrations
@@ -261,7 +262,7 @@ def test_list_paths_query_counts(pg: Postgres) -> None:
 # --- a species through jsonb ---------------------------------------------------------
 
 
-@pytest.mark.parametrize("subrace_of", [None, "Frostborn"])
+@pytest.mark.parametrize("subrace_of", [None, "halfling"])
 def test_species_saved_to_postgres_and_read_back_publishes(store: PostgresEntryStore, subrace_of: str | None) -> None:
     """The real reproduction: jsonb gives the draft's `data.ability_increases` back as wisdom, charisma, strength…
     The records are built in the contract's order anyway, so the entry publishes (and so do entries saved before)."""
@@ -275,8 +276,18 @@ def test_species_saved_to_postgres_and_read_back_publishes(store: PostgresEntryS
     result = authoring.publish(ALICE, entry.id)
 
     assert (result.n, result.changed, result.problems) == (1, True, [])
-    increases = store.latest(entry.id).compendium["data"]["ability_increases"]
-    assert increases == draft["data"]["ability_increases"]
+    latest = store.latest(entry.id)
+    increases = latest.compendium["data"]["ability_increases"]
+    merged = {"strength": 0, "dexterity": 2, "constitution": 2, "intelligence": 0, "wisdom": 1, "charisma": 0}
+    assert increases == (draft["data"]["ability_increases"] if subrace_of is None else merged)  # halfling: dex +2
+    # The stored version is jsonb too (its keys come back reordered): the order is the built record's, from the draft
+    # as read back, and the stored hash is that record's.
+    parent = None if subrace_of is None else dnd_parent(subrace_of)
+    contract = JsonFormatContract.load(repo_contract_dir())
+    built = build_records(entry.id, "species", store.get(entry.id).draft, contract, parent)
+    assert isinstance(built, tuple), built
+    assert list(built[0]["data"]["ability_increases"]) == list(ABILITIES)
+    assert latest.hash == content_hash(*built)
     assert [row.state for row in authoring.mine(ALICE)] == ["published"]
     rev = authoring.edit(ALICE, entry.id, store.get(entry.id).draft, 1)  # saved again as read back
     assert (rev, authoring.publish(ALICE, entry.id).changed) == (2, False)

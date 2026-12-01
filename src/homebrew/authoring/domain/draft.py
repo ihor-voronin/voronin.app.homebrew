@@ -6,17 +6,24 @@ from typing import Any, Literal
 
 MAX_LEVEL = 20
 RESTS = ("short", "long")
+#: How many uses scale with the character (dnd applies at least 1): the proficiency bonus or an ability modifier.
+USES_SCALING = ("proficiency_bonus", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mod", "cha_mod")
 
 
 @dataclass(frozen=True)
 class Uses:
-    """How often a feature can be used: `count` times per short or long rest."""
+    """How often a feature can be used: `count` times per short or long rest, `count` a number from 1 or a scaling
+    (`USES_SCALING`: the proficiency bonus, an ability modifier)."""
 
-    count: int
+    count: int | str
     per: Literal["short", "long"]
 
     def __post_init__(self) -> None:
-        if not is_int(self.count) or self.count < 1:
+        if isinstance(self.count, str):
+            if self.count not in USES_SCALING:
+                scaling = ", ".join(USES_SCALING)
+                raise ValueError(f"uses.count: невідомий масштаб {self.count!r}; можна число від 1 або: {scaling}")
+        elif not is_int(self.count) or self.count < 1:
             raise ValueError(f"uses.count: кількість використань має бути від 1, а не {self.count!r}")
         if self.per not in RESTS:
             raise ValueError(f"uses.per: відпочинок має бути short або long, а не {self.per!r}")
@@ -29,6 +36,10 @@ class Uses:
 
     def to_json(self) -> dict:
         return {"count": self.count, "per": self.per}
+
+    def to_record(self) -> dict:
+        """The keys a feature of a format-2 record gets (`compendium-format.json` → `data.homebrew.features`)."""
+        return {"uses": self.count, "per": self.per}
 
 
 @dataclass(frozen=True)
@@ -67,6 +78,12 @@ class Feature:
             "text_uk": self.text_uk,
             "uses": None if self.uses is None else self.uses.to_json(),
         }
+
+    def to_record(self) -> dict:
+        """The feature in `data.homebrew.features` of a format-2 record: its own text, `uses` and `per` when
+        limited."""
+        record = {"name": self.name, "level": self.level, "text": self.text_uk.strip()}
+        return record if self.uses is None else {**record, **self.uses.to_record()}
 
 
 @dataclass(frozen=True)

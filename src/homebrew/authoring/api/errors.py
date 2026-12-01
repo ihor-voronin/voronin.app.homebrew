@@ -11,8 +11,10 @@ from homebrew.authoring.domain.errors import (
     CategoryLocked,
     DraftTooLarge,
     LimitReached,
+    NameTaken,
     NotAuthor,
     NotFound,
+    ParentNotPublic,
     StaleDraft,
     VersionConflict,
 )
@@ -33,6 +35,8 @@ def install_authoring_errors(app: FastAPI) -> None:
             if shared:
                 return problem(403, "Це не ваш запис", "Змінювати запис може лише його автор.", "forbidden", request)
             return problem(404, *NOT_FOUND, "not_found", request)
+        if isinstance(exc, NameTaken | ParentNotPublic):
+            return _not_public(exc, request)
         answer = _answer(exc)
         if answer is None:
             raise exc  # an unknown AuthoringError is a bug: the generic 500 answers it
@@ -51,6 +55,21 @@ _STATIC: dict[type[AuthoringError], tuple[int, str, str, str]] = {
     CategoryLocked: (409, "Тип запису змінити не можна", "Після першої публікації тип запису фіксований.", "conflict"),
     VersionConflict: (409, "Публікація не вдалася", "Хтось опублікував одночасно. Спробуйте ще раз.", "conflict"),
 }
+
+
+def _not_public(exc: NameTaken | ParentNotPublic, request: Request) -> Response:
+    """409 for a species or subclass that cannot be public as it is, with `problems` on the fields to change (as a
+    refused publish has them): a taken name also says which name and with what it clashes (`clash`: `dnd` or the
+    public entry's id)."""
+    if isinstance(exc, NameTaken):
+        detail = "Гравець уже бачить таку назву в листі персонажа. Змініть назву й спробуйте ще раз."
+        found = [{"path": exc.path, "message": str(exc), "code": "name_taken"}]
+        title = f"Назва «{exc.name}» уже зайнята"
+        return problem(409, title, detail, "name_taken", request, problems=found, name=exc.name, clash=exc.clash)
+    detail = "Відкрийте всім спершу батьківський запис або залиште цей за посиланням."
+    found = [{"path": p.path, "message": p.message_uk, **({"code": p.code} if p.code else {})} for p in exc.problems]
+    title = "Батьківський запис не відкритий для всіх"
+    return problem(409, title, detail, "parent_not_public", request, problems=found)
 
 
 def _answer(exc: AuthoringError) -> tuple[int, str, str, str] | None:

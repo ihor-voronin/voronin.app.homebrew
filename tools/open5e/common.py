@@ -73,8 +73,17 @@ KINDS = (
     Kind("spells", "spell", "spells", server_filter=True),
     Kind("magicitems", "item", "magic-items", server_filter=False),
     Kind("feats", "feat", "feats", server_filter=True),
+    Kind("species", "species", "species", server_filter=True),
+    Kind("classes", "subclass", "classes", server_filter=True),
 )
 KIND_BY_ENDPOINT = {kind.endpoint: kind for kind in KINDS}
+#: `/classes/` holds both: a record with `subclass_of` is a subclass, one without is a class.
+CLASS = "class"
+#: Every category the mapper writes, in the report's order (a class before its subclasses).
+CATEGORIES = ("spell", "item", "feat", "species", CLASS, "subclass")
+#: The kinds whose dnd-sheet names `tools.open5e.dnd` pins (`dnd_names/names.json`); species and subclass names come
+#: from the pinned dnd reference (`homebrew.authoring.domain.dnd_reference`).
+PINNED_NAME_KINDS = ("spell", "item", "feat")
 
 #: Open5e's license keys → the license an entry's card states. CC-BY-4.0 wins when a document has both.
 LICENSE_KEYS = (("cc-by-40", "CC-BY-4.0"), ("ogl-10a", "OGL-1.0a"), ("orc", "ORC"))
@@ -134,6 +143,17 @@ SRD_SPELL_NAMES = {
 SAME_NAME_AS_DND = {
     "vom_feather-token": "new kinds of feather token (Cloud, ...), not the DMG's Feather Token",
     "vom_spider-staff": "a staff of spider-web carving with charges, not Princes of the Apocalypse's Spider Staff",
+}
+
+#: Records dnd-sheet already has under another name: skipped (the report says why).
+DND_HAS = {
+    "open5e_stoor-halfling": "the PHB's Stout Halfling, which dnd-sheet has",
+}
+#: Tome of Heroes' Midgard versions of peoples dnd-sheet offers as species (Minotaur; Drow as «Dark Elf (Drow)»):
+#: skipped with their subspecies, so a player never sees two minotaurs or two drow side by side.
+DND_PEOPLE = {
+    "toh_minotaur": "Minotaur",
+    "toh_drow": "Dark Elf (Drow)",
 }
 
 _APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "`": "'", "ʼ": "'"})

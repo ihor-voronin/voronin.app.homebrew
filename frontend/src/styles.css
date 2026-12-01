@@ -321,7 +321,45 @@
 }
 
 .app-feature-uses {
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+/* A subspecies: the parent's numbers, read-only, beside its own fields. */
+.app-parent {
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.app-parent-numbers {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.app-parent-numbers > div {
+  display: grid;
+  grid-template-columns: minmax(0, 12em) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.app-parent-numbers dt {
+  color: var(--ink-muted);
+}
+
+.app-parent-numbers dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A subclass's spells: what a level's search found, each a button that adds it. */
+.app-spell-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .app-requirement {

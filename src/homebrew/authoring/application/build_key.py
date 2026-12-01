@@ -6,6 +6,11 @@ own fingerprint (`FormatContract.fingerprint`: its files and its checking code) 
 that build, complete and hash a draft. Any release that changes one of them gets another key, and every stored hash
 computed under the old one stops counting (see `0002_entries_draft_hash.sql`). Line endings are normalised, so a
 checkout with CRLF gives the same key as the image.
+
+A subspecies' records also depend on its parent (merged in, `data.homebrew.parent_version`). That is no part of the
+key: the service resolves the parent whenever it builds or hashes the draft, so the hash itself names the parent and
+the version merged. A stored hash is the parent's at the draft's last save: a parent's new version shows on the
+subspecies' next save (or publish), never by itself, as nothing cascades from a parent to its subspecies.
 """
 
 import hashlib
@@ -15,8 +20,18 @@ from importlib import resources
 from homebrew.authoring.domain.contract import FormatContract
 
 #: What a draft's records come from, in `homebrew.authoring.domain`: `build` (`build_records` and the builders,
-#: and its `slot_tables.json`), `completeness`, `draft` (parsing) and `entry` (`content_hash`).
-BUILDER_FILES = ("build.py", "slot_tables.json", "completeness.py", "draft.py", "entry.py")
+#: and its `slot_tables.json`), `completeness` and `dnd_reference` with its pinned `dnd_reference.json` (the dnd
+#: classes and spells a subclass may name, the dnd species a subspecies is merged with), `draft` (parsing) and
+#: `entry` (`content_hash`).
+BUILDER_FILES = (
+    "build.py",
+    "slot_tables.json",
+    "completeness.py",
+    "dnd_reference.py",
+    "dnd_reference.json",
+    "draft.py",
+    "entry.py",
+)
 
 
 def build_key(contract: FormatContract) -> str:

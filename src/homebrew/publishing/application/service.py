@@ -1,4 +1,5 @@
-"""What dnd-sheet reads, server to server: a player's library as published versions, and the latest version numbers.
+"""What dnd-sheet reads, server to server: a player's library as published versions, the latest version numbers, and
+the catalog of public species and subclasses with any public entry's published version (`api/dnd-catalog.md`).
 
 Composed from the library's and authoring's application services; the caller is identified only by dnd-sheet's
 token (`DndTokenVerifier`), never by a browser session.
@@ -6,17 +7,27 @@ token (`DndTokenVerifier`), never by a browser session.
 
 import hashlib
 import json
+import re
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 
-from homebrew.authoring.application.service import AuthoringService, Credit
-from homebrew.authoring.domain.entry import EntrySource, source_json
+from homebrew.authoring.application.service import PARENT_FIELDS, AuthoringService, Credit
+from homebrew.authoring.domain.build import ENTRY_ID_PATTERN, FORMAT
+from homebrew.authoring.domain.entry import EntrySource, PublicEntry, Visibility, source_json
 from homebrew.library.application.service import LibraryItem, LibraryService
-from homebrew.publishing.domain.errors import DndKeysUnavailable, TooManyIds
+from homebrew.publishing.domain.errors import DndKeysUnavailable, InvalidDndQuery, NotServed, TooManyIds
 from homebrew.publishing.domain.ports import DndTokenVerifier
 
 #: Ids one `latest_versions` call may ask about.
 MAX_IDS = 200
+#: What dnd's catalog lists, and the categories each kind reads: the kind's own and its homebrew parents'.
+CATALOG_KINDS = {"species": ("species",), "subclass": ("subclass", "class")}
+#: The `class` of a subclass query: one of dnd's class keys (lowercase, as dnd's own content writes them), or a
+#: homebrew class's compendium id.
+DND_CLASS_KEY = re.compile(r"[a-z][a-z0-9_-]{0,63}")
+HOMEBREW_CLASS = re.compile(rf"homebrew/class/{ENTRY_ID_PATTERN}")
+#: The largest version number the database can hold (PostgreSQL `integer`): a larger one is no version.
+MAX_VERSION = 2**31 - 1
 
 
 @dataclass(frozen=True)
@@ -44,6 +55,34 @@ class LibraryState:
     tag: str
     #: The credits of the items that have one (open materials and forks of them).
     credits: Mapping[str, Credit] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class CatalogItem:
+    """One species or subclass in dnd's catalog: names and parent of its latest version, no text or mechanics."""
+
+    id: str
+    category: str
+    version: int
+    name_uk: str
+    name_en: str | None
+    #: A subclass's class (dnd's key or `homebrew/class/hb-…`); `None` for a species.
+    dnd_class: str | None
+    #: A subspecies' parent (dnd's key or `homebrew/species/hb-…`); `None` for a base species and a subclass.
+    subrace_of: str | None
+    #: Open5e's game system of an open material; `None` for a user's entry (dnd reads it as 5e-2014).
+    game_system: str | None
+    source: EntrySource | None = None
+    based_on: EntrySource | None = None
+
+
+@dataclass(frozen=True)
+class CatalogList:
+    """dnd's catalog for one query, and its tag: as `library_tag`, of the listed `<id>@<n>` and their credits (every
+    listed field is fixed per version or part of the credit, so equal tags mean equal lists)."""
+
+    items: tuple[CatalogItem, ...]
+    tag: str
 
 
 class PublishingService:
@@ -88,6 +127,62 @@ class PublishingService:
             for summary, version in versions
         )
 
+    def catalog(self, kind: str, dnd_class: str | None) -> CatalogList:
+        """The public, published, not archived species (base and subspecies together) or subclasses of `dnd_class`
+        built in the builder's current format (`data.homebrew.format == 2`; older versions stay readable through
+        `entry` but are not offered to new picks), by id. An entry on a homebrew parent is listed only while that
+        parent is public, published and not archived too. Names and parents are picked out of the versions in SQL:
+        no version body is loaded. `InvalidDndQuery` for an unknown `kind`, a subclass query without a class or with
+        a malformed one, and a class on a species query."""
+        categories = CATALOG_KINDS.get(kind)
+        if categories is None:
+            raise InvalidDndQuery("kind", "kind має бути species або subclass")
+        if kind == "species" and dnd_class is not None:
+            raise InvalidDndQuery("class", "class можна вказати лише для subclass")
+        if kind == "subclass":
+            if not dnd_class:
+                raise InvalidDndQuery("class", "Для subclass потрібен class")
+            if not (DND_CLASS_KEY.fullmatch(dnd_class) or HOMEBREW_CLASS.fullmatch(dnd_class)):
+                raise InvalidDndQuery("class", "class має бути ключем класу dnd або homebrew/class/hb-…")
+        public = self._authoring.public_entries(categories)
+        live = {entry.id: entry.category for entry in public}
+        listed = sorted(
+            (entry for entry in public if _listed(entry, kind, dnd_class, live)), key=lambda entry: entry.id
+        )
+        credits = self._authoring.credits(entry.id for entry in listed)
+        items = tuple(
+            CatalogItem(
+                entry.id,
+                entry.category,
+                entry.latest_version,
+                entry.name_uk,
+                entry.name_en,
+                _text(entry.facets.get("class")) if kind == "subclass" else None,
+                _text(entry.facets.get("subrace_of")) if kind == "species" else None,
+                entry.game_system,
+                *_credit(credits.get(entry.id)),
+            )
+            for entry in listed
+        )
+        tag = library_tag(((item.id, item.version) for item in items), credits)
+        return CatalogList(items, tag)
+
+    def entry(self, sub: str, entry_id: str, n: int) -> DndEntry:
+        """Version `n` of an entry that is public now and not archived, whatever its category (dnd reads subspecies'
+        parents, picked species and subclasses, and the homebrew spells subclasses name). Every published version is
+        served, not only the latest, so a pinned pick stays readable; `NotServed` when the entry is unknown, not
+        public, archived, or has no version `n`. `sub` (a player or dnd's catalog subject) reads public entries
+        only, the same for everyone. One summary read and one version read (`published_versions`), then the
+        credit."""
+        found = next(self._authoring.published_versions(sub, [(entry_id, n)]), None) if 1 <= n <= MAX_VERSION else None
+        summary, version = found if found is not None else (None, None)
+        if summary is None or summary.visibility is not Visibility.PUBLIC or summary.archived_at is not None:
+            raise NotServed(entry_id, n)
+        credit = self._authoring.credits([entry_id]).get(entry_id)
+        return DndEntry(
+            summary.id, summary.category, version.n, version.compendium, version.mechanics, *_credit(credit)
+        )
+
     def latest_versions(self, sub: str, ids: list[str]) -> dict[str, int]:
         """`{id: n}` for the entries `sub` may read (its own, or shared: `link` or `public`);
         private entries of others, unknown and malformed ids are left out alike. One query whatever the number of
@@ -104,6 +199,23 @@ def library_tag(pairs: Iterable[tuple[str, int]], credits: Mapping[str, Credit] 
     credits = credits or {}
     listed = sorted(f"{entry_id}@{n}{_credit_mark(credits.get(entry_id))}" for entry_id, n in pairs)
     return hashlib.sha256("\n".join(listed).encode("utf-8")).hexdigest()
+
+
+def _listed(entry: PublicEntry, kind: str, dnd_class: str | None, live: Mapping[str, str]) -> bool:
+    """Whether a public entry belongs in the catalog for `kind` (and `dnd_class`): of the kind, in the current
+    format, of the class asked for, and on a parent dnd can read (its own key, or a homebrew entry in `live`)."""
+    if entry.category != kind or entry.facets.get("format") != FORMAT:
+        return False
+    if kind == "subclass" and entry.facets.get("class") != dnd_class:
+        return False
+    key, parent_category = PARENT_FIELDS[kind]
+    ref = entry.facets.get(key)
+    match = re.fullmatch(rf"homebrew/{parent_category}/({ENTRY_ID_PATTERN})", ref) if isinstance(ref, str) else None
+    return match is None or live.get(match[1]) == parent_category
+
+
+def _text(value: str | int | None) -> str | None:
+    return value if isinstance(value, str) else None
 
 
 def _credit(credit: Credit | None) -> tuple[EntrySource | None, EntrySource | None]:

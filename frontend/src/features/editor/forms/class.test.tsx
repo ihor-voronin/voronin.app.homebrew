@@ -130,8 +130,8 @@ describe("ClassForm", () => {
 
     const breath = await feature(1, "Подих грози", 1, "Бонусною дією ви оточуєте себе вітром.");
     await userEvent.click(breath.getByRole("checkbox", { name: "Обмежена кількість використань" }));
-    await userEvent.clear(breath.getByLabelText("Скільки разів"));
-    await userEvent.type(breath.getByLabelText("Скільки разів"), "2");
+    await userEvent.clear(breath.getByLabelText("Число використань"));
+    await userEvent.type(breath.getByLabelText("Число використань"), "2");
     await userEvent.selectOptions(breath.getByLabelText("До відпочинку"), "short");
     await feature(2, "Удар блискавки", 2, "Витратьте комірку й завдайте 2к8 шкоди блискавкою.");
 

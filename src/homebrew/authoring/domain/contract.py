@@ -6,10 +6,12 @@ from typing import Protocol
 
 @dataclass(frozen=True)
 class Problem:
-    """One thing a record breaks: `path` is dotted (`mechanics.hit_die`, `data.level`), the message is the author's."""
+    """One thing a record breaks: `path` is dotted (`mechanics.hit_die`, `data.level`), the message is the author's;
+    `code` names the kind of problem when a client may act on it (`subclass_spell_unavailable`)."""
 
     path: str
     message_uk: str
+    code: str | None = None
 
 
 class FormatContract(Protocol):

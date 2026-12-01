@@ -62,6 +62,30 @@ class CategoryLocked(AuthoringError):
         self.entry_id = entry_id
 
 
+class NameTaken(AuthoringError):
+    """A species or subclass made public under a name a player already sees for another one of its category:
+    `clash` is `"dnd"` (dnd-sheet's own entry) or the id of the public homebrew entry; `path` is the name field
+    that clashes (`name_uk` or `name_en`)."""
+
+    def __init__(self, name: str, clash: str, path: str = "name_uk") -> None:
+        where = "у книзі гравця" if clash == "dnd" else f"у відкритому записі {clash}"
+        super().__init__(f"Назва «{name}» уже є {where}: змініть назву")
+        self.name = name
+        self.clash = clash
+        self.path = path
+
+
+class ParentNotPublic(AuthoringError):
+    """A species or subclass made public on a homebrew parent (species or class) that is not public, published
+    and live: dnd-sheet reads the parent through the public record endpoint, so it could not take the entry.
+    `problems`: on the parent's path, code `parent_not_public`."""
+
+    def __init__(self, entry_id: str, problems: list[Problem]) -> None:
+        super().__init__("; ".join(problem.message_uk for problem in problems))
+        self.entry_id = entry_id
+        self.problems = problems
+
+
 class ImportRejected(AuthoringError):
     """An open material the import command cannot store: its draft does not build, or the record it updates is of
     another category. Nothing is written. Never raised by an HTTP route (only the import command imports)."""

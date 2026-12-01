@@ -158,6 +158,25 @@ For each record it does the following:
 
 A re-run with the same files changes nothing.
 
+**Wave 2 (species, subspecies, subclasses)** goes through the same steps and the same one-off container command,
+in **one run with all the wave's files**: copy every translated batch of the wave (`species/`, `subclass/`, and
+`class/` if there is one) into one `<wave>` directory and apply `/import`. The command applies the records of all its
+files parents first: every other kind, then classes, then base species, then subspecies and subclasses. A subspecies
+names its parent species by `parent_key` (its Open5e key), and the command turns that into the parent's entry, so
+the parent must be in the same run or imported before. A subclass's wave-1 spells (`{"open5e": <key>}`) must be
+imported already (wave 1) or be in the same run.
+
+- A subspecies is built on its parent's latest version. A run that changes a parent gives its subspecies a new
+  version in the same run. A re-run with the same files is all `unchanged`, subspecies included.
+- Rejected, with the key and the reason: a parent or spell that is neither on the site nor accepted earlier in the
+  run (`parent_key: запису … немає ні на сайті, ні серед прийнятих записів цього запуску`); a name a player already
+  sees for another species or subclass (`name_uk: Назва «…» уже є …`); a homebrew parent that is not public; a draft
+  the builder or the contract refuses. When a parent is rejected, its subspecies is rejected too only if that
+  parent was never imported before; if an earlier run imported it, the subspecies is built on that imported
+  version. Fix the parent and apply the same files again.
+- The dry run checks each record against what the run's earlier records would write (their parents, names and
+  spells), so it reports what the run will do.
+
 1. **Batch files to the server**, readable by the image's user (uid 10001). Only translated batches that pass
    `tools.open5e.check` (`*.uk.json`; the command takes nothing else, but copy only those):
    `scp -r <batch dir> <server>:/tmp/<wave>`, then on the server (a fresh directory each time: `mv` into a directory
@@ -186,7 +205,8 @@ A re-run with the same files changes nothing.
    - A record whose document has no license text in the image (`<document_key>.md` with its license's heading, and
      `OGL-1.0a.md` for an OGL record) is rejected: «немає тексту ліцензії …». An image without `OGL-1.0a.md` imports
      nothing (exit 4).
-   - An abort prints `aborted: <error>` on stderr after the tallies so far. A failure outside a record is an abort:
+   - An abort prints `aborted: <error>` on stderr after the tallies so far (a file the run never read says
+     `not reached`; one it stopped inside adds `N records not reached`). A failure outside a record is an abort:
      the database or the catalog reconcile failing, missing settings. What was printed is done. Fix the cause and
      apply the same files again.
    - `updated` includes a provenance-only change (no new version then; the entry's cards are redrawn).
@@ -208,7 +228,9 @@ Each entry is archived with its events: its catalog row and stored cards go, its
 drops it. The output is one line per key (`withdrawn`, `unchanged` for already withdrawn, `unknown` for never
 imported, exit 1), then a `total:` line and the catalog reconcile. A later `apply` of the same records is rejected
 («в архіві»), so a withdrawal sticks; take the records out of the batches as well. The provenance stays, so the forks
-users made keep their credit.
+users made keep their credit. Withdraw a parent species together with its subspecies (`--document` does that): a
+subspecies left on the site names a parent dnd-sheet can no longer fetch. A later `apply` of a subspecies whose parent
+was withdrawn is rejected (the parent is unavailable, exit 1).
 
 What `withdraw` leaves: a version's URLs are immutable (`/api/v1/entries/<id>/versions/<n>` and its `card.png`, the
 card drawn again on request). They still answer, as for any deleted entry, so a character that took the entry keeps

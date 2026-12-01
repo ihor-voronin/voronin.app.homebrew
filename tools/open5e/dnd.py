@@ -14,7 +14,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from tools.open5e.common import DND_NAMES, KINDS, REPO, write_json
+from tools.open5e.common import DND_NAMES, PINNED_NAME_KINDS, REPO, write_json
 
 logger = logging.getLogger("tools.open5e.dnd")
 COMPENDIUM = Path("content") / "compendium"
@@ -22,7 +22,7 @@ COMPENDIUM = Path("content") / "compendium"
 
 def compendium_names(compendium: Path) -> dict[str, list[str]]:
     """The distinct English names per kind across every source of the compendium, sorted."""
-    names: dict[str, set[str]] = {kind.category: set() for kind in KINDS}
+    names: dict[str, set[str]] = {category: set() for category in PINNED_NAME_KINDS}
     for category, found in names.items():
         for path in sorted(compendium.glob(f"*/{category}.jsonl")):
             for line in path.read_text(encoding="utf-8").splitlines():

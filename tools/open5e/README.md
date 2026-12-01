@@ -1,6 +1,6 @@
 # Open5e import tools
 
-Offline tools that take open-licensed spells, magic items and feats from the [Open5e API](https://api.open5e.com/v2/)
+Offline tools that take open-licensed spells, magic items, feats, species and subclasses from the [Open5e API](https://api.open5e.com/v2/)
 and turn them into the English batch files the translation starts from. The translated batches are applied on the
 server with `python -m homebrew.imports.open5e apply` (see the repo README). Design:
 `docs/superpowers/specs/2026-11-30-open5e-import-design.md`.
@@ -17,7 +17,8 @@ uv run python -m tools.open5e.check FILE.uk.json   # a translated batch against 
 ## fetch
 
 Writes `var/open5e/raw/documents.json` (each taken document's title, publisher, author, licenses, game system and
-permalink) and `var/open5e/raw/<endpoint>/<document>.json` (`spells`, `magicitems`, `feats`; records sorted by key).
+permalink) and `var/open5e/raw/<endpoint>/<document>.json` (`spells`, `magicitems`, `feats`, `species`, `classes`;
+records sorted by key).
 One request at a time with a 0.5 s pause (`--delay`), retries with a growing wait on 429/5xx/network errors
 (honouring `Retry-After`), every page cached under `var/open5e/raw/.http/` so a re-run asks for nothing it has;
 `--refresh` starts over. `/spells/` and `/feats/` are asked per document (`document__key`); `/magicitems/` ignores
@@ -91,6 +92,63 @@ armor: `base_item`, `group` (`martial weapon`, `heavy armor`, …), `damage` (`1
 Feats → `prerequisite` (whole-italic `*…*` unwrapped, `N/A`/empty → null) and text = description + the benefits as one
 list (an item per benefit). Open5e's `type` is `GENERAL` for all of them.
 
+### Wave 2: species, subclasses, classes
+
+`/classes/` holds both: a record with `subclass_of` is a `subclass`, one without a `class`. Batches: species 20
+records a file, subclasses 10, classes 1. A record whose parent is another Open5e record of this run (a subspecies of
+a book species, a subclass of A5E's Marshal) carries `parent_key` (that record's Open5e key); the import resolves it
+to `homebrew/<category>/<id>` (a subspecies' `subrace_of`, a subclass' `data.class`). A parent not imported takes its
+children along (`unmappable`, «its parent … is not imported»). Before a batch is written the record is checked as the
+import will take it (`as_imported`: parent and spell refs resolved), a subspecies built merged with its parent as the
+builder merges it (its parent of this run as that one builds, version 1; dnd's own species from the pinned copy).
+
+Skipped as dnd-sheet's (`skipped-dnd`): Open5e Originals (a description opening with «*… Compare to the core book's
+…*»: open re-creations of core subclasses), `DND_HAS` (Stoor Halfling = Stout Halfling), `DND_PEOPLE` (Tome of
+Heroes' Minotaur and Drow with their subspecies), and an English name dnd-sheet shows for a species or subclass (the
+pinned dnd reference, `homebrew.authoring.domain.dnd_reference`).
+
+Species → the species' own numbers, each from one anchored phrase of a trait: `Your Dexterity score increases by 2`
+(and choices: `Your Strength or Dexterity score…`, `you can choose to increase either your Wisdom or Charisma score
+by 1`, `Two different ability scores of your choice increase by 1`, `…, other than Constitution, …`; a number of the
+«Ability Score Increase» trait left unread makes the species unmappable), `walking speed of|is N feet`, `Your size is
+Medium`, darkvision `within N feet` in one sentence (in a «… Darkvision» trait: `see in dim light within N feet`),
+`proficiency in the X (and Y) skill(s)` (a fragment that is no skill: unmappable), the «Languages» trait's `You can
+speak(, read, and write) Common and Elvish` (single-word languages; `one other language of your choice` / `one extra
+language` → `languages_any_standard`; `your choice of …`, `either …`, `one of the following …` stay text; any other
+fragment, or no such phrase, unmappable), unconditional `You have resistance to|against X damage (and Y damage)` (a
+sentence with `while`, `when`, `if`, … stays text; any other resistance wording unmappable). Typographic apostrophes
+count as `'`. Anything else stays text.
+`mechanics` has exactly dnd-sheet's `required_species` fields (without what the builder writes), with dnd-sheet's
+conventions (`dex`, `size: ["medium"]`, lowercase languages); `data` the compendium's `ability_increases`, `size`,
+`speed`, `subrace_of` (null: a subspecies' parent is `parent_key`). A subspecies holds only its own numbers (`size:
+[]`, `speed: null` when its traits state none). A base species with no size or no walking speed is unmappable (Open5e
+lost them for Mushroomfolk: «determined by its subrace», which its subraces never state; Darakhul and Gearforged stop
+earlier, at a language fragment). A child whose parent ends up not imported (also after the last reprint check) is
+not imported either.
+Every trait is in the text as `**Name.** text`, except one with an anchored limited use, which is a feature at level
+1.
+
+Uses (species traits and subclass features), only from anchored phrases: `a number of times equal to your proficiency
+bonus` → `proficiency_bonus`, `… equal to your Wisdom modifier (minimum of once)` → `wis_mod`, each with its `regain
+… expended uses when you finish a long|short or long rest`; `Once you use this feature|trait, you can't use it again
+until you finish a short or long|long rest` → 1. None, or two of them, → no uses (the text says it).
+
+Subclasses → `data.class` (`srd_cleric`, `srd-2024_wizard` → `cleric`, `wizard`, a class dnd-sheet has; a book class:
+null and `parent_key`), `data.level` (the lowest feature level), a feature per level a feature is gained at (in level
+order), a feature with no level (tenets, «Oath Spells», restrictions) as `### Name` in the text. `data.subclass_spells`
+from the table of a feature named «… Domain Spells», «Oath Spells», «Circle Spells», «… Spells (table)» (`prepared`)
+or «Expanded Spell List» (`expanded`): one level column (a warlock patron's by spell level 1st–5th is given at warlock
+level 2n − 1) and one column of comma-separated spells (notes in parentheses stay text). A spell is `{"name_en"}`
+when dnd-sheet has it (its SRD name too), else `{"open5e": <source_key>}` of this run's mapped wave-1 spell of that
+English name (a name with its spaces removed that two spells share is no ref); neither (or wave 1 has the name
+twice), a table of more columns or a row not read → unmappable. Any other feature whose table is a readable `… Level |
+… Spells` list is a spell list too (`prepared`: a ranger's «Grove Warden Magic», «Tenets of Justice» carrying the
+oath's table; its prose stays text); one headed so but not readable stays text and the report lists it under
+«Imported with a remark».
+
+Classes → never guessed: Open5e has no multiclass requirements and gives starting equipment as prose, so a class
+(A5E's Marshal, whose saves also differ between its data and its text) is unmappable, and its subclasses with it.
+
 ## Tests
 
 `tests/tools/test_open5e_fetch.py` (a fake transport) and `tests/tools/test_open5e_map.py` (records recorded from the
@@ -120,7 +178,10 @@ a Roman numeral only where the English field has it, none in `components`); the 
 homebrew's (any case), a match inside a multi-word dnd-sheet name in any case form allowed; the apostrophe `’`;
 each paragraph of 80+ characters at 60–180% of the English; the sentence count within ±15% (at least one) of the
 English; `name_uk` without parentheses and equal to dnd-sheet's (overridden) name for a name dnd-sheet has
-(`SAME_NAME_AS_DND` aside). Tests: `tests/tools/test_check.py` (a test per rule, correct Ukrainian that must pass,
+(`SAME_NAME_AS_DND` aside); for a species or subclass, no `name-clash`: its Ukrainian name (case, apostrophes, spaces
+ignored) is not one dnd-sheet shows, nor another record's of the batch or of the other `*.uk.json` next to it; a
+feature's name and text translated, its level and uses unchanged; every species mechanics number in the English
+text. Tests: `tests/tools/test_check.py` (a test per rule, correct Ukrainian that must pass,
 the pinned files and overrides, the licenses, the brief's examples).
 
 Apply only the `*.uk.json` files: `content/open5e` as a whole also holds the English batches and `_excluded/`.

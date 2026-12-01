@@ -24,10 +24,17 @@ export interface PublishDialogProps {
   /** Saves what is still waiting in the editor; `false` stops the publishing. */
   prepare?: () => Promise<boolean>;
   onClose: () => void;
-  onPublished: (n: number) => void;
-  /** The server found the entry not ready (422): the problems by field. */
+  /** Version `n` is published. `stay`: it is, but making it «Публічний» failed (the dialog stays open and says why;
+   * a field's problems also go to `onProblems`), so the editor refreshes without leaving. */
+  onPublished: (n: number, stay?: boolean) => void;
+  /** The server found the entry not ready (a publish's 422 `invalid`, whose problems may carry the code
+   * `parent_not_public`), or not fit to be public as it is (409 `name_taken`: the name a player already sees; a
+   * sharing's 409 `parent_not_public`): the problems by field. */
   onProblems: (problems: FieldProblem[]) => void;
 }
+
+/** The 409s that are about a field (the sharing's or the publish's): shown on the field, like a 422. */
+const FIELD_CONFLICTS = new Set(["name_taken", "parent_not_public"]);
 
 /** «Опублікувати»: what others will see, who may open it, whether the name is shown; then sharing and publish. */
 export function PublishDialog({ open, id, kind, name, initial, prepare, latestVersion, onClose, onPublished, onProblems }: PublishDialogProps) {
@@ -35,6 +42,20 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, latestVe
   const [showAuthor, setShowAuthor] = useState(initial.showAuthor);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  /** Version `n` is published, but making it public failed: the editor refreshes and stays, the dialog says why (a
+   * field's problems go to the fields too). */
+  function notPublic(n: number, failure: unknown) {
+    onPublished(n, true);
+    if (failure instanceof ApiError && failure.status === 401) return; // the client has already sent the browser to sign-in
+    let reason = "спробуйте ще раз за хвилину.";
+    if (failure instanceof ApiError) {
+      const fields = failure.status === 409 && FIELD_CONFLICTS.has(failure.code) ? failure.problems : [];
+      if (fields.length > 0) onProblems(fields);
+      reason = fields.length > 0 ? fields.map((problem) => problem.message).join("; ") : `${failure.title}. ${failure.detail}`.trim();
+    }
+    setError(`Версію ${n} опубліковано, але публічною вона не стала: ${reason}`);
+  }
 
   async function confirm() {
     setBusy(true);
@@ -44,12 +65,27 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, latestVe
         setError("Не вдалося зберегти чернетку. Зміни лишилися в цьому браузері; спробуйте ще раз за хвилину.");
         return;
       }
-      await setSharing(id, visibility, showAuthor);
-      const { n } = await publish(id);
-      track("entry_publish", { kind });
+      // Going public: publish first, so making it public checks the version just published (a name or parent the
+      // draft has fixed), not the one before it; a public republish is checked by the publish itself. Otherwise the
+      // sharing first, so a version published while leaving «Публічний» is not checked as a public one.
+      let n: number;
+      if (visibility === "public") {
+        ({ n } = await publish(id));
+        track("entry_publish", { kind });
+        try {
+          await setSharing(id, visibility, showAuthor);
+        } catch (failure) {
+          notPublic(n, failure);
+          return;
+        }
+      } else {
+        await setSharing(id, visibility, showAuthor);
+        ({ n } = await publish(id));
+        track("entry_publish", { kind });
+      }
       onPublished(n);
     } catch (failure) {
-      if (failure instanceof ApiError && failure.status === 422) {
+      if (failure instanceof ApiError && (failure.status === 422 || (failure.status === 409 && FIELD_CONFLICTS.has(failure.code)))) {
         onProblems(failure.problems);
         onClose();
       } else if (failure instanceof ApiError && failure.status === 401) {

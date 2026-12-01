@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homebrew.voronin.app/api/catalog.schema.json",
+  "title": "dnd catalog list",
+  "description": "GET /api/v1/dnd/catalog: public, published, not archived species (base and subspecies together) or subclasses of one class, in the builder's current format, by id. Names and parents only: no text, no mechanics (read a record with GET /api/v1/dnd/entries/{id}?version=n).",
+  "type": "object",
+  "required": [
+    "entries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "entry_id": {
+      "type": "string",
+      "pattern": "^hb-[a-z2-7]{10}$"
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "version",
+        "name_uk",
+        "name_en",
+        "game_system"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/entry_id"
+        },
+        "category": {
+          "enum": [
+            "species",
+            "subclass"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The latest published version; the record of exactly this version is GET /api/v1/dnd/entries/{id}?version={version}."
+        },
+        "name_uk": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_en": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The builder writes name_uk here when the author gave no English name."
+        },
+        "class": {
+          "type": "string",
+          "description": "Subclass only: the class asked for, dnd's class key or homebrew/class/hb-… of a homebrew class that is public, published and not archived when the item is listed, readable with the record endpoint (never in the list).",
+          "pattern": "^([a-z][a-z0-9_-]{0,63}|homebrew/class/hb-[a-z2-7]{10})$"
+        },
+        "subrace_of": {
+          "type": "string",
+          "description": "Subspecies only (absent for a base species): dnd's species key, or homebrew/species/hb-… of a homebrew species that is public, published and not archived when the item is listed, readable with the record endpoint (not necessarily in the same list answer).",
+          "minLength": 1
+        },
+        "game_system": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Open5e's game system of an open material (5e-2014, a5e, 5e-2024, …). null for a user's entry: read based_on.game_system when based_on is present (a fork of an open material), else 5e-2014."
+        },
+        "source": {
+          "$ref": "#/$defs/credit",
+          "description": "Present only for an open material."
+        },
+        "based_on": {
+          "$ref": "#/$defs/credit",
+          "description": "Present only for a user's fork of an open material."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "subclass"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "class"
+            ],
+            "not": {
+              "required": [
+                "subrace_of"
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "class"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "credit": {
+      "type": "object",
+      "description": "What an open license asks to credit; document_key anchors https://homebrew.voronin.app/licenses.",
+      "required": [
+        "document_key",
+        "document_title",
+        "publisher",
+        "authors",
+        "game_system",
+        "license",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string",
+          "description": "May be empty."
+        },
+        "authors": {
+          "type": "string",
+          "description": "One string as the source gives it (may be empty), not a list."
+        },
+        "game_system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "enum": [
+            "CC-BY-4.0",
+            "OGL-1.0a",
+            "ORC"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        }
+      }
+    }
+  }
+}
