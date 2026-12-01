@@ -110,7 +110,7 @@ export const REFERENCE_KEYS: ReferenceKeys = {
     },
     {
       "key": "bludgeoning",
-      "label": "дробляча"
+      "label": "дробильна"
     },
     {
       "key": "cold",
@@ -134,7 +134,7 @@ export const REFERENCE_KEYS: ReferenceKeys = {
     },
     {
       "key": "piercing",
-      "label": "колюча"
+      "label": "колота"
     },
     {
       "key": "poison",
@@ -150,7 +150,7 @@ export const REFERENCE_KEYS: ReferenceKeys = {
     },
     {
       "key": "slashing",
-      "label": "рубляча"
+      "label": "рубана"
     },
     {
       "key": "thunder",
