@@ -160,7 +160,11 @@ describe("EffectsBlock", () => {
     await userEvent.selectOptions(movement.getByLabelText("Що робить"), "equal_walk");
     expect(grantOf(last).value).toBeUndefined();
 
+    const firstId = grantOf(last).id;
     await userEvent.selectOptions(movement.getByLabelText("Вид"), "sense");
+    // the same card: the focus stays on «Вид»
+    expect(card("Ефект 1: Чуття").getByLabelText("Вид")).toHaveFocus();
+    expect(grantOf(last).id).not.toBe(firstId);
     expect(grantOf(last)).toEqual({ id: newId("sense"), type: "sense", sense: "darkvision", range: 60 });
     expect(screen.getByText("Темний зір 60 фт — від предмета «Посох»")).toBeInTheDocument();
     const sense = card("Ефект 1: Чуття");

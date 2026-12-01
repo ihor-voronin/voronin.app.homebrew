@@ -57,8 +57,8 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
   const { keys, failed } = useReferenceKeys();
   const { spells } = useReferenceSpells();
   const section = useRef<HTMLElement>(null);
-  /** The grant just added (its first field gets the focus). */
-  const [added, setAdded] = useState<string | null>(null);
+  /** The card just added, by its key (its first field gets the focus once). */
+  const [added, setAdded] = useState<number | null>(null);
   /** After «Прибрати»: the grant whose legend gets the focus, or the add button (`""`). */
   const [afterRemove, setAfterRemove] = useState<string | null>(null);
   const block = value ?? emptyEffects();
@@ -68,13 +68,17 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
   const context = item ? { charges: value?.charges !== undefined, attunement: item.attunement, active } : null;
   const weakerThanAttuned = item?.attunement === true && value?.active !== undefined && value.active !== "attuned";
   const taken = () => [...takenIds, ...idsOf(value)];
-  // A card is keyed by its grant's id (stable when grants are removed); a repeated id (the server names it) by place.
-  const seen = new Set<string>();
-  const cardKeys = grants.map((grant, index) => {
-    const key = seen.has(grant.id) ? `${grant.id}#${index}` : grant.id;
-    seen.add(grant.id);
-    return key;
-  });
+  // Each card has a React key of its own, not its grant's id: a grant that changes its kind gets a new id, and its
+  // card must stay (the focus on «Вид», the folded conditions). Kept across add and remove; a list changed from outside
+  // (a restored draft) gets new keys.
+  const counter = useRef(0);
+  const fresh = (n: number) => Array.from({ length: n }, () => (counter.current += 1));
+  const [cardKeys, setCardKeys] = useState<number[]>(() => fresh(grants.length));
+  if (cardKeys.length !== grants.length) setCardKeys(fresh(grants.length));
+  useEffect(() => {
+    // The new card has taken the focus (its effect runs first): a later remount must not take it again.
+    if (added !== null) setAdded(null);
+  }, [added]);
   useEffect(() => {
     if (afterRemove === null) return;
     const root = section.current;
@@ -162,7 +166,7 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
       {whole ? <p className="vo-error">{whole}</p> : null}
       {grants.map((grant, index) => (
         <GrantCard
-          key={cardKeys[index]}
+          key={cardKeys[index] ?? `new-${index}`}
           grant={grant}
           index={index}
           path={`${path}.grants.${index}`}
@@ -170,12 +174,13 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
           keys={keys}
           item={context}
           minLevel={minLevel}
-          autoFocus={added === grant.id}
+          autoFocus={added !== null && added === cardKeys[index]}
           newId={(type) => nextId(type, taken())}
           onChange={(next) => setGrants(grants.map((other, at) => (at === index ? next : other)))}
           onRemove={() => {
             setAdded(null);
             setAfterRemove(grants[index + 1]?.id ?? "");
+            setCardKeys(cardKeys.filter((_, at) => at !== index));
             setGrants(grants.filter((_, at) => at !== index));
           }}
         />
@@ -183,9 +188,10 @@ export function EffectsBlock({ value, onChange, path, errors, source, takenIds =
       <AddEffectMenu
         count={grants.length}
         onAdd={(type) => {
-          const id = nextId(type, taken());
-          setAdded(id);
-          setGrants([...grants, newGrant(type, id)]);
+          const [key] = fresh(1);
+          setCardKeys([...cardKeys, key]);
+          setAdded(key);
+          setGrants([...grants, newGrant(type, nextId(type, taken()))]);
         }}
       />
       {value && grants.length > 0 ? (
