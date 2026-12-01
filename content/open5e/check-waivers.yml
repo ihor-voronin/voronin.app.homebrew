@@ -20,3 +20,54 @@ waivers:
   - source_key: toh_wyrdweaver
     problem: "draft.features.1.text_uk: зайва кістка d6"
     reason: The English pluralises the die («a pool of d6s»), which the checker does not count as a die; the translation writes «кісток d6».
+  - source_key: vom_crusaders-shield
+    problem: "змінено draft.data.attunement (було «false»)"
+    reason: The text requires attunement («When you attune to the shield, the boss changes shape»); Open5e's flag is false.
+  - source_key: vom_fountmail
+    problem: "draft.data.weight: загублено число 65"
+    reason: The text says «a dazzling white suit of chain mail»; Open5e's base item is Plate, so the base stats are chain mail's (AC 16, 55 lb., Str 13).
+  - source_key: vom_fountmail
+    problem: "draft.data.weight: зайве число 55"
+    reason: The text says «a dazzling white suit of chain mail»; Open5e's base item is Plate, so the base stats are chain mail's (AC 16, 55 lb., Str 13).
+  - source_key: vom_fountmail
+    problem: "draft.data.armor_class: загублено число 18"
+    reason: The text says «a dazzling white suit of chain mail»; Open5e's base item is Plate, so the base stats are chain mail's (AC 16, 55 lb., Str 13).
+  - source_key: vom_fountmail
+    problem: "draft.data.armor_class: зайве число 16"
+    reason: The text says «a dazzling white suit of chain mail»; Open5e's base item is Plate, so the base stats are chain mail's (AC 16, 55 lb., Str 13).
+  - source_key: vom_fountmail
+    problem: "draft.data.strength: загублено число 15"
+    reason: The text says «a dazzling white suit of chain mail»; Open5e's base item is Plate, so the base stats are chain mail's (AC 16, 55 lb., Str 13).
+  - source_key: vom_fountmail
+    problem: "draft.data.strength: зайве число 13"
+    reason: The text says «a dazzling white suit of chain mail»; Open5e's base item is Plate, so the base stats are chain mail's (AC 16, 55 lb., Str 13).
+  - source_key: vom_manticores-tail
+    problem: "draft.data.damage: загублено кістку 1d10"
+    reason: The text names the weapon a morningstar twice («While holding the morningstar»); Open5e's base item is Pike, so the base stats are the morningstar's (1d8 piercing, no properties).
+  - source_key: vom_manticores-tail
+    problem: "draft.data.damage: зайва кістка 1d8"
+    reason: The text names the weapon a morningstar twice («While holding the morningstar»); Open5e's base item is Pike, so the base stats are the morningstar's (1d8 piercing, no properties).
+  - source_key: vom_manticores-tail
+    problem: "draft.data.properties: порожній текст"
+    reason: The text names the weapon a morningstar twice («While holding the morningstar»); Open5e's base item is Pike, so the base stats are the morningstar's (1d8 piercing, no properties).
+  - source_key: vom_radiant-libram
+    problem: "змінено draft.data.attunement (було «false»)"
+    reason: The text requires attunement («while you are attuned to the book, the spells … count as prepared»); Open5e's flag is false.
+  - source_key: vom_trident-of-the-vortex
+    problem: "draft.data.damage: загублено кістку 1d4"
+    reason: The text names the weapon a trident throughout («This bronze trident»); Open5e's base item is Whip, so the base stats are the trident's (1d6 piercing, thrown 20/60, versatile 1d8).
+  - source_key: vom_trident-of-the-vortex
+    problem: "draft.data.damage: зайва кістка 1d6"
+    reason: The text names the weapon a trident throughout («This bronze trident»); Open5e's base item is Whip, so the base stats are the trident's (1d6 piercing, thrown 20/60, versatile 1d8).
+  - source_key: vom_trident-of-the-vortex
+    problem: "draft.data.properties: зайва кістка 1d8"
+    reason: The text names the weapon a trident throughout («This bronze trident»); Open5e's base item is Whip, so the base stats are the trident's (1d6 piercing, thrown 20/60, versatile 1d8).
+  - source_key: vom_trident-of-the-vortex
+    problem: "draft.data.properties: зайве число 20"
+    reason: The text names the weapon a trident throughout («This bronze trident»); Open5e's base item is Whip, so the base stats are the trident's (1d6 piercing, thrown 20/60, versatile 1d8).
+  - source_key: vom_trident-of-the-vortex
+    problem: "draft.data.properties: зайве число 60"
+    reason: The text names the weapon a trident throughout («This bronze trident»); Open5e's base item is Whip, so the base stats are the trident's (1d6 piercing, thrown 20/60, versatile 1d8).
+  - source_key: vom_warlocks-aegis
+    problem: "змінено draft.data.attunement (було «false»)"
+    reason: The text requires attunement («When you attune to this mundane-looking suit of leather armor»); Open5e's flag is false.
