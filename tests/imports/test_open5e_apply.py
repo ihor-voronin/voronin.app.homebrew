@@ -449,3 +449,208 @@ def test_withdraw_of_a_document_names_its_records(w: World, tmp_path: Path) -> N
 
     assert w.authoring.imported_from("deepm") == ["a/deepm/1", "a/deepm/2"]
     assert w.authoring.imported_from("nothing") == []
+
+
+# --- wave 2: species and subclasses, parents first ------------------------------------------------------------------
+
+PARENT, CHILD = "species/toh/catfolk", "species/toh/malkin"
+CLASS, SUBCLASS = "classes/a5e/marshal", "classes/a5e/marshal_banner"
+SPELL = "spells/deepm/a"
+
+
+def species_record(key: str, name_en: str, parent: str | None = None, **changes) -> dict:
+    """A species as the mapper writes it; with `parent`, a subspecies: its own numbers only, `subrace_of` null and
+    the parent's Open5e key in `parent_key`."""
+    raw = draft("species", **{"name_uk": f"Вид {name_en}", "name_en": name_en, **changes})
+    if parent is not None:
+        abilities = dict.fromkeys(raw["data"]["ability_increases"]) | {"charisma": 1}
+        raw["data"] = {**raw["data"], "ability_increases": abilities, "size": None, "speed": None}
+        own = {"ability_fixed": {"cha": 1}, "skill_proficiencies": [], "languages": [], "languages_any_standard": 0}
+        raw["mechanics"] = {**raw["mechanics"], **own, "size": [], "speed": None, "darkvision": 0, "resistances": []}
+    found = {"source_key": key, "kind": "species", "draft": raw, "source": SOURCE}
+    return found | ({"parent_key": parent} if parent is not None else {})
+
+
+def subclass_record(spell: dict | None = None) -> dict:
+    """A subclass of an open-material class (`parent_key`), with a subclass spell of wave 1 (`{"open5e": key}`)."""
+    spells = {"mode": "prepared", "by_level": {"3": [spell or {"open5e": SPELL}]}}
+    raw = draft("subclass", data={"class": None, "level": 3, "subclass_spells": spells})
+    return {"source_key": SUBCLASS, "kind": "subclass", "draft": raw, "source": SOURCE, "parent_key": CLASS}
+
+
+def class_record() -> dict:
+    return {"source_key": CLASS, "kind": "class", "draft": draft("class"), "source": SOURCE}
+
+
+def latest(w: World, key: str) -> dict:
+    found = w.authoring.record(source_entry_id(key))
+    assert found is not None and found.latest is not None, key
+    return found.latest.compendium["data"]
+
+
+def test_a_subspecies_in_the_same_run_as_its_parent_is_merged_with_the_version_the_run_leaves(
+    w: World, tmp_path: Path
+) -> None:
+    """The child comes first in the files: the run applies the parent first all the same."""
+    children = write(tmp_path / "a.uk.json", [species_record(CHILD, "Malkin", PARENT)])
+    parents = write(tmp_path / "b.uk.json", [species_record(PARENT, "Catfolk")])
+
+    code, out, _ = w.run(children, parents)
+
+    assert code == EXIT_OK, out
+    assert "total: created 2, updated 0, unchanged 0, rejected 0" in out
+    child = latest(w, CHILD)
+    assert child["subrace_of"] == f"homebrew/species/{source_entry_id(PARENT)}"
+    assert child["homebrew"]["parent_version"] == 1
+    assert child["ability_increases"]["constitution"] == 2  # the parent's, merged
+    mechanics = w.authoring.record(source_entry_id(CHILD)).latest.mechanics
+    assert mechanics["subrace_of"] == child["subrace_of"]
+
+    # Review Focus 5: the same files again change nothing, the subspecies included (its parent's version is the same).
+    code, out, _ = w.run(children, parents)
+
+    assert code == EXIT_OK
+    assert "total: created 0, updated 0, unchanged 2, rejected 0" in out
+    assert w.authoring.record(source_entry_id(CHILD)).entry.latest_version == 1
+
+    # A new translation of the parent: the child follows it in the same run.
+    edited = write(tmp_path / "b.uk.json", [species_record(PARENT, "Catfolk", text_uk="Нова історія котолюдів.")])
+    code, out, _ = w.run(children, edited)
+
+    assert code == EXIT_OK
+    assert "total: created 0, updated 2, unchanged 0, rejected 0" in out
+    assert latest(w, CHILD)["homebrew"]["parent_version"] == 2
+
+
+def test_a_dry_run_reports_what_the_run_would_do_with_parents_of_the_same_run(w: World, tmp_path: Path) -> None:
+    batch = write(
+        tmp_path / "a.uk.json",
+        [
+            subclass_record(),
+            species_record(CHILD, "Malkin", PARENT),
+            class_record(),
+            species_record(PARENT, "Catfolk"),
+        ],
+    )
+    spells = write(tmp_path / "spells.uk.json", [record(SPELL)])
+
+    code, out, _ = w.run(batch, spells, dry_run=True)
+
+    assert code == EXIT_OK, out
+    assert "total: created 5, updated 0, unchanged 0, rejected 0" in out
+    assert w.deps.entries.entries == {}
+
+    code, out, _ = w.run(batch, spells)
+
+    assert code == EXIT_OK, out
+    assert "total: created 5, updated 0, unchanged 0, rejected 0" in out
+    subclass = latest(w, SUBCLASS)
+    assert subclass["class"] == f"homebrew/class/{source_entry_id(CLASS)}"
+    assert subclass["subclass_spells"]["by_level"] == {"3": [{"homebrew": source_entry_id(SPELL)}]}
+
+    # A new version of the parent: the dry run says the child follows, as the run then does.
+    edited = species_record(PARENT, "Catfolk", text_uk="Нова історія котолюдів.")
+    batch = write(tmp_path / "a.uk.json", [subclass_record(), species_record(CHILD, "Malkin", PARENT), edited])
+    for dry_run in (True, False):
+        code, out, _ = w.run(batch, dry_run=dry_run)
+
+        assert code == EXIT_OK, out
+        assert "total: created 0, updated 2, unchanged 1, rejected 0" in out
+    assert latest(w, CHILD)["homebrew"]["parent_version"] == 2
+
+
+def test_a_name_clash_is_rejected_with_the_key_in_a_dry_run_too(w: World, tmp_path: Path) -> None:
+    """The subspecies takes its parent's names: a player would see two «Вид Catfolk (Catfolk)»."""
+    batch = write(
+        tmp_path / "a.uk.json", [species_record(PARENT, "Catfolk"), species_record(CHILD, "Catfolk", PARENT)]
+    )
+    taken = f"name_uk: Назва «Вид Catfolk» уже є у відкритому записі {source_entry_id(PARENT)}: змініть назву"
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(batch, dry_run=dry_run)
+
+        assert code == EXIT_REJECTED
+        assert "total: created 1, updated 0, unchanged 0, rejected 1" in out
+        assert f"  rejected {CHILD}: {taken}" in out
+    assert w.deps.entries.get(source_entry_id(CHILD)) is None
+
+
+def test_a_dry_run_sees_the_names_the_run_leaves(w: World, tmp_path: Path) -> None:
+    """A species the run renames frees its old name for a later record of the run, in a dry run as in the run."""
+    w.run(write(tmp_path / "a.uk.json", [species_record(PARENT, "Catfolk")]))
+    batch = write(
+        tmp_path / "a.uk.json", [species_record("species/toh/zz", "Catfolk"), species_record(PARENT, "Lynx")]
+    )
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(batch, dry_run=dry_run)
+
+        assert code == EXIT_OK, out
+        assert "total: created 1, updated 1, unchanged 0, rejected 0" in out
+
+
+def test_an_unresolved_parent_or_spell_is_rejected_with_the_key(w: World, tmp_path: Path) -> None:
+    orphan = species_record(CHILD, "Malkin", "species/toh/nobody")
+    no_spell = subclass_record({"open5e": "spells/deepm/nothing"})
+    batch = write(tmp_path / "a.uk.json", [orphan, class_record(), no_spell])
+
+    for dry_run in (True, False):
+        code, out, _ = w.run(batch, dry_run=dry_run)
+
+        assert code == EXIT_REJECTED
+        assert "total: created 1, updated 0, unchanged 0, rejected 2" in out
+        assert f"  rejected {CHILD}: parent_key: запису species/toh/nobody немає ні на сайті" in out
+        assert f"  rejected {SUBCLASS}: data.subclass_spells.by_level.3: запису spells/deepm/nothing немає" in out
+
+
+def test_a_parent_rejected_in_the_run_rejects_its_child_and_one_imported_before_resolves(
+    w: World, tmp_path: Path
+) -> None:
+    broken = species_record(PARENT, "Catfolk", name_uk="")
+    batch = write(tmp_path / "a.uk.json", [broken, species_record(CHILD, "Malkin", PARENT)])
+
+    code, out, _ = w.run(batch)
+
+    assert code == EXIT_REJECTED
+    assert f"  rejected {PARENT}: name_uk" in out
+    assert f"  rejected {CHILD}: parent_key: запису {PARENT} немає ні на сайті" in out
+
+    w.run(write(tmp_path / "parents.uk.json", [species_record(PARENT, "Catfolk")]))
+    code, out, _ = w.run(write(tmp_path / "children.uk.json", [species_record(CHILD, "Malkin", PARENT)]))
+
+    assert code == EXIT_OK
+    assert latest(w, CHILD)["homebrew"]["parent_version"] == 1
+
+
+def test_a_parent_key_where_it_does_not_belong_is_rejected(w: World, tmp_path: Path) -> None:
+    on_a_spell = record("spells/deepm/x", parent_key=PARENT)
+    named_twice = species_record(CHILD, "Malkin", PARENT)
+    named_twice["draft"]["data"]["subrace_of"] = "halfling"
+    batch = write(tmp_path / "a.uk.json", [species_record(PARENT, "Catfolk"), on_a_spell, named_twice])
+
+    code, out, _ = w.run(batch)
+
+    assert code == EXIT_REJECTED
+    assert "  rejected spells/deepm/x: parent_key: лише в species і subclass" in out
+    assert f"  rejected {CHILD}: parent_key: data.subrace_of уже називає 'halfling'" in out
+
+
+def test_apply_order_puts_parents_first_and_keeps_other_kinds_in_file_order(tmp_path: Path) -> None:
+    from homebrew.imports.open5e import Item, Tally, apply_order
+
+    raws = [
+        {"source_key": "s/b", "kind": "subclass"},
+        {"source_key": "sp/z", "kind": "spell"},
+        species_record("r/b", "B", "r/a"),
+        {"source_key": "c/a", "kind": "class"},
+        species_record("r/a", "A"),
+        {"source_key": "sp/a", "kind": "spell"},
+        "not a record",
+        species_record("r/0", "Z", "r/a"),
+    ]
+    tally = Tally()
+    items = [Item(tmp_path, index, raw, tally) for index, raw in enumerate(raws)]
+
+    ordered = [item.index for item in apply_order(items)]
+
+    assert ordered == [1, 5, 6, 3, 4, 7, 2, 0]

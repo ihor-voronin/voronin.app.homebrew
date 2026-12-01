@@ -158,6 +158,24 @@ For each record it does the following:
 
 A re-run with the same files changes nothing.
 
+**Wave 2 (species, subspecies, subclasses)** goes through the same steps and the same one-off container command,
+in **one run with all the wave's files**: copy every translated batch of the wave (`species/`, `subclass/`, and
+`class/` if there is one) into one `<wave>` directory and apply `/import`. The command applies the records of all its
+files parents first: every other kind, then classes, then base species, then subspecies and subclasses. A subspecies
+names its parent species by `parent_key` (its Open5e key), and the command turns that into the parent's entry, so
+the parent must be in the same run or imported before. A subclass's wave-1 spells (`{"open5e": <key>}`) must be
+imported already (wave 1) or be in the same run.
+
+- A subspecies is built on its parent's latest version. A run that changes a parent gives its subspecies a new
+  version in the same run. A re-run with the same files is all `unchanged`, subspecies included.
+- Rejected, with the key and the reason: a parent or spell that is neither on the site nor accepted earlier in the
+  run (`parent_key: запису … немає ні на сайті, ні серед прийнятих записів цього запуску`); a name a player already
+  sees for another species or subclass (`name_uk: Назва «…» уже є …`); a homebrew parent that is not public; a draft
+  the builder or the contract refuses. A subspecies of a rejected parent is rejected too: fix the parent and apply
+  the same files again.
+- The dry run checks each record against what the run's earlier records would write (their parents, names and
+  spells), so it reports what the run will do.
+
 1. **Batch files to the server**, readable by the image's user (uid 10001). Only translated batches that pass
    `tools.open5e.check` (`*.uk.json`; the command takes nothing else, but copy only those):
    `scp -r <batch dir> <server>:/tmp/<wave>`, then on the server (a fresh directory each time: `mv` into a directory

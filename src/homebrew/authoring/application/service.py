@@ -4,9 +4,10 @@ import json
 import logging
 import re
 from collections.abc import Collection, Iterable, Iterator
-from contextlib import AbstractContextManager, nullcontext
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, time
+from typing import cast
 
 from homebrew.authoring.application.build_key import build_key
 from homebrew.authoring.domain.build import (
@@ -135,6 +136,80 @@ class Credit:
 
 
 @dataclass(frozen=True)
+class _Pending:
+    """An entry as a dry run's import would have left it: the entry, its latest version, its game system."""
+
+    entry: HomebrewEntry
+    latest: EntryVersion
+    game_system: str
+
+
+@dataclass
+class ImportRun:
+    """What the records a dry run has accepted so far would have written, by entry id (`import_entry` adds to it). A
+    dry run writes nothing, so a later record of the same run (a subspecies of a species of the run, a subclass
+    naming a spell of the run, a name the run takes) is checked against these where a writing run's would find them
+    in the store: a dry run reports what a writing run would. A writing run does not use it."""
+
+    entries: dict[str, _Pending] = field(default_factory=dict)
+
+
+class _RunView:
+    """`store` as the dry run `run` would have left it: an entry the run has is the run's in what an import reads of
+    other entries (`get`, `latest`, `public_entry`, `public_names`, under a name lock too); everything else is
+    `store`'s. Nothing is written through it (a dry run writes nothing). The `PublicEntry` of a run's entry carries
+    no facets: an import reads only its category."""
+
+    def __init__(self, store: EntryStore, run: ImportRun) -> None:
+        self._store = store
+        self._run = run
+
+    def __getattr__(self, name: str):
+        return getattr(self._store, name)
+
+    def get(self, entry_id: str) -> HomebrewEntry | None:
+        pending = self._run.entries.get(entry_id)
+        return pending.entry if pending is not None else self._store.get(entry_id)
+
+    def latest(self, entry_id: str) -> EntryVersion | None:
+        pending = self._run.entries.get(entry_id)
+        return pending.latest if pending is not None else self._store.latest(entry_id)
+
+    def public_entry(self, entry_id: str) -> PublicEntry | None:
+        pending = self._run.entries.get(entry_id)
+        if pending is None:
+            return self._store.public_entry(entry_id)
+        entry, latest = pending.entry, pending.latest
+        return PublicEntry(
+            entry.id,
+            entry.author_sub,
+            entry.category,
+            entry.show_author,
+            latest.n,
+            latest.published_at,
+            latest.compendium.get("name_uk"),
+            latest.compendium.get("name_en"),
+            {},
+            pending.game_system,
+        )
+
+    def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
+        run = self._run.entries
+        names = [row for row in self._store.public_names(category) if row[0] not in run]
+        names += [
+            (entry_id, found.latest.compendium.get("name_uk"), found.latest.compendium.get("name_en"))
+            for entry_id, found in run.items()
+            if found.entry.category == category
+        ]
+        return sorted(names)
+
+    @contextmanager
+    def name_lock(self, category: str) -> Iterator["_RunView"]:
+        with self._store.name_lock(category) as locked:
+            yield _RunView(locked, self._run)
+
+
+@dataclass(frozen=True)
 class _ImportRequest:
     """One `import_entry` call's input, as its steps share it."""
 
@@ -143,6 +218,12 @@ class _ImportRequest:
     draft: Draft
     now: datetime
     dry_run: bool
+    run: ImportRun | None = None
+
+    def would_write(self, entry: HomebrewEntry, latest: EntryVersion) -> None:
+        """A dry run's accepted record: what it would have written, for the run's later records."""
+        if self.run is not None:
+            self.run.entries[entry.id] = _Pending(entry, latest, self.source.game_system)
 
 
 @dataclass(frozen=True)
@@ -258,8 +339,15 @@ class AuthoringService:
         self._bus.publish(EntryForked(from_id=source.id, to_id=fork.id))
         return fork
 
-    def import_entry(
-        self, source: EntrySource, category: str, draft: Draft, *, now: datetime | None = None, dry_run: bool = False
+    def import_entry(  # noqa: PLR0913 (the options of the import command, keyword-only)
+        self,
+        source: EntrySource,
+        category: str,
+        draft: Draft,
+        *,
+        now: datetime | None = None,
+        dry_run: bool = False,
+        run: ImportRun | None = None,
     ) -> ImportResult:
         """Creates or updates the open material `source.source_key` (the import command only; no HTTP route calls
         it). The entry's id is `source_entry_id` (the next attempt while the id is another entry's), its author the
@@ -269,16 +357,26 @@ class AuthoringService:
 
         A draft that does not build, or a category other than the stored entry's, is `ImportRejected` with nothing
         written; a re-run with the same input writes nothing and is `unchanged`. `now` stamps what is written
-        (default: the clock). `dry_run` checks the same and answers what would happen, writing nothing."""
+        (default: the clock). `dry_run` checks the same and answers what would happen, writing nothing; with `run`
+        (one per dry run, the same for all its records) it checks against the entries the run's earlier records
+        would have written too, and adds this one's (`ImportRun`)."""
         if category not in CATEGORIES:
             raise ValueError(f"Категорія {category!r} не підтримується: лише {', '.join(CATEGORIES)}")
         _check_size(draft)
         now = now if now is not None else self._clock.now()
-        entry_id = self._store.entry_for_source(source.source_key)
-        request = _ImportRequest(source, category, draft, now, dry_run)
+        service, run = self, run if dry_run else None
+        if run is not None:
+            view = cast(EntryStore, _RunView(self._store, run))
+            service = AuthoringService(view, self._contract, self._clock, self._bus, build=self._build_key)
+        entry_id = service._store.entry_for_source(source.source_key)
+        request = _ImportRequest(source, category, draft, now, dry_run, run)
         if entry_id is None:
-            return self._import_new(request)
-        return self._import_existing(entry_id, request)
+            return service._import_new(request)
+        return service._import_existing(entry_id, request)
+
+    def imported_id(self, source_key: str) -> str | None:
+        """The id of the entry imported from `source_key` (withdrawn ones too), or None when it never was."""
+        return self._store.entry_for_source(source_key)
 
     def withdraw_imported(self, source_key: str, *, now: datetime | None = None, dry_run: bool = False) -> str:
         """Takes an open material off the site (a takedown request): archives it, as a user's delete does, and
@@ -348,6 +446,8 @@ class AuthoringService:
         with self._names(category) as store:
             self._import_made_public(store, source, entry.id, category, compendium)
             if request.dry_run:
+                version = EntryVersion(entry.id, 1, compendium, mechanics, digest, now)
+                request.would_write(replace(entry, latest_version=1), version)
                 return ImportResult("created", entry.id, 1)
             store.create_imported(entry, DraftHash(digest, self._build_key), source, now)
             store.add_version(EntryVersion(entry.id, 1, compendium, mechanics, digest, now))
@@ -384,7 +484,13 @@ class AuthoringService:
             if publish or entry.visibility is not Visibility.PUBLIC:
                 self._import_made_public(store, source, entry_id, category, compendium)
             if request.dry_run:
-                return ImportResult("updated", entry_id, n + 1 if publish else n)
+                would = n + 1 if publish else n
+                version = EntryVersion(entry_id, would, compendium, mechanics, digest, now) if publish else latest
+                public = replace(
+                    entry, draft=draft, visibility=Visibility.PUBLIC, show_author=True, latest_version=would
+                )
+                request.would_write(public, version)
+                return ImportResult("updated", entry_id, would)
             if draft_changed:
                 rev = store.save_draft(entry_id, draft, entry.draft_rev, DraftHash(digest, self._build_key))
                 events.append(DraftEdited(entry_id=entry_id, draft_rev=rev))

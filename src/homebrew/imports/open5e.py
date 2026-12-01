@@ -11,9 +11,19 @@ that is not a translation batch is a usage error. A batch file (UTF-8, a BOM is 
 - `draft`: the editor's draft JSON, in Ukrainian.
 - `source`: the provenance without the key (`document_key`, `document_title`, `publisher`, `authors`, `game_system`,
   `license`, `url`; see `EntrySource`).
+- `parent_key` (a subspecies or a subclass only, optional): the Open5e key of its parent species, or of its class
+  when that is an open material too. It becomes the parent's entry (`homebrew/species/<id>` in `subrace_of`,
+  `homebrew/class/<id>` in `data.class`), and a subclass spell `{"open5e": "<source_key>"}` becomes
+  `{"homebrew": "<id>"}` (`resolve`). The key must be a record this run accepted before, or one imported before:
+  else the record is rejected.
 A record or a `source` with any other key is rejected (a misspelt field is never silently dropped), and so is a
 record whose document has no license text (`<document_key>.md` with the heading of its license, and the OGL's own
 text for an OGL record, in `HOMEBREW_LICENSES_DIR`): no verifiable notice, no import.
+
+The records of all the files of a run are applied parents first (`apply_order`): every other kind (spells, items,
+feats...) in the order of the files, then classes, base species, and last subspecies and subclasses, each of these
+by `source_key`. So one run with all the files of a wave imports a subspecies on the version of its parent that run
+leaves, and a re-run with the same files is all `unchanged`, subspecies included.
 
 Every record goes through `AuthoringService.import_entry` on the services the app itself runs (`homebrew.main.wire`),
 so the catalog rows and the PNG cards are written by the same subscribers as a publish in the app. After a writing
@@ -33,9 +43,12 @@ license texts...: what was printed before is done). A run that writes holds a Po
 length, so two runs never race; a second run stops at once instead of waiting. `--dry-run` checks everything against
 the database and reports what would happen, writing nothing and taking no run lock; a species or subclass is still
 checked under its category's name lock, held for that one entry's check (a writing run's publish waits that long).
+A dry run checks each record against what the run's earlier records would have written too (`ImportRun`: a parent,
+a spell, a name of the run), so it reports what a writing run would.
 """
 
 import argparse
+import copy
 import glob
 import json
 import logging
@@ -47,7 +60,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TextIO
 
-from homebrew.authoring.application.service import AuthoringService
+from homebrew.authoring.application.service import AuthoringService, ImportRun
 from homebrew.authoring.domain.build import CATEGORIES
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import EntrySource
@@ -63,7 +76,10 @@ LOCK_KEY = int.from_bytes(b"hbimport", "big") & 0x7FFF_FFFF_FFFF_FFFF
 #: The connections the command may take (its pool; the lock has one more): the app role has 10 in all and the app's
 #: own pool up to 5, and a run is sequential.
 POOL_SIZE = 2
-#: The keys of a record, and of its `source` (whose key is the record's `source_key`; repeating it is allowed).
+#: Where a record's `parent_key` goes, by kind: the field of `data` naming the parent, and the parent's category.
+PARENT_KEY_FIELDS = {"species": ("subrace_of", "species"), "subclass": ("class", "class")}
+#: The keys of a record (`parent_key` aside: `resolve` takes it out first), and of its `source` (whose key is the
+#: record's `source_key`; repeating it is allowed).
 RECORD_FIELDS = frozenset({"source_key", "kind", "draft", "source"})
 SOURCE_FIELDS = ("document_key", "document_title", "publisher", "authors", "game_system", "license", "url")
 #: What one record can fail with: a malformed record (`ValueError`) or anything the authoring domain refuses (the
@@ -178,6 +194,26 @@ def record_key(raw: object, index: int) -> str:
     return key if isinstance(key, str) and key.strip() else f"#{index + 1}"
 
 
+@dataclass(frozen=True)
+class Item:
+    """One record as its file has it: the file, its position there (from 0), the record, and the file's tally."""
+
+    path: Path
+    index: int
+    raw: object
+    tally: Tally = field(compare=False)
+
+
+@dataclass
+class RunState:
+    """What a run knows of its records so far: the keys accepted (`seen`, with their files; `ids`, with their
+    entries' ids) and, for a dry run, what they would have written (`dry`)."""
+
+    seen: dict[str, Path] = field(default_factory=dict)
+    ids: dict[str, str] = field(default_factory=dict)
+    dry: ImportRun = field(default_factory=ImportRun)
+
+
 def read_batch(path: Path) -> list:
     """The records of a batch file; `ValueError` when it is not one."""
     try:
@@ -190,31 +226,79 @@ def read_batch(path: Path) -> list:
     return records
 
 
-@dataclass(frozen=True)
-class Batch:
-    path: Path
-    records: list
+def resolve(raw: object, entry_of: Callable[[str], str | None]) -> object:
+    """A copy of the batch record with what the import resolves resolved, by `entry_of` (an Open5e source key → the
+    id of its entry, None when there is none): `parent_key` becomes the parent's entry (`homebrew/species/<id>` in a
+    subspecies' `data.subrace_of` and `mechanics.subrace_of`, `homebrew/class/<id>` in a subclass's `data.class`)
+    and a subclass spell ref `{"open5e": key}` becomes `{"homebrew": <id>}`. `ValueError` for a key `entry_of`
+    does not know, a `parent_key` that is not a non-empty string or on another kind, or a draft already naming
+    another parent. Anything not a record is given back as it is (`parse_record` says what is wrong with it)."""
+    if not isinstance(raw, dict):
+        return raw
+    record = copy.deepcopy(raw)
+    parent = record.pop("parent_key", None)
+    draft = record.get("draft")
+    data = draft.get("data") if isinstance(draft, dict) else None
+    if not isinstance(data, dict):
+        if parent is not None:
+            raise ValueError("parent_key: у чернетки немає data, куди його записати")
+        return record
+    if parent is not None:
+        kind = record.get("kind")
+        if not isinstance(kind, str) or kind not in PARENT_KEY_FIELDS:
+            raise ValueError(f"parent_key: лише в {' і '.join(PARENT_KEY_FIELDS)}, а не в {kind!r}")
+        if not isinstance(parent, str) or not parent.strip():
+            raise ValueError("parent_key: має бути непорожнім рядком")
+        name, category = PARENT_KEY_FIELDS[kind]
+        ref = f"homebrew/{category}/{_entry_of(entry_of, parent, 'parent_key')}"
+        if data.get(name) not in (None, ref):
+            raise ValueError(f"parent_key: data.{name} уже називає {data[name]!r}")
+        data[name] = ref
+        mechanics = draft.get("mechanics")
+        if kind == "species" and isinstance(mechanics, dict):
+            mechanics[name] = ref
+    spells = data.get("subclass_spells") if record.get("kind") == "subclass" else None
+    by_level = spells.get("by_level") if isinstance(spells, dict) else None
+    for level, refs in by_level.items() if isinstance(by_level, dict) else ():
+        if isinstance(refs, list):
+            where = f"data.subclass_spells.by_level.{level}"
+            refs[:] = [
+                {"homebrew": _entry_of(entry_of, ref["open5e"], where)}
+                if isinstance(ref, dict) and set(ref) == {"open5e"} and isinstance(ref["open5e"], str)
+                else ref
+                for ref in refs
+            ]
+    return record
 
 
-def apply_file(target: Target, batch: Batch, tally: Tally, seen: dict[str, Path], *, dry_run: bool) -> None:
-    """Applies the records of one file into `tally`, record by record (so it is current if the run aborts);
-    `seen`: the keys applied so far in this run, with their files."""
-    for index, raw in enumerate(batch.records):
-        key = record_key(raw, index)
-        if key in seen:
-            tally.rejected.append((key, f"повторюється (уже в {seen[key]})"))
-            continue
-        try:
-            record = parse_record(raw)
-            unlicensed = missing_license(target.licenses, record.source.document_key, record.source.license)
-            if unlicensed is not None:
-                raise ValueError(unlicensed)
-            result = target.authoring.import_entry(record.source, record.category, record.draft, dry_run=dry_run)
-        except REJECTED as error:
-            tally.rejected.append((key, _reason(error)))
-            continue
-        seen[key] = batch.path
-        setattr(tally, result.status, getattr(tally, result.status) + 1)
+def apply_order(items: Sequence[Item]) -> list[Item]:
+    """The order a run applies records in, across all its files: first every other kind (spells, items, feats...) in
+    the order of the files, then classes, base species, and last subspecies and subclasses, each of these three by
+    `source_key` (stable): a parent and a subclass's spells are on the site, or in the run, before what names them."""
+    return sorted(items, key=lambda item: (_stage(item.raw), _sort_key(item.raw) if _stage(item.raw) else ""))
+
+
+def apply_record(target: Target, item: Item, state: RunState, *, dry_run: bool) -> None:
+    """Applies one record into its file's tally: its references resolved (`resolve`: to a record of this run
+    accepted before it, else to an entry imported before), parsed, its license checked, then `import_entry`. A key
+    the run has already accepted, or anything `REJECTED`, is a rejection with its key."""
+    key = record_key(item.raw, item.index)
+    if key in state.seen:
+        item.tally.rejected.append((key, f"повторюється (уже в {state.seen[key]})"))
+        return
+    try:
+        record = parse_record(resolve(item.raw, lambda ref: state.ids.get(ref) or target.authoring.imported_id(ref)))
+        unlicensed = missing_license(target.licenses, record.source.document_key, record.source.license)
+        if unlicensed is not None:
+            raise ValueError(unlicensed)
+        run = state.dry if dry_run else None
+        result = target.authoring.import_entry(record.source, record.category, record.draft, dry_run=dry_run, run=run)
+    except REJECTED as error:
+        item.tally.rejected.append((key, _reason(error)))
+        return
+    state.seen[key] = item.path
+    state.ids[key] = result.entry_id
+    setattr(item.tally, result.status, getattr(item.tally, result.status) + 1)
 
 
 def run(target: Target, paths: Sequence[Path], *, dry_run: bool, streams: Streams | None = None) -> int:
@@ -287,22 +371,33 @@ def _finish(target: Target, streams: Streams, *, dry_run: bool) -> int | None:
 
 
 def _apply_all(target: Target, paths: Sequence[Path], total: Tally, out: TextIO, *, dry_run: bool) -> None:
-    seen: dict[str, Path] = {}
+    """Reads every file, applies all their records in `apply_order`, then prints each file's tally in the order of
+    the files (an abort still shows what each file got to)."""
+    files: list[tuple[Path, Tally | str]] = []  # a file's tally, or why it is not a batch file
+    items: list[Item] = []
     for path in paths:
         try:
             records = read_batch(path)
         except ValueError as error:
-            print(f"{path}: not a batch file: {error}", file=out)
-            total.rejected.append((str(path), "not a batch file"))
+            files.append((path, str(error)))
             continue
         tally = Tally()
-        try:
-            apply_file(target, Batch(path, records), tally, seen, dry_run=dry_run)
-        finally:  # an abort still shows what this file got to
-            print(f"{path}: {tally.line()}", file=out)
-            for key, reason in tally.rejected:
+        files.append((path, tally))
+        items += [Item(path, index, raw, tally) for index, raw in enumerate(records)]
+    state = RunState()
+    try:
+        for item in apply_order(items):
+            apply_record(target, item, state, dry_run=dry_run)
+    finally:
+        for path, found in files:
+            if isinstance(found, str):
+                print(f"{path}: not a batch file: {found}", file=out)
+                total.rejected.append((str(path), "not a batch file"))
+                continue
+            print(f"{path}: {found.line()}", file=out)
+            for key, reason in found.rejected:
                 print(f"  rejected {key}: {reason}", file=out)
-            total.add(tally)
+            total.add(found)
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -357,6 +452,30 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
     except Exception as error:
         sys.stderr.write(f"aborted: {type(error).__name__}: {error}\n")
         return EXIT_ABORTED
+
+
+def _entry_of(entry_of: Callable[[str], str | None], key: str, where: str) -> str:
+    found = entry_of(key)
+    if found is None:
+        raise ValueError(f"{where}: запису {key} немає ні на сайті, ні серед прийнятих записів цього запуску")
+    return found
+
+
+def _stage(raw: object) -> int:
+    """Which of `apply_order`'s groups the record is in: 0 any other kind (or not a record), 1 a class, 2 a base
+    species, 3 a subspecies (a `parent_key` or a `subrace_of`) or a subclass."""
+    kind = raw.get("kind") if isinstance(raw, dict) else None
+    if kind == "species":
+        draft = raw.get("draft")
+        data = draft.get("data") if isinstance(draft, dict) else None
+        parent = raw.get("parent_key") is not None or (isinstance(data, dict) and data.get("subrace_of") is not None)
+        return 3 if parent else 2
+    return {"class": 1, "subclass": 3}.get(kind, 0) if isinstance(kind, str) else 0
+
+
+def _sort_key(raw: object) -> str:
+    key = raw.get("source_key") if isinstance(raw, dict) else None
+    return key if isinstance(key, str) else ""
 
 
 def _known(obj: dict, allowed: set[str] | frozenset[str], where: str) -> None:

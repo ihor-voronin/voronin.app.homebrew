@@ -19,7 +19,6 @@ English `*.en.json` batches no run writes any more are deleted; translations (`*
 """
 
 import argparse
-import copy
 import difflib
 import functools
 import json
@@ -39,7 +38,7 @@ from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.dnd_reference import dnd_class, dnd_names, dnd_spells
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
-from homebrew.imports.open5e import SOURCE_FIELDS, parse_record
+from homebrew.imports.open5e import SOURCE_FIELDS, parse_record, resolve
 from tools.open5e.common import (
     AUTHORS,
     CATEGORIES,
@@ -1215,21 +1214,11 @@ def _parent(
 
 
 def as_imported(record: dict) -> dict:
-    """A copy of the batch record with what the import resolves resolved: `parent_key` becomes the parent's entry
-    (`data.class` of a subclass, `subrace_of` of a subspecies: `homebrew/<category>/<id>`) and a wave-1 spell ref
-    `{"open5e": key}` its `{"homebrew": id}`, ids as the import makes them (`source_entry_id`). A subspecies keeps
-    its own numbers: the builder merges it with its parent (`check_record`)."""
-    record = copy.deepcopy(record)
-    parent = record.pop("parent_key", None)
-    draft = record.get("draft") if isinstance(record.get("draft"), dict) else {}
-    data, mechanics = draft.get("data") or {}, draft.get("mechanics") or {}
-    if parent is not None and record.get("kind") == "subclass":
-        data["class"] = f"homebrew/{CLASS}/{source_entry_id(parent)}"
-    elif parent is not None and record.get("kind") == "species":
-        data["subrace_of"] = mechanics["subrace_of"] = f"homebrew/species/{source_entry_id(parent)}"
-    for refs in ((data.get("subclass_spells") or {}).get("by_level") or {}).values():
-        refs[:] = [{"homebrew": source_entry_id(ref["open5e"])} if "open5e" in ref else ref for ref in refs]
-    return record
+    """A copy of the batch record with what the import resolves resolved (`homebrew.imports.open5e.resolve`), ids as
+    the import makes them for a new entry (`source_entry_id`): `parent_key` becomes the parent's entry (`data.class`
+    of a subclass, `subrace_of` of a subspecies) and a wave-1 spell ref `{"open5e": key}` its `{"homebrew": id}`. A
+    subspecies keeps its own numbers: the builder merges it with its parent (`check_record`)."""
+    return resolve(record, source_entry_id)
 
 
 def map_records(
