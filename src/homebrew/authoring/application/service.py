@@ -135,9 +135,25 @@ class Credit:
     based_on: EntrySource | None
 
 
+#: What a dry run keeps of an accepted entry, by category (`ImportRun`): only what a later record of the run can
+#: read. A species may be a parent (its compendium `data` and mechanics are merged); a class may be a subclass's
+#: parent and a spell a subclass's spell (their category is checked); species and subclasses are name-checked
+#: (`NAMED_CATEGORIES`). The names of all four (a `PublicEntry` has them). Nothing of any other category: a run of
+#: thousands of items keeps nothing.
+RUN_KEEPS = {
+    "species": ("name_uk", "name_en", "data"),
+    "class": ("name_uk", "name_en"),
+    "subclass": ("name_uk", "name_en"),
+    "spell": ("name_uk", "name_en"),
+}
+#: The draft of an entry a dry run keeps: a later record never reads another one's draft.
+_NO_DRAFT = Draft("", None, "", {}, None)
+
+
 @dataclass(frozen=True)
 class _Pending:
-    """An entry as a dry run's import would have left it: the entry, its latest version, its game system."""
+    """An entry as a dry run's import would have left it: the entry (without its draft), its latest version (only
+    the parts `RUN_KEEPS` keeps), its game system."""
 
     entry: HomebrewEntry
     latest: EntryVersion
@@ -164,7 +180,12 @@ class _RunView:
         self._store = store
         self._run = run
 
+    #: What it reads from `store` as it is: an import reads nothing else (and writes nothing in a dry run).
+    READS = frozenset({"entry_for_source", "source"})
+
     def __getattr__(self, name: str):
+        if name not in _RunView.READS:
+            raise AttributeError(f"a dry run's view of the store has no {name}: a dry run only reads")
         return getattr(self._store, name)
 
     def get(self, entry_id: str) -> HomebrewEntry | None:
@@ -221,9 +242,15 @@ class _ImportRequest:
     run: ImportRun | None = None
 
     def would_write(self, entry: HomebrewEntry, latest: EntryVersion) -> None:
-        """A dry run's accepted record: what it would have written, for the run's later records."""
-        if self.run is not None:
-            self.run.entries[entry.id] = _Pending(entry, latest, self.source.game_system)
+        """A dry run's accepted record: what it would have written that the run's later records can read
+        (`RUN_KEEPS`)."""
+        keeps = RUN_KEEPS.get(entry.category)
+        if self.run is None or keeps is None:
+            return
+        compendium = {key: latest.compendium.get(key) for key in keeps}
+        mechanics = latest.mechanics if entry.category == "species" else None
+        kept = replace(latest, compendium=compendium, mechanics=mechanics)
+        self.run.entries[entry.id] = _Pending(replace(entry, draft=_NO_DRAFT), kept, self.source.game_system)
 
 
 @dataclass(frozen=True)

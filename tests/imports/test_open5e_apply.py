@@ -636,7 +636,7 @@ def test_a_parent_key_where_it_does_not_belong_is_rejected(w: World, tmp_path: P
 
 
 def test_apply_order_puts_parents_first_and_keeps_other_kinds_in_file_order(tmp_path: Path) -> None:
-    from homebrew.imports.open5e import Item, Tally, apply_order
+    from homebrew.imports.open5e import BatchFile, Item, apply_order
 
     raws = [
         {"source_key": "s/b", "kind": "subclass"},
@@ -648,9 +648,34 @@ def test_apply_order_puts_parents_first_and_keeps_other_kinds_in_file_order(tmp_
         "not a record",
         species_record("r/0", "Z", "r/a"),
     ]
-    tally = Tally()
-    items = [Item(tmp_path, index, raw, tally) for index, raw in enumerate(raws)]
+    file = BatchFile(tmp_path)
+    items = [Item(tmp_path, index, raw, file) for index, raw in enumerate(raws)]
 
     ordered = [item.index for item in apply_order(items)]
 
     assert ordered == [1, 5, 6, 3, 4, 7, 2, 0]
+
+
+def test_an_abort_marks_what_the_run_never_reached(w: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The second file's spell breaks the database: the first file still had its species to apply, the third was
+    never read."""
+    imported = w.authoring.import_entry
+
+    def import_entry(source, *args, **kwargs):
+        if source.source_key == "spells/deepm/boom":
+            raise RuntimeError("the database went away")
+        return imported(source, *args, **kwargs)
+
+    monkeypatch.setattr(w.authoring, "import_entry", import_entry)
+    first = write(tmp_path / "a.uk.json", [record("spells/deepm/a"), species_record(PARENT, "Catfolk")])
+    second = write(tmp_path / "b.uk.json", [record("spells/deepm/boom")])
+    third = write(tmp_path / "c.uk.json", [record("spells/deepm/c")])
+
+    code, out, err = w.run(first, second, third)
+
+    assert code == EXIT_ABORTED
+    assert "aborted: RuntimeError: the database went away" in err
+    assert f"{first}: created 1, updated 0, unchanged 0, rejected 0; 1 records not reached (the run stopped)" in out
+    assert f"{second}: created 0, updated 0, unchanged 0, rejected 0; 1 records not reached (the run stopped)" in out
+    assert f"{third}: not reached (the run stopped before it)" in out
+    assert "total so far: created 1, updated 0, unchanged 0, rejected 0" in out

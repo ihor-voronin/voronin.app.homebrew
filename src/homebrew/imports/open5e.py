@@ -54,6 +54,7 @@ import json
 import logging
 import os
 import sys
+from collections import deque
 from collections.abc import Callable, Mapping, Sequence
 from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, field
@@ -194,14 +195,25 @@ def record_key(raw: object, index: int) -> str:
     return key if isinstance(key, str) and key.strip() else f"#{index + 1}"
 
 
+@dataclass
+class BatchFile:
+    """A file of the run: its tally, why it is not a batch file (`error`), and how many of its records are still to
+    apply (`pending`; None while it has not been read)."""
+
+    path: Path
+    tally: Tally = field(default_factory=Tally)
+    error: str | None = None
+    pending: int | None = None
+
+
 @dataclass(frozen=True)
 class Item:
-    """One record as its file has it: the file, its position there (from 0), the record, and the file's tally."""
+    """One record as its file has it: the file, its position there (from 0), the record, and the file's state."""
 
     path: Path
     index: int
     raw: object
-    tally: Tally = field(compare=False)
+    file: BatchFile = field(compare=False)
 
 
 @dataclass
@@ -284,7 +296,7 @@ def apply_record(target: Target, item: Item, state: RunState, *, dry_run: bool) 
     the run has already accepted, or anything `REJECTED`, is a rejection with its key."""
     key = record_key(item.raw, item.index)
     if key in state.seen:
-        item.tally.rejected.append((key, f"повторюється (уже в {state.seen[key]})"))
+        item.file.tally.rejected.append((key, f"повторюється (уже в {state.seen[key]})"))
         return
     try:
         record = parse_record(resolve(item.raw, lambda ref: state.ids.get(ref) or target.authoring.imported_id(ref)))
@@ -294,11 +306,18 @@ def apply_record(target: Target, item: Item, state: RunState, *, dry_run: bool) 
         run = state.dry if dry_run else None
         result = target.authoring.import_entry(record.source, record.category, record.draft, dry_run=dry_run, run=run)
     except REJECTED as error:
-        item.tally.rejected.append((key, _reason(error)))
+        item.file.tally.rejected.append((key, _reason(error)))
+        _done(item)
         return
     state.seen[key] = item.path
     state.ids[key] = result.entry_id
-    setattr(item.tally, result.status, getattr(item.tally, result.status) + 1)
+    setattr(item.file.tally, result.status, getattr(item.file.tally, result.status) + 1)
+    _done(item)
+
+
+def _done(item: Item) -> None:
+    if item.file.pending:
+        item.file.pending -= 1
 
 
 def run(target: Target, paths: Sequence[Path], *, dry_run: bool, streams: Streams | None = None) -> int:
@@ -371,33 +390,51 @@ def _finish(target: Target, streams: Streams, *, dry_run: bool) -> int | None:
 
 
 def _apply_all(target: Target, paths: Sequence[Path], total: Tally, out: TextIO, *, dry_run: bool) -> None:
-    """Reads every file, applies all their records in `apply_order`, then prints each file's tally in the order of
-    the files (an abort still shows what each file got to)."""
-    files: list[tuple[Path, Tally | str]] = []  # a file's tally, or why it is not a batch file
-    items: list[Item] = []
-    for path in paths:
-        try:
-            records = read_batch(path)
-        except ValueError as error:
-            files.append((path, str(error)))
-            continue
-        tally = Tally()
-        files.append((path, tally))
-        items += [Item(path, index, raw, tally) for index, raw in enumerate(records)]
+    """Applies the records of all the files in `apply_order`, holding as few at a time as it can (the command runs
+    in a container of 256 MB): each file is read in turn and its records of every other kind are applied at once,
+    only its classes, species and subclasses are kept; those are then applied in their order, each let go once
+    applied. Each file's tally is printed at the end in the order of the files: after an abort, what it got to, and
+    a file never read or with records never applied says so."""
+    files = [BatchFile(path) for path in paths]
+    later: list[Item] = []
     state = RunState()
     try:
-        for item in apply_order(items):
-            apply_record(target, item, state, dry_run=dry_run)
-    finally:
-        for path, found in files:
-            if isinstance(found, str):
-                print(f"{path}: not a batch file: {found}", file=out)
-                total.rejected.append((str(path), "not a batch file"))
+        for file in files:
+            try:
+                records = read_batch(file.path)
+            except ValueError as error:
+                file.error = str(error)
                 continue
-            print(f"{path}: {found.line()}", file=out)
-            for key, reason in found.rejected:
-                print(f"  rejected {key}: {reason}", file=out)
-            total.add(found)
+            file.pending = len(records)
+            for index, raw in enumerate(records):
+                item = Item(file.path, index, raw, file)
+                if _stage(raw):
+                    later.append(item)
+                else:
+                    apply_record(target, item, state, dry_run=dry_run)
+            del records
+        queue = deque(apply_order(later))
+        later.clear()
+        while queue:
+            apply_record(target, queue.popleft(), state, dry_run=dry_run)
+    finally:
+        for file in files:
+            _report_file(file, total, out)
+
+
+def _report_file(file: BatchFile, total: Tally, out: TextIO) -> None:
+    if file.error is not None:
+        print(f"{file.path}: not a batch file: {file.error}", file=out)
+        total.rejected.append((str(file.path), "not a batch file"))
+        return
+    if file.pending is None:
+        print(f"{file.path}: not reached (the run stopped before it)", file=out)
+        return
+    left = f"; {file.pending} records not reached (the run stopped)" if file.pending else ""
+    print(f"{file.path}: {file.tally.line()}{left}", file=out)
+    for key, reason in file.tally.rejected:
+        print(f"  rejected {key}: {reason}", file=out)
+    total.add(file.tally)
 
 
 def _parser() -> argparse.ArgumentParser:

@@ -18,6 +18,8 @@ from homebrew.authoring.application.service import (
     MAX_PUBLISHES_PER_DAY,
     AuthoringService,
     ImportResult,
+    ImportRun,
+    _RunView,
 )
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import EntrySource, HomebrewEntry, Visibility, source_entry_id
@@ -204,6 +206,34 @@ def test_dry_run_reports_what_would_happen_and_writes_nothing(service, store, bu
     assert len(bus.events) == events
     entry = store.get(first.entry_id)
     assert (entry.draft_rev, entry.latest_version, service.source_of(entry.id)) == (1, 1, SOURCE)
+
+
+def test_a_dry_run_keeps_only_what_later_records_can_read(service, store):
+    """The command runs in 256 MB: an item or feat leaves nothing behind; a spell its names and category; a species
+    (a parent to be) its compendium data and mechanics too. No drafts."""
+    run = ImportRun()
+    for key, category in (("i", "item"), ("f", "feat"), ("s", "spell"), ("r", "species")):
+        service.import_entry(replace(SOURCE, source_key=key), category, fixture(category), dry_run=True, run=run)
+
+    assert set(run.entries) == {source_entry_id("s"), source_entry_id("r")}
+    kept_spell, kept_species = run.entries[source_entry_id("s")], run.entries[source_entry_id("r")]
+    assert (set(kept_spell.latest.compendium), kept_spell.latest.mechanics) == ({"name_uk", "name_en"}, None)
+    assert set(kept_species.latest.compendium) == {"name_uk", "name_en", "data"}
+    assert kept_species.latest.mechanics["darkvision"] == 60
+    assert kept_spell.entry.draft.text_uk == kept_species.entry.draft.text_uk == ""
+    assert store.entries == {}
+
+    service.import_entry(replace(SOURCE, source_key="w"), "spell", spell(), run=run)  # a writing run: not kept
+    assert set(run.entries) == {source_entry_id("s"), source_entry_id("r")}
+
+
+def test_the_dry_run_view_only_reads(store):
+    view = _RunView(store, ImportRun())
+
+    assert view.entry_for_source(KEY) is None
+    for writer in ("create", "create_imported", "add_version", "save_draft", "set_sharing", "save_source", "archive"):
+        with pytest.raises(AttributeError, match="only reads"):
+            getattr(view, writer)
 
 
 def test_dry_run_still_rejects(service):

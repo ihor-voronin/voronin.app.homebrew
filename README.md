@@ -171,8 +171,9 @@ imported already (wave 1) or be in the same run.
 - Rejected, with the key and the reason: a parent or spell that is neither on the site nor accepted earlier in the
   run (`parent_key: запису … немає ні на сайті, ні серед прийнятих записів цього запуску`); a name a player already
   sees for another species or subclass (`name_uk: Назва «…» уже є …`); a homebrew parent that is not public; a draft
-  the builder or the contract refuses. A subspecies of a rejected parent is rejected too: fix the parent and apply
-  the same files again.
+  the builder or the contract refuses. When a parent is rejected, its subspecies is rejected too only if that
+  parent was never imported before; if an earlier run imported it, the subspecies is built on that imported
+  version. Fix the parent and apply the same files again.
 - The dry run checks each record against what the run's earlier records would write (their parents, names and
   spells), so it reports what the run will do.
 
@@ -204,7 +205,8 @@ imported already (wave 1) or be in the same run.
    - A record whose document has no license text in the image (`<document_key>.md` with its license's heading, and
      `OGL-1.0a.md` for an OGL record) is rejected: «немає тексту ліцензії …». An image without `OGL-1.0a.md` imports
      nothing (exit 4).
-   - An abort prints `aborted: <error>` on stderr after the tallies so far. A failure outside a record is an abort:
+   - An abort prints `aborted: <error>` on stderr after the tallies so far (a file the run never read says
+     `not reached`; one it stopped inside adds `N records not reached`). A failure outside a record is an abort:
      the database or the catalog reconcile failing, missing settings. What was printed is done. Fix the cause and
      apply the same files again.
    - `updated` includes a provenance-only change (no new version then; the entry's cards are redrawn).
