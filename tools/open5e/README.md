@@ -111,13 +111,20 @@ Species → the species' own numbers, each from one anchored phrase of a trait: 
 (and choices: `Your Strength or Dexterity score…`, `you can choose to increase either your Wisdom or Charisma score
 by 1`, `Two different ability scores of your choice increase by 1`, `…, other than Constitution, …`; a number of the
 «Ability Score Increase» trait left unread makes the species unmappable), `walking speed of|is N feet`, `Your size is
-Medium`, a darkvision trait's `within N feet`, `proficiency in the X (and Y) skill(s)`, `speak, read, and write
-Common and Elvish` (single-word languages; a choice stays text), `resistance to X damage`. Anything else stays text.
+Medium`, darkvision `within N feet` in one sentence (in a «… Darkvision» trait: `see in dim light within N feet`),
+`proficiency in the X (and Y) skill(s)` (a fragment that is no skill: unmappable), the «Languages» trait's `You can
+speak(, read, and write) Common and Elvish` (single-word languages; `one other language of your choice` / `one extra
+language` → `languages_any_standard`; `your choice of …`, `either …`, `one of the following …` stay text; any other
+fragment, or no such phrase, unmappable), unconditional `You have resistance to|against X damage (and Y damage)` (a
+sentence with `while`, `when`, `if`, … stays text; any other resistance wording unmappable). Typographic apostrophes
+count as `'`. Anything else stays text.
 `mechanics` has exactly dnd-sheet's `required_species` fields (without what the builder writes), with dnd-sheet's
 conventions (`dex`, `size: ["medium"]`, lowercase languages); `data` the compendium's `ability_increases`, `size`,
 `speed`, `subrace_of` (null: a subspecies' parent is `parent_key`). A subspecies holds only its own numbers (`size:
 []`, `speed: null` when its traits state none). A base species with no size or no walking speed is unmappable (Open5e
-lost them for Darakhul, Gearforged and Mushroomfolk: «determined by your subrace», which their subraces never state).
+lost them for Mushroomfolk: «determined by its subrace», which its subraces never state; Darakhul and Gearforged stop
+earlier, at a language fragment). A child whose parent ends up not imported (also after the last reprint check) is
+not imported either.
 Every trait is in the text as `**Name.** text`, except one with an anchored limited use, which is a feature at level
 1.
 
@@ -133,7 +140,9 @@ from the table of a feature named «… Domain Spells», «Oath Spells», «Circ
 or «Expanded Spell List» (`expanded`): one level column (a warlock patron's by spell level 1st–5th is given at warlock
 level 2n − 1) and one column of comma-separated spells (notes in parentheses stay text). A spell is `{"name_en"}`
 when dnd-sheet has it (its SRD name too), else `{"open5e": <source_key>}` of this run's mapped wave-1 spell of that
-English name; neither (or wave 1 has the name twice), a table of more columns or a row not read → unmappable.
+English name (a name with its spaces removed that two spells share is no ref); neither (or wave 1 has the name
+twice), a table of more columns or a row not read → unmappable. A `… Level | Spells` table under another feature name
+(«Grove Warden Magic», «Tenets of Justice») stays text and the report lists it under «Imported with a remark».
 
 Classes → never guessed: Open5e has no multiclass requirements and gives starting equipment as prose, so a class
 (A5E's Marshal, whose saves also differ between its data and its text) is unmappable, and its subclasses with it.

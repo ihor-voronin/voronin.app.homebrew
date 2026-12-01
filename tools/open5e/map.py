@@ -379,11 +379,18 @@ USES_ONCE = re.compile(
 )
 #: `short or long` is spent on a short rest.
 RESTS = {"short or long": "short", "short": "short", "long": "long"}
+_TYPOGRAPHIC = str.maketrans({"’": "'", "‘": "'", "ʼ": "'"})
+
+
+def plain(text: str) -> str:
+    """`text` as the anchored phrases are written: typographic apostrophes as `'` (`can’t` = `can't`)."""
+    return text.translate(_TYPOGRAPHIC)
 
 
 def read_uses(text: str) -> dict | None:
     """The draft's `uses` (`{count, per}`; `count` an int or `proficiency_bonus` / `<abbr>_mod`) from one anchored
     phrase of `text`; None when there is none, or more than one (two counts, two rests: not guessed)."""
+    text = plain(text)
     counts, regains, once = USES_COUNT.findall(text), USES_REGAIN.findall(text), USES_ONCE.findall(text)
     if len(counts) == 1 and not once and len(regains) == 1:
         bonus, ability = counts[0]
@@ -482,11 +489,20 @@ COUNT_WORDS = {"one": 1, "two": 2, "three": 3}
 #: The other numbers and lists, each from one anchored phrase of a trait.
 WALKING_SPEED = re.compile(r"\bwalking speed (?:of|is) (\d+) feet")
 SIZE = re.compile(r"\bYour size is (\w+)")
-DARKVISION = re.compile(r"darkvision\b.*?\bwithin (\d+) feet", re.IGNORECASE | re.DOTALL)
-_TITLE = r"[A-Z][a-z]+(?: (?:of )?[A-Z][a-z]+)*"
-SKILL_PROFICIENCY = re.compile(rf"\bproficiency in the ({_TITLE}(?:,? and {_TITLE})?) skills?\b")
-LANGUAGES = re.compile(r"\bspeak, read, and write ([\w ,]+)")
-RESISTANCE = re.compile(r"\bresistance to (\w+) damage(?: and (\w+) damage)?")
+#: Darkvision within one sentence; in a trait named «… Darkvision», its `see in dim light within N feet`.
+DARKVISION = re.compile(r"darkvision\b[^.]*?\bwithin (\d+) feet", re.IGNORECASE)
+DIM_LIGHT = re.compile(r"\bsee in dim light within (\d+) feet")
+SKILL_PROFICIENCY = re.compile(r"\bproficiency in the (.+?) skills?\b")
+LANGUAGES = re.compile(r"\byou can speak(?:, read, and write)? ([\w ,]+)", re.IGNORECASE)
+#: A language fragment that is a choice the player makes: it stays text.
+LANGUAGE_CHOICE = re.compile(r"(?:your choice of|either|one of the following)\b.*", re.IGNORECASE)
+#: A fragment that is one standard language of the player's choice (`languages_any_standard`).
+LANGUAGE_ANY = re.compile(r"one (?:other|extra) language(?: of your choice)?", re.IGNORECASE)
+#: An unconditional resistance (`You have resistance to necrotic damage and poison damage`); a sentence with a
+#: condition (`while`, `when`, `if`, …) stays text, any other resistance wording is unmappable.
+RESISTANCE = re.compile(r"\byou have resistance (?:to|against) (\w+) damage(?: and (\w+) damage)?", re.IGNORECASE)
+CONDITION = re.compile(r"\b(?:while|when|whenever|if|until|during|as long as|unless)\b", re.IGNORECASE)
+_SENTENCE = re.compile(r"(?<=[.!?])\s+")
 _AND = re.compile(r",\s*(?:and\s+)?|\s+and\s+")
 
 
@@ -523,14 +539,17 @@ def read_species(record: dict) -> dict:
     languages: list[str] = []
     resistances: list[str] = []
     paragraphs, features = [_text(record.get("desc"))], []
+    any_language = 0
     for trait_name, text in traits:
         if trait_name.lower().startswith("ability score increase"):
-            fixed, choice = _ability_increase(text)
+            fixed, choice = _ability_increase(plain(text))
         else:
-            _read_trait(trait_name, text, found)
-            skills += _skills(text)
-            languages += _languages(text)
-            resistances += _resistances(text)
+            _read_trait(trait_name, plain(text), found)
+            skills += _skills(plain(text))
+            named, extra = _languages(trait_name, plain(text))
+            languages += named
+            any_language += extra
+            resistances += _resistances(plain(text))
         uses = read_uses(text)
         if uses is not None:
             features.append({"name": trait_name.rstrip("."), "level": 1, "text_uk": text, "uses": uses})
@@ -552,7 +571,7 @@ def read_species(record: dict) -> dict:
         "weapon_proficiencies": [],
         "tool_proficiencies": [],
         "languages": list(dict.fromkeys(languages)),
-        "languages_any_standard": 0,
+        "languages_any_standard": any_language,
         "darkvision": next(iter(found["darkvision"]), 0),
         "resistances": list(dict.fromkeys(resistances)),
         "shared_cantrips": [],
@@ -628,25 +647,57 @@ def _read_trait(name: str, text: str, found: dict[str, set]) -> None:
         found["walking speed"].add(int(match[1]))
     if (match := SIZE.search(text)) and match[1].lower() in SIZES:
         found["size"].add(match[1].lower())
-    if match := DARKVISION.search(f"{name}. {text}"):
+    pattern = DIM_LIGHT if "darkvision" in name.lower() else DARKVISION
+    for match in pattern.finditer(text):
         found["darkvision"].add(int(match[1]))
 
 
 def _skills(text: str) -> list[str]:
-    names = [name for match in SKILL_PROFICIENCY.finditer(text) for name in _AND.split(match[1])]
-    return [SKILLS[name.lower()] for name in names if name.lower() in SKILLS]
+    """The skills of `proficiency in the X (and Y) skill(s)`; a fragment that is no skill is unmappable."""
+    found = []
+    for match in SKILL_PROFICIENCY.finditer(text):
+        for name in _AND.split(match[1]):
+            if name.strip().lower() not in SKILLS:
+                raise Unmappable(f"skill proficiency not read: «{match[0]}»")
+            found.append(SKILLS[name.strip().lower()])
+    return found
 
 
-def _languages(text: str) -> list[str]:
-    """The languages named one word each (`Common and Elvish`); a choice (`your choice of Common or Undercommon`, `a
-    language associated with …`) stays text."""
-    names = [name.strip() for match in LANGUAGES.finditer(text) for name in _AND.split(match[1])]
-    return [name.lower() for name in names if re.fullmatch(r"[A-Z][a-z]+", name)]
+def _languages(name: str, text: str) -> tuple[list[str], int]:
+    """The languages named one word each (`Common and Elvish`) and how many standard languages of the player's choice
+    (`one other language of your choice`); a choice among named ones (`your choice of Common or Undercommon`, `either
+    Common or Sylvan`, `one of the following: …`) stays text. Any other fragment, or a «Languages» trait without the
+    phrase, is unmappable. Only the «Languages» trait is read (`you can speak only a few words of …` elsewhere is no
+    language list)."""
+    if not name.lower().startswith("language"):
+        return [], 0
+    named, extra, matches = [], 0, list(LANGUAGES.finditer(text))
+    if not matches:
+        raise Unmappable(f"languages not read: «{text}»")
+    for match in matches:
+        for fragment in (part.strip() for part in _AND.split(match[1].strip())):
+            if re.fullmatch(r"[A-Z][a-z]+", fragment):
+                named.append(fragment.lower())
+            elif LANGUAGE_ANY.fullmatch(fragment):
+                extra += 1
+            elif not LANGUAGE_CHOICE.match(fragment):
+                raise Unmappable(f"language not read: «{fragment}» in «{match[0].strip()}»")
+    return named, extra
 
 
 def _resistances(text: str) -> list[str]:
-    found = [kind for match in RESISTANCE.finditer(text) for kind in match.groups() if kind]
-    return [kind for kind in found if kind in DAMAGE_TYPES]
+    """The damage types of unconditional `You have resistance to X damage (and Y damage)`. A sentence with a
+    condition stays text (not always-on); any other resistance wording, or an unknown damage type, is unmappable."""
+    found = []
+    for sentence in _SENTENCE.split(text):
+        if "resistan" not in sentence.lower() or CONDITION.search(sentence):
+            continue
+        kinds = [kind for match in RESISTANCE.finditer(sentence) for kind in match.groups() if kind]
+        rest = RESISTANCE.sub(" ", sentence)
+        if not kinds or "resistan" in rest.lower() or any(kind.lower() not in DAMAGE_TYPES for kind in kinds):
+            raise Unmappable(f"resistance not read: «{sentence}»")
+        found += [kind.lower() for kind in kinds]
+    return found
 
 
 # --- subclasses ---------------------------------------------------------------
@@ -673,28 +724,44 @@ class SpellBook:
     English name; None for a name wave 1 has more than once (not guessed)."""
 
     open5e: dict[str, str | None]
+    _compact: dict[str, str | None] = field(init=False, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "_compact", _by_compact_name(self.open5e))
 
     def ref(self, name: str) -> dict | None:
+        """dnd-sheet's spell by the name as it is, else by the name with its spaces gone; then wave 1's the same way. A
+        key two spells share is None: never a ref (reported as missing)."""
+        dnd = _dnd_spells()
         for key in (normalise_name(name), compact_name(name)):
-            if found := _dnd_spells().get(key):
-                return {"name_en": found}
-        compact = {compact_name(spell): source for spell, source in self.open5e.items()}
-        source = self.open5e.get(normalise_name(name)) or compact.get(compact_name(name))
+            if key in dnd:
+                return {"name_en": dnd[key]} if dnd[key] else None
+        exact = normalise_name(name)
+        source = self.open5e[exact] if exact in self.open5e else self._compact.get(compact_name(name))
         return {"open5e": source} if source else None
+
+
+def _by_compact_name(names: dict[str, str | None]) -> dict[str, str | None]:
+    """`names` by `compact_name`; None where two of them meet."""
+    found: dict[str, str | None] = {}
+    for name, value in names.items():
+        key = compact_name(name)
+        found[key] = None if key in found and found[key] != value else value
+    return found
 
 
 @functools.cache
 def _dnd_spells() -> dict[str, str]:
-    """dnd-sheet's spell names (`name_en`) by `normalise_name` and `compact_name`, SRD names included."""
-    names: dict[str, str] = {}
+    """dnd-sheet's spell names (`name_en`) by `normalise_name`, SRD names included, and by `compact_name` (None where
+    two different spells meet)."""
+    names: dict[str, str | None] = {}
     for _, name in sorted(dnd_spells(), key=lambda pair: pair[1]):
         names.setdefault(normalise_name(name), name)
-        names.setdefault(compact_name(name), name)
     for srd, book in SRD_SPELL_NAMES.items():
         if found := names.get(normalise_name(book)):
             names.setdefault(normalise_name(srd), found)
-            names.setdefault(compact_name(srd), found)
-    return names
+    compact = _by_compact_name(names)
+    return {**{key: value for key, value in compact.items() if key not in names}, **names}
 
 
 def map_subclass(record: dict, book: SpellBook) -> tuple[dict, str | None]:
@@ -736,6 +803,25 @@ def map_subclass(record: dict, book: SpellBook) -> tuple[dict, str | None]:
         "mechanics": None,
         "features": features,
     }, parent
+
+
+def unread_spell_tables(record: dict) -> list[str]:
+    """The features with a `… Level | Spells` table whose name is not one of the subclass-spell names: their spells
+    stay in the feature's text only (the report says so)."""
+    found = []
+    for feature in record.get("features") or []:
+        name = (_str(feature.get("name")) or "").rstrip(".").strip()
+        if PREPARED_SPELLS.fullmatch(name) or name == EXPANDED_SPELLS:
+            continue
+        text = _text(feature.get("desc"))
+        try:
+            header, _ = spell_table(text)
+        except Unmappable:
+            continue
+        spells = "spell" in _cells(next(line for line in text.splitlines() if "|" in line))[-1].lower()
+        if header.lower().endswith("level") and spells:
+            found.append(name)
+    return found
 
 
 def _level(value: object) -> bool:
@@ -1058,6 +1144,7 @@ class Outcome:
     facts: str = ""  # what a duplicate's reason compares: level and school, type and rarity, prerequisite
     text: str = ""
     note: str = ""  # a mapped record sharing its name with another one: why it is imported all the same
+    remark: str = ""  # a mapped record with something the reader should know (a spell table left as text)
 
 
 def check_record(record: dict, contract: FormatContract, parents: dict[str, dict] | None = None) -> list[str]:
@@ -1137,7 +1224,22 @@ def map_records(
             by_key.setdefault(outcome.key, outcome)
             outcomes.append(outcome)
     _skip_duplicates(outcomes)
+    _drop_orphans(outcomes, by_key)
     return outcomes
+
+
+def _drop_orphans(outcomes: list[Outcome], by_key: dict[str, Outcome]) -> None:
+    """A mapped child whose parent ended up not imported (the last reprint check skipped it) is not imported either,
+    nor its own children in turn."""
+    changed = True
+    while changed:
+        changed = False
+        for outcome in outcomes:
+            parent = (outcome.record or {}).get("parent_key")
+            if outcome.status != "mapped" or parent is None:
+                continue
+            if reason := _parent_missing(outcome.category, parent, by_key):
+                outcome.status, outcome.reason, outcome.record, changed = "unmappable", reason, None, True
 
 
 def wave1_spells(outcomes: Iterable[Outcome]) -> dict[str, str | None]:
@@ -1219,6 +1321,10 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
         outcome.status, outcome.reason = "unmappable", "; ".join(problems)
         return outcome
     outcome.record = batch_record
+    if category == "subclass" and (tables := unread_spell_tables(record)):
+        outcome.remark = "spell table left in the text (not a subclass-spells feature name): " + ", ".join(
+            f"«{name}»" for name in tables
+        )
     outcome.facts = _facts(category, draft["data"])
     outcome.text = draft["text_uk"]
     return outcome
@@ -1416,6 +1522,8 @@ def report(
         _list_section(lines, title, found, lambda o: o.reason)
     noted = [outcome for outcome in outcomes if outcome.status == "mapped" and outcome.note]
     _list_section(lines, "Imported although the name is shared (each keeps its own name)", noted, lambda o: o.note)
+    remarked = [outcome for outcome in outcomes if outcome.status == "mapped" and outcome.remark]
+    _list_section(lines, "Imported with a remark", remarked, lambda o: o.remark)
     _authors_section(lines, outcomes, documents or {})
     return "\n".join(lines) + "\n"
 

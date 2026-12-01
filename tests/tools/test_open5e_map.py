@@ -651,7 +651,8 @@ def test_a_subspecies_holds_only_its_own_numbers_and_names_its_parent():
     ],
 )
 def test_ability_score_choices(key: str, fixed: dict, choice: dict):
-    mechanics = read_species(SPECIES[key])["mechanics"]
+    record = with_trait(SPECIES[key], "Languages", "You can speak, read, and write Common.")  # Machine Speech
+    mechanics = read_species(record)["mechanics"]
     assert (mechanics["ability_fixed"], mechanics["ability_choice"]) == (fixed, choice)
 
 
@@ -687,8 +688,9 @@ def test_two_different_speeds_are_unmappable():
 
 
 def test_a_base_species_without_size_or_speed_is_unmappable():
+    gearforged = with_trait(SPECIES["toh_gearforged"], "Languages", "You can speak, read, and write Common.")
     with pytest.raises(Unmappable, match="no size"):
-        map_species(SPECIES["toh_gearforged"])  # «determined by your Race Chassis», which Open5e's chassis never say
+        map_species(gearforged)  # «determined by your Race Chassis», which Open5e's chassis never say
     no_speed = with_trait(SPECIES["toh_catfolk"], "Speed", "You are quick.")
     with pytest.raises(Unmappable, match="no walking speed"):
         map_species(no_speed)
@@ -775,7 +777,9 @@ def test_a_subspecies_of_a_species_not_imported_is_not_imported(tmp_path: Path):
     by_key = {outcome.key: outcome for outcome in outcomes}
     assert by_key["toh_gearforged"].status == "unmappable"
     assert by_key["toh_human-chassis"].status == "unmappable"
-    assert by_key["toh_human-chassis"].reason.startswith("its parent `toh_gearforged` is not imported: no size")
+    assert by_key["toh_human-chassis"].reason.startswith(
+        "its parent `toh_gearforged` is not imported: language not read: «Machine Speech»"
+    )
 
 
 def test_species_and_subspecies_go_to_one_batch_with_the_parent_key(tmp_path: Path):
@@ -1047,3 +1051,122 @@ def test_check_resolves_a_subspecies_parent_as_the_import_will():
     malkin = {"source_key": "toh_malkin", "kind": "species", "draft": draft, "source": source, "parent_key": parent}
     assert check_record(malkin, CONTRACT, {"toh_catfolk": catfolk}) == []
     assert check_record(malkin, CONTRACT, {}) != []  # no parent: no size, no speed
+
+
+# --- review fixes: nothing half-filled -----------------------------------------
+
+
+def test_darkvision_is_read_within_one_sentence():
+    record = copy.deepcopy(SPECIES["toh_malkin"])
+    record["traits"].append({"name": "Dim Eyes", "desc": "Your darkvision fades. You see within 30 feet of a torch."})
+    assert read_species(record)["mechanics"]["darkvision"] == 0
+    record["traits"][-1]["desc"] = "You have darkvision out to a range within 30 feet."
+    assert read_species(record)["mechanics"]["darkvision"] == 30
+
+
+def test_a_darkvision_trait_is_read_from_its_dim_light_sentence():
+    assert read_species(SPECIES["toh_catfolk"])["mechanics"]["darkvision"] == 60  # «…the dark. You can see in dim…»
+
+
+def test_only_an_unconditional_resistance_is_recorded():
+    record = copy.deepcopy(SPECIES["toh_malkin"])
+    record["traits"].append({"name": "Hot Blood", "desc": "While raging, you have resistance to fire damage."})
+    assert read_species(record)["mechanics"]["resistances"] == []
+    assert "**Hot Blood.** While raging, you have resistance to fire damage." in read_species(record)["text_uk"]
+    record["traits"][-1]["desc"] = "You have advantage, and you have resistance against cold damage."
+    assert read_species(record)["mechanics"]["resistances"] == ["cold"]
+
+
+@pytest.mark.parametrize(
+    "desc",
+    [
+        "You gain resistance to poison damage.",  # another wording
+        "Your allies have resistance to fire damage.",
+        "You have resistance to sonic damage.",  # no such damage type
+    ],
+)
+def test_another_resistance_wording_is_unmappable(desc: str):
+    record = copy.deepcopy(SPECIES["toh_malkin"])
+    record["traits"].append({"name": "Hardy", "desc": desc})
+    with pytest.raises(Unmappable, match="resistance not read"):
+        read_species(record)
+
+
+@pytest.mark.parametrize(
+    ("desc", "languages", "any_standard"),
+    [
+        ("You can speak, read, and write Common and one other language of your choice.", ["common"], 1),
+        ("You can speak, read, and write Common and one extra language.", ["common"], 1),
+        ("You can speak, read, and write Dwarvish and your choice of Common or Undercommon.", ["dwarvish"], 0),
+        ("You can speak Erina and either Common or Sylvan.", ["erina"], 0),
+        ("You can speak, read, and write Common and one of the following: Abyssal or Infernal.", ["common"], 0),
+    ],
+)
+def test_languages_named_any_and_choices(desc: str, languages: list, any_standard: int):
+    mechanics = read_species(with_trait(SPECIES["toh_catfolk"], "Languages", desc))["mechanics"]
+    assert (mechanics["languages"], mechanics["languages_any_standard"]) == (languages, any_standard)
+
+
+@pytest.mark.parametrize(
+    "desc",
+    [
+        "You can speak, read, and write Common, Machine Speech (a clicking language).",
+        "You can speak, read, and write Common and a language associated with your subrace.",
+        "You can understand Common.",  # a «Languages» trait without the phrase
+    ],
+)
+def test_a_language_fragment_not_read_is_unmappable(desc: str):
+    with pytest.raises(Unmappable, match=r"languages? not read"):
+        read_species(with_trait(SPECIES["toh_catfolk"], "Languages", desc))
+
+
+def test_you_can_speak_outside_the_languages_trait_is_no_language_list():
+    record = copy.deepcopy(SPECIES["toh_malkin"])
+    record["traits"].append({"name": "Odd", "desc": "You can speak only a few words of the maddening tongue."})
+    assert read_species(record)["mechanics"]["languages"] == []
+
+
+def test_a_skill_fragment_not_read_is_unmappable():
+    record = with_trait(SPECIES["toh_malkin"], "Curiously Clever", "You have proficiency in the Swimming skill.")
+    with pytest.raises(Unmappable, match="skill proficiency not read"):
+        read_species(record)
+
+
+def test_typographic_apostrophes_match_the_anchored_phrases():
+    assert read_uses("Once you use this feature, you can’t use it again until you finish a long rest.") == {
+        "count": 1,
+        "per": "long",
+    }
+
+
+def test_a_child_whose_parent_turns_out_a_reprint_is_not_imported(tmp_path: Path):
+    reprint = variant(SPECIES["toh_catfolk"], "kp_catfolk", "kp")
+    child = variant(
+        SPECIES["toh_malkin"], "kp_kitten", "kp", name="Kitten", subspecies_of="kp_catfolk", desc="A small cat."
+    )
+    outcomes, out = run2(tmp_path, species=[SPECIES["toh_catfolk"], reprint, child])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert by_key["kp_catfolk"].status == "skipped-dup"
+    assert by_key["kp_kitten"].status == "unmappable"
+    assert by_key["kp_kitten"].reason.startswith("its parent `kp_catfolk` is not imported: a reprint of `toh_catfolk`")
+    assert not (out / "species" / "kp-001.en.json").exists()
+
+
+def test_a_compact_name_two_spells_share_is_no_ref():
+    book = SpellBook({"blood bound": "deepm_a", "bloo dbound": "deepm_b"})
+    assert book.ref("Blood Bound") == {"open5e": "deepm_a"}  # the name as it is still finds its spell
+    assert book.ref("Bloodbound") is None  # «bloodbound» is both: reported as missing
+
+
+def test_a_spell_table_under_another_feature_name_is_a_remark(tmp_path: Path):
+    record = variant(CLASSES["tdcs_blood-domain"], "tdcs_blood-magic", "tdcs", name="Blood Magic Domain")
+    for feature in record["features"]:
+        if "Spells" in feature["name"]:
+            feature["name"] = "Blood Magic"
+    outcomes, out = run2(tmp_path, classes=[record])
+    assert outcomes[0].status == "mapped", outcomes[0].reason
+    assert "subclass_spells" not in batch(out, "subclass/tdcs-001.en.json")[0]["draft"]["data"]
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "## Imported with a remark (1)" in report
+    assert "- `tdcs_blood-magic` Blood Magic Domain: spell table left in the text" in report
+    assert "«Blood Magic»" in report
