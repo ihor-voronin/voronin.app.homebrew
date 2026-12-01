@@ -245,7 +245,8 @@ export function SubclassSpells({ value, onChange, firstLevel, errors }: Subclass
   if (confirming && picks === 0) setConfirming(false);
   const open = confirming && value !== null && picks > 0;
   useEffect(() => {
-    if (open) confirmRef.current?.querySelector("button")?.focus();
+    // The focus goes to «Залишити»: an Enter pressed by habit keeps the spells.
+    if (open) confirmRef.current?.querySelector<HTMLButtonElement>("button[data-keep]")?.focus();
   }, [open]);
   /** Closes the question, `drop` saying whether the spells go, and gives the focus back to the checkbox. */
   function answer(drop: boolean) {
@@ -292,7 +293,7 @@ export function SubclassSpells({ value, onChange, firstLevel, errors }: Subclass
             <Button type="button" variant="secondary" className="vo-btn-sm" onClick={() => answer(true)}>
               Прибрати закляття
             </Button>
-            <Button type="button" variant="ghost" className="vo-btn-sm" onClick={() => answer(false)}>
+            <Button type="button" variant="ghost" className="vo-btn-sm" data-keep="" onClick={() => answer(false)}>
               Залишити
             </Button>
           </div>

@@ -687,6 +687,13 @@ def test_two_different_speeds_are_unmappable():
         map_species(record)
 
 
+@pytest.mark.parametrize(("key", "name"), [("toh_catfolk", "Darkvision"), ("toh_derro", "Superior Darkvision")])
+def test_a_darkvision_trait_without_its_range_is_unmappable(key: str, name: str):
+    record = with_trait(SPECIES[key], name, "Your darkvision has a radius of 120 feet.")  # not «see in dim light»
+    with pytest.raises(Unmappable, match=f"darkvision range not read: «{name}»"):
+        map_species(record)
+
+
 def test_a_base_species_without_size_or_speed_is_unmappable():
     gearforged = with_trait(SPECIES["toh_gearforged"], "Languages", "You can speak, read, and write Common.")
     with pytest.raises(Unmappable, match="no size"):

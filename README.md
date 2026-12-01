@@ -228,7 +228,9 @@ Each entry is archived with its events: its catalog row and stored cards go, its
 drops it. The output is one line per key (`withdrawn`, `unchanged` for already withdrawn, `unknown` for never
 imported, exit 1), then a `total:` line and the catalog reconcile. A later `apply` of the same records is rejected
 («в архіві»), so a withdrawal sticks; take the records out of the batches as well. The provenance stays, so the forks
-users made keep their credit.
+users made keep their credit. Withdraw a parent species together with its subspecies (`--document` does that): a
+subspecies left on the site names a parent dnd-sheet can no longer fetch. A later `apply` of a subspecies whose parent
+was withdrawn is rejected (the parent is unavailable, exit 1).
 
 What `withdraw` leaves: a version's URLs are immutable (`/api/v1/entries/<id>/versions/<n>` and its `card.png`, the
 card drawn again on request). They still answer, as for any deleted entry, so a character that took the entry keeps

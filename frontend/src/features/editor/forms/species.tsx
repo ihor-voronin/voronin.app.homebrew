@@ -123,7 +123,7 @@ export function SpeciesForm(props: FormProps) {
 
       <RefField
         label="Основний вид"
-        hint="Лише для підвиду: ключ виду з книги (halfling) або опублікований вид homebrew зі списку."
+        hint="Лише для підвиду: ключ виду з книги (halfling), ваш опублікований вид зі списку або публічний вид іншого автора: впишіть його ідентифікатор homebrew/species/hb-…"
         options={[
           ...own.map((entry) => ({ value: compendiumId(entry), label: `${entry.name_uk} (ваш вид)` })),
           ...parent.reference.map((species) => ({ value: species.key, label: species.name_uk ?? species.name_en })),

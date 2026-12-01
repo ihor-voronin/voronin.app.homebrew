@@ -97,3 +97,24 @@ def test_a_species_stored_in_jsonb_order_publishes(contract, kind: str) -> None:
     increases = store.latest(entry.id).compendium["data"]["ability_increases"]
     assert list(increases) == list(LONG_ABILITIES)
     assert [row.state for row in service.mine("sub-alice")] == ["published"]
+
+
+@pytest.mark.parametrize("subrace_of", [None, "halfling"])
+def test_ability_increases_in_jsonb_order_build_in_the_six_ability_order(contract, subrace_of: str | None) -> None:
+    """Only `data.ability_increases` as jsonb gives it back (shorter keys first: wisdom, charisma, strength…), with
+    and without a parent: the built record has the six abilities in order, and the same hash as the author's order."""
+    sent = fixture("species")
+    sent["data"]["subrace_of"] = sent["mechanics"]["subrace_of"] = subrace_of
+    stored = copy.deepcopy(sent)
+    stored["data"]["ability_increases"] = jsonb_order(sent["data"]["ability_increases"])
+    assert list(stored["data"]["ability_increases"])[:2] == ["wisdom", "charisma"]
+    parent = None if subrace_of is None else dnd_parent(subrace_of)
+
+    as_sent = build_records(ENTRY, "species", Draft.from_json(sent), contract, parent)
+    as_stored = build_records(ENTRY, "species", Draft.from_json(stored), contract, parent)
+
+    assert isinstance(as_sent, tuple), as_sent
+    assert isinstance(as_stored, tuple), as_stored
+    assert list(as_stored[0]["data"]["ability_increases"]) == list(ABILITIES)
+    assert as_stored[0]["data"]["ability_increases"] == as_sent[0]["data"]["ability_increases"]
+    assert content_hash(*as_stored) == content_hash(*as_sent)

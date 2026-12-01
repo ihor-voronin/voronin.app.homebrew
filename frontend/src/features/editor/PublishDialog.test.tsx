@@ -75,7 +75,54 @@ describe("PublishDialog", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
     await waitFor(() => expect(onPublished).toHaveBeenCalled());
-    expect(fetchMock.mock.calls[0][1]?.body).toBe(JSON.stringify({ visibility: "public", show_author: true }));
+    const sharing = fetchMock.mock.calls.find(([url]) => String(url).endsWith("/sharing"));
+    expect(sharing?.[1]?.body).toBe(JSON.stringify({ visibility: "public", show_author: true }));
+  });
+
+  it("going public publishes first, so the sharing checks the version just published (a name the draft fixed)", async () => {
+    // The server as it is: making the entry public checks its latest published version, whose name clashes until the
+    // draft's new name is published.
+    let published = false;
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const path = new URL(String(input), "http://localhost").pathname;
+      const json = { "Content-Type": "application/json" };
+      if (init?.method === "POST" && path === `/api/v1/entries/${ID}/publish`) {
+        published = true;
+        return new Response(JSON.stringify({ n: 2, changed: true }), { status: 200, headers: json });
+      }
+      if (init?.method === "PUT" && path === `/api/v1/entries/${ID}/sharing`) {
+        if (!published) {
+          const problems = [{ path: "name_uk", message: "Назва «Напіврослик» уже є у книзі гравця: змініть назву", code: "name_taken" }];
+          const body = problemBody(409, "name_taken", "Назва «Напіврослик» уже зайнята", { problems, name: "Напіврослик", clash: "dnd" });
+          return new Response(JSON.stringify(body), { status: 409, headers: { "Content-Type": PROBLEM } });
+        }
+        return new Response(JSON.stringify({ visibility: "public", show_author: true }), { status: 200, headers: json });
+      }
+      return new Response(null, { status: 404 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const onPublished = vi.fn();
+    const onProblems = vi.fn();
+    renderAt(
+      <PublishDialog
+        open
+        id={ID}
+        kind="species"
+        initial={{ visibility: "link", showAuthor: true }}
+        latestVersion={1}
+        onClose={() => {}}
+        onPublished={onPublished}
+        onProblems={onProblems}
+      />,
+    );
+
+    await userEvent.click(screen.getByRole("radio", { name: /Публічний \(у каталозі\)/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+
+    await waitFor(() => expect(onPublished).toHaveBeenCalledWith(2));
+    expect(onProblems).not.toHaveBeenCalled();
+    const calls = fetchMock.mock.calls.map(([url, init]) => `${init?.method} ${new URL(String(url), "http://localhost").pathname}`);
+    expect(calls).toEqual([`POST /api/v1/entries/${ID}/publish`, `PUT /api/v1/entries/${ID}/sharing`]);
   });
 
   it.each([["private"], ["link"], ["public"]] as const)("a republish keeps the current visibility (%s)", (visibility) => {
@@ -143,16 +190,32 @@ describe("PublishDialog", () => {
     expect(onPublished).not.toHaveBeenCalled();
   });
 
-  it("hands a publish's 409 parent_not_public to the editor", async () => {
+  it("hands a publish's parent_not_public (a 422 invalid with the code on the problem) to the editor", async () => {
     const problems = [{ path: "data.subrace_of", message: "Батьківський вид hb-parentaaaa не відкритий для всіх", code: "parent_not_public" }];
     const { onProblems } = setup({
       [`POST /api/v1/entries/${ID}/publish`]: {
+        status: 422,
+        contentType: PROBLEM,
+        body: problemBody(422, "invalid", "Запис ще не можна опублікувати", { problems }),
+      },
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+
+    await waitFor(() => expect(onProblems).toHaveBeenCalledWith(problems));
+  });
+
+  it("hands a sharing's 409 parent_not_public to the editor", async () => {
+    const problems = [{ path: "data.subrace_of", message: "Батьківський вид hb-parentaaaa не відкритий для всіх", code: "parent_not_public" }];
+    const { onProblems } = setup({
+      [`PUT /api/v1/entries/${ID}/sharing`]: {
         status: 409,
         contentType: PROBLEM,
         body: problemBody(409, "parent_not_public", "Батьківський запис не відкритий для всіх", { problems }),
       },
     });
 
+    await userEvent.click(screen.getByRole("radio", { name: /Публічний \(у каталозі\)/ }));
     await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
 
     await waitFor(() => expect(onProblems).toHaveBeenCalledWith(problems));

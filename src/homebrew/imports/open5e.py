@@ -35,7 +35,9 @@ version then).
 
 `withdraw [--dry-run] (--document KEY | SOURCE_KEY...)`: a takedown. Archives the imported entries (with their
 events: the catalog row and the stored cards go, the page answers 410), keeps their provenance (forks keep their
-credit) and makes a later `apply` of them a rejection. Idempotent.
+credit) and makes a later `apply` of them a rejection. Idempotent. Withdraw a parent species together with its
+subspecies (`--document` does: they are records of the same document); a later `apply` of a subspecies whose parent
+was withdrawn is rejected (exit 1), its parent being unavailable.
 
 Exit codes: 0 when all is done, 1 when anything was rejected (or a key to withdraw is unknown), 2 for a usage error,
 3 when another run holds the lock, 4 when the run was aborted (the database failed, the catalog reconcile failed, no
@@ -350,7 +352,9 @@ def run(target: Target, paths: Sequence[Path], *, dry_run: bool, streams: Stream
 
 def withdraw(target: Target, source_keys: Sequence[str], *, dry_run: bool, streams: Streams | None = None) -> int:
     """`withdraw`: archives the imported entries of `source_keys`, prints what each became and, after a writing run,
-    reconciles the catalog; the exit code (1 when a key was never imported)."""
+    reconciles the catalog; the exit code (1 when a key was never imported). A parent species goes together with its
+    subspecies (`--document` names them all): a subspecies left published keeps a parent dnd can no longer fetch, and
+    a later `apply` of a subspecies whose parent was withdrawn is rejected (exit 1)."""
     streams = streams if streams is not None else Streams()
     if not source_keys:
         print("nothing to withdraw", file=streams.err)

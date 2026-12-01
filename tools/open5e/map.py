@@ -488,7 +488,8 @@ COUNT_WORDS = {"one": 1, "two": 2, "three": 3}
 #: The other numbers and lists, each from one anchored phrase of a trait.
 WALKING_SPEED = re.compile(r"\bwalking speed (?:of|is) (\d+) feet")
 SIZE = re.compile(r"\bYour size is (\w+)")
-#: Darkvision within one sentence; in a trait named «… Darkvision», its `see in dim light within N feet`.
+#: Darkvision within one sentence; in a trait named «… Darkvision», its `see in dim light within N feet` (unmappable
+#: without it).
 DARKVISION = re.compile(r"darkvision\b[^.]*?\bwithin (\d+) feet", re.IGNORECASE)
 DIM_LIGHT = re.compile(r"\bsee in dim light within (\d+) feet")
 SKILL_PROFICIENCY = re.compile(r"\bproficiency in the (.+?) skills?\b")
@@ -646,8 +647,11 @@ def _read_trait(name: str, text: str, found: dict[str, set]) -> None:
         found["walking speed"].add(int(match[1]))
     if (match := SIZE.search(text)) and match[1].lower() in SIZES:
         found["size"].add(match[1].lower())
-    pattern = DIM_LIGHT if "darkvision" in name.lower() else DARKVISION
-    for match in pattern.finditer(text):
+    darkvision_trait = "darkvision" in name.lower()
+    matches = list((DIM_LIGHT if darkvision_trait else DARKVISION).finditer(text))
+    if darkvision_trait and not matches:
+        raise Unmappable(f"darkvision range not read: «{name}»")
+    for match in matches:
         found["darkvision"].add(int(match[1]))
 
 

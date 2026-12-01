@@ -126,13 +126,13 @@ describe("SubclassSpells", () => {
     expect(last()).toBeNull();
   });
 
-  it("the question takes the focus, Escape keeps the spells, and the focus comes back to the checkbox", async () => {
+  it("the question takes the focus on «Залишити», Escape keeps the spells, and the focus comes back to the checkbox", async () => {
     const last = renderSpells({ mode: "prepared", by_level: { "1": [{ name_en: "Bless" }] } });
     const toggle = screen.getByRole("checkbox", { name: /Підклас дає закляття/ });
 
     await userEvent.click(toggle);
     expect(screen.getByRole("alert")).toHaveTextContent("Прибрати всі закляття підкласу (1)?");
-    expect(screen.getByRole("button", { name: "Прибрати закляття" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Залишити" })).toHaveFocus(); // not the destructive one
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(toggle).toHaveFocus();

@@ -25,8 +25,9 @@ export interface PublishDialogProps {
   prepare?: () => Promise<boolean>;
   onClose: () => void;
   onPublished: (n: number) => void;
-  /** The server found the entry not ready (422), or not fit to be public as it is (409 `name_taken`: the name a
-   * player already sees; `parent_not_public`): the problems by field. */
+  /** The server found the entry not ready (a publish's 422 `invalid`, whose problems may carry the code
+   * `parent_not_public`), or not fit to be public as it is (409 `name_taken`: the name a player already sees; a
+   * sharing's 409 `parent_not_public`): the problems by field. */
   onProblems: (problems: FieldProblem[]) => void;
 }
 
@@ -48,8 +49,17 @@ export function PublishDialog({ open, id, kind, name, initial, prepare, latestVe
         setError("Не вдалося зберегти чернетку. Зміни лишилися в цьому браузері; спробуйте ще раз за хвилину.");
         return;
       }
-      await setSharing(id, visibility, showAuthor);
-      const { n } = await publish(id);
+      // Going public: publish first, so making it public checks the version just published (a name or parent the
+      // draft has fixed), not the one before it; a public republish is checked by the publish itself. Otherwise the
+      // sharing first, so a version published while leaving «Публічний» is not checked as a public one.
+      let n: number;
+      if (visibility === "public") {
+        ({ n } = await publish(id));
+        await setSharing(id, visibility, showAuthor);
+      } else {
+        await setSharing(id, visibility, showAuthor);
+        ({ n } = await publish(id));
+      }
       track("entry_publish", { kind });
       onPublished(n);
     } catch (failure) {
