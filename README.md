@@ -187,9 +187,10 @@ imported already (wave 1) or be in the same run.
 
 **Effects** (what an entry grants on the sheet: `data.effects`, `data.item_base`, `data.magic_bonus`, a feature's
 `effects`) come from an overlay next to a batch: `<doc>-NNN.effects.json` beside `<doc>-NNN.uk.json`
-(`tools.effects.parse` writes it from the English batch, agents complete it, `uv run python -m tools.effects.check
-<dir>` must print nothing; `src/homebrew/imports/effects.py` has the format). The command merges each overlay record
-into the Ukrainian record of the same `source_key` before anything else:
+(`tools.effects.parse` writes it from the English batch and never writes over one already there without `--force`,
+agents complete it, `uv run python -m tools.effects.check <dir>` must print no problem, warnings allowed;
+`src/homebrew/imports/effects.py` has the format). The command merges each overlay record into the Ukrainian record of
+the same `source_key` before anything else:
 
 - A feature is matched by its `index` (its position in the record's `features`) and its level, not by its name: the
   overlay's name is the English one, and the checker has matched it against the English batch.
@@ -202,6 +203,11 @@ into the Ukrainian record of the same `source_key` before anything else:
   or not `{"records": [...]}` leaves its whole batch file unapplied (`not applied, its effects overlay …`).
 - A record with only `coverage` and `notes` merges nothing. Merging is deterministic: a re-run with the same files is
   all `unchanged`, and only a record whose overlay changed gets a new version. The dry run merges the same way.
+- Before the `total:` line the report says `effects overlays: F files, R records merged` (the overlay files read, the
+  accepted records with something of their overlay merged). `0 files` means the overlays were not copied.
+- Items and feats apply before spells of a later file, so on an **empty database** a one-directory run (`/import`
+  with `feat/`, `item/`, `spell/`) rejects the items and feats naming a wave-1 spell: apply the spell batches first
+  (or apply the same directory twice).
 
 1. **Batch files to the server**, readable by the image's user (uid 10001). Only translated batches that pass
    `tools.open5e.check` (`*.uk.json`; the command takes nothing else, but copy only those), each with its effects

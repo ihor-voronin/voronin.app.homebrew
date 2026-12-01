@@ -1,8 +1,10 @@
 """The rule-based parser: proposals of what an Open5e record grants, read from its English text (spec §8.2).
 
-    uv run python -m tools.effects.parse content/open5e/item/vom-001.en.json [...]
+    uv run python -m tools.effects.parse [--force] content/open5e/item/vom-001.en.json [...]
 
-writes `content/open5e/item/vom-001.effects.json` next to each batch (a directory: every `*.en.json` in it):
+writes `content/open5e/item/vom-001.effects.json` next to each batch (a directory: every `*.en.json` in it). An
+overlay already there is the agents' completed work: it is never overwritten without `--force` (the batch is skipped
+with a line saying so, and the exit code is 1):
 
     {"notes": [...]?, "records": [{"source_key", "item_base"?, "magic_bonus"?, "effects"?,
                                    "features"?: [{"name", "level", "index", "effects"}], "coverage", "notes": [...]}]}
@@ -1407,8 +1409,16 @@ def parse_batch(batch: dict, spells: SpellIndex | None = None) -> dict:
     return overlay
 
 
-def parse_file(path: Path, spells: SpellIndex | None = None) -> Path:
+class OverlayExists(FileExistsError):
+    """The overlay of a batch is there already (the agents' work): `parse_file` writes over it only when forced."""
+
+
+def parse_file(path: Path, spells: SpellIndex | None = None, *, force: bool = False) -> Path:
+    """Writes the overlay of the English batch at `path` next to it; `OverlayExists` when one is there and not
+    `force`."""
     out = overlay_path(path)
+    if out.exists() and not force:
+        raise OverlayExists(f"{out}: exists, not overwritten (--force writes over it)")
     write_json(out, parse_batch(read_json(path), spells))
     return out
 
@@ -1425,13 +1435,20 @@ def batches(paths: Sequence[str]) -> Iterator[Path]:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tools.effects.parse", description=__doc__.split("\n\n")[0])
     parser.add_argument("paths", nargs="+", help="English batches (*.en.json) or directories of them")
+    parser.add_argument("--force", action="store_true", help="write over overlays already there (the agents' work)")
     args = parser.parse_args(argv)
     spells = spell_index()
+    skipped = False
     for path in batches(args.paths):
-        out = parse_file(path, spells)
+        try:
+            out = parse_file(path, spells, force=args.force)
+        except OverlayExists as error:
+            skipped = True
+            sys.stdout.write(f"{error}\n")
+            continue
         count = len(read_json(out)["records"])
         sys.stdout.write(f"{out}: {count} records\n")
-    return 0
+    return 1 if skipped else 0
 
 
 if __name__ == "__main__":

@@ -756,6 +756,42 @@ def test_the_overlay_is_merged_a_rerun_is_unchanged_and_only_a_changed_record_ge
     assert effects_of(w, ITEMS[0]) == sense(120)
 
 
+def test_the_run_says_how_many_overlay_files_it_read_and_records_it_merged(w: World, tmp_path: Path) -> None:
+    """A run whose overlays were not copied is visible (final review M8); the dry run reports what the run does."""
+    batch = write(tmp_path / "a.uk.json", [record(key, "item") for key in ITEMS])
+    plain = write(tmp_path / "b.uk.json", [record("magicitems/deepm/plain", "item")])
+
+    code, out, _ = w.run(batch, plain, dry_run=True)
+
+    assert code == EXIT_OK, out
+    assert out.splitlines()[-3:-1] == [
+        "effects overlays: 0 files, 0 records merged",
+        "total: created 3, updated 0, unchanged 0, rejected 0",
+    ]
+
+    merged = {"source_key": ITEMS[0], "effects": sense(60), "coverage": "full", "notes": []}
+    notes_only = {"source_key": ITEMS[1], "coverage": "partial", "notes": ["text only"]}
+    overlay(batch, [merged, notes_only])
+    reports = {dry_run: w.run(batch, plain, dry_run=dry_run) for dry_run in (True, False)}
+
+    for code, out, _ in reports.values():
+        assert code == EXIT_OK, out
+        assert out.splitlines()[-3:-1] == [
+            "effects overlays: 1 files, 1 records merged",
+            "total: created 3, updated 0, unchanged 0, rejected 0",
+        ]
+    # The same lines but the last (`dry run: nothing was written` / `catalog reconciled: N rows`).
+    assert reports[True][1].splitlines()[:-1] == reports[False][1].splitlines()[:-1]
+
+    # A re-run merges the same records (into versions that stay `unchanged`); a rejected record counts for nothing.
+    bad = {**merged, "source_key": ITEMS[1], "effects": {"format": 1, "grants": [], "coverage": "full"}}
+    overlay(batch, [merged, bad])
+    code, out, _ = w.run(batch, plain)
+    assert code == EXIT_REJECTED, out
+    assert "effects overlays: 1 files, 1 records merged" in out
+    assert "total: created 0, updated 0, unchanged 2, rejected 1" in out
+
+
 def test_a_record_with_only_notes_merges_nothing(w: World, tmp_path: Path) -> None:
     batch = write(tmp_path / "deepm-001.uk.json", [record(ITEMS[0], "item")])
     w.run(batch)

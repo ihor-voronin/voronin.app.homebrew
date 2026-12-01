@@ -9,8 +9,17 @@ from pathlib import Path
 import pytest
 
 from homebrew.authoring.domain.entry import source_entry_id
-from homebrew.imports.effects import parse_overlay
-from tools.effects.check import Batches, check_file, check_overlay, check_record, dice_of, main, numbers_of
+from homebrew.imports.effects import merge, parse_overlay
+from tools.effects.check import (
+    Batches,
+    check_file,
+    check_overlay,
+    check_record,
+    dice_of,
+    main,
+    numbers_of,
+    shipped_coverage,
+)
 from tools.effects.common import KINDS, overlay_path, wave1_spell_keys
 from tools.effects.parse import parse_batch, parse_record
 from tools.open5e.common import read_json, write_json
@@ -64,17 +73,41 @@ def warnings(overlay: dict, english: dict) -> list[str]:
     return [reason for reason, warning in check_record(overlay, english) if warning]
 
 
+def unfinished(record: dict) -> bool:
+    """A proposal only the agents can finish: `partial` with a base item (or bonus) and no block to say so."""
+    merges = {"item_base", "magic_bonus"} & set(record)
+    return bool(merges) and record.get("coverage") == "partial" and not {"effects", "features"} & set(record)
+
+
+def finished(overlay: dict) -> dict:
+    """The parser's overlay with what `unfinished` finished as an agent may: the base item left out (text only)."""
+    done = copy.deepcopy(overlay)
+    for record in done["records"]:
+        if unfinished(record):
+            record.pop("item_base", None), record.pop("magic_bonus", None)
+    return done
+
+
 # --------------------------------------------------------------------------------------------- the parser's files
 
 
 @pytest.mark.parametrize("kind", KINDS)
-def test_the_parsers_proposals_are_clean(kind):
+def test_the_parsers_proposals_are_clean_but_what_the_agents_must_finish(kind):
+    """A proposal marked `partial` that ships only a base item would show «full»: the checker refuses it until an
+    agent gives what is left a block marked partial, or leaves the base out (final review I1)."""
     batch = fixture(kind)
     english = {record["source_key"]: record for record in batch["records"]}
     translated = {key: ukrainian(record) for key, record in english.items()}
-    overlay = parse_overlay(parse_batch(batch))
+    proposed = parse_batch(batch)
+    overlay = parse_overlay(proposed)
     assert overlay.records
-    assert check_overlay(overlay, Batches(english, translated)) == []
+    refused = {record["source_key"] for record in proposed["records"] if unfinished(record)}
+    findings = check_overlay(overlay, Batches(english, translated))
+    assert {finding.key for finding in findings} == refused
+    refusal = "coverage is partial, but the catalog would show it full"
+    assert all(finding.reason.startswith(refusal) for finding in findings)
+    assert bool(refused) is (kind == "item")
+    assert check_overlay(parse_overlay(finished(proposed)), Batches(english, translated)) == []
 
 
 # ------------------------------------------------------------------------------------- numbers (Review Focus 1)
@@ -234,6 +267,20 @@ def test_spells_must_be_known():
         assert problems(overlay, record) == []
 
 
+def test_a_wave1_spell_without_a_ukrainian_record_is_refused(monkeypatch):
+    """An English-only wave-1 spell is never imported, so the import would refuse a ref to it (final review M10)."""
+    record = record_of("item", "vom_wand-of-resistance")
+    overlay = proposal(record)
+    key = sorted(wave1_spell_keys())[0]
+    overlay["effects"]["grants"][0]["spell"] = {"open5e": key}
+    assert problems(overlay, record) == []
+    monkeypatch.setattr("tools.effects.check.translated_spell_keys", frozenset)
+    assert problems(overlay, record) == [
+        f"data.effects.grants.0.spell: {key} has no Ukrainian record (content/open5e/spell/*.uk.json): never "
+        "imported, so the import would refuse it"
+    ]
+
+
 def test_a_wave1_spell_in_a_choice_is_checked_too():
     record = record_of("item", "vom_ebon-shards")
     overlay = proposal(record)
@@ -290,6 +337,67 @@ def test_a_full_coverage_with_a_number_left_in_the_text_is_a_warning():
     assert warnings(overlay, record) == []
 
 
+# ------------------------------------------------------------------------- coverage as the catalog shows it (I1)
+
+NOTE = {"id": "note-1", "type": "note", "place": "attacks", "text": "Текст біля атак."}
+
+
+def note_block(coverage: str) -> dict:
+    return {"format": 1, "grants": [dict(NOTE)], "coverage": coverage}
+
+
+def test_a_partial_record_that_would_ship_as_full_is_refused():
+    """The record's `coverage` never merges: what the catalog shows is made of the blocks the record ships."""
+    record = item("A dagger. On a hit the target is cursed until dawn.", item_type="weapon")
+    dagger = {"source_key": "test_item", "item_base": {"kind": "weapon", "key": "dagger"}, "notes": []}
+    only_base = {**dagger, "coverage": "partial"}
+    [found] = problems(only_base, record)
+    assert found.startswith("coverage is partial, but the catalog would show it full (automatic on the sheet): ")
+    assert "no effects block to say partial" in found
+    assert problems({**dagger, "coverage": "full"}, record) == []
+    text_only = {"source_key": "test_item", "coverage": "partial", "notes": ["the curse stays text"]}
+    assert problems(text_only, record) == []  # it merges nothing: the catalog shows «лише текст», no claim
+    other = {**only_base, "item_base": {"kind": "other"}}
+    assert problems(other, record) == []  # an `other` base applies nothing either
+
+    full_block = {**only_base, "effects": note_block("full")}
+    [found] = problems(full_block, record)
+    assert found.endswith("every effects block it ships is full: mark the block whose text is left partial")
+    assert problems({**only_base, "effects": note_block("partial")}, record) == []
+
+
+def test_a_full_record_with_a_partial_block_is_refused():
+    record = item("On a hit the target is cursed until dawn.")
+    overlay = {"source_key": "test_item", "effects": note_block("partial"), "coverage": "full", "notes": []}
+    assert problems(overlay, record) == ["coverage is full, but data.effects is partial"]
+
+
+def test_a_subspecies_with_text_outside_its_features_says_partial_on_a_feature_block():
+    record = record_of("species", "toh_pantheran")
+    feature = {"name": "Hunter's Charge", "level": 1, "index": 0, "effects": note_block("full")}
+    overlay = {"source_key": "toh_pantheran", "features": [feature], "coverage": "partial", "notes": []}
+    [found] = problems(overlay, record, ukrainian(record))
+    assert found.startswith("coverage is partial, but the catalog would show it full")
+    feature["effects"]["coverage"] = "partial"
+    assert problems(overlay, record, ukrainian(record)) == []
+    assert shipped_coverage("species", merge_of(overlay, ukrainian(record))) == "partial"
+
+
+def test_a_full_record_the_catalog_shows_partial_for_a_feature_without_a_block_is_a_warning():
+    """The catalog's conservative rule (owner's ruling): a feature with text and no block leaves the entry partial."""
+    record = record_of("subclass", "toh_ancient-dragons")
+    feature = {"name": "Dragon Tongue", "level": 1, "index": 0, "effects": note_block("full")}
+    overlay = {"source_key": "toh_ancient-dragons", "features": [feature], "coverage": "full", "notes": []}
+    assert problems(overlay, record) == []
+    assert "coverage is full, but the catalog would show it partial: a feature with text has no effects block" in (
+        warnings(overlay, record)
+    )
+
+
+def merge_of(overlay: dict, record: dict) -> dict:
+    return merge(record, overlay)["draft"]  # type: ignore[index]
+
+
 # ------------------------------------------------------------------------------------------------- features
 
 
@@ -343,7 +451,7 @@ def write_batch(directory: Path, name: str, kind: str, *, uk: bool = True) -> tu
         translated = {"records": [ukrainian(record) for record in fixture(kind)["records"]]}
         write_json(directory / f"{name}.uk.json", translated)
     out = overlay_path(english)
-    write_json(out, parse_batch(fixture(kind)))
+    write_json(out, finished(parse_batch(fixture(kind))))
     return english, out
 
 
@@ -384,6 +492,25 @@ def test_a_file_without_its_english_batch_or_no_overlay_is_a_problem(tmp_path, c
     out.write_text(json.dumps({"records": {}}), encoding="utf-8")
     assert main([str(out)]) == 1
     assert capsys.readouterr().out.startswith(f"{out}: not an effects overlay: ")
+
+
+@pytest.mark.parametrize("which", ["en", "uk"])
+@pytest.mark.parametrize(
+    ("content", "reason"),
+    [
+        ("{not json", "not a batch: "),
+        ('{"records": {}}', 'not a batch: expected {"records": [...]}'),
+        ('{"records": [{"source_key": "a"}]}', "not a batch: records.0: not a record with a source_key, a kind"),
+    ],
+)
+def test_a_malformed_batch_is_a_line_and_exit_1_not_a_traceback(tmp_path, capsys, which, content, reason):
+    """Final review M9."""
+    english, out = write_batch(tmp_path, "vom-001", "item")
+    batch = english.with_name(f"vom-001.{which}.json")
+    batch.write_text(content, encoding="utf-8")
+    assert main([str(out)]) == 1
+    [line] = capsys.readouterr().out.splitlines()
+    assert line.startswith(f"{batch}: {reason}")
 
 
 def test_a_record_missing_from_the_ukrainian_batch_is_a_problem(tmp_path):

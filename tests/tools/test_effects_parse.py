@@ -12,7 +12,15 @@ from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.effects import merge, resolve_spells
 from tools.effects.common import KINDS, dice, overlay_path, spell_index
-from tools.effects.parse import OPEN5E_SPELLS_NOTE, item_base, main, parse_batch, parse_file, parse_record
+from tools.effects.parse import (
+    OPEN5E_SPELLS_NOTE,
+    OverlayExists,
+    item_base,
+    main,
+    parse_batch,
+    parse_file,
+    parse_record,
+)
 from tools.open5e.common import OUT_DIR, read_json
 
 FIXTURES = Path(__file__).parent / "fixtures" / "effects"
@@ -594,7 +602,7 @@ def test_reruns_give_byte_identical_files(tmp_path):
         batch.write_bytes((FIXTURES / f"{kind}.en.json").read_bytes())
         first = parse_file(batch).read_bytes()
         spell_index.cache_clear()
-        assert parse_file(batch).read_bytes() == first
+        assert parse_file(batch, force=True).read_bytes() == first
         assert first.endswith(b"\n")
         assert b"\r\n" not in first
 
@@ -608,6 +616,29 @@ def test_the_command_writes_the_overlay_next_to_each_batch(tmp_path, capsys):
     assert out == batch.with_name("vom-001.effects.json")
     assert json.loads(out.read_text(encoding="utf-8")) == parse_batch(fixture("item"))
     assert f"{out}: " in capsys.readouterr().out
+
+
+def test_an_overlay_already_there_is_never_overwritten_without_force(tmp_path, capsys):
+    """The agents' completed overlay survives a re-run of the parser (final review I2); `--force` writes over it."""
+    batch = tmp_path / "item" / "vom-001.en.json"
+    batch.parent.mkdir()
+    batch.write_bytes((FIXTURES / "item.en.json").read_bytes())
+    other = batch.with_name("vom-002.en.json")
+    other.write_bytes(batch.read_bytes())
+    out = overlay_path(batch)
+    out.write_text('{"records": []}\n', encoding="utf-8")
+
+    with pytest.raises(OverlayExists):
+        parse_file(batch)
+    assert main([str(batch.parent)]) == 1
+    assert out.read_text(encoding="utf-8") == '{"records": []}\n'
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0] == f"{out}: exists, not overwritten (--force writes over it)"
+    assert lines[1].startswith(f"{overlay_path(other)}: ")  # the other batches are still written
+    assert overlay_path(other).exists()
+
+    assert main(["--force", str(batch)]) == 0
+    assert json.loads(out.read_text(encoding="utf-8")) == parse_batch(fixture("item"))
 
 
 def test_an_overlay_path_needs_an_english_batch():

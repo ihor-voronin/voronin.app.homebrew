@@ -2,7 +2,8 @@
 
     uv run python -m tools.effects.check content/open5e/item/vom-001.effects.json [... or directories]
 
-prints a `<source_key>: <reason>` line for every problem (a problem of the file itself: `<path>: <reason>`) and a
+prints a `<source_key>: <reason>` line for every problem (a problem of the file itself, or of a batch next to it that
+is no batch: `<path>: <reason>`) and a
 `<source_key>: warning: <reason>` line for what a person should look at; exits 1 when there is a problem, else 0.
 Each overlay is read next to its English batch (`<doc>-NNN.en.json`, which must be there) and, when there is one,
 its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
@@ -14,7 +15,9 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
 - `effects`, `item_base` and `magic_bonus` (spells resolved as the import resolves them) are valid by the pinned
   contract (`contract/effects.schema.json`), and the merged draft (the Ukrainian one when there is one) builds with
   the real builder and homebrew's `effects_problems` with no problem the draft did not have already;
-- every spell is known: dnd's by its `name_en`, or a wave-1 homebrew spell by its Open5e key `{"open5e": key}`;
+- every spell is known: dnd's by its `name_en`, or a wave-1 homebrew spell by its Open5e key `{"open5e": key}`,
+  which must have a Ukrainian record too (`*.uk.json`: an English-only spell is never imported, so the import would
+  refuse the ref);
 - every number in an effect is in the English text of the record (its text and its features'): values, ranges,
   DCs, charges, costs, levels (a level may also be one of the record's feature levels), and every number written in a
   text the sheet shows (`note`, `action`, ... in Ukrainian: their words are never compared, only their numbers). The
@@ -29,7 +32,13 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
   - numbers are checked per record, not per sentence: a 2 of another sentence passes. Whether the number belongs
     where the effect puts it is the reviewer agents' check (`translation/BRIEF-effects.md`);
 - a record marked `full` whose English text has a number that no effect states (but a feature's level) is a
-  warning: the coverage may be dishonest."""
+  warning: the coverage may be dishonest;
+- the record's `coverage` is what the catalog will show for it (`shipped_coverage`: `effect_facets` of the merged
+  draft, the overlay's record-level `coverage` itself never merging): a record marked `partial` that would show
+  `full` («автоматично на листі»: every block it ships is `full`, or it ships no block at all, only `item_base` /
+  `magic_bonus`) is refused, and so is a record marked `full` with a block it ships marked `partial`; one marked
+  `full` that the catalog shows `partial` only because a feature with text has no block (its conservative rule) is a
+  warning. A record that would show `none` («лише текст») claims nothing."""
 
 import argparse
 import copy
@@ -44,9 +53,10 @@ from jsonschema import Draft202012Validator
 
 from homebrew.authoring.domain.build import build_records
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.effects import effects_problems
+from homebrew.authoring.domain.effects import effects_problems, effects_slice, record_effects
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
+from homebrew.catalog.domain.effect_facets import FEATURE_KINDS, effect_facets
 from homebrew.imports.effects import (
     DATA_FIELDS,
     OVERLAY_SUFFIX,
@@ -56,7 +66,15 @@ from homebrew.imports.effects import (
     read_overlay,
     resolve_spells,
 )
-from tools.effects.common import EN_SUFFIX, NUMBER_WORDS, dice, dnd_spell_names, schema, wave1_spell_keys
+from tools.effects.common import (
+    EN_SUFFIX,
+    NUMBER_WORDS,
+    dice,
+    dnd_spell_names,
+    schema,
+    translated_spell_keys,
+    wave1_spell_keys,
+)
 from tools.open5e.common import read_json
 
 UK_SUFFIX = ".uk.json"
@@ -129,7 +147,10 @@ def check_file(path: Path) -> list[Finding]:
     if overlay is None:
         return [Finding(str(path), "no such file")]
     ukrainian = ukrainian_path(path)
-    batches = Batches(_by_key(read_json(english)), _by_key(read_json(ukrainian)) if ukrainian.exists() else None)
+    try:
+        batches = Batches(_records(english), _records(ukrainian) if ukrainian.exists() else None)
+    except BatchError as error:
+        return [Finding(str(error.path), f"not a batch: {error.reason}")]
     return check_overlay(overlay, batches)
 
 
@@ -174,6 +195,7 @@ def check_record(overlay: dict, english: dict, ukrainian: dict | None = None) ->
     texts = _texts(english["draft"])
     problems += _number_problems(overlay, texts)
     findings = [(problem, False) for problem in problems]
+    findings += _shipped_findings(english["kind"], overlay, target["draft"])  # type: ignore[index]
     findings += [(warning, True) for warning in _coverage_warnings(overlay, texts)]
     return findings
 
@@ -234,6 +256,9 @@ def _spell_problems(overlay: dict) -> list[str]:
         if is_open5e_ref(ref):
             if ref["open5e"] not in wave1_spell_keys():
                 problems.append(f"{where}: {ref['open5e']} is no wave-1 spell (content/open5e/spell)")
+            elif ref["open5e"] not in translated_spell_keys():
+                untranslated = "has no Ukrainian record (content/open5e/spell/*.uk.json): never imported"
+                problems.append(f"{where}: {ref['open5e']} {untranslated}, so the import would refuse it")
         elif "name_en" in ref:
             if ref["name_en"] not in dnd_spell_names():
                 problems.append(f"{where}: {ref['name_en']!r} is no dnd spell (its English name, as dnd spells it)")
@@ -433,6 +458,53 @@ def _coverage_warnings(overlay: dict, texts: Texts) -> list[str]:
     return [f"coverage is full, but no effect states {', '.join(map(str, left))} of the English text"]
 
 
+def shipped_coverage(kind: str, draft: dict) -> str | None:
+    """The coverage the catalog shows for the record built from `draft` (the merged one): `full` («автоматично на
+    листі»), `partial` or `none` («лише текст»), as `effect_facets` makes it of the slice `effects_slice` cuts from
+    the record (a feature kind's features as `data.homebrew.features`); None for a kind that grants nothing."""
+    data = draft.get("data") if isinstance(draft.get("data"), dict) else {}
+    record = {**data}
+    if kind in FEATURE_KINDS:
+        features = [feature for feature in draft.get("features") or [] if isinstance(feature, dict)]
+        record["homebrew"] = {
+            "features": [{"text": feature.get("text_uk"), "effects": feature.get("effects")} for feature in features]
+        }
+    sliced = effects_slice({"data": record})
+    return effect_facets(kind, data.get("item_type"), sliced["data"], record_effects(sliced)).get("coverage")
+
+
+def _shipped_findings(kind: str, overlay: dict, draft: dict) -> list[tuple[str, bool]]:
+    """The record's `coverage` against what the catalog will show for it (`shipped_coverage`)."""
+    declared, shipped = overlay.get("coverage"), shipped_coverage(kind, draft)
+    blocks = _shipped_blocks(kind, draft)
+    if declared == "partial" and shipped == "full":
+        why = (
+            "every effects block it ships is full: mark the block whose text is left partial"
+            if blocks
+            else "it ships item_base / magic_bonus and no effects block to say partial: express what is left in a "
+            "block marked partial, or merge nothing (text only)"
+        )
+        return [(f"coverage is partial, but the catalog would show it full (automatic on the sheet): {why}", False)]
+    if declared == "full" and shipped == "partial":
+        partial = [where for where, block in blocks if block.get("coverage") != "full"]
+        if partial:
+            return [(f"coverage is full, but {', '.join(partial)} is partial", False)]
+        left = "a feature with text has no effects block"
+        return [(f"coverage is full, but the catalog would show it partial: {left}", True)]
+    return []
+
+
+def _shipped_blocks(kind: str, draft: dict) -> list[tuple[str, dict]]:
+    """The effects blocks the record built from `draft` has, with their places."""
+    data = draft.get("data") if isinstance(draft.get("data"), dict) else {}
+    found = [("data.effects", data["effects"])] if isinstance(data.get("effects"), dict) else []
+    if kind in FEATURE_KINDS:
+        for index, feature in enumerate(draft.get("features") or []):
+            if isinstance(feature, dict) and isinstance(feature.get("effects"), dict):
+                found.append((f"features.{index}.effects", feature["effects"]))
+    return found
+
+
 # --------------------------------------------------------------------------------------------------- files
 
 
@@ -442,9 +514,30 @@ def _sibling(overlay: Path, suffix: str) -> Path:
     return overlay.with_name(overlay.name[: -len(OVERLAY_SUFFIX)] + suffix)
 
 
-def _by_key(batch: object) -> dict[str, dict]:
-    records = batch.get("records", []) if isinstance(batch, dict) else []
-    return {record["source_key"]: record for record in records if isinstance(record, dict) and "source_key" in record}
+class BatchError(ValueError):
+    """A batch next to an overlay that is no batch: not JSON, or not `{"records": [...]}` of records with a draft."""
+
+    def __init__(self, path: Path, reason: str) -> None:
+        super().__init__(f"{path}: {reason}")
+        self.path, self.reason = path, reason
+
+
+def _records(path: Path) -> dict[str, dict]:
+    """The records of the batch at `path` by `source_key`; `BatchError` when it is no batch."""
+    try:
+        batch = read_json(path)
+    except (OSError, ValueError) as error:  # a JSON or UTF-8 error is a ValueError
+        raise BatchError(path, str(error)) from None
+    records = batch.get("records") if isinstance(batch, dict) else None
+    if not isinstance(records, list):
+        raise BatchError(path, 'expected {"records": [...]}')
+    found = {}
+    for index, record in enumerate(records):
+        valid = isinstance(record, dict) and isinstance(record.get("source_key"), str)
+        if not valid or not isinstance(record.get("draft"), dict) or not isinstance(record.get("kind"), str):
+            raise BatchError(path, f"records.{index}: not a record with a source_key, a kind and a draft")
+        found[record["source_key"]] = record
+    return found
 
 
 if __name__ == "__main__":

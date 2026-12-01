@@ -166,6 +166,14 @@ def wave1_spell_keys(spell_dir: Path = SPELL_DIR) -> frozenset[str]:
 
 
 @functools.cache
+def translated_spell_keys(spell_dir: Path = SPELL_DIR) -> frozenset[str]:
+    """The source keys of the wave-1 spells with a Ukrainian record (`content/open5e/spell/*.uk.json`): the ones the
+    import takes, so the only ones an `{"open5e": key}` the import resolves can name."""
+    paths = sorted(spell_dir.glob("*.uk.json"))
+    return frozenset(record["source_key"] for path in paths for record in read_json(path)["records"])
+
+
+@functools.cache
 def dnd_spell_names() -> frozenset[str]:
     """dnd's spells by their English name, as dnd spells it: what `{"name_en": …}` may name."""
     return frozenset(name_en for _, name_en in dnd_spells())

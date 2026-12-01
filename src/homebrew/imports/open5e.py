@@ -38,7 +38,8 @@ run the catalog is reconciled once (as the app does at every start), so a row it
 
 For each file and in total it prints created / updated / unchanged / rejected, with every rejected record's key and
 reason. A rejected record never stops the rest of its file. `updated` includes a provenance-only change (no new
-version then).
+version then). Before the total, `effects overlays: F files, R records merged`: the overlay files the run read and
+the records accepted with something of their overlay merged in, so a run whose overlays were not copied shows 0.
 
 `withdraw [--dry-run] (--document KEY | SOURCE_KEY...)`: a takedown. Archives the imported entries (with their
 events: the catalog row and the stored cards go, the page answers 410), keeps their provenance (forks keep their
@@ -242,12 +243,21 @@ class Item:
 @dataclass
 class RunState:
     """What a run knows of its records so far: the keys accepted (`seen`, with their files; `ids`, with their
-    entries' ids; `kinds`, with their categories) and, for a dry run, what they would have written (`dry`)."""
+    entries' ids; `kinds`, with their categories), for a dry run what they would have written (`dry`), the files'
+    tallies summed as they are reported (`total`), and the effects overlays: the files read (`overlay_files`) and
+    the records accepted with their overlay merged (`overlay_records`: an overlay record that merges something,
+    `coverage` and `notes` never do)."""
 
     seen: dict[str, Path] = field(default_factory=dict)
     ids: dict[str, str] = field(default_factory=dict)
     kinds: dict[str, str] = field(default_factory=dict)
     dry: ImportRun = field(default_factory=ImportRun)
+    total: Tally = field(default_factory=Tally)
+    overlay_files: int = 0
+    overlay_records: int = 0
+
+    def overlays_line(self) -> str:
+        return f"effects overlays: {self.overlay_files} files, {self.overlay_records} records merged"
 
 
 def read_batch(path: Path) -> list:
@@ -358,6 +368,8 @@ def _apply_one(target: Target, item: Item, state: RunState, *, dry_run: bool) ->
     state.seen[key] = item.path
     state.ids[key] = result.entry_id
     state.kinds[key] = record.category
+    if raw is not item.raw:  # `merge` gives the record back when it merges nothing
+        state.overlay_records += 1
     setattr(tally, result.status, getattr(tally, result.status) + 1)
 
 
@@ -375,13 +387,16 @@ def run(target: Target, paths: Sequence[Path], *, dry_run: bool, streams: Stream
         if not held:
             print(BUSY, file=streams.err)
             return EXIT_BUSY
-        total = Tally()
+        state = RunState()
+        total = state.total
         try:
-            _apply_all(target, paths, total, streams.out, dry_run=dry_run)
+            _apply_all(target, paths, streams.out, state, dry_run=dry_run)
         except Exception as error:
+            print(state.overlays_line(), file=streams.out)
             print(f"total so far: {total.line()}", file=streams.out)
             print(f"aborted: {type(error).__name__}: {error}", file=streams.err)
             return EXIT_ABORTED
+        print(state.overlays_line(), file=streams.out)
         print(f"total: {total.line()}", file=streams.out)
         code = _finish(target, streams, dry_run=dry_run)
         return code if code is not None else EXIT_REJECTED if total.rejected else EXIT_OK
@@ -432,7 +447,7 @@ def _finish(target: Target, streams: Streams, *, dry_run: bool) -> int | None:
     return None
 
 
-def _apply_all(target: Target, paths: Sequence[Path], total: Tally, out: TextIO, *, dry_run: bool) -> None:
+def _apply_all(target: Target, paths: Sequence[Path], out: TextIO, state: RunState, *, dry_run: bool) -> None:
     """Applies the records of all the files in `apply_order`, holding as few at a time as it can (the command runs
     in a container of 256 MB): each file is read in turn and its records of every other kind are applied at once,
     only its classes, species and subclasses are kept; those are then applied in their order, each let go once
@@ -440,7 +455,6 @@ def _apply_all(target: Target, paths: Sequence[Path], total: Tally, out: TextIO,
     a file never read or with records never applied says so."""
     files = [BatchFile(path) for path in paths]
     later: list[Item] = []
-    state = RunState()
     try:
         for file in files:
             try:
@@ -449,10 +463,11 @@ def _apply_all(target: Target, paths: Sequence[Path], total: Tally, out: TextIO,
                 file.error = str(error)
                 continue
             try:
-                overlay = _overlay_of(file.path, records, file.tally)
+                overlay, found = _overlay_of(file.path, records, file.tally)
             except ValueError as error:
                 file.error, file.what = str(error), f"not applied, its effects overlay {overlay_path(file.path).name}"
                 continue
+            state.overlay_files += found
             file.pending = len(records)
             for index, raw in enumerate(records):
                 key = record_key(raw, index)
@@ -468,18 +483,19 @@ def _apply_all(target: Target, paths: Sequence[Path], total: Tally, out: TextIO,
             apply_record(target, queue.popleft(), state, dry_run=dry_run)
     finally:
         for file in files:
-            _report_file(file, total, out)
+            _report_file(file, state.total, out)
 
 
-def _overlay_of(path: Path, records: list, tally: Tally) -> Overlay:
-    """The effects overlay of the batch file at `path` (an empty one when it has none); every overlay record whose
-    key is not one of the batch's `records` is a rejection with its key. `ValueError` when the overlay file is no
-    overlay."""
+def _overlay_of(path: Path, records: list, tally: Tally) -> tuple[Overlay, bool]:
+    """The effects overlay of the batch file at `path` (an empty one when it has none) and whether it has one; every
+    overlay record whose key is not one of the batch's `records` is a rejection with its key. `ValueError` when the
+    overlay file is no overlay."""
     named = path.name.endswith(BATCH_SUFFIX)  # what `batch_files` gives; a file named otherwise has no overlay
-    overlay = (read_overlay(overlay_path(path)) if named else None) or Overlay()
+    found = read_overlay(overlay_path(path)) if named else None
+    overlay = found or Overlay()
     keys = {record_key(raw, index) for index, raw in enumerate(records)}
     tally.rejected += [(key, NOT_IN_BATCH) for key in [*overlay.records, *overlay.broken] if key not in keys]
-    return overlay
+    return overlay, found is not None
 
 
 def _report_file(file: BatchFile, total: Tally, out: TextIO) -> None:
