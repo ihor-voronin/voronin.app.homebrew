@@ -1,0 +1,5761 @@
+{
+  "dnd_sheet_commit": "389987f230a6f955831517294920902e7670e2d7",
+  "species": {
+    "aarakocra": {
+      "name_en": "Aarakocra",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 20,
+      "ability_fixed": {
+        "dex": 2,
+        "wis": 2
+      },
+      "own_ability_fixed": {
+        "dex": 2,
+        "wis": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "auran"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "DMG",
+        "MPMM"
+      ]
+    },
+    "aasimar": {
+      "name_en": "Aasimar",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "wis": 1,
+        "cha": 2
+      },
+      "own_ability_fixed": {
+        "wis": 1,
+        "cha": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "celestial"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [
+        "necrotic",
+        "radiant"
+      ],
+      "shared_cantrips": [
+        "light"
+      ],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "DMG",
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "bugbear": {
+      "name_en": "Bugbear",
+      "source_id": "VGM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "dex": 1
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "dex": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [
+        "stealth"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "goblin"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "ERLW",
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "bullywug": {
+      "name_en": "Bullywug",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 20,
+      "ability_fixed": {
+        "int": -2,
+        "cha": -2
+      },
+      "own_ability_fixed": {
+        "int": -2,
+        "cha": -2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "other"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "centaur": {
+      "name_en": "Centaur",
+      "source_id": "GGR",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 40,
+      "ability_fixed": {
+        "str": 2,
+        "wis": 1
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "wis": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 1,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "sylvan"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "GGR",
+        "MOT",
+        "MPMM"
+      ]
+    },
+    "changeling": {
+      "name_en": "Changeling",
+      "source_id": "ERLW",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "cha": 2
+      },
+      "own_ability_fixed": {
+        "cha": 2
+      },
+      "ability_choice": {
+        "count": 1,
+        "amount": 1,
+        "from": [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis"
+        ]
+      },
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 2,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common"
+      ],
+      "languages_any_standard": 2,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "ERLW",
+        "MPMM"
+      ]
+    },
+    "custom lineage": {
+      "name_en": "Custom Lineage",
+      "source_id": "TCE",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small",
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 1,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common"
+      ],
+      "languages_any_standard": 1,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "deep gnome": {
+      "name_en": "Deep Gnome",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 120,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "dhampir": {
+      "name_en": "Dhampir",
+      "source_id": "VRGR",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small",
+        "medium"
+      ],
+      "speed": 35,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "dragonborn": {
+      "name_en": "Dragonborn",
+      "source_id": "PHB",
+      "edition": "classic",
+      "srd": true,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "cha": 1
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "cha": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "draconic"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "standard_variant": true
+    },
+    "dragonborn (chromatic)": {
+      "name_en": "Dragonborn (Chromatic)",
+      "source_id": "FTD",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "dragonborn (gem)": {
+      "name_en": "Dragonborn (Gem)",
+      "source_id": "FTD",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "dragonborn (metallic)": {
+      "name_en": "Dragonborn (Metallic)",
+      "source_id": "FTD",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "duergar": {
+      "name_en": "Duergar",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 120,
+      "resistances": [
+        "poison"
+      ],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "dwarf": {
+      "name_en": "Dwarf",
+      "source_id": "PHB",
+      "edition": "classic",
+      "srd": true,
+      "basic_rules": true,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 25,
+      "ability_fixed": {
+        "con": 2
+      },
+      "own_ability_fixed": {
+        "con": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [
+        "battleaxe",
+        "handaxe",
+        "light hammer",
+        "warhammer"
+      ],
+      "tool_proficiencies": [],
+      "tools_any": 1,
+      "languages": [
+        "common",
+        "dwarvish"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [
+        "poison"
+      ],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "eladrin": {
+      "name_en": "Eladrin",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [
+        "perception"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "elf": {
+      "name_en": "Elf",
+      "source_id": "PHB",
+      "edition": "classic",
+      "srd": true,
+      "basic_rules": true,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "dex": 2
+      },
+      "own_ability_fixed": {
+        "dex": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [
+        "perception"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "elvish"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "fairy": {
+      "name_en": "Fairy",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [
+        "druidcraft"
+      ],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "MPMM",
+        "WBtW"
+      ]
+    },
+    "firbolg": {
+      "name_en": "Firbolg",
+      "source_id": "VGM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 1,
+        "wis": 2
+      },
+      "own_ability_fixed": {
+        "str": 1,
+        "wis": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "elvish",
+        "giant"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [
+        {
+          "name": "detect magic",
+          "level": 1
+        },
+        {
+          "name": "disguise self",
+          "level": 1
+        }
+      ],
+      "variants": [
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "genasi": {
+      "name_en": "Genasi",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small",
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "gith": {
+      "name_en": "Gith",
+      "source_id": "MTF",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "int": 1
+      },
+      "own_ability_fixed": {
+        "int": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "other"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "githyanki": {
+      "name_en": "Githyanki",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 1,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 1,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [
+        "psychic"
+      ],
+      "shared_cantrips": [
+        "mage hand"
+      ],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "githzerai": {
+      "name_en": "Githzerai",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [
+        "psychic"
+      ],
+      "shared_cantrips": [
+        "mage hand"
+      ],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "gnoll": {
+      "name_en": "Gnoll",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "int": -2
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "int": -2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "gnome": {
+      "name_en": "Gnome",
+      "source_id": "PHB",
+      "edition": "classic",
+      "srd": true,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small"
+      ],
+      "speed": 25,
+      "ability_fixed": {
+        "int": 2
+      },
+      "own_ability_fixed": {
+        "int": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "gnomish"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "gnome (deep)": {
+      "name_en": "Gnome (Deep)",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small"
+      ],
+      "speed": 20,
+      "ability_fixed": {
+        "str": 1,
+        "dex": 2
+      },
+      "own_ability_fixed": {
+        "str": 1,
+        "dex": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "gnomish",
+        "terran",
+        "undercommon"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 120,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [
+        {
+          "name": "nondetection",
+          "level": 1
+        },
+        {
+          "name": "blindness/deafness",
+          "level": 1
+        },
+        {
+          "name": "blur",
+          "level": 1
+        },
+        {
+          "name": "disguise self",
+          "level": 1
+        }
+      ]
+    },
+    "goblin": {
+      "name_en": "Goblin",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": -2,
+        "dex": 2
+      },
+      "own_ability_fixed": {
+        "str": -2,
+        "dex": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "goblin"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "DMG",
+        "ERLW",
+        "GGR",
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "goblin (dankwood)": {
+      "name_en": "Goblin (Dankwood)",
+      "source_id": "AWM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "dex": 2,
+        "wis": 1
+      },
+      "own_ability_fixed": {
+        "dex": 2,
+        "wis": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "goliath": {
+      "name_en": "Goliath",
+      "source_id": "VGM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "con": 1
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "con": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [
+        "athletics"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "giant"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [
+        "cold"
+      ],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "grimlock": {
+      "name_en": "Grimlock",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "cha": -2
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "cha": -2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "undercommon"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "grung": {
+      "name_en": "Grung",
+      "source_id": "OGA",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small"
+      ],
+      "speed": 25,
+      "ability_fixed": {
+        "dex": 2,
+        "con": 1
+      },
+      "own_ability_fixed": {
+        "dex": 2,
+        "con": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [
+        "perception"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "other"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "half-elf": {
+      "name_en": "Half-Elf",
+      "source_id": "PHB",
+      "edition": "classic",
+      "srd": true,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "cha": 2
+      },
+      "own_ability_fixed": {
+        "cha": 2
+      },
+      "ability_choice": {
+        "count": 2,
+        "amount": 1,
+        "from": [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis"
+        ]
+      },
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 2,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "elvish"
+      ],
+      "languages_any_standard": 1,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "standard_variant": true
+    },
+    "half-orc": {
+      "name_en": "Half-Orc",
+      "source_id": "PHB",
+      "edition": "classic",
+      "srd": true,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "con": 1
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "con": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [
+        "intimidation"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "orc"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "standard_variant": true
+    },
+    "halfling": {
+      "name_en": "Halfling",
+      "source_id": "PHB",
+      "edition": "classic",
+      "srd": true,
+      "basic_rules": true,
+      "subrace_of": null,
+      "size": [
+        "small"
+      ],
+      "speed": 25,
+      "ability_fixed": {
+        "dex": 2
+      },
+      "own_ability_fixed": {
+        "dex": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "halfling"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "harengon": {
+      "name_en": "Harengon",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small",
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [
+        "perception"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "MPMM",
+        "WBtW"
+      ]
+    },
+    "hexblood": {
+      "name_en": "Hexblood",
+      "source_id": "VRGR",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small",
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 2,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [
+        {
+          "name": "disguise self",
+          "level": 1
+        },
+        {
+          "name": "hex",
+          "level": 1
+        }
+      ]
+    },
+    "hobgoblin": {
+      "name_en": "Hobgoblin",
+      "source_id": "VGM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "con": 2,
+        "int": 1
+      },
+      "own_ability_fixed": {
+        "con": 2,
+        "int": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "goblin"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "DMG",
+        "ERLW",
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "human": {
+      "name_en": "Human",
+      "source_id": "PHB",
+      "edition": "classic",
+      "srd": true,
+      "basic_rules": true,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 1,
+        "dex": 1,
+        "con": 1,
+        "int": 1,
+        "wis": 1,
+        "cha": 1
+      },
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common"
+      ],
+      "languages_any_standard": 1,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "standard_variant": true
+    },
+    "kalashtar": {
+      "name_en": "Kalashtar",
+      "source_id": "ERLW",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "wis": 2,
+        "cha": 1
+      },
+      "own_ability_fixed": {
+        "wis": 2,
+        "cha": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "other"
+      ],
+      "languages_any_standard": 1,
+      "darkvision": 0,
+      "resistances": [
+        "psychic"
+      ],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "kender": {
+      "name_en": "Kender",
+      "source_id": "DSotDQ",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 1,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "kenku": {
+      "name_en": "Kenku",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "dex": 2
+      },
+      "own_ability_fixed": {
+        "dex": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "auran"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "DMG",
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "kobold": {
+      "name_en": "Kobold",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": -4,
+        "dex": 2
+      },
+      "own_ability_fixed": {
+        "str": -4,
+        "dex": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "draconic"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "DMG",
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "kuo-toa": {
+      "name_en": "Kuo-Toa",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "undercommon"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 120,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "leonin": {
+      "name_en": "Leonin",
+      "source_id": "MOT",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 35,
+      "ability_fixed": {
+        "str": 1,
+        "con": 2
+      },
+      "own_ability_fixed": {
+        "str": 1,
+        "con": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 1,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "other"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "lizardfolk": {
+      "name_en": "Lizardfolk",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "int": -2
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "int": -2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "draconic"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "DMG",
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "locathah": {
+      "name_en": "Locathah",
+      "source_id": "LR",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "dex": 1
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "dex": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [
+        "athletics",
+        "perception"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "aquan",
+        "common"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "loxodon": {
+      "name_en": "Loxodon",
+      "source_id": "GGR",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "con": 2,
+        "wis": 1
+      },
+      "own_ability_fixed": {
+        "con": 2,
+        "wis": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "other"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "merfolk": {
+      "name_en": "Merfolk",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 10,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "aquan"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "minotaur": {
+      "name_en": "Minotaur",
+      "source_id": "GGR",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "con": 1
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "con": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 1,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "other"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "GGR",
+        "MOT",
+        "MPMM"
+      ]
+    },
+    "orc": {
+      "name_en": "Orc",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "int": -2
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "int": -2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "orc"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "DMG",
+        "EGW",
+        "ERLW",
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "owlin": {
+      "name_en": "Owlin",
+      "source_id": "SCC",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small",
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [
+        "stealth"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 120,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "reborn": {
+      "name_en": "Reborn",
+      "source_id": "VRGR",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small",
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [
+        "poison"
+      ],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "satyr": {
+      "name_en": "Satyr",
+      "source_id": "MOT",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 35,
+      "ability_fixed": {
+        "dex": 1,
+        "cha": 2
+      },
+      "own_ability_fixed": {
+        "dex": 1,
+        "cha": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [
+        "performance",
+        "persuasion"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 1,
+      "languages": [
+        "common",
+        "sylvan"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "MOT",
+        "MPMM"
+      ]
+    },
+    "sea elf": {
+      "name_en": "Sea Elf",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [
+        "perception"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [
+        "cold"
+      ],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "shadar-kai": {
+      "name_en": "Shadar-Kai",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [
+        "perception"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [
+        "necrotic"
+      ],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "shifter": {
+      "name_en": "Shifter",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 1,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "ERLW",
+        "MPMM"
+      ]
+    },
+    "simic hybrid": {
+      "name_en": "Simic Hybrid",
+      "source_id": "GGR",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "con": 2
+      },
+      "own_ability_fixed": {
+        "con": 2
+      },
+      "ability_choice": {
+        "count": 1,
+        "amount": 1,
+        "from": [
+          "str",
+          "dex",
+          "int",
+          "wis",
+          "cha"
+        ]
+      },
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "choose"
+      ],
+      "languages_any_standard": 1,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "skeleton": {
+      "name_en": "Skeleton",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "dex": 2,
+        "int": -4,
+        "cha": -4
+      },
+      "own_ability_fixed": {
+        "dex": 2,
+        "int": -4,
+        "cha": -4
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "tabaxi": {
+      "name_en": "Tabaxi",
+      "source_id": "VGM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "dex": 2,
+        "cha": 1
+      },
+      "own_ability_fixed": {
+        "dex": 2,
+        "cha": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [
+        "perception",
+        "stealth"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common"
+      ],
+      "languages_any_standard": 1,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "tiefling": {
+      "name_en": "Tiefling",
+      "source_id": "PHB",
+      "edition": "classic",
+      "srd": true,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "int": 1,
+        "cha": 2
+      },
+      "own_ability_fixed": {
+        "int": 1,
+        "cha": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "infernal"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [
+        "fire"
+      ],
+      "shared_cantrips": [
+        "thaumaturgy"
+      ],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "standard_variant": true
+    },
+    "tortle": {
+      "name_en": "Tortle",
+      "source_id": "TTP",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "wis": 1
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "wis": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [
+        "survival"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "aquan",
+        "common"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [],
+      "variants": [
+        "MPMM",
+        "TTP"
+      ]
+    },
+    "triton": {
+      "name_en": "Triton",
+      "source_id": "VGM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 1,
+        "con": 1,
+        "cha": 1
+      },
+      "own_ability_fixed": {
+        "str": 1,
+        "con": 1,
+        "cha": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "primordial"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [
+        "cold"
+      ],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": [
+        {
+          "name": "fog cloud",
+          "level": 1
+        }
+      ],
+      "variants": [
+        "MOT",
+        "MPMM",
+        "VGM"
+      ]
+    },
+    "troglodyte": {
+      "name_en": "Troglodyte",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 2,
+        "con": 2,
+        "int": -4,
+        "cha": -4
+      },
+      "own_ability_fixed": {
+        "str": 2,
+        "con": 2,
+        "int": -4,
+        "cha": -4
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "other"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "vedalken": {
+      "name_en": "Vedalken",
+      "source_id": "GGR",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "int": 2,
+        "wis": 1
+      },
+      "own_ability_fixed": {
+        "int": 2,
+        "wis": 1
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 1,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 1,
+      "languages": [
+        "common",
+        "other"
+      ],
+      "languages_any_standard": 1,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "verdan": {
+      "name_en": "Verdan",
+      "source_id": "AI",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "con": 1,
+        "cha": 2
+      },
+      "own_ability_fixed": {
+        "con": 1,
+        "cha": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [
+        "persuasion"
+      ],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "goblin"
+      ],
+      "languages_any_standard": 1,
+      "darkvision": 0,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "warforged": {
+      "name_en": "Warforged",
+      "source_id": "ERLW",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "con": 2
+      },
+      "own_ability_fixed": {
+        "con": 2
+      },
+      "ability_choice": {
+        "count": 1,
+        "amount": 1,
+        "from": [
+          "str",
+          "dex",
+          "int",
+          "wis",
+          "cha"
+        ]
+      },
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 1,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 1,
+      "languages": [
+        "common"
+      ],
+      "languages_any_standard": 1,
+      "darkvision": 0,
+      "resistances": [
+        "poison"
+      ],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    },
+    "yuan-ti": {
+      "name_en": "Yuan-Ti",
+      "source_id": "MPMM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "small",
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {},
+      "own_ability_fixed": {},
+      "ability_choice": null,
+      "ability_unresolved": true,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [
+        "poison"
+      ],
+      "shared_cantrips": [
+        "poison spray"
+      ],
+      "cantrip_choice": null,
+      "granted_spells": [
+        {
+          "name": "animal friendship",
+          "level": 1
+        }
+      ]
+    },
+    "yuan-ti pureblood": {
+      "name_en": "Yuan-ti Pureblood",
+      "source_id": "VGM",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "int": 1,
+        "cha": 2
+      },
+      "own_ability_fixed": {
+        "int": 1,
+        "cha": 2
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [
+        "common",
+        "abyssal",
+        "draconic"
+      ],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [
+        "poison spray"
+      ],
+      "cantrip_choice": null,
+      "granted_spells": [
+        {
+          "name": "animal friendship",
+          "level": 1
+        }
+      ]
+    },
+    "zombie": {
+      "name_en": "Zombie",
+      "source_id": "DMG",
+      "edition": "classic",
+      "srd": false,
+      "basic_rules": false,
+      "subrace_of": null,
+      "size": [
+        "medium"
+      ],
+      "speed": 30,
+      "ability_fixed": {
+        "str": 1,
+        "con": 2,
+        "int": -6,
+        "wis": -4,
+        "cha": -4
+      },
+      "own_ability_fixed": {
+        "str": 1,
+        "con": 2,
+        "int": -6,
+        "wis": -4,
+        "cha": -4
+      },
+      "ability_choice": null,
+      "ability_unresolved": false,
+      "skill_proficiencies": [],
+      "skill_any": 0,
+      "weapon_proficiencies": [],
+      "tool_proficiencies": [],
+      "tools_any": 0,
+      "languages": [],
+      "languages_any_standard": 0,
+      "darkvision": 60,
+      "resistances": [],
+      "shared_cantrips": [],
+      "cantrip_choice": null,
+      "granted_spells": []
+    }
+  },
+  "names": {
+    "species": [
+      [
+        null,
+        "Aarakocra"
+      ],
+      [
+        null,
+        "Aasimar"
+      ],
+      [
+        null,
+        "Aetherborn"
+      ],
+      [
+        null,
+        "Air Genasi"
+      ],
+      [
+        null,
+        "Amonkhet Human"
+      ],
+      [
+        null,
+        "Astral Elf"
+      ],
+      [
+        null,
+        "Autognome"
+      ],
+      [
+        null,
+        "Aven"
+      ],
+      [
+        null,
+        "Bishatar and Tirahar Elf (Kaladesh)"
+      ],
+      [
+        null,
+        "Bright Gallus"
+      ],
+      [
+        null,
+        "Bugbear"
+      ],
+      [
+        null,
+        "Centaur"
+      ],
+      [
+        null,
+        "Cervan"
+      ],
+      [
+        null,
+        "Changeling"
+      ],
+      [
+        null,
+        "Chromatic Dragonborn"
+      ],
+      [
+        null,
+        "Corvum"
+      ],
+      [
+        null,
+        "Dark Elf (Drow)"
+      ],
+      [
+        null,
+        "Deep Gnome"
+      ],
+      [
+        null,
+        "Dhampir"
+      ],
+      [
+        null,
+        "Dragonborn"
+      ],
+      [
+        null,
+        "Duergar"
+      ],
+      [
+        null,
+        "Dusk Corvum"
+      ],
+      [
+        null,
+        "Dwarf"
+      ],
+      [
+        null,
+        "Dwarf (Kaladesh)"
+      ],
+      [
+        null,
+        "Earth Genasi"
+      ],
+      [
+        null,
+        "Eladrin"
+      ],
+      [
+        null,
+        "Elf"
+      ],
+      [
+        null,
+        "Elf (Kaladesh)"
+      ],
+      [
+        null,
+        "Elf (Zendikar)"
+      ],
+      [
+        null,
+        "Fairy"
+      ],
+      [
+        null,
+        "Firbolg"
+      ],
+      [
+        null,
+        "Fire Genasi"
+      ],
+      [
+        null,
+        "Forest Gnome"
+      ],
+      [
+        null,
+        "Gallus"
+      ],
+      [
+        null,
+        "Gem Dragonborn"
+      ],
+      [
+        null,
+        "Genasi"
+      ],
+      [
+        null,
+        "Giff"
+      ],
+      [
+        null,
+        "Gith"
+      ],
+      [
+        null,
+        "Githyanki"
+      ],
+      [
+        null,
+        "Githzerai"
+      ],
+      [
+        null,
+        "Gnome"
+      ],
+      [
+        null,
+        "Goblin"
+      ],
+      [
+        null,
+        "Goblin (Dankwood)"
+      ],
+      [
+        null,
+        "Goliath"
+      ],
+      [
+        null,
+        "Grove Cervan"
+      ],
+      [
+        null,
+        "Grung"
+      ],
+      [
+        null,
+        "Hadozee"
+      ],
+      [
+        null,
+        "Half-Elf"
+      ],
+      [
+        null,
+        "Half-Orc"
+      ],
+      [
+        null,
+        "Halfling"
+      ],
+      [
+        null,
+        "Harengon"
+      ],
+      [
+        null,
+        "Hawk-Headed Aven"
+      ],
+      [
+        null,
+        "Hedge"
+      ],
+      [
+        null,
+        "Hexblood"
+      ],
+      [
+        null,
+        "High Elf"
+      ],
+      [
+        null,
+        "Hill Dwarf"
+      ],
+      [
+        null,
+        "Hobgoblin"
+      ],
+      [
+        null,
+        "Huden Gallus"
+      ],
+      [
+        null,
+        "Human"
+      ],
+      [
+        null,
+        "Human (Innistrad)"
+      ],
+      [
+        null,
+        "Human (Ixalan)"
+      ],
+      [
+        null,
+        "Human (Kaladesh)"
+      ],
+      [
+        null,
+        "Human (Zendikar)"
+      ],
+      [
+        null,
+        "Ibis-Headed Aven"
+      ],
+      [
+        null,
+        "Ixalan Goblin"
+      ],
+      [
+        null,
+        "Ixalan Vampire"
+      ],
+      [
+        null,
+        "Ixalan; Blue Merfolk"
+      ],
+      [
+        null,
+        "Ixalan; Green Merfolk"
+      ],
+      [
+        null,
+        "Jerbeen"
+      ],
+      [
+        null,
+        "Joraga Nation Elf (Zendikar)"
+      ],
+      [
+        null,
+        "Kalashtar"
+      ],
+      [
+        null,
+        "Keldon Human"
+      ],
+      [
+        null,
+        "Kender"
+      ],
+      [
+        null,
+        "Kenku"
+      ],
+      [
+        null,
+        "Kessig Human (Innistrad)"
+      ],
+      [
+        null,
+        "Khenra"
+      ],
+      [
+        null,
+        "Kindled Corvum"
+      ],
+      [
+        null,
+        "Kobold"
+      ],
+      [
+        null,
+        "Kor"
+      ],
+      [
+        null,
+        "Leonin"
+      ],
+      [
+        null,
+        "Lightfoot"
+      ],
+      [
+        null,
+        "Lizardfolk"
+      ],
+      [
+        null,
+        "Locathah"
+      ],
+      [
+        null,
+        "Loxodon"
+      ],
+      [
+        null,
+        "Luma"
+      ],
+      [
+        null,
+        "Mapach"
+      ],
+      [
+        null,
+        "Maran Raptor"
+      ],
+      [
+        null,
+        "Merfolk"
+      ],
+      [
+        null,
+        "Metallic Dragonborn"
+      ],
+      [
+        null,
+        "Minotaur"
+      ],
+      [
+        null,
+        "Minotaur (Amonkhet)"
+      ],
+      [
+        null,
+        "Mistral Raptor"
+      ],
+      [
+        null,
+        "Mountain Dwarf"
+      ],
+      [
+        null,
+        "Mul Daya Nation Elf (Zendikar)"
+      ],
+      [
+        null,
+        "Naga"
+      ],
+      [
+        null,
+        "Nephalia Human (Innistrad)"
+      ],
+      [
+        null,
+        "Orc"
+      ],
+      [
+        null,
+        "Orc (Ixalan)"
+      ],
+      [
+        null,
+        "Owlin"
+      ],
+      [
+        null,
+        "Plasmoid"
+      ],
+      [
+        null,
+        "Pronghorn Cervan"
+      ],
+      [
+        null,
+        "Raptor"
+      ],
+      [
+        null,
+        "Reborn"
+      ],
+      [
+        null,
+        "Rock Gnome"
+      ],
+      [
+        null,
+        "Sable Luma"
+      ],
+      [
+        null,
+        "Satyr"
+      ],
+      [
+        null,
+        "Sea Elf"
+      ],
+      [
+        null,
+        "Sera Luma"
+      ],
+      [
+        null,
+        "Shadar-kai"
+      ],
+      [
+        null,
+        "Shifter"
+      ],
+      [
+        null,
+        "Simic Hybrid"
+      ],
+      [
+        null,
+        "Siren"
+      ],
+      [
+        null,
+        "Stensia Human (Innistrad)"
+      ],
+      [
+        null,
+        "Stout"
+      ],
+      [
+        null,
+        "Stout Strig"
+      ],
+      [
+        null,
+        "Strig"
+      ],
+      [
+        null,
+        "Swift Strig"
+      ],
+      [
+        null,
+        "Tabaxi"
+      ],
+      [
+        null,
+        "Tajuru Nation Elf (Zendikar)"
+      ],
+      [
+        null,
+        "Thri-kreen"
+      ],
+      [
+        null,
+        "Tiefling"
+      ],
+      [
+        null,
+        "Tortle"
+      ],
+      [
+        null,
+        "Triton"
+      ],
+      [
+        null,
+        "Vahadar Elf (Kaladesh)"
+      ],
+      [
+        null,
+        "Vampire"
+      ],
+      [
+        null,
+        "Vedalken"
+      ],
+      [
+        null,
+        "Verdan"
+      ],
+      [
+        null,
+        "Vulpin"
+      ],
+      [
+        null,
+        "Warforged"
+      ],
+      [
+        null,
+        "Water Genasi"
+      ],
+      [
+        null,
+        "Wood Elf"
+      ],
+      [
+        null,
+        "Yuan-ti"
+      ],
+      [
+        null,
+        "Yuan-ti Pureblood"
+      ],
+      [
+        null,
+        "Zendikar Vampire"
+      ],
+      [
+        null,
+        "Zendikar; Cosi Creed Merfolk"
+      ],
+      [
+        null,
+        "Zendikar; Emeria Creed Merfolk"
+      ],
+      [
+        null,
+        "Zendikar; Lavastep Tribe Goblin"
+      ],
+      [
+        null,
+        "Zendikar; Ula Creed Merfolk"
+      ]
+    ],
+    "subclass": [
+      [
+        null,
+        "Aberrant Mind"
+      ],
+      [
+        null,
+        "Alchemist"
+      ],
+      [
+        null,
+        "Ambition Domain"
+      ],
+      [
+        null,
+        "Arcana Domain"
+      ],
+      [
+        null,
+        "Arcane Archer"
+      ],
+      [
+        null,
+        "Arcane Trickster"
+      ],
+      [
+        null,
+        "Armorer"
+      ],
+      [
+        null,
+        "Artillerist"
+      ],
+      [
+        null,
+        "Assassin"
+      ],
+      [
+        null,
+        "Battle Master"
+      ],
+      [
+        null,
+        "Battle Smith"
+      ],
+      [
+        null,
+        "Beast Master"
+      ],
+      [
+        null,
+        "Bladesinging"
+      ],
+      [
+        null,
+        "Cavalier"
+      ],
+      [
+        null,
+        "Champion"
+      ],
+      [
+        null,
+        "Chronurgy Magic"
+      ],
+      [
+        null,
+        "Circle of Dreams"
+      ],
+      [
+        null,
+        "Circle of Spores"
+      ],
+      [
+        null,
+        "Circle of Stars"
+      ],
+      [
+        null,
+        "Circle of Wildfire"
+      ],
+      [
+        null,
+        "Circle of the Land"
+      ],
+      [
+        null,
+        "Circle of the Moon"
+      ],
+      [
+        null,
+        "Circle of the Shepherd"
+      ],
+      [
+        null,
+        "Clockwork Soul"
+      ],
+      [
+        null,
+        "College of Creation"
+      ],
+      [
+        null,
+        "College of Eloquence"
+      ],
+      [
+        null,
+        "College of Glamour"
+      ],
+      [
+        null,
+        "College of Lore"
+      ],
+      [
+        null,
+        "College of Spirits"
+      ],
+      [
+        null,
+        "College of Swords"
+      ],
+      [
+        null,
+        "College of Valor"
+      ],
+      [
+        null,
+        "College of Whispers"
+      ],
+      [
+        null,
+        "Death Domain"
+      ],
+      [
+        null,
+        "Divine Soul"
+      ],
+      [
+        null,
+        "Draconic Bloodline"
+      ],
+      [
+        null,
+        "Drakewarden"
+      ],
+      [
+        null,
+        "Echo Knight"
+      ],
+      [
+        null,
+        "Eldritch Knight"
+      ],
+      [
+        null,
+        "Fey Wanderer"
+      ],
+      [
+        null,
+        "Forge Domain"
+      ],
+      [
+        null,
+        "Gloom Stalker"
+      ],
+      [
+        null,
+        "Grave Domain"
+      ],
+      [
+        null,
+        "Graviturgy Magic"
+      ],
+      [
+        null,
+        "Horizon Walker"
+      ],
+      [
+        null,
+        "Hunter"
+      ],
+      [
+        null,
+        "Inquisitive"
+      ],
+      [
+        null,
+        "Knowledge Domain"
+      ],
+      [
+        null,
+        "Life Domain"
+      ],
+      [
+        null,
+        "Light Domain"
+      ],
+      [
+        null,
+        "Lunar Sorcery"
+      ],
+      [
+        null,
+        "Mastermind"
+      ],
+      [
+        null,
+        "Monster Slayer"
+      ],
+      [
+        null,
+        "Nature Domain"
+      ],
+      [
+        null,
+        "Oath of Conquest"
+      ],
+      [
+        null,
+        "Oath of Devotion"
+      ],
+      [
+        null,
+        "Oath of Glory"
+      ],
+      [
+        null,
+        "Oath of Redemption"
+      ],
+      [
+        null,
+        "Oath of Vengeance"
+      ],
+      [
+        null,
+        "Oath of the Ancients"
+      ],
+      [
+        null,
+        "Oath of the Crown"
+      ],
+      [
+        null,
+        "Oath of the Watchers"
+      ],
+      [
+        null,
+        "Oathbreaker"
+      ],
+      [
+        null,
+        "Order Domain"
+      ],
+      [
+        null,
+        "Order of Scribes"
+      ],
+      [
+        null,
+        "Path of Wild Magic"
+      ],
+      [
+        null,
+        "Path of the Ancestral Guardian"
+      ],
+      [
+        null,
+        "Path of the Battlerager"
+      ],
+      [
+        null,
+        "Path of the Beast"
+      ],
+      [
+        null,
+        "Path of the Berserker"
+      ],
+      [
+        null,
+        "Path of the Giant"
+      ],
+      [
+        null,
+        "Path of the Storm Herald"
+      ],
+      [
+        null,
+        "Path of the Totem Warrior"
+      ],
+      [
+        null,
+        "Path of the Zealot"
+      ],
+      [
+        null,
+        "Peace Domain"
+      ],
+      [
+        null,
+        "Phantom"
+      ],
+      [
+        null,
+        "Psi Warrior"
+      ],
+      [
+        null,
+        "Purple Dragon Knight (Banneret)"
+      ],
+      [
+        null,
+        "Pyromancer"
+      ],
+      [
+        null,
+        "Rune Knight"
+      ],
+      [
+        null,
+        "Samurai"
+      ],
+      [
+        null,
+        "School of Abjuration"
+      ],
+      [
+        null,
+        "School of Conjuration"
+      ],
+      [
+        null,
+        "School of Divination"
+      ],
+      [
+        null,
+        "School of Enchantment"
+      ],
+      [
+        null,
+        "School of Evocation"
+      ],
+      [
+        null,
+        "School of Illusion"
+      ],
+      [
+        null,
+        "School of Necromancy"
+      ],
+      [
+        null,
+        "School of Transmutation"
+      ],
+      [
+        null,
+        "Scout"
+      ],
+      [
+        null,
+        "Shadow Magic"
+      ],
+      [
+        null,
+        "Solidarity Domain"
+      ],
+      [
+        null,
+        "Soulknife"
+      ],
+      [
+        null,
+        "Storm Sorcery"
+      ],
+      [
+        null,
+        "Strength Domain"
+      ],
+      [
+        null,
+        "Swarmkeeper"
+      ],
+      [
+        null,
+        "Swashbuckler"
+      ],
+      [
+        null,
+        "Tempest Domain"
+      ],
+      [
+        null,
+        "The Archfey"
+      ],
+      [
+        null,
+        "The Celestial"
+      ],
+      [
+        null,
+        "The Fathomless"
+      ],
+      [
+        null,
+        "The Fiend"
+      ],
+      [
+        null,
+        "The Genie"
+      ],
+      [
+        null,
+        "The Great Old One"
+      ],
+      [
+        null,
+        "The Hexblade"
+      ],
+      [
+        null,
+        "The Undead"
+      ],
+      [
+        null,
+        "The Undying"
+      ],
+      [
+        null,
+        "Thief"
+      ],
+      [
+        null,
+        "Trickery Domain"
+      ],
+      [
+        null,
+        "Twilight Domain"
+      ],
+      [
+        null,
+        "War Domain"
+      ],
+      [
+        null,
+        "War Magic"
+      ],
+      [
+        null,
+        "Way of Mercy"
+      ],
+      [
+        null,
+        "Way of Shadow"
+      ],
+      [
+        null,
+        "Way of the Ascendant Dragon"
+      ],
+      [
+        null,
+        "Way of the Astral Self"
+      ],
+      [
+        null,
+        "Way of the Drunken Master"
+      ],
+      [
+        null,
+        "Way of the Four Elements"
+      ],
+      [
+        null,
+        "Way of the Kensei"
+      ],
+      [
+        null,
+        "Way of the Long Death"
+      ],
+      [
+        null,
+        "Way of the Open Hand"
+      ],
+      [
+        null,
+        "Way of the Sun Soul"
+      ],
+      [
+        null,
+        "Wild Magic"
+      ],
+      [
+        null,
+        "Zeal Domain"
+      ]
+    ]
+  },
+  "spells": [
+    [
+      null,
+      "Abi-Dalzim's Horrid Wilting"
+    ],
+    [
+      null,
+      "Abi-Dalzim’s Horrid Wilting"
+    ],
+    [
+      null,
+      "Absorb Elements"
+    ],
+    [
+      null,
+      "Acid Splash"
+    ],
+    [
+      null,
+      "Aganazzar's Scorcher"
+    ],
+    [
+      null,
+      "Aganazzar’s Scorcher"
+    ],
+    [
+      null,
+      "Aid"
+    ],
+    [
+      null,
+      "Alarm"
+    ],
+    [
+      null,
+      "Alter Self"
+    ],
+    [
+      null,
+      "Animal Friendship"
+    ],
+    [
+      null,
+      "Animal Messenger"
+    ],
+    [
+      null,
+      "Animal Shapes"
+    ],
+    [
+      null,
+      "Animate Dead"
+    ],
+    [
+      null,
+      "Animate Objects"
+    ],
+    [
+      null,
+      "Antilife Shell"
+    ],
+    [
+      null,
+      "Antimagic Field"
+    ],
+    [
+      null,
+      "Antipathy/Sympathy"
+    ],
+    [
+      null,
+      "Arcane Eye"
+    ],
+    [
+      null,
+      "Arcane Gate"
+    ],
+    [
+      null,
+      "Arcane Lock"
+    ],
+    [
+      null,
+      "Armor of Agathys"
+    ],
+    [
+      null,
+      "Arms of Hadar"
+    ],
+    [
+      null,
+      "Ashardalon’s Stride"
+    ],
+    [
+      null,
+      "Astral Projection"
+    ],
+    [
+      null,
+      "Augury"
+    ],
+    [
+      null,
+      "Aura of Life"
+    ],
+    [
+      null,
+      "Aura of Purity"
+    ],
+    [
+      null,
+      "Aura of Vitality"
+    ],
+    [
+      null,
+      "Awaken"
+    ],
+    [
+      null,
+      "Bane"
+    ],
+    [
+      null,
+      "Banishing Smite"
+    ],
+    [
+      null,
+      "Banishment"
+    ],
+    [
+      null,
+      "Barkskin"
+    ],
+    [
+      null,
+      "Beacon of Hope"
+    ],
+    [
+      null,
+      "Beast Bond"
+    ],
+    [
+      null,
+      "Beast Sense"
+    ],
+    [
+      null,
+      "Bestow Curse"
+    ],
+    [
+      null,
+      "Bigby’s Hand"
+    ],
+    [
+      null,
+      "Blade Barrier"
+    ],
+    [
+      null,
+      "Blade Ward"
+    ],
+    [
+      null,
+      "Blade of Disaster"
+    ],
+    [
+      null,
+      "Bless"
+    ],
+    [
+      null,
+      "Blight"
+    ],
+    [
+      null,
+      "Blinding Smite"
+    ],
+    [
+      null,
+      "Blindness/Deafness"
+    ],
+    [
+      null,
+      "Blink"
+    ],
+    [
+      null,
+      "Blur"
+    ],
+    [
+      null,
+      "Bones of the Earth"
+    ],
+    [
+      null,
+      "Booming Blade"
+    ],
+    [
+      null,
+      "Branding Smite"
+    ],
+    [
+      null,
+      "Burning Hands"
+    ],
+    [
+      null,
+      "Call Lightning"
+    ],
+    [
+      null,
+      "Calm Emotions"
+    ],
+    [
+      null,
+      "Catapult"
+    ],
+    [
+      null,
+      "Catnap"
+    ],
+    [
+      null,
+      "Cause Fear"
+    ],
+    [
+      null,
+      "Ceremony"
+    ],
+    [
+      null,
+      "Chain Lightning"
+    ],
+    [
+      null,
+      "Chaos Bolt"
+    ],
+    [
+      null,
+      "Charm Monster"
+    ],
+    [
+      null,
+      "Charm Person"
+    ],
+    [
+      null,
+      "Chill Touch"
+    ],
+    [
+      null,
+      "Chromatic Orb"
+    ],
+    [
+      null,
+      "Circle of Death"
+    ],
+    [
+      null,
+      "Circle of Power"
+    ],
+    [
+      null,
+      "Clairvoyance"
+    ],
+    [
+      null,
+      "Clone"
+    ],
+    [
+      null,
+      "Cloud of Daggers"
+    ],
+    [
+      null,
+      "Cloudkill"
+    ],
+    [
+      null,
+      "Color Spray"
+    ],
+    [
+      null,
+      "Command"
+    ],
+    [
+      null,
+      "Commune"
+    ],
+    [
+      null,
+      "Commune with Nature"
+    ],
+    [
+      null,
+      "Compelled Duel"
+    ],
+    [
+      null,
+      "Comprehend Languages"
+    ],
+    [
+      null,
+      "Compulsion"
+    ],
+    [
+      null,
+      "Cone of Cold"
+    ],
+    [
+      null,
+      "Confusion"
+    ],
+    [
+      null,
+      "Conjure Animals"
+    ],
+    [
+      null,
+      "Conjure Barrage"
+    ],
+    [
+      null,
+      "Conjure Celestial"
+    ],
+    [
+      null,
+      "Conjure Elemental"
+    ],
+    [
+      null,
+      "Conjure Fey"
+    ],
+    [
+      null,
+      "Conjure Minor Elementals"
+    ],
+    [
+      null,
+      "Conjure Volley"
+    ],
+    [
+      null,
+      "Conjure Woodland Beings"
+    ],
+    [
+      null,
+      "Contact Other Plane"
+    ],
+    [
+      null,
+      "Contagion"
+    ],
+    [
+      null,
+      "Contingency"
+    ],
+    [
+      null,
+      "Continual Flame"
+    ],
+    [
+      null,
+      "Control Flames"
+    ],
+    [
+      null,
+      "Control Water"
+    ],
+    [
+      null,
+      "Control Weather"
+    ],
+    [
+      null,
+      "Control Winds"
+    ],
+    [
+      null,
+      "Cordon of Arrows"
+    ],
+    [
+      null,
+      "Counterspell"
+    ],
+    [
+      null,
+      "Create Bonfire"
+    ],
+    [
+      null,
+      "Create Food and Water"
+    ],
+    [
+      null,
+      "Create Homunculus"
+    ],
+    [
+      null,
+      "Create Magen"
+    ],
+    [
+      null,
+      "Create Undead"
+    ],
+    [
+      null,
+      "Create or Destroy Water"
+    ],
+    [
+      null,
+      "Creation"
+    ],
+    [
+      null,
+      "Crown of Madness"
+    ],
+    [
+      null,
+      "Crown of Stars"
+    ],
+    [
+      null,
+      "Crusader’s Mantle"
+    ],
+    [
+      null,
+      "Cure Wounds"
+    ],
+    [
+      null,
+      "Dancing Lights"
+    ],
+    [
+      null,
+      "Danse Macabre"
+    ],
+    [
+      null,
+      "Dark Star"
+    ],
+    [
+      null,
+      "Darkness"
+    ],
+    [
+      null,
+      "Darkvision"
+    ],
+    [
+      null,
+      "Dawn"
+    ],
+    [
+      null,
+      "Daylight"
+    ],
+    [
+      null,
+      "Death Ward"
+    ],
+    [
+      null,
+      "Delayed Blast Fireball"
+    ],
+    [
+      null,
+      "Demiplane"
+    ],
+    [
+      null,
+      "Destructive Wave"
+    ],
+    [
+      null,
+      "Detect Evil and Good"
+    ],
+    [
+      null,
+      "Detect Magic"
+    ],
+    [
+      null,
+      "Detect Poison and Disease"
+    ],
+    [
+      null,
+      "Detect Thoughts"
+    ],
+    [
+      null,
+      "Dimension Door"
+    ],
+    [
+      null,
+      "Disguise Self"
+    ],
+    [
+      null,
+      "Disintegrate"
+    ],
+    [
+      null,
+      "Dispel Evil and Good"
+    ],
+    [
+      null,
+      "Dispel Magic"
+    ],
+    [
+      null,
+      "Dissonant Whispers"
+    ],
+    [
+      null,
+      "Distort Value"
+    ],
+    [
+      null,
+      "Divination"
+    ],
+    [
+      null,
+      "Divine Favor"
+    ],
+    [
+      null,
+      "Divine Word"
+    ],
+    [
+      null,
+      "Dominate Beast"
+    ],
+    [
+      null,
+      "Dominate Monster"
+    ],
+    [
+      null,
+      "Dominate Person"
+    ],
+    [
+      null,
+      "Draconic Transformation"
+    ],
+    [
+      null,
+      "Dragon’s Breath"
+    ],
+    [
+      null,
+      "Drawmij’s Instant Summons"
+    ],
+    [
+      null,
+      "Dream"
+    ],
+    [
+      null,
+      "Dream of the Blue Veil"
+    ],
+    [
+      null,
+      "Druid Grove"
+    ],
+    [
+      null,
+      "Druidcraft"
+    ],
+    [
+      null,
+      "Dust Devil"
+    ],
+    [
+      null,
+      "Earth Tremor"
+    ],
+    [
+      null,
+      "Earthbind"
+    ],
+    [
+      null,
+      "Earthquake"
+    ],
+    [
+      null,
+      "Eldritch Blast"
+    ],
+    [
+      null,
+      "Elemental Bane"
+    ],
+    [
+      null,
+      "Elemental Weapon"
+    ],
+    [
+      null,
+      "Enemies Abound"
+    ],
+    [
+      null,
+      "Enervation"
+    ],
+    [
+      null,
+      "Enhance Ability"
+    ],
+    [
+      null,
+      "Enlarge/Reduce"
+    ],
+    [
+      null,
+      "Ensnaring Strike"
+    ],
+    [
+      null,
+      "Entangle"
+    ],
+    [
+      null,
+      "Enthrall"
+    ],
+    [
+      null,
+      "Erupting Earth"
+    ],
+    [
+      null,
+      "Etherealness"
+    ],
+    [
+      null,
+      "Evard’s Black Tentacles"
+    ],
+    [
+      null,
+      "Expeditious Retreat"
+    ],
+    [
+      null,
+      "Eyebite"
+    ],
+    [
+      null,
+      "Fabricate"
+    ],
+    [
+      null,
+      "Faerie Fire"
+    ],
+    [
+      null,
+      "False Life"
+    ],
+    [
+      null,
+      "Far Step"
+    ],
+    [
+      null,
+      "Fast Friends"
+    ],
+    [
+      null,
+      "Fear"
+    ],
+    [
+      null,
+      "Feather Fall"
+    ],
+    [
+      null,
+      "Feeblemind"
+    ],
+    [
+      null,
+      "Feign Death"
+    ],
+    [
+      null,
+      "Find Familiar"
+    ],
+    [
+      null,
+      "Find Greater Steed"
+    ],
+    [
+      null,
+      "Find Steed"
+    ],
+    [
+      null,
+      "Find Traps"
+    ],
+    [
+      null,
+      "Find the Path"
+    ],
+    [
+      null,
+      "Finger of Death"
+    ],
+    [
+      null,
+      "Fire Bolt"
+    ],
+    [
+      null,
+      "Fire Shield"
+    ],
+    [
+      null,
+      "Fire Storm"
+    ],
+    [
+      null,
+      "Fireball"
+    ],
+    [
+      null,
+      "Fizban’s Platinum Shield"
+    ],
+    [
+      null,
+      "Flame Arrows"
+    ],
+    [
+      null,
+      "Flame Blade"
+    ],
+    [
+      null,
+      "Flame Strike"
+    ],
+    [
+      null,
+      "Flaming Sphere"
+    ],
+    [
+      null,
+      "Flesh to Stone"
+    ],
+    [
+      null,
+      "Flock of Familiars"
+    ],
+    [
+      null,
+      "Fly"
+    ],
+    [
+      null,
+      "Fog Cloud"
+    ],
+    [
+      null,
+      "Forbiddance"
+    ],
+    [
+      null,
+      "Forcecage"
+    ],
+    [
+      null,
+      "Foresight"
+    ],
+    [
+      null,
+      "Fortune’s Favor"
+    ],
+    [
+      null,
+      "Freedom of Movement"
+    ],
+    [
+      null,
+      "Friends"
+    ],
+    [
+      null,
+      "Frost Fingers"
+    ],
+    [
+      null,
+      "Frostbite"
+    ],
+    [
+      null,
+      "Galder’s Speedy Courier"
+    ],
+    [
+      null,
+      "Galder’s Tower"
+    ],
+    [
+      null,
+      "Gaseous Form"
+    ],
+    [
+      null,
+      "Gate"
+    ],
+    [
+      null,
+      "Gate Seal"
+    ],
+    [
+      null,
+      "Geas"
+    ],
+    [
+      null,
+      "Gentle Repose"
+    ],
+    [
+      null,
+      "Giant Insect"
+    ],
+    [
+      null,
+      "Gift of Alacrity"
+    ],
+    [
+      null,
+      "Gift of Gab"
+    ],
+    [
+      null,
+      "Glibness"
+    ],
+    [
+      null,
+      "Globe of Invulnerability"
+    ],
+    [
+      null,
+      "Glyph of Warding"
+    ],
+    [
+      null,
+      "Goodberry"
+    ],
+    [
+      null,
+      "Grasping Vine"
+    ],
+    [
+      null,
+      "Gravity Fissure"
+    ],
+    [
+      null,
+      "Gravity Sinkhole"
+    ],
+    [
+      null,
+      "Grease"
+    ],
+    [
+      null,
+      "Greater Invisibility"
+    ],
+    [
+      null,
+      "Greater Restoration"
+    ],
+    [
+      null,
+      "Green-Flame Blade"
+    ],
+    [
+      null,
+      "Guardian of Faith"
+    ],
+    [
+      null,
+      "Guardian of Nature"
+    ],
+    [
+      null,
+      "Guards and Wards"
+    ],
+    [
+      null,
+      "Guidance"
+    ],
+    [
+      null,
+      "Guiding Bolt"
+    ],
+    [
+      null,
+      "Gust"
+    ],
+    [
+      null,
+      "Gust of Wind"
+    ],
+    [
+      null,
+      "Hail of Thorns"
+    ],
+    [
+      null,
+      "Hallow"
+    ],
+    [
+      null,
+      "Hallucinatory Terrain"
+    ],
+    [
+      null,
+      "Harm"
+    ],
+    [
+      null,
+      "Haste"
+    ],
+    [
+      null,
+      "Heal"
+    ],
+    [
+      null,
+      "Healing Spirit"
+    ],
+    [
+      null,
+      "Healing Word"
+    ],
+    [
+      null,
+      "Heat Metal"
+    ],
+    [
+      null,
+      "Hellish Rebuke"
+    ],
+    [
+      null,
+      "Heroes’ Feast"
+    ],
+    [
+      null,
+      "Heroism"
+    ],
+    [
+      null,
+      "Hex"
+    ],
+    [
+      null,
+      "Hold Monster"
+    ],
+    [
+      null,
+      "Hold Person"
+    ],
+    [
+      null,
+      "Holy Aura"
+    ],
+    [
+      null,
+      "Holy Weapon"
+    ],
+    [
+      null,
+      "Hunger of Hadar"
+    ],
+    [
+      null,
+      "Hunter’s Mark"
+    ],
+    [
+      null,
+      "Hypnotic Pattern"
+    ],
+    [
+      null,
+      "Ice Knife"
+    ],
+    [
+      null,
+      "Ice Storm"
+    ],
+    [
+      null,
+      "Identify"
+    ],
+    [
+      null,
+      "Illusory Dragon"
+    ],
+    [
+      null,
+      "Illusory Script"
+    ],
+    [
+      null,
+      "Immolation"
+    ],
+    [
+      null,
+      "Immovable Object"
+    ],
+    [
+      null,
+      "Imprisonment"
+    ],
+    [
+      null,
+      "Incendiary Cloud"
+    ],
+    [
+      null,
+      "Incite Greed"
+    ],
+    [
+      null,
+      "Infernal Calling"
+    ],
+    [
+      null,
+      "Infestation"
+    ],
+    [
+      null,
+      "Inflict Wounds"
+    ],
+    [
+      null,
+      "Insect Plague"
+    ],
+    [
+      null,
+      "Intellect Fortress"
+    ],
+    [
+      null,
+      "Investiture of Flame"
+    ],
+    [
+      null,
+      "Investiture of Ice"
+    ],
+    [
+      null,
+      "Investiture of Stone"
+    ],
+    [
+      null,
+      "Investiture of Wind"
+    ],
+    [
+      null,
+      "Invisibility"
+    ],
+    [
+      null,
+      "Invulnerability"
+    ],
+    [
+      null,
+      "Jim’s Glowing Coin"
+    ],
+    [
+      null,
+      "Jim’s Magic Missile"
+    ],
+    [
+      null,
+      "Jump"
+    ],
+    [
+      null,
+      "Knock"
+    ],
+    [
+      null,
+      "Legend Lore"
+    ],
+    [
+      null,
+      "Leomund’s Secret Chest"
+    ],
+    [
+      null,
+      "Leomund’s Tiny Hut"
+    ],
+    [
+      null,
+      "Lesser Restoration"
+    ],
+    [
+      null,
+      "Levitate"
+    ],
+    [
+      null,
+      "Life Transference"
+    ],
+    [
+      null,
+      "Light"
+    ],
+    [
+      null,
+      "Lightning Arrow"
+    ],
+    [
+      null,
+      "Lightning Bolt"
+    ],
+    [
+      null,
+      "Lightning Lure"
+    ],
+    [
+      null,
+      "Linked Glyphs"
+    ],
+    [
+      null,
+      "Locate Animals or Plants"
+    ],
+    [
+      null,
+      "Locate Creature"
+    ],
+    [
+      null,
+      "Locate Object"
+    ],
+    [
+      null,
+      "Longstrider"
+    ],
+    [
+      null,
+      "Maddening Darkness"
+    ],
+    [
+      null,
+      "Maelstrom"
+    ],
+    [
+      null,
+      "Mage Armor"
+    ],
+    [
+      null,
+      "Mage Hand"
+    ],
+    [
+      null,
+      "Magic Circle"
+    ],
+    [
+      null,
+      "Magic Jar"
+    ],
+    [
+      null,
+      "Magic Missile"
+    ],
+    [
+      null,
+      "Magic Mouth"
+    ],
+    [
+      null,
+      "Magic Stone"
+    ],
+    [
+      null,
+      "Magic Weapon"
+    ],
+    [
+      null,
+      "Magnify Gravity"
+    ],
+    [
+      null,
+      "Major Image"
+    ],
+    [
+      null,
+      "Mass Cure Wounds"
+    ],
+    [
+      null,
+      "Mass Heal"
+    ],
+    [
+      null,
+      "Mass Healing Word"
+    ],
+    [
+      null,
+      "Mass Polymorph"
+    ],
+    [
+      null,
+      "Mass Suggestion"
+    ],
+    [
+      null,
+      "Maximilian's Earthen Grasp"
+    ],
+    [
+      null,
+      "Maximilian’s Earthen Grasp"
+    ],
+    [
+      null,
+      "Maze"
+    ],
+    [
+      null,
+      "Meld into Stone"
+    ],
+    [
+      null,
+      "Melf's Minute Meteors"
+    ],
+    [
+      null,
+      "Melf’s Acid Arrow"
+    ],
+    [
+      null,
+      "Melf’s Minute Meteors"
+    ],
+    [
+      null,
+      "Mending"
+    ],
+    [
+      null,
+      "Mental Prison"
+    ],
+    [
+      null,
+      "Message"
+    ],
+    [
+      null,
+      "Meteor Swarm"
+    ],
+    [
+      null,
+      "Mighty Fortress"
+    ],
+    [
+      null,
+      "Mind Blank"
+    ],
+    [
+      null,
+      "Mind Sliver"
+    ],
+    [
+      null,
+      "Mind Spike"
+    ],
+    [
+      null,
+      "Minor Illusion"
+    ],
+    [
+      null,
+      "Mirage Arcane"
+    ],
+    [
+      null,
+      "Mirror Image"
+    ],
+    [
+      null,
+      "Mislead"
+    ],
+    [
+      null,
+      "Misty Step"
+    ],
+    [
+      null,
+      "Modify Memory"
+    ],
+    [
+      null,
+      "Mold Earth"
+    ],
+    [
+      null,
+      "Moonbeam"
+    ],
+    [
+      null,
+      "Mordenkainen’s Faithful Hound"
+    ],
+    [
+      null,
+      "Mordenkainen’s Magnificent Mansion"
+    ],
+    [
+      null,
+      "Mordenkainen’s Private Sanctum"
+    ],
+    [
+      null,
+      "Mordenkainen’s Sword"
+    ],
+    [
+      null,
+      "Motivational Speech"
+    ],
+    [
+      null,
+      "Move Earth"
+    ],
+    [
+      null,
+      "Nathair’s Mischief"
+    ],
+    [
+      null,
+      "Negative Energy Flood"
+    ],
+    [
+      null,
+      "Nondetection"
+    ],
+    [
+      null,
+      "Nystul’s Magic Aura"
+    ],
+    [
+      null,
+      "Otiluke’s Freezing Sphere"
+    ],
+    [
+      null,
+      "Otiluke’s Resilient Sphere"
+    ],
+    [
+      null,
+      "Otto’s Irresistible Dance"
+    ],
+    [
+      null,
+      "Pass without Trace"
+    ],
+    [
+      null,
+      "Passwall"
+    ],
+    [
+      null,
+      "Phantasmal Force"
+    ],
+    [
+      null,
+      "Phantasmal Killer"
+    ],
+    [
+      null,
+      "Phantom Steed"
+    ],
+    [
+      null,
+      "Planar Ally"
+    ],
+    [
+      null,
+      "Planar Binding"
+    ],
+    [
+      null,
+      "Plane Shift"
+    ],
+    [
+      null,
+      "Plant Growth"
+    ],
+    [
+      null,
+      "Poison Spray"
+    ],
+    [
+      null,
+      "Polymorph"
+    ],
+    [
+      null,
+      "Power Word Heal"
+    ],
+    [
+      null,
+      "Power Word Kill"
+    ],
+    [
+      null,
+      "Power Word Pain"
+    ],
+    [
+      null,
+      "Power Word Stun"
+    ],
+    [
+      null,
+      "Prayer of Healing"
+    ],
+    [
+      null,
+      "Prestidigitation"
+    ],
+    [
+      null,
+      "Primal Savagery"
+    ],
+    [
+      null,
+      "Primordial Ward"
+    ],
+    [
+      null,
+      "Prismatic Spray"
+    ],
+    [
+      null,
+      "Prismatic Wall"
+    ],
+    [
+      null,
+      "Produce Flame"
+    ],
+    [
+      null,
+      "Programmed Illusion"
+    ],
+    [
+      null,
+      "Project Image"
+    ],
+    [
+      null,
+      "Protection from Energy"
+    ],
+    [
+      null,
+      "Protection from Evil and Good"
+    ],
+    [
+      null,
+      "Protection from Poison"
+    ],
+    [
+      null,
+      "Psychic Scream"
+    ],
+    [
+      null,
+      "Pulse Wave"
+    ],
+    [
+      null,
+      "Purify Food and Drink"
+    ],
+    [
+      null,
+      "Pyrotechnics"
+    ],
+    [
+      null,
+      "Raise Dead"
+    ],
+    [
+      null,
+      "Rary’s Telepathic Bond"
+    ],
+    [
+      null,
+      "Raulothim’s Psychic Lance"
+    ],
+    [
+      null,
+      "Ravenous Void"
+    ],
+    [
+      null,
+      "Ray of Enfeeblement"
+    ],
+    [
+      null,
+      "Ray of Frost"
+    ],
+    [
+      null,
+      "Ray of Sickness"
+    ],
+    [
+      null,
+      "Reality Break"
+    ],
+    [
+      null,
+      "Regenerate"
+    ],
+    [
+      null,
+      "Reincarnate"
+    ],
+    [
+      null,
+      "Remove Curse"
+    ],
+    [
+      null,
+      "Resistance"
+    ],
+    [
+      null,
+      "Resurrection"
+    ],
+    [
+      null,
+      "Reverse Gravity"
+    ],
+    [
+      null,
+      "Revivify"
+    ],
+    [
+      null,
+      "Rime’s Binding Ice"
+    ],
+    [
+      null,
+      "Rope Trick"
+    ],
+    [
+      null,
+      "Sacred Flame"
+    ],
+    [
+      null,
+      "Sanctuary"
+    ],
+    [
+      null,
+      "Sapping Sting"
+    ],
+    [
+      null,
+      "Scatter"
+    ],
+    [
+      null,
+      "Scorching Ray"
+    ],
+    [
+      null,
+      "Scrying"
+    ],
+    [
+      null,
+      "Searing Smite"
+    ],
+    [
+      null,
+      "See Invisibility"
+    ],
+    [
+      null,
+      "Seeming"
+    ],
+    [
+      null,
+      "Sending"
+    ],
+    [
+      null,
+      "Sequester"
+    ],
+    [
+      null,
+      "Shadow Blade"
+    ],
+    [
+      null,
+      "Shadow of Moil"
+    ],
+    [
+      null,
+      "Shape Water"
+    ],
+    [
+      null,
+      "Shapechange"
+    ],
+    [
+      null,
+      "Shatter"
+    ],
+    [
+      null,
+      "Shield"
+    ],
+    [
+      null,
+      "Shield of Faith"
+    ],
+    [
+      null,
+      "Shillelagh"
+    ],
+    [
+      null,
+      "Shocking Grasp"
+    ],
+    [
+      null,
+      "Sickening Radiance"
+    ],
+    [
+      null,
+      "Silence"
+    ],
+    [
+      null,
+      "Silent Image"
+    ],
+    [
+      null,
+      "Simulacrum"
+    ],
+    [
+      null,
+      "Skill Empowerment"
+    ],
+    [
+      null,
+      "Skywrite"
+    ],
+    [
+      null,
+      "Sleep"
+    ],
+    [
+      null,
+      "Sleet Storm"
+    ],
+    [
+      null,
+      "Slow"
+    ],
+    [
+      null,
+      "Snare"
+    ],
+    [
+      null,
+      "Snilloc's Snowball Swarm"
+    ],
+    [
+      null,
+      "Snilloc’s Snowball Swarm"
+    ],
+    [
+      null,
+      "Soul Cage"
+    ],
+    [
+      null,
+      "Spare the Dying"
+    ],
+    [
+      null,
+      "Speak with Animals"
+    ],
+    [
+      null,
+      "Speak with Dead"
+    ],
+    [
+      null,
+      "Speak with Plants"
+    ],
+    [
+      null,
+      "Spider Climb"
+    ],
+    [
+      null,
+      "Spike Growth"
+    ],
+    [
+      null,
+      "Spirit Guardians"
+    ],
+    [
+      null,
+      "Spirit Shroud"
+    ],
+    [
+      null,
+      "Spiritual Weapon"
+    ],
+    [
+      null,
+      "Staggering Smite"
+    ],
+    [
+      null,
+      "Steel Wind Strike"
+    ],
+    [
+      null,
+      "Stinking Cloud"
+    ],
+    [
+      null,
+      "Stone Shape"
+    ],
+    [
+      null,
+      "Stoneskin"
+    ],
+    [
+      null,
+      "Storm Sphere"
+    ],
+    [
+      null,
+      "Storm of Vengeance"
+    ],
+    [
+      null,
+      "Suggestion"
+    ],
+    [
+      null,
+      "Summon Aberration"
+    ],
+    [
+      null,
+      "Summon Beast"
+    ],
+    [
+      null,
+      "Summon Celestial"
+    ],
+    [
+      null,
+      "Summon Construct"
+    ],
+    [
+      null,
+      "Summon Draconic Spirit"
+    ],
+    [
+      null,
+      "Summon Elemental"
+    ],
+    [
+      null,
+      "Summon Fey"
+    ],
+    [
+      null,
+      "Summon Fiend"
+    ],
+    [
+      null,
+      "Summon Greater Demon"
+    ],
+    [
+      null,
+      "Summon Lesser Demons"
+    ],
+    [
+      null,
+      "Summon Shadowspawn"
+    ],
+    [
+      null,
+      "Summon Undead"
+    ],
+    [
+      null,
+      "Sunbeam"
+    ],
+    [
+      null,
+      "Sunburst"
+    ],
+    [
+      null,
+      "Swift Quiver"
+    ],
+    [
+      null,
+      "Sword Burst"
+    ],
+    [
+      null,
+      "Symbol"
+    ],
+    [
+      null,
+      "Synaptic Static"
+    ],
+    [
+      null,
+      "Tasha’s Caustic Brew"
+    ],
+    [
+      null,
+      "Tasha’s Hideous Laughter"
+    ],
+    [
+      null,
+      "Tasha’s Mind Whip"
+    ],
+    [
+      null,
+      "Tasha’s Otherworldly Guise"
+    ],
+    [
+      null,
+      "Telekinesis"
+    ],
+    [
+      null,
+      "Telepathy"
+    ],
+    [
+      null,
+      "Teleport"
+    ],
+    [
+      null,
+      "Teleportation Circle"
+    ],
+    [
+      null,
+      "Temple of the Gods"
+    ],
+    [
+      null,
+      "Temporal Shunt"
+    ],
+    [
+      null,
+      "Tenser’s Floating Disk"
+    ],
+    [
+      null,
+      "Tenser’s Transformation"
+    ],
+    [
+      null,
+      "Tether Essence"
+    ],
+    [
+      null,
+      "Thaumaturgy"
+    ],
+    [
+      null,
+      "Thorn Whip"
+    ],
+    [
+      null,
+      "Thunder Step"
+    ],
+    [
+      null,
+      "Thunderclap"
+    ],
+    [
+      null,
+      "Thunderous Smite"
+    ],
+    [
+      null,
+      "Thunderwave"
+    ],
+    [
+      null,
+      "Tidal Wave"
+    ],
+    [
+      null,
+      "Time Ravage"
+    ],
+    [
+      null,
+      "Time Stop"
+    ],
+    [
+      null,
+      "Tiny Servant"
+    ],
+    [
+      null,
+      "Toll the Dead"
+    ],
+    [
+      null,
+      "Tongues"
+    ],
+    [
+      null,
+      "Transmute Rock"
+    ],
+    [
+      null,
+      "Transport via Plants"
+    ],
+    [
+      null,
+      "Tree Stride"
+    ],
+    [
+      null,
+      "True Polymorph"
+    ],
+    [
+      null,
+      "True Resurrection"
+    ],
+    [
+      null,
+      "True Seeing"
+    ],
+    [
+      null,
+      "True Strike"
+    ],
+    [
+      null,
+      "Tsunami"
+    ],
+    [
+      null,
+      "Unseen Servant"
+    ],
+    [
+      null,
+      "Vampiric Touch"
+    ],
+    [
+      null,
+      "Vicious Mockery"
+    ],
+    [
+      null,
+      "Vitriolic Sphere"
+    ],
+    [
+      null,
+      "Wall of Fire"
+    ],
+    [
+      null,
+      "Wall of Force"
+    ],
+    [
+      null,
+      "Wall of Ice"
+    ],
+    [
+      null,
+      "Wall of Light"
+    ],
+    [
+      null,
+      "Wall of Sand"
+    ],
+    [
+      null,
+      "Wall of Stone"
+    ],
+    [
+      null,
+      "Wall of Thorns"
+    ],
+    [
+      null,
+      "Wall of Water"
+    ],
+    [
+      null,
+      "Warding Bond"
+    ],
+    [
+      null,
+      "Warding Wind"
+    ],
+    [
+      null,
+      "Warp Sense"
+    ],
+    [
+      null,
+      "Water Breathing"
+    ],
+    [
+      null,
+      "Water Walk"
+    ],
+    [
+      null,
+      "Watery Sphere"
+    ],
+    [
+      null,
+      "Web"
+    ],
+    [
+      null,
+      "Weird"
+    ],
+    [
+      null,
+      "Whirlwind"
+    ],
+    [
+      null,
+      "Wind Walk"
+    ],
+    [
+      null,
+      "Wind Wall"
+    ],
+    [
+      null,
+      "Wish"
+    ],
+    [
+      null,
+      "Witch Bolt"
+    ],
+    [
+      null,
+      "Word of Radiance"
+    ],
+    [
+      null,
+      "Word of Recall"
+    ],
+    [
+      null,
+      "Wrath of Nature"
+    ],
+    [
+      null,
+      "Wrathful Smite"
+    ],
+    [
+      null,
+      "Wristpocket"
+    ],
+    [
+      null,
+      "Zephyr Strike"
+    ],
+    [
+      null,
+      "Zone of Truth"
+    ]
+  ],
+  "classes": [
+    "artificer",
+    "barbarian",
+    "bard",
+    "cleric",
+    "druid",
+    "fighter",
+    "monk",
+    "paladin",
+    "ranger",
+    "rogue",
+    "sorcerer",
+    "warlock",
+    "wizard"
+  ]
+}
