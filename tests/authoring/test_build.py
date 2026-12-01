@@ -1,4 +1,5 @@
 import json
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -6,16 +7,28 @@ import pytest
 
 from homebrew.authoring.domain.build import (
     CATEGORIES,
+    FORMAT,
     build_compendium,
     build_mechanics,
+    build_records,
     normalize_data,
+    record_format,
     slot_tables,
 )
-from homebrew.authoring.domain.draft import Draft, Feature, Uses
+from homebrew.authoring.domain.completeness import subclass_spells_problems
+from homebrew.authoring.domain.draft import USES_SCALING, Draft, Feature, Uses
+from homebrew.authoring.domain.entry import content_hash
+from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 
 FIXTURES = Path(__file__).parent / "fixtures"
+CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 ENTRY_ID = "hb-abcdefgh23"
 ZEROS = [0] * 9
+
+
+@pytest.fixture(scope="module")
+def contract() -> JsonFormatContract:
+    return JsonFormatContract.load(repo_contract_dir())
 
 
 def fixture(category: str) -> Draft:
@@ -162,16 +175,33 @@ def test_feature_text_and_uses():
         "Текст автора.\n\n### Перше (1-й рівень)\n\nРаннє вміння.\n\n### Друге (5-й рівень)\n\nПізніше вміння."
     )
     assert record["text_uk"].count("### ") == 2
-    assert record["data"]["homebrew"]["features"] == [
-        {"name": "Перше", "level": 1, "uses": {"count": 2, "per": "long"}},
-    ]
+    assert record["data"]["homebrew"] == {
+        "format": 2,
+        "features": [
+            {"name": "Перше", "level": 1, "text": "Раннє вміння.", "uses": 2, "per": "long"},
+            {"name": "Друге", "level": 5, "text": "Пізніше вміння."},
+        ],
+    }
     assert mechanics["features"] == [{"name": "Перше", "level": 1}, {"name": "Друге", "level": 5}]
 
 
-def test_no_homebrew_data_without_uses():
-    draft = replace(fixture("species"), features=(Feature(name="Риса", level=1, text_uk="Текст.", uses=None),))
+@pytest.mark.parametrize("category", ["class", "subclass", "species"])
+def test_every_feature_has_text_in_record(contract, category):
+    features = (
+        Feature(name="Без використань", level=2, text_uk="  Текст риси.\n", uses=None),
+        Feature(name="Раз на відпочинок", level=1, text_uk="Інший текст.", uses=Uses(count=1, per="short")),
+        Feature(name="Від майстерності", level=3, text_uk="", uses=Uses(count="proficiency_bonus", per="long")),
+    )
+    draft = replace(fixture(category), features=features)
 
-    assert "homebrew" not in build_compendium(ENTRY_ID, "species", draft)["data"]
+    built = build_records(ENTRY_ID, category, draft, contract)
+
+    assert isinstance(built, tuple), built
+    assert built[0]["data"]["homebrew"]["features"] == [
+        {"name": "Раз на відпочинок", "level": 1, "text": "Інший текст.", "uses": 1, "per": "short"},
+        {"name": "Без використань", "level": 2, "text": "Текст риси."},
+        {"name": "Від майстерності", "level": 3, "text": "", "uses": "proficiency_bonus", "per": "long"},
+    ]
 
 
 def test_builder_owns_data_homebrew():
@@ -179,10 +209,186 @@ def test_builder_owns_data_homebrew():
     junk = replace(draft, features=(), data={**draft.data, "homebrew": {"features": "junk", "extra": 1}})
     with_uses = replace(junk, features=(Feature(name="Риса", level=1, text_uk="Т.", uses=Uses(count=1, per="short")),))
 
-    assert "homebrew" not in build_compendium(ENTRY_ID, "species", junk)["data"]
+    assert build_compendium(ENTRY_ID, "species", junk)["data"]["homebrew"] == {"format": 2, "features": []}
     assert build_compendium(ENTRY_ID, "species", with_uses)["data"]["homebrew"] == {
-        "features": [{"name": "Риса", "level": 1, "uses": {"count": 1, "per": "short"}}]
+        "format": 2,
+        "features": [{"name": "Риса", "level": 1, "text": "Т.", "uses": 1, "per": "short"}],
     }
+
+
+@pytest.mark.parametrize("category", ["class", "subclass", "species"])
+def test_record_format_marker_2(contract, category):
+    built = build_records(ENTRY_ID, category, replace(fixture(category), features=()), contract)
+
+    assert isinstance(built, tuple), built
+    assert FORMAT == 2
+    assert built[0]["data"]["homebrew"] == {"format": 2, "features": []}
+    assert list(built[0]["data"])[-1] == "homebrew"
+    assert record_format(built[0]) == 2
+
+
+def test_record_format_1_of_older_and_other_records():
+    records = json.loads((repo_contract_dir() / "fixtures" / "homebrew" / "records.json").read_text(encoding="utf-8"))
+    older_class, spell = records
+
+    assert record_format(older_class) == 1
+    assert record_format(spell) == 1
+    assert record_format(build_compendium(ENTRY_ID, "spell", fixture("spell"))) == 1
+    assert record_format({"data": {"homebrew": {"format": True, "features": []}}}) == 1
+    assert record_format({"data": None}) == 1
+
+
+#: `content_hash` of the fixtures' records as wave 1's builder made them: the categories without features build byte
+#: for byte the same, so no wave-1 entry gets a new version and no stored draft hash stops matching.
+WAVE_1_HASHES = {
+    "spell": "aeda409d9da4f00690f16b4e8c5526a3d42e963b204be045cc8120d8150156e6",
+    "feat": "2a6dee484b9b183403cd7a9c95fb9b555eba78c71302849c93cefd6b792ec2cc",
+    "optionalfeature": "db991b10ae057b0a8e1541aafe4a2b9eb15706b181ab2b7a650eb72538093f7f",
+    "item": "43100e75a2567c24b0115f621f3711a3e55b473eba23e5dd3871fb47d2873faa",
+    "background": "ae9c8ebcc231fd5754c14350b96b796f9821a540d1238cdc29c40f5c0eb12b8d",
+}
+
+
+@pytest.mark.parametrize("category", sorted(WAVE_1_HASHES))
+def test_wave_1_categories_build_byte_identical(contract, category):
+    built = build_records(ENTRY_ID, category, fixture(category), contract)
+
+    assert isinstance(built, tuple), built
+    assert "homebrew" not in built[0]["data"]
+    assert content_hash(*built) == WAVE_1_HASHES[category]
+
+
+def test_old_drafts_with_uses_count_per_still_build(contract):
+    raw = json.loads((FIXTURES / "subclass.json").read_text(encoding="utf-8"))
+    assert raw["features"][0]["uses"] == {"count": 3, "per": "long"}  # as wave 1's editor saved it
+
+    built = build_records(ENTRY_ID, "subclass", Draft.from_json(raw), contract)
+
+    assert isinstance(built, tuple), built
+    assert built[0]["data"]["homebrew"]["features"][0] == {
+        "name": "Стіна щитів",
+        "level": 3,
+        "text": "Реакцією ви даєте союзнику поруч +2 до КЗ проти однієї атаки.",
+        "uses": 3,
+        "per": "long",
+    }
+
+
+@pytest.mark.parametrize("scaling", USES_SCALING)
+def test_uses_scaling_enum_round_trips(scaling):
+    raw = {"name": "Риса", "level": 2, "text_uk": "Т.", "uses": {"count": scaling, "per": "long"}}
+
+    feature = Feature.from_json(raw)
+
+    assert feature.uses == Uses(count=scaling, per="long")
+    assert feature.to_json() == raw
+    assert feature.uses.to_json() == {"count": scaling, "per": "long"}
+    assert feature.uses.to_record() == {"uses": scaling, "per": "long"}
+    assert Uses(count=2, per="short").to_record() == {"uses": 2, "per": "short"}
+
+
+@pytest.mark.parametrize("count", ["wisdom_mod", "PROFICIENCY_BONUS", "level", "", "2", 0, -1, True, 1.5, None])
+def test_uses_unknown_scaling_refused(count):
+    raw = {"name_uk": "Н", "features": [{"name": "В", "level": 1, "uses": {"count": count, "per": "long"}}]}
+    with pytest.raises(ValueError, match=r"uses\.count"):
+        Uses(count=count, per="long")
+    with pytest.raises(ValueError, match=r"uses\.count"):
+        Draft.from_json(raw)
+
+
+# --- subclass spells -------------------------------------------------------------
+
+BLESS = {"name_en": "Bless"}
+
+
+def subclass(**data) -> Draft:
+    draft = fixture("subclass")
+    return replace(draft, data={**draft.data, **data})
+
+
+def spells(by_level: dict, mode: str = "prepared") -> dict:
+    return {"mode": mode, "by_level": by_level}
+
+
+def problem_paths(built) -> list[str]:
+    assert isinstance(built, list), built
+    return [problem.path for problem in built]
+
+
+def test_subclass_spells_go_to_the_record(contract):
+    by_level = {"5": [BLESS], "1": [{"homebrew": "hb-abcdefgh23"}]}
+    draft = subclass(subclass_spells={"by_level": by_level, "mode": "expanded"})
+
+    built = build_records(ENTRY_ID, "subclass", draft, contract)
+
+    assert isinstance(built, tuple), built
+    data = built[0]["data"]
+    assert list(data) == ["class", "level", "subclass_spells", "homebrew"]
+    assert data["subclass_spells"] == spells({"1": [{"homebrew": "hb-abcdefgh23"}], "5": [BLESS]}, "expanded")
+    assert list(data["subclass_spells"]) == ["mode", "by_level"]
+    assert list(data["subclass_spells"]["by_level"]) == ["1", "5"]
+
+
+def test_subclass_spells_name_en_must_be_dnd_spell(contract):
+    draft = subclass(subclass_spells=spells({"1": [BLESS, {"name_en": "Ember Thread"}], "3": [{"name_en": "bless"}]}))
+
+    built = build_records(ENTRY_ID, "subclass", draft, contract)
+
+    assert problem_paths(built) == ["data.subclass_spells.by_level.1", "data.subclass_spells.by_level.3"]
+    assert "Ember Thread" in built[0].message_uk
+
+
+@pytest.mark.parametrize(
+    ("value", "path"),
+    [
+        (spells({"1": [BLESS]}, mode="known"), "data.subclass_spells.mode"),
+        ({"mode": "prepared"}, "data.subclass_spells"),
+        ({**spells({"1": [BLESS]}), "extra": 1}, "data.subclass_spells"),
+        ([BLESS], "data.subclass_spells"),
+        (spells([BLESS]), "data.subclass_spells.by_level"),
+        (spells({}), "data.subclass_spells.by_level"),
+        (spells({"0": [BLESS]}), "data.subclass_spells.by_level.0"),
+        (spells({"21": [BLESS]}), "data.subclass_spells.by_level.21"),
+        (spells({"01": [BLESS]}), "data.subclass_spells.by_level.01"),
+        (spells({"1": []}), "data.subclass_spells.by_level.1"),
+        (spells({"1": BLESS}), "data.subclass_spells.by_level.1"),
+        (spells({"1": [{"name_en": "Bless", "homebrew": "hb-abcdefgh23"}]}), "data.subclass_spells.by_level.1"),
+        (spells({"1": [{}]}), "data.subclass_spells.by_level.1"),
+        (spells({"1": ["Bless"]}), "data.subclass_spells.by_level.1"),
+        (spells({"1": [{"homebrew": "hb-short"}]}), "data.subclass_spells.by_level.1"),
+        (spells({"1": [{"homebrew": "homebrew/spell/hb-abcdefgh23"}]}), "data.subclass_spells.by_level.1"),
+        (spells({"1": [{"name_en": 5}]}), "data.subclass_spells.by_level.1"),
+    ],
+)
+def test_subclass_spells_problems(value, path):
+    problems = subclass_spells_problems(value)
+
+    assert [problem.path for problem in problems] == [path], problems
+    assert all(CYRILLIC.search(problem.message_uk) for problem in problems)
+
+
+def test_subclass_spells_problems_none_for_good_spells():
+    assert subclass_spells_problems(spells({"1": [BLESS], "20": [{"homebrew": "hb-abcdefgh23"}]})) == []
+
+
+def test_subclass_spells_only_in_a_subclass(contract):
+    draft = fixture("species")
+    draft = replace(draft, data={**draft.data, "subclass_spells": spells({"1": [BLESS]})})
+
+    assert problem_paths(build_records(ENTRY_ID, "species", draft, contract)) == ["data.subclass_spells"]
+
+
+@pytest.mark.parametrize("parent", ["fighter", "artificer", "homebrew/class/hb-abcdefgh23"])
+def test_subclass_of_a_dnd_or_homebrew_class_builds(contract, parent):
+    assert isinstance(build_records(ENTRY_ID, "subclass", subclass(**{"class": parent}), contract), tuple)
+
+
+@pytest.mark.parametrize("parent", ["Fighter", "marshal", "homebrew/species/hb-abcdefgh23", "homebrew/class/hb-x"])
+def test_subclass_of_an_unknown_class_refused(contract, parent):
+    built = build_records(ENTRY_ID, "subclass", subclass(**{"class": parent}), contract)
+
+    assert problem_paths(built) == ["data.class"]
+    assert parent in built[0].message_uk
 
 
 def test_normalize_data_orders_keys_homebrew_last():
@@ -199,7 +405,14 @@ def test_subclass_features_go_to_text_without_mechanics():
     assert "### Таран (7-й рівень)" in record["text_uk"]
     assert record["data"]["class"] == "fighter"
     assert record["data"]["homebrew"]["features"] == [
-        {"name": "Стіна щитів", "level": 3, "uses": {"count": 3, "per": "long"}},
+        {
+            "name": "Стіна щитів",
+            "level": 3,
+            "text": "Реакцією ви даєте союзнику поруч +2 до КЗ проти однієї атаки.",
+            "uses": 3,
+            "per": "long",
+        },
+        {"name": "Таран", "level": 7, "text": "Після ривка ви можете штовхнути щитом істоту на 3 метри."},
     ]
     assert build_mechanics(ENTRY_ID, "subclass", fixture("subclass")) is None
 
@@ -214,13 +427,13 @@ def test_subspecies_has_mechanics():
     draft = replace(
         draft,
         name_en="Deep Frostborn",
-        data={**draft.data, "subrace_of": "Frostborn"},
-        mechanics={**draft.mechanics, "subrace_of": "frostborn"},
+        data={**draft.data, "subrace_of": "halfling"},
+        mechanics={**draft.mechanics, "subrace_of": "halfling"},
     )
 
     mechanics = build_mechanics(ENTRY_ID, "species", draft)
 
-    assert mechanics["subrace_of"] == "frostborn"
+    assert mechanics["subrace_of"] == "halfling"
     assert mechanics["name_en"] == "Deep Frostborn"
 
 

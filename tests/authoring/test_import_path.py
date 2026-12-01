@@ -584,3 +584,17 @@ def test_a_user_entry_card_has_no_credit(w: World) -> None:
     w.bob.get(f"/api/v1/entries/{entry_id}/versions/1/card.png")
 
     assert [card.credit for card in w.renderer.drawn] == [None]
+
+
+def test_an_import_naming_an_unavailable_homebrew_spell_is_rejected(service, store):
+    draft = fixture("subclass")
+    spells = {"mode": "expanded", "by_level": {"1": [{"homebrew": "hb-aaaaaaaaaa"}]}}
+    draft = replace(draft, data={**draft.data, "subclass_spells": spells})
+
+    with pytest.raises(ImportRejected) as rejected:
+        service.import_entry(replace(SOURCE, source_key="classes/toh/ash-domain"), "subclass", draft)
+
+    assert [(p.path, p.code) for p in rejected.value.problems] == [
+        ("data.subclass_spells.by_level.1", "subclass-spell-unavailable")
+    ]
+    assert store.entries == {}

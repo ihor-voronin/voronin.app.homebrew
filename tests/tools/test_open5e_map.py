@@ -548,7 +548,6 @@ def test_report_lists_the_cards_authors_and_source_quirks(tmp_path: Path):
 # --- wave 2: species ----------------------------------------------------------
 
 SPECIES, CLASSES = recorded("species"), recorded("classes")
-WAVE2_CONTRACT = pytest.mark.skip(reason="wave-2 contract not pinned yet")
 
 
 def species(key: str, **changes) -> dict:
@@ -986,7 +985,6 @@ def wave1_spell(name: str, key: str) -> dict:
     return variant(SPELLS["deepm_abhorrent-apparition"], key, "deepm", name=name)
 
 
-@WAVE2_CONTRACT
 def test_subclass_spells_resolve_to_this_runs_wave_1_spells(tmp_path: Path):
     spells = [wave1_spell(name.title(), key) for name, key in HUNT_SPELLS.items()]
     outcomes, out = run2(tmp_path, spells=spells, classes=[CLASSES["toh_hunt-domain"]])
@@ -997,14 +995,13 @@ def test_subclass_spells_resolve_to_this_runs_wave_1_spells(tmp_path: Path):
 
 
 def test_subclass_spells_find_this_runs_wave_1_spells(tmp_path: Path):
-    """What the skipped test above checks end to end, short of the contract (it holds after the re-pin too)."""
+    """What the test above checks end to end, short of the contract."""
     spells = [wave1_spell(name.title(), key) for name, key in HUNT_SPELLS.items()]
     outcomes, _ = run2(tmp_path, spells=spells, classes=[CLASSES["toh_hunt-domain"]])
     hunt = next(outcome for outcome in outcomes if outcome.key == "toh_hunt-domain")
     assert "spells neither" not in hunt.reason
 
 
-@WAVE2_CONTRACT
 def test_every_wave_2_batch_record_builds_once_its_refs_are_resolved(tmp_path: Path):
     _, out = run2(tmp_path, species=list(SPECIES.values()), classes=list(CLASSES.values()))
     files = sorted(out.rglob("*.en.json"))
@@ -1017,7 +1014,7 @@ def test_every_wave_2_batch_record_builds_once_its_refs_are_resolved(tmp_path: P
 def test_subclass_batches_hold_10_records(tmp_path: Path):
     blood = CLASSES["tdcs_blood-domain"]
     many = [variant(blood, f"tdcs_domain-{n:02d}", "tdcs", name=f"Domain {n:02d}") for n in range(11)]
-    for record in many:  # no subclass_spells (the pinned contract does not know them yet)
+    for record in many:  # without the spell table: the data checked below is the class and the level alone
         record["features"] = [f for f in record["features"] if "Spells" not in f["name"]]
     outcomes, out = run2(tmp_path, classes=many)
     assert {outcome.status for outcome in outcomes} == {"mapped"}, [o.reason for o in outcomes]

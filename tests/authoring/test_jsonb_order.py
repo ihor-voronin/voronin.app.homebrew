@@ -38,7 +38,7 @@ def subspecies() -> dict:
     """A subspecies as the editor makes one: a species with `subrace_of` set."""
     draft = fixture("species")
     draft["name_uk"], draft["name_en"] = "Гірський інеєрод", "Mountain Frostborn"
-    draft["data"]["subrace_of"] = draft["mechanics"]["subrace_of"] = "Frostborn"
+    draft["data"]["subrace_of"] = draft["mechanics"]["subrace_of"] = "halfling"  # a dnd species key
     return draft
 
 

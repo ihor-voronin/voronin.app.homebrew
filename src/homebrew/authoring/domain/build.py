@@ -9,11 +9,15 @@ from importlib import resources
 
 from homebrew.authoring.domain.completeness import completeness_problems
 from homebrew.authoring.domain.contract import FormatContract, Problem
-from homebrew.authoring.domain.draft import Draft, Feature
+from homebrew.authoring.domain.draft import Draft, Feature, is_int
 
 CATEGORIES = ("class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item")
 MECHANICS_CATEGORIES = ("class", "species", "background")
 FEATURE_CATEGORIES = ("class", "subclass", "species")
+#: The record format this builder writes for the feature categories (`data.homebrew.format`): every feature with its
+#: text, uses scaled or counted (`compendium-format.json` → `homebrew.data_extra`). The other categories have no
+#: `data.homebrew` and build as before.
+FORMAT = 2
 CASTER_PROGRESSIONS = ("none", "full", "1/2", "1/3", "pact")
 
 SOURCE_ID = "homebrew"
@@ -62,7 +66,7 @@ def build_compendium(entry_id: str, category: str, draft: Draft) -> dict:
         "page": None,
         "text_en": text,
         "text_uk": text,
-        "data": _data(draft.data, features),
+        "data": _data(category, draft.data, features),
         "status": "verified",
         "fetched_at": None,
         "notes": [],
@@ -173,18 +177,33 @@ def _text(author_text: str, features: tuple[Feature, ...]) -> str:
     return "\n\n".join(parts)
 
 
-def _data(data: dict, features: tuple[Feature, ...]) -> dict:
+def record_format(compendium: dict) -> int:
+    """The format of a built compendium record: 2 when its `data.homebrew.format` says so, else 1 (wave 1's
+    builder, and every category without features)."""
+    data = compendium.get("data")
+    block = data.get("homebrew") if isinstance(data, dict) else None
+    version = block.get("format") if isinstance(block, dict) else None
+    return FORMAT if is_int(version) and version == FORMAT else 1
+
+
+def _data(category: str, data: dict, features: tuple[Feature, ...]) -> dict:
     result = copy.deepcopy(data)
     result.pop("homebrew", None)  # the builder owns data.homebrew: it is rebuilt from the features alone
     # A draft read back from PostgreSQL has its objects' keys in jsonb's order (shorter keys first), not the
     # author's: the records are built in the contract's order whatever order the draft is stored in.
     if isinstance(result.get("ability_increases"), dict):
         result["ability_increases"] = _in_order(result["ability_increases"], ABILITIES)
-    uses = [
-        {"name": feature.name, "level": feature.level, "uses": feature.uses.to_json()}
-        for feature in features
-        if feature.uses is not None
-    ]
-    if uses:
-        result["homebrew"] = {"features": uses}
+    if isinstance(result.get("subclass_spells"), dict):
+        result["subclass_spells"] = _spells_in_order(result["subclass_spells"])
+    if category in FEATURE_CATEGORIES:
+        result["homebrew"] = {"format": FORMAT, "features": [feature.to_record() for feature in features]}
     return result
+
+
+def _spells_in_order(spells: dict) -> dict:
+    """`mode` before `by_level`, and the levels from the lowest (as dnd's examples write them)."""
+    spells = _in_order(spells, ("mode", "by_level"))
+    levels = spells.get("by_level")
+    if isinstance(levels, dict) and all(isinstance(level, str) and level.isdecimal() for level in levels):
+        spells["by_level"] = {level: levels[level] for level in sorted(levels, key=int)}
+    return spells

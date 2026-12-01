@@ -261,7 +261,7 @@ def test_list_paths_query_counts(pg: Postgres) -> None:
 # --- a species through jsonb ---------------------------------------------------------
 
 
-@pytest.mark.parametrize("subrace_of", [None, "Frostborn"])
+@pytest.mark.parametrize("subrace_of", [None, "halfling"])
 def test_species_saved_to_postgres_and_read_back_publishes(store: PostgresEntryStore, subrace_of: str | None) -> None:
     """The real reproduction: jsonb gives the draft's `data.ability_increases` back as wisdom, charisma, strength…
     The records are built in the contract's order anyway, so the entry publishes (and so do entries saved before)."""

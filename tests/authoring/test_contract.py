@@ -81,8 +81,8 @@ def test_subspecies_builds_without_problems(contract):
     compendium, mechanics = records(
         "species",
         name_en="Deep Frostborn",
-        data={**raw["data"], "subrace_of": "Frostborn"},
-        mechanics={**raw["mechanics"], "subrace_of": "frostborn"},
+        data={**raw["data"], "subrace_of": "halfling"},
+        mechanics={**raw["mechanics"], "subrace_of": "halfling"},
     )
 
     assert mechanics is not None

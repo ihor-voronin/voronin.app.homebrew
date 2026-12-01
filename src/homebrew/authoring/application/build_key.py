@@ -15,8 +15,17 @@ from importlib import resources
 from homebrew.authoring.domain.contract import FormatContract
 
 #: What a draft's records come from, in `homebrew.authoring.domain`: `build` (`build_records` and the builders,
-#: and its `slot_tables.json`), `completeness`, `draft` (parsing) and `entry` (`content_hash`).
-BUILDER_FILES = ("build.py", "slot_tables.json", "completeness.py", "draft.py", "entry.py")
+#: and its `slot_tables.json`), `completeness` (with `dnd_reference` and its pinned `dnd_reference.json`: the dnd
+#: classes and spells a subclass may name), `draft` (parsing) and `entry` (`content_hash`).
+BUILDER_FILES = (
+    "build.py",
+    "slot_tables.json",
+    "completeness.py",
+    "dnd_reference.py",
+    "dnd_reference.json",
+    "draft.py",
+    "entry.py",
+)
 
 
 def build_key(contract: FormatContract) -> str:

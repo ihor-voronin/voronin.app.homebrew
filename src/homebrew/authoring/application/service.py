@@ -60,6 +60,8 @@ MAX_ID_ATTEMPTS = 16
 #: How far `based_on` follows `forked_from` looking for an open material: forks of forks of forks are rare, and
 #: the walk is one query either way.
 MAX_FORK_HOPS = 20
+#: The problem code of a subclass spell ref to a homebrew spell that is not a published, public, live spell.
+SPELL_UNAVAILABLE = "subclass-spell-unavailable"
 
 
 @dataclass(frozen=True)
@@ -150,6 +152,9 @@ class AuthoringService:
         built = self._build(entry)
         if isinstance(built, list):
             return PublishResult(entry.latest_version, False, built)
+        unavailable = self._unavailable_spells(entry)
+        if unavailable:
+            return PublishResult(entry.latest_version, False, unavailable)
         compendium, mechanics = built
 
         digest = content_hash(compendium, mechanics)
@@ -348,7 +353,33 @@ class AuthoringService:
         built = self._build(entry)
         if isinstance(built, list):
             raise ImportRejected(source.source_key, built)
+        unavailable = self._unavailable_spells(entry)
+        if unavailable:
+            raise ImportRejected(source.source_key, unavailable)
         return built
+
+    def _unavailable_spells(self, entry: HomebrewEntry) -> list[Problem]:
+        """The homebrew spells a subclass's `subclass_spells` names that dnd could not fetch: each must be a published,
+        public, not archived spell (dnd reads it with the record endpoint, which serves public entries only). Checked
+        when publishing, not in the draft hash: it depends on other entries, which change without this one."""
+        spells = entry.draft.data.get("subclass_spells") if entry.category == "subclass" else None
+        by_level = spells.get("by_level") if isinstance(spells, dict) else None
+        if not isinstance(by_level, dict):
+            return []
+        found = []
+        for level, refs in by_level.items():
+            for ref in refs if isinstance(refs, list) else ():
+                spell_id = ref.get("homebrew") if isinstance(ref, dict) else None
+                if not isinstance(spell_id, str):
+                    continue
+                public = self.public_entry(spell_id)
+                if public is None or public.category != "spell":
+                    message = (
+                        f"Закляття {spell_id} не опубліковане для всіх: лист персонажа не зможе його взяти. "
+                        "Опублікуйте його й відкрийте всім або оберіть інше"
+                    )
+                    found.append(Problem(f"data.subclass_spells.by_level.{level}", message, SPELL_UNAVAILABLE))
+        return found
 
     def _free_source_id(self, source_key: str) -> str:
         """The first `source_entry_id` attempt no entry has. Only for a source never imported: an imported one is

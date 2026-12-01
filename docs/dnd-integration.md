@@ -97,19 +97,28 @@ The latest version number of the given entries, to tell a player an update exist
 - Records carry `license: "homebrew"` (and `source_id: "homebrew"`): keep them out of `/kb`, sitemaps and search,
   and use their `data` fields only for `license: "homebrew"` records; show `text_uk` as Markdown.
 - Homebrew-only data with no key in dnd-sheet's formats lives under `data.homebrew` of the compendium record, never
-  as new top-level keys. The agreed shape (do not change it without telling homebrew's owner first):
+  as new top-level keys. The agreed shape (dnd-sheet's `contract/compendium-format.json` → `homebrew`, pinned in
+  `contract/`; do not change it without telling homebrew's owner first). Format 2, what the builder writes for
+  class, subclass and species records:
 
   ```json
   {
     "data": {
       "homebrew": {
+        "format": 2,
         "features": [
-          { "name": "Лють предків", "level": 3, "uses": { "count": 2, "per": "long" } }
+          { "name": "Попелясте благословення", "level": 1, "text": "Ви отримуєте володіння важкими обладунками." },
+          { "name": "Божественний канал: Попіл", "level": 2, "text": "Дією ви…", "uses": "proficiency_bonus", "per": "long" }
         ]
       }
     }
   }
   ```
 
-  `features[].uses.per` is `"short"` or `"long"` (rest); `uses.count` ≥ 1. Only features with uses are listed;
-  `data.homebrew` is absent when there are none.
+  Every feature is listed, with its own Markdown `text`; `uses` and `per` come together or not at all: `uses` an int
+  ≥ 1 or `"proficiency_bonus"` / `"<str|dex|con|int|wis|cha>_mod"` (dnd applies at least 1), `per` `"short"` or
+  `"long"`; the list may be empty. A subclass may have `data.subclass_spells = {mode: "prepared" | "expanded",
+  by_level: {"1": [{"name_en": "Bless"} | {"homebrew": "hb-…"}, …]}}`: a `homebrew` ref is always a published, public
+  spell when the subclass is published. Format 1 (no `format`, versions built before wave 2, and dnd reads both):
+  only the features with uses, `{"name", "level", "uses": {"count", "per"}}`, `data.homebrew` absent when there are
+  none. The other categories have no `data.homebrew`.

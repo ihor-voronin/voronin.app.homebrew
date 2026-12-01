@@ -395,6 +395,17 @@ def test_invalid_publish_422_lists_problems(w: World) -> None:
     assert w.alice.get(f"/api/v1/entries/{entry_id}").json()["latest_version"] == 0
 
 
+def test_unavailable_subclass_spell_422_has_its_code(w: World) -> None:
+    spells = {"mode": "prepared", "by_level": {"3": [{"homebrew": "hb-aaaaaaaaaa"}]}}
+    entry_id = w.create(category="subclass", data={"class": "fighter", "level": 3, "subclass_spells": spells})
+
+    body = assert_problem(w.alice.post(f"/api/v1/entries/{entry_id}/publish"), 422, "invalid")
+
+    assert [(item["path"], item["code"]) for item in body["problems"]] == [
+        ("data.subclass_spells.by_level.3", "subclass-spell-unavailable")
+    ]
+
+
 def test_malformed_draft_422_with_draft_path(w: World) -> None:
     response = w.alice.post("/api/v1/entries", json={"category": "spell", "draft": {"text_uk": "без назви"}})
 

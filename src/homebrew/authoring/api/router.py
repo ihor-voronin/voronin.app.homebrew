@@ -131,7 +131,10 @@ def publish(
             "Виправте відмічені поля й опублікуйте ще раз.",
             "invalid",
             request,
-            problems=[{"path": item.path, "message": item.message_uk} for item in result.problems],
+            problems=[
+                {"path": item.path, "message": item.message_uk, **({"code": item.code} if item.code else {})}
+                for item in result.problems
+            ],
         )
     response.headers.update(NO_STORE)
     return {"n": result.n, "changed": result.changed}
