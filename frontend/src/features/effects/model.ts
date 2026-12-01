@@ -179,8 +179,9 @@ export const GROUPS: { key: string; label: string; types: GrantType[] }[] = [
   { key: "defense", label: "Опори й імунітети", types: ["defense"] },
   { key: "bonus", label: "Бонуси", types: ["bonus"] },
   { key: "advantage", label: "Перевага", types: ["advantage"] },
-  // `spell_list` (a class's list grown) is shown, not made here: a subclass has its own spells section.
   { key: "spell", label: "Закляття", types: ["spell"] },
+  // A subclass has its own spells section (`data.subclass_spells`); this is for an item, feat or species.
+  { key: "spell_list", label: "Список заклять класу", types: ["spell_list"] },
   { key: "action", label: "Дія", types: ["action"] },
   { key: "feature", label: "Уміння", types: ["feature"] },
   { key: "note", label: "Примітка", types: ["note"] },
