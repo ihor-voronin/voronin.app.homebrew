@@ -2,7 +2,8 @@
 
 dnd-sheet's contract allows `null` for an unknown value; a card or a character cannot be made of nothing, so
 the fields below must be filled. A feat or an optional feature needs only its name and text (checked by the
-contract). A subclass names a class dnd has (or a homebrew class), and its spells are dnd's spells or homebrew ids
+contract). A subclass names a class dnd has (or a homebrew class), a subspecies a species dnd has (or a homebrew
+species), and a subclass's spells are dnd's spells or homebrew ids
 (whether such a homebrew spell may be named is the service's: it depends on what is published). Pure rules over the
 draft and dnd's pinned reference; the format's own checks stay in `FormatContract`."""
 
@@ -10,7 +11,7 @@ import re
 from typing import Any
 
 from homebrew.authoring.domain.contract import Problem
-from homebrew.authoring.domain.dnd_reference import dnd_class, dnd_spell
+from homebrew.authoring.domain.dnd_reference import dnd_class, dnd_species, dnd_spell
 from homebrew.authoring.domain.draft import MAX_LEVEL, Draft
 
 #: Per category: (where the field lives in the draft, key, the author's name for it), in the order listed.
@@ -32,21 +33,25 @@ SPELL_LEVELS = tuple(str(level) for level in range(1, MAX_LEVEL + 1))
 HOMEBREW_SPELL = re.compile(r"hb-[a-z2-7]{10}")
 #: A subclass of one of the author's classes: the class's compendium id (`build.ENTRY_ID` in it).
 HOMEBREW_CLASS = re.compile(r"homebrew/class/hb-[a-z2-7]{10}")
+#: A subspecies of one of the homebrew species: the parent's compendium id (`build.ENTRY_ID` in it, as group 1).
+HOMEBREW_SPECIES = re.compile(r"homebrew/species/(hb-[a-z2-7]{10})")
 SPELLS = "data.subclass_spells"
 
 
 def completeness_problems(category: str, draft: Draft) -> list[Problem]:
     """`Заповніть поле «…»` for every required field of the category that is missing, null or blank; then what a
-    subclass's class and spells name that dnd does not have."""
+    subclass's class and spells, or a subspecies' parent, name that dnd does not have."""
     found = []
     for part, key, label in REQUIRED_FIELDS.get(category, ()):
         source = getattr(draft, part) or {}
-        if _blank(source.get(key)):
+        if blank(source.get(key)):
             found.append(Problem(f"{part}.{key}", f"Заповніть поле «{label}»"))
     if category == "subclass":
         found += _class_problems(draft.data.get("class"))
         if "subclass_spells" in draft.data:
             found += subclass_spells_problems(draft.data["subclass_spells"])
+    if category == "species":
+        found += _species_parent_problems(draft.data.get("subrace_of"))
     return found
 
 
@@ -90,12 +95,21 @@ def _ref_problem(ref: Any) -> str | None:
 def _class_problems(value: Any) -> list[Problem]:
     """A subclass's class: a dnd class by its key (`fighter`) or one of the author's classes (`homebrew/class/hb-…`).
     A blank one is already `Заповніть`."""
-    if _blank(value) or (isinstance(value, str) and (dnd_class(value) or HOMEBREW_CLASS.fullmatch(value))):
+    if blank(value) or (isinstance(value, str) and (dnd_class(value) or HOMEBREW_CLASS.fullmatch(value))):
         return []
     return [Problem("data.class", f"Класу «{value}» немає в книзі гравця: вкажіть його ключ (fighter) або ваш клас")]
 
 
-def _blank(value: Any) -> bool:
+def _species_parent_problems(value: Any) -> list[Problem]:
+    """A subspecies' parent: a dnd species by its key (`halfling`) or one of the homebrew species
+    (`homebrew/species/hb-…`). None for a species that is no subspecies."""
+    if blank(value) or (isinstance(value, str) and (dnd_species(value) or HOMEBREW_SPECIES.fullmatch(value))):
+        return []
+    message = f"Виду «{value}» немає в книзі гравця: вкажіть його ключ (halfling) або ваш вид"
+    return [Problem("data.subrace_of", message)]
+
+
+def blank(value: Any) -> bool:
     """Nothing said: null, an empty or whitespace string, an empty list. `0` is a value (a cantrip, no speed)."""
     if value is None:
         return True

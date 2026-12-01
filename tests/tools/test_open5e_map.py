@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from homebrew.authoring.domain.build import build_records
+from homebrew.authoring.domain.build import PARENT_UNAVAILABLE, build_records
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import parse_record
@@ -1033,8 +1033,9 @@ def test_a_subclass_name_dnd_has_is_skipped(tmp_path: Path):
 
 
 def test_check_resolves_a_subspecies_parent_as_the_import_will():
-    """The parent's size and speed stand in for the merge the builder does (Task 3), so the check sees a whole
-    species; `parent_key` and the refs become the import's ids."""
+    """The subspecies is built merged with its parent's batch record as that one builds (the builder's merge), so the
+    check sees a whole species; `parent_key` and the refs become the import's ids. A parent that is not there, or
+    does not build, leaves the subspecies refused, never built without the parent's numbers."""
     source = {
         "document_key": "toh",
         "document_title": "Tome of Heroes",
@@ -1044,11 +1045,16 @@ def test_check_resolves_a_subspecies_parent_as_the_import_will():
         "license": "OGL-1.0a",
         "url": "https://open5e.com/species/toh_malkin",
     }
-    catfolk = {"source_key": "toh_catfolk", "kind": "species", "draft": map_species(SPECIES["toh_catfolk"])[0]}
+    catfolk_source = {**source, "url": "https://open5e.com/species/toh_catfolk"}
+    catfolk_draft = map_species(SPECIES["toh_catfolk"])[0]
+    catfolk = {"source_key": "toh_catfolk", "kind": "species", "draft": catfolk_draft, "source": catfolk_source}
     draft, parent = map_species(SPECIES["toh_malkin"])
     malkin = {"source_key": "toh_malkin", "kind": "species", "draft": draft, "source": source, "parent_key": parent}
+    unavailable = [f"data.subrace_of: {PARENT_UNAVAILABLE}"]
+
     assert check_record(malkin, CONTRACT, {"toh_catfolk": catfolk}) == []
-    assert check_record(malkin, CONTRACT, {}) != []  # no parent: no size, no speed
+    assert check_record(malkin, CONTRACT, {}) == unavailable
+    assert check_record(malkin, CONTRACT, {"toh_catfolk": {**catfolk, "source": None}}) == unavailable
 
 
 # --- review fixes: nothing half-filled -----------------------------------------

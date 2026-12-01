@@ -99,8 +99,8 @@ records a file, subclasses 10, classes 1. A record whose parent is another Open5
 a book species, a subclass of A5E's Marshal) carries `parent_key` (that record's Open5e key); the import resolves it
 to `homebrew/<category>/<id>` (a subspecies' `subrace_of`, a subclass' `data.class`). A parent not imported takes its
 children along (`unmappable`, «its parent … is not imported»). Before a batch is written the record is checked as the
-import will take it (`as_imported`: parent and spell refs resolved; a subspecies takes its parent's size and speed,
-standing in for the builder's merge).
+import will take it (`as_imported`: parent and spell refs resolved), a subspecies built merged with its parent as the
+builder merges it (its parent of this run as that one builds, version 1; dnd's own species from the pinned copy).
 
 Skipped as dnd-sheet's (`skipped-dnd`): Open5e Originals (a description opening with «*… Compare to the core book's
 …*»: open re-creations of core subclasses), `DND_HAS` (Stoor Halfling = Stout Halfling), `DND_PEOPLE` (Tome of

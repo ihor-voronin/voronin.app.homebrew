@@ -7,7 +7,8 @@ from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, time
 
 from homebrew.authoring.application.build_key import build_key
-from homebrew.authoring.domain.build import CATEGORIES, ENTRY_ID, build_records
+from homebrew.authoring.domain.build import CATEGORIES, ENTRY_ID, ParentSpecies, build_records, dnd_parent
+from homebrew.authoring.domain.completeness import HOMEBREW_SPECIES
 from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import (
@@ -373,12 +374,16 @@ class AuthoringService:
                 if not isinstance(spell_id, str):
                     continue
                 public = self.public_entry(spell_id)
-                if public is None or public.category != "spell":
+                if public is not None and public.category != "spell":
+                    message = f"Запис {spell_id} — не закляття: оберіть закляття"
+                elif public is None:
                     message = (
                         f"Закляття {spell_id} не опубліковане для всіх: лист персонажа не зможе його взяти. "
                         "Опублікуйте його й відкрийте всім або оберіть інше"
                     )
-                    found.append(Problem(f"data.subclass_spells.by_level.{level}", message, SPELL_UNAVAILABLE))
+                else:
+                    continue
+                found.append(Problem(f"data.subclass_spells.by_level.{level}", message, SPELL_UNAVAILABLE))
         return found
 
     def _free_source_id(self, source_key: str) -> str:
@@ -512,8 +517,32 @@ class AuthoringService:
         return entry
 
     def _build(self, entry: HomebrewEntry) -> tuple[dict, dict | None] | list[Problem]:
-        """Both records of the draft, or what stops them (`build_records`, covered by the build key)."""
-        return build_records(entry.id, entry.category, entry.draft, self._contract)
+        """Both records of the draft, or what stops them (`build_records`, covered by the build key). A subspecies is
+        merged with its parent as it is now (`_parent`), so its records, and its draft hash, follow the parent's
+        latest version."""
+        parent = self._parent(entry.author_sub, entry.draft) if entry.category == "species" else None
+        return build_records(entry.id, entry.category, entry.draft, self._contract, parent)
+
+    def _parent(self, sub: str, draft: Draft) -> ParentSpecies | None:
+        """The parent the species' `data.subrace_of` names, as `sub` may build on it: a homebrew species
+        (`homebrew/species/hb-…`) by its latest published version, when it is not archived and is public or `sub`'s
+        own; else dnd's species of that key. None when there is no such parent (or no `subrace_of`): the build then
+        refuses the subspecies rather than build it without the parent's numbers."""
+        ref = draft.data.get("subrace_of")
+        if not isinstance(ref, str):
+            return None
+        match = HOMEBREW_SPECIES.fullmatch(ref)
+        if match is None:
+            return dnd_parent(ref)
+        parent = self._store.get(match[1])
+        if parent is None or parent.category != "species" or parent.archived_at is not None:
+            return None
+        if parent.visibility is not Visibility.PUBLIC and parent.author_sub != sub:
+            return None
+        latest = self._store.latest(parent.id) if parent.latest_version else None
+        if latest is None or not isinstance(latest.mechanics, dict):
+            return None
+        return ParentSpecies(ref, latest.mechanics, latest.compendium.get("data") or {}, latest.n)
 
     def _draft_hash(self, entry: HomebrewEntry) -> DraftHash | None:
         """What `publish` would hash now (`content_hash` of both built records), or `NO_BUILD` when the draft does not

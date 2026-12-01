@@ -1,4 +1,4 @@
-`compendium-format.json`, `compendium-entry.schema.json`, `mechanics-format.json` and `fixtures/homebrew/` are byte copies of dnd-sheet `contract/` at commit `a5f4f24`.
+`compendium-format.json`, `compendium-entry.schema.json`, `mechanics-format.json` and `fixtures/homebrew/` are byte copies of dnd-sheet `contract/` at commit `fa3b66b` (dnd main; its `contract/` differs from `a5f4f24` only in `wave2-library.json`).
 
 # Format contract
 

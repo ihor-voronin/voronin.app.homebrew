@@ -276,7 +276,9 @@ def test_species_saved_to_postgres_and_read_back_publishes(store: PostgresEntryS
 
     assert (result.n, result.changed, result.problems) == (1, True, [])
     increases = store.latest(entry.id).compendium["data"]["ability_increases"]
-    assert increases == draft["data"]["ability_increases"]
+    merged = {"strength": 0, "dexterity": 2, "constitution": 2, "intelligence": 0, "wisdom": 1, "charisma": 0}
+    assert increases == (draft["data"]["ability_increases"] if subrace_of is None else merged)  # halfling: dex +2
+    assert list(increases) == list(merged)
     assert [row.state for row in authoring.mine(ALICE)] == ["published"]
     rev = authoring.edit(ALICE, entry.id, store.get(entry.id).draft, 1)  # saved again as read back
     assert (rev, authoring.publish(ALICE, entry.id).changed) == (2, False)

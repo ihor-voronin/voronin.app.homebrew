@@ -22,8 +22,9 @@ FORMAT_FILE = "compendium-format.json"
 MECHANICS_FILE = "mechanics-format.json"
 
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
-#: The `data` keys that name a record's parent (`compendium-format.json` → `homebrew.parents`), checked on format 2.
-PARENT_KEYS = ("class", "subrace_of")
+#: The `data` keys that name a record's parent (`compendium-format.json` → `homebrew.parents`), checked on format 2,
+#: with the category a homebrew parent of that key must be (`homebrew/<category>/hb-…`).
+PARENT_KEYS = {"class": "class", "subrace_of": "species"}
 #: Mechanics fields a record may have though `mechanics-format.json` does not require them: every species of dnd's
 #: `origin-mechanics.json` has `tools_any` (dnd reads it, 0 when absent), and so do its wave-2 examples.
 OPTIONAL_MECHANICS: dict[str, tuple[str, ...]] = {"species": ("tools_any",)}
@@ -155,9 +156,10 @@ class JsonFormatContract:
                 and format_2
                 and key in PARENT_KEYS
                 and data[key] is not None
-                and not block.parent(data[key])
+                and not block.parent(key, data[key])
             ):
-                message = "Має бути ключем dnd малими літерами (cleric, halfling) або homebrew/<клас чи вид>/hb-…"
+                example = "cleric" if PARENT_KEYS[key] == "class" else "halfling"
+                message = f"Має бути ключем dnd малими літерами ({example}) або homebrew/{PARENT_KEYS[key]}/hb-…"
             if message:
                 found.append(Problem(f"data.{key}", message))
         return found
@@ -277,9 +279,8 @@ class _HomebrewBlock:
         self._uses_keys = list(item_v1["uses"])
         self._rests_v1: list[str] = item_v1["uses"]["per"]
         self._modes: list[str] = extra["subclass_spells"]["mode"]
-        #: A homebrew spell in a subclass spell ref: the id's last part (`hb-` and 10 of a-z0-9).
-        self._spell_id = re.compile(spec["id"].rsplit("/", 1)[1].removesuffix("$"))
-        self._parents = tuple(re.compile(pattern) for key, pattern in spec["parents"].items() if key != "$comment")
+        self._dnd_parent = re.compile(spec["parents"]["dnd"])
+        self._homebrew_parent = re.compile(spec["parents"]["homebrew"])
 
     def is_format_2(self, block: Any) -> bool:
         version = block.get("format") if isinstance(block, dict) else None
@@ -384,11 +385,23 @@ class _HomebrewBlock:
             return False
         if "name_en" in ref:
             return isinstance(ref["name_en"], str) and bool(ref["name_en"].strip())
-        return isinstance(ref.get("homebrew"), str) and bool(self._spell_id.fullmatch(ref["homebrew"]))
+        return self.spell_id(ref.get("homebrew"))
 
-    def parent(self, value: Any) -> bool:
-        """A parent of a format-2 record: a dnd key in lowercase, or a homebrew class or species id."""
-        return isinstance(value, str) and any(pattern.fullmatch(value) for pattern in self._parents)
+    def spell_id(self, value: Any) -> bool:
+        """A homebrew spell's entry id in a subclass spell ref: an id that makes `homebrew/spell/<value>` a homebrew
+        record id (the contract's `id` pattern), with no `/` of its own."""
+        return (
+            isinstance(value, str) and "/" not in value and bool(self.id_pattern.fullmatch(f"homebrew/spell/{value}"))
+        )
+
+    def parent(self, key: str, value: Any) -> bool:
+        """A format-2 record's parent in `data.<key>`: a dnd key in lowercase, or the id of a homebrew record of the
+        key's category (`PARENT_KEYS`: a class in `class`, a species in `subrace_of`)."""
+        if not isinstance(value, str):
+            return False
+        if self._dnd_parent.fullmatch(value):
+            return True
+        return bool(self._homebrew_parent.fullmatch(value)) and value.split("/")[1] == PARENT_KEYS[key]
 
 
 # --- data types of compendium-format.json -------------------------------------

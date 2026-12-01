@@ -119,6 +119,12 @@ The latest version number of the given entries, to tell a player an update exist
   ≥ 1 or `"proficiency_bonus"` / `"<str|dex|con|int|wis|cha>_mod"` (dnd applies at least 1), `per` `"short"` or
   `"long"`; the list may be empty. A subclass may have `data.subclass_spells = {mode: "prepared" | "expanded",
   by_level: {"1": [{"name_en": "Bless"} | {"homebrew": "hb-…"}, …]}}`: a `homebrew` ref is always a published, public
-  spell when the subclass is published. Format 1 (no `format`, versions built before wave 2, and dnd reads both):
+  spell when the subclass is published. A species always has `data.subrace_of` (null, a dnd species key such as
+  `halfling`, or `homebrew/species/hb-…`) and the same `mechanics.subrace_of`; a subspecies is built merged with its
+  parent as dnd's `merge_standard` merges (`ability_fixed` with the parent's, `own_ability_fixed` its own, lists
+  joined, counts added, the larger darkvision, the parent's size, speed and choices where it has none), its `data`
+  with the merged size, speed and `ability_increases`, and `data.homebrew.parent_version` the version of a homebrew
+  parent it was merged with. Without its parent (unknown, archived, unpublished, another's not public) it is not
+  published. Format 1 (no `format`, versions built before wave 2, and dnd reads both):
   only the features with uses, `{"name", "level", "uses": {"count", "per"}}`, `data.homebrew` absent when there are
   none. The other categories have no `data.homebrew`.

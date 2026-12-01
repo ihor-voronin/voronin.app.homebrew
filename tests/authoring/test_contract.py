@@ -16,13 +16,13 @@ ENTRY_ID = "hb-abcdefgh23"
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 
-# SHA-256 of dnd-sheet `git show a5f4f24:contract/<file>`: the copies stay byte for byte.
-DND_SHEET_A5F4F24 = {
+# SHA-256 of dnd-sheet `git show fa3b66b:contract/<file>`: the copies stay byte for byte.
+DND_SHEET_FA3B66B = {
     "compendium-format.json": "e2f0d401ea380757688e72bb13b32586c5df312cf54e396959d4f284277a32a9",
     "compendium-entry.schema.json": "482cb4ce31dcb62e1822d58b8be8b241dbb499249e6348ebc0ccc4067a0f99c3",
     "mechanics-format.json": "12a955dee9215bb9cfc29715a13571b64a67013e543e08ff3bd8859a6de59e45",
     "fixtures/homebrew/records.json": "bddb47ca902695e1b59afb6b906b76af02f989414a17d7deda1e29091f4c9c63",
-    "fixtures/homebrew/wave2-library.json": "72af7ef466c8807cfc2732ab8c32ff0f365de203ad6a46e6d7baa89e7ac8b854",
+    "fixtures/homebrew/wave2-library.json": "032158da738169b060b295929d76cfef9d7b5c4214155a41bf5f99ace9475bac",
 }
 
 
@@ -43,14 +43,14 @@ def paths(problems: list[Problem]) -> list[str]:
 
 
 def test_contract_files_are_byte_copies_of_dnd_sheet():
-    for name, digest in DND_SHEET_A5F4F24.items():
+    for name, digest in DND_SHEET_FA3B66B.items():
         assert hashlib.sha256((repo_contract_dir() / name).read_bytes()).hexdigest() == digest, name
 
 
 def test_readme_names_the_source_commit():
     first_line = (repo_contract_dir() / "README.md").read_text(encoding="utf-8").splitlines()[0]
 
-    assert "a5f4f24" in first_line
+    assert "fa3b66b" in first_line
     assert "dnd-sheet" in first_line
 
 
@@ -545,23 +545,17 @@ def wave2(entry_id: str) -> dict:
     return copy.deepcopy(next(item for item in wave2_library() if item["id"] == entry_id))
 
 
-#: What our contract says of dnd-sheet's wave-2 examples beyond dnd's own reader: the species without a parent leaves
-#: `data.subrace_of` out, where every record we build (and every species of dnd's corpus) writes it as null.
-WAVE2_KNOWN = {"hb-g7ybfk2m4q": ["data.subrace_of"]}
-
-
 @pytest.mark.parametrize("item", wave2_library(), ids=lambda item: item["id"])
 def test_dnd_sheets_wave2_examples_pass(contract, item):
-    problems = contract.problems(item["category"], item["compendium"], item["mechanics"])
-
-    assert paths(problems) == WAVE2_KNOWN.get(item["id"], []), problems
+    assert contract.problems(item["category"], item["compendium"], item["mechanics"]) == []
 
 
-def test_the_wave2_species_without_subrace_of_passes_once_it_says_null(contract):
+def test_the_wave2_species_without_a_parent_says_null(contract):
     item = wave2("hb-g7ybfk2m4q")
-    item["compendium"]["data"]["subrace_of"] = None
+    assert item["compendium"]["data"]["subrace_of"] is None
+    del item["compendium"]["data"]["subrace_of"]
 
-    assert contract.problems("species", item["compendium"], item["mechanics"]) == []
+    assert paths(contract.problems("species", item["compendium"], item["mechanics"])) == ["data.subrace_of"]
 
 
 def test_format_1_records_still_pass(contract):
@@ -628,6 +622,7 @@ def spells_at(data: dict, level: str) -> list:
         ),
         (lambda d: d.update({"class": "Cleric"}), "data.class"),
         (lambda d: d.update({"class": "homebrew/spell/hb-ab12cd34ef"}), "data.class"),
+        (lambda d: d.update({"class": "homebrew/species/hb-ab12cd34ef"}), "data.class"),
     ],
 )
 def test_format_2_refused(contract, change, path):
@@ -689,11 +684,47 @@ def test_parent_version_only_on_a_subspecies_of_a_homebrew_parent(contract):
     assert paths(contract.problems("species", old["compendium"], old["mechanics"])) == ["data.homebrew.parent_version"]
 
 
-def test_subrace_of_is_a_parent_key_on_format_2(contract):
+@pytest.mark.parametrize("parent", ["Halfling", "homebrew/class/hb-ab12cd34ef", "homebrew/spell/hb-ab12cd34ef"])
+def test_subrace_of_is_a_parent_key_on_format_2(contract, parent):
     deep = wave2(DEEP)
-    deep["compendium"]["data"]["subrace_of"] = "Halfling"
+    deep["compendium"]["data"]["subrace_of"] = parent
 
-    assert paths(contract.problems("species", deep["compendium"], deep["mechanics"])) == ["data.subrace_of"]
+    problems = contract.problems("species", deep["compendium"], deep["mechanics"])
+
+    assert paths(problems) == ["data.subrace_of"]
+    assert "homebrew/species/hb-" in problems[0].message_uk
+
+
+@pytest.mark.parametrize("parent", ["halfling", "homebrew/species/hb-ab12cd34ef"])
+def test_subrace_of_a_dnd_or_homebrew_species_passes(contract, parent):
+    deep = wave2(DEEP)
+    deep["compendium"]["data"]["subrace_of"] = parent
+    deep["mechanics"]["subrace_of"] = parent
+
+    assert contract.problems("species", deep["compendium"], deep["mechanics"]) == []
+
+
+@pytest.mark.parametrize(
+    ("spell_id", "ok"),
+    [
+        ("hb-ab12cd34ef", True),  # dnd's alphabet (a-z, 0-9), wider than the ids we make
+        ("hb-abcdefgh23", True),
+        ("hb-ABCDEFGH23", False),
+        ("hb-abcdefgh2", False),
+        ("hb-abcdefgh234", False),
+        ("spell/hb-abcdefgh23", False),
+        ("homebrew/spell/hb-abcdefgh23", False),
+        ("class/hb-abcdefgh23", False),
+        ("", False),
+        (None, False),
+        (12, False),
+    ],
+)
+def test_homebrew_spell_ref_is_an_id_of_a_homebrew_spell_record(contract, spell_id, ok):
+    """A ref's id is what makes `homebrew/spell/<id>` match the contract's record id pattern, nothing else."""
+    problems = ash_problems(contract, lambda d: spells_at(d, "1").append({"homebrew": spell_id}))
+
+    assert paths(problems) == ([] if ok else ["data.subclass_spells.by_level.1"])
 
 
 def test_species_mechanics_need_own_ability_fixed(contract):

@@ -10,7 +10,7 @@ import pytest
 from authoring.fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
 
 from homebrew.authoring.application.service import AuthoringService
-from homebrew.authoring.domain.build import ABILITIES, build_records
+from homebrew.authoring.domain.build import ABILITIES, build_records, dnd_parent
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import content_hash
 from homebrew.authoring.infrastructure.json_contract import LONG_ABILITIES, JsonFormatContract, repo_contract_dir
@@ -62,8 +62,9 @@ def test_the_reordering_is_real() -> None:
 
 @pytest.mark.parametrize("kind", sorted(DRAFTS))
 def test_every_kind_builds_the_same_from_jsonb_order(contract, kind: str) -> None:
-    as_sent = build_records(ENTRY, category(kind), Draft.from_json(copy.deepcopy(DRAFTS[kind])), contract)
-    as_stored = build_records(ENTRY, category(kind), Draft.from_json(jsonb_order(DRAFTS[kind])), contract)
+    parent = dnd_parent("halfling") if kind == "subspecies" else None
+    as_sent = build_records(ENTRY, category(kind), Draft.from_json(copy.deepcopy(DRAFTS[kind])), contract, parent)
+    as_stored = build_records(ENTRY, category(kind), Draft.from_json(jsonb_order(DRAFTS[kind])), contract, parent)
 
     assert isinstance(as_sent, tuple), as_sent
     assert isinstance(as_stored, tuple), as_stored  # no problems: publishable

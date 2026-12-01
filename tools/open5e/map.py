@@ -34,8 +34,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from homebrew.authoring.application.service import MAX_DRAFT_BYTES
-from homebrew.authoring.domain.build import build_records
-from homebrew.authoring.domain.contract import FormatContract
+from homebrew.authoring.domain.build import ParentSpecies, build_records, dnd_parent
+from homebrew.authoring.domain.contract import FormatContract, Problem
 from homebrew.authoring.domain.dnd_reference import dnd_class, dnd_names, dnd_spells
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
@@ -1165,27 +1165,60 @@ class Outcome:
 
 def check_record(record: dict, contract: FormatContract, parents: dict[str, dict] | None = None) -> list[str]:
     """Why the import would refuse this batch record (its parser, the draft's size, the builder and the contract),
-    or nothing. The record is checked as the import will take it (`as_imported`): `parents` are the batch records
-    of this run by source key."""
-    record = as_imported(record, parents or {})
+    or nothing. The record is checked as the import will take it (`as_imported`); `parents` are the batch records
+    of this run by source key. A subspecies is built merged with its parent as the import will merge it: a parent
+    of this run as its batch record builds (version 1, a new entry's), dnd's own species from the pinned copy."""
     try:
-        parsed = parse_record(record)
+        built = _built(record, contract, parents or {})
     except ValueError as error:
         return [str(error)]
-    size = len(json.dumps(parsed.draft.to_json(), ensure_ascii=False).encode())
-    if size > MAX_ENGLISH_BYTES:
-        return [f"the English draft takes {size} bytes, more than {MAX_ENGLISH_BYTES} (half the import's limit)"]
-    built = build_records(source_entry_id(record["source_key"]), parsed.category, parsed.draft, contract)
     if isinstance(built, list):
         return [f"{problem.path}: {problem.message_uk}" for problem in built]
     return []
 
 
-def as_imported(record: dict, parents: dict[str, dict]) -> dict:
+def _built(record: dict, contract: FormatContract, parents: dict[str, dict], depth: int = 0) -> tuple | list[Problem]:
+    """`build_records` of the batch record as imported, a subspecies merged with its parent (`_parent`)."""
+    imported = as_imported(record)
+    parsed = parse_record(imported)
+    size = len(json.dumps(parsed.draft.to_json(), ensure_ascii=False).encode())
+    if size > MAX_ENGLISH_BYTES:
+        raise ValueError(
+            f"the English draft takes {size} bytes, more than {MAX_ENGLISH_BYTES} (half the import's limit)"
+        )
+    parent = _parent(record, parsed.draft.data.get("subrace_of"), contract, parents, depth)
+    entry_id = source_entry_id(imported["source_key"])
+    return build_records(entry_id, parsed.category, parsed.draft, contract, parent)
+
+
+def _parent(
+    record: dict, ref: object, contract: FormatContract, parents: dict[str, dict], depth: int
+) -> ParentSpecies | None:
+    """The `ParentSpecies` a species' `subrace_of` names: its parent of this run (`parent_key`) as that one builds,
+    version 1; else dnd's species of that key. None when there is none (or it does not build)."""
+    if record.get("kind") != "species" or not isinstance(ref, str):
+        return None
+    key = record.get("parent_key")
+    if key is None:
+        return dnd_parent(ref)
+    found = parents.get(key)
+    if found is None or depth > 1:  # Open5e's subspecies are one level deep
+        return None
+    try:
+        built = _built(found, contract, parents, depth + 1)
+    except ValueError:
+        return None
+    if isinstance(built, list) or built[1] is None:
+        return None
+    compendium, mechanics = built
+    return ParentSpecies(ref, mechanics, compendium["data"], 1)
+
+
+def as_imported(record: dict) -> dict:
     """A copy of the batch record with what the import resolves resolved: `parent_key` becomes the parent's entry
     (`data.class` of a subclass, `subrace_of` of a subspecies: `homebrew/<category>/<id>`) and a wave-1 spell ref
-    `{"open5e": key}` its `{"homebrew": id}`, ids as the import makes them (`source_entry_id`). A subspecies takes
-    the size and speed its parent's batch record states where it states none, as the builder's merge will."""
+    `{"open5e": key}` its `{"homebrew": id}`, ids as the import makes them (`source_entry_id`). A subspecies keeps
+    its own numbers: the builder merges it with its parent (`check_record`)."""
     record = copy.deepcopy(record)
     parent = record.pop("parent_key", None)
     draft = record.get("draft") if isinstance(record.get("draft"), dict) else {}
@@ -1194,12 +1227,6 @@ def as_imported(record: dict, parents: dict[str, dict]) -> dict:
         data["class"] = f"homebrew/{CLASS}/{source_entry_id(parent)}"
     elif parent is not None and record.get("kind") == "species":
         data["subrace_of"] = mechanics["subrace_of"] = f"homebrew/species/{source_entry_id(parent)}"
-        own = (parents.get(parent) or {}).get("draft") or {}
-        for key in ("size", "speed"):
-            if data.get(key) is None:
-                data[key] = (own.get("data") or {}).get(key)
-            if not mechanics.get(key):
-                mechanics[key] = (own.get("mechanics") or {}).get(key)
     for refs in ((data.get("subclass_spells") or {}).get("by_level") or {}).values():
         refs[:] = [{"homebrew": source_entry_id(ref["open5e"])} if "open5e" in ref else ref for ref in refs]
     return record
