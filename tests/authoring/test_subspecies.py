@@ -274,6 +274,65 @@ def test_dnd_parent_of_an_unknown_key_is_none():
     assert dnd_parent("halfling").version is None
 
 
+def test_a_parent_given_for_a_species_that_names_none_is_ignored(contract):
+    draft = species()  # `subrace_of` null in both records
+
+    built = build_records(ENTRY_ID, "species", draft, contract, parent_species())
+
+    assert isinstance(built, tuple), built
+    assert built == build_records(ENTRY_ID, "species", draft, contract)
+    compendium, mechanics = built
+    assert (compendium["data"]["subrace_of"], mechanics["subrace_of"]) == (None, None)
+    assert "parent_version" not in compendium["data"]["homebrew"]
+    assert mechanics["own_ability_fixed"] == mechanics["ability_fixed"] == {"con": 2, "wis": 1}  # not merged
+    assert build_compendium(ENTRY_ID, "species", draft, parent_species()) == build_compendium(
+        ENTRY_ID, "species", draft
+    )
+    assert build_mechanics(ENTRY_ID, "species", draft, parent_species()) == build_mechanics(ENTRY_ID, "species", draft)
+
+
+# --- size and speed: the subspecies' own in both records, or the parent's in both ------
+
+
+def test_size_and_speed_said_nowhere_are_the_parents_in_both_records(contract):
+    built = build_records(
+        ENTRY_ID, "species", subspecies("halfling", **HALFLING_OWN), contract, dnd_parent("halfling")
+    )
+
+    compendium, mechanics = built
+    assert (compendium["data"]["size"], compendium["data"]["speed"]) == ("small", 25)
+    assert (mechanics["size"], mechanics["speed"]) == (["small"], 25)
+
+
+def test_size_and_speed_said_in_both_records_are_the_subspecies_own(contract):
+    draft = subspecies("halfling", data={"size": "medium", "speed": 30}, **HALFLING_OWN, size=["medium"], speed=30)
+
+    compendium, mechanics = build_records(ENTRY_ID, "species", draft, contract, dnd_parent("halfling"))
+
+    assert (compendium["data"]["size"], compendium["data"]["speed"]) == ("medium", 30)
+    assert (mechanics["size"], mechanics["speed"]) == (["medium"], 30)
+
+
+@pytest.mark.parametrize(
+    ("data", "mechanics", "blank_path"),
+    [
+        pytest.param({"size": "medium"}, {}, "mechanics.size", id="size-in-data-only"),
+        pytest.param({}, {"size": ["medium"]}, "data.size", id="size-in-mechanics-only"),
+        pytest.param({"speed": 30}, {}, "mechanics.speed", id="speed-in-data-only"),
+        pytest.param({}, {"speed": 30}, "data.speed", id="speed-in-mechanics-only"),
+    ],
+)
+def test_size_or_speed_said_in_one_record_only_is_a_problem(contract, data, mechanics, blank_path):
+    """One rule for both records: never the subspecies' own value in one and the parent's in the other."""
+    draft = subspecies("halfling", data=data, **HALFLING_OWN, **mechanics)
+
+    built = build_records(ENTRY_ID, "species", draft, contract, dnd_parent("halfling"))
+
+    [(path, message)] = problems_of(built)
+    assert path == blank_path
+    assert "і в описі, і в механіці або ніде" in message
+
+
 # --- the parent the service resolves -------------------------------------------------
 
 

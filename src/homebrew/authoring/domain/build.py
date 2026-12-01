@@ -71,6 +71,9 @@ SUBRACE_OF = "data.subrace_of"
 PARENT_UNAVAILABLE = "Батьківський вид недоступний"
 #: dnd's wizard nests one level: a homebrew parent must be a base species (its `subrace_of` null).
 PARENT_IS_SUBSPECIES = "Батьківський вид сам є підвидом"
+#: A subspecies' own size and speed, each said in both records or in neither (then both are the parent's), with
+#: the author's name for it.
+OWN_OR_PARENTS = (("size", "Розмір"), ("speed", "Швидкість"))
 
 
 @dataclass(frozen=True)
@@ -107,14 +110,16 @@ def build_records(
     order), or everything that stops them: the builder's error, what is incomplete, and what the contract refuses
     (a path already named as incomplete is not repeated). A subspecies is merged with `parent`, which must be the
     species its `subrace_of` names: without it nothing is built (`PARENT_UNAVAILABLE`, or what is wrong with the
-    name); a homebrew parent must be a base species itself (`PARENT_IS_SUBSPECIES`). Its code is part of the build
-    key, with this module."""
-    if category != "species":
+    name); a homebrew parent must be a base species itself (`PARENT_IS_SUBSPECIES`), and the subspecies says its own
+    size and speed in both records or in neither (`OWN_OR_PARENTS`). A parent given for a species that names none
+    is ignored. Its code is part of the build key, with this module."""
+    ref = _subrace_of(draft) if category == "species" else None
+    if ref is None:
         parent = None
-    elif (ref := _subrace_of(draft)) is not None and (parent is None or parent.ref != ref):
+    elif parent is None or parent.ref != ref:
         named = [problem for problem in completeness_problems(category, draft) if problem.path == SUBRACE_OF]
         return named or [Problem(SUBRACE_OF, PARENT_UNAVAILABLE)]
-    elif parent is not None and HOMEBREW_SPECIES.fullmatch(parent.ref) and _is_subspecies(parent):
+    elif HOMEBREW_SPECIES.fullmatch(parent.ref) and _is_subspecies(parent):
         return [Problem(SUBRACE_OF, PARENT_IS_SUBSPECIES)]
     try:
         compendium = build_compendium(entry_id, category, draft, parent)
@@ -122,7 +127,10 @@ def build_records(
     except ValueError as error:
         return [Problem("draft", str(error))]
     compendium["data"] = normalize_data(compendium["data"], contract.data_keys(category))
-    problems = completeness_problems(category, species_draft(draft, parent) if category == "species" else draft)
+    problems = _own_or_parents_problems(draft) if parent is not None else []
+    lone = {problem.path for problem in problems}
+    built_draft = species_draft(draft, parent) if category == "species" else draft
+    problems += [problem for problem in completeness_problems(category, built_draft) if problem.path not in lone]
     named = {problem.path for problem in problems}  # the contract would only say the same again
     refused = contract.problems(category, compendium, mechanics)
     problems += [problem for problem in refused if problem.path not in named]
@@ -134,6 +142,7 @@ def build_compendium(entry_id: str, category: str, draft: Draft, parent: ParentS
     `species_draft` makes it (merged with `parent`, when given)."""
     _check(entry_id, category)
     if category == "species":
+        parent = _named_parent(draft, parent)
         draft = species_draft(draft, parent)
     else:
         parent = None
@@ -183,10 +192,12 @@ def build_mechanics(entry_id: str, category: str, draft: Draft, parent: ParentSp
 
 def species_draft(draft: Draft, parent: ParentSpecies | None = None) -> Draft:
     """A species' draft as it is built. `subrace_of` (blank read as null) is the same in `data` and `mechanics`,
-    and `tools_any` is 0 unless the author says otherwise. With a `parent`, the mechanics are `merge_subspecies`
-    and `data` takes the merged numbers: the size and speed the parent's where the subspecies says none, the
+    and `tools_any` is 0 unless the author says otherwise. With a `parent` (ignored when the draft names none), the
+    mechanics are `merge_subspecies` and `data` takes the merged numbers: the size and speed the parent's where the
+    subspecies says them in neither record (one said in one record only is a problem of `build_records`), the
     ability increases the merged fixed bonuses. Without one, `own_ability_fixed` is a copy of `ability_fixed` (a
     species without a parent owns all its bonuses). `own_ability_fixed` is the builder's, never the author's."""
+    parent = _named_parent(draft, parent)
     data = copy.deepcopy(draft.data)
     data["subrace_of"] = _subrace_of(draft)
     mechanics = copy.deepcopy(draft.mechanics) if isinstance(draft.mechanics, dict) else {}
@@ -194,9 +205,10 @@ def species_draft(draft: Draft, parent: ParentSpecies | None = None) -> Draft:
     mechanics.setdefault("tools_any", 0)
     mechanics.pop("own_ability_fixed", None)
     if parent is not None:
-        mechanics = merge_subspecies(mechanics, parent)
-        for key in ("size", "speed"):
-            if blank(data.get(key)):
+        own = mechanics
+        mechanics = merge_subspecies(own, parent)
+        for key, _ in OWN_OR_PARENTS:
+            if blank(data.get(key)) and blank(own.get(key)):
                 data[key] = copy.deepcopy(parent.data.get(key))
         fixed = mechanics["ability_fixed"]
         if isinstance(fixed, dict) and all(is_int(amount) for amount in fixed.values()):
@@ -217,10 +229,9 @@ def merge_subspecies(own: dict, parent: ParentSpecies) -> dict:
     base = parent.mechanics
     merged = copy.deepcopy(own)
     merged["subrace_of"] = parent.ref
-    if blank(own.get("size")):
-        merged["size"] = copy.deepcopy(base.get("size"))
-    if own.get("speed") is None:
-        merged["speed"] = base.get("speed")
+    for key, _ in OWN_OR_PARENTS:
+        if blank(own.get(key)):
+            merged[key] = copy.deepcopy(base.get(key))
     own_fixed = {} if own.get("ability_fixed") is None else own["ability_fixed"]
     merged["ability_fixed"] = _summed(base.get("ability_fixed"), own_fixed)
     merged["own_ability_fixed"] = copy.deepcopy(own_fixed)
@@ -320,6 +331,26 @@ def _subrace_of(draft: Draft) -> Any:
     """The species' parent as its draft names it (`data.subrace_of`); null when blank."""
     value = draft.data.get("subrace_of")
     return None if blank(value) else value
+
+
+def _named_parent(draft: Draft, parent: ParentSpecies | None) -> ParentSpecies | None:
+    """`parent`, when the species' draft names a parent at all (`data.subrace_of`): never merged into, or recorded
+    on, a species that is no subspecies."""
+    return parent if _subrace_of(draft) is not None else None
+
+
+def _own_or_parents_problems(draft: Draft) -> list[Problem]:
+    """A subspecies' size or speed said in one record only (`data` or `mechanics`): the parent's would fill the
+    other, and the two records would disagree. The problem is on the blank one."""
+    mechanics = draft.mechanics if isinstance(draft.mechanics, dict) else {}
+    found = []
+    for key, label in OWN_OR_PARENTS:
+        in_data, in_mechanics = not blank(draft.data.get(key)), not blank(mechanics.get(key))
+        if in_data != in_mechanics:
+            where = "mechanics" if in_data else "data"
+            message = f"«{label}» підвиду вкажіть і в описі, і в механіці або ніде (тоді він як у батьківського виду)"
+            found.append(Problem(f"{where}.{key}", message))
+    return found
 
 
 def _is_subspecies(parent: ParentSpecies) -> bool:
