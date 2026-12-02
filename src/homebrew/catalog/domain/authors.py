@@ -1,23 +1,23 @@
-"""An author's public handle (plan 2026-12-02-catalog-facets, decision D3): what the catalog shows of an author besides
-their name, and what `?author=` takes, so a page can link «all of this author's entries» without ever showing the
-raw `sub`. Opaque (a hash, salted with the purpose), stable (the same `sub`, the same handle) and short: `"a"` and the
-first 10 characters of the base32 of `sha256("homebrew-author:" + sub)`, lower case (50 bits).
+"""An author's public handle (plan 2026-12-02-catalog-facets, decision D3 as re-ruled): what the catalog shows of an
+author besides their name, and what `?author=` takes, so a page can link «all of this author's entries» without
+ever showing the raw `sub`.
 
-A handle is only ever shown for an entry that shows its author, and the filter matches only such entries, so a handle
-tells nothing an author's name on the page does not. Migration 0009 says the same in SQL (`catalog_author_handle`,
-the catalog row's generated `author_handle`; an integration test keeps them equal). Pure."""
+A handle is a random token (`new_handle`: `"a"` and 10 base32 letters from `secrets`, 50 bits), never derived from
+the `sub`: id's subs are guessable (a timestamp, a small sequence, a fixed machine id), so any hash of one could be
+reversed by trying them all. The catalog store keeps one handle per author (`sub` → handle), made the first time a
+row of theirs that shows the author is written, and never changed after. It is only ever shown for an entry that
+shows its author, and the filter matches only such entries, so a handle tells nothing the author's name on the page
+does not."""
 
-import base64
-import hashlib
 import re
+import secrets
 
-#: The salt: a handle is not the hash a `sub` has anywhere else.
-SALT = "homebrew-author:"
 #: A handle's shape, as `?author=` takes it (anything else is a 422; a well-shaped unknown one finds nothing).
 HANDLE = re.compile(r"a[a-z2-7]{10}")
+#: The base32 alphabet (RFC 4648), lower case.
+ALPHABET = "abcdefghijklmnopqrstuvwxyz234567"
 
 
-def author_handle(sub: str) -> str:
-    """The public handle of the author `sub`."""
-    digest = hashlib.sha256((SALT + sub).encode("utf-8")).digest()
-    return "a" + base64.b32encode(digest).decode("ascii")[:10].lower()
+def new_handle() -> str:
+    """A fresh random handle."""
+    return "a" + "".join(secrets.choice(ALPHABET) for _ in range(10))

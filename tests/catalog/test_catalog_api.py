@@ -9,14 +9,14 @@ from typing import get_args
 
 import pytest
 from authoring.fakes import FixedClock, at
-from catalog.kind_facet_cases import CAROL, SEEDED, seeded_rows
+from catalog.kind_facet_cases import CAROL, SEEDED, UNKNOWN_HANDLE, author_handles, resolved, seeded_rows
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
 from homebrew.catalog.api.router import Kind, Sort
 from homebrew.catalog.application.service import PAGE_SIZE
-from homebrew.catalog.domain.authors import author_handle
-from homebrew.catalog.domain.catalog import KINDS, SORTS, CatalogEntry
+from homebrew.catalog.domain.authors import HANDLE
+from homebrew.catalog.domain.catalog import KINDS, SORTS, CatalogEntry, CatalogQuery
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
 from homebrew.catalog.infrastructure.postgres_catalog import POPULAR
 from homebrew.db.migrate import default_directory as migrations_directory
@@ -90,7 +90,7 @@ def test_anonymous_first_page_has_items_total_and_pages() -> None:
         "gives",
     }
     assert (first["kind"], first["version"], first["author"]) == ("spell", 2, "Аліса")
-    assert first["author_handle"] == author_handle(ALICE)
+    assert HANDLE.fullmatch(first["author_handle"])
     assert first["game_system"] is None  # a user's entry has no system marker
     assert first["added"] is None  # nobody holds it
     assert first["gives"] is None  # a spell grants nothing
@@ -209,7 +209,8 @@ def test_unknown_author_is_null() -> None:
     site.store.upsert(entry(0, author_sub="sub-gone"))
 
     item = site.get().json()["items"][0]
-    assert (item["author"], item["author_handle"]) == (None, author_handle("sub-gone"))  # shown: still findable
+    assert item["author"] is None
+    assert HANDLE.fullmatch(item["author_handle"])  # shown: still findable
 
 
 def test_renamed_author_shows_the_new_name_without_a_catalog_refresh() -> None:
@@ -856,7 +857,10 @@ def test_item_line_words_are_the_cards_words() -> None:
     assert lines.BASE_KINDS == facts.BASE_KINDS
 
 
-# --- the author's handle (plan 2026-12-02-catalog-facets, Task 3, decision D3) ---------------------------------------
+# --- the author's handle (plan 2026-12-02-catalog-facets, Task 3, decision D3 as re-ruled) --------------------------
+
+#: A well-shaped handle, the base of the wrong shapes.
+SAMPLE = "aqwwsjyrioa"
 
 
 def handles(site: Site, **params: object) -> dict[str, str | None]:
@@ -865,42 +869,56 @@ def handles(site: Site, **params: object) -> dict[str, str | None]:
     return {item["name_uk"]: item["author_handle"] for item in response.json()["items"]}
 
 
-def test_an_item_carries_its_authors_handle_only_when_the_author_is_shown() -> None:
-    found_handles = handles(kind_site())
+def handles_of(site: Site) -> dict[str, str]:
+    """`sub` → the handle the store gave that author (`kind_facet_cases.author_handles` checks them)."""
+    return author_handles(site.store.search(CatalogQuery(), 1000).items)
 
-    assert found_handles["Моя іскра"] == author_handle(ALICE)
-    assert found_handles["Вогняна куля"] == author_handle(OPEN_MATERIALS_SUB)
+
+def test_an_item_carries_its_authors_handle_only_when_the_author_is_shown() -> None:
+    site = kind_site()
+    by_author = handles_of(site)
+    found_handles = handles(site)
+
+    assert found_handles["Моя іскра"] == by_author[ALICE]
+    assert found_handles["Вогняна куля"] == by_author[OPEN_MATERIALS_SUB]
     assert found_handles["Тіньовий клинок"] is None  # Alice hides her name on this one
     assert found_handles["Мовчазний орден"] is None  # Carol hides hers everywhere
-    assert {value for value in found_handles.values() if value} == {
-        author_handle(ALICE),
-        author_handle(OPEN_MATERIALS_SUB),
-    }
+    assert {value for value in found_handles.values() if value} == {by_author[ALICE], by_author[OPEN_MATERIALS_SUB]}
 
 
 @pytest.mark.parametrize(
     ("params", "expected"),
     [
-        ({"author": author_handle(ALICE), "kind": "spell"}, ["Моя іскра"]),
-        ({"author": author_handle(ALICE), "kind": "class"}, []),  # her hidden entry never matches
-        ({"author": author_handle(ALICE), "kind": "item", "source": "players"}, ["Лати світанку"]),
-        ({"author": author_handle(OPEN_MATERIALS_SUB), "kind": "spell", "ritual": "1"}, ["Виявлення магії"]),
-        ({"author": author_handle(CAROL)}, []),  # everything hidden: as if she had nothing
-        ({"author": author_handle("sub-nobody")}, []),  # unknown: 200 and nothing, handles are not enumerable
-        ({"author": "aaaaaaaaaaa", "kind": "feat"}, []),
+        ({"author": ALICE, "kind": "spell"}, ["Моя іскра"]),  # the case names the author; the test puts the handle
+        ({"author": ALICE, "kind": "class"}, []),  # her hidden entry never matches
+        ({"author": ALICE, "kind": "item", "source": "players"}, ["Лати світанку"]),
+        ({"author": OPEN_MATERIALS_SUB, "kind": "spell", "ritual": "1"}, ["Виявлення магії"]),
+        ({"author": CAROL}, []),  # everything hidden: she has no handle to find
+        ({"author": UNKNOWN_HANDLE}, []),  # unknown: 200 and nothing, handles are not enumerable
+        ({"author": UNKNOWN_HANDLE, "kind": "feat"}, []),
         ({"author": "", "kind": "class"}, ["Мовчазний орден", "Тіньовий клинок"]),  # blank: no filter
     ],
 )
 def test_the_author_filter(params: dict, expected: list[str]) -> None:
-    assert found(kind_site(), **params) == expected
+    site = kind_site()
+    assert found(site, **resolved(params, handles_of(site))) == expected
 
 
 def test_the_author_filter_finds_every_shown_entry_of_theirs_and_nothing_else() -> None:
     site = kind_site()
+    alice = handles_of(site)[ALICE]
     mine = [s.name for s in reversed(SEEDED) if s.author == ALICE and s.show]
 
-    assert found(site, author=author_handle(ALICE)) == mine
-    assert set(handles(site, author=author_handle(ALICE)).values()) == {author_handle(ALICE)}
+    assert found(site, author=alice) == mine
+    assert set(handles(site, author=alice).values()) == {alice}
+
+
+def test_handles_are_stable_and_random_per_site() -> None:
+    """The same store keeps a handle; another store (another database) gives the same author another one."""
+    first, second = kind_site(), kind_site()
+
+    assert handles(first) == handles(first)
+    assert handles_of(first)[ALICE] != handles_of(second)[ALICE]
 
 
 @pytest.mark.parametrize(
@@ -908,10 +926,10 @@ def test_the_author_filter_finds_every_shown_entry_of_theirs_and_nothing_else() 
     [
         ALICE,  # the raw sub is never a handle
         "a",
-        author_handle(ALICE)[:-1],
-        author_handle(ALICE) + "a",
-        author_handle(ALICE).upper(),
-        "b" + author_handle(ALICE)[1:],
+        SAMPLE[:-1],
+        SAMPLE + "a",
+        SAMPLE.upper(),
+        "b" + SAMPLE[1:],
         "aqwwsjyrio1",
         "aqwwsjyrio=",
         "a" + "x" * 20,
@@ -930,17 +948,18 @@ def test_no_response_tells_an_authors_sub() -> None:
     """Shown, hidden, the open materials' author: no item, filter, count or error names a raw `sub`."""
     site = kind_site()
     site.login()
+    by_author = handles_of(site)
     subs = {s.author for s in SEEDED}
     requests = [
         {},
         {"page": 2},
         {"kind": "class"},
-        {"author": author_handle(ALICE)},
-        {"author": author_handle(CAROL)},
-        {"author": author_handle(OPEN_MATERIALS_SUB)},
+        {"author": by_author[ALICE]},
+        {"author": by_author[OPEN_MATERIALS_SUB]},
+        {"author": UNKNOWN_HANDLE},
         {"author": ALICE},
         {"author": CAROL},
-        {"kind": "class", "author": author_handle(ALICE)},
+        {"kind": "class", "author": by_author[ALICE]},
         {"q": "клинок"},
         {"sort": "name"},
     ]

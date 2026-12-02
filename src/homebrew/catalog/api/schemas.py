@@ -36,8 +36,8 @@ class CatalogItem(BaseModel):
     line: str
     #: The author's current name; `null` when they hide it or the account is unknown.
     author: str | None
-    #: The author's public handle (`authors.author_handle`: never the raw `sub`), what `?author=` takes to list their
-    #: entries; `null` when they hide their name on this entry.
+    #: The author's public handle (`authors`: a random token, never the raw `sub` nor made from it), what `?author=`
+    #: takes to list their entries; `null` when they hide their name on this entry.
     author_handle: str | None = None
     version: int
     #: Open5e's game system key of an open material (`5e-2014`, `a5e`, `5e-2024`); `null` for a user's entry. The

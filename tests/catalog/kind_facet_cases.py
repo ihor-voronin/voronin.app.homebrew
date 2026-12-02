@@ -2,12 +2,14 @@
 store (`test_catalog_service`) and PostgreSQL (`integration/test_postgres_catalog`) run the very same cases, so the
 two stores cannot drift apart. Task 2's derived facets (a spell's `cast`, a background's `skills`, a feat's
 `abilities`, a species' `darkvision`) are seeded as a read writes them. Task 3's `author` (a public handle, decision
-D3) finds only the rows that show their author: Alice hides one of hers, Carol all of hers."""
+D3) finds only the rows that show their author: Alice hides one of hers, Carol all of hers. A handle is random, made by
+the store: a case names the author by `sub`, and `resolved` puts in the handle the store's search showed for them
+(`author_handles`), or `UNKNOWN_HANDLE` when it showed none."""
 
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
-from homebrew.catalog.domain.authors import author_handle
+from homebrew.catalog.domain.authors import HANDLE
 from homebrew.catalog.domain.catalog import CatalogEntry
 from homebrew.shared.system_authors import OPEN_MATERIALS_SUB
 
@@ -112,6 +114,34 @@ def newest_first(*names: str) -> list[str]:
 OPEN = [seeded.name for seeded in SEEDED if seeded.author == OPEN_MATERIALS_SUB]
 PLAYERS = [seeded.name for seeded in SEEDED if seeded.author != OPEN_MATERIALS_SUB]
 
+#: A well-shaped handle no store gives in these tests (`new_handle` is random: 1 in 2⁵⁰).
+UNKNOWN_HANDLE = "aaaaaaaaaaa"
+
+
+def author_handles(items: list[CatalogEntry]) -> dict[str, str]:
+    """`sub` → the handle a search of the whole seeded catalog showed for that author. Only the authors with a row
+    that shows them have one (Carol has none), each a distinct well-shaped token unrelated to the `sub`, the same on
+    every row of theirs."""
+    found: dict[str, set[str]] = {}
+    for row in items:
+        assert (row.author_handle is not None) == row.show_author, row
+        if row.author_handle is not None:
+            found.setdefault(row.author_sub, set()).add(row.author_handle)
+    handles = {sub: next(iter(made)) for sub, made in found.items() if len(made) == 1}
+    assert handles.keys() == found.keys() == {ALICE, OPEN_MATERIALS_SUB}, found
+    assert len(set(handles.values())) == len(handles)
+    assert all(HANDLE.fullmatch(handle) and sub not in handle for sub, handle in handles.items())
+    return handles
+
+
+def resolved(query: dict, handles: dict[str, str]) -> dict:
+    """The case's query with its `author` (a `sub`, or already a handle) made the handle the store gave them."""
+    author = query.get("author")
+    if not author or HANDLE.fullmatch(author):
+        return query
+    return query | {"author": handles.get(author, UNKNOWN_HANDLE)}
+
+
 #: A `CatalogQuery`'s fields → what it finds, newest first.
 CASES: list[tuple[dict, list[str]]] = [
     ({"kind": "spell", "school": "evocation"}, ["Моя іскра", "Вогняна куля"]),
@@ -160,14 +190,14 @@ CASES: list[tuple[dict, list[str]]] = [
     ({"kind": "species", "darkvision": False}, ["Лісовий ельф"]),
     ({"kind": "species", "darkvision": True, "subrace": "sub"}, []),
     # Alice's shown entries (not her hidden class); Carol hides all of hers; an unknown handle finds nothing
-    ({"author": author_handle(ALICE)}, newest_first(*(s.name for s in SEEDED if s.author == ALICE and s.show))),
-    ({"author": author_handle(ALICE), "kind": "class"}, []),
-    ({"author": author_handle(ALICE), "kind": "spell", "cast": "bonus"}, ["Моя іскра"]),
-    ({"author": author_handle(ALICE), "source": "open"}, []),
-    ({"author": author_handle(CAROL)}, []),
-    ({"author": author_handle(CAROL), "kind": "class"}, []),
-    ({"author": author_handle(OPEN_MATERIALS_SUB), "kind": "spell"}, ["Виявлення магії", "Вогняна куля"]),
-    ({"author": author_handle("sub-nobody")}, []),
-    ({"author": "aaaaaaaaaaa"}, []),
+    ({"author": ALICE}, newest_first(*(s.name for s in SEEDED if s.author == ALICE and s.show))),
+    ({"author": ALICE, "kind": "class"}, []),
+    ({"author": ALICE, "kind": "spell", "cast": "bonus"}, ["Моя іскра"]),
+    ({"author": ALICE, "source": "open"}, []),
+    ({"author": CAROL}, []),
+    ({"author": CAROL, "kind": "class"}, []),
+    ({"author": OPEN_MATERIALS_SUB, "kind": "spell"}, ["Виявлення магії", "Вогняна куля"]),
+    ({"author": "sub-nobody"}, []),
+    ({"author": UNKNOWN_HANDLE}, []),
     ({"kind": "class"}, ["Мовчазний орден", "Тіньовий клинок"]),  # hidden authors' entries are listed, unnamed
 ]

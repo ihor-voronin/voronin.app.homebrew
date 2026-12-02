@@ -18,7 +18,9 @@ class CatalogStore(Protocol):
         description, the read revision and its effect facets (`READ_KEYS`; a key the entry has too takes the
         entry's value); for another
         version it has none of them until `unread` hands it to a refresh. The row's `library_count` is counted from
-        the library, never taken from `entry`."""
+        the library, never taken from `entry`. A row that shows its author gives the author a public handle
+        (`authors.new_handle`) unless they have one; a handle, once made, stays the author's (hiding the name only
+        stops showing and matching it), and never goes to a second author. `entry.author_handle` is ignored."""
         ...
 
     def recount(self, entry_id: str) -> None:
@@ -47,7 +49,8 @@ class CatalogStore(Protocol):
 
     def reassign(self, from_sub: str, to_sub: str) -> None:
         """Gives the rows of `from_sub` to `to_sub` (an account merged into another); other fields, `show_author`
-        included, stay."""
+        included, stay. `to_sub` keeps its handle, or gets one if a row now shows it; `from_sub`'s stays, finding
+        nothing."""
         ...
 
     def is_empty(self) -> bool: ...
@@ -58,7 +61,9 @@ class CatalogStore(Protocol):
         `popular` is `library_count` DESC with every number below `ADDED_SHOWN_FROM` as 0, then as `new` without
         relevance. With `in_text` and `q` a description match counts too, every name match before it whatever the
         sort (`in_text` without `q` changes nothing). `kind` matches exactly, and `query.facets()` must be contained
-        in the row's `facets` (a list facet holds the value; a row not read whole yet has no effect facets). `total`
+        in the row's `facets` (a list facet holds the value; a row not read whole yet has no effect facets); `author`
+        (a handle) matches the rows of the author it belongs to that show the author, an unknown one nothing. Each
+        item carries `author_handle` while it shows its author (and the author has one), else `None`. `total`
         counts every match (a store may stop counting at `MAX_PAGE` pages: Postgres does), `pages` = max(1,
         ceil(total / page_size)); a page past the last has empty `items` and the real `total`. `page` is already
         validated (1..MAX_PAGE) by the service."""

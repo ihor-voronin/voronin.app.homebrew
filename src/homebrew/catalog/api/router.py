@@ -5,13 +5,14 @@ is ignored); `sort` is `new` (the default: with `q` the best matches first), `na
 `attunement`, `charges` as `1`/`0`, `magic_bonus`, `base`), the kind filters (a spell's `school`, `class`, `ritual`,
 `concentration`, `cast`; an item's `type`; a subclass's `class`; a species' `subrace`, `size`, `speed`, `darkvision`; a
 feat's `prerequisite`, `ability`; an optional feature's `feature_type`; a background's `skill`; yes/no as `1`/`0`) and
-any kind's `source` (`open`, `players`), `system` and `author` (an author's public handle, `authors.author_handle`:
-well-shaped, else 422; an unknown one finds nothing) take the values the catalog knows (`effect_facets`,
-`kind_facets`), each only for the kinds `kind_facets.filters_of` gives it (without a kind: the common ones, `source`,
-`system` and `author`); anything else is 422 `invalid`. Each item carries `gives`, what its row shows of the effects
-(`null`: nothing the sheet applies, or not read yet), and `author_handle` only when the entry shows its author (no
-response ever carries a raw `sub`). Author names are joined here, at query time, through an injected callable
-(`app.state.catalog_names`, identity's batched `names`), so a rename or a hidden name shows at once.
+any kind's `source` (`open`, `players`), `system` and `author` (an author's public handle, `authors`: a random token
+the store keeps per author; well-shaped, else 422; an unknown one finds nothing) take the values the catalog knows
+(`effect_facets`, `kind_facets`), each only for the kinds `kind_facets.filters_of` gives it (without a kind: the
+common ones, `source`, `system` and `author`); anything else is 422 `invalid`. Each item carries `gives`, what its
+row shows of the effects (`null`: nothing the sheet applies, or not read yet), and `author_handle` only when the entry
+shows its author (no response ever carries a raw `sub`). Author names are joined here, at query time, through an
+injected callable (`app.state.catalog_names`, identity's batched `names`), so a rename or a hidden name shows at
+once.
 
 `GET /api/v1/catalog/kinds`: how many entries the catalog lists for each kind (the home page's «Що є в каталозі»), as
 the first page of `GET /api/v1/catalog?kind=…` counts them for a visitor without a session. They are the same for
@@ -27,7 +28,7 @@ from homebrew.catalog.api.errors import KINDS_CACHE, NO_STORE, InvalidCatalogQue
 from homebrew.catalog.api.lines import RARITIES, line
 from homebrew.catalog.api.schemas import CatalogItem, CatalogKind, CatalogKinds, CatalogResponse, gives_of
 from homebrew.catalog.application.service import MAX_PAGE
-from homebrew.catalog.domain.authors import HANDLE, author_handle
+from homebrew.catalog.domain.authors import HANDLE
 from homebrew.catalog.domain.catalog import ADDED_SHOWN_FROM, CatalogQuery
 from homebrew.catalog.domain.effect_facets import (
     ABILITIES,
@@ -286,7 +287,7 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
                 name_en=row.name_en,
                 line=line(row.category, row.facets),
                 author=names.get(row.author_sub) if row.show_author else None,
-                author_handle=author_handle(row.author_sub) if row.show_author else None,
+                author_handle=row.author_handle if row.show_author else None,
                 version=row.latest_version,
                 game_system=row.game_system,
                 added=row.library_count if row.library_count >= ADDED_SHOWN_FROM else None,

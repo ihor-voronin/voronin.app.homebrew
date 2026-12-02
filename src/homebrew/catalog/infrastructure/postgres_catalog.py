@@ -7,8 +7,8 @@ Search (see the spec, «Search»): with a query, a row matches when
   - or its words are similar: `q <% search_text` (pg_trgm word similarity ≥ `WORD_SIMILARITY`) — typos («іскар»);
   - or it contains the query: `search_text ILIKE '%q%'`, with `%`, `_` and `\\` escaped — substrings.
 Filters: `kind` exactly, `source` and `system` on the row's columns (`OPEN`; a NULL `game_system` is the 2014 rules),
-`author` on the row's generated `author_handle` (migration 0009: the domain's `author_handle` of `author_sub` while
-`show_author`, else NULL; its btree index `catalog_entries_author_handle_idx`), and every other one as
+`author` through `catalog_author_handles` (migration 0009: the handle's UNIQUE index gives the sub, then
+`author_sub = … AND show_author`), and every other one as
 `facets @> {…}` (the spell level, the rarity, the effect and kind facets: `CatalogQuery.facets`), served by the GIN
 index `catalog_entries_facets_idx` (migration 0008).
 With `in_text` a row also matches when its description's lemmas match the same tsquery (`text_lemmas`; no trigrams:
@@ -37,6 +37,7 @@ from typing import Any
 import psycopg
 from psycopg.types.json import Jsonb
 
+from homebrew.catalog.domain.authors import new_handle as random_handle
 from homebrew.catalog.domain.catalog import (
     ADDED_SHOWN_FROM,
     MAX_PAGE,
@@ -58,9 +59,11 @@ WORD_SIMILARITY = 0.5
 SEARCH_SETTINGS = (
     f"SET LOCAL statement_timeout = '2s'; SET LOCAL pg_trgm.word_similarity_threshold = {WORD_SIMILARITY}"
 )
+#: The last one is the author's handle while the row shows its author (else NULL).
 COLUMNS = (
     "entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at, "
-    "game_system, library_count"
+    "game_system, library_count, CASE WHEN show_author THEN "
+    "(SELECT h.handle FROM catalog_author_handles h WHERE h.sub = catalog_entries.author_sub) END"
 )
 #: The Ukrainian alphabet on the database's code-point collation (`C.UTF-8`, where «ґ», «є», «і», «ї» come after
 #: «я»): apostrophes dropped, lowercased, and «ґ», «є», «і», «ї» put right after «г», «е», «и», «і» as that letter
@@ -80,6 +83,11 @@ OPEN = "(game_system IS NOT NULL OR author_sub = %(open_author)s)"
 #: How many players other than the author hold an entry: `{id}` and `{author}` are its id and author's columns.
 COUNT = "(SELECT count(*) FROM library_saves s WHERE s.entry_id = {id} AND s.sub <> {author})"
 
+#: An author's handle (decision D3): made by the first upsert of a row of theirs that shows the author (`handle`
+#: below: the author and the choice come from `entries`, the token from the app's `new_handle`), kept for good: an
+#: author who has one keeps it, and a token someone has already is dropped (`ON CONFLICT DO NOTHING` on either key),
+#: so a handle never names two authors; the next write draws another. `reassign` gives the merge's target one the
+#: same way (`ENSURE_HANDLE`).
 #: Guarded: the row is written only while the entry is public, published at exactly this version and not archived
 #: (a stale read never lists a non-public entry, nor rolls a row back to an older version); while it is not public,
 #: any row it still has is deleted in the same statement. The entry's row is locked (FOR SHARE) for the statement, so
@@ -105,6 +113,10 @@ WITH live AS (
     FOR SHARE
 ), gone AS (
     DELETE FROM catalog_entries WHERE entry_id = %(id)s AND NOT EXISTS (SELECT FROM live)
+), handle AS (
+    INSERT INTO catalog_author_handles (sub, handle)
+    SELECT live.author_sub, %(handle)s FROM live WHERE live.show_author
+    ON CONFLICT DO NOTHING
 )
 INSERT INTO catalog_entries (
     entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at,
@@ -142,6 +154,11 @@ ON CONFLICT (entry_id) DO UPDATE SET
     library_count = EXCLUDED.library_count, updated_at = now()
 WHERE catalog_entries.latest_version <= EXCLUDED.latest_version
 """
+ENSURE_HANDLE = """
+INSERT INTO catalog_author_handles (sub, handle)
+SELECT %(sub)s, %(handle)s WHERE EXISTS (SELECT FROM catalog_entries WHERE author_sub = %(sub)s AND show_author)
+ON CONFLICT DO NOTHING
+"""
 #: The rows not read whole at this `READ_REVISION` (`text_lemmas` and `read_rev` are written together).
 UNREAD = "SELECT entry_id FROM catalog_entries WHERE text_lemmas IS NULL OR read_rev IS DISTINCT FROM %s"
 RECOUNT = (
@@ -161,10 +178,17 @@ WHERE counted.entry_id = c.entry_id AND c.library_count <> counted.n
 
 
 class PostgresCatalogStore:
-    def __init__(self, connection: Callable[[], AbstractContextManager[psycopg.Connection]], lemmas: Lemmas) -> None:
-        """`lemmas`: `homebrew.catalog.infrastructure.lemmas.lemmas` in production."""
+    def __init__(
+        self,
+        connection: Callable[[], AbstractContextManager[psycopg.Connection]],
+        lemmas: Lemmas,
+        new_handle: Callable[[], str] = random_handle,
+    ) -> None:
+        """`lemmas`: `homebrew.catalog.infrastructure.lemmas.lemmas` in production. `new_handle`: where authors'
+        handles come from (tests may force a collision)."""
         self._connection = connection
         self._lemmas = lemmas
+        self._new_handle = new_handle
 
     def upsert(self, entry: CatalogEntry) -> None:
         names = [entry.name_uk]
@@ -185,6 +209,7 @@ class PostgresCatalogStore:
             "read_rev": READ_REVISION,
             "read_keys": list(READ_KEYS),
             "text_lemmas": self._text_lemmas(entry.text_uk or ""),
+            "handle": self._new_handle(),
         }
         with self._connection() as conn:
             conn.execute(UPSERT, params)
@@ -221,6 +246,7 @@ class PostgresCatalogStore:
                 "UPDATE catalog_entries SET author_sub = %s, updated_at = now() WHERE author_sub = %s",
                 (to_sub, from_sub),
             )
+            conn.execute(ENSURE_HANDLE, {"sub": to_sub, "handle": self._new_handle()})
 
     def is_empty(self) -> bool:
         with self._connection() as conn:
@@ -290,8 +316,10 @@ def _match(query: CatalogQuery, lemmas: Lemmas) -> tuple[str, str | None, list[s
     if query.source is not None:  # a source neither store knows matches nothing, as `CatalogQuery.admits` says
         conditions.append({"open": OPEN, "players": f"NOT {OPEN}"}.get(query.source, "false"))
         params["open_author"] = OPEN_MATERIALS_SUB
-    if query.author is not None:  # the generated column is NULL while the author is hidden; `show_author` says it too
-        conditions.append("author_handle = %(author)s AND show_author")
+    if query.author is not None:  # an unknown handle gives NULL: nothing matches
+        conditions.append(
+            "author_sub = (SELECT h.sub FROM catalog_author_handles h WHERE h.handle = %(author)s) AND show_author"
+        )
         params["author"] = query.author
 
     text = " ".join(normalize(query.q or "").split())
@@ -337,7 +365,7 @@ def _quoted(lexeme: str) -> str:
 
 def _entry(row: tuple) -> CatalogEntry:
     entry_id, category, name_uk, name_en, facets, author_sub, show_author, latest_version, published_at = row[:9]
-    system, library_count = row[9:]
+    system, library_count, handle = row[9:]
     return CatalogEntry(
         entry_id=entry_id,
         category=category,
@@ -350,4 +378,5 @@ def _entry(row: tuple) -> CatalogEntry:
         published_at=published_at,
         game_system=system,
         library_count=library_count,
+        author_handle=handle,
     )

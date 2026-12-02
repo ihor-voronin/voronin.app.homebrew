@@ -1,8 +1,10 @@
 """An in-memory `CatalogStore`: tests, and the reference for its semantics
 (see the port's docstrings): order `published_at` DESC then `entry_id` DESC, exact `kind`, facets as `@>`, `pages`
-at least 1, a page past the end is empty with the real `total`, `source`, `system` and `author` on the row's author,
-game system and `show_author` (`CatalogQuery.admits`). Name matching is a plain substring here (with
-`in_text`, of the description too, name matches first); the Postgres store does the real (lemma) search.
+at least 1, a page past the end is empty with the real `total`, `source` and `system` on the row's author and game
+system (`CatalogQuery.admits`), authors' handles as the port says (`sub` → a `new_handle` token, made on the first
+write of a row that shows its author, a taken token dropped as the table's UNIQUE drops it). Name matching is a plain
+substring here (with `in_text`, of the description too, name matches first); the Postgres store does the real (lemma)
+search.
 `holders` says who holds an entry in their library (`library_count`: all of them but the author)."""
 
 import math
@@ -11,6 +13,7 @@ from dataclasses import replace
 from datetime import datetime
 from typing import Any
 
+from homebrew.catalog.domain.authors import new_handle as random_handle
 from homebrew.catalog.domain.catalog import (
     ADDED_SHOWN_FROM,
     READ_REVISION,
@@ -48,9 +51,15 @@ def popular(row: CatalogEntry) -> int:
 
 
 class InMemoryCatalogStore:
-    def __init__(self, holders: Callable[[str], Iterable[str]] | None = None) -> None:
-        """`holders(entry_id)`: the subs whose library holds the entry (none when not given)."""
+    def __init__(
+        self, holders: Callable[[str], Iterable[str]] | None = None, new_handle: Callable[[], str] = random_handle
+    ) -> None:
+        """`holders(entry_id)`: the subs whose library holds the entry (none when not given). `new_handle`: where
+        authors' handles come from (tests may force a collision)."""
         self._rows: dict[str, CatalogEntry] = {}
+        #: Each author's handle, `sub` → handle, kept for good.
+        self._handles: dict[str, str] = {}
+        self._new_handle = new_handle
         #: The `READ_REVISION` each row was read whole at (`None`: not read whole for its version).
         self._read: dict[str, int | None] = {}
         self._holders = holders or (lambda _: ())
@@ -65,7 +74,11 @@ class InMemoryCatalogStore:
             facets = kept | entry.facets  # the batch's own keys win
             read = self._read.get(entry.entry_id) if same else None
         self._read[entry.entry_id] = read
-        self._rows[entry.entry_id] = replace(entry, text_uk=text, facets=facets, library_count=self._count(entry))
+        self._rows[entry.entry_id] = replace(
+            entry, text_uk=text, facets=facets, library_count=self._count(entry), author_handle=None
+        )
+        if entry.show_author:
+            self._ensure_handle(entry.author_sub)
 
     def delete(self, entry_id: str) -> None:
         self._rows.pop(entry_id, None)
@@ -90,6 +103,8 @@ class InMemoryCatalogStore:
         for entry_id, row in list(self._rows.items()):
             if row.author_sub == from_sub:
                 self._rows[entry_id] = replace(row, author_sub=to_sub)
+        if any(row.author_sub == to_sub and row.show_author for row in self._rows.values()):
+            self._ensure_handle(to_sub)
 
     def ids(self) -> set[str]:
         return set(self._rows)
@@ -107,19 +122,24 @@ class InMemoryCatalogStore:
             return not needle or by_name(row) or (query.in_text and needle in (row.text_uk or "").casefold())
 
         wanted = query.facets()
+        author = next((sub for sub, handle in self._handles.items() if handle == query.author), None)
         rows = [
             row
             for row in self._ordered(query.sort)
             if (not query.kind or row.category == query.kind)
             and contains(row.facets, wanted)
-            and query.admits(row.author_sub, row.game_system, row.show_author)
+            and query.admits(row.author_sub, row.game_system)
+            and (query.author is None or (row.show_author and row.author_sub == author))
             and found(row)
         ]
         if needle and query.in_text:
             rows.sort(key=lambda row: not by_name(row))  # stable: name matches first, each group in its order
         start = (query.page - 1) * page_size
         return CatalogPage(
-            items=rows[start : start + page_size],
+            items=[
+                replace(row, author_handle=self._handles.get(row.author_sub) if row.show_author else None)
+                for row in rows[start : start + page_size]
+            ],
             page=query.page,
             pages=max(1, math.ceil(len(rows) / page_size)),
             total=len(rows),
@@ -135,6 +155,12 @@ class InMemoryCatalogStore:
         elif sort == "popular":
             rows.sort(key=popular, reverse=True)  # stable: ties stay newest first
         return rows
+
+    def _ensure_handle(self, sub: str) -> None:
+        """A handle for `sub` unless it has one; a token someone has already is dropped (`ON CONFLICT DO NOTHING`)."""
+        handle = self._new_handle()
+        if sub not in self._handles and handle not in self._handles.values():
+            self._handles[sub] = handle
 
     def _count(self, row: CatalogEntry) -> int:
         return len(set(self._holders(row.entry_id)) - {row.author_sub})

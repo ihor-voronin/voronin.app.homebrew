@@ -5,7 +5,8 @@ from dataclasses import replace
 from datetime import UTC, datetime
 
 import pytest
-from catalog.kind_facet_cases import CASES, seeded_rows
+from catalog import author_handle_scenarios as scenarios
+from catalog.kind_facet_cases import CASES, author_handles, resolved, seeded_rows
 
 from homebrew.catalog.application.service import PAGE_SIZE, RECONCILE_BATCH, CatalogService, subscribe
 from homebrew.catalog.domain.catalog import KINDS, CatalogEntry, CatalogQuery
@@ -442,8 +443,55 @@ def test_kind_filters_find_the_right_rows(world: World, query: dict, expected: l
     for seeded in seeded_rows():
         world.source.public[seeded.entry_id] = seeded
     world.service.reconcile()
+    handles = author_handles(world.service.search(CatalogQuery(), signed_in=False).items)
 
-    page = world.service.search(CatalogQuery(**query), signed_in=False)
+    page = world.service.search(CatalogQuery(**resolved(query, handles)), signed_in=False)
 
     assert [item.name_uk for item in page.items] == expected
     assert page.total == len(expected)
+
+
+# --- authors' handles (plan 2026-12-02-catalog-facets, Task 3, decision D3 as re-ruled) ------------------------------
+
+
+def memory_put(store: InMemoryCatalogStore) -> scenarios.Put:
+    def put(entry_id: str, sub: str, show: bool) -> None:
+        store.upsert(replace(row(entry_id, sub), show_author=show))
+
+    return put
+
+
+def test_handles_are_made_once_kept_and_shown_only_for_shown_rows() -> None:
+    store = InMemoryCatalogStore()
+    scenarios.handles_are_made_once_kept_and_shown_only_for_shown_rows(store, memory_put(store))
+
+
+def test_a_merge_keeps_the_targets_handle_or_gives_it_one() -> None:
+    store = InMemoryCatalogStore()
+    scenarios.a_merge_keeps_the_targets_handle_or_gives_it_one(store, memory_put(store))
+
+
+def test_a_taken_handle_is_never_given_to_another_author() -> None:
+    new_handle = scenarios.Fixed()
+    store = InMemoryCatalogStore(new_handle=new_handle)
+    scenarios.a_taken_handle_is_never_given_to_another_author(store, memory_put(store), new_handle)
+
+
+def test_handles_are_random_not_derived_from_the_sub() -> None:
+    """Two stores, the same authors and rows: different handles (a hash of the sub would give the same)."""
+    first, second = InMemoryCatalogStore(), InMemoryCatalogStore()
+    for store in (first, second):
+        memory_put(store)(scenarios.A, ALICE, True)
+
+    assert scenarios.shown(first)[scenarios.A] != scenarios.shown(second)[scenarios.A]
+
+
+def test_what_an_upsert_says_of_the_handle_is_ignored() -> None:
+    store = InMemoryCatalogStore()
+    store.upsert(replace(row(scenarios.A), author_handle="aforgedxxxx"))
+    store.upsert(replace(row(scenarios.B, "sub-hidden"), show_author=False, author_handle="ahiddenxxxx"))
+
+    handles = scenarios.shown(store)
+    assert handles[scenarios.A] != "aforgedxxxx"
+    assert handles[scenarios.B] is None
+    assert scenarios.found(store, "aforgedxxxx") == scenarios.found(store, "ahiddenxxxx") == []
