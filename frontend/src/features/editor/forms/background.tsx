@@ -37,7 +37,7 @@ export function BackgroundForm(props: FormProps) {
       <EquipmentList
         value={mech.list("starting_equipment")}
         onChange={mech.set("starting_equipment")}
-        error={mech.err("starting_equipment")}
+        errors={props.errors}
       />
       <RecordEffects {...props} category="background" />
     </>

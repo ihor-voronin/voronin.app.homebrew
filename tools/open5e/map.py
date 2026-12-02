@@ -501,8 +501,14 @@ SKILL_PROFICIENCY = re.compile(r"\bproficiency in the (.+?) skills?\b")
 LANGUAGES = re.compile(r"\byou can speak(?:, read, and write)? ([\w ,]+)", re.IGNORECASE)
 #: A language fragment that is a choice the player makes: it stays text.
 LANGUAGE_CHOICE = re.compile(r"(?:your choice of|either|one of the following)\b.*", re.IGNORECASE)
-#: A language named in one word (`Elvish`, `Erina`): dnd's key when dnd has it, else the species' own language.
+#: A language named in one word (`Elvish`, `Erina`): dnd's key when dnd has it, else an own language of
+#: `OWN_LANGUAGE_WORDS`, else unmappable.
 LANGUAGE_NAME = re.compile(r"[A-Z][a-z]+")
+#: The own languages (no dnd key) named in one word that a «Languages» trait may give, each checked against Open5e's
+#: data (Tome of Heroes: Darakhul, Erina, Mushroomfolk): any other word is a typo or a language nobody checked, never
+#: made up as `languages_custom`. One named in more words is its species' `SpeciesDefaults.own_languages`
+#: (Gearforged's Machine Speech); Void Speech is only ever one of a choice there («one of the following: …»), text.
+OWN_LANGUAGE_WORDS = ("Darakhul", "Erina", "Mushroomfolk")
 #: A fragment that is one standard language of the player's choice (`languages_any_standard`).
 LANGUAGE_ANY = re.compile(r"one (?:other|extra) language(?: of your choice)?", re.IGNORECASE)
 #: An unconditional resistance (`You have resistance to necrotic damage and poison damage`); a sentence with a
@@ -733,12 +739,12 @@ def _languages(
     name: str, text: str, defaults: SpeciesDefaults = SpeciesDefaults()
 ) -> tuple[list[str], list[str], int]:
     """dnd's languages named one word each (`Common and Elvish`), the species' own languages (a one-word name dnd has
-    no key for, `Erina`; a longer one its `defaults` name, `Machine Speech`) and how many standard languages of the
-    player's choice (`one other language of your choice`); a choice among named ones (`your choice of Common or
-    Undercommon`, `either Common or Sylvan`, `one of the following: …`) stays text (an effect), a fragment that is a
-    hint of `defaults` is its hinted pick. Any other fragment, or a «Languages» trait without the phrase, is
-    unmappable. Only the «Languages» trait is read (`you can speak only a few words of …` elsewhere is no language
-    list)."""
+    no key for that `OWN_LANGUAGE_WORDS` lists, `Erina`; a longer one its `defaults` name, `Machine Speech`) and how
+    many standard languages of the player's choice (`one other language of your choice`); a choice among named ones
+    (`your choice of Common or Undercommon`, `either Common or Sylvan`, `one of the following: …`) stays text (an
+    effect), a fragment that is a hint of `defaults` is its hinted pick. Any other fragment (a word neither dnd's nor
+    an own language, too), or a «Languages» trait without the phrase, is unmappable. Only the «Languages» trait is
+    read (`you can speak only a few words of …` elsewhere is no language list)."""
     if not name.lower().startswith("language"):
         return [], [], 0
     named, own, extra, matches = [], [], 0, list(LANGUAGES.finditer(text))
@@ -750,7 +756,7 @@ def _languages(
                 continue
             if fragment.lower() in DND_LANGUAGES + SECRET_LANGUAGES and LANGUAGE_NAME.fullmatch(fragment):
                 named.append(fragment.lower())
-            elif LANGUAGE_NAME.fullmatch(fragment) or fragment in defaults.own_languages:
+            elif fragment in OWN_LANGUAGE_WORDS or fragment in defaults.own_languages:
                 own.append(fragment)
             elif LANGUAGE_ANY.fullmatch(fragment):
                 extra += 1

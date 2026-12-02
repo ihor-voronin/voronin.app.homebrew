@@ -288,11 +288,19 @@ class _Reader:
         else:
             for clause in re.split(r",\s*(?:and )?", lowered):
                 elements = re.split(r"\s+or\s+", clause)
-                count = self._COUNTED.fullmatch(elements[0])["n"]
+                count = self._counted(elements[0])["n"]
                 if len(elements) == 1 and count is None and self._tool(clause):
                     self.lists["tools"].append(self._tool(clause))
                 else:
                     self._tool_pick(_number("one" if count in {None, "a"} else count), elements)
+
+    def _counted(self, text: str) -> re.Match[str]:
+        """`text` as «[one|two|a] [type of] <what> [of your choice]»; an empty clause (a text ending in «,» or «, and»
+        with nothing after it) is unread."""
+        match = self._COUNTED.fullmatch(text)
+        if match is None:
+            raise _Unread
+        return match
 
     def _tool(self, text: str) -> str | None:
         text = TOOL_ALIASES.get(text, text)
@@ -302,7 +310,7 @@ class _Reader:
         options: list[str] = []
         labels: list[str] = []
         for element in elements:
-            what = self._COUNTED.fullmatch(element.strip())["what"]
+            what = self._counted(element.strip())["what"]
             group = TOOL_GROUPS.get(what) or TOOL_GROUPS.get(what.removesuffix("s"))
             tool = self._tool(element.strip()) or self._tool(what)
             if group:
@@ -318,32 +326,33 @@ class _Reader:
         self.notes.append(f"{_counted(count, 'tool')} from {_either(labels)}")
 
     # --- languages ---
-    _OWN_OF_WHICH = re.compile(r"one of which is (?P<hint>.+)")
+    _OWN_OF_WHICH = re.compile(r"one of which is (?P<hint>.+)", re.IGNORECASE)
 
     def languages(self, text: str) -> None:
         """«N of your choice» is dnd's `languages_any_standard` (a standard language or the player's own text); a pick
         the book hints at is a hinted pick (`languages_custom_any`), the book's words its hint: «…, typically X» (all
-        N), «…, one of which is X» (one of N, the rest standard), «Any N (X)» (dead languages: no standard ones)."""
+        N), «…, one of which is X» (one of N, the rest standard), «Any N (X)» (dead languages: no standard ones).
+        The hint is cut from the book's own text by the match on it (case ignored), never at an offset of its lower
+        case: «İ» is two characters there."""
         lowered = text.lower()
         if lowered == "no additional languages":
             return
-        if match := re.fullmatch(r"(\w+) (?:languages? )?of your choice(?:, (?P<rest>.+))?", lowered):
-            count, rest = _number(match[1]), match["rest"]
-            said = text[len(text) - len(rest) :] if rest else ""
+        if match := re.fullmatch(r"(\w+) (?:languages? )?of your choice(?:, (?P<rest>.+))?", text, re.IGNORECASE):
+            count, rest = _number(match[1].lower()), match["rest"]
             if rest is None:
                 self.counts["languages_any_standard"] += count
-            elif rest.startswith("typically "):
-                self._hinted(count, said)
+            elif rest.lower().startswith("typically "):
+                self._hinted(count, rest)
             elif (own := self._OWN_OF_WHICH.fullmatch(rest)) and count > 1:
                 self.counts["languages_any_standard"] += count - 1
-                self._hinted(1, said[own.start("hint") :])
+                self._hinted(1, own["hint"])
             else:
                 raise _Unread
             if rest:
-                self.notes.append(f"{_counted(count, 'language')} of your choice, {said}")
-        elif match := re.fullmatch(r"any (\w+) \((?P<note>.+)\)", lowered):  # dead languages are no standard ones
-            count = _number(match[1])
-            note = text[-len(match["note"]) - 1 : -1]
+                self.notes.append(f"{_counted(count, 'language')} of your choice, {rest}")
+        elif match := re.fullmatch(r"any (\w+) \((?P<note>.+)\)", text, re.IGNORECASE):  # dead: no standard ones
+            count = _number(match[1].lower())
+            note = match["note"]
             self._hinted(count, f"any {_counted(count, 'language')}, {note}")
             self.notes.append(f"{_counted(count, 'language')} of your choice, {note}")
         else:

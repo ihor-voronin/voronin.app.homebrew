@@ -4,10 +4,11 @@ import { useState } from "react";
 import { describe, expect, it } from "vitest";
 
 import { renderAt } from "../../../test/render";
+import type { Errors } from "../draft";
 import { EquipmentList } from "./EquipmentList";
 
 /** The list with its own state, the way a form drives it; `latest()` is the last value it saved. */
-function renderList(initial: unknown[]) {
+function renderList(initial: unknown[], errors: Errors = {}) {
   let latest: unknown[] = initial;
   function Harness() {
     const [value, setValue] = useState(initial);
@@ -18,6 +19,7 @@ function renderList(initial: unknown[]) {
           latest = next;
           setValue(next);
         }}
+        errors={errors}
       />
     );
   }
@@ -79,5 +81,45 @@ describe("EquipmentList", () => {
     await userEvent.click(screen.getByRole("button", { name: "Додати предмет" }));
     await userEvent.type(screen.getByLabelText("Предмет 1"), "Torch");
     expect(latest()).toEqual([{ _: [{ item: "torch", quantity: 1 }] }, PRAYER]);
+  });
+
+  it("trims an item name when the field is left, never while it is typed", async () => {
+    const latest = renderList([]);
+
+    await userEvent.click(screen.getByRole("button", { name: "Додати предмет" }));
+    await userEvent.type(screen.getByLabelText("Предмет 1"), " Common clothes ");
+    expect(latest()).toEqual([{ _: [{ item: " common clothes ", quantity: 1 }] }]);
+    await userEvent.tab();
+
+    expect(latest()).toEqual([{ _: [{ item: "common clothes", quantity: 1 }] }]);
+  });
+
+  it("fixes the item names of an older draft when it is loaded, in every group", () => {
+    const latest = renderList([
+      { _: [{ item: "Torch", quantity: 2 }, { special: "Letter", text_uk: "Лист", quantity: 1 }, { money: { gp: 5 } }] },
+      { a: [{ item: " rope ", quantity: 1 }], b: [{ item: "Dagger", quantity: 1 }] },
+    ]);
+
+    expect(screen.getByLabelText("Предмет 1")).toHaveValue("torch");
+    expect(latest()).toEqual([
+      { _: [{ item: "torch", quantity: 2 }, { special: "Letter", text_uk: "Лист", quantity: 1 }, { money: { gp: 5 } }] },
+      { a: [{ item: "rope", quantity: 1 }], b: [{ item: "dagger", quantity: 1 }] },
+    ]);
+  });
+
+  it("leaves a loaded list that needs no fix as it is", () => {
+    const initial = [{ _: [{ item: "torch", quantity: 1 }] }, PRAYER];
+    const latest = renderList(initial);
+
+    expect(latest()).toBe(initial);
+  });
+
+  it("names the row of a publish error", () => {
+    renderList([PRAYER, { _: [{ item: "torch", quantity: 1 }, { money: { gp: 5 } }, { item: "Rope ", quantity: 1 }] }], {
+      "mechanics.starting_equipment.0": "Варіанти вибору — a, b, c… поспіль",
+      "mechanics.starting_equipment.1._.2": "Назва предмета — як у довіднику dnd",
+    });
+
+    expect(screen.getByText("Варіанти вибору — a, b, c… поспіль Рядок 3: Назва предмета — як у довіднику dnd")).toBeInTheDocument();
   });
 });

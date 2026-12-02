@@ -696,19 +696,28 @@ def test_the_records_that_waited_for_the_pin_are_checked():
     assert set(CULTURE_ENGINEERING_CANT) <= set(pinned_backgrounds())
 
 
+#: Acolyte's «either Insight or Persuasion» when the overlay does not grant it.
+ACOLYTE_SKILL_NOT_GRANTED = (
+    "data.effects.grants: the benefit lines' skill choice of 1 from insight, persuasion is not granted"
+)
+
+
 def test_a_skill_choice_not_in_the_benefit_line_is_refused():
-    """Acolyte's line says «either Insight or Persuasion»: a pick from Insight or Stealth is not the book's."""
+    """Acolyte's line says «either Insight or Persuasion»: a pick from Insight or Stealth is not the book's (and the
+    book's is then not granted)."""
     record = background_record("a5e-ag_acolyte")
     overlay = proposal(record)
     overlay["effects"]["grants"][0]["choose"]["from"] = ["insight", "stealth"]
     assert problems(overlay, record) == [
         "data.effects.grants.0.choose: a skill choice of 1 from insight, stealth is not one the benefit lines say "
-        "(skill: 1 from insight, persuasion)"
+        "(skill: 1 from insight, persuasion)",
+        ACOLYTE_SKILL_NOT_GRANTED,
     ]
     overlay["effects"]["grants"][0]["choose"] = {"count": 1, "from": "any"}
     assert problems(overlay, record) == [
         "data.effects.grants.0.choose: a skill choice of 1 from any is not one the benefit lines say "
-        "(skill: 1 from insight, persuasion)"
+        "(skill: 1 from insight, persuasion)",
+        ACOLYTE_SKILL_NOT_GRANTED,
     ]
 
 
@@ -719,12 +728,16 @@ def test_a_tool_choice_not_in_the_benefit_line_is_refused():
     overlay = proposal(record)
     [grant] = overlay["effects"]["grants"]
     grant["choose"]["from"] = [*grant["choose"]["from"], "dice set"]
-    [problem] = problems(overlay, record)
+    problem, not_granted = problems(overlay, record)
     assert problem.startswith("data.effects.grants.0.choose: a tool choice of 1 from alchemist's supplies, ")
+    assert not_granted.startswith(
+        "data.effects.grants: the benefit lines' tool choice of 1 from alchemist's supplies, "
+    )
     grant["choose"]["from"].remove("dice set")
     grant["choose"]["count"] = 2
-    [problem] = problems(overlay, record)
+    problem, not_granted = problems(overlay, record)
     assert problem.startswith("data.effects.grants.0.choose: a tool choice of 2 from ")
+    assert not_granted.endswith(" is not granted")
     grant["choose"]["count"] = 1
     assert problems(overlay, record) == []
 
@@ -762,6 +775,87 @@ def test_a_book_choice_is_granted_once():
     assert problems(overlay, record) == [
         "data.effects.grants.3.choose: a skill choice of 1 from insight, persuasion is not one the benefit lines say "
         "(skill: 1 from insight, persuasion)"
+    ]
+
+
+def test_a_book_choice_the_overlay_omits_is_refused():
+    """Acolyte's one skill from Insight or Persuasion, left out of the overlay, is a pick of the book the sheet would
+    never offer."""
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    del overlay["effects"]["grants"][0]
+    assert problems(overlay, record) == [ACOLYTE_SKILL_NOT_GRANTED]
+
+
+#: Acolyte's «+1 to Wisdom and one other ability score», as the checker names it.
+ACOLYTE_ABILITY = "ability: +1 to wis; +1 to 1 of cha, con, dex, int, str"
+
+
+def test_an_ability_increase_the_overlay_omits_is_refused():
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    fixed, choice = overlay["effects"]["grants"][1:]
+    overlay["effects"]["grants"].remove(fixed)
+    assert problems(overlay, record) == [
+        "data.effects.grants: the benefit lines' ability bonus +1 to wis is not granted"
+    ]
+    overlay["effects"]["grants"].insert(1, fixed)
+    overlay["effects"]["grants"].remove(choice)
+    assert problems(overlay, record) == [
+        "data.effects.grants: the benefit lines' ability bonus +1 to 1 of cha, con, dex, int, str is not granted"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("index", "change", "given", "said"),
+    [
+        (1, {"ability": "int"}, "+1 to int", "+1 to wis"),
+        (1, {"value": 2}, "+2 to wis", "+1 to wis"),
+        (
+            2,
+            {"choose": {"count": 2, "from": ["cha", "con", "dex", "int", "str"]}},
+            "+1 to 2 of cha, con, dex, int, str",
+            "+1 to 1 of cha, con, dex, int, str",
+        ),
+        (
+            2,
+            {"choose": {"count": 1, "from": ["cha", "con", "dex", "int", "str", "wis"]}},
+            "+1 to 1 of cha, con, dex, int, str, wis",
+            "+1 to 1 of cha, con, dex, int, str",
+        ),
+    ],
+)
+def test_an_ability_increase_not_the_books_is_refused(index, change, given, said):
+    """A wrong increase is one the lines do not say, and the book's own is then not granted."""
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    overlay["effects"]["grants"][index].update(change)
+    found = problems(overlay, record)
+    assert (
+        f"data.effects.grants.{index}: an ability bonus {given} is not one the benefit lines say ({ACOLYTE_ABILITY})"
+        in found
+    )
+    assert f"data.effects.grants: the benefit lines' ability bonus {said} is not granted" in found
+
+
+def test_an_ability_increase_of_a_background_with_no_such_line_is_refused():
+    """Court Servant (Tome of Heroes) says no ability score: an increase is made up."""
+    record = background_record("toh_court-servant")
+    overlay = proposal(record)
+    overlay["effects"]["grants"].append(
+        {"id": "ability-1", "type": "ability", "ability": "cha", "mode": "bonus", "value": 1}
+    )
+    assert problems(overlay, record) == [
+        "data.effects.grants.1: an ability bonus +1 to cha is not one the benefit lines say (none)"
+    ]
+
+
+def test_an_ability_increase_granted_twice_is_refused():
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    overlay["effects"]["grants"].append({**copy.deepcopy(overlay["effects"]["grants"][1]), "id": "ability-9"})
+    assert problems(overlay, record) == [
+        f"data.effects.grants.3: an ability bonus +1 to wis is not one the benefit lines say ({ACOLYTE_ABILITY})"
     ]
 
 

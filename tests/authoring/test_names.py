@@ -1,8 +1,10 @@
-"""No duplicate names among public species and subclasses (owner, 2026-12-01: «Заборонити збіг назв»), and a public
-species or subclass only on a public homebrew parent: the rule (`name_clash`), where the service applies it
-(publish while public, sharing made public, import), under the category's name lock, and the API's answers."""
+"""No duplicate names among public species, subclasses and backgrounds (owner, 2026-12-01: «Заборонити збіг назв»),
+and a public species or subclass only on a public homebrew parent: the rule (`name_clash`), where the service applies
+it (publish while public, sharing made public, import), under the category's name lock, and the API's answers."""
 
+import inspect
 import json
+import re
 import threading
 import time
 from dataclasses import replace
@@ -512,3 +514,11 @@ def test_api_answers_a_parent_not_public_409():
     body = response.json()
     assert body["code"] == "parent_not_public"
     assert [(p["path"], p["code"]) for p in body["problems"]] == [("data.subrace_of", "parent_not_public")]
+
+
+def test_the_service_names_every_named_category_where_backgrounds_take_the_same_paths():
+    """Backgrounds take the name lock, `_names`, `_going_public` and `_check_made_public` like species and subclasses
+    (wave 3): the service's docs say «species or subclass» only of a parent (a background has none)."""
+    source = Path(inspect.getsourcefile(AuthoringService) or "").read_text(encoding="utf-8")
+    stale = [line.strip() for line in source.splitlines() if re.search(r"species'? or subclass", line)]
+    assert [line for line in stale if "parent" not in line] == []

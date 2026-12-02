@@ -84,8 +84,8 @@ EFFECT_SPELL_UNAVAILABLE = "effect_spell_unavailable"
 #: The problem code of a species or subclass made public on a homebrew parent that is not public, published and
 #: live: dnd reads the parent through the public record endpoint.
 PARENT_NOT_PUBLIC = "parent_not_public"
-#: The problem code of a name a player already sees for another species or subclass (`NameTaken`), in an import's
-#: reasons.
+#: The problem code of a name a player already sees for another entry of a `NAMED_CATEGORIES` category (species,
+#: subclass, background; `NameTaken`), in an import's reasons.
 NAME_TAKEN = "name_taken"
 #: Where a category names a homebrew parent (`data.<field>`), and of which category: a subspecies'
 #: `homebrew/species/hb-…`, a subclass's `homebrew/class/hb-…`.
@@ -325,9 +325,10 @@ class AuthoringService:
         return PublishResult(n, True)
 
     def set_sharing(self, sub: str, entry_id: str, visibility: Visibility, show_author: bool) -> None:
-        """Sets who may read the entry. A species or subclass made public (from `link` or `private`) with a
-        published version is checked as a publish while public is: `NameTaken`, or `ParentNotPublic`. One already
-        public keeps its name (until its next publish)."""
+        """Sets who may read the entry. A `NAMED_CATEGORIES` entry (species, subclass, background) made public (from
+        `link` or `private`) with a published version is checked as a publish while public is: `NameTaken`, or
+        `ParentNotPublic` (a background has no parent). One already public keeps its name (until its next
+        publish)."""
         entry = self._own(sub, entry_id)
         visibility = Visibility(visibility)
         if visibility is Visibility.PUBLIC and entry.category in NAMED_CATEGORIES:
@@ -537,7 +538,7 @@ class AuthoringService:
                 events.append(SharingChanged(entry_id=entry_id, visibility=Visibility.PUBLIC.value, show_author=True))
             # The provenance (and `imported_at`, the last import that changed the entry) before the version: the
             # card drawn for a new version credits the new source, and older cards are dropped when it changed. The
-            # events follow the writes (one transaction for a species or subclass, under its name lock), in this
+            # events follow the writes (one transaction for a `NAMED_CATEGORIES` entry, under its name lock), in this
             # order, so a card drawn on a request in between is dropped too. Accepted gap: a run killed between the
             # writes and the events leaves the old cards of a provenance-only change (a re-run sees no change);
             # `cards.forget` of the entry, or its next version, redraws them.
@@ -562,19 +563,19 @@ class AuthoringService:
         return built
 
     def _names(self, category: str) -> AbstractContextManager[EntryStore]:
-        """The store to check names and make an entry public with: a species' or subclass's under the category's
-        name lock (`EntryStore.name_lock`: one transaction), any other category's this store as it is. Inside the
-        block only the store it yields is used (another connection would wait on the lock holders' pool), and the
-        events of what it writes go out after the block."""
+        """The store to check names and make an entry public with: a `NAMED_CATEGORIES` entry's (species, subclass,
+        background) under the category's name lock (`EntryStore.name_lock`: one transaction), any other category's
+        this store as it is. Inside the block only the store it yields is used (another connection would wait on the
+        lock holders' pool), and the events of what it writes go out after the block."""
         if category in NAMED_CATEGORIES:
             return self._store.name_lock(category)
         return nullcontext(self._store)
 
     def _going_public(self, store: EntryStore, entry_id: str, category: str, compendium: dict) -> list[Problem]:
-        """What stops the compendium record `compendium` of a species or subclass from being public: `NameTaken`
-        (raised) when a player already sees either of its names for another one of the category (`name_clash`);
-        else its homebrew parent when that is not public (`PARENT_NOT_PUBLIC`). Called inside `_names(category)`
-        with the store it yields."""
+        """What stops the compendium record `compendium` of a `NAMED_CATEGORIES` entry (species, subclass,
+        background) from being public: `NameTaken` (raised) when a player already sees either of its names for
+        another one of the category (`name_clash`); else its homebrew parent when that is not public
+        (`PARENT_NOT_PUBLIC`; a background has none). Called inside `_names(category)` with the store it yields."""
         if category not in NAMED_CATEGORIES:
             return []
         public = store.public_names(category)
@@ -602,8 +603,9 @@ class AuthoringService:
         return [Problem(f"data.{key}", PARENT_NOT_PUBLIC_MESSAGES[category].format(match[1]), PARENT_NOT_PUBLIC)]
 
     def _check_made_public(self, store: EntryStore, entry_id: str, category: str) -> None:
-        """`set_sharing` → public of a species or subclass: its latest version is checked as `_going_public`, unless
-        it is public already (it keeps its name) or has no version (its first publish checks it)."""
+        """`set_sharing` → public of a `NAMED_CATEGORIES` entry (species, subclass, background): its latest version is
+        checked as `_going_public`, unless it is public already (it keeps its name) or has no version (its first
+        publish checks it)."""
         current = store.get(entry_id)
         if current is None or current.visibility is Visibility.PUBLIC or not current.latest_version:
             return

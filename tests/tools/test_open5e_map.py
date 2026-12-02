@@ -17,6 +17,7 @@ from tools.open5e.common import DND_NAMES, INCLUDED, KIND_BY_ENDPOINT, write_jso
 from tools.open5e.map import (
     A5E_RENAMED_SUFFIX,
     BACKGROUND_FIXES,
+    OWN_LANGUAGE_WORDS,
     SpellBook,
     Unmappable,
     check_record,
@@ -745,7 +746,11 @@ def test_a_trait_with_anchored_uses_becomes_a_feature():
         "count": "proficiency_bonus",
         "per": "long",
     }
-    charge = read_species(SPECIES["toh_minotaur"])["features"][0]
+    # dnd-sheet has the Minotaur (skipped-dnd: never read in a run); its «Minotaur» language is no own language of
+    # `OWN_LANGUAGE_WORDS`, so only its traits but «Languages» are read here.
+    minotaur = copy.deepcopy(SPECIES["toh_minotaur"])
+    minotaur["traits"] = [trait for trait in minotaur["traits"] if not trait["name"].startswith("Language")]
+    charge = read_species(minotaur)["features"][0]
     assert (charge["name"], charge["uses"]) == ("Charge", {"count": "con_mod", "per": "long"})
 
 
@@ -1174,6 +1179,27 @@ def test_a_one_word_language_dnd_has_no_key_for_is_the_species_own(desc: str, la
 def test_a_language_fragment_not_read_is_unmappable(desc: str):
     with pytest.raises(Unmappable, match=r"languages? not read"):
         read_species(with_trait(SPECIES["toh_catfolk"], "Languages", desc))
+
+
+@pytest.mark.parametrize("word", ["Gnollish", "Elvsh", "Minotaur"])
+def test_a_one_word_language_neither_dnds_nor_an_own_one_is_unmappable(word: str):
+    """Only the own languages Open5e's data uses (`OWN_LANGUAGE_WORDS`) become `languages_custom`: any other word dnd
+    has no key for (a typo, a language never checked) is not made up as one."""
+    desc = f"You can speak, read, and write Common and {word}."
+    with pytest.raises(Unmappable, match=f"language not read: «{word}»"):
+        read_species(with_trait(SPECIES["toh_catfolk"], "Languages", desc))
+
+
+def test_the_own_language_words_are_the_ones_the_committed_species_use():
+    """The allow-list is the data's: every one-word own language of the committed species batches, and no other."""
+    used = {
+        language["name_en"]
+        for path in (Path(__file__).resolve().parents[2] / "content" / "open5e" / "species").glob("*.en.json")
+        for record in json.loads(path.read_text(encoding="utf-8"))["records"]
+        for language in record["draft"]["mechanics"].get("languages_custom", [])
+        if " " not in language["name_en"]
+    }
+    assert set(OWN_LANGUAGE_WORDS) == used
 
 
 def test_you_can_speak_outside_the_languages_trait_is_no_language_list():

@@ -37,7 +37,9 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
 - a background's proficiency choice (`choose` of a skill or a tool) is one its benefit lines say, read as the parser
   reads them (`tools.effects.common.background_reading`): the same category, count and options, so a pick the book
   narrows is never widened, narrowed otherwise or made up (a language pick is never one: the book's «of your choice»
-  and its hinted picks are dnd's fields, `languages_any_standard` and `languages_custom_any`);
+  and its hinted picks are dnd's fields, `languages_any_standard` and `languages_custom_any`); its ability increases
+  are the lines' (A5E's «+1 to X and one other ability score»: the ability, the pick's count and options, the value);
+  and every choice and increase the lines say is granted, once;
 - a record marked `full` whose English text has a number that no effect states (but a feature's level) is a
   warning: the coverage may be dishonest. A background's text is only its benefit lines of skills, tools, languages
   and ability scores here: its equipment, tables and story are dnd's fields or text, never an effect;
@@ -75,6 +77,7 @@ from homebrew.imports.effects import (
     resolve_spells,
 )
 from tools.effects.common import (
+    ABILITIES,
     EN_SUFFIX,
     GRANTING_BENEFITS,
     NUMBER_WORDS,
@@ -303,15 +306,29 @@ def _wave1_ids() -> frozenset[str]:
 
 
 def _choice_problems(overlay: dict, english: dict) -> list[str]:
-    """A background's proficiency choices that are not ones its benefit lines say (category, count and options);
-    each choice the lines say is granted once."""
+    """A background's proficiency choices and ability increases held to its benefit lines: every one the overlay
+    grants is one the lines say (a choice: category, count and options; an increase: the ability, or the count and
+    options of its pick, and the value), and every one the lines say is granted, once."""
     reading = background_reading(english)
     said = [(choice.category, choice.count, tuple(sorted(choice.options))) for choice in reading.choices]
     left = list(said)
+    increases = _book_increases(reading.ability_fixed, reading.ability_choice)
+    increases_left = list(increases)
     effects = overlay.get("effects")
     grants = effects.get("grants") if isinstance(effects, dict) else None
     problems = []
     for index, grant in enumerate(grants if isinstance(grants, list) else []):
+        if isinstance(grant, dict) and grant.get("type") == "ability":
+            increase = _increase(grant)
+            if increase in increases_left:
+                increases_left.remove(increase)
+                continue
+            book = "ability: " + "; ".join(map(_increase_label, increases)) if increases else "none"
+            problems.append(
+                f"data.effects.grants.{index}: an ability bonus {_increase_label(increase)} is not one the benefit "
+                f"lines say ({book})"
+            )
+            continue
         choose = grant.get("choose") if isinstance(grant, dict) else None
         if not isinstance(choose, dict) or grant.get("type") != "proficiency":
             continue
@@ -326,7 +343,48 @@ def _choice_problems(overlay: dict, english: dict) -> list[str]:
             f"data.effects.grants.{index}.choose: a {category} choice of {count} from {listed} is not one the benefit "
             f"lines say ({'; '.join(book) or 'none'})"
         )
+    problems += [
+        f"data.effects.grants: the benefit lines' {category} choice of {count} from {_listed(given)} is not granted"
+        for category, count, given in left
+    ]
+    problems += [
+        f"data.effects.grants: the benefit lines' ability bonus {_increase_label(increase)} is not granted"
+        for increase in increases_left
+    ]
     return problems
+
+
+#: An ability increase as compared: (mode, value, the ability or None, its pick's count and options or None).
+_Increase = tuple[object, object, object, object, tuple[str, ...] | None]
+
+
+def _book_increases(fixed: dict[str, int], choice: int) -> list[_Increase]:
+    """The increases the benefit lines say, as the parser grants them: a bonus to each fixed ability, and a pick of
+    `choice` abilities (+1 each) from the other ones."""
+    increases: list[_Increase] = [("bonus", value, ability, None, None) for ability, value in fixed.items()]
+    if choice:
+        others = tuple(sorted(key for key in ABILITIES.values() if key not in fixed))
+        increases.append(("bonus", 1, None, choice, others))
+    return increases
+
+
+def _increase(grant: dict) -> _Increase:
+    choose = grant.get("choose")
+    if not isinstance(choose, dict):
+        return grant.get("mode"), grant.get("value"), grant.get("ability"), None, None
+    chosen = choose.get("from")
+    options = _options(chosen if isinstance(chosen, list) else None)
+    return grant.get("mode"), grant.get("value"), None, choose.get("count"), options
+
+
+def _increase_label(increase: _Increase) -> str:
+    """`+1 to wis`, `+1 to 1 of cha, con, dex, int, str` (a mode other than a bonus is named: `set 19 to str`)."""
+    mode, value, ability, count, options = increase
+    shown = f"+{value}" if isinstance(value, int) and value >= 0 else str(value)
+    shown = shown if mode == "bonus" else f"{mode} {value}"
+    if count is None:
+        return f"{shown} to {ability}"
+    return f"{shown} to {count} of {_listed(options) if options is not None else 'any'}"
 
 
 def _own_language_problems(overlay: dict) -> list[str]:

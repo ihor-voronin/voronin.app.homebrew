@@ -195,6 +195,17 @@ def test_your_choice_of_one_from_named_tools():
     assert reading.choices == (Choice("tool", 1, ("thieves' tools", "forgery kit", "disguise kit")),)
 
 
+@pytest.mark.parametrize(
+    "desc",
+    ["Thieves’ tools,", "Thieves’ tools, and", "Either thieves’ tools or forgery kit,", "Either forgery kit,"],
+)
+def test_a_tool_list_ending_in_an_empty_clause_is_unread(desc):
+    """A text with nothing after its last «,» (or «, and») is the book's typo, not a crash of the whole map run."""
+    reading = tools(desc)
+    assert reading.unread == (desc,)
+    assert (reading.tools, reading.choices) == ((), ())
+
+
 # --- languages -----------------------------------------------------------------
 
 
@@ -249,6 +260,20 @@ def test_a_hint_longer_than_dnd_takes_is_unread(desc):
     reading = languages(desc)
     assert reading.unread == (desc,)
     assert (reading.languages_custom_any, reading.languages_any_standard) == ((), 0)
+
+
+@pytest.mark.parametrize(
+    ("desc", "count", "hint"),
+    [
+        ("One of your choice, typically İstanbul's tongue", 1, "typically İstanbul's tongue"),
+        ("Two of your choice, one of which is İgnan, the old tongue", 1, "İgnan, the old tongue"),
+        ("Any two (İgnan dialects)", 2, "any two languages, İgnan dialects"),
+    ],
+)
+def test_a_hint_is_the_books_words_when_lower_case_is_longer(desc, count, hint):
+    """«İ» is two characters in lower case: the hint is cut where the match on the book's own text says, never at an
+    offset of the lower-cased text."""
+    assert languages(desc).languages_custom_any == (hinted(count, hint),)
 
 
 def test_no_additional_languages():
