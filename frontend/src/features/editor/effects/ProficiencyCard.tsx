@@ -1,6 +1,6 @@
 import type { ReferenceKeys } from "../../../api/client";
 import { Field } from "../../../brand";
-import { OwnLanguages } from "../forms/OwnLanguages";
+import { errorsOutside, OwnLanguages } from "../forms/OwnLanguages";
 import { SKILLS } from "../skills";
 import { abilityOptions, type CardProps, ChooseFields, ChooseToggle, errorOf, KeyList } from "./controls";
 import { isObject } from "../../effects/model";
@@ -14,6 +14,9 @@ const CATEGORIES = [
   { value: "tool", label: "Інструменти", what: "інструментів" },
   { value: "language", label: "Мови", what: "мов" },
 ];
+/** The contract's bound of `keys` (`grant_proficiency`: maxItems 20), dnd's keys and the own languages together. */
+const MAX_KEYS = 20;
+const ANY_BLOCKED = "Свої мови не входять у вибір з усіх мов — приберіть їх спершу.";
 const DEGREES = [
   { value: "proficient", label: "володіння" },
   { value: "expertise", label: "компетентність (подвійний бонус майстерності)" },
@@ -56,8 +59,19 @@ export function ProficiencyCard(props: CardProps) {
   const listed: unknown[] = Array.isArray(grant.keys) ? grant.keys : [];
   const picked = listed.filter((key): key is string => typeof key === "string");
   const from: unknown[] | null = isObject(grant.choose) && Array.isArray(grant.choose.from) ? grant.choose.from : null;
-  const own = language ? (choosing ? (from ?? []) : listed).filter(isCustom) : [];
+  // The own languages and where each is (`keys.3`, `choose.from.1`): a problem under one is named by its row there.
+  const raw = language ? (choosing ? (from ?? []) : listed) : [];
+  const ownAt = raw.flatMap((value, index) => (isCustom(value) ? [index] : []));
+  const own = ownAt.map((index) => raw[index] as CustomLanguage);
+  const rowPaths = ownAt.map((index) => `${props.path}.${choosing ? "choose.from" : "keys"}.${index}`);
+  const rest = { errors: errorsOutside(props.errors, rowPaths), path: props.path };
   const count = isObject(grant.choose) && typeof grant.choose.count === "number" ? grant.choose.count : 1;
+  // Nothing is ever cut: at the bound the adds stop and say why.
+  const total = picked.length + own.length;
+  const full =
+    choosing || total < MAX_KEYS
+      ? undefined
+      : `Не більше ${MAX_KEYS} ${info.what}${total > MAX_KEYS ? `, зараз ${total}: приберіть зайві.` : ": щоб додати ще, приберіть одну."}`;
   const setOwn = (rows: unknown[] | undefined) => {
     const next = (rows ?? []).map((row) => ({ custom: row as Record<string, unknown> }));
     if (choosing) {
@@ -65,7 +79,7 @@ export function ProficiencyCard(props: CardProps) {
       onPatch({ choose: { count: Math.min(count, Math.max(1, all.length)), from: all } });
     } else {
       const all = [...picked, ...next];
-      onPatch({ keys: all.length > 0 ? all.slice(0, 20) : undefined });
+      onPatch({ keys: all.length > 0 ? all : undefined });
     }
   };
   return (
@@ -93,9 +107,14 @@ export function ProficiencyCard(props: CardProps) {
           options={options}
           allowAny
           what={info.what}
-          error={errorOf(props, "choose")}
+          error={errorOf(rest, "choose")}
           extra={own.length}
-          onChange={(choose) => onPatch({ choose: Array.isArray(choose.from) ? { ...choose, from: [...choose.from, ...own] } : choose })}
+          anyBlocked={own.length > 0 ? ANY_BLOCKED : undefined}
+          onChange={(choose) => {
+            // «З усіх мов» never takes the own languages away (its checkbox is off while there are any).
+            if (!Array.isArray(choose.from) && own.length > 0) return;
+            onPatch({ choose: Array.isArray(choose.from) ? { ...choose, from: [...choose.from, ...own] } : choose });
+          }}
         />
       ) : (
         <KeyList
@@ -103,10 +122,11 @@ export function ProficiencyCard(props: CardProps) {
           options={options}
           value={picked}
           required
-          error={errorOf(props, "keys")}
+          full={full}
+          error={errorOf(rest, "keys")}
           onChange={(next) => {
             const all = [...next, ...own];
-            onPatch({ keys: all.length > 0 ? all.slice(0, 20) : undefined });
+            onPatch({ keys: all.length > 0 ? all : undefined });
           }}
         />
       )}
@@ -114,6 +134,10 @@ export function ProficiencyCard(props: CardProps) {
         <OwnLanguages
           value={own.map((item) => item.custom)}
           onChange={setOwn}
+          errors={props.errors}
+          path={null}
+          rowPaths={rowPaths}
+          full={full}
           hint="Мова, якої немає серед мов dnd (Void Speech): лист покаже її українську назву."
         />
       ) : null}

@@ -4,16 +4,18 @@ import { useState } from "react";
 import { describe, expect, it } from "vitest";
 
 import { renderAt } from "../../../test/render";
+import type { Errors } from "../draft";
 import { HintedLanguagePicks, OwnLanguages } from "./OwnLanguages";
 
-function renderList(Component: typeof OwnLanguages | typeof HintedLanguagePicks, initial: unknown[] | undefined, error?: string) {
+function renderList(Component: typeof OwnLanguages | typeof HintedLanguagePicks, initial: unknown[] | undefined, errors?: Errors) {
   let latest: unknown[] | undefined = initial;
   function Harness() {
     const [value, setValue] = useState(initial);
     return (
       <Component
         value={value ?? []}
-        error={error}
+        errors={errors}
+        path="mechanics.languages_custom"
         onChange={(next) => {
           latest = next;
           setValue(next);
@@ -50,10 +52,15 @@ describe("OwnLanguages («Свої мови»)", () => {
     expect(last()).toBeUndefined();
   });
 
-  it("shows the server's problem in place of the hint", () => {
-    renderList(OwnLanguages, [{ name_en: "", name_uk: "x" }], "Не може бути порожнім");
+  it("shows the server's problem in place of the hint, a row's named «Рядок N»", () => {
+    renderList(OwnLanguages, [{ name_en: "a", name_uk: "x" }, { name_en: "b", name_uk: "" }], {
+      "mechanics.languages_custom": "Забагато.",
+      "mechanics.languages_custom.1.name_uk": "Не може бути порожнім.",
+      "mechanics.languages_custom_any.0.count": "Чуже.",
+    });
 
-    expect(screen.getByText("Не може бути порожнім")).toBeInTheDocument();
+    expect(screen.getByText("Забагато. Рядок 2: Не може бути порожнім.")).toBeInTheDocument();
+    expect(screen.queryByText(/Мова, якої немає серед мов dnd/)).not.toBeInTheDocument();
   });
 });
 

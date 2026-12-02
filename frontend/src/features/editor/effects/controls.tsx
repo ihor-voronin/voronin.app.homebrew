@@ -77,6 +77,7 @@ export function KeyList({
   error,
   hint,
   required,
+  full,
 }: {
   label: string;
   options: Option[];
@@ -85,9 +86,11 @@ export function KeyList({
   error?: string;
   hint?: string;
   required?: boolean;
+  /** Why no key can be added (the contract's limit reached): said in place of the select. */
+  full?: string;
 }) {
   const id = useId();
-  const left = options.filter((option) => !value.includes(option.value));
+  const left = full === undefined ? options.filter((option) => !value.includes(option.value)) : [];
   const labelOf = (key: string) => options.find((option) => option.value === key)?.label ?? key;
   const described = [error ? `${id}-err` : null, hint ? `${id}-hint` : null].filter(Boolean).join(" ") || undefined;
   return (
@@ -130,6 +133,7 @@ export function KeyList({
           ))}
         </select>
       ) : null}
+      {full !== undefined ? <p className="vo-hint">{full}</p> : null}
       {error ? (
         <p className="vo-error" id={`${id}-err`}>
           {error}
@@ -266,6 +270,7 @@ export function ChooseFields({
   what,
   error,
   extra = 0,
+  anyBlocked,
 }: {
   choose: unknown;
   onChange: (choose: { count: number; from: string[] | "any" }) => void;
@@ -276,6 +281,8 @@ export function ChooseFields({
   error?: string;
   /** Options of `from` the card edits itself (a language grant's own languages): they count, the list leaves them. */
   extra?: number;
+  /** Why «З усіх …» cannot be picked now (the own languages are not among «all»): the checkbox is off, this its hint. */
+  anyBlocked?: string;
 }) {
   const value = isObject(choose) ? choose : {};
   const count = typeof value.count === "number" ? value.count : 1;
@@ -300,6 +307,8 @@ export function ChooseFields({
         <Checkbox
           label={`З усіх ${what}`}
           checked={any}
+          disabled={anyBlocked !== undefined && !any}
+          hint={any ? undefined : anyBlocked}
           onChange={(event) => onChange({ count, from: event.target.checked ? "any" : [] })}
         />
       ) : null}
