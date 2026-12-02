@@ -209,8 +209,7 @@ def test_unknown_author_is_null() -> None:
     site.store.upsert(entry(0, author_sub="sub-gone"))
 
     item = site.get().json()["items"][0]
-    assert item["author"] is None
-    assert HANDLE.fullmatch(item["author_handle"])  # shown: still findable
+    assert (item["author"], item["author_handle"]) == (None, None)  # no name: nothing to group the entries under
 
 
 def test_renamed_author_shows_the_new_name_without_a_catalog_refresh() -> None:

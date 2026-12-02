@@ -287,7 +287,8 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
                 name_en=row.name_en,
                 line=line(row.category, row.facets),
                 author=names.get(row.author_sub) if row.show_author else None,
-                author_handle=row.author_handle if row.show_author else None,
+                # no name to link from (hidden, or the account is gone): no handle either
+                author_handle=row.author_handle if row.show_author and names.get(row.author_sub) else None,
                 version=row.latest_version,
                 game_system=row.game_system,
                 added=row.library_count if row.library_count >= ADDED_SHOWN_FROM else None,

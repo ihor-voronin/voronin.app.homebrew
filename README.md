@@ -124,6 +124,19 @@ a batch moved to a new version, or every row again after `READ_REVISION` (`catal
 a change of `effect_facets` needs. Until a row is read, the effect filters do not find it and it shows no chips. Until
 that reconcile's recount (seconds after the first start with 0007), every «додали N» is 0, so «Найчастіше додають» is
 newest first.
+Migration 0009 adds the table `catalog_author_handles` (each author's random public handle, `?author=`); it starts
+empty and the startup reconcile's batches fill it, so for those seconds no result carries `author_handle`.
+`READ_REVISION` is 3 since the catalog facets (a background's skills, a feat's abilities, a species' darkvision): the
+first start after that release reads every row whole again, and until it ends (the log line `catalog reconciled: N
+public entries in … s`) the `skill`, `ability` and `darkvision` filters find only the rows read so far.
+
+**Catalog filters** (`GET /api/v1/catalog`, the page keeps them in its URL): `q`, `in_text`, `sort` (`new`, `name`,
+`popular`), `page` and `kind`; for any kind and without one `source` (`open`, `players`), `system` (`5e-2014`, `a5e`,
+`5e-2024`) and `author` (a handle); the effect filters `effect`, `coverage`, `tag`, `spell` per kind as
+`catalog/domain/effect_facets.FILTERS` allows; spell `level`, `school`, `class`, `ritual`, `concentration`, `cast`;
+item `rarity`, `type`, `attunement`, `charges`, `magic_bonus`, `base`; subclass `class`; species `subrace`, `size`,
+`speed`, `darkvision`; feat `prerequisite`, `ability`; optional feature `feature_type`; background `skill`. Yes/no is
+`1`/`0`; a value or filter the kind does not take is 422 `invalid` (`kind_facets.filters_of`).
 
 The edge (`deploy/site.caddy`): HSTS, `nosniff`, no frames, a Content-Security-Policy (the app's own scripts, gtag
 after consent, the brand status pages' one inline script by its sha256: `python scripts/csp_hashes.py`; a test fails
@@ -302,7 +315,8 @@ Notes:
   - A record or `source` with any other key is rejected, so a misspelt field is never dropped silently. A UTF-8
     BOM is fine.
   - Any refusal of the authoring domain (contract, size, archived entry, …) rejects only its record.
-- **Rights.** The app role's DML is enough: `entries`, `entry_versions`, `entry_sources`, `catalog_entries`. The system
+- **Rights.** The app role's DML is enough: `entries`, `entry_versions`, `entry_sources`, `catalog_entries`,
+  `catalog_author_handles`. The system
   author's `users` row comes from migration 0005, so the release that adds the command must be deployed (migrated)
   first.
 - **Connections.** The app role may hold 10 connections (vps-infra's `create-project.sql`). The app's pool takes up to
