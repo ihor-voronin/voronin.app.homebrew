@@ -725,6 +725,13 @@ def kind_site() -> Site:
         ({"kind": "item", "source": "players"}, ["Лати світанку"]),
         ({"kind": "spell", "source": "open", "system": "5e-2014"}, ["Вогняна куля"]),
         ({"kind": "spell", "school": ""}, ["Моя іскра", "Виявлення магії", "Вогняна куля"]),  # blank: no filter
+        ({"kind": "spell", "cast": "bonus"}, ["Моя іскра"]),
+        ({"kind": "spell", "cast": "action", "ritual": "1"}, ["Виявлення магії"]),
+        ({"kind": "background", "skill": "history"}, ["Мудрець"]),
+        ({"kind": "background", "skill": "insight", "source": "players"}, ["Нічний перевізник"]),
+        ({"kind": "feat", "ability": "str"}, ["Важкоброньований"]),
+        ({"kind": "species", "darkvision": "1"}, ["Ельф"]),
+        ({"kind": "species", "darkvision": "0", "speed": "35"}, ["Лісовий ельф"]),
     ],
 )
 def test_kind_filters(params: dict, expected: list[str]) -> None:
@@ -747,6 +754,10 @@ def test_counts_of_the_seeded_catalog() -> None:
     assert total(kind="spell", concentration=1) + total(kind="spell", concentration=0) == 3
     assert total(kind="species", subrace="base") + total(kind="species", subrace="sub") == total(kind="species") == 2
     assert total(kind="feat", prerequisite=1) + total(kind="feat", prerequisite=0) == total(kind="feat") == 2
+    casts = ("action", "bonus", "reaction", "longer", "other")
+    assert sum(total(kind="spell", cast=cast) for cast in casts) == total(kind="spell") == 3
+    assert total(kind="species", darkvision=1) + total(kind="species", darkvision=0) == total(kind="species")
+    assert total(kind="background", skill="insight") + total(kind="background", skill="history") == 2
 
 
 @pytest.mark.parametrize(
@@ -767,6 +778,15 @@ def test_counts_of_the_seeded_catalog() -> None:
         {"kind": "species", "speed": "030"},
         {"kind": "feat", "prerequisite": "true"},
         {"kind": "optionalfeature", "feature_type": "spell"},
+        {"kind": "spell", "cast": "ritual"},
+        {"kind": "spell", "cast": "Action"},
+        {"kind": "spell", "cast": "1 дія"},
+        {"kind": "background", "skill": "juggling"},
+        {"kind": "background", "skill": "sleight of hand"},
+        {"kind": "feat", "ability": "strength"},
+        {"kind": "feat", "ability": "any"},
+        {"kind": "species", "darkvision": "60"},
+        {"kind": "species", "darkvision": "true"},
         {"source": "homebrew"},
         {"system": "5e"},
         {"system": "pf2e", "kind": "spell"},
@@ -778,6 +798,17 @@ def test_counts_of_the_seeded_catalog() -> None:
         {"kind": "species", "prerequisite": "1"},
         {"kind": "spell", "feature_type": "maneuver"},
         {"kind": "background", "size": "medium"},
+        {"kind": "item", "cast": "action"},
+        {"kind": "feat", "skill": "history"},
+        {"kind": "species", "skill": "history"},
+        {"kind": "background", "ability": "str"},
+        {"kind": "item", "ability": "str"},
+        {"kind": "feat", "darkvision": "1"},
+        {"kind": "subclass", "darkvision": "1"},
+        {"cast": "action"},
+        {"skill": "history"},
+        {"ability": "str"},
+        {"darkvision": "1"},
         {"school": "evocation"},
         {"class": "wizard"},
         {"type": "ring"},

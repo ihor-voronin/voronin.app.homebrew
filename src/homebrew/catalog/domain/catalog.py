@@ -19,7 +19,8 @@ SORTS = ("new", "name", "popular")
 KINDS = ("class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item")
 #: The revision of what a row's full read makes (the description's lemmas, `effect_facets`): a row written by an
 #: older one is read again by the next reconcile (`CatalogStore.unread`). Bump it when `effect_facets` changes.
-READ_REVISION = 2
+#: 3: a background's `skills`, a feat's `abilities`, a species' `darkvision` (plan 2026-12-02-catalog-facets).
+READ_REVISION = 3
 
 
 @dataclass(frozen=True)
@@ -72,7 +73,8 @@ class CatalogQuery:
     #: The kind filters (`kind_facets.KIND_FILTERS`; the API checks the kind and the value): a spell's `school`, one
     #: class of its lists (`classes`), `ritual`, `concentration`; an item's `item_type`; a subclass's
     #: `parent_class`; a species' `subrace`, `size`, `speed`; a feat's `prerequisite`; an optional feature's
-    #: `feature_type`. `None`: any.
+    #: `feature_type`; and the derived ones (Task 2): a spell's `cast`, one `skill` of a background's `skills`, one
+    #: `ability` of a feat's `abilities`, a species' `darkvision`. `None`: any.
     school: str | None = None
     classes: str | None = None
     ritual: bool | None = None
@@ -84,6 +86,10 @@ class CatalogQuery:
     speed: int | None = None
     prerequisite: bool | None = None
     feature_type: str | None = None
+    cast: str | None = None
+    skill: str | None = None
+    ability: str | None = None
+    darkvision: bool | None = None
     #: Any kind's: `kind_facets.SOURCES` and `SYSTEMS`, matched on the row's columns (`admits`), not its facets.
     source: str | None = None
     system: str | None = None
@@ -109,6 +115,8 @@ class CatalogQuery:
             "size": self.size,
             "speed": self.speed,
             "prerequisite": self.prerequisite,
+            "cast": self.cast,
+            "darkvision": self.darkvision,
         }
         found |= {key: value for key, value in scalars.items() if value is not None}
         lists = {
@@ -117,6 +125,8 @@ class CatalogQuery:
             "spells": self.spell,
             "classes": self.classes,
             "feature_type": self.feature_type,
+            "skills": self.skill,
+            "abilities": self.ability,
         }
         found |= {key: [value] for key, value in lists.items() if value is not None}
         return found

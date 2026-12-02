@@ -141,6 +141,7 @@ def test_public_entries_only_public_published_unarchived() -> None:
         "classes": ["sorcerer", "wizard"],
         "ritual": False,
         "concentration": False,
+        "casting_time": "1 дія",
     }
     assert (found.text_uk, found.effects_record) == (None, None)  # the list loads no bodies
     one = service.public_entry(wanted)

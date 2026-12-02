@@ -972,3 +972,55 @@ def test_kind_facets_reach_the_filters_through_the_services(pg: Postgres) -> Non
     assert found(classes="wizard") == []
     catalog.reconcile()  # a batch writes them: no read revision needed
     assert found(classes="wizard", ritual=False) == [draft.name_uk]
+
+
+# --- the derived facets (plan 2026-12-02-catalog-facets, Task 2) -----------------------------------------------------
+
+
+def test_derived_facets_reach_the_filters_through_the_services(pg: Postgres) -> None:
+    """A spell's casting time is picked in SQL (`PUBLIC`: a batch writes it); a background's skills, a feat's
+    abilities and a species' darkvision are read whole (`effect_facets` of the slice, with the mechanics' keys): rows
+    an older `READ_REVISION` wrote are read again by the reconcile."""
+    migrated(pg)
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    catalog_store = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    bus = EventBus()
+    authoring = AuthoringService(entries, JsonFormatContract.load(repo_contract_dir()), SystemClock(), bus)
+    catalog = CatalogService(catalog_store, AuthoringCatalogSource(authoring))
+    subscribe(bus, catalog)
+    fixtures = SPELL.parent
+
+    def draft(category: str) -> Draft:
+        return Draft.from_json(json.loads((fixtures / f"{category}.json").read_text(encoding="utf-8")))
+
+    spell = replace(draft("spell"), data=draft("spell").data | {"casting_time": "10 хвилин"})
+    ability = {"id": "ability-1", "type": "ability", "ability": "con", "mode": "bonus", "value": 1}
+    feat = replace(
+        draft("feat"), data={"prerequisite": None, "effects": {"format": 1, "grants": [ability], "coverage": "full"}}
+    )
+    for category, made in (("spell", spell), ("background", draft("background")), ("feat", feat)):
+        own = authoring.create(ALICE, category, made)
+        authoring.publish(ALICE, own.id)
+        authoring.set_sharing(ALICE, own.id, Visibility.PUBLIC, True)
+    species = authoring.create(ALICE, "species", draft("species"))  # mechanics: darkvision 60
+    authoring.publish(ALICE, species.id)
+    authoring.set_sharing(ALICE, species.id, Visibility.PUBLIC, True)
+
+    def found() -> list[str]:
+        queries = [
+            {"kind": "spell", "cast": "longer"},
+            {"kind": "background", "skill": "insight"},
+            {"kind": "feat", "ability": "con"},
+            {"kind": "species", "darkvision": True},
+        ]
+        return [name for query in queries for name in names(catalog_store, **query)]
+
+    every = ["Іскристий ланцюг", "Нічний перевізник", "Чуйний сон", "Інеєрод"]
+    assert found() == every
+    assert names(catalog_store, kind="species", darkvision=False) == []
+    assert names(catalog_store, kind="background", skill="history") == []
+
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:  # rows an older read revision wrote
+        connection.execute("UPDATE catalog_entries SET facets = '{}', read_rev = 2")
+    catalog.reconcile()  # a batch writes the casting time; the read revision reads the rest again
+    assert found() == every

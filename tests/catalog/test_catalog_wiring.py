@@ -130,3 +130,47 @@ def test_a_published_spell_is_found_by_its_kind_facets() -> None:
     }
     assert deps.catalog_store.search(CatalogQuery(source="players", system="5e-2014"), 24).total == 1
     assert deps.catalog_store.search(CatalogQuery(source="open"), 24).total == 0
+
+
+def fixture(category: str) -> dict:
+    return json.loads((Path(__file__).parents[1] / "authoring" / "fixtures" / f"{category}.json").read_text("utf-8"))
+
+
+def test_published_entries_are_found_by_their_derived_facets() -> None:
+    """Plan 2026-12-02-catalog-facets, Task 2: a spell's casting time (picked in SQL, `kind_facets`), a background's
+    skills, a feat's abilities and a species' darkvision (read whole, `effect_facets`, with the mechanics record's
+    keys from the slice)."""
+    deps = fake_deps(FixedClock(at(2026, 11, 30)))
+    deps.catalog_store = InMemoryCatalogStore()
+    app = create_app(make_settings(), deps=deps)
+    client = TestClient(app, base_url="https://testserver")
+    client.cookies.set("homebrew_session", app.state.auth.sign_in(IdProfile("sub-alice", "Аліса", None, "s"), "t"))
+    feat = fixture("feat")
+    ability = {"id": "ability-1", "type": "ability", "choose": {"count": 1, "from": ["dex", "wis"]}, "mode": "bonus"}
+    feat["data"] = feat["data"] | {"effects": {"format": 1, "grants": [ability | {"value": 1}], "coverage": "full"}}
+    spell = SPELL | {"data": SPELL["data"] | {"casting_time": "1 бонусна дія"}}
+    drafts = {"spell": spell, "background": fixture("background"), "feat": feat, "species": fixture("species")}
+    for category, draft in drafts.items():
+        created = client.post("/api/v1/entries", json={"category": category, "draft": draft})
+        assert created.status_code == 201, created.json()
+        entry_id = created.json()["id"]
+        assert client.post(f"/api/v1/entries/{entry_id}/publish").status_code == 200
+        client.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "public", "show_author": True})
+
+    def found(**query: object) -> list[str]:
+        return [row.category for row in deps.catalog_store.search(CatalogQuery(**query), 24).items]
+
+    assert found(kind="spell", cast="bonus") == ["spell"]
+    assert found(kind="spell", cast="action") == []
+    assert found(kind="background", skill="stealth") == ["background"]  # the fixture's mechanics: stealth, insight
+    assert found(kind="background", skill="history") == []
+    assert found(kind="feat", ability="wis") == ["feat"]
+    assert found(kind="feat", ability="str") == []
+    assert found(kind="species", darkvision=True) == ["species"]  # the fixture's mechanics: darkvision 60
+    for params in (
+        {"kind": "spell", "cast": "bonus"},
+        {"kind": "background", "skill": "insight"},
+        {"kind": "feat", "ability": "dex"},
+        {"kind": "species", "darkvision": "1"},
+    ):
+        assert client.get("/api/v1/catalog", params=params).json()["total"] == 1, params

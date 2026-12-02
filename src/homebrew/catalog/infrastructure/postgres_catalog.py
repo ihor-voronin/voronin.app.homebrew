@@ -285,8 +285,8 @@ def _match(query: CatalogQuery, lemmas: Lemmas) -> tuple[str, str | None, list[s
     if query.system is not None:
         conditions.append("coalesce(game_system, %(user_system)s) = %(system)s")
         params |= {"system": query.system, "user_system": USER_SYSTEM}
-    if query.source is not None:
-        conditions.append(OPEN if query.source == "open" else f"NOT {OPEN}")
+    if query.source is not None:  # a source neither store knows matches nothing, as `CatalogQuery.admits` says
+        conditions.append({"open": OPEN, "players": f"NOT {OPEN}"}.get(query.source, "false"))
         params["open_author"] = OPEN_MATERIALS_SUB
 
     text = " ".join(normalize(query.q or "").split())

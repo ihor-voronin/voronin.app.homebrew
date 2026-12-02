@@ -481,13 +481,17 @@ def record_effects(compendium: Mapping) -> list[dict]:
 
 #: The `data` keys of a record the catalog's effect facets read besides the features' blocks (`effects_slice`).
 SLICE_KEYS = ("effects", "item_base", "magic_bonus", "attunement")
+#: The keys of a version's mechanics record the catalog's derived facets read (a background's fixed skills, a
+#: species' darkvision: plan 2026-12-02-catalog-facets, Task 2).
+MECHANICS_SLICE_KEYS = ("skill_proficiencies", "darkvision")
 
 
-def effects_slice(compendium: Mapping) -> dict:
+def effects_slice(compendium: Mapping, mechanics: Mapping | None = None) -> dict:
     """The record cut down to what the catalog's effect facets read: `{"data": {...}}` with the `SLICE_KEYS` its `data`
     has (not null) and `homebrew.features` as `[{"has_text": bool, "effects"?: …}]`, one per feature in order: whether
     its text is not blank (a feature with text and no full block leaves the entry «частково») and its block when it
-    has one. `record_effects` of the slice gives the same grants, without the features' names and levels.
+    has one; and `mechanics` with the `MECHANICS_SLICE_KEYS` the version's mechanics record has (not null), when it
+    has any. `record_effects` of the slice gives the same grants, without the features' names and levels.
     PostgreSQL's `public_entry` builds the same in SQL (`PUBLIC_ONE`), so a refresh never loads the features' texts."""
     data = compendium.get("data") if isinstance(compendium.get("data"), dict) else {}
     sliced = {key: copy.deepcopy(data[key]) for key in SLICE_KEYS if data.get(key) is not None}
@@ -503,7 +507,13 @@ def effects_slice(compendium: Mapping) -> dict:
         found.append(feature)
     if found:
         sliced["homebrew"] = {"features": found}
-    return {"data": sliced}
+    record: dict = {"data": sliced}
+    picked = {
+        key: copy.deepcopy(mechanics[key]) for key in MECHANICS_SLICE_KEYS if (mechanics or {}).get(key) is not None
+    }
+    if picked:
+        record["mechanics"] = picked
+    return record
 
 
 def _is_int(value: Any) -> bool:

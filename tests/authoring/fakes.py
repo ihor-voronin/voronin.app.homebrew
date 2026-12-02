@@ -21,7 +21,7 @@ from homebrew.authoring.domain.entry import (
     Visibility,
 )
 from homebrew.authoring.domain.errors import StaleDraft, VersionConflict
-from homebrew.authoring.infrastructure.postgres_entries import FACET_KEYS, INT_FACETS, JSON_FACETS
+from homebrew.authoring.infrastructure.postgres_entries import CAST_PREFIX, FACET_KEYS, INT_FACETS, JSON_FACETS
 from homebrew.shared.events import DomainEvent, EventBus
 
 
@@ -78,12 +78,17 @@ class Counting:
 
 def _picked(category: str, data: dict) -> dict:
     """`PostgresEntryStore`'s facet picks (`FACET_KEYS`) in Python: a `JSON_FACETS` key as its JSON value, any other
-    as `->>` gives it (a string as is, another value as its JSON text), an `INT_FACETS` key only as a whole number."""
-    facets = {}
+    as `->>` gives it (a string as is, another value as its JSON text), an `INT_FACETS` key only as a whole number;
+    `prerequisite` whether it is a text `strip()` leaves something of, `casting_time` its first `CAST_PREFIX`
+    characters (both computed in `PUBLIC`)."""
+    facets: dict = {}
     for facet, path in FACET_KEYS.get(category, {}).items():
         value: object = data
         for key in path.split("."):
             value = value.get(key) if isinstance(value, dict) else None
+        if facet == "prerequisite":
+            facets[facet] = isinstance(value, str) and bool(value.strip())
+            continue
         if value is None:
             continue
         if facet not in JSON_FACETS and not isinstance(value, str):
@@ -92,7 +97,7 @@ def _picked(category: str, data: dict) -> dict:
             if not value.lstrip("-").isdigit():
                 continue
             value = int(value)
-        facets[facet] = value
+        facets[facet] = str(value)[:CAST_PREFIX] if facet == "casting_time" else value
     return facets
 
 
@@ -228,8 +233,12 @@ class InMemoryEntryStore:
         found = next((p for p in self.public_entries() if p.id == entry_id), None)
         if found is None:
             return None
-        compendium = self.version(entry_id, found.latest_version).compendium
-        return replace(found, text_uk=compendium.get("text_uk") or "", effects_record=effects_slice(compendium))
+        version = self.version(entry_id, found.latest_version)
+        return replace(
+            found,
+            text_uk=version.compendium.get("text_uk") or "",
+            effects_record=effects_slice(version.compendium, version.mechanics),
+        )
 
     def public_names(self, category: str) -> list[tuple[str, str, str | None]]:
         return sorted((p.id, p.name_uk, p.name_en) for p in self.public_entries() if p.category == category)

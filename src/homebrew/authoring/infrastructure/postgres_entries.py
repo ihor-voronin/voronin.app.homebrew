@@ -12,7 +12,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from homebrew.authoring.domain.draft import Draft
-from homebrew.authoring.domain.effects import SLICE_KEYS
+from homebrew.authoring.domain.effects import MECHANICS_SLICE_KEYS, SLICE_KEYS
 from homebrew.authoring.domain.entry import (
     DraftHash,
     EntrySource,
@@ -41,26 +41,6 @@ SUMMARY = (
     "v.compendium->>'name_uk', v.hash "
     "FROM entries e LEFT JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
 )
-#: `PublicEntry`: the latest version's names and facet fields picked out of its jsonb in SQL (never a body). A
-#: public entry is listed only with a published version and while not archived.
-PUBLIC = (
-    "SELECT e.id, e.author_sub, e.category, e.show_author, e.latest_version, v.published_at, "
-    "v.compendium->>'name_uk', v.compendium->>'name_en', "
-    "v.compendium->'data'->>'level', v.compendium->'data'->>'school', "
-    "v.compendium->'data'->>'rarity', v.compendium->'data'->>'item_type', s.game_system, "
-    "v.compendium->'data'->>'class', v.compendium->'data'->>'subrace_of', "
-    "v.compendium->'data'->'homebrew'->>'format', "
-    "v.compendium->'data'->'classes', v.compendium->'data'->'ritual', v.compendium->'data'->'concentration', "
-    "v.compendium->'data'->>'size', v.compendium->'data'->>'speed', v.compendium->'data'->>'prerequisite', "
-    "v.compendium->'data'->'feature_type' "
-    "FROM entries e JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
-    "LEFT JOIN entry_sources s ON s.entry_id = e.id "
-    "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
-)
-#: What the catalog's effect facets read of a record (`effects.effects_slice`, built here in SQL): the `data` keys
-#: `SLICE_KEYS` (JSON null when missing) and, per feature in order, its block and whether its text is not blank
-#: (`features`), never the features' texts themselves.
-FEATURES = "v.compendium->'data'->'homebrew'->'features'"
 #: Every character Python's `str.isspace()` counts, so what `str.strip()` removes (`effects_slice`'s blank text):
 #: PostgreSQL's `btrim` trims only spaces and its `[:space:]` misses U+001C-U+001F (and follows the locale), so
 #: the class is spelled out.
@@ -71,6 +51,34 @@ BLANK = (
 )
 #: A character that is not `BLANK`, as a regex both PostgreSQL and Python's `re` read (`\uXXXX` escapes).
 NOT_BLANK = "[^" + "".join(f"\\u{ord(char):04x}" for char in BLANK) + "]"
+#: How much of a spell's `casting_time` `PUBLIC` picks: the catalog reads it by its prefix (decision D4), so a
+#: reaction's trigger stays in the database.
+CAST_PREFIX = 32
+#: `PublicEntry`: the latest version's names and facet fields picked out of its jsonb in SQL (never a body). A
+#: public entry is listed only with a published version and while not archived. A feat's `prerequisite` is whether
+#: its text is not blank (`NOT_BLANK`, as Python's `strip()` says), never the text.
+PUBLIC = (
+    "SELECT e.id, e.author_sub, e.category, e.show_author, e.latest_version, v.published_at, "
+    "v.compendium->>'name_uk', v.compendium->>'name_en', "
+    "v.compendium->'data'->>'level', v.compendium->'data'->>'school', "
+    "v.compendium->'data'->>'rarity', v.compendium->'data'->>'item_type', s.game_system, "
+    "v.compendium->'data'->>'class', v.compendium->'data'->>'subrace_of', "
+    "v.compendium->'data'->'homebrew'->>'format', "
+    "v.compendium->'data'->'classes', v.compendium->'data'->'ritual', v.compendium->'data'->'concentration', "
+    "v.compendium->'data'->>'size', v.compendium->'data'->>'speed', "
+    "coalesce(jsonb_typeof(v.compendium->'data'->'prerequisite') = 'string' "
+    f"AND v.compendium->'data'->>'prerequisite' ~ '{NOT_BLANK}', false), "
+    "v.compendium->'data'->'feature_type', "
+    f"left(v.compendium->'data'->>'casting_time', {CAST_PREFIX}) "
+    "FROM entries e JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
+    "LEFT JOIN entry_sources s ON s.entry_id = e.id "
+    "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
+)
+#: What the catalog's effect facets read of a record (`effects.effects_slice`, built here in SQL): the `data` keys
+#: `SLICE_KEYS` (JSON null when missing), per feature in order, its block and whether its text is not blank
+#: (`features`), never the features' texts themselves, and the version's mechanics keys `MECHANICS_SLICE_KEYS`
+#: (`mechanics`, JSON null when missing).
+FEATURES = "v.compendium->'data'->'homebrew'->'features'"
 EFFECTS_SLICE = (
     "jsonb_build_object("
     + ", ".join(f"'{key}', v.compendium->'data'->'{key}'" for key in SLICE_KEYS)
@@ -78,7 +86,9 @@ EFFECTS_SLICE = (
     f"coalesce(jsonb_typeof(f.value->'text') = 'string' AND f.value->>'text' ~ '{NOT_BLANK}', false)) "
     "ORDER BY f.n), '[]') "
     f"FROM jsonb_array_elements(CASE WHEN jsonb_typeof({FEATURES}) = 'array' THEN {FEATURES} ELSE '[]' END) "
-    "WITH ORDINALITY AS f (value, n)))"
+    "WITH ORDINALITY AS f (value, n)), 'mechanics', jsonb_build_object("
+    + ", ".join(f"'{key}', v.mechanics->'{key}'" for key in MECHANICS_SLICE_KEYS)
+    + "))"
 )
 #: `PUBLIC`, then the latest version's description and its effects' slice: one entry only (`public_entry`), never the
 #: whole list.
@@ -94,7 +104,9 @@ PUBLIC_NAMES = (
 NAME_LOCK = "homebrew-names:"
 #: The facet keys each category has: facet name -> key (path) in the record's `data`, in `PUBLIC`'s order. A
 #: species' or subclass' parent and the builder's format are what dnd's catalog lists (`PublishingService.catalog`);
-#: the rest are what the catalog's filters read (`catalog.domain.kind_facets`), as the record has them.
+#: the rest are what the catalog's filters read (`catalog.domain.kind_facets`), as the record has them, but a feat's
+#: `prerequisite` is whether it has one (a bool, never missing) and a spell's `casting_time` its first `CAST_PREFIX`
+#: characters (both computed in `PUBLIC`).
 FACET_KEYS = {
     "spell": {
         "level": "level",
@@ -102,6 +114,7 @@ FACET_KEYS = {
         "classes": "classes",
         "ritual": "ritual",
         "concentration": "concentration",
+        "casting_time": "casting_time",
     },
     "item": {"rarity": "rarity", "type": "item_type"},
     "species": {"subrace_of": "subrace_of", "format": "homebrew.format", "size": "size", "speed": "speed"},
@@ -129,6 +142,7 @@ PICKED = (
     "speed",
     "prerequisite",
     "feature_type",
+    "casting_time",
 )
 
 
@@ -455,7 +469,7 @@ def _public(row: tuple) -> PublicEntry:
 
 def _effects_record(found: dict) -> dict:
     """`EFFECTS_SLICE`'s object as `effects_slice` gives it: the keys that are there, the features under
-    `homebrew.features` (a feature's `effects` only when it has a block)."""
+    `homebrew.features` (a feature's `effects` only when it has a block), `mechanics` only with a key it has."""
     data = {key: found[key] for key in SLICE_KEYS if found.get(key) is not None}
     if found.get("features"):
         data["homebrew"] = {
@@ -464,7 +478,11 @@ def _effects_record(found: dict) -> dict:
                 for feature in found["features"]
             ]
         }
-    return {"data": data}
+    record: dict = {"data": data}
+    mechanics = {key: value for key, value in (found.get("mechanics") or {}).items() if value is not None}
+    if mechanics:
+        record["mechanics"] = mechanics
+    return record
 
 
 def _entry(row: tuple) -> HomebrewEntry:

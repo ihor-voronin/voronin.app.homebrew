@@ -1,5 +1,5 @@
 """The line under a catalog result's name: the card's header in Ukrainian (`Закляття, 1-й рівень, втілення`; an item
-«рідкість · тип · база», `Предмет, рідкісний, дивовижний предмет, зброя`; any other kind: its label). The words are
+«рідкість, тип, база», `Предмет, рідкісний, дивовижний предмет, зброя`; any other kind: its label). The words are
 the card's (`homebrew.cards.domain.facts`, a test keeps them equal); this context does not import it."""
 
 KIND_UK = {

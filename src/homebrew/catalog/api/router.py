@@ -3,13 +3,13 @@ catalog); more pages need a session. `in_text=1` searches the descriptions too (
 is ignored); `sort` is `new` (the default: with `q` the best matches first), `name` or `popular` («Найчастіше
 додають», fewer than 5 players count as none). The effect filters (`effect`, `coverage`, `tag`, `spell`; an item's
 `attunement`, `charges` as `1`/`0`, `magic_bonus`, `base`), the kind filters (a spell's `school`, `class`, `ritual`,
-`concentration`; an item's `type`; a subclass's `class`; a species' `subrace`, `size`, `speed`; a feat's
-`prerequisite`; an optional feature's `feature_type`; yes/no as `1`/`0`) and any kind's `source` (`open`, `players`)
-and `system` take the values the catalog knows (`effect_facets`, `kind_facets`), each only for the kinds
-`kind_facets.filters_of` gives it (without a kind: the common ones, `source` and `system`); anything else is 422
-`invalid`. Each item carries `gives`, what its row shows of the effects (`null`: nothing the sheet applies, or not
-read yet). Author names are joined here, at query time, through an injected callable (`app.state.catalog_names`,
-identity's batched `names`), so a rename or a hidden name shows at once.
+`concentration`, `cast`; an item's `type`; a subclass's `class`; a species' `subrace`, `size`, `speed`, `darkvision`; a
+feat's `prerequisite`, `ability`; an optional feature's `feature_type`; a background's `skill`; yes/no as `1`/`0`) and
+any kind's `source` (`open`, `players`) and `system` take the values the catalog knows (`effect_facets`,
+`kind_facets`), each only for the kinds `kind_facets.filters_of` gives it (without a kind: the common ones, `source`
+and `system`); anything else is 422 `invalid`. Each item carries `gives`, what its row shows of the effects
+(`null`: nothing the sheet applies, or not read yet). Author names are joined here, at query time, through an injected
+callable (`app.state.catalog_names`, identity's batched `names`), so a rename or a hidden name shows at once.
 
 `GET /api/v1/catalog/kinds`: how many entries the catalog lists for each kind (the home page's «Що є в каталозі»), as
 the first page of `GET /api/v1/catalog?kind=…` counts them for a visitor without a session. They are the same for
@@ -26,8 +26,18 @@ from homebrew.catalog.api.lines import RARITIES, line
 from homebrew.catalog.api.schemas import CatalogItem, CatalogKind, CatalogKinds, CatalogResponse, gives_of
 from homebrew.catalog.application.service import MAX_PAGE
 from homebrew.catalog.domain.catalog import ADDED_SHOWN_FROM, CatalogQuery
-from homebrew.catalog.domain.effect_facets import BASE_KINDS, COVERAGES, GRANT_TYPES, MAGIC_BONUSES, TAGS, spell_key
+from homebrew.catalog.domain.effect_facets import (
+    ABILITIES,
+    BASE_KINDS,
+    COVERAGES,
+    GRANT_TYPES,
+    MAGIC_BONUSES,
+    SKILLS,
+    TAGS,
+    spell_key,
+)
 from homebrew.catalog.domain.kind_facets import (
+    CASTS,
     CLASSES,
     FEATURE_TYPES,
     HOMEBREW_CLASS,
@@ -89,6 +99,10 @@ FILTER_NAMES = {
     "feature_type": "різновид",
     "source": "джерело",
     "system": "система правил",
+    "cast": "час накладання",
+    "skill": "навичка",
+    "ability": "характеристика",
+    "darkvision": "темний зір",
 }
 #: The values of the yes/no filters.
 FLAGS = {"1": True, "0": False}
@@ -105,6 +119,9 @@ CLOSED = {
     "feature_type": FEATURE_TYPES,
     "source": SOURCES,
     "system": SYSTEMS,
+    "cast": CASTS,
+    "skill": SKILLS,
+    "ability": ABILITIES,
 }
 #: A walking speed as the page sends it: a whole number of feet, no leading zero.
 SPEED = re.compile(r"0|[1-9][0-9]{0,2}")
@@ -136,7 +153,7 @@ def _filter_value(name: str, value: str) -> object | None:  # noqa: PLR0911 (one
     """The filter's value as the query takes it, or `None` when the catalog does not know it."""
     if name in CLOSED:
         return value if value in CLOSED[name] else None
-    if name in {"attunement", "charges", "ritual", "concentration", "prerequisite"}:
+    if name in {"attunement", "charges", "ritual", "concentration", "prerequisite", "darkvision"}:
         return FLAGS.get(value)
     if name == "magic_bonus":
         return int(value) if value in {str(bonus) for bonus in MAGIC_BONUSES} else None
@@ -200,6 +217,10 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
     feature_type: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
     source: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
     system: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    cast: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    skill: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    ability: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    darkvision: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
 ):
     catalog = request.app.state.catalog
     if catalog is None:
@@ -235,6 +256,10 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
             "feature_type": feature_type,
             "source": source,
             "system": system,
+            "cast": cast,
+            "skill": skill,
+            "ability": ability,
+            "darkvision": darkvision,
         },
     )
     user = request.app.state.auth.current(request.cookies.get(SESSION_COOKIE))

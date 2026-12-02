@@ -1,6 +1,7 @@
 """One seeded catalog and what each kind filter finds in it (plan 2026-12-02-catalog-facets, Task 1): the in-memory
 store (`test_catalog_service`) and PostgreSQL (`integration/test_postgres_catalog`) run the very same cases, so the
-two stores cannot drift apart."""
+two stores cannot drift apart. Task 2's derived facets (a spell's `cast`, a background's `skills`, a feat's
+`abilities`, a species' `darkvision`) are seeded as a read writes them."""
 
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -31,6 +32,7 @@ SEEDED = [
             "classes": ["sorcerer", "wizard"],
             "ritual": False,
             "concentration": False,
+            "cast": "action",
         },
         OPEN_MATERIALS_SUB,
         "5e-2014",
@@ -38,25 +40,40 @@ SEEDED = [
     Seeded(
         "Виявлення магії",
         "spell",
-        {"level": 1, "school": "divination", "classes": ["bard", "wizard"], "ritual": True, "concentration": True},
+        {
+            "level": 1,
+            "school": "divination",
+            "classes": ["bard", "wizard"],
+            "ritual": True,
+            "concentration": True,
+            "cast": "action",
+        },
         OPEN_MATERIALS_SUB,
         "a5e",
     ),
     Seeded(
         "Моя іскра",
         "spell",
-        {"level": 1, "school": "evocation", "ritual": False, "concentration": True},
+        {"level": 1, "school": "evocation", "ritual": False, "concentration": True, "cast": "bonus"},
     ),
     Seeded("Перстень захисту", "item", {"rarity": "rare", "type": "ring"}, OPEN_MATERIALS_SUB, "5e-2024"),
     Seeded("Лати світанку", "item", {"rarity": "uncommon", "type": "armor"}),
     Seeded("Шлях берсерка", "subclass", {"class": "barbarian"}, OPEN_MATERIALS_SUB, "5e-2014"),
     Seeded("Мисливець тіней", "subclass", {"class": "homebrew/class/hb-aaaaaaaaaa", "format": 2}),
-    Seeded("Ельф", "species", {"subrace": "base", "size": "medium", "speed": 30}, OPEN_MATERIALS_SUB, "5e-2014"),
-    Seeded("Лісовий ельф", "species", {"subrace_of": "elf", "subrace": "sub", "speed": 35}),
-    Seeded("Важкоброньований", "feat", {"prerequisite": True}, OPEN_MATERIALS_SUB, "5e-2014"),
-    Seeded("Пильний", "feat", {"prerequisite": False}),
+    Seeded(
+        "Ельф",
+        "species",
+        {"subrace": "base", "size": "medium", "speed": 30, "darkvision": True},
+        OPEN_MATERIALS_SUB,
+        "5e-2014",
+    ),
+    Seeded("Лісовий ельф", "species", {"subrace_of": "elf", "subrace": "sub", "speed": 35, "darkvision": False}),
+    Seeded("Важкоброньований", "feat", {"prerequisite": True, "abilities": ["str"]}, OPEN_MATERIALS_SUB, "5e-2014"),
+    Seeded("Пильний", "feat", {"prerequisite": False, "abilities": []}),
     Seeded("Агонізуючий вибух", "optionalfeature", {"feature_type": ["eldritch invocation"]}),
     Seeded("Оборона", "optionalfeature", {"feature_type": ["fighting style", "maneuver"]}),
+    Seeded("Мудрець", "background", {"skills": ["arcana", "history"]}, OPEN_MATERIALS_SUB, "5e-2014"),
+    Seeded("Нічний перевізник", "background", {"skills": ["insight", "stealth"]}),
 ]
 
 
@@ -119,4 +136,19 @@ CASES: list[tuple[dict, list[str]]] = [
     ({"system": "5e-2024", "kind": "spell"}, []),
     ({"source": "players", "system": "5e-2014", "kind": "item"}, ["Лати світанку"]),
     ({"source": "open", "kind": "spell", "classes": "wizard", "level": 3}, ["Вогняна куля"]),
+    ({"source": "homebrew"}, []),  # a value neither store knows matches nothing (the API refuses it first)
+    ({"kind": "spell", "cast": "action"}, ["Виявлення магії", "Вогняна куля"]),
+    ({"kind": "spell", "cast": "bonus"}, ["Моя іскра"]),
+    ({"kind": "spell", "cast": "reaction"}, []),
+    ({"kind": "spell", "cast": "action", "ritual": True}, ["Виявлення магії"]),
+    ({"kind": "background", "skill": "history"}, ["Мудрець"]),
+    ({"kind": "background", "skill": "stealth"}, ["Нічний перевізник"]),
+    ({"kind": "background", "skill": "medicine"}, []),
+    ({"kind": "background", "skill": "insight", "source": "open"}, []),
+    ({"kind": "feat", "ability": "str"}, ["Важкоброньований"]),
+    ({"kind": "feat", "ability": "dex"}, []),
+    ({"kind": "feat", "ability": "str", "prerequisite": False}, []),
+    ({"kind": "species", "darkvision": True}, ["Ельф"]),
+    ({"kind": "species", "darkvision": False}, ["Лісовий ельф"]),
+    ({"kind": "species", "darkvision": True, "subrace": "sub"}, []),
 ]

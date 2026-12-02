@@ -17,13 +17,16 @@ class AuthoringCatalogSource:
 
     def entry(self, entry_id: str) -> CatalogEntry | None:
         """Read whole: with the description (`""` for a record without one: it has been read) and the effect facets
-        (`effect_facets` of `record_effects`, from the slice of the record authoring reads for one entry)."""
+        (`effect_facets` of `record_effects`, from the slice of the record authoring reads for one entry, its
+        mechanics keys included)."""
         public = self._authoring.public_entry(entry_id)
         if public is None:
             return None
         row = _row(public)
         record = public.effects_record or {"data": {}}
-        facets = effect_facets(row.category, row.facets.get("type"), record["data"], record_effects(record))
+        facets = effect_facets(
+            row.category, row.facets.get("type"), record["data"], record_effects(record), record.get("mechanics")
+        )
         return replace(row, text_uk=public.text_uk or "", facets=row.facets | facets)
 
     def batches(self, size: int) -> Iterator[list[CatalogEntry]]:

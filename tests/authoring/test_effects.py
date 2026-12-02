@@ -699,6 +699,26 @@ def test_effects_slice_gives_the_same_grants_without_the_texts():
     assert effects_slice({}) == {"data": {}}
 
 
+def test_effects_slice_carries_the_mechanics_keys_the_catalog_reads():
+    """A background's fixed skills and a species' darkvision (catalog facets D5, D7), from the version's mechanics
+    record; nothing else of it, and no `mechanics` key when it has none of them."""
+    mechanics = {"skill_proficiencies": ["stealth"], "darkvision": 60, "languages": ["common"], "speed": 30}
+
+    assert effects_slice({"data": {}}, mechanics) == {
+        "data": {},
+        "mechanics": {"skill_proficiencies": ["stealth"], "darkvision": 60},
+    }
+    assert effects_slice({"data": {}}, {"darkvision": 0, "skill_proficiencies": None}) == {
+        "data": {},
+        "mechanics": {"darkvision": 0},
+    }
+    assert effects_slice({"data": {}}, {"languages": []}) == {"data": {}}
+    assert effects_slice({"data": {}}, None) == {"data": {}}
+    sliced = effects_slice({"data": {}}, mechanics)
+    sliced["mechanics"]["skill_proficiencies"].append("arcana")
+    assert mechanics["skill_proficiencies"] == ["stealth"]  # a copy
+
+
 def test_effects_slice_calls_blank_what_python_strips():
     """A feature's text is blank when `strip()` leaves nothing: newlines, tabs, NBSP and the Unicode spaces too.
     PostgreSQL's `EFFECTS_SLICE` must agree on the same texts (tests/integration/test_postgres_entries.py)."""

@@ -1,17 +1,20 @@
 """The catalog's facets of a record's kind (spec 2026-12-02-granted-effects §5.1; plan 2026-12-02-catalog-facets,
-Task 1): what authoring picks out of the latest version's `data` in SQL for every public entry (`PublicEntry.facets`),
-made into the keys the filters match (`facets @>`) and the result line reads. Every reconcile batch writes them, so
-a key added here reaches every row on the next reconcile, with no `READ_REVISION` bump.
+Tasks 1 and 2): what authoring picks out of the latest version's `data` in SQL for every public entry
+(`PublicEntry.facets`), made into the keys the filters match (`facets @>`) and the result line reads. Every reconcile
+batch writes them, so a key added here reaches every row on the next reconcile, with no `READ_REVISION` bump.
 
 The keys, by kind (absent when the record has no usable value: such a row matches no filter on it):
   - spell: `level`, `school` (lower case), `classes` (whose lists, lower case, sorted), `ritual`, `concentration`
-    (bools: a record without one is neither);
+    (bools: a record without one is neither), `cast` (`cast_of` its casting time, decision D4: always one of `CASTS`);
   - item: `rarity`, `type` (`data.item_type`), lower case;
   - species: `subrace` (`base` | `sub`, from `subrace_of`), `size` (lower case), `speed` (feet, a whole number);
     `subrace_of` and the builder's `format` as authoring picks them;
   - subclass: `class` (dnd's key or `homebrew/class/<id>`, lower case) and `format`;
-  - feat: `prerequisite` (a bool: whether it has one);
+  - feat: `prerequisite` (a bool: whether it has one, as authoring picks it);
   - optionalfeature: `feature_type` (a list, lower case).
+
+A background's `skills`, a feat's `abilities` and a species' `darkvision` are read from the whole version
+(`effect_facets`); their filters are listed here with the kind's own (`KIND_FILTERS`).
 
 Besides, any row has a game system (`system_of`: a user's entry counts as the 2014 rules, homebrew's editor writes
 dnd's 2014 format) and a source (`source_of`: the open materials, or the players), from the row's own columns.
@@ -89,17 +92,28 @@ SYSTEMS = ("5e-2014", "a5e", "5e-2024")
 USER_SYSTEM = "5e-2014"
 #: The open materials (imported from Open5e by the system author) or the players' own entries (decision D2).
 SOURCES = ("open", "players")
+#: A spell's casting time (decision D4): an action, a bonus action, a reaction, minutes or hours, anything else.
+CASTS = ("action", "bonus", "reaction", "longer", "other")
+#: D4's prefixes of the Ukrainian `casting_time` (lower case, single-spaced), in order; none of them: `other`.
+CAST_PREFIXES = (
+    (re.compile(r"1 дія(?!\w)"), "action"),
+    (re.compile(r"1 бонусна дія(?!\w)"), "bonus"),
+    (re.compile(r"1 реакція(?!\w)"), "reaction"),
+    (re.compile(r"\d+ (?:хвилин[аиу]?|годин[аиу]?)(?!\w)"), "longer"),
+)
 
 #: The filters every kind takes, and without a kind too.
 ANY_FILTERS = ("source", "system")
-#: The filters of a kind's own facets (`?<name>=`). `class` is a spell's lists and a subclass's class.
+#: The filters of a kind's own facets (`?<name>=`). `class` is a spell's lists and a subclass's class; `skill`,
+#: `ability` and `darkvision` match the facets a read writes (`effect_facets`: `skills`, `abilities`, `darkvision`).
 KIND_FILTERS: dict[str, tuple[str, ...]] = {
-    "spell": ("school", "class", "ritual", "concentration"),
+    "spell": ("school", "class", "ritual", "concentration", "cast"),
     "item": ("type",),
     "subclass": ("class",),
-    "species": ("subrace", "size", "speed"),
-    "feat": ("prerequisite",),
+    "species": ("subrace", "size", "speed", "darkvision"),
+    "feat": ("prerequisite", "ability"),
     "optionalfeature": ("feature_type",),
+    "background": ("skill",),
 }
 
 
@@ -120,6 +134,7 @@ def kind_facets(category: str, picked: Mapping[str, Any]) -> dict[str, Any]:
         facets |= _words(picked, "classes")
         facets["ritual"] = picked.get("ritual") is True
         facets["concentration"] = picked.get("concentration") is True
+        facets["cast"] = cast_of(picked.get("casting_time"))
     elif category == "item":
         facets |= _word(picked, "rarity") | _word(picked, "type")
     elif category == "species":
@@ -130,10 +145,17 @@ def kind_facets(category: str, picked: Mapping[str, Any]) -> dict[str, Any]:
     elif category == "subclass":
         facets |= _word(picked, "class") | _kept(picked, "format")
     elif category == "feat":
-        facets["prerequisite"] = bool(_text(picked.get("prerequisite")))
+        facets["prerequisite"] = picked.get("prerequisite") is True
     elif category == "optionalfeature":
         facets |= _words(picked, "feature_type")
     return facets
+
+
+def cast_of(casting_time: object) -> str:
+    """A spell's cast (decision D4) from its Ukrainian casting time, by prefix: «1 дія», «1 бонусна дія», «1 реакція»
+    (with what triggers it), a number of minutes or hours; `other` for anything else, none included."""
+    text = _text(casting_time).lower()
+    return next((cast for prefix, cast in CAST_PREFIXES if prefix.match(text)), "other")
 
 
 def system_of(game_system: str | None) -> str:

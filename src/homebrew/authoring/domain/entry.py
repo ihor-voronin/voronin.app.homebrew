@@ -121,7 +121,8 @@ class PublicEntry:
     picked out of its jsonb in SQL (never a whole body). `facets` has only the keys the category has, as the record
     has them (`postgres_entries.FACET_KEYS`): spell `level`, `school`, `classes`, `ritual`, `concentration`; item
     `rarity`, `type`; species `subrace_of`, `format`, `size`, `speed`; subclass `class`, `format`; feat
-    `prerequisite`; optional feature `feature_type`. One entry (`public_entry`) also carries its description and the
+    `prerequisite` (a bool: whether it has one); optional feature `feature_type`; a spell's `casting_time` (its first
+    characters: `postgres_entries.CAST_PREFIX`). One entry (`public_entry`) also carries its description and the
     slice of its record the catalog's effect facets are made of."""
 
     id: str
@@ -139,8 +140,9 @@ class PublicEntry:
     #: `None` in the list of all of them (`public_entries` loads no bodies).
     text_uk: str | None = None
     #: The latest version's record cut down to what the catalog's effect facets read (`effects.effects_slice`):
-    #: `{"data": {effects, item_base, magic_bonus, attunement, homebrew: {features: [{effects}]}}}`, each key only when
-    #: the record has it. Read for one entry like `text_uk`; `None` in the lists.
+    #: `{"data": {effects, item_base, magic_bonus, attunement, homebrew: {features: [{effects}]}}, "mechanics"?:
+    #: {skill_proficiencies, darkvision}}`, each key only when the record (or its mechanics record) has it. Read for
+    #: one entry like `text_uk`; `None` in the lists.
     effects_record: dict[str, Any] | None = None
 
 
