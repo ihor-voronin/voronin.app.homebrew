@@ -1,9 +1,11 @@
-"""No duplicate names among public species and subclasses (owner, 2026-12-01: «Заборонити збіг назв»).
+"""No duplicate names among public species, subclasses and backgrounds (owner, 2026-12-01: «Заборонити збіг назв»;
+backgrounds since wave 3: dnd's wizard lists them the same way).
 
-dnd-sheet lists its own species and subclasses next to the public homebrew ones, each as «Українська (English)».
-A species or subclass made public may not share either name with one of the same category a player already sees
-there: its Ukrainian name is compared with the name dnd shows (`name_uk`, else `name_en`) and with the other public
-entries' Ukrainian names, its English name with dnd's `name_en`s and with the other public entries' English names.
+dnd-sheet lists its own species, subclasses and backgrounds next to the public homebrew ones, each as «Українська
+(English)». A species, subclass or background made public may not share either name with one of the same category
+a player already sees there: its Ukrainian name is compared with the name dnd shows (`name_uk`, else `name_en`) and
+with the other public entries' Ukrainian names, its English name with dnd's `name_en`s and with the other public
+entries' English names.
 Names are compared `normalise_name`d (case, apostrophes, spaces); blank names are not compared, and an entry never
 clashes with itself. Drafts and entries shared by link are not checked (the service applies this only to what
 becomes public)."""

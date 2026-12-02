@@ -141,14 +141,15 @@ class Credit:
 
 #: What a dry run keeps of an accepted entry, by category (`ImportRun`): only what a later record of the run can
 #: read. A species may be a parent (its compendium `data` and mechanics are merged); a class may be a subclass's
-#: parent and a spell a subclass's spell (their category is checked); species and subclasses are name-checked
-#: (`NAMED_CATEGORIES`). The names of all four (a `PublicEntry` has them). Nothing of any other category: a run of
-#: thousands of items keeps nothing.
+#: parent and a spell a subclass's spell (their category is checked); species, subclasses and backgrounds are
+#: name-checked (`NAMED_CATEGORIES`). The names of all five (a `PublicEntry` has them). Nothing of any other category:
+#: a run of thousands of items keeps nothing.
 RUN_KEEPS = {
     "species": ("name_uk", "name_en", "data"),
     "class": ("name_uk", "name_en"),
     "subclass": ("name_uk", "name_en"),
     "spell": ("name_uk", "name_en"),
+    "background": ("name_uk", "name_en"),
 }
 #: The draft of an entry a dry run keeps: a later record never reads another one's draft.
 _NO_DRAFT = Draft("", None, "", {}, None)
@@ -586,6 +587,8 @@ class AuthoringService:
         """The homebrew parent the record names (`PARENT_FIELDS`) when it is not a public, published, live entry of
         the parent's category: dnd fetches parents through the public record endpoint. dnd's own parents (keys)
         and records without a parent pass."""
+        if category not in PARENT_FIELDS:
+            return []  # a background has no parent
         key, parent_category = PARENT_FIELDS[category]
         data = compendium.get("data")
         ref = data.get(key) if isinstance(data, dict) else None

@@ -215,11 +215,15 @@ list items, table rows and their `|` counts, headings, `**`, single `*`); Latin-
 a Roman numeral only where the English field has it, none in `components`); the glossary's `avoid` patterns and
 homebrew's (any case), a match inside a multi-word dnd-sheet name in any case form allowed; the apostrophe `’`;
 each paragraph of 80+ characters at 60–180% of the English; the sentence count within ±15% (at least one) of the
-English; `name_uk` without parentheses and equal to dnd-sheet's (overridden) name for a name dnd-sheet has
-(`SAME_NAME_AS_DND` aside); for a species or subclass, no `name-clash`: its Ukrainian name (case, apostrophes, spaces
-ignored) is not one dnd-sheet shows, nor another record's of the batch or of the other `*.uk.json` next to it; a
-feature's name and text translated, its level and uses unchanged; every species mechanics number in the English
-text. Tests: `tests/tools/test_check.py` (a test per rule, correct Ukrainian that must pass,
+English; `name_uk` without parentheses (an A5E background renamed «<Name> (A5E)» keeps that suffix, and only it)
+and equal to dnd-sheet's (overridden) name for a name dnd-sheet has (`SAME_NAME_AS_DND` aside); for a species,
+subclass, spell, item, feat or background, no `name-clash`: its Ukrainian name (case, apostrophes, spaces ignored) is
+not one dnd-sheet shows, nor another record's of the batch or of the other `*.uk.json` next to it; a feature's name
+and text translated, its level and uses unchanged; every species mechanics number in the English text; for a
+background, its equipment unchanged but the entries' `text_uk` (English in the `.en.json`: `не перекладено` while
+it still is, or has no Ukrainian letter; the number rules apply), its feature name (`data.feature` =
+`mechanics.feature`) translated and heading its paragraph (`**<name>:**`); `**Choice by the book:**` written
+`**Вибір за книгою:**`, never dropped nor added. Tests: `tests/tools/test_check.py` (a test per rule, correct Ukrainian that must pass,
 the pinned files and overrides, the licenses, the brief's examples).
 
 Apply only the `*.uk.json` files: `content/open5e` as a whole also holds the English batches and `_excluded/`.

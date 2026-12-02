@@ -26,6 +26,11 @@ stricter, with homebrew's own rules:
   apostrophes, spaces) a name dnd-sheet shows for its own of the category (the pinned dnd reference), another
   record's of the batch, or one of the other translated batches of the kind (the `*.uk.json` next to the file);
 - a feature's name and text are translated (its level and uses stay as in the English);
+- a background's equipment stays as in the English but the `text_uk` of its entries (a `special` line, a kind with an
+  exception), which is translated like a name (`не перекладено` when still the English or with no Ukrainian
+  letter); its feature name (`data.feature`, `mechanics.feature`) is one translated name that heads its paragraph
+  of the text as in the English (`**<name>:**`);
+- `**Choice by the book:** …` is translated as `**Вибір за книгою:** …`, and only where the English has it;
 - every number of a species' `mechanics` (speed, darkvision, ability increases and choice) is in the English text
   (its traits and features): the mapper read it from there, so a number the text does not have is a mapper bug.
 """
@@ -54,6 +59,14 @@ TEXT_DATA = {
     "item": ("base_item", "group", "cost", "weight", "armor_class", "damage", "properties", "stealth", "strength"),
     "feat": ("prerequisite",),
 }
+#: A background's equipment (`mechanics.starting_equipment`): its entries' `text_uk` are the only text in it (a
+#: `special` line, a kind of equipment with an exception: English in the `.en.json`, Ukrainian in the `.uk.json`).
+EQUIPMENT = "draft.mechanics.starting_equipment"
+#: A background's feature name: in `data` and in the mechanics, one translated name.
+FEATURE_PATHS = ("draft.data.feature", "draft.mechanics.feature")
+#: The «by the book» line the mapper writes (English) and its translation.
+CHOICE_EN, CHOICE_UK = "**Choice by the book:**", "**Вибір за книгою:**"
+CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 #: The length rule applies to paragraphs at least this long in English (`Instantaneous` → `Миттєва` is fine).
 MIN_RATIO_LENGTH = 80
 RATIO = (0.6, 1.8)
@@ -360,6 +373,9 @@ def _compare(path: str, en: object, uk: object, prose: dict[str, bool], texts: l
     it is prose) are collected in `texts` for `_check_pair`."""
     if path in prose:
         texts.append((path, en, uk, prose[path]))
+    elif path.startswith(EQUIPMENT) and isinstance(en, list) and isinstance(uk, list) and len(en) == len(uk):
+        for index, (one_en, one_uk) in enumerate(zip(en, uk, strict=True)):
+            yield from _compare(f"{path}.{index}", one_en, one_uk, prose, texts)
     elif path == "draft.features" and isinstance(en, list) and isinstance(uk, list):
         if len(en) != len(uk):
             yield f"змінено {path}: вмінь було {len(en)}, стало {len(uk)}"
@@ -383,9 +399,16 @@ def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
     prose |= {f"draft.data.{field}": True for field in TEXT_DATA.get(en["kind"], ())}
     for index, _ in enumerate(en["draft"].get("features") or []):
         prose |= {f"draft.features.{index}.name": False, f"draft.features.{index}.text_uk": True}
+    names = set(_equipment_texts(en))
+    if en["kind"] == "background":
+        names |= set(FEATURE_PATHS)
+    prose |= dict.fromkeys(names, False)
     texts: list[tuple[str, object, object, bool]] = []
     yield from _compare("", en, uk, prose, texts)
     for path, english, translated, is_prose in texts:
+        if path in names and isinstance(english, str) and _untranslated(english, translated):
+            yield f"{path}: не перекладено"
+            continue
         pair = (english, translated)
         if path == "draft.name_uk" and _renamed(en) and str(translated).endswith(A5E_RENAMED_SUFFIX):
             # The suffix is the mark, not a word to translate: the name is checked without it.
@@ -397,6 +420,65 @@ def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
     name_uk = draft.get("name_uk") if isinstance(draft, dict) else None
     if isinstance(name_uk, str) and name_uk.strip():
         yield from (f"draft.name_uk: {reason}" for reason in _check_name(en, name_uk, rules))
+    if isinstance(draft, dict):
+        if en["kind"] == "background":
+            yield from _feature_name(en["draft"], draft)
+        yield from _choice_by_the_book(str(en["draft"].get("text_uk") or ""), draft.get("text_uk"))
+
+
+def _equipment_texts(en: dict) -> Iterator[str]:
+    """The paths of the `text_uk` of a background's equipment entries (`draft.mechanics.starting_equipment.0._.3`)."""
+    mechanics = en["draft"].get("mechanics")
+    groups = mechanics.get("starting_equipment") if isinstance(mechanics, dict) else None
+    for index, group in enumerate(groups if isinstance(groups, list) else []):
+        for option, entries in group.items() if isinstance(group, dict) else ():
+            for position, entry in enumerate(entries if isinstance(entries, list) else []):
+                if isinstance(entry, dict) and "text_uk" in entry:
+                    yield f"{EQUIPMENT}.{index}.{option}.{position}.text_uk"
+
+
+def _untranslated(english: str, translated: object) -> bool:
+    """A name or line still the English one, or with no Ukrainian letter."""
+    return (
+        isinstance(translated, str)
+        and bool(translated.strip())
+        and (translated.strip() == english.strip() or not CYRILLIC.search(translated))
+    )
+
+
+def _feature_name(en: dict, uk: dict) -> Iterator[str]:
+    """A background's feature name: one translation in `data.feature` and `mechanics.feature`, heading its paragraph
+    of the text as the English one heads it (`**<name>:**`)."""
+    data, mechanics = uk.get("data"), uk.get("mechanics")
+    name = data.get("feature") if isinstance(data, dict) else None
+    other = mechanics.get("feature") if isinstance(mechanics, dict) else None
+    if isinstance(mechanics, dict) and other != name:
+        yield f"draft.mechanics.feature: має збігатися з draft.data.feature («{_shown(name)}»)"
+    english = (en.get("data") or {}).get("feature")
+    text = uk.get("text_uk")
+    if (
+        isinstance(english, str)
+        and f"**{english}:**" in str(en.get("text_uk") or "")
+        and isinstance(name, str)
+        and name.strip()
+        and isinstance(text, str)
+        and f"**{name}:**" not in text
+    ):
+        yield f"draft.text_uk: немає заголовка «**{name}:**» — назва особливості з draft.data.feature"
+
+
+def _choice_by_the_book(en: str, uk: object) -> Iterator[str]:
+    """`**Choice by the book:** …` is translated as `**Вибір за книгою:** …`, and only where the English has it."""
+    if not isinstance(uk, str):
+        return
+    has_en = any(block.lstrip().startswith(CHOICE_EN) for block in _paragraphs(en))
+    has_uk = any(block.lstrip().startswith(CHOICE_UK) for block in _paragraphs(uk))
+    if CHOICE_EN in uk:
+        yield f"draft.text_uk: «{CHOICE_EN}» — пишіть «{CHOICE_UK}»"
+    elif has_en and not has_uk:
+        yield f"draft.text_uk: немає рядка «{CHOICE_UK} …»: в англійському він є"
+    if has_uk and not has_en:
+        yield f"draft.text_uk: зайвий рядок «{CHOICE_UK}»: в англійському його немає"
 
 
 def _check_pair(en: object, uk: object, rules: Rules, *, prose: bool, roman: bool) -> Iterator[str]:
