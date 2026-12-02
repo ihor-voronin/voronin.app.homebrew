@@ -487,6 +487,47 @@ def test_a_block_with_both_key_and_choice_says_choose_one(contract):
     assert [(problem.path, problem.code) for problem in found] == [("data.effects.grants.0", EFFECT_INVALID)]
 
 
+# --- dnd e78fb62: a bonus may let the player choose its target ---------------------------------------------------
+
+PASSIVES = ["passive:perception", "passive:investigation", "passive:insight"]
+#: A5E Haunted's Silent Aid: +2 to the passive Perception, Investigation or Insight, the player's choice.
+SILENT_AID = {"id": "aid", "type": "bonus", "value": 2, "choose": {"count": 1, "from": PASSIVES}}
+
+
+def background_with(*grants: dict) -> Draft:
+    background = fixture("background")
+    return replace(background, data={**background.data, "effects": block(*grants)})
+
+
+def test_a_bonus_may_let_the_player_choose_its_target(contract):
+    shuffled = {"choose": {"from": PASSIVES, "count": 1}, "value": 2, "type": "bonus", "id": "aid"}
+
+    built = build_records(ENTRY_ID, "background", background_with(shuffled), contract)
+
+    assert isinstance(built, tuple), built
+    [grant] = built[0]["data"]["effects"]["grants"]
+    assert grant == SILENT_AID
+    assert list(grant) == ["id", "type", "value", "choose"]
+    assert list(grant["choose"]) == ["count", "from"]
+
+
+@pytest.mark.parametrize(
+    ("grant", "path"),
+    [
+        ({**SILENT_AID, "target": "initiative"}, "data.effects.grants.0"),  # a target or a choice, not both
+        ({key: value for key, value in SILENT_AID.items() if key != "choose"}, "data.effects.grants.0.target"),
+        ({**SILENT_AID, "choose": {"count": 1, "from": "any"}}, "data.effects.grants.0.choose.from"),  # no «any»
+        (
+            {**SILENT_AID, "choose": {"count": 1, "from": ["passive:perception", "luck"]}},
+            "data.effects.grants.0.choose.from.1",
+        ),
+        ({**SILENT_AID, "choose": {"count": 4, "from": PASSIVES}}, "data.effects.grants.0.choose.count"),
+    ],
+)
+def test_a_bonus_choice_is_of_the_bonus_targets(contract, grant, path):
+    assert problems("background", background_with(grant), contract) == [(path, EFFECT_INVALID)]
+
+
 # --- spells the effects name: only public, published, live homebrew spells (Review Focus 3) --
 
 

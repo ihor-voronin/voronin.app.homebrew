@@ -309,6 +309,36 @@ describe("EffectsBlock", () => {
     expect(screen.getByText("Рятівні кидки + бонус майстерності — від предмета «Посох»")).toBeInTheDocument();
   });
 
+  it("bonus: «На вибір гравця» offers targets of dnd's list, of which the player picks one (dnd e78fb62)", async () => {
+    const last = renderBlock();
+    await add("Бонуси");
+    await loaded();
+    const bonus = card("Ефект 1: Бонус");
+    await userEvent.selectOptions(bonus.getByLabelText("До чого"), "passive:perception");
+
+    await userEvent.click(bonus.getByRole("checkbox", { name: /На вибір гравця/ }));
+    expect(grantOf(last)).toEqual({ id: newId("bonus"), type: "bonus", value: 1, choose: { count: 1, from: ["passive:perception"] } });
+    expect(bonus.queryByLabelText("До чого")).not.toBeInTheDocument();
+    const add_ = bonus.getByLabelText("До чого (гравець обирає одне): додати");
+    expect(within(add_).getByRole("option", { name: "Пасивна навичка: Розслідування" })).toBeInTheDocument();
+    await userEvent.selectOptions(add_, "passive:investigation");
+    await userEvent.selectOptions(bonus.getByLabelText("До чого (гравець обирає одне): додати"), "passive:insight");
+    expect(grantOf(last).choose).toEqual({ count: 1, from: ["passive:perception", "passive:investigation", "passive:insight"] });
+    expect(
+      screen.getByText("Пасивна навичка (1 на вибір: Спостережливість, Розслідування, Проникливість) +1 — від предмета «Посох»"),
+    ).toBeInTheDocument();
+
+    await userEvent.click(bonus.getByRole("checkbox", { name: /На вибір гравця/ }));
+    expect(grantOf(last)).toEqual({ id: newId("bonus"), type: "bonus", target: "passive:perception", value: 1 });
+  });
+
+  it("bonus: a choice's problem from the server is shown at the list of targets", () => {
+    const grant: Grant = { id: "aid", type: "bonus", value: 2, choose: { count: 1, from: ["passive:perception"] } };
+    renderBlock({ format: 1, grants: [grant], coverage: "full" }, { errors: { "data.effects.grants.0.choose.from.0": "Недопустиме значення" } });
+
+    expect(card("Ефект 1: Бонус").getByText("Недопустиме значення")).toBeInTheDocument();
+  });
+
   it("a conditional numeric effect becomes a note at its place, with a fresh id (decision 9)", async () => {
     const last = renderBlock();
     await add("Клас захисту");

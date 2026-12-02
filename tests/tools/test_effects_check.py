@@ -696,6 +696,53 @@ def test_the_records_that_waited_for_the_pin_are_checked():
     assert set(CULTURE_ENGINEERING_CANT) <= set(pinned_backgrounds())
 
 
+#: Haunted's Silent Aid (dnd e78fb62): +2 to the passive Perception, Investigation or Insight, the player's choice.
+SILENT_AID = {
+    "id": "bonus-1",
+    "type": "bonus",
+    "value": 2,
+    "choose": {"count": 1, "from": ["passive:perception", "passive:investigation", "passive:insight"]},
+}
+
+
+def test_a_bonus_choice_is_held_to_the_text_like_any_bonus():
+    """A bonus whose target the player picks passes the pinned contract, and its value is a number of the English
+    text like any bonus's: Haunted's +2, never a 12 the text does not have (its tables number 1 to 10)."""
+    record = background_record("a5e-gpg_haunted")
+    overlay = proposal(record)
+    grants = overlay["effects"]["grants"]
+    grants.append(copy.deepcopy(SILENT_AID))
+    assert problems(overlay, record, ukrainian(record)) == []
+
+    grants[-1]["value"] = 12
+
+    assert problems(overlay, record, ukrainian(record)) == [
+        f"data.effects.grants.{len(grants) - 1}.value: 12 is not in the English text"
+    ]
+
+
+def test_haunted_ships_silent_aid_as_a_bonus_choice_and_is_full():
+    """The committed overlay: Silent Aid is the bonus, no note and no note about it; the block and the record are
+    `full`, and the batch checks clean."""
+    path = Path(__file__).parents[2] / "content" / "open5e" / "background" / "a5e-gpg-001.effects.json"
+    [haunted] = [record for record in read_json(path)["records"] if record["source_key"] == "a5e-gpg_haunted"]
+
+    assert haunted["effects"]["grants"][-1] == SILENT_AID
+    assert all(grant["type"] != "note" for grant in haunted["effects"]["grants"])
+    assert (haunted["effects"]["coverage"], haunted["coverage"], haunted["notes"]) == ("full", "full", [])
+    assert check_file(path) == []
+
+
+def test_a_bonus_choice_out_of_the_bonus_targets_is_refused():
+    record = background_record("a5e-gpg_haunted")
+    overlay = proposal(record)
+    overlay["effects"]["grants"].append({**SILENT_AID, "choose": {"count": 1, "from": "any"}})
+
+    found = problems(overlay, record, ukrainian(record))
+
+    assert len(found) == 1 and found[0].startswith(f"data.effects.grants.{len(overlay['effects']['grants']) - 1}")
+
+
 #: Acolyte's «either Insight or Persuasion» when the overlay does not grant it.
 ACOLYTE_SKILL_NOT_GRANTED = (
     "data.effects.grants: the benefit lines' skill choice of 1 from insight, persuasion is not granted"

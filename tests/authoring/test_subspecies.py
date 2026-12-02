@@ -731,3 +731,28 @@ def test_no_dnd_species_language_stops_a_subspecies(contract):
         if isinstance(built, list):
             found[key] = [problem.path for problem in built if problem.path.startswith("mechanics.languages")]
     assert {key: paths for key, paths in found.items() if paths} == {}
+
+
+def test_the_parent_language_exemption_waits_for_a_clean_pin():
+    """Follow-ups 2, item 2: dnd e78fb62 (its 3981722) keeps its own species' `languages` to dnd's keys, but the
+    reference (`dnd_reference.json`) is still dnd 528a87b's: its source, dnd's `content/index/origin-mechanics.json`,
+    is git-crypt encrypted, and a clone without the key cannot re-pin it. While the pinned base species say a language
+    that is no dnd key, `build._inherited_languages` stays. Once a re-pin makes this fail, remove the exemption: the
+    Open5e species (the public homebrew parents) already say dnd's keys only."""
+    keys = set(dnd_reference.dnd_labels("languages"))
+    non_keys = {
+        key: sorted(set(mechanics.get("languages", [])) - keys)
+        for key, mechanics in dnd_reference._reference()["species"].items()
+        if not mechanics.get("subrace_of") and set(mechanics.get("languages", [])) - keys
+    }
+    assert dnd_reference._reference()["dnd_sheet_commit"].startswith("528a87b")
+    assert {"kenku": ["auran"], "tortle": ["aquan"], "leonin": ["other"]}.items() <= non_keys.items()
+
+    content = Path(__file__).parents[2] / "content" / "open5e" / "species"
+    open5e = [
+        record["draft"]["mechanics"].get("languages", [])
+        for path in sorted(content.glob("*.uk.json"))
+        for record in json.loads(path.read_text(encoding="utf-8"))["records"]
+    ]
+    assert len(open5e) == 32
+    assert all(set(languages) <= keys for languages in open5e)

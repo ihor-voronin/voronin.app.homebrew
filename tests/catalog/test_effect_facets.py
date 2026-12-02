@@ -207,6 +207,17 @@ def test_a_chip_keeps_a_choice_as_its_count_and_drops_texts() -> None:
     assert second == {"type": "ability", "value": 1, "choose": {"count": 2}}
 
 
+def test_a_chip_of_a_bonus_choice_keeps_its_targets() -> None:
+    """dnd e78fb62: a bonus's `choose` stands for its `target`, so its chip keeps the targets to name the choice (cut
+    like a list); a chip of any other choice keeps only its count."""
+    targets = ["passive:perception", "passive:investigation", "passive:insight", "initiative"]
+    aid = grant(1, "bonus", value=2, choose={"count": 1, "from": targets})
+
+    [chip] = facets_of({"category": "feat", "data": {"effects": block(aid)}})["gives"]["grants"]
+
+    assert chip == {"type": "bonus", "value": 2, "choose": {"count": 1, "from": targets[:3]}}
+
+
 @pytest.mark.parametrize("ref", [{"name_en": "  Tasha's  Hideous Laughter "}, {"homebrew": "hb-aaaaaaaaaa"}])
 def test_spell_key(ref: dict) -> None:
     assert spell_key(ref) in {"tasha's hideous laughter", "hb-aaaaaaaaaa"}

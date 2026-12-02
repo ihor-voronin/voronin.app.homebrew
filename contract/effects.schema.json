@@ -1308,7 +1308,6 @@
    "required": [
     "id",
     "type",
-    "target",
     "value"
    ],
    "properties": {
@@ -1326,6 +1325,9 @@
     },
     "active": {
      "$ref": "#/$defs/active"
+    },
+    "choose": {
+     "$ref": "#/$defs/choose"
     },
     "target": {
      "enum": [
@@ -1400,7 +1402,109 @@
     "value": {
      "$ref": "#/$defs/scaling"
     }
-   }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "target"
+     ]
+    },
+    {
+     "required": [
+      "choose"
+     ]
+    }
+   ],
+   "allOf": [
+    {
+     "if": {
+      "required": [
+       "choose"
+      ]
+     },
+     "then": {
+      "properties": {
+       "choose": {
+        "properties": {
+         "from": {
+          "type": "array",
+          "items": {
+           "enum": [
+            "saving_throws",
+            "saving_throws:str",
+            "saving_throws:dex",
+            "saving_throws:con",
+            "saving_throws:int",
+            "saving_throws:wis",
+            "saving_throws:cha",
+            "ability_checks",
+            "ability_checks:str",
+            "ability_checks:dex",
+            "ability_checks:con",
+            "ability_checks:int",
+            "ability_checks:wis",
+            "ability_checks:cha",
+            "skill:athletics",
+            "skill:acrobatics",
+            "skill:sleight_of_hand",
+            "skill:stealth",
+            "skill:arcana",
+            "skill:history",
+            "skill:investigation",
+            "skill:nature",
+            "skill:religion",
+            "skill:culture",
+            "skill:engineering",
+            "skill:animal_handling",
+            "skill:insight",
+            "skill:medicine",
+            "skill:perception",
+            "skill:survival",
+            "skill:deception",
+            "skill:intimidation",
+            "skill:performance",
+            "skill:persuasion",
+            "initiative",
+            "passive:athletics",
+            "passive:acrobatics",
+            "passive:sleight_of_hand",
+            "passive:stealth",
+            "passive:arcana",
+            "passive:history",
+            "passive:investigation",
+            "passive:nature",
+            "passive:religion",
+            "passive:culture",
+            "passive:engineering",
+            "passive:animal_handling",
+            "passive:insight",
+            "passive:medicine",
+            "passive:perception",
+            "passive:survival",
+            "passive:deception",
+            "passive:intimidation",
+            "passive:performance",
+            "passive:persuasion",
+            "attack:weapon",
+            "attack:melee",
+            "attack:ranged",
+            "attack:spell",
+            "damage:weapon",
+            "damage:melee",
+            "damage:ranged",
+            "damage:spell",
+            "spell_dc",
+            "hp_max",
+            "hp_per_level"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
   },
   "grant_advantage": {
    "type": "object",
