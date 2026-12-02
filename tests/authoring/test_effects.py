@@ -3,11 +3,13 @@ schema can't say, the spell refs the service checks, and the record's grants for
 
 import copy
 import json
+import re
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 from authoring.fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
+from authoring.feature_texts import BLANK_TEXTS, NOT_BLANK_TEXTS
 
 from homebrew.authoring.application.service import EFFECT_SPELL_UNAVAILABLE, AuthoringService
 from homebrew.authoring.domain.build import build_records, dnd_parent
@@ -26,6 +28,7 @@ from homebrew.authoring.domain.effects import (
 from homebrew.authoring.domain.entry import EntrySource, Visibility, content_hash
 from homebrew.authoring.domain.errors import ImportRejected
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
+from homebrew.authoring.infrastructure.postgres_entries import BLANK, EFFECTS_SLICE, NOT_BLANK
 
 FIXTURES = Path(__file__).parent / "fixtures"
 LIBRARY = repo_contract_dir() / "fixtures" / "homebrew" / "effects-library.json"
@@ -694,6 +697,27 @@ def test_effects_slice_gives_the_same_grants_without_the_texts():
     }
     assert effects_slice({"data": {"item_type": "wand", "attunement": None}}) == {"data": {}}
     assert effects_slice({}) == {"data": {}}
+
+
+def test_effects_slice_calls_blank_what_python_strips():
+    """A feature's text is blank when `strip()` leaves nothing: newlines, tabs, NBSP and the Unicode spaces too.
+    PostgreSQL's `EFFECTS_SLICE` must agree on the same texts (tests/integration/test_postgres_entries.py)."""
+    texts = [*BLANK_TEXTS, *NOT_BLANK_TEXTS]
+    compendium = {"data": {"homebrew": {"features": [{"text": text} for text in texts]}}}
+
+    found = [feature["has_text"] for feature in effects_slice(compendium)["data"]["homebrew"]["features"]]
+
+    assert found == [False] * len(BLANK_TEXTS) + [True] * len(NOT_BLANK_TEXTS)
+
+
+def test_postgres_blank_is_every_character_python_strips():
+    """`EFFECTS_SLICE` calls a text blank when `NOT_BLANK` finds nothing in it; its class lists every character
+    `str.isspace()` counts (PostgreSQL's `btrim` trims only spaces, its `[:space:]` follows the locale). The pattern's
+    `\\uXXXX` escapes read the same in PostgreSQL's regex as in Python's `re`."""
+    assert set(BLANK) == {chr(code) for code in range(0x110000) if chr(code).isspace()}
+    assert f"~ '{NOT_BLANK}'" in EFFECTS_SLICE
+    for text in [*BLANK_TEXTS, *NOT_BLANK_TEXTS]:
+        assert bool(re.search(NOT_BLANK, text)) == bool(text.strip()), repr(text)
 
 
 ACTION = {"id": "act", "type": "action", "name": "Подих", "activation": "action", "text": "Дією ви видихаєте."}

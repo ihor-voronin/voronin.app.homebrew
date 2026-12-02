@@ -57,11 +57,21 @@ PUBLIC = (
 #: `SLICE_KEYS` (JSON null when missing) and, per feature in order, its block and whether its text is not blank
 #: (`features`), never the features' texts themselves.
 FEATURES = "v.compendium->'data'->'homebrew'->'features'"
+#: Every character Python's `str.isspace()` counts, so what `str.strip()` removes (`effects_slice`'s blank text):
+#: PostgreSQL's `btrim` trims only spaces and its `[:space:]` misses U+001C-U+001F (and follows the locale), so
+#: the class is spelled out.
+BLANK = (
+    "\t\n\x0b\x0c\r\x1c\x1d\x1e\x1f \x85\xa0\u1680"
+    + "".join(map(chr, range(0x2000, 0x200B)))
+    + "\u2028\u2029\u202f\u205f\u3000"
+)
+#: A character that is not `BLANK`, as a regex both PostgreSQL and Python's `re` read (`\uXXXX` escapes).
+NOT_BLANK = "[^" + "".join(f"\\u{ord(char):04x}" for char in BLANK) + "]"
 EFFECTS_SLICE = (
     "jsonb_build_object("
     + ", ".join(f"'{key}', v.compendium->'data'->'{key}'" for key in SLICE_KEYS)
     + ", 'features', (SELECT coalesce(jsonb_agg(jsonb_build_object('effects', f.value->'effects', 'has_text', "
-    "coalesce(jsonb_typeof(f.value->'text') = 'string' AND btrim(f.value->>'text') <> '', false)) "
+    f"coalesce(jsonb_typeof(f.value->'text') = 'string' AND f.value->>'text' ~ '{NOT_BLANK}', false)) "
     "ORDER BY f.n), '[]') "
     f"FROM jsonb_array_elements(CASE WHEN jsonb_typeof({FEATURES}) = 'array' THEN {FEATURES} ELSE '[]' END) "
     "WITH ORDINALITY AS f (value, n)))"
