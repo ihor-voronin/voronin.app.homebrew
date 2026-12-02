@@ -21,6 +21,7 @@ stricter, with homebrew's own rules:
   a Ukrainian abbreviation such as «див.» or «т. д.» never ends one);
 - `name_uk` has no parentheses (the site adds the English) and, for a name dnd-sheet has, is dnd-sheet's
   (`translation/names/`, corrected by `translation/names-override.yml`), except the records in `SAME_NAME_AS_DND`;
+  an A5E background renamed «<Name> (A5E)» (`A5E_RENAMED_SUFFIX`) keeps the suffix in Ukrainian, and only it;
 - a species, subclass, spell, item, feat or background `name_uk` is no `name-clash`: not (normalised: case,
   apostrophes, spaces) a name dnd-sheet shows for its own of the category (the pinned dnd reference), another
   record's of the batch, or one of the other translated batches of the kind (the `*.uk.json` next to the file);
@@ -41,7 +42,7 @@ from pathlib import Path
 import yaml
 
 from homebrew.authoring.domain.dnd_reference import CLASH_CATEGORIES, dnd_clash_names, normalise_name
-from tools.open5e.common import REPO, SAME_NAME_AS_DND, compact_name
+from tools.open5e.common import A5E_RENAMED_SUFFIX, REPO, SAME_NAME_AS_DND, compact_name
 
 #: The translation kit: dnd-sheet's pinned rules, glossary and names (`SOURCE`), homebrew's avoid list and name
 #: overrides, the brief, the licenses.
@@ -385,8 +386,12 @@ def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
     texts: list[tuple[str, object, object, bool]] = []
     yield from _compare("", en, uk, prose, texts)
     for path, english, translated, is_prose in texts:
+        pair = (english, translated)
+        if path == "draft.name_uk" and _renamed(en) and str(translated).endswith(A5E_RENAMED_SUFFIX):
+            # The suffix is the mark, not a word to translate: the name is checked without it.
+            pair = (str(english).removesuffix(A5E_RENAMED_SUFFIX), str(translated)[: -len(A5E_RENAMED_SUFFIX)])
         roman = path != "draft.data.components"
-        reasons = _check_pair(english, translated, rules, prose=is_prose, roman=roman)
+        reasons = _check_pair(*pair, rules, prose=is_prose, roman=roman)
         yield from (f"{path}: {reason}" for reason in reasons)
     draft = uk.get("draft")
     name_uk = draft.get("name_uk") if isinstance(draft, dict) else None
@@ -410,8 +415,19 @@ def _check_pair(en: object, uk: object, rules: Rules, *, prose: bool, roman: boo
     yield from _check_text(str(en), uk, rules, prose=prose, roman=roman)
 
 
+def _renamed(en: dict) -> bool:
+    """An A5E background the mapper renamed «<Name> (A5E)»: dnd-sheet has a background of its English name."""
+    return str(en["draft"].get("name_en") or "").endswith(A5E_RENAMED_SUFFIX)
+
+
 def _check_name(en: dict, name_uk: str, rules: Rules) -> Iterator[str]:
-    if "(" in name_uk or ")" in name_uk:
+    core = name_uk
+    if _renamed(en):
+        if name_uk.endswith(A5E_RENAMED_SUFFIX):
+            core = name_uk[: -len(A5E_RENAMED_SUFFIX)]
+        else:
+            yield f"англійська назва закінчується «{A5E_RENAMED_SUFFIX}» — українська теж має: «…{A5E_RENAMED_SUFFIX}»"
+    if "(" in core or ")" in core:
         yield "без дужок — англійську назву сайт додає сам"
     name_en = en["draft"]["name_en"]
     known = rules.dnd_names.get(en["kind"], {}).get(compact_name(name_en))

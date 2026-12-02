@@ -43,6 +43,7 @@ from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, 
 from homebrew.imports.open5e import SOURCE_FIELDS, parse_record, resolve
 from tools.open5e.backgrounds import read_benefits, special
 from tools.open5e.common import (
+    A5E_RENAMED_SUFFIX,
     AUTHORS,
     CATEGORIES,
     CLASS,
@@ -1000,8 +1001,6 @@ BACKGROUND_FIELDS = (
 )
 #: The benefit types `read_benefits` reads; a background with none of them has no mechanics to import.
 READ_BENEFITS = frozenset(("skill_proficiency", "tool_proficiency", "language", "ability_score", "equipment"))
-#: An A5E background whose English name dnd-sheet has is another background, not a reprint: imported with this suffix.
-A5E_RENAMED_SUFFIX = " (A5E)"
 
 
 def _item(name: str, quantity: int = 1) -> dict:

@@ -140,6 +140,10 @@ SRD_SPELL_NAMES = {
     "Tiny Hut": "Leomund's Tiny Hut",
 }
 
+#: An A5E background whose English name dnd-sheet has is another background, not a reprint: imported with this suffix
+#: (`map.py`), which its Ukrainian name keeps too (`check.py`).
+A5E_RENAMED_SUFFIX = " (A5E)"
+
 #: Records whose name dnd-sheet also has, but which are other things: imported all the same (the report lists
 #: them; the translation keeps their own name instead of dnd-sheet's, and `check` does not ask for dnd-sheet's).
 SAME_NAME_AS_DND = {

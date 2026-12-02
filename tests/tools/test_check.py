@@ -908,10 +908,34 @@ def test_a_background_named_as_dnds_other_background_is_a_name_clash():
     ]
 
 
-def test_an_a5e_background_under_dnds_name_with_the_a5e_mark_is_no_name_clash():
+def test_an_a5e_background_under_dnds_name_with_the_a5e_mark_checks_clean():
     en = background_en("a5e-ag_acolyte", "Acolyte (A5E)")
     uk = background_uk("a5e-ag_acolyte", "Acolyte (A5E)", "Послушник (A5E)")
-    assert [line for line in problems(batch(en), batch(uk)) if "name-clash" in line] == []
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_an_a5e_background_under_dnds_name_without_the_a5e_mark_is_refused():
+    en = background_en("a5e-ag_acolyte", "Acolyte (A5E)")
+    uk = background_uk("a5e-ag_acolyte", "Acolyte (A5E)", "Служитель храму")
+    assert problems(batch(en), batch(uk)) == [
+        "a5e-ag_acolyte: draft.name_uk: англійська назва закінчується « (A5E)» — українська теж має: «… (A5E)»"
+    ]
+
+
+def test_an_a5e_mark_allows_no_other_parentheses():
+    en = background_en("a5e-ag_acolyte", "Acolyte (A5E)")
+    uk = background_uk("a5e-ag_acolyte", "Acolyte (A5E)", "Послушник (храму) (A5E)")
+    assert problems(batch(en), batch(uk)) == [
+        "a5e-ag_acolyte: draft.name_uk: без дужок — англійську назву сайт додає сам"
+    ]
+
+
+def test_the_a5e_mark_only_where_the_english_has_it():
+    en = background_en("a5e-ag_artisan", "Artisan")
+    uk = background_uk("a5e-ag_artisan", "Artisan", "Ремісник (A5E)")
+    assert "a5e-ag_artisan: draft.name_uk: без дужок — англійську назву сайт додає сам" in problems(
+        batch(en), batch(uk)
+    )
 
 
 def test_a_name_clash_ignores_case_apostrophes_and_spaces():
