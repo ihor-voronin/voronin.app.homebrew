@@ -21,7 +21,8 @@ from tools.open5e.check import (
     read_overrides,
     read_source,
 )
-from tools.open5e.common import INCLUDED, NO_NOTICE, REPO
+from tools.open5e.common import A5E_RENAMED_SUFFIX, INCLUDED, NO_NOTICE, REPO
+from tools.open5e.map import map_background, renamed
 
 RULES = load_rules()
 DND_SHEET = REPO.parent / "dnd-sheet"
@@ -869,6 +870,75 @@ def test_a_species_name_dnd_shows_is_a_name_clash():
     assert found == ["toh_alseid: draft.name_uk: name-clash: «Мінотавр» — так називається вид у dnd-sheet"]
 
 
+def background_en(key: str, name: str) -> dict:
+    mechanics = {
+        "name_en": name,
+        "source_id": "a5e-ag",
+        "edition": "classic",
+        "skill_proficiencies": ["religion"],
+        "skill_any": 0,
+        "tool_proficiencies": [],
+        "tools_any": 0,
+        "languages": [],
+        "languages_any_standard": 1,
+        "feature": None,
+        "starting_equipment": [{"_": [{"item": "common clothes", "quantity": 1}]}],
+    }
+    draft = {"name_uk": name, "name_en": name, "text_uk": "You served a temple.", "data": {"feature": None}}
+    return {
+        "source_key": key,
+        "kind": "background",
+        "draft": {**draft, "mechanics": mechanics, "features": []},
+        "source": {**SOURCE, "document_key": "a5e-ag", "url": f"https://open5e.com/backgrounds/{key}"},
+    }
+
+
+def background_uk(key: str, name: str, name_uk: str) -> dict:
+    record = background_en(key, name)
+    record["draft"].update(name_uk=name_uk, text_uk="Ви служили в храмі.")
+    return record
+
+
+def test_a_background_named_as_dnds_other_background_is_a_name_clash():
+    en, uk = (
+        background_en("a5e-ag_monks-aide", "Monk's Aide"),
+        background_uk("a5e-ag_monks-aide", "Monk's Aide", "Послушник"),
+    )
+    assert [line for line in problems(batch(en), batch(uk)) if "name-clash" in line] == [
+        "a5e-ag_monks-aide: draft.name_uk: name-clash: «Послушник» — так називається передісторія у dnd-sheet"
+    ]
+
+
+def test_an_a5e_background_under_dnds_name_with_the_a5e_mark_checks_clean():
+    en = background_en("a5e-ag_acolyte", "Acolyte (A5E)")
+    uk = background_uk("a5e-ag_acolyte", "Acolyte (A5E)", "Послушник (A5E)")
+    assert problems(batch(en), batch(uk)) == []
+
+
+def test_an_a5e_background_under_dnds_name_without_the_a5e_mark_is_refused():
+    en = background_en("a5e-ag_acolyte", "Acolyte (A5E)")
+    uk = background_uk("a5e-ag_acolyte", "Acolyte (A5E)", "Служитель храму")
+    assert problems(batch(en), batch(uk)) == [
+        "a5e-ag_acolyte: draft.name_uk: англійська назва закінчується « (A5E)» — українська теж має: «… (A5E)»"
+    ]
+
+
+def test_an_a5e_mark_allows_no_other_parentheses():
+    en = background_en("a5e-ag_acolyte", "Acolyte (A5E)")
+    uk = background_uk("a5e-ag_acolyte", "Acolyte (A5E)", "Послушник (храму) (A5E)")
+    assert problems(batch(en), batch(uk)) == [
+        "a5e-ag_acolyte: draft.name_uk: без дужок — англійську назву сайт додає сам"
+    ]
+
+
+def test_the_a5e_mark_only_where_the_english_has_it():
+    en = background_en("a5e-ag_artisan", "Artisan")
+    uk = background_uk("a5e-ag_artisan", "Artisan", "Ремісник (A5E)")
+    assert "a5e-ag_artisan: draft.name_uk: без дужок — англійську назву сайт додає сам" in problems(
+        batch(en), batch(uk)
+    )
+
+
 def test_a_name_clash_ignores_case_apostrophes_and_spaces():
     found = problems(batch(species_en()), batch(species_uk(name="мінотавр ")))
     assert any("name-clash" in line for line in found)
@@ -932,6 +1002,366 @@ def test_command_compares_names_with_the_other_batches_of_the_kind(tmp_path, cap
     )
 
 
+# --- wave 3: backgrounds ---------------------------------------------------------------------------------------------
+
+BACKGROUNDS_RAW = {
+    record["key"]: record
+    for record in json.loads((Path(__file__).parent / "fixtures" / "open5e_backgrounds.json").read_text("utf-8"))
+}
+
+
+def mapped_background(key: str, desc: str, keep: set[str], feature_desc: str, suffix: str = "") -> dict:
+    """The mapper's batch record of a fixture background, shortened for a hand translation: its `desc`, the benefits
+    of the `keep` types, the feature's text."""
+    raw = copy.deepcopy(BACKGROUNDS_RAW[key])
+    raw["desc"] = desc
+    raw["benefits"] = [item for item in raw["benefits"] if item["type"] in keep]
+    for item in raw["benefits"]:
+        if item["type"] == "feature":
+            item["desc"] = feature_desc
+    draft = map_background(raw, raw["document"]["key"])
+    url = f"https://open5e.com/backgrounds/{key}"
+    return {
+        "source_key": key,
+        "kind": "background",
+        "draft": renamed(draft, suffix) if suffix else draft,
+        "source": {**SOURCE, "document_key": raw["document"]["key"], "url": url},
+    }
+
+
+#: Special equipment, money, an a/b pick, a feature, «Choice by the book».
+MYSTERIOUS = mapped_background(
+    "toh_mysterious-origins",
+    "Your origins are a mystery even to you. You might recall fragments of your previous life.",
+    {"equipment", "language", "skill_proficiency", "tool_proficiency", "feature"},
+    "Even though you can't recall them, someone from your past will recognize you and offer to aid you—or to impede "
+    "you.",
+)
+#: A kind of equipment with an exception, A5E's increase, the « (A5E)» mark.
+FOLK_HERO = mapped_background(
+    "a5e-ag_folk-hero",
+    "",
+    {"ability_score", "equipment", "feature", "skill_proficiency", "tool_proficiency"},
+    "Unless you conceal your identity, you're universally recognized and admired near the site of your exploits.",
+    suffix=A5E_RENAMED_SUFFIX,
+)
+
+
+def translated(record: dict, name_uk: str, text_uk: str, feature: str | None, equipment: dict[str, str]) -> dict:
+    """`record` translated: its name, text and feature name (data and mechanics), and the `text_uk` of its equipment
+    by path (`0._.0`)."""
+    uk = copy.deepcopy(record)
+    draft = uk["draft"]
+    draft.update(name_uk=name_uk, text_uk=text_uk)
+    draft["data"]["feature"] = draft["mechanics"]["feature"] = feature
+    for where, text in equipment.items():
+        group, option, index = where.split(".")
+        draft["mechanics"]["starting_equipment"][int(group)][option][int(index)]["text_uk"] = text
+    return uk
+
+
+def mysterious_uk() -> dict:
+    return translated(
+        MYSTERIOUS,
+        "Таємниче походження",
+        "Ваше походження — загадка навіть для вас. Ви можете пам’ятати уривки свого минулого життя.\n\n"
+        "**Спорядження:** Таємнича дрібничка з вашого минулого життя, набір ремісничих інструментів або музичний "
+        "інструмент (на ваш вибір), комплект звичайного одягу й поясний гаманець, у якому 5 зм\n\n"
+        "**Мови:** Одна на ваш вибір\n\n"
+        "**Володіння навичками:** Обман, Виживання\n\n"
+        "**Володіння інструментами:** Один вид ремісничих інструментів або один вид музичних інструментів\n\n"
+        "**Несподіване знайомство:** Хоч ви цього й не пам’ятаєте, хтось із вашого минулого впізнає вас і "
+        "запропонує допомогу — або стане на заваді.\n\n"
+        "**Вибір за книгою:** один інструмент із ремісничих або музичних інструментів.",
+        "Несподіване знайомство",
+        {"0._.0": "таємнича дрібничка з вашого минулого життя"},
+    )
+
+
+def folk_hero_uk() -> dict:
+    return translated(
+        FOLK_HERO,
+        "Народний герой (A5E)",
+        "**Збільшення характеристик:** +1 до Статури й ще однієї характеристики.\n\n"
+        "**Спорядження:** Будь-які ремісничі інструменти, крім алхімічних припасів, звичайний одяг.\n\n"
+        "**Місцева слава:** Якщо ви не приховуєте, хто ви, вас упізнають і шанують усюди поблизу місць ваших "
+        "звершень.\n\n"
+        "**Володіння навичками:** Виживання, а також Поводження з тваринами або Природа.\n\n"
+        "**Володіння інструментами:** Один вид ремісничих інструментів, один транспорт.\n\n"
+        "**Вибір за книгою:** одна навичка з Поводження з тваринами або Природи; один інструмент із ремісничих "
+        "інструментів; один інструмент із транспорту; +1 до Статури й +1 до ще однієї характеристики.",
+        "Місцева слава",
+        {"0._.0": "будь-які ремісничі інструменти, крім алхімічних припасів"},
+    )
+
+
+def background_problems(uk: dict, en: dict = MYSTERIOUS) -> list[str]:
+    return problems(batch(en), batch(uk))
+
+
+def test_a_background_batch_translated_by_hand_checks_clean():
+    assert problems(batch(MYSTERIOUS, FOLK_HERO), batch(mysterious_uk(), folk_hero_uk())) == []
+
+
+def test_the_english_batch_holds_english_in_the_equipments_text_uk():
+    equipment = MYSTERIOUS["draft"]["mechanics"]["starting_equipment"]
+    assert equipment[0]["_"][0] == {
+        "special": "mysterious trinket from your past life",
+        "text_uk": "mysterious trinket from your past life",
+        "quantity": 1,
+    }
+    assert FOLK_HERO["draft"]["mechanics"]["starting_equipment"][0]["_"][0]["except"] == ["alchemist's supplies"]
+
+
+@pytest.mark.parametrize(
+    ("record", "uk", "path"),
+    [
+        (MYSTERIOUS, mysterious_uk, "0._.0"),
+        (FOLK_HERO, folk_hero_uk, "0._.0"),
+    ],
+)
+def test_an_equipment_text_uk_left_in_english_is_not_translated(record, uk, path):
+    untranslated = uk()
+    group, option, index = path.split(".")
+    entry = untranslated["draft"]["mechanics"]["starting_equipment"][int(group)][option][int(index)]
+    entry["text_uk"] = record["draft"]["mechanics"]["starting_equipment"][int(group)][option][int(index)]["text_uk"]
+
+    assert background_problems(untranslated, record) == [
+        f"{record['source_key']}: draft.mechanics.starting_equipment.{path}.text_uk: не перекладено"
+    ]
+
+
+def test_an_equipment_text_uk_without_cyrillic_is_not_translated():
+    uk = mysterious_uk()
+    uk["draft"]["mechanics"]["starting_equipment"][0]["_"][0]["text_uk"] = "Trinket"
+    assert background_problems(uk) == [
+        "toh_mysterious-origins: draft.mechanics.starting_equipment.0._.0.text_uk: не перекладено"
+    ]
+
+
+def _equipment(uk: dict) -> list:
+    return uk["draft"]["mechanics"]["starting_equipment"]
+
+
+@pytest.mark.parametrize(
+    ("change", "line"),
+    [
+        (
+            lambda eq: eq[0]["_"][1].update(item="fine clothes"),
+            "змінено draft.mechanics.starting_equipment.0._.1.item (було «common clothes»)",
+        ),
+        (
+            lambda eq: eq[0]["_"][0].update(special="дрібничка"),
+            "змінено draft.mechanics.starting_equipment.0._.0.special (було «mysterious trinket from your past life»)",
+        ),
+        (
+            lambda eq: eq[0]["_"][1].update(quantity=2),
+            "змінено draft.mechanics.starting_equipment.0._.1.quantity (було «1»)",
+        ),
+        (
+            lambda eq: eq[0]["_"][3].update(money={"gp": 50}),
+            "змінено draft.mechanics.starting_equipment.0._.3.money.gp (було «5»)",
+        ),
+        (
+            lambda eq: eq[1].update(c=eq[1].pop("b")),
+            "немає поля draft.mechanics.starting_equipment.1.b",
+        ),
+        (
+            lambda eq: eq[1]["a"][0].update(equipment_type="setGaming"),
+            "змінено draft.mechanics.starting_equipment.1.a.0.equipment_type (було «toolArtisan»)",
+        ),
+        (
+            lambda eq: eq[0]["_"][0].pop("text_uk"),
+            "немає поля draft.mechanics.starting_equipment.0._.0.text_uk",
+        ),
+        (
+            lambda eq: eq[0]["_"][1].update(text_uk="звичайний одяг"),
+            "зайве поле draft.mechanics.starting_equipment.0._.1.text_uk",
+        ),
+        (
+            lambda eq: eq[0]["_"].pop(2),
+            "змінено draft.mechanics.starting_equipment.0._",
+        ),
+        (
+            lambda eq: eq.pop(1),
+            "змінено draft.mechanics.starting_equipment",
+        ),
+    ],
+)
+def test_everything_else_of_the_equipment_stays_as_in_the_english(change, line):
+    uk = mysterious_uk()
+    change(_equipment(uk))
+    found = background_problems(uk)
+    assert any(problem.startswith(f"toh_mysterious-origins: {line}") for problem in found), found
+
+
+def test_an_exception_stays_as_in_the_english():
+    uk = folk_hero_uk()
+    _equipment(uk)[0]["_"][0]["except"] = ["herbalism kit"]
+    assert background_problems(uk, FOLK_HERO) == [
+        "a5e-ag_folk-hero: змінено draft.mechanics.starting_equipment.0._.0.except.0 (було «alchemist's supplies»)"
+    ]
+
+
+def test_an_equipment_text_uk_keeps_the_english_numbers():
+    en = copy.deepcopy(MYSTERIOUS)
+    _equipment(en)[0]["_"][0].update(special="2 pieces of chalk", text_uk="2 pieces of chalk")
+    uk = mysterious_uk()
+    _equipment(uk)[0]["_"][0].update(special="2 pieces of chalk", text_uk="шматки крейди")
+    assert background_problems(uk, en) == [
+        "toh_mysterious-origins: draft.mechanics.starting_equipment.0._.0.text_uk: загублено число 2"
+    ]
+
+
+def test_the_feature_name_is_translated_alike_in_data_and_mechanics():
+    uk = mysterious_uk()
+    uk["draft"]["mechanics"]["feature"] = "Несподівана зустріч"
+    assert background_problems(uk) == [
+        "toh_mysterious-origins: draft.mechanics.feature: має збігатися з draft.data.feature "
+        "(«Несподіване знайомство»)"
+    ]
+
+
+def test_a_feature_name_left_in_english_is_not_translated():
+    uk = mysterious_uk()
+    uk["draft"]["data"]["feature"] = uk["draft"]["mechanics"]["feature"] = "Unexpected Acquaintance"
+    uk["draft"]["text_uk"] = uk["draft"]["text_uk"].replace("Несподіване знайомство", "Unexpected Acquaintance")
+    found = background_problems(uk)
+    assert "toh_mysterious-origins: draft.data.feature: не перекладено" in found
+    assert "toh_mysterious-origins: draft.mechanics.feature: не перекладено" in found
+
+
+def test_the_feature_name_heads_its_paragraph_in_the_ukrainian_text():
+    uk = mysterious_uk()
+    uk["draft"]["data"]["feature"] = uk["draft"]["mechanics"]["feature"] = "Несподівана зустріч"
+    assert background_problems(uk) == [
+        "toh_mysterious-origins: draft.text_uk: немає заголовка «**Несподівана зустріч:**» — назва особливості з "
+        "draft.data.feature"
+    ]
+
+
+def test_a_null_feature_stays_null():
+    en = copy.deepcopy(MYSTERIOUS)
+    en["draft"]["data"]["feature"] = en["draft"]["mechanics"]["feature"] = None
+    found = background_problems(mysterious_uk(), en)
+    assert "toh_mysterious-origins: draft.data.feature: в англійському null, у перекладі теж має бути null" in found
+
+
+def test_choice_by_the_book_is_translated_with_its_heading():
+    uk = mysterious_uk()
+    uk["draft"]["text_uk"] = uk["draft"]["text_uk"].replace("**Вибір за книгою:**", "**Choice by the book:**")
+    assert (
+        "toh_mysterious-origins: draft.text_uk: «**Choice by the book:**» — пишіть «**Вибір за книгою:**»"
+        in background_problems(uk)
+    )
+
+
+def test_a_dropped_choice_by_the_book_line_is_refused():
+    uk = mysterious_uk()
+    uk["draft"]["text_uk"] = uk["draft"]["text_uk"].rsplit("\n\n", 1)[0]
+    assert (
+        "toh_mysterious-origins: draft.text_uk: немає рядка «**Вибір за книгою:** …»: в англійському він є"
+        in background_problems(uk)
+    )
+
+
+def test_a_choice_by_the_book_line_the_english_has_not_is_refused():
+    en, uk = (
+        background_en("a5e-ag_acolyte", "Acolyte (A5E)"),
+        background_uk("a5e-ag_acolyte", "Acolyte (A5E)", "Послушник (A5E)"),
+    )
+    uk["draft"]["text_uk"] += "\n\n**Вибір за книгою:** одна навичка."
+    assert "a5e-ag_acolyte: draft.text_uk: зайвий рядок «**Вибір за книгою:**»: в англійському його немає" in problems(
+        batch(en), batch(uk)
+    )
+
+
+# --- own languages (dnd 528a87b): `languages_custom[].name_uk`, `languages_custom_any[].text_uk` -----------------
+
+
+def with_own_languages(record: dict, names_uk: tuple[str, str], hint_uk: str) -> dict:
+    """`record` with an own language and a hinted pick in its mechanics, their Ukrainian texts as given (the English
+    batch has the English there, for the translation to replace)."""
+    changed = copy.deepcopy(record)
+    mechanics = changed["draft"]["mechanics"]
+    mechanics["languages_custom"] = [
+        {"name_en": "Machine Speech", "name_uk": names_uk[0]},
+        {"name_en": "Void Speech", "name_uk": names_uk[1]},
+    ]
+    mechanics["languages_custom_any"] = [{"count": 2, "text_uk": hint_uk, "text_en": "2 dead languages"}]
+    return changed
+
+
+def own_languages_en() -> dict:
+    return with_own_languages(MYSTERIOUS, ("Machine Speech", "Void Speech"), "2 dead languages")
+
+
+def own_languages_uk() -> dict:
+    return with_own_languages(mysterious_uk(), ("машинна мова", "мова Порожнечі"), "2 мертві мови")
+
+
+def test_own_languages_translated_check_clean():
+    assert background_problems(own_languages_uk(), own_languages_en()) == []
+
+
+@pytest.mark.parametrize(
+    ("change", "path"),
+    [
+        (lambda m: m["languages_custom"][0].update(name_uk="Machine Speech"), "languages_custom.0.name_uk"),
+        (lambda m: m["languages_custom"][1].update(name_uk="Voidspeak"), "languages_custom.1.name_uk"),
+        (lambda m: m["languages_custom_any"][0].update(text_uk="2 dead languages"), "languages_custom_any.0.text_uk"),
+    ],
+)
+def test_an_own_language_left_in_english_is_not_translated(change, path):
+    uk = own_languages_uk()
+    change(uk["draft"]["mechanics"])
+    assert background_problems(uk, own_languages_en()) == [
+        f"toh_mysterious-origins: draft.mechanics.{path}: не перекладено"
+    ]
+
+
+def test_a_hinted_pick_keeps_the_english_numbers():
+    uk = own_languages_uk()
+    uk["draft"]["mechanics"]["languages_custom_any"][0]["text_uk"] = "мертві мови"
+    assert background_problems(uk, own_languages_en()) == [
+        "toh_mysterious-origins: draft.mechanics.languages_custom_any.0.text_uk: загублено число 2"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("change", "line"),
+    [
+        (
+            lambda m: m["languages_custom"][0].update(name_en="Machine Tongue"),
+            "змінено draft.mechanics.languages_custom.0.name_en (було «Machine Speech»)",
+        ),
+        (
+            lambda m: m["languages_custom_any"][0].update(count=3),
+            "змінено draft.mechanics.languages_custom_any.0.count (було «2»)",
+        ),
+        (
+            lambda m: m["languages_custom_any"][0].update(text_en="dead languages"),
+            "змінено draft.mechanics.languages_custom_any.0.text_en (було «2 dead languages»)",
+        ),
+        (
+            lambda m: m["languages_custom_any"][0].pop("text_en"),
+            "немає поля draft.mechanics.languages_custom_any.0.text_en",
+        ),
+    ],
+)
+def test_everything_else_of_the_own_languages_stays_as_in_the_english(change, line):
+    uk = own_languages_uk()
+    change(uk["draft"]["mechanics"])
+    assert background_problems(uk, own_languages_en()) == [f"toh_mysterious-origins: {line}"]
+
+
+def test_an_own_language_added_or_dropped_is_a_change():
+    uk = own_languages_uk()
+    uk["draft"]["mechanics"]["languages_custom"].pop()
+    [line] = background_problems(uk, own_languages_en())
+    assert line.startswith("toh_mysterious-origins: змінено draft.mechanics.languages_custom (було ")
+
+
 # --- pinned dnd-sheet files ---------------------------------------------------
 
 
@@ -953,6 +1383,7 @@ def test_source_names_the_commit_and_every_pinned_file():
         "names-override.yml",
         "BRIEF.md",
         "BRIEF-wave2.md",
+        "BRIEF-wave3.md",
         "BRIEF-effects.md",
         "terms-homebrew.yml",
     }

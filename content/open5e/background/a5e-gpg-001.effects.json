@@ -1,0 +1,129 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-gpg_cursed",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "arcana",
+                "nature",
+                "religion"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "cha",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis"
+              ]
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Печать прокляття: щоразу, коли ви провалюєте перевірку Обману чи Переконання, ваше прокляття проявляється у спосіб, який ви заздалегідь узгоджуєте зі своїм Оповідачем. Провалену перевірку не враховують, і ви негайно робите перевірку Залякування, у якій маєте експертизу, і берете новий результат."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-gpg_haunted",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "athletics",
+                "acrobatics",
+                "sleight_of_hand",
+                "stealth",
+                "arcana",
+                "history",
+                "investigation",
+                "nature",
+                "religion",
+                "animal_handling",
+                "insight",
+                "medicine",
+                "perception",
+                "survival",
+                "deception",
+                "intimidation",
+                "performance",
+                "persuasion",
+                "culture",
+                "engineering"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "wis",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "cha"
+              ]
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Мовчазна допомога: ви отримуєте +2 до пасивної Спостережливості, Розслідування чи Проникливості на ваш вибір залежно від навичок вашого духа."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Silent Aid: +2 to one passive score of the player's choice (Perception, Investigation or Insight): a bonus grant has no choose, so a note"
+      ]
+    }
+  ]
+}

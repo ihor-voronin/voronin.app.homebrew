@@ -31,8 +31,18 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
   - a negative value needs its minus in the text («-2», «−2») or a number near «penalty» («a penalty of 2»);
   - numbers are checked per record, not per sentence: a 2 of another sentence passes. Whether the number belongs
     where the effect puts it is the reviewer agents' check (`translation/BRIEF-effects.md`);
+- an own language (`{"custom": {"name_en", "name_uk"}}` in a language grant's `keys` or `choose.from`, dnd 528a87b)
+  has its `name_uk` in Ukrainian: the sheet shows it as it is, so one still the English (`name_en`) or with no
+  Ukrainian letter is not translated;
+- a background's proficiency choice (`choose` of a skill or a tool) is one its benefit lines say, read as the parser
+  reads them (`tools.effects.common.background_reading`): the same category, count and options, so a pick the book
+  narrows is never widened, narrowed otherwise or made up (a language pick is never one: the book's «of your choice»
+  and its hinted picks are dnd's fields, `languages_any_standard` and `languages_custom_any`); its ability increases
+  are the lines' (A5E's «+1 to X and one other ability score»: the ability, the pick's count and options, the value);
+  and every choice and increase the lines say is granted, once;
 - a record marked `full` whose English text has a number that no effect states (but a feature's level) is a
-  warning: the coverage may be dishonest;
+  warning: the coverage may be dishonest. A background's text is only its benefit lines of skills, tools, languages
+  and ability scores here: its equipment, tables and story are dnd's fields or text, never an effect;
 - the record's `coverage` is what the catalog will show for it (`shipped_coverage`: `effect_facets` of the merged
   draft, the overlay's record-level `coverage` itself never merging): a record marked `partial` that would show
   `full` («автоматично на листі»: every block it ships is `full`, or it ships no block at all, only `item_base` /
@@ -67,8 +77,12 @@ from homebrew.imports.effects import (
     resolve_spells,
 )
 from tools.effects.common import (
+    ABILITIES,
     EN_SUFFIX,
+    GRANTING_BENEFITS,
     NUMBER_WORDS,
+    background_benefits,
+    background_reading,
     dice,
     dnd_spell_names,
     schema,
@@ -105,6 +119,8 @@ _MINUS = re.compile(r"(?<![\w\d])[-\u2212\u2013]\s?(\d+)(?!\d)")
 _REDUCED = re.compile(r"\b(?:reduc|decreas|lower)\w*\s+by\s+(\d+)(?!\d)", re.IGNORECASE)
 _PENALTY = re.compile(r"penalt(?:y|ies)", re.IGNORECASE)
 _NEAR = 40
+#: A Ukrainian letter: an own language's `name_uk` has one.
+CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 _WORD = re.compile(r"[a-z]+")
 _COVERAGE = ("full", "partial")
 
@@ -193,6 +209,9 @@ def check_record(overlay: dict, english: dict, ukrainian: dict | None = None) ->
         return [(problem, False) for problem in problems]
     problems = _spell_problems(overlay)
     problems += _schema_problems(overlay)
+    problems += _own_language_problems(overlay)
+    if english["kind"] == "background":
+        problems += _choice_problems(overlay, english)
     if not problems and _effect_values(overlay):
         base = ukrainian if ukrainian is not None else english
         problems += _build_problems(english["kind"], base["draft"], target["draft"])  # type: ignore[index]
@@ -200,7 +219,7 @@ def check_record(overlay: dict, english: dict, ukrainian: dict | None = None) ->
     problems += _number_problems(overlay, texts)
     findings = [(problem, False) for problem in problems]
     findings += _shipped_findings(english["kind"], overlay, target["draft"])  # type: ignore[index]
-    findings += [(warning, True) for warning in _coverage_warnings(overlay, texts)]
+    findings += [(warning, True) for warning in _coverage_warnings(overlay, _coverage_texts(english, texts))]
     return findings
 
 
@@ -281,6 +300,116 @@ def _spell_refs(values: dict) -> Iterator[tuple[str, dict]]:
 @functools.cache
 def _wave1_ids() -> frozenset[str]:
     return frozenset(source_entry_id(key) for key in wave1_spell_keys())
+
+
+# --------------------------------------------------------------------------------------------------- backgrounds
+
+
+def _choice_problems(overlay: dict, english: dict) -> list[str]:
+    """A background's proficiency choices and ability increases held to its benefit lines: every one the overlay
+    grants is one the lines say (a choice: category, count and options; an increase: the ability, or the count and
+    options of its pick, and the value), and every one the lines say is granted, once."""
+    reading = background_reading(english)
+    said = [(choice.category, choice.count, tuple(sorted(choice.options))) for choice in reading.choices]
+    left = list(said)
+    increases = _book_increases(reading.ability_fixed, reading.ability_choice)
+    increases_left = list(increases)
+    effects = overlay.get("effects")
+    grants = effects.get("grants") if isinstance(effects, dict) else None
+    problems = []
+    for index, grant in enumerate(grants if isinstance(grants, list) else []):
+        if isinstance(grant, dict) and grant.get("type") == "ability":
+            increase = _increase(grant)
+            if increase in increases_left:
+                increases_left.remove(increase)
+                continue
+            book = "ability: " + "; ".join(map(_increase_label, increases)) if increases else "none"
+            problems.append(
+                f"data.effects.grants.{index}: an ability bonus {_increase_label(increase)} is not one the benefit "
+                f"lines say ({book})"
+            )
+            continue
+        choose = grant.get("choose") if isinstance(grant, dict) else None
+        if not isinstance(choose, dict) or grant.get("type") != "proficiency":
+            continue
+        category, count, chosen = grant.get("category"), choose.get("count"), choose.get("from")
+        options = _options(chosen if isinstance(chosen, list) else None)
+        if (category, count, options) in left:
+            left.remove((category, count, options))
+            continue
+        listed = "any" if chosen == "any" else ", ".join(map(str, chosen)) if isinstance(chosen, list) else chosen
+        book = [f"{what}: {n} from {_listed(given)}" for what, n, given in said if what == category]
+        problems.append(
+            f"data.effects.grants.{index}.choose: a {category} choice of {count} from {listed} is not one the benefit "
+            f"lines say ({'; '.join(book) or 'none'})"
+        )
+    problems += [
+        f"data.effects.grants: the benefit lines' {category} choice of {count} from {_listed(given)} is not granted"
+        for category, count, given in left
+    ]
+    problems += [
+        f"data.effects.grants: the benefit lines' ability bonus {_increase_label(increase)} is not granted"
+        for increase in increases_left
+    ]
+    return problems
+
+
+#: An ability increase as compared: (mode, value, the ability or None, its pick's count and options or None).
+_Increase = tuple[object, object, object, object, tuple[str, ...] | None]
+
+
+def _book_increases(fixed: dict[str, int], choice: int) -> list[_Increase]:
+    """The increases the benefit lines say, as the parser grants them: a bonus to each fixed ability, and a pick of
+    `choice` abilities (+1 each) from the other ones."""
+    increases: list[_Increase] = [("bonus", value, ability, None, None) for ability, value in fixed.items()]
+    if choice:
+        others = tuple(sorted(key for key in ABILITIES.values() if key not in fixed))
+        increases.append(("bonus", 1, None, choice, others))
+    return increases
+
+
+def _increase(grant: dict) -> _Increase:
+    choose = grant.get("choose")
+    if not isinstance(choose, dict):
+        return grant.get("mode"), grant.get("value"), grant.get("ability"), None, None
+    chosen = choose.get("from")
+    options = _options(chosen if isinstance(chosen, list) else None)
+    return grant.get("mode"), grant.get("value"), None, choose.get("count"), options
+
+
+def _increase_label(increase: _Increase) -> str:
+    """`+1 to wis`, `+1 to 1 of cha, con, dex, int, str` (a mode other than a bonus is named: `set 19 to str`)."""
+    mode, value, ability, count, options = increase
+    if mode != "bonus":
+        shown = f"{mode} {value}"
+    else:
+        shown = f"+{value}" if isinstance(value, int) and value >= 0 else str(value)
+    if count is None:
+        return f"{shown} to {ability}"
+    return f"{shown} to {count} of {_listed(options) if options is not None else 'any'}"
+
+
+def _own_language_problems(overlay: dict) -> list[str]:
+    """Every own language (`{"custom": {name_en, name_uk}}`) whose `name_uk` is still the English or has no Ukrainian
+    letter."""
+    problems = []
+    for where, values in _effect_values(overlay).items():
+        for path, value in _walk(values, where):
+            if not path.endswith(".custom") or not isinstance(value, dict):
+                continue
+            name, english = value.get("name_uk"), value.get("name_en")
+            if isinstance(name, str) and (name.strip() == str(english).strip() or not CYRILLIC.search(name)):
+                problems.append(f"{path}.name_uk: «{name}» is not translated (the sheet shows it as it is)")
+    return problems
+
+
+def _options(options: Sequence[object] | None) -> tuple[str, ...] | None:
+    """Options as compared: sorted (the book's list in any order is the book's list); None is any."""
+    return None if options is None else tuple(sorted(map(str, options)))
+
+
+def _listed(options: tuple[str, ...]) -> str:
+    return ", ".join(options)
 
 
 # --------------------------------------------------------------------------------------------------- the gate
@@ -470,6 +599,15 @@ def _coverage_warnings(overlay: dict, texts: Texts) -> list[str]:
     if not left:
         return []
     return [f"coverage is full, but no effect states {', '.join(map(str, left))} of the English text"]
+
+
+def _coverage_texts(english: dict, texts: Texts) -> Texts:
+    """The text a `full` coverage is held to: a background's benefit lines its effects come of, else the record's."""
+    if english["kind"] != "background":
+        return texts
+    lines = background_benefits(english["draft"].get("text_uk") or "")
+    granting = " ".join(line["desc"] for line in lines if line["type"] in GRANTING_BENEFITS)
+    return _texts({"text_uk": granting})
 
 
 def shipped_coverage(kind: str, draft: dict) -> str | None:

@@ -2,8 +2,9 @@ import type { FormProps } from "../draft";
 import { withData, withMechanics } from "../draft";
 import { RecordEffects } from "../effects/RecordEffects";
 import { SKILLS } from "../skills";
-import { dataBinding, IntField, LowerField, mechanicsBinding, NameFields, TextBody, TextField } from "./common";
+import { dataBinding, IntField, LANGUAGES_HINT, LowerField, mechanicsBinding, NameFields, TextBody, TextField } from "./common";
 import { EquipmentList } from "./EquipmentList";
+import { HintedLanguagePicks, OwnLanguages } from "./OwnLanguages";
 
 const SKILL_OPTIONS = SKILLS.map(({ key, label }) => ({ value: key, label }));
 
@@ -25,12 +26,18 @@ export function BackgroundForm(props: FormProps) {
       <IntField label="Навичок на вибір" min={0} max={4} {...mech.int("skill_any")} />
       <LowerField label="Інструменти" hint="Англійською, як у довіднику: thieves' tools, vehicles (water). Кілька через кому." {...list("tool_proficiencies")} />
       <IntField label="Інструментів на вибір" min={0} max={4} {...mech.int("tools_any")} />
-      <LowerField label="Мови" hint="Англійською: elvish, dwarvish. Кілька через кому." {...list("languages")} />
+      <LowerField label="Мови" hint={LANGUAGES_HINT} {...list("languages")} />
       <IntField label="Мов на вибір" min={0} max={4} {...mech.int("languages_any_standard")} />
+      <OwnLanguages value={mech.list("languages_custom")} onChange={mech.set("languages_custom")} error={mech.err("languages_custom")} />
+      <HintedLanguagePicks
+        value={mech.list("languages_custom_any")}
+        onChange={mech.set("languages_custom_any")}
+        error={mech.err("languages_custom_any")}
+      />
       <EquipmentList
         value={mech.list("starting_equipment")}
         onChange={mech.set("starting_equipment")}
-        error={mech.err("starting_equipment")}
+        errors={props.errors}
       />
       <RecordEffects {...props} category="background" />
     </>

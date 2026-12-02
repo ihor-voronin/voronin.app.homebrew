@@ -1,0 +1,117 @@
+{
+  "records": [
+    {
+      "source_key": "tdcs_crime-syndicate-member",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "sleight_of_hand",
+                "stealth"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "thieves' tools",
+                "forgery kit",
+                "disguise kit"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "tdcs_elemental-warden",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "arcana",
+                "survival"
+              ]
+            }
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Prestidigitation"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Стихійна гармонія: ви вивчаєте заговір *дрібні чари*, але можете створювати лише вкрай незначні ефекти, пов’язані зі стихією обраного вами стихійного племені (Вітер, Вогонь, Земля чи Вода)."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "tdcs_lyceum-student",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 2,
+              "from": [
+                "arcana",
+                "history",
+                "persuasion"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "tdcs_recovered-cultist",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "щоб виявити ознаки культу чи темних послідовників, якщо ви навмисно їх шукаєте"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

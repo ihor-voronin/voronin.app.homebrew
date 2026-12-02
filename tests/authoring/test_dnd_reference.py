@@ -1,7 +1,12 @@
+import json
+from pathlib import Path
+
 import pytest
 
 from homebrew.authoring.domain import dnd_reference
 from homebrew.authoring.domain.dnd_reference import (
+    CLASH_CATEGORIES,
+    dnd_clash_names,
     dnd_class,
     dnd_names,
     dnd_shown_names,
@@ -60,3 +65,24 @@ def test_subclass_names_come_from_the_subclass_layer():
     names = {en: uk for uk, en in dnd_reference._reference()["names"]["subclass"]}
     assert names["Arcane Trickster"] == "Містичний шахрай"
     assert all(uk is not None for uk in names.values())
+
+
+def test_the_pin_names_its_dnd_commit():
+    assert dnd_reference._reference()["dnd_sheet_commit"] == "528a87be524f179c853db5c014022571e1a121ed"
+
+
+def test_the_mappers_names_are_pinned_at_the_same_commit():
+    path = Path(__file__).parents[2] / "tools" / "open5e" / "dnd_names" / "names.json"
+    names = json.loads(path.read_text(encoding="utf-8"))
+
+    assert names["dnd_sheet_commit"] == "528a87be524f179c853db5c014022571e1a121ed"
+
+
+def test_background_names_come_from_the_background_layer():
+    """dnd's backgrounds: the compendium's and the origin mechanics' (the wizard's), Ukrainian by the sha1 of the
+    English name (`content/translations/backgrounds/names.json`)."""
+    names = {en: uk for uk, en in dnd_reference._reference()["names"]["background"]}
+    assert names["Acolyte"] == "Послушник"
+    assert names["Gambler"] == "Картяр"  # in the origin mechanics only
+    assert "background" in CLASH_CATEGORIES
+    assert dnd_clash_names("background")[normalise_name("Послушник")] == frozenset({"acolyte"})

@@ -73,6 +73,7 @@ KINDS = (
     Kind("spells", "spell", "spells", server_filter=True),
     Kind("magicitems", "item", "magic-items", server_filter=False),
     Kind("feats", "feat", "feats", server_filter=True),
+    Kind("backgrounds", "background", "backgrounds", server_filter=True),
     Kind("species", "species", "species", server_filter=True),
     Kind("classes", "subclass", "classes", server_filter=True),
 )
@@ -80,10 +81,11 @@ KIND_BY_ENDPOINT = {kind.endpoint: kind for kind in KINDS}
 #: `/classes/` holds both: a record with `subclass_of` is a subclass, one without is a class.
 CLASS = "class"
 #: Every category the mapper writes, in the report's order (a class before its subclasses).
-CATEGORIES = ("spell", "item", "feat", "species", CLASS, "subclass")
-#: The kinds whose dnd-sheet names `tools.open5e.dnd` pins (`dnd_names/names.json`); species and subclass names come
+CATEGORIES = ("spell", "item", "feat", "background", "species", CLASS, "subclass")
+#: The kinds whose dnd-sheet names `tools.open5e.dnd` pins (`dnd_names/names.json`): spells, items and feats from
+#: dnd-sheet's compendium, backgrounds from its `content/index/origin-mechanics.json`; species and subclass names come
 #: from the pinned dnd reference (`homebrew.authoring.domain.dnd_reference`).
-PINNED_NAME_KINDS = ("spell", "item", "feat")
+PINNED_NAME_KINDS = ("spell", "item", "feat", "background")
 
 #: Open5e's license keys → the license an entry's card states. CC-BY-4.0 wins when a document has both.
 LICENSE_KEYS = (("cc-by-40", "CC-BY-4.0"), ("ogl-10a", "OGL-1.0a"), ("orc", "ORC"))
@@ -137,6 +139,10 @@ SRD_SPELL_NAMES = {
     "Telepathic Bond": "Rary's Telepathic Bond",
     "Tiny Hut": "Leomund's Tiny Hut",
 }
+
+#: An A5E background whose English name dnd-sheet has is another background, not a reprint: imported with this suffix
+#: (`map.py`), which its Ukrainian name keeps too (`check.py`).
+A5E_RENAMED_SUFFIX = " (A5E)"
 
 #: Records whose name dnd-sheet also has, but which are other things: imported all the same (the report lists
 #: them; the translation keeps their own name instead of dnd-sheet's, and `check` does not ask for dnd-sheet's).

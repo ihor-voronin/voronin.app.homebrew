@@ -267,10 +267,22 @@
         "format": 1,
         "grants": [
           {
-            "id": "note-1",
-            "type": "note",
-            "place": "skills",
-            "text": "Мови: ви можете розмовляти, читати й писати однією з таких мов: мовою безодні, пекельною або мовою порожнечі."
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "language",
+            "choose": {
+              "count": 1,
+              "from": [
+                "abyssal",
+                "infernal",
+                {
+                  "custom": {
+                    "name_en": "Void Speech",
+                    "name_uk": "мова порожнечі"
+                  }
+                }
+              ]
+            }
           },
           {
             "id": "advantage-1",
@@ -310,7 +322,6 @@
       },
       "coverage": "partial",
       "notes": [
-        "Languages: Void Speech has no dnd language key, so the choice of Abyssal, Infernal or Void Speech is a note, not a proficiency choice",
         "Carrier of Rot: damage 1d4, 2d4 at 6th, 3d4 at 11th, 4d4 at 16th stays in the action text; splitting it needs level_max 5/10/15 the text does not state (brief rule 7)"
       ]
     },

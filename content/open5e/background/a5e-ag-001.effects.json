@@ -1,0 +1,1141 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_acolyte",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "insight",
+                "persuasion"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "wis",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_artisan",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "insight",
+                "history"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "alchemist's supplies",
+                "brewer's supplies",
+                "calligrapher's supplies",
+                "carpenter's tools",
+                "cartographer's tools",
+                "cobbler's tools",
+                "cook's utensils",
+                "glassblower's tools",
+                "jeweler's tools",
+                "leatherworker's tools",
+                "mason's tools",
+                "painter's supplies",
+                "potter's tools",
+                "smith's tools",
+                "tinker's tools",
+                "weaver's tools",
+                "woodcarver's tools"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "int",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_charlatan",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "culture",
+                "insight",
+                "sleight_of_hand"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "cha",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_criminal",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "deception",
+                "intimidation"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "dice set",
+                "dragonchess set",
+                "playing card set",
+                "three-dragon ante set"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "dex",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_cultist",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "arcana",
+                "deception"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "int",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_entertainer",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "acrobatics",
+                "culture",
+                "persuasion"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "cha",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_exile",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "history",
+                "performance"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "wis",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "cha"
+              ]
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Товариш у мандрах: ви отримуєте кість експертизи на перевірки Переконання щодо тих, хто перебуває далеко від рідної землі."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_farmer",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "animal_handling",
+                "survival"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "wis",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_folk-hero",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "animal_handling",
+                "nature"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "alchemist's supplies",
+                "brewer's supplies",
+                "calligrapher's supplies",
+                "carpenter's tools",
+                "cartographer's tools",
+                "cobbler's tools",
+                "cook's utensils",
+                "glassblower's tools",
+                "jeweler's tools",
+                "leatherworker's tools",
+                "mason's tools",
+                "painter's supplies",
+                "potter's tools",
+                "smith's tools",
+                "tinker's tools",
+                "weaver's tools",
+                "woodcarver's tools"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-3",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "vehicles (land)",
+                "vehicles (water)"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "con",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_gambler",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "insight",
+                "sleight_of_hand"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "cha",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_guard",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "athletics",
+                "investigation"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_guildmember",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 2,
+              "from": [
+                "athletics",
+                "acrobatics",
+                "sleight_of_hand",
+                "stealth",
+                "arcana",
+                "history",
+                "investigation",
+                "nature",
+                "religion",
+                "animal_handling",
+                "insight",
+                "medicine",
+                "perception",
+                "survival",
+                "deception",
+                "intimidation",
+                "performance",
+                "persuasion",
+                "culture",
+                "engineering"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "alchemist's supplies",
+                "brewer's supplies",
+                "calligrapher's supplies",
+                "carpenter's tools",
+                "cartographer's tools",
+                "cobbler's tools",
+                "cook's utensils",
+                "glassblower's tools",
+                "jeweler's tools",
+                "leatherworker's tools",
+                "mason's tools",
+                "painter's supplies",
+                "potter's tools",
+                "smith's tools",
+                "tinker's tools",
+                "weaver's tools",
+                "woodcarver's tools",
+                "bagpipes",
+                "drum",
+                "dulcimer",
+                "flute",
+                "horn",
+                "lute",
+                "lyre",
+                "pan flute",
+                "shawm",
+                "viol",
+                "vehicles (land)",
+                "vehicles (water)"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "con",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_hermit",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "medicine",
+                "survival"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "wis",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_marauder",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "intimidation",
+                "stealth"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "alchemist's supplies",
+                "brewer's supplies",
+                "calligrapher's supplies",
+                "carpenter's tools",
+                "cartographer's tools",
+                "cobbler's tools",
+                "cook's utensils",
+                "glassblower's tools",
+                "jeweler's tools",
+                "leatherworker's tools",
+                "mason's tools",
+                "painter's supplies",
+                "potter's tools",
+                "smith's tools",
+                "tinker's tools",
+                "weaver's tools",
+                "woodcarver's tools",
+                "vehicles (land)",
+                "vehicles (water)"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "dex",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_noble",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "animal_handling",
+                "persuasion"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "dice set",
+                "dragonchess set",
+                "playing card set",
+                "three-dragon ante set"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_outlander",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "athletics",
+                "intimidation"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "con",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_sage",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "arcana",
+                "culture",
+                "engineering",
+                "religion"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "int",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_sailor",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "acrobatics",
+                "perception"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "con",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_soldier",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "animal_handling",
+                "intimidation"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "dice set",
+                "dragonchess set",
+                "playing card set",
+                "three-dragon ante set"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "str",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ag_trader",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "culture",
+                "deception",
+                "insight"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "vehicles (land)",
+                "vehicles (water)"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "cha",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

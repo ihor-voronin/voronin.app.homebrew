@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { REFERENCE_KEYS } from "../../test/referenceKeys";
-import { chargesWord, effectsPreview, grantText, sourceLabel } from "./effectsPreview";
+import { chargesWord, chipText, effectsPreview, grantText, sourceLabel } from "./effectsPreview";
 import type { Effects } from "./model";
 
 const STAFF: Effects = {
@@ -68,6 +68,15 @@ describe("effectsPreview", () => {
   it("names the source by the category", () => {
     expect(sourceLabel("feat", "Пильність")).toBe("від риси «Пильність»");
     expect(sourceLabel("subclass", " ")).toBe("від підкласу");
+  });
+
+  it("names an own language on a chip by its Ukrainian name (dnd 528a87b)", () => {
+    const labels = { keys: REFERENCE_KEYS };
+    const own = { custom: { name_uk: "мова порожнечі" } };
+    expect(chipText({ id: "a", type: "proficiency", category: "language", keys: [own] }, labels)).toBe("Володіння: мова порожнечі");
+    expect(chipText({ id: "b", type: "proficiency", category: "language", keys: ["abyssal", own] }, labels)).toBe(
+      "Володіння: безодні, мова порожнечі",
+    );
   });
 
   it("counts charges in Ukrainian", () => {

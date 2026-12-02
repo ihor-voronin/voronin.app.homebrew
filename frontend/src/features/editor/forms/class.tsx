@@ -92,7 +92,7 @@ export function ClassForm(props: FormProps) {
         error={mech.err("multiclass_requirements") ?? mech.err("multiclass_gained")}
       />
 
-      <EquipmentList value={mech.list("starting_equipment")} onChange={mech.set("starting_equipment")} error={mech.err("starting_equipment")} />
+      <EquipmentList value={mech.list("starting_equipment")} onChange={mech.set("starting_equipment")} errors={props.errors} />
 
       <FeatureList
         value={features}

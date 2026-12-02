@@ -20,9 +20,10 @@ from tools.effects.check import (
     numbers_of,
     shipped_coverage,
 )
-from tools.effects.common import KINDS, overlay_path, wave1_spell_keys
+from tools.effects.common import KINDS, overlay_path, proficiency_keys, wave1_spell_keys
 from tools.effects.parse import parse_batch, parse_record
 from tools.open5e.common import read_json, write_json
+from tools.open5e.map import Unmappable, map_background
 
 FIXTURES = Path(__file__).parent / "fixtures" / "effects"
 
@@ -611,3 +612,294 @@ def test_a_one_charge_cost_needs_no_number():
     block = {"format": 1, "charges": {"max": 3, "recharge": {"on": "never"}}, "grants": [spell], "coverage": "full"}
     overlay = {"source_key": "test_item", "effects": block, "coverage": "full", "notes": []}
     assert not [found for found in problems(overlay, record) if "is not in the English text" in found]
+
+
+# ------------------------------------------------------------------------------------------------- backgrounds
+
+#: Open5e's 58 background records; the batches here are synthetic, mapped from them (`map_background`).
+BACKGROUND_RECORDS = {
+    record["key"]: record
+    for record in json.loads((FIXTURES.parent / "open5e_backgrounds.json").read_text(encoding="utf-8"))
+}
+
+
+def background_record(key: str) -> dict:
+    raw = BACKGROUND_RECORDS[key]
+    document = raw["document"]["key"]
+    return {
+        "source_key": key,
+        "kind": "background",
+        "draft": map_background(raw, document),
+        "source": {"document_key": document},
+    }
+
+
+def pinned_backgrounds() -> list[str]:
+    """The mapped backgrounds whose proposals name only keys the pinned contract has: since the pin of dnd 2a1ff49
+    (Culture, Engineering, Thieves' Cant) every one that maps."""
+    keys = []
+    for key in BACKGROUND_RECORDS:
+        try:
+            found = parse_record(background_record(key))
+        except Unmappable:
+            continue
+        grants = found["effects"]["grants"] if found and "effects" in found else []
+        listed = [grant for grant in grants if grant["type"] == "proficiency" and grant["choose"]["from"] != "any"]
+        if all(set(grant["choose"]["from"]) <= set(proficiency_keys(grant["category"])) for grant in listed):
+            keys.append(key)
+    return keys
+
+
+def test_the_three_backgrounds_of_a_batch_check_clean(tmp_path):
+    """Acolyte (A5E), Dungeon Robber, Diplomat (no record): the parser's overlay passes, the «+1» is in the text."""
+    batch = {
+        "records": [background_record(key) for key in ("a5e-ag_acolyte", "a5e-ddg_dungeon-robber", "toh_diplomat")]
+    }
+    english = tmp_path / "a5e-ag-001.en.json"
+    write_json(english, batch)
+    write_json(tmp_path / "a5e-ag-001.uk.json", {"records": [ukrainian(record) for record in batch["records"]]})
+    out = overlay_path(english)
+    write_json(out, parse_batch(batch))
+    assert [record["source_key"] for record in read_json(out)["records"]] == [
+        "a5e-ag_acolyte",
+        "a5e-ddg_dungeon-robber",
+    ]
+    assert check_file(out) == []
+
+
+@pytest.mark.parametrize("key", pinned_backgrounds())
+def test_every_background_proposal_with_pinned_keys_checks_clean(key):
+    record = background_record(key)
+    found = parse_record(record)
+    if found is None:
+        return
+    found.pop("_open5e")
+    assert check_record(found, record, ukrainian(record)) == []
+
+
+def test_pinned_backgrounds_have_the_brief_records():
+    assert {"a5e-ag_acolyte", "a5e-ddg_dungeon-robber", "toh_court-servant"} <= set(pinned_backgrounds())
+
+
+#: The records whose picks name Culture, Engineering or Thieves' Cant: checked since the pin of dnd 2a1ff49.
+CULTURE_ENGINEERING_CANT = (
+    "a5e-ag_charlatan",
+    "a5e-ag_entertainer",
+    "a5e-ag_guildmember",
+    "a5e-ag_sage",
+    "a5e-ag_trader",
+    "a5e-gpg_haunted",
+)
+
+
+def test_the_records_that_waited_for_the_pin_are_checked():
+    assert set(CULTURE_ENGINEERING_CANT) <= set(pinned_backgrounds())
+
+
+#: Acolyte's «either Insight or Persuasion» when the overlay does not grant it.
+ACOLYTE_SKILL_NOT_GRANTED = (
+    "data.effects.grants: the benefit lines' skill choice of 1 from insight, persuasion is not granted"
+)
+
+
+def test_a_skill_choice_not_in_the_benefit_line_is_refused():
+    """Acolyte's line says «either Insight or Persuasion»: a pick from Insight or Stealth is not the book's (and the
+    book's is then not granted)."""
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    overlay["effects"]["grants"][0]["choose"]["from"] = ["insight", "stealth"]
+    assert problems(overlay, record) == [
+        "data.effects.grants.0.choose: a skill choice of 1 from insight, stealth is not one the benefit lines say "
+        "(skill: 1 from insight, persuasion)",
+        ACOLYTE_SKILL_NOT_GRANTED,
+    ]
+    overlay["effects"]["grants"][0]["choose"] = {"count": 1, "from": "any"}
+    assert problems(overlay, record) == [
+        "data.effects.grants.0.choose: a skill choice of 1 from any is not one the benefit lines say "
+        "(skill: 1 from insight, persuasion)",
+        ACOLYTE_SKILL_NOT_GRANTED,
+    ]
+
+
+def test_a_tool_choice_not_in_the_benefit_line_is_refused():
+    """Court Servant's line says «One artisan's tools set of your choice»: a gaming set is not one of them, nor are
+    two of them."""
+    record = background_record("toh_court-servant")
+    overlay = proposal(record)
+    [grant] = overlay["effects"]["grants"]
+    grant["choose"]["from"] = [*grant["choose"]["from"], "dice set"]
+    problem, not_granted = problems(overlay, record)
+    assert problem.startswith("data.effects.grants.0.choose: a tool choice of 1 from alchemist's supplies, ")
+    assert not_granted.startswith(
+        "data.effects.grants: the benefit lines' tool choice of 1 from alchemist's supplies, "
+    )
+    grant["choose"]["from"].remove("dice set")
+    grant["choose"]["count"] = 2
+    problem, not_granted = problems(overlay, record)
+    assert problem.startswith("data.effects.grants.0.choose: a tool choice of 2 from ")
+    assert not_granted.endswith(" is not granted")
+    grant["choose"]["count"] = 1
+    assert problems(overlay, record) == []
+
+
+def test_a_proficiency_choice_of_a_background_with_no_such_line_is_refused():
+    record = background_record("toh_court-servant")
+    overlay = proposal(record)
+    overlay["effects"]["grants"].append(
+        {"id": "proficiency-2", "type": "proficiency", "category": "skill", "choose": {"count": 1, "from": ["arcana"]}}
+    )
+    assert problems(overlay, record) == [
+        "data.effects.grants.1.choose: a skill choice of 1 from arcana is not one the benefit lines say (none)"
+    ]
+
+
+def test_a_language_pick_the_book_hints_at_is_no_effect():
+    """Dungeon Robber's «Any six (three of them no longer spoken)» is its hinted pick (dnd 528a87b
+    `languages_custom_any`, a field): the old grant of six from any language is refused, a pick the lines no longer
+    say."""
+    record = background_record("a5e-ddg_dungeon-robber")
+    overlay = proposal(record)
+    six = {"id": "proficiency-2", "type": "proficiency", "category": "language", "choose": {"count": 6, "from": "any"}}
+    overlay["effects"]["grants"].insert(1, six)
+    assert problems(overlay, record) == [
+        "data.effects.grants.1.choose: a language choice of 6 from any is not one the benefit lines say (none)"
+    ]
+
+
+def test_a_book_choice_is_granted_once():
+    """Acolyte's one skill from Insight or Persuasion, granted twice, is two picks where the book gives one."""
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    twice = {**copy.deepcopy(overlay["effects"]["grants"][0]), "id": "proficiency-2"}
+    overlay["effects"]["grants"].append(twice)
+    assert problems(overlay, record) == [
+        "data.effects.grants.3.choose: a skill choice of 1 from insight, persuasion is not one the benefit lines say "
+        "(skill: 1 from insight, persuasion)"
+    ]
+
+
+def test_a_book_choice_the_overlay_omits_is_refused():
+    """Acolyte's one skill from Insight or Persuasion, left out of the overlay, is a pick of the book the sheet would
+    never offer."""
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    del overlay["effects"]["grants"][0]
+    assert problems(overlay, record) == [ACOLYTE_SKILL_NOT_GRANTED]
+
+
+#: Acolyte's «+1 to Wisdom and one other ability score», as the checker names it.
+ACOLYTE_ABILITY = "ability: +1 to wis; +1 to 1 of cha, con, dex, int, str"
+
+
+def test_an_ability_increase_the_overlay_omits_is_refused():
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    fixed, choice = overlay["effects"]["grants"][1:]
+    overlay["effects"]["grants"].remove(fixed)
+    assert problems(overlay, record) == [
+        "data.effects.grants: the benefit lines' ability bonus +1 to wis is not granted"
+    ]
+    overlay["effects"]["grants"].insert(1, fixed)
+    overlay["effects"]["grants"].remove(choice)
+    assert problems(overlay, record) == [
+        "data.effects.grants: the benefit lines' ability bonus +1 to 1 of cha, con, dex, int, str is not granted"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("index", "change", "given", "said"),
+    [
+        (1, {"ability": "int"}, "+1 to int", "+1 to wis"),
+        (1, {"value": 2}, "+2 to wis", "+1 to wis"),
+        (
+            2,
+            {"choose": {"count": 2, "from": ["cha", "con", "dex", "int", "str"]}},
+            "+1 to 2 of cha, con, dex, int, str",
+            "+1 to 1 of cha, con, dex, int, str",
+        ),
+        (
+            2,
+            {"choose": {"count": 1, "from": ["cha", "con", "dex", "int", "str", "wis"]}},
+            "+1 to 1 of cha, con, dex, int, str, wis",
+            "+1 to 1 of cha, con, dex, int, str",
+        ),
+    ],
+)
+def test_an_ability_increase_not_the_books_is_refused(index, change, given, said):
+    """A wrong increase is one the lines do not say, and the book's own is then not granted."""
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    overlay["effects"]["grants"][index].update(change)
+    found = problems(overlay, record)
+    assert (
+        f"data.effects.grants.{index}: an ability bonus {given} is not one the benefit lines say ({ACOLYTE_ABILITY})"
+        in found
+    )
+    assert f"data.effects.grants: the benefit lines' ability bonus {said} is not granted" in found
+
+
+def test_an_ability_increase_of_a_background_with_no_such_line_is_refused():
+    """Court Servant (Tome of Heroes) says no ability score: an increase is made up."""
+    record = background_record("toh_court-servant")
+    overlay = proposal(record)
+    overlay["effects"]["grants"].append(
+        {"id": "ability-1", "type": "ability", "ability": "cha", "mode": "bonus", "value": 1}
+    )
+    assert problems(overlay, record) == [
+        "data.effects.grants.1: an ability bonus +1 to cha is not one the benefit lines say (none)"
+    ]
+
+
+def test_an_ability_increase_granted_twice_is_refused():
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    overlay["effects"]["grants"].append({**copy.deepcopy(overlay["effects"]["grants"][1]), "id": "ability-9"})
+    assert problems(overlay, record) == [
+        f"data.effects.grants.3: an ability bonus +1 to wis is not one the benefit lines say ({ACOLYTE_ABILITY})"
+    ]
+
+
+# ------------------------------------------------------------------------------- own languages (dnd 528a87b)
+
+
+def language_overlay(*languages: object, choose: bool = False) -> tuple[dict, dict]:
+    """An item that grants a language: its record and its overlay record, the languages as `keys` (or as a
+    `choose.from` of one)."""
+    record = item("While you wear this torc, you can speak and understand Void Speech or Abyssal.")
+    grant: dict = {"id": "speech", "type": "proficiency", "category": "language"}
+    grant.update({"choose": {"count": 1, "from": list(languages)}} if choose else {"keys": list(languages)})
+    effects = {"format": 1, "grants": [grant], "coverage": "full"}
+    return record, {"source_key": "test_item", "effects": effects, "coverage": "full", "notes": []}
+
+
+@pytest.mark.parametrize("choose", [False, True])
+def test_an_own_language_in_ukrainian_checks_clean(choose):
+    void = {"custom": {"name_en": "Void Speech", "name_uk": "мова Порожнечі"}}
+    record, overlay = language_overlay("abyssal", void, choose=choose)
+
+    assert problems(overlay, record) == []
+
+
+@pytest.mark.parametrize("choose", [False, True])
+@pytest.mark.parametrize("name_uk", ["Void Speech", "Voidspeak"])
+def test_an_own_language_left_in_english_is_not_translated(choose, name_uk):
+    """The sheet shows `name_uk` as it is: still the English, or with no Ukrainian letter, it is not translated."""
+    void = {"custom": {"name_en": "Void Speech", "name_uk": name_uk}}
+    record, overlay = language_overlay("abyssal", void, choose=choose)
+    where = "choose.from" if choose else "keys"
+
+    assert problems(overlay, record) == [
+        f"data.effects.grants.0.{where}.1.custom.name_uk: «{name_uk}» is not translated (the sheet shows it as it is)"
+    ]
+
+
+def test_an_own_language_in_a_feature_is_checked_too():
+    record = record_of("subclass", "toh_ancient-dragons")
+    overlay = proposal(record)
+    grant = {"id": "speech", "type": "proficiency", "category": "language"}
+    overlay["features"][0]["effects"]["grants"].append(
+        {**grant, "keys": [{"custom": {"name_en": "Wyrmspeech", "name_uk": "Wyrmspeech"}}]}
+    )
+
+    path = "features.0.effects.grants.1.keys.0.custom.name_uk"
+    assert f"{path}: «Wyrmspeech» is not translated (the sheet shows it as it is)" in problems(overlay, record)

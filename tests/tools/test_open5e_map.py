@@ -3,6 +3,7 @@
 import copy
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -11,12 +12,17 @@ from homebrew.authoring.domain.build import PARENT_UNAVAILABLE, build_records
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import parse_record
-from tools.open5e.common import INCLUDED, KIND_BY_ENDPOINT, write_json
+from tools.open5e.backgrounds import Choice, read_benefits
+from tools.open5e.common import DND_NAMES, INCLUDED, KIND_BY_ENDPOINT, write_json
 from tools.open5e.map import (
+    A5E_RENAMED_SUFFIX,
+    BACKGROUND_FIXES,
+    OWN_LANGUAGE_WORDS,
     SpellBook,
     Unmappable,
     check_record,
     load_documents,
+    map_background,
     map_class,
     map_feat,
     map_item,
@@ -58,11 +64,29 @@ def variant(record: dict, key: str, document: str, **changes) -> dict:
     return {**copy.deepcopy(record), "key": key, "document": {**record["document"], "key": document}, **changes}
 
 
-def raw_dir(tmp_path: Path, *, spells=None, items=None, feats=None, species=None, classes=None) -> Path:
+def documents() -> dict:
+    """The recorded documents, with A5E's Dungeon Delver's Guide and Gate Pass Gazette as copies of its Adventurer's
+    Guide (same publisher, licenses and system; the backgrounds fixture has records of both)."""
+    found = json.loads((FIXTURES / "documents.json").read_text(encoding="utf-8"))
+    for key, title in (("a5e-ddg", "Dungeon Delver's Guide"), ("a5e-gpg", "Gate Pass Gazette")):
+        found[key] = {**found["a5e-ag"], "name": title, "display_name": title}
+    return found
+
+
+def raw_dir(
+    tmp_path: Path, *, spells=None, items=None, feats=None, species=None, classes=None, backgrounds=None
+) -> Path:
     """The fetch's layout (`documents.json`, `<endpoint>/<document>.json`) made of the given records."""
     raw = tmp_path / "raw"
-    write_json(raw / "documents.json", json.loads((FIXTURES / "documents.json").read_text(encoding="utf-8")))
-    kinds = (("spells", spells), ("magicitems", items), ("feats", feats), ("species", species), ("classes", classes))
+    write_json(raw / "documents.json", documents())
+    kinds = (
+        ("spells", spells),
+        ("magicitems", items),
+        ("feats", feats),
+        ("species", species),
+        ("classes", classes),
+        ("backgrounds", backgrounds),
+    )
     for endpoint, records in kinds:
         by_document: dict[str, list] = {}
         for record in records if records is not None else []:
@@ -651,8 +675,7 @@ def test_a_subspecies_holds_only_its_own_numbers_and_names_its_parent():
     ],
 )
 def test_ability_score_choices(key: str, fixed: dict, choice: dict):
-    record = with_trait(SPECIES[key], "Languages", "You can speak, read, and write Common.")  # Machine Speech
-    mechanics = read_species(record)["mechanics"]
+    mechanics = read_species(SPECIES[key])["mechanics"]
     assert (mechanics["ability_fixed"], mechanics["ability_choice"]) == (fixed, choice)
 
 
@@ -723,7 +746,11 @@ def test_a_trait_with_anchored_uses_becomes_a_feature():
         "count": "proficiency_bonus",
         "per": "long",
     }
-    charge = read_species(SPECIES["toh_minotaur"])["features"][0]
+    # dnd-sheet has the Minotaur (skipped-dnd: never read in a run); its «Minotaur» language is no own language of
+    # `OWN_LANGUAGE_WORDS`, so only its traits but «Languages» are read here.
+    minotaur = copy.deepcopy(SPECIES["toh_minotaur"])
+    minotaur["traits"] = [trait for trait in minotaur["traits"] if not trait["name"].startswith("Language")]
+    charge = read_species(minotaur)["features"][0]
     assert (charge["name"], charge["uses"]) == ("Charge", {"count": "con_mod", "per": "long"})
 
 
@@ -1110,13 +1137,35 @@ def test_another_resistance_wording_is_unmappable(desc: str):
         ("You can speak, read, and write Common and one other language of your choice.", ["common"], 1),
         ("You can speak, read, and write Common and one extra language.", ["common"], 1),
         ("You can speak, read, and write Dwarvish and your choice of Common or Undercommon.", ["dwarvish"], 0),
-        ("You can speak Erina and either Common or Sylvan.", ["erina"], 0),
+        ("You can speak Erina and either Common or Sylvan.", [], 0),  # Erina: the species' own language
         ("You can speak, read, and write Common and one of the following: Abyssal or Infernal.", ["common"], 0),
     ],
 )
 def test_languages_named_any_and_choices(desc: str, languages: list, any_standard: int):
     mechanics = read_species(with_trait(SPECIES["toh_catfolk"], "Languages", desc))["mechanics"]
     assert (mechanics["languages"], mechanics["languages_any_standard"]) == (languages, any_standard)
+
+
+@pytest.mark.parametrize(
+    ("desc", "languages", "own"),
+    [
+        ("You can speak Erina and either Common or Sylvan.", [], ["Erina"]),
+        ("You can speak, read, and write Mushroomfolk and either Common or Undercommon.", [], ["Mushroomfolk"]),
+        ("You can speak, read, and write Common and Elvish.", ["common", "elvish"], []),
+    ],
+)
+def test_a_one_word_language_dnd_has_no_key_for_is_the_species_own(desc: str, languages: list, own: list):
+    """dnd 528a87b: `languages` holds dnd's keys only; a named language dnd lacks is `languages_custom` (the English
+    name in `name_uk` too, R8), right after `languages_any_standard`; none → no field."""
+    mechanics = read_species(with_trait(SPECIES["toh_catfolk"], "Languages", desc))["mechanics"]
+    assert mechanics["languages"] == languages
+    if own:
+        assert mechanics["languages_custom"] == [{"name_en": name, "name_uk": name} for name in own]
+        fields = list(mechanics)
+        assert fields[fields.index("languages_any_standard") + 1] == "languages_custom"
+    else:
+        assert "languages_custom" not in mechanics
+    assert "languages_custom_any" not in mechanics
 
 
 @pytest.mark.parametrize(
@@ -1130,6 +1179,27 @@ def test_languages_named_any_and_choices(desc: str, languages: list, any_standar
 def test_a_language_fragment_not_read_is_unmappable(desc: str):
     with pytest.raises(Unmappable, match=r"languages? not read"):
         read_species(with_trait(SPECIES["toh_catfolk"], "Languages", desc))
+
+
+@pytest.mark.parametrize("word", ["Gnollish", "Elvsh", "Minotaur"])
+def test_a_one_word_language_neither_dnds_nor_an_own_one_is_unmappable(word: str):
+    """Only the own languages Open5e's data uses (`OWN_LANGUAGE_WORDS`) become `languages_custom`: any other word dnd
+    has no key for (a typo, a language never checked) is not made up as one."""
+    desc = f"You can speak, read, and write Common and {word}."
+    with pytest.raises(Unmappable, match=f"language not read: «{word}»"):
+        read_species(with_trait(SPECIES["toh_catfolk"], "Languages", desc))
+
+
+def test_the_own_language_words_are_the_ones_the_committed_species_use():
+    """The allow-list is the data's: every one-word own language of the committed species batches, and no other."""
+    used = {
+        language["name_en"]
+        for path in (Path(__file__).resolve().parents[2] / "content" / "open5e" / "species").glob("*.en.json")
+        for record in json.loads(path.read_text(encoding="utf-8"))["records"]
+        for language in record["draft"]["mechanics"].get("languages_custom", [])
+        if " " not in language["name_en"]
+    }
+    assert set(OWN_LANGUAGE_WORDS) == used
 
 
 def test_you_can_speak_outside_the_languages_trait_is_no_language_list():
@@ -1220,24 +1290,41 @@ def test_a_spellcasting_progression_table_is_no_spell_list(tmp_path: Path):
 # --- owner decision 2026-12-01: Open5e's defaults for three Tome of Heroes families -------------------------------
 
 
+def own(*names: str) -> list[dict]:
+    return [{"name_en": name, "name_uk": name} for name in names]
+
+
+def hinted(*hints: str) -> list[dict]:
+    return [{"count": 1, "text_uk": hint, "text_en": hint} for hint in hints]
+
+
 @pytest.mark.parametrize(
-    ("key", "languages", "any_standard"),
+    ("key", "languages", "own_languages", "picks"),
     [
-        ("toh_darakhul", ["common", "darakhul"], 1),  # + «a language associated with your Heritage Subrace»
-        ("toh_gearforged", ["common"], 1),  # Machine Speech stays text; + the chassis' language
-        ("toh_mushroomfolk", ["mushroomfolk"], 0),  # «your choice of Common or Undercommon» stays text
+        ("toh_darakhul", ["common"], own("Darakhul"), hinted("a language associated with your Heritage Subrace")),
+        ("toh_gearforged", ["common"], own("Machine Speech"), hinted("a language associated with your Race Chassis")),
+        ("toh_mushroomfolk", [], own("Mushroomfolk"), None),  # «your choice of Common or Undercommon»: an effect
     ],
 )
 def test_a_family_whose_subraces_never_state_its_numbers_takes_open5es_defaults(
-    key: str, languages: list, any_standard: int
+    key: str, languages: list, own_languages: list, picks: list | None
 ):
+    """Owner decision 2026-12-01 and Task 8c (dnd 528a87b): the language left to the subrace is a hinted pick with the
+    book's words; Darakhul, Machine Speech and Mushroomfolk are the species' own languages."""
     draft, parent = map_species(SPECIES[key])
 
     mechanics = draft["mechanics"]
     assert parent is None
     assert (mechanics["size"], mechanics["speed"]) == (["medium"], 30)
     assert (draft["data"]["size"], draft["data"]["speed"]) == ("medium", 30)
-    assert (mechanics["languages"], mechanics["languages_any_standard"]) == (languages, any_standard)
+    assert (mechanics["languages"], mechanics["languages_any_standard"]) == (languages, 0)
+    assert (mechanics["languages_custom"], mechanics.get("languages_custom_any")) == (own_languages, picks)
+
+
+def test_a_hint_the_species_text_does_not_say_is_unmappable():
+    record = with_trait(SPECIES["toh_darakhul"], "Languages", "You can speak, read, and write Common and Darakhul.")
+    with pytest.raises(Unmappable, match="language hint not in the text: «a language associated with your Heritage"):
+        map_species(record)
 
 
 def test_open5es_defaults_never_override_what_the_traits_state():
@@ -1264,3 +1351,347 @@ def test_the_hand_fixes_checked_against_the_traits_are_kept():
     traits = " ".join(trait["desc"] for trait in SPECIES["toh_far-touched"]["traits"])
     assert "You know the vicious mockery cantrip" in traits
     assert map_species(SPECIES["toh_far-touched"])[0]["mechanics"]["shared_cantrips"] == ["vicious mockery"]
+
+
+# --- wave 3: backgrounds ------------------------------------------------------
+
+BACKGROUNDS = {
+    record["key"]: record
+    for record in json.loads((FIXTURES.parent / "open5e_backgrounds.json").read_text(encoding="utf-8"))
+}
+#: dnd's names the 13 A5E backgrounds share (constraints): imported as «<Name> (A5E)».
+A5E_SAME_NAMES = (
+    *("Acolyte", "Charlatan", "Criminal", "Entertainer", "Folk Hero", "Gambler", "Hermit", "Noble", "Outlander"),
+    *("Sage", "Sailor", "Soldier", "Urchin"),
+)
+
+
+def background(source: str, **changes) -> dict:
+    return {**copy.deepcopy(BACKGROUNDS[source]), **changes}
+
+
+def with_benefit(record: dict, kind: str, desc: str) -> dict:
+    """`record` with the desc of its benefit of type `kind` replaced."""
+    changed = copy.deepcopy(record)
+    for item in changed["benefits"]:
+        if item["type"] == kind:
+            item["desc"] = desc
+    return changed
+
+
+def benefit_desc(key: str, kind: str) -> str:
+    return next(item["desc"] for item in BACKGROUNDS[key]["benefits"] if item["type"] == kind)
+
+
+def test_court_servant_maps_its_skills_language_and_feature_and_keeps_the_tool_choice_out_of_the_fields():
+    record = BACKGROUNDS["toh_court-servant"]
+    reading = read_benefits(record["benefits"])
+    assert reading.unread == ()
+    assert reading.choices == (Choice("tool", 1, reading.choices[0].options),)
+    assert "smith's tools" in reading.choices[0].options
+
+    draft = map_background(record, "toh")
+
+    assert draft["name_en"] == draft["name_uk"] == "Court Servant"
+    assert draft["data"] == {"feature": "Servant's Invisibility"}
+    assert draft["features"] == []
+    assert draft["mechanics"] == {
+        "name_en": "Court Servant",
+        "source_id": "toh",
+        "edition": "classic",
+        "skill_proficiencies": ["history", "insight"],
+        "skill_any": 0,
+        "tool_proficiencies": [],  # the narrowed tool pick is an effect (Task 6), never a field
+        "tools_any": 0,
+        "languages": [],
+        "languages_any_standard": 1,
+        "feature": "Servant's Invisibility",
+        "starting_equipment": [
+            {
+                "_": [
+                    {"equipment_type": "toolArtisan", "quantity": 1},
+                    {"special": "unique piece of jewelry", "text_uk": "unique piece of jewelry", "quantity": 1},
+                    {"item": "fine clothes", "quantity": 1},
+                    {"special": "handcrafted pipe", "text_uk": "handcrafted pipe", "quantity": 1},
+                    {"item": "pouch", "quantity": 1},
+                    {"money": {"gp": 20}},
+                ]
+            }
+        ],
+    }
+
+
+def test_background_mechanics_hold_exactly_the_contracts_background_fields():
+    contract = json.loads((repo_contract_dir() / "mechanics-format.json").read_text(encoding="utf-8"))
+    required = contract["files"]["origin"]["required_background"]
+    for key in ("toh_court-servant", "a5e-ag_acolyte", "tdcs_elemental-warden"):
+        document = BACKGROUNDS[key]["document"]["key"]
+        assert list(map_background(BACKGROUNDS[key], document)["mechanics"]) == required
+
+
+@pytest.mark.parametrize(
+    ("key", "any_standard", "picks"),
+    [
+        ("a5e-ddg_dungeon-robber", 0, [{"count": 6, "text": "any six languages, three of them no longer spoken"}]),
+        ("a5e-gpg_haunted", 1, [{"count": 1, "text": "the spirit's native language"}]),
+        ("toh_monstrous-adoptee", 0, [{"count": 1, "text": "typically your adopted parents' language (if any)"}]),
+    ],
+)
+def test_a_language_pick_the_book_hints_at_is_the_backgrounds_hinted_pick(key: str, any_standard: int, picks: list):
+    """dnd 528a87b: «Any six (three of them no longer spoken)», «…, one of which is the spirit's native language»,
+    «…, typically your adopted parents' language» are `languages_custom_any` (the English in `text_uk` too, R8),
+    right after `languages_any_standard`; no language choice is left for the effects."""
+    record = BACKGROUNDS[key]
+    mechanics = map_background(record, record["document"]["key"])["mechanics"]
+    expected = [{"count": pick["count"], "text_uk": pick["text"], "text_en": pick["text"]} for pick in picks]
+    assert (mechanics["languages_any_standard"], mechanics["languages_custom_any"]) == (any_standard, expected)
+    fields = list(mechanics)
+    assert fields[fields.index("languages_any_standard") + 1] == "languages_custom_any"
+    assert "languages_custom" not in mechanics
+    assert all(choice.category != "language" for choice in read_benefits(record["benefits"]).choices)
+
+
+def test_background_text_is_its_desc_then_each_benefit_in_open5es_order_then_the_choice_by_the_book():
+    record = BACKGROUNDS["toh_court-servant"]
+    text = map_background(record, "toh")["text_uk"]
+    assert text.startswith(record["desc"].split("\r\n")[0].strip())
+    assert "\r" not in text
+    names = [item["name"] for item in record["benefits"]]
+    positions = [text.index(f"\n\n**{name}:** ") for name in names]
+    assert positions == sorted(positions)
+    assert "\n\n**Tool Proficiencies:** One artisan's tools set of your choice" in text
+    assert "\n\n**Equipment:** A set of artisan's tools of your choice, a unique piece of jewelry" in text
+    assert text.endswith("\n\n**Choice by the book:** one tool from artisan's tools.")
+
+
+def test_a_background_with_nothing_narrowed_has_no_choice_by_the_book_line():
+    text = map_background(BACKGROUNDS["toh_trophy-hunter"], "toh")["text_uk"]
+    assert "Choice by the book" not in text
+
+
+def test_an_a5e_background_reads_a5es_skills_and_keeps_its_increase_out_of_the_fields():
+    draft = map_background(BACKGROUNDS["a5e-ag_acolyte"], "a5e-ag")
+    mechanics = draft["mechanics"]
+    assert draft["name_en"] == "Acolyte"  # the rename is `_map_one`'s, where dnd's names are known
+    assert (mechanics["feature"], draft["data"]) == (None, {"feature": None})
+    assert mechanics["skill_proficiencies"] == ["religion"]
+    assert mechanics["languages_any_standard"] == 1
+    assert "ability_fixed" not in mechanics and "ability_choice" not in mechanics  # effects (Task 6)
+    assert draft["text_uk"].endswith(
+        "\n\n**Choice by the book:** one skill from Insight or Persuasion; +1 to Wisdom and +1 to one other ability "
+        "score."
+    )
+
+
+def test_an_a5e_skill_dnd_adds_with_the_pin_is_a_field():
+    """A5E's Noble: «Culture, History, and either Animal Handling or Persuasion». `culture` is dnd's skill since
+    38c3b77, pinned with dnd 2a1ff49."""
+    draft = map_background(BACKGROUNDS["a5e-ag_noble"], "a5e-ag")
+    assert draft["mechanics"]["skill_proficiencies"] == ["culture", "history"]
+    assert draft["text_uk"].endswith(
+        "\n\n**Choice by the book:** one skill from Animal Handling or Persuasion; one tool from gaming sets; +1 to "
+        "Strength and +1 to one other ability score."
+    )
+
+
+def test_a5e_background_dnd_has_the_name_of_is_imported_as_name_a5e(tmp_path: Path):
+    outcomes, out = run(tmp_path, backgrounds=[BACKGROUNDS["a5e-ag_acolyte"]])
+    (outcome,) = outcomes
+    assert outcome.status == "mapped", outcome.reason
+    assert outcome.name == "Acolyte (A5E)" == "Acolyte" + A5E_RENAMED_SUFFIX
+    assert outcome.note.startswith("dnd-sheet has a background named 'Acolyte'")
+    (record,) = batch(out, "background/a5e-ag-001.en.json")
+    draft = record["draft"]
+    assert (record["kind"], record["source_key"]) == ("background", "a5e-ag_acolyte")
+    assert draft["name_en"] == draft["name_uk"] == draft["mechanics"]["name_en"] == "Acolyte (A5E)"
+    assert record["source"]["url"] == "https://open5e.com/backgrounds/a5e-ag_acolyte"
+    assert "**Choice by the book:** one skill from Insight or Persuasion" in draft["text_uk"]
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "- `a5e-ag_acolyte` Acolyte (A5E): dnd-sheet has a background named 'Acolyte'" in report
+
+
+def test_only_an_a5e_background_is_renamed_any_other_dnd_name_is_skipped(tmp_path: Path):
+    sage = background("toh_court-servant", key="toh_sage", name="Sage")
+    outcomes, _ = run(tmp_path, backgrounds=[sage, BACKGROUNDS["a5e-ag_artisan"]])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert (by_key["toh_sage"].status, by_key["toh_sage"].reason) == (
+        "skipped-dnd",
+        "dnd-sheet has a background named 'Sage'",
+    )
+    assert (by_key["a5e-ag_artisan"].name, by_key["a5e-ag_artisan"].note) == ("Artisan", "")
+
+
+def test_a_background_without_benefits_is_unmappable(tmp_path: Path):
+    with pytest.raises(Unmappable, match=r"^no benefits$"):
+        map_background(BACKGROUNDS["tdcs_fate-touched"], "tdcs")  # its only benefit is its feature
+    with pytest.raises(Unmappable, match=r"^no benefits$"):
+        map_background(background("toh_court-servant", benefits=[]), "toh")
+    outcomes, _ = run(tmp_path, backgrounds=[BACKGROUNDS["tdcs_fate-touched"]])
+    assert (outcomes[0].status, outcomes[0].reason) == ("unmappable", "no benefits")
+
+
+def test_a_benefit_not_read_makes_the_background_unmappable_with_its_text(tmp_path: Path):
+    unread = "Your choice of one from Thieves' Tools, Forgery Kit, or a gaming set"
+    record = with_benefit(BACKGROUNDS["toh_court-servant"], "skill_proficiency", unread)
+    with pytest.raises(Unmappable, match=re.escape(f"benefit not read: «{unread}»")):
+        map_background(record, "toh")
+    outcomes, out = run(tmp_path, backgrounds=[record])
+    assert outcomes[0].status == "unmappable"
+    assert not (out / "background").exists() or not list((out / "background").glob("*.en.json"))
+
+
+def test_open5es_scoundrel_is_a_reprint_of_tome_of_heroes(tmp_path: Path):
+    outcomes, _ = run(tmp_path, backgrounds=[BACKGROUNDS["open5e_scoundrel"], BACKGROUNDS["toh_scoundrel"]])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert by_key["toh_scoundrel"].status == "mapped", by_key["toh_scoundrel"].reason
+    assert by_key["open5e_scoundrel"].status == "skipped-dup"
+    assert by_key["open5e_scoundrel"].reason.startswith("a reprint of `toh_scoundrel` (toh)")
+
+
+def test_the_srds_backgrounds_are_not_read(tmp_path: Path):
+    srd = [record for key, record in BACKGROUNDS.items() if key.startswith(("srd_", "srd-2024_"))]
+    assert len(srd) == 5
+    outcomes, _ = run(tmp_path, backgrounds=[*srd, BACKGROUNDS["toh_court-servant"]])
+    assert [outcome.key for outcome in outcomes] == ["toh_court-servant"]
+
+
+def test_background_batches_hold_20_records(tmp_path: Path):
+    many = [background("toh_court-servant", key=f"toh_servant-{n:02d}", name=f"Servant {n:02d}") for n in range(21)]
+    _, out = run(tmp_path, backgrounds=many)
+    assert len(batch(out, "background/toh-001.en.json")) == 20
+    assert len(batch(out, "background/toh-002.en.json")) == 1
+
+
+def test_mapping_the_backgrounds_twice_gives_the_same_bytes(tmp_path: Path):
+    outcomes, out = run(tmp_path, backgrounds=list(BACKGROUNDS.values()))
+    assert len(outcomes) == 53  # the 58 records but the SRDs' five
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert (by_key["tdcs_fate-touched"].status, by_key["tdcs_fate-touched"].reason) == ("unmappable", "no benefits")
+    renamed = sorted(outcome.name for outcome in outcomes if outcome.name.endswith(A5E_RENAMED_SUFFIX))
+    assert renamed == sorted(f"{name}{A5E_RENAMED_SUFFIX}" for name in A5E_SAME_NAMES)
+    assert list(out.glob("background/*.en.json"))
+    before = {path: path.read_bytes() for path in out.rglob("*") if path.is_file()}
+    run_map(tmp_path / "raw", out, FIXTURES / "dnd_names.json")
+    assert {path: path.read_bytes() for path in out.rglob("*") if path.is_file()} == before
+
+
+def test_the_fixtures_backgrounds_map_51_and_pass_the_pinned_contract(tmp_path: Path):
+    """Every mapped record went through the real builder and the contract (dnd 2a1ff49: Culture, Engineering,
+    Thieves' Cant, starting_equipment's shape with `text_uk` on `special`), else it would be unmappable."""
+    outcomes, _ = run(tmp_path, backgrounds=list(BACKGROUNDS.values()))
+    mapped = Counter(outcome.document for outcome in outcomes if outcome.status == "mapped")
+    assert mapped == {"toh": 19, "tdcs": 4, "open5e": 1, "a5e-ag": 21, "a5e-ddg": 4, "a5e-gpg": 2}
+    others = {outcome.key: outcome.status for outcome in outcomes if outcome.status != "mapped"}
+    assert others == {"tdcs_fate-touched": "unmappable", "open5e_scoundrel": "skipped-dup"}
+
+
+# BACKGROUND_FIXES: exact book readings dnd can name, each checked against the benefit's own text.
+
+
+def dnd_items() -> set[str]:
+    """dnd's item names as its backgrounds write them: lowercase, `Clothes, common` also as `common clothes`."""
+    names = set()
+    for pinned in json.loads(DND_NAMES.read_text(encoding="utf-8"))["item"]:
+        name = pinned.replace("’", "'").casefold()
+        names.add(name)
+        if inverted := re.fullmatch(r"([^,(]+), ([^(]+?)( \(.*\))?", name):
+            names.add(f"{inverted[2]} {inverted[1]}{inverted[3] or ''}")
+    return names
+
+
+def fixed_equipment(key: str) -> list[dict]:
+    document = BACKGROUNDS[key]["document"]["key"]
+    return map_background(BACKGROUNDS[key], document)["mechanics"]["starting_equipment"]
+
+
+def items_of(equipment: list[dict]) -> list[str]:
+    return [entry["item"] for group in equipment for option in group.values() for entry in option if "item" in entry]
+
+
+def test_every_background_fix_overrides_only_reading_fields_and_names_dnds_items():
+    fields = set(read_benefits([]).__dataclass_fields__)
+    items = dnd_items()
+    for key, fix in BACKGROUND_FIXES.items():
+        assert key in BACKGROUNDS
+        assert set(fix) <= fields, key
+        for name in items_of(fix.get("equipment", [])):
+            assert name in items, (key, name)
+
+
+def test_a5e_acolytes_holy_symbol_is_an_amulet_or_a_reliquary():
+    assert "Holy symbol (amulet or reliquary)" in benefit_desc("a5e-ag_acolyte", "equipment")
+    assert fixed_equipment("a5e-ag_acolyte") == [
+        {"_": [{"item": "common clothes", "quantity": 1}, {"item": "robes", "quantity": 1}]},
+        {"a": [{"item": "amulet", "quantity": 1}], "b": [{"item": "reliquary", "quantity": 1}]},
+        {
+            "a": [{"special": "prayer book", "text_uk": "prayer book", "quantity": 1}],
+            "b": [{"special": "prayer wheel", "text_uk": "prayer wheel", "quantity": 1}],
+            "c": [{"special": "prayer beads", "text_uk": "prayer beads", "quantity": 1}],
+        },
+    ]
+
+
+def test_trophy_hunters_donkey_or_mule_with_bit_and_bridle_are_dnds_items():
+    assert "A donkey or mule with bit and bridle" in benefit_desc("toh_trophy-hunter", "equipment")
+    assert fixed_equipment("toh_trophy-hunter") == [
+        {
+            "_": [
+                {"item": "donkey or mule", "quantity": 1},
+                {"item": "bit and bridle", "quantity": 1},
+                {
+                    "special": "cold-weather or warm-weather clothes",
+                    "text_uk": "cold-weather or warm-weather clothes",
+                    "quantity": 1,
+                },
+                {"item": "pouch", "quantity": 1},
+                {"money": {"gp": 5}},
+            ]
+        }
+    ]
+
+
+def test_elemental_wardens_hunting_gear_is_a_shortbow_and_20_arrows_or_a_hunting_trap():
+    assert "hunting gear (a shortbow with 20 arrows, or a hunting trap)" in benefit_desc(
+        "tdcs_elemental-warden", "equipment"
+    )
+    assert fixed_equipment("tdcs_elemental-warden") == [
+        {
+            "_": [
+                {"item": "staff", "quantity": 1},
+                {"item": "traveler's clothes", "quantity": 1},
+                {"item": "pouch", "quantity": 1},
+                {"money": {"gp": 10}},
+            ]
+        },
+        {
+            "a": [{"item": "shortbow", "quantity": 1}, {"item": "arrows (20)", "quantity": 1}],
+            "b": [{"item": "hunting trap", "quantity": 1}],
+        },
+    ]
+
+
+def test_farmers_mule_with_saddlebags_is_a_mule_and_dnds_saddlebags():
+    assert "mule with saddlebags" in benefit_desc("a5e-ag_farmer", "equipment")
+    assert fixed_equipment("a5e-ag_farmer") == [
+        {
+            "_": [
+                {"item": "common clothes", "quantity": 1},
+                {"item": "shovel", "quantity": 1},
+                {"special": "mule", "text_uk": "mule", "quantity": 1},
+                {"item": "saddlebags", "quantity": 1},
+                {"special": "5 Supply (rations)", "text_uk": "5 Supply (rations)", "quantity": 1},
+            ]
+        }
+    ]
+
+
+def test_dnds_background_names_are_pinned_from_its_origin_mechanics(tmp_path: Path):
+    from tools.open5e.dnd import background_names
+
+    path = tmp_path / "origin-mechanics.json"
+    backgrounds = {"acolyte": {"name_en": "Acolyte"}, "x": {"name_en": " Sage "}, "y": {"name_en": "Acolyte"}}
+    write_json(path, {"species": {"elf": {"name_en": "Elf"}}, "backgrounds": backgrounds})
+    assert background_names(path) == ["Acolyte", "Sage"]
+    pinned = json.loads(DND_NAMES.read_text(encoding="utf-8"))["background"]
+    assert set(A5E_SAME_NAMES) <= set(pinned)
+    assert "Scoundrel" not in pinned and "Con Artist" not in pinned

@@ -79,3 +79,16 @@ def test_editor_subspecies_says_its_own_numbers_and_merges_with_dnds_halfling(co
     assert mechanics["languages"] == ["common", "halfling", "primordial"]
     assert compendium["data"]["size"] == "small"
     assert compendium["data"]["speed"] == 25
+
+
+def test_editor_species_own_languages_reach_the_mechanics_in_dnds_order() -> None:
+    mechanics = build_mechanics(ENTRY_ID, "species", editor_draft("species"))
+
+    assert mechanics["languages"] == ["common", "primordial"]
+    assert mechanics["languages_custom"] == [{"name_uk": "мова попелу", "name_en": "Ashspeech"}]
+    assert mechanics["languages_custom_any"] == [{"count": 1, "text_uk": "мова вулкана"}]
+    order = list(mechanics)
+    assert order[order.index("languages_any_standard") + 1 : order.index("darkvision")] == [
+        "languages_custom",
+        "languages_custom_any",
+    ]

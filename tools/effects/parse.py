@@ -18,6 +18,15 @@ A feature is named by its English name, its level and its `index`, its position 
 same in the Ukrainian batch): the import matches it by `index` and level, since the Ukrainian name differs
 (`homebrew.imports.effects`), and `tools.effects.check` matches all three against the English batch.
 
+A background's effects are what its benefit lines narrow, read back from its English text as the mapper read them
+(`tools.effects.common.background_reading`, Open5e's typed benefits through `read_benefits`): a `proficiency` grant
+`choose {count, from}` per narrowed skill or tool choice, an `ability` bonus per A5E fixed increase and one `ability`
+bonus `choose` from the other five abilities for A5E's «and one other ability score». They come in the order the
+record's «Choice by the book» line says them (skills, tools, ability scores); a benefit line the reader cannot read
+whole is a note, never a guess. A background with nothing narrowed has no record: its fixed proficiencies, `*_any`
+counts and the language picks the book hints at (`languages_custom_any`, dnd 528a87b) are dnd's fields
+(`mechanics`).
+
 The effects texts the sheet shows (`note`, `action`, `feature`, `on_empty`) are Ukrainian, so the parser writes none
 of them: those are the agents' (`translation/BRIEF-effects.md`). A wave-1 homebrew spell is named
 `{"open5e": <source_key>}`; the import resolves it to `{"homebrew": <entry id>}` (as wave 2 does for subclass
@@ -37,6 +46,7 @@ from tools.effects.common import (
     ABILITIES,
     EN_SUFFIX,
     SpellIndex,
+    background_reading,
     bonus_targets,
     dice,
     enum,
@@ -1282,6 +1292,8 @@ def parse_record(record: dict, spells: SpellIndex | None = None) -> dict | None:
         return _feat(record, draft, spells)
     if kind in ("subclass", "species"):
         return _featured(record, draft, spells)
+    if kind == "background":
+        return _background(record)
     return None
 
 
@@ -1389,6 +1401,34 @@ def _featured(record: dict, draft: dict, spells: SpellIndex) -> dict | None:
     result["coverage"] = "full" if full and not notes else "partial"
     result["notes"] = notes
     result["_open5e"] = open5e
+    return result
+
+
+def _background(record: dict) -> dict | None:
+    """A background: its narrowed choices and A5E's ability increases, as its benefit lines say them (see the
+    module); None when it has neither and every line was read."""
+    reading = background_reading(record)
+    grants: list[dict] = []
+    for choice in reading.choices:
+        choose = {"count": choice.count, "from": list(choice.options)}
+        grants.append({"type": "proficiency", "category": choice.category, "choose": choose})
+    for ability, value in reading.ability_fixed.items():
+        grants.append({"type": "ability", "ability": ability, "mode": "bonus", "value": value})
+    if reading.ability_choice:
+        others = [key for key in ABILITIES.values() if key not in reading.ability_fixed]
+        choose = {"count": reading.ability_choice, "from": others}
+        grants.append({"type": "ability", "mode": "bonus", "value": 1, "choose": choose})
+    notes = [f"benefit not read: «{' '.join(text.split())}»" for text in reading.unread]
+    if not grants and not notes:
+        return None
+    coverage = "partial" if notes else "full"
+    result: dict = {"source_key": record["source_key"]}
+    if grants:
+        ids = Ids()
+        result["effects"] = _block([ids(grant) for grant in grants], coverage)
+    result["coverage"] = coverage
+    result["notes"] = notes
+    result["_open5e"] = False
     return result
 
 

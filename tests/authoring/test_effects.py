@@ -209,7 +209,8 @@ BEFORE_EFFECTS = {
     "feat.json": "2a6dee484b9b183403cd7a9c95fb9b555eba78c71302849c93cefd6b792ec2cc",
     "item.json": "43100e75a2567c24b0115f621f3711a3e55b473eba23e5dd3871fb47d2873faa",
     "optionalfeature.json": "db991b10ae057b0a8e1541aafe4a2b9eb15706b181ab2b7a650eb72538093f7f",
-    "species-from-editor.json": "9d5de3bd8332c336ae17eb8fa53d42236fcf5e60496ab8cadde4de13fc2e870b",
+    # the editor's species since dnd 528a87b: a dnd key for «ignan», an own language and a hinted pick (no effects)
+    "species-from-editor.json": "e07a07470c83b5554d1e14d74158de4d67a4b62ba029ddd94caf7c4b619699b1",
     "species.json": "0746eb02e91b7a3d3fe5fddb7e59aac24d154f3a7b604bd1eeeeba163daeec52",
     "spell.json": "aeda409d9da4f00690f16b4e8c5526a3d42e963b204be045cc8120d8150156e6",
     "subclass-from-editor.json": "4061c4e3b8ced69981995c5a36f3d09d066cb6e620a060ebaa10a723e79aaf1f",

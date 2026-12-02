@@ -473,12 +473,6 @@
         "format": 1,
         "grants": [
           {
-            "id": "note-1",
-            "type": "note",
-            "place": "skills",
-            "text": "Мови: ви можете розмовляти, читати й писати машинною мовою (мовою свисту й клацання, незрозумілою для всіх, крім ґірфорджів)."
-          },
-          {
             "id": "advantage-1",
             "type": "advantage",
             "on": "saving_throws",
@@ -502,7 +496,6 @@
       },
       "coverage": "partial",
       "notes": [
-        "Languages: Machine Speech has no dnd language key: a note in skills",
         "Construct Resilience: immunity to disease has no shape (disease is no condition key): a note in defenses",
         "Construct Vitality: no need to eat, drink or breathe and the 6-hour dormant state instead of sleep have no shape: text",
         "Living Construct: being affected by effects that target constructs, and the soul gem rules, have no shape: text"

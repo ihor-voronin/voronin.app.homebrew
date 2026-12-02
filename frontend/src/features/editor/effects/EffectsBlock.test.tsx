@@ -135,6 +135,60 @@ describe("EffectsBlock", () => {
     expect(grantOf(last).keys).toBeUndefined();
   });
 
+  it("proficiency: a pick from Culture and Insight; Thieves' Cant among the languages", async () => {
+    const last = renderBlock();
+    await add("Володіння");
+    await loaded();
+    const proficiency = card("Ефект 1: Володіння");
+
+    await userEvent.click(proficiency.getByRole("checkbox", { name: /Гравець обирає/ }));
+    await userEvent.click(proficiency.getByRole("checkbox", { name: "З усіх навичок" }));
+    await userEvent.selectOptions(proficiency.getByLabelText("З яких навичок: додати"), "Культура");
+    await userEvent.selectOptions(proficiency.getByLabelText("З яких навичок: додати"), "insight");
+    expect(grantOf(last)).toMatchObject({ category: "skill", choose: { count: 1, from: ["culture", "insight"] } });
+
+    await userEvent.selectOptions(proficiency.getByLabelText("Чим володіє"), "language");
+    await userEvent.selectOptions(proficiency.getByLabelText("Мови: додати"), "злодійський жаргон");
+    expect(grantOf(last)).toMatchObject({ category: "language", keys: ["thieves' cant"] });
+  });
+
+  it("proficiency: a language of the record's own beside dnd's keys, given or among the player's pick", async () => {
+    const last = renderBlock();
+    await add("Володіння");
+    await loaded();
+    const proficiency = card("Ефект 1: Володіння");
+    const void_ = { custom: { name_uk: "мова Порожнечі", name_en: "Void Speech" } };
+
+    await userEvent.selectOptions(proficiency.getByLabelText("Чим володіє"), "language");
+    await userEvent.selectOptions(proficiency.getByLabelText("Мови: додати"), "abyssal");
+    await userEvent.click(proficiency.getByRole("button", { name: "Додати свою мову" }));
+    const own = within(proficiency.getByRole("group", { name: "Своя мова 1" }));
+    await userEvent.type(own.getByLabelText("Назва українською"), "мова Порожнечі");
+    await userEvent.type(own.getByLabelText("Назва англійською"), "Void Speech");
+    expect(grantOf(last)).toMatchObject({ category: "language", keys: ["abyssal", void_] });
+    expect(screen.getByText("Володіння: безодні, мова Порожнечі — від предмета «Посох»")).toBeInTheDocument();
+
+    await userEvent.click(proficiency.getByRole("checkbox", { name: /Гравець обирає/ }));
+    expect(grantOf(last)).toMatchObject({ choose: { count: 1, from: ["abyssal", void_] } });
+    expect(grantOf(last).keys).toBeUndefined();
+    await userEvent.clear(proficiency.getByLabelText("Скільки мов обирає гравець"));
+    await userEvent.type(proficiency.getByLabelText("Скільки мов обирає гравець"), "2");
+    expect(grantOf(last)).toMatchObject({ choose: { count: 2, from: ["abyssal", void_] } });
+
+    await userEvent.click(proficiency.getByRole("button", { name: "Прибрати «безодні»" }));
+    expect(grantOf(last)).toMatchObject({ choose: { count: 1, from: [void_] } });
+    expect(proficiency.queryByText(/Оберіть хоча б один варіант/)).not.toBeInTheDocument();
+    expect(screen.getByText("Володіння: мови (1 на вибір: мова Порожнечі) — від предмета «Посох»")).toBeInTheDocument();
+  });
+
+  it("proficiency: the own languages are a language grant's only", async () => {
+    renderBlock();
+    await add("Володіння");
+    await loaded();
+
+    expect(card("Ефект 1: Володіння").queryByRole("button", { name: "Додати свою мову" })).not.toBeInTheDocument();
+  });
+
   it("defense: damage types, or conditions for an immunity", async () => {
     const last = renderBlock();
     await add("Опори й імунітети");

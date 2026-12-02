@@ -67,6 +67,14 @@ export const REFERENCE_KEYS: ReferenceKeys = {
       "label": "Релігія"
     },
     {
+      "key": "culture",
+      "label": "Культура"
+    },
+    {
+      "key": "engineering",
+      "label": "Інженерія"
+    },
+    {
       "key": "animal_handling",
       "label": "Поводження з тваринами"
     },
@@ -657,6 +665,10 @@ export const REFERENCE_KEYS: ReferenceKeys = {
     {
       "key": "undercommon",
       "label": "підземна"
+    },
+    {
+      "key": "thieves' cant",
+      "label": "злодійський жаргон"
     }
   ],
   "note_places": [
@@ -1013,6 +1025,14 @@ export const REFERENCE_KEYS: ReferenceKeys = {
       "label": "Навичка: Релігія"
     },
     {
+      "key": "skill:culture",
+      "label": "Навичка: Культура"
+    },
+    {
+      "key": "skill:engineering",
+      "label": "Навичка: Інженерія"
+    },
+    {
       "key": "skill:animal_handling",
       "label": "Навичка: Поводження з тваринами"
     },
@@ -1087,6 +1107,14 @@ export const REFERENCE_KEYS: ReferenceKeys = {
     {
       "key": "passive:religion",
       "label": "Пасивна навичка: Релігія"
+    },
+    {
+      "key": "passive:culture",
+      "label": "Пасивна навичка: Культура"
+    },
+    {
+      "key": "passive:engineering",
+      "label": "Пасивна навичка: Інженерія"
     },
     {
       "key": "passive:animal_handling",
@@ -1261,6 +1289,14 @@ export const REFERENCE_KEYS: ReferenceKeys = {
     {
       "key": "skill:religion",
       "label": "Навичка: Релігія"
+    },
+    {
+      "key": "skill:culture",
+      "label": "Навичка: Культура"
+    },
+    {
+      "key": "skill:engineering",
+      "label": "Навичка: Інженерія"
     },
     {
       "key": "skill:animal_handling",

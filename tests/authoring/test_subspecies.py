@@ -11,6 +11,7 @@ import pytest
 from authoring.fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
 
 from homebrew.authoring.application.service import SPELL_UNAVAILABLE, AuthoringService
+from homebrew.authoring.domain import dnd_reference
 from homebrew.authoring.domain.build import (
     PARENT_IS_SUBSPECIES,
     PARENT_UNAVAILABLE,
@@ -182,7 +183,63 @@ def test_merge_leaves_a_wrong_own_value_for_the_contract(contract):
     assert {key: merged[key] for key in wrong} == wrong
     assert merged["own_ability_fixed"] == {"cha": "1"}
     paths = [problem.path for problem in built]
-    assert paths == ["mechanics.darkvision", "mechanics.ability_fixed", "mechanics.own_ability_fixed"]
+    assert paths == [
+        "mechanics.darkvision",
+        "mechanics.ability_fixed",
+        "mechanics.own_ability_fixed",
+        "mechanics.languages",  # a string, not a list of dnd's keys
+    ]
+
+
+MACHINE = {"name_en": "Machine Speech", "name_uk": "машинна мова"}
+VOID = {"name_en": "Void Speech", "name_uk": "мова Порожнечі"}
+
+
+def test_merge_joins_own_languages_by_their_english_name_and_adds_the_hinted_picks():
+    """dnd (528a87b) defines no merge for its new language fields: like the other lists, the parent's first and each
+    own language once (by `name_en`: the same language, whatever its Ukrainian name); the hinted picks are counts with
+    a hint each, so both lists' picks stay, the parent's first."""
+    dead = {"count": 2, "text_uk": "мертві мови"}
+    spirit = {"count": 1, "text_uk": "рідна мова духа", "text_en": "the spirit's language"}
+    parent = parent_species(languages_custom=[MACHINE], languages_custom_any=[dead])
+    own = {
+        "languages_custom": [{"name_en": "Machine Speech", "name_uk": "мова машин"}, VOID],
+        "languages_custom_any": [spirit, dead],
+    }
+
+    merged = merge_subspecies(own, parent)
+
+    assert merged["languages_custom"] == [MACHINE, VOID]
+    assert merged["languages_custom_any"] == [dead, spirit, dead]
+    assert own["languages_custom"][0]["name_uk"] == "мова машин"  # the input is not changed
+
+
+def test_merge_of_own_languages_said_by_one_side_only():
+    parent = parent_species(languages_custom=[MACHINE])
+
+    assert merge_subspecies({}, parent)["languages_custom"] == [MACHINE]
+    assert "languages_custom_any" not in merge_subspecies({}, parent_species())
+    assert merge_subspecies({"languages_custom_any": [{"count": 1, "text_uk": "x"}]}, dnd_parent("halfling"))[
+        "languages_custom_any"
+    ] == [{"count": 1, "text_uk": "x"}]
+
+
+def test_merge_leaves_a_wrong_own_language_list_for_the_contract(contract):
+    merged = merge_subspecies({"languages_custom": MACHINE}, parent_species(languages_custom=[VOID]))
+
+    assert merged["languages_custom"] == MACHINE
+
+
+def test_a_subspecies_with_own_languages_builds_in_dnds_order(contract):
+    draft = subspecies("halfling", **HALFLING_OWN, languages_custom=[MACHINE])
+
+    built = build_records(ENTRY_ID, "species", draft, contract, dnd_parent("halfling"))
+
+    assert isinstance(built, tuple), built
+    mechanics = built[1]
+    assert mechanics["languages_custom"] == [MACHINE]
+    order = list(mechanics)
+    assert order.index("languages_any_standard") + 1 == order.index("languages_custom")
 
 
 def test_species_without_a_parent_writes_null_and_owns_its_bonuses(contract):
@@ -623,3 +680,54 @@ def test_the_fixture_covers_every_shape():
         "halfling",
         f"homebrew/species/{MUSHROOMFOLK}",
     }
+
+
+# --- review 8b C1: the dnd-key rule holds the subspecies' own languages, not the parent's -------------------------
+
+
+@pytest.mark.parametrize("parent", ["kenku", "tortle", "leonin"])
+def test_a_subspecies_of_a_dnd_species_with_a_non_key_language_builds(contract, parent):
+    """dnd's own kenku (`auran`), tortle (`aquan`) and leonin (`other`) say languages that are not dnd's keys: the
+    merged record has them, but they are the parent's, which the author cannot change."""
+    own = [language for language in dnd_parent(parent).mechanics["languages"] if language not in ("common",)]
+    assert own, parent  # the parent really has a non-key language
+    draft = subspecies(parent, **HALFLING_OWN)
+
+    built = build_records(ENTRY_ID, "species", draft, contract, dnd_parent(parent))
+
+    assert isinstance(built, tuple), built
+    assert set(own) <= set(built[1]["languages"])
+
+
+def test_a_subspecies_of_a_homebrew_parent_with_a_legacy_language_builds(contract):
+    """A homebrew species published before dnd 528a87b with a free-text language: its subspecies still publishes."""
+    parent = parent_species(languages=["common", "ignan"])
+    draft = subspecies("homebrew/species/hb-pppppppppp", **{**HALFLING_OWN, "languages": ["elvish"]})
+
+    built = build_records(ENTRY_ID, "species", draft, contract, parent)
+
+    assert isinstance(built, tuple), built
+    assert built[1]["languages"] == ["common", "ignan", "elvish"]
+
+
+@pytest.mark.parametrize("parent", ["kenku", "halfling"])
+def test_a_subspecies_own_non_key_language_is_still_refused(contract, parent):
+    draft = subspecies(parent, **{**HALFLING_OWN, "languages": ["machine speech"]})
+
+    built = build_records(ENTRY_ID, "species", draft, contract, dnd_parent(parent))
+
+    assert isinstance(built, list), built
+    index = len(dnd_parent(parent).mechanics["languages"])
+    assert [problem.path for problem in built] == [f"mechanics.languages.{index}"]
+
+
+def test_no_dnd_species_language_stops_a_subspecies(contract):
+    """Every base species of the pin (the 16 with `auran`, `aquan`, `other`, `choose`, `terran` among them)."""
+    found = {}
+    for key, mechanics in dnd_reference._reference()["species"].items():
+        if mechanics.get("subrace_of"):
+            continue  # dnd's wizard nests one level: a subspecies is no parent
+        built = build_records(ENTRY_ID, "species", subspecies(key, **HALFLING_OWN), contract, dnd_parent(key))
+        if isinstance(built, list):
+            found[key] = [problem.path for problem in built if problem.path.startswith("mechanics.languages")]
+    assert {key: paths for key, paths in found.items() if paths} == {}

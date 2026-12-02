@@ -6,6 +6,10 @@ export { BoolField, IntField, LowerField, StrLowerField, TextField };
 
 const str = (value: unknown): string => (typeof value === "string" ? value : "");
 
+/** «Мови» of a species or background: dnd's keys only (the contract refuses any other); the rest are own languages. */
+export const LANGUAGES_HINT =
+  "Лише мови dnd англійською: common, elvish, deep speech, thieves' cant. Кілька через кому. Мову, якої в dnd немає, додайте у «Свої мови».";
+
 /** The name in Ukrainian and, if the author wants, in English (the sheet searches by it). */
 export function NameFields({ draft, onChange, errors }: FormProps) {
   return (

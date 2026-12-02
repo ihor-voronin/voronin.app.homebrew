@@ -1,0 +1,69 @@
+{
+  "records": [
+    {
+      "source_key": "open5e_con-artist",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Con Artist",
+        "name_en": "Con Artist",
+        "text_uk": "You have always had a knack for getting people to see your point of view, often to their own detriment. You know how people think, what they want, and how to best use that to your advantage.\n\nPeople should know better than to trust you when you offer exactly what they need for exactly as much money as they have, but for the desperate caution is a resource in short supply. Your mysterious bottles, unlikely rumors, and secret maps offer to deliver the salvation they need. When they realize they've been had, you're nowhere to be found.\n\n**Cover Story:** You have created a secondary persona that includes documents, mannerisms, a social presence and acquaintances. This also includes an alternate set of clothing and accessories as well as any elements needed for the disguise such as a wig or false teeth. Additionally, you can duplicate or fake documents-including official documents or personal correspondence-as long as you have seen a similar document and have an appropriate handwriting sample.\n\n**Equipment:** A set of fine clothes, a disguise kit, tools for your typical con (such as bottles full of colored water, a set of weighted dice, a deck of marked or filed cards, or a seal from an imaginary-or real-noble), and a pouch containing 15gp\n\n**Skill Proficiencies:** Deception, Sleight of Hand\n\n**Suggested Characteristics:** Coming soon!\n\n**Tool Proficiencies:** Two of your choice",
+        "data": {
+          "feature": "Cover Story"
+        },
+        "mechanics": {
+          "name_en": "Con Artist",
+          "source_id": "open5e",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "deception",
+            "sleight_of_hand"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 2,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Cover Story",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "fine clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "disguise kit",
+                  "quantity": 1
+                },
+                {
+                  "special": "tools for your typical con (such as bottles full of colored water, a set of weighted dice, a deck of marked or filed cards, or a seal from an imaginary-or real-noble)",
+                  "text_uk": "tools for your typical con (such as bottles full of colored water, a set of weighted dice, a deck of marked or filed cards, or a seal from an imaginary-or real-noble)",
+                  "quantity": 1
+                },
+                {
+                  "item": "pouch",
+                  "quantity": 1
+                },
+                {
+                  "money": {
+                    "gp": 15
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "open5e",
+        "document_title": "Open5e Originals",
+        "publisher": "Open5e",
+        "authors": "Ean Moody and Open Source Contributors from github.com/open5e-api",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/backgrounds/open5e_con-artist"
+      }
+    }
+  ]
+}

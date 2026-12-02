@@ -1,0 +1,140 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-gpg_cursed",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Cursed",
+        "name_en": "Cursed",
+        "text_uk": "[No description provided]\n\n**Ability Score Increase:** +1 Charisma and one other ability score.\n\n**Accursed:** Whenever you fail at a Deception or Persuasion check, your curse manifests in a manner that you work out with your Narrator ahead of time. The failed check is ignored, and you immediately roll an Intimidation check with which you have expertise, taking the new roll. However, even a successful Intimidation check does not necessarily produce the result you originally intended, as the creatures around you may recoil in fear and distrust. At the Narrator’s discretion, you may keep the expertise die to Intimidation until the end of the scene.\n\n**Adventures and Advancement:** The entity responsible for your curse may press you to complete specific tasks, such as transporting a mysterious item, defeating a hated enemy, or stealing important documents. Work with your Narrator to determine how your curse is leveraged in these situations. After you complete several such tasks, your infamy grows. You are known by all people within 100 miles of your Prestige Center, many of whom hold you in fearful respect. You and your companions are given a moderate lifestyle in settlements within this area by those who dare not risk your curse.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Cursed Connections\n|d10|Connection|\n|---|---|\n|1|Your parent who made the deal and left you cursed for their own ends.|\n|2|A cultist devoted to the entity that cursed you and who reveres you as well.|\n|3|Your childhood romantic interest, ultimately marked in some way by your curse.|\n|4|A childhood friend who pulled away from you when they realized you were cursed.|\n|5|The entity that cursed you.|\n|6|A priest or sage who tried—and failed—to break your curse years ago.|\n|7|The kindly family that took you in out of pity.|\n|8|The law enforcers who see you as a dangerous troublemaker.|\n|9|Another accursed individual with whom you sometimes commiserate.|\n|10|A scholar or researcher obsessed with the entity that cursed you.|\n\n#### Cursed Memento\n|d10|Memento|\n|---|---|\n|1|A locket or ring once owned by someone who was killed when your curse first manifested.|\n|2|A childhood toy, well worn, which has always been soothing.|\n|3|A torn piece of parchment which may lead you to the person who can break your curse.|\n|4|A weapon or piece of ammunition set aside for the entity that cursed you.|\n|5|A unique scar, discoloration, or other mark on your body which shows your curse.|\n|6|Nightmares brought on by the curse which often wake you, screaming.|\n|7|A charm meant to keep your curse contained. You haven't noticed an effect.|\n|8|An artistic rendering of the entity that cursed you|\n|9|A flask once given to you as well-meaning consolation.|\n|10|A small knife you used as a child to protect yourself, because no one else would.|\n\n**Languages:** Two of your choice.\n\n**Skill Proficiencies:** Perception, and either Arcana, Nature, or Religion based on the source of your curse.\n\n**Suggested Equipment:** 4 days of rations, one person tent, traveler’s clothes\n\n**Choice by the book:** one skill from Arcana, Nature, or Religion, based on the source of your curse; +1 to Charisma and +1 to one other ability score.",
+        "data": {
+          "feature": "Accursed"
+        },
+        "mechanics": {
+          "name_en": "Cursed",
+          "source_id": "a5e-gpg",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "perception"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 2,
+          "feature": "Accursed",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "rations (1 day)",
+                  "quantity": 4
+                },
+                {
+                  "special": "one person tent",
+                  "text_uk": "one person tent",
+                  "quantity": 1
+                },
+                {
+                  "item": "traveler's clothes",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-gpg_cursed"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_haunted",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Haunted",
+        "name_en": "Haunted",
+        "text_uk": "[No description provided]\n\n**Ability Score Increase:** +1 Wisdom and one other ability score of your choice.\n\n**Adventures and Advancement:** Whether you seek to violently banish the restless dead or help them to peacefully pass on, you will gain a reputation as a spirit-speaker. Common folk and nobility alike are likely to approach you for advice and aid with everything from hereditary curses to irritable poltergeists to speaking with a dead relative about a lost treasure.\nAfter you have solved several such problems, you’ve become known to those who deal in certain kinds of esoteric knowledge and gain access to their private libraries. These vast personal collections contain esoteric mysteries, such as those answerable with a DC 25 Arcana, History, or Religion check. While using such a library your host will provide you and your companions a moderate or rich lifestyle, depending on their means and how impressed they are by your exploits.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Haunted Connections\n|d10|Connection|\n|---|---|\n|1|A descendant of your spirit who blames them for current misfortunes.|\n|2|Another haunted individual who came to you seeking help with their spirit in a time of crisis.|\n|3|The murderer who killed your spirit.|\n|4|A ghost who has consulted your spirit during a time of need.|\n|5|The bereaved spouse your spirit left behind who will do nearly anything to speak with their lost love.|\n|6|Your spirit, a childhood friend or a romantic partner before tragedy struck.|\n|7|Your spirits, a gaggle of bickering ancestors trying to use you to right a terrible wrong.|\n|8|A relative of your spirit who killed them in order to inherit a fortune.|\n|9|Your spirit, a hateful enemy of your family who is bound to you through a quirk of misfortune.|\n|10|Your spirit, who haunts their own body after you stole it and took up residence.|\n\n#### Haunted Memento\n|d10|Memento|\n|---|---|\n|1|A personal item (jewelry, tools, weapon, ect) once owned by your spirit. You can't seem to get rid of it.|\n|2|A locket containing the image of the one who haunts you.|\n|3|The scent of your spirit's favored cologne or perfume that clings to you.|\n|4|A small pouch of soil taken from your spirit's grave.|\n|5|A letter of introduction penned by your spirit, giving you their blessing.|\n|6|Journals of your spirit's life.|\n|7|An innocuous nonmagical item that your spirit tells you is of dire importance.|\n|8|The manacles that shackled your spirit before their death.|\n|9|A cryptic note written by your spirit who has no memory of its existence.|\n|10|The signet ring of your spirit, who you claim as your parent or ancestor.|\n\n**Languages:** Two of your choice, one of which is the spirit’s native language.\n\n**Silent Aid:** Being in tune with your spirit allows them to point out something you might have missed, if only for their own purposes. You gain a +2 to your choice of your passive Perception, Investigation, or Insight score, depending on your spirit’s skills.\nIf you banish, free, or otherwise lose your spirit, consult with the Narrator to choose an appropriate feature from another background. Alternatively, the Narrator may rule that you’ve become a beacon for the supernatural and another spirit has taken up haunting you.\n\n**Skill Proficiencies:** Religion, and any one skill of your choice that the spirit has imparted to you.\n\n**Suggested Equipment:** 2 days worth of rations, bell, 5 candles, ink, ink pen, 10 sheets of paper, 5 pieces of chalk, traveler’s clothes\n\n**Choice by the book:** one skill of your choice that the spirit has imparted to you; two languages of your choice, one of which is the spirit's native language; +1 to Wisdom and +1 to one other ability score.",
+        "data": {
+          "feature": "Silent Aid"
+        },
+        "mechanics": {
+          "name_en": "Haunted",
+          "source_id": "a5e-gpg",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "religion"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 1,
+          "languages_custom_any": [
+            {
+              "count": 1,
+              "text_uk": "the spirit's native language",
+              "text_en": "the spirit's native language"
+            }
+          ],
+          "feature": "Silent Aid",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "rations (1 day)",
+                  "quantity": 2
+                },
+                {
+                  "item": "bell",
+                  "quantity": 1
+                },
+                {
+                  "item": "candle",
+                  "quantity": 5
+                },
+                {
+                  "item": "ink (1 ounce bottle)",
+                  "quantity": 1
+                },
+                {
+                  "item": "ink pen",
+                  "quantity": 1
+                },
+                {
+                  "item": "paper (one sheet)",
+                  "quantity": 10
+                },
+                {
+                  "item": "chalk (1 piece)",
+                  "quantity": 5
+                },
+                {
+                  "item": "traveler's clothes",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-gpg_haunted"
+      }
+    }
+  ]
+}

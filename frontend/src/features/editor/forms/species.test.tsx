@@ -237,7 +237,13 @@ describe("SpeciesForm", () => {
     await userEvent.clear(screen.getByLabelText("Темнозір"));
     await userEvent.type(screen.getByLabelText("Темнозір"), "60");
     await userEvent.type(screen.getByLabelText("Опори"), "fire{Enter}");
-    await userEvent.type(screen.getByLabelText("Мови"), "common{Enter}ignan{Enter}");
+    await userEvent.type(screen.getByLabelText("Мови"), "common{Enter}primordial{Enter}");
+    await userEvent.click(screen.getByRole("button", { name: "Додати свою мову" }));
+    const own = within(screen.getByRole("group", { name: "Своя мова 1" }));
+    await userEvent.type(own.getByLabelText("Назва українською"), "мова попелу");
+    await userEvent.type(own.getByLabelText("Назва англійською"), "Ashspeech");
+    await userEvent.click(screen.getByRole("button", { name: "Додати мови на вибір" }));
+    await userEvent.type(within(screen.getByRole("group", { name: "Мови на вибір 1" })).getByLabelText("Підказка"), "мова вулкана");
     await userEvent.click(screen.getByRole("button", { name: "Виживання" }));
     await userEvent.type(screen.getByLabelText("Зброя"), "light hammer{Enter}");
     await userEvent.click(screen.getByRole("button", { name: "Додати вміння" }));
@@ -255,7 +261,9 @@ describe("SpeciesForm", () => {
       ability_choice: { count: 1, amount: 1, from: ["str", "dex"] },
       darkvision: 60,
       resistances: ["fire"],
-      languages: ["common", "ignan"],
+      languages: ["common", "primordial"],
+      languages_custom: [{ name_uk: "мова попелу", name_en: "Ashspeech" }],
+      languages_custom_any: [{ count: 1, text_uk: "мова вулкана" }],
     });
     expect(data(form.last()).ability_increases).toMatchObject({ constitution: 2, strength: null });
   }, 30_000);

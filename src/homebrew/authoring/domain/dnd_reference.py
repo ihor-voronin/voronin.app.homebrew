@@ -1,6 +1,7 @@
 """dnd-sheet's own content, pinned (`dnd_reference.json`, written by `tools/dnd_pin.py`): species mechanics, the
-shown names of species and subclasses, spells and class keys. Wave-2 imports merge subspecies with dnd's parent
-species, refuse names dnd already shows, and check spell and parent-class references against it."""
+shown names of species, subclasses, feats, items and backgrounds, spells and class keys. Wave-2 imports merge
+subspecies with dnd's parent species, refuse names dnd already shows, and check spell and parent-class references
+against it."""
 
 import copy
 import functools
@@ -10,7 +11,7 @@ from importlib import resources
 
 _APOSTROPHES = str.maketrans({"’": "'", "ʼ": "'", "‘": "'", "`": "'"})
 _SPACES = re.compile(r" +")
-SHOWN_CATEGORIES = ("species", "subclass")
+SHOWN_CATEGORIES = ("species", "subclass", "background")
 
 
 def normalise_name(name: str) -> str:
@@ -30,7 +31,8 @@ def dnd_species_keys() -> list[str]:
 
 
 def dnd_shown_names(category: str) -> frozenset[str]:
-    """The normalised names dnd shows for `species` (subspecies included) or `subclass`: `name_uk`, else `name_en`."""
+    """The normalised names dnd shows for `species` (subspecies included), `subclass` or `background`: `name_uk`,
+    else `name_en`."""
     if category not in SHOWN_CATEGORIES:
         raise ValueError(f"unknown category {category!r}: expected one of {', '.join(SHOWN_CATEGORIES)}")
     return frozenset(normalise_name(uk or en) for uk, en in _reference()["names"][category])
@@ -55,8 +57,8 @@ def dnd_clash_names(category: str) -> dict[str, frozenset[str]]:
 
 
 def dnd_names(category: str) -> list[tuple[str | None, str]]:
-    """dnd's `(name_uk, name_en)` pairs of `species` (subspecies included) or `subclass`, as pinned: the English
-    names the import mapper compares with."""
+    """dnd's `(name_uk, name_en)` pairs of `species` (subspecies included), `subclass` or `background`, as pinned:
+    the English names the import mapper and the public-name rule compare with."""
     if category not in SHOWN_CATEGORIES:
         raise ValueError(f"unknown category {category!r}: expected one of {', '.join(SHOWN_CATEGORIES)}")
     return [(uk, en) for uk, en in _reference()["names"][category]]

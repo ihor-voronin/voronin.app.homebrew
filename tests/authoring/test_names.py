@@ -1,8 +1,10 @@
-"""No duplicate names among public species and subclasses (owner, 2026-12-01: «Заборонити збіг назв»), and a public
-species or subclass only on a public homebrew parent: the rule (`name_clash`), where the service applies it
-(publish while public, sharing made public, import), under the category's name lock, and the API's answers."""
+"""No duplicate names among public species, subclasses and backgrounds (owner, 2026-12-01: «Заборонити збіг назв»),
+and a public species or subclass only on a public homebrew parent: the rule (`name_clash`), where the service applies
+it (publish while public, sharing made public, import), under the category's name lock, and the API's answers."""
 
+import inspect
 import json
+import re
 import threading
 import time
 from dataclasses import replace
@@ -13,7 +15,7 @@ from authoring.fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
-from homebrew.authoring.application.service import NAME_TAKEN, PARENT_NOT_PUBLIC, AuthoringService
+from homebrew.authoring.application.service import NAME_TAKEN, PARENT_NOT_PUBLIC, AuthoringService, ImportRun
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.domain.entry import EntrySource, EntryVersion, Visibility, source_entry_id
 from homebrew.authoring.domain.errors import ImportRejected, NameTaken, ParentNotPublic
@@ -256,6 +258,55 @@ def test_import_of_a_dnd_name_is_rejected(service):
     assert [(p.path, p.code) for p in rejected.value.problems] == [("name_uk", NAME_TAKEN)]
 
 
+# --- backgrounds: one Ukrainian name each in dnd's wizard ------------------------------
+
+
+def test_a_background_named_as_dnds_is_taken():
+    taken = name_clash("background", ME, "Послушник", "Monk's Aide", [])
+
+    assert (taken.name, taken.clash, taken.path) == ("Послушник", "dnd", "name_uk")
+    assert name_clash("background", ME, "Нічний перевізник", "Sage", []).path == "name_en"
+
+
+def test_an_a5e_background_renamed_with_its_mark_is_free():
+    assert name_clash("background", ME, "Послушник (A5E)", "Acolyte (A5E)", []) is None
+
+
+def test_two_public_backgrounds_never_share_a_name(service, store):
+    first = public(service, BOB, "background", fixture("background"))
+    entry = service.create(ALICE, "background", fixture("background", name_en="Night Boatman"))
+    assert service.publish(ALICE, entry.id).n == 1
+
+    with pytest.raises(NameTaken) as refused:
+        service.set_sharing(ALICE, entry.id, Visibility.PUBLIC, True)
+
+    assert (refused.value.name, refused.value.clash) == ("Нічний перевізник", first)
+    assert store.names_held == []
+
+
+def test_import_of_a_background_named_as_another_is_rejected(service):
+    service.import_entry(source("background/toh/a"), "background", fixture("background"))
+
+    with pytest.raises(ImportRejected) as rejected:
+        service.import_entry(source("background/toh/b"), "background", fixture("background", name_en="Night Boatman"))
+
+    assert [(p.path, p.code) for p in rejected.value.problems] == [("name_uk", NAME_TAKEN)]
+
+
+def test_a_dry_run_sees_its_own_earlier_backgrounds_names(service):
+    run = ImportRun()
+    service.import_entry(source("background/toh/a"), "background", fixture("background"), dry_run=True, run=run)
+
+    with pytest.raises(ImportRejected):
+        service.import_entry(
+            source("background/toh/b"),
+            "background",
+            fixture("background", name_en="Night Boatman"),
+            dry_run=True,
+            run=run,
+        )
+
+
 # --- the parent must be public --------------------------------------------------------
 
 
@@ -463,3 +514,11 @@ def test_api_answers_a_parent_not_public_409():
     body = response.json()
     assert body["code"] == "parent_not_public"
     assert [(p["path"], p["code"]) for p in body["problems"]] == [("data.subrace_of", "parent_not_public")]
+
+
+def test_the_service_names_every_named_category_where_backgrounds_take_the_same_paths():
+    """Backgrounds take the name lock, `_names`, `_going_public` and `_check_made_public` like species and subclasses
+    (wave 3): the service's docs say «species or subclass» only of a parent (a background has none)."""
+    source = Path(inspect.getsourcefile(AuthoringService) or "").read_text(encoding="utf-8")
+    stale = [line.strip() for line in source.splitlines() if re.search(r"species'? or subclass", line)]
+    assert [line for line in stale if "parent" not in line] == []

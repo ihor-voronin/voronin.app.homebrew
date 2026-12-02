@@ -23,7 +23,7 @@ function choiceOf(value: unknown[]): Choice {
   };
 }
 
-/** «Choose two from …»: how many skills and which. Only dnd-sheet's 18 skill keys can be chosen (P3.1). */
+/** «Choose two from …»: how many skills and which. Only dnd-sheet's 20 skill keys can be chosen (P3.1). */
 export function SkillChoices({ value, onChange, error }: SkillChoicesProps) {
   const choice = choiceOf(value);
   const save = (next: Choice) => onChange(next.count > 0 || next.from.length > 0 ? [next] : []);

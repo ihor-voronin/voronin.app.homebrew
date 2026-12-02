@@ -1,15 +1,16 @@
 """`uv run python -m tools.open5e.map`: the fetched Open5e records → homebrew's English batch files and a report.
 
 Reads what `tools.open5e.fetch` wrote (`var/open5e/raw/`) and writes `content/open5e/<kind>/<document>-NNN.en.json`
-(at most `BATCH_SIZE` records each, `BATCH_SIZES` for species, subclasses and classes; sorted by `source_key`, in the
-import command's format with the draft still in English: `name_uk` and `text_uk` hold the English to translate; a
-record whose parent is another Open5e record of the run has its `parent_key`) and `content/open5e/report.md`. Every
-record ends up in exactly one place:
+(at most `BATCH_SIZE` records each, `BATCH_SIZES` for backgrounds, species, subclasses and classes; sorted by
+`source_key`, in the import command's format with the draft still in English: `name_uk` and `text_uk` hold the English
+to translate; a record whose parent is another Open5e record of the run has its `parent_key`) and
+`content/open5e/report.md`. Every record ends up in exactly one place:
 
 - `mapped`: in a batch. Its draft builds and passes dnd-sheet's contract with homebrew's own builder, and the record
   passes the import command's own parser, so a batch never carries a record the import would refuse for its shape.
 - `skipped-dnd`: dnd-sheet's compendium has an entry of the same kind with the same (normalised) English name, or
-  dnd-sheet offers it under another name (an Open5e Original, `DND_HAS`, `DND_PEOPLE`).
+  dnd-sheet offers it under another name (an Open5e Original, `DND_HAS`, `DND_PEOPLE`). An A5E background is the
+  exception: it is another background, mapped as «<Name> (A5E)» (`A5E_RENAMED_SUFFIX`) with a note.
 - `skipped-dup`: another taken document has the same name; the one listed first in `INCLUDED` keeps it.
 - `unmappable`: the mapper cannot say it in homebrew's format (an unknown school, no level, …): listed with the reason.
 
@@ -28,7 +29,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
 from pathlib import Path
@@ -40,7 +41,10 @@ from homebrew.authoring.domain.dnd_reference import dnd_class, dnd_names, dnd_sp
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import SOURCE_FIELDS, parse_record, resolve
+from tools.open5e.backgrounds import LANGUAGES as DND_LANGUAGES
+from tools.open5e.backgrounds import SECRET_LANGUAGES, read_benefits, special
 from tools.open5e.common import (
+    A5E_RENAMED_SUFFIX,
     AUTHORS,
     CATEGORIES,
     CLASS,
@@ -67,7 +71,7 @@ logger = logging.getLogger("tools.open5e.map")
 
 BATCH_SIZE = 40
 #: Fewer records a file where the texts are long (a subclass's features, a class's whole chapter), for translators.
-BATCH_SIZES = {"species": 20, "subclass": 10, CLASS: 1}
+BATCH_SIZES = {"background": 20, "species": 20, "subclass": 10, CLASS: 1}
 #: An English draft may take half of the import's size limit: Ukrainian letters take two bytes in UTF-8.
 MAX_ENGLISH_BYTES = MAX_DRAFT_BYTES // 2
 
@@ -497,6 +501,14 @@ SKILL_PROFICIENCY = re.compile(r"\bproficiency in the (.+?) skills?\b")
 LANGUAGES = re.compile(r"\byou can speak(?:, read, and write)? ([\w ,]+)", re.IGNORECASE)
 #: A language fragment that is a choice the player makes: it stays text.
 LANGUAGE_CHOICE = re.compile(r"(?:your choice of|either|one of the following)\b.*", re.IGNORECASE)
+#: A language named in one word (`Elvish`, `Erina`): dnd's key when dnd has it, else an own language of
+#: `OWN_LANGUAGE_WORDS`, else unmappable.
+LANGUAGE_NAME = re.compile(r"[A-Z][a-z]+")
+#: The own languages (no dnd key) named in one word that a «Languages» trait may give, each checked against Open5e's
+#: data (Tome of Heroes: Darakhul, Erina, Mushroomfolk): any other word is a typo or a language nobody checked, never
+#: made up as `languages_custom`. One named in more words is its species' `SpeciesDefaults.own_languages`
+#: (Gearforged's Machine Speech); Void Speech is only ever one of a choice there («one of the following: …»), text.
+OWN_LANGUAGE_WORDS = ("Darakhul", "Erina", "Mushroomfolk")
 #: A fragment that is one standard language of the player's choice (`languages_any_standard`).
 LANGUAGE_ANY = re.compile(r"one (?:other|extra) language(?: of your choice)?", re.IGNORECASE)
 #: An unconditional resistance (`You have resistance to necrotic damage and poison damage`); a sentence with a
@@ -514,22 +526,25 @@ class SpeciesDefaults:
     #: Open5e's own fields (API v1 `size_raw`, `speed.walk`), taken only where the traits state no size or speed.
     size: str | None = None
     speed: int | None = None
-    #: Language fragments that stay text (a language dnd has no key for, one left to the subrace).
-    language_text: tuple[str, ...] = ()
-    #: Standard languages of the player's choice in place of the one left to the subrace.
-    languages_any: int = 0
+    #: Own languages named in more than one word (`Machine Speech`): the fragment is the language's English name.
+    own_languages: tuple[str, ...] = ()
+    #: The language left to the subrace, in the book's words: one hinted pick each (`languages_custom_any`). Its
+    #: fragment of the «Languages» trait is read as the pick; the words must be in the species' text.
+    language_hints: tuple[str, ...] = ()
 
 
 #: Owner decision 2026-12-01: Tome of Heroes' Darakhul, Gearforged and Mushroomfolk leave size, speed and a language
 #: to their Heritage Subrace / Race Chassis / subrace («determined by …»), which Open5e's subraces never state (API
 #: v1 and v2 and its source data alike). The base species takes Open5e's own fields (`size_raw: Medium`,
-#: `speed.walk: 30`), the language left to the subrace becomes one standard language of the player's choice, and
-#: Machine Speech (no dnd key) stays text.
+#: `speed.walk: 30`); since dnd 528a87b (Task 8c) the language left to the subrace is one hinted pick with the
+#: book's words, and Machine Speech (no dnd key) is Gearforged's own language.
 SPECIES_DEFAULTS = {
     "toh_darakhul": SpeciesDefaults(
-        "medium", 30, ("a language associated with your Heritage Subrace",), languages_any=1
+        "medium", 30, language_hints=("a language associated with your Heritage Subrace",)
     ),
-    "toh_gearforged": SpeciesDefaults("medium", 30, ("Machine Speech",), languages_any=1),
+    "toh_gearforged": SpeciesDefaults(
+        "medium", 30, ("Machine Speech",), ("a language associated with your Race Chassis",)
+    ),
     "toh_mushroomfolk": SpeciesDefaults("medium"),
 }
 
@@ -574,6 +589,7 @@ def read_species(record: dict) -> dict:
     found: dict[str, set] = defaultdict(set)
     skills: list[str] = []
     languages: list[str] = []
+    own_languages: list[str] = []
     resistances: list[str] = []
     paragraphs, features = [_text(record.get("desc"))], []
     any_language = 0
@@ -583,8 +599,9 @@ def read_species(record: dict) -> dict:
         else:
             _read_trait(trait_name, plain(text), found)
             skills += _skills(plain(text))
-            named, extra = _languages(trait_name, plain(text), defaults.language_text)
+            named, own, extra = _languages(trait_name, plain(text), defaults)
             languages += named
+            own_languages += own
             any_language += extra
             resistances += _resistances(plain(text))
         uses = read_uses(text)
@@ -601,7 +618,9 @@ def read_species(record: dict) -> dict:
         size = defaults.size
     if speed is None:
         speed = defaults.speed
-    any_language += defaults.languages_any
+    for hint in defaults.language_hints:
+        if not any(hint in plain(text) for _, text in traits):
+            raise Unmappable(f"language hint not in the text: «{hint}»")
     mechanics = {
         "subrace_of": None,
         "size": [size] if size else [],
@@ -622,6 +641,8 @@ def read_species(record: dict) -> dict:
     }
     mechanics |= copy.deepcopy(SPECIES_FIXES.get(_str(record.get("key")) or "", {}))
     assert tuple(mechanics) == SPECIES_FIELDS
+    hints = [{"count": 1, "text_uk": hint, "text_en": hint} for hint in defaults.language_hints]
+    mechanics = with_own_languages(mechanics, list(dict.fromkeys(own_languages)), hints)
     data = {
         "ability_increases": {long: fixed.get(short, 0) for long, short in ABILITY_KEYS.items()},
         "size": size,
@@ -714,28 +735,48 @@ def _skills(text: str) -> list[str]:
     return found
 
 
-def _languages(name: str, text: str, left_as_text: tuple[str, ...] = ()) -> tuple[list[str], int]:
-    """The languages named one word each (`Common and Elvish`) and how many standard languages of the player's choice
-    (`one other language of your choice`); a choice among named ones (`your choice of Common or Undercommon`, `either
-    Common or Sylvan`, `one of the following: …`) stays text. Any other fragment, or a «Languages» trait without the
-    phrase, is unmappable. Only the «Languages» trait is read (`you can speak only a few words of …` elsewhere is no
-    language list)."""
+def _languages(
+    name: str, text: str, defaults: SpeciesDefaults = SpeciesDefaults()
+) -> tuple[list[str], list[str], int]:
+    """dnd's languages named one word each (`Common and Elvish`), the species' own languages (a one-word name dnd has
+    no key for that `OWN_LANGUAGE_WORDS` lists, `Erina`; a longer one its `defaults` name, `Machine Speech`) and how
+    many standard languages of the player's choice (`one other language of your choice`); a choice among named ones
+    (`your choice of Common or Undercommon`, `either Common or Sylvan`, `one of the following: …`) stays text (an
+    effect), a fragment that is a hint of `defaults` is its hinted pick. Any other fragment (a word neither dnd's nor
+    an own language, too), or a «Languages» trait without the phrase, is unmappable. Only the «Languages» trait is
+    read (`you can speak only a few words of …` elsewhere is no language list)."""
     if not name.lower().startswith("language"):
-        return [], 0
-    named, extra, matches = [], 0, list(LANGUAGES.finditer(text))
+        return [], [], 0
+    named, own, extra, matches = [], [], 0, list(LANGUAGES.finditer(text))
     if not matches:
         raise Unmappable(f"languages not read: «{text}»")
     for match in matches:
         for fragment in (part.strip() for part in _AND.split(match[1].strip())):
-            if fragment in left_as_text:
+            if fragment in defaults.language_hints:
                 continue
-            if re.fullmatch(r"[A-Z][a-z]+", fragment):
+            if fragment.lower() in DND_LANGUAGES + SECRET_LANGUAGES and LANGUAGE_NAME.fullmatch(fragment):
                 named.append(fragment.lower())
+            elif fragment in OWN_LANGUAGE_WORDS or fragment in defaults.own_languages:
+                own.append(fragment)
             elif LANGUAGE_ANY.fullmatch(fragment):
                 extra += 1
             elif not LANGUAGE_CHOICE.match(fragment):
                 raise Unmappable(f"language not read: «{fragment}» in «{match[0].strip()}»")
-    return named, extra
+    return named, own, extra
+
+
+def with_own_languages(mechanics: dict, own: list[str], hints: list[dict]) -> dict:
+    """`mechanics` with the record's own languages (dnd 528a87b, `compendium-format.json` → `homebrew.languages`):
+    `languages_custom` (`{name_en, name_uk}`, the English name in `name_uk` too, ruling R8) and the hinted picks
+    `languages_custom_any`, right after `languages_any_standard`, each only when there is one (dnd reads an absent
+    field as none, so a record without own languages keeps exactly dnd's required fields)."""
+    fields = {"languages_custom": [{"name_en": name, "name_uk": name} for name in own], "languages_custom_any": hints}
+    result: dict = {}
+    for key, value in mechanics.items():
+        result[key] = value
+        if key == "languages_any_standard":
+            result |= {field: values for field, values in fields.items() if values}
+    return result
 
 
 def _resistances(text: str) -> list[str]:
@@ -978,6 +1019,139 @@ def _spell_name(text: str) -> str:
     """`*find familiar* (snakes only)` → `find familiar`; `*longstrider,*` → `longstrider` (the note stays in the
     text)."""
     return re.sub(r"\([^)]*\)", " ", text).replace("*", " ").replace("_", " ").strip(" \t,.;")
+
+
+# --- backgrounds --------------------------------------------------------------
+
+#: dnd-sheet's `required_background` fields (`contract/mechanics-format.json`), in that order.
+BACKGROUND_FIELDS = (
+    "name_en",
+    "source_id",
+    "edition",
+    "skill_proficiencies",
+    "skill_any",
+    "tool_proficiencies",
+    "tools_any",
+    "languages",
+    "languages_any_standard",
+    "feature",
+    "starting_equipment",
+)
+#: The benefit types `read_benefits` reads; a background with none of them has no mechanics to import.
+READ_BENEFITS = frozenset(("skill_proficiency", "tool_proficiency", "language", "ability_score", "equipment"))
+
+
+def _item(name: str, quantity: int = 1) -> dict:
+    return {"item": name, "quantity": quantity}
+
+
+#: Hand fixes over the reader: exact book readings dnd can name (each item is dnd's, `dnd_names/names.json` `item`),
+#: each checked against the background's own benefit text (Task 4's review). Keyed by the Open5e key; each value
+#: replaces the named fields of the reading (`BackgroundReading`), after the reader. A fix covering a benefit the
+#: reader leaves unread sets the fields it reads and `unread: ()`.
+BACKGROUND_FIXES: dict[str, dict] = {
+    # «Holy symbol (amulet or reliquary), common clothes, robe, and a prayer book, prayer wheel, or prayer beads.»
+    "a5e-ag_acolyte": {
+        "equipment": [
+            {"_": [_item("common clothes"), _item("robes")]},
+            {"a": [_item("amulet")], "b": [_item("reliquary")]},
+            {"a": [special("prayer book")], "b": [special("prayer wheel")], "c": [special("prayer beads")]},
+        ]
+    },
+    # «A donkey or mule with bit and bridle, a set of cold-weather or warm-weather clothes, and a belt pouch
+    # containing 5 gp»
+    "toh_trophy-hunter": {
+        "equipment": [
+            {
+                "_": [
+                    _item("donkey or mule"),
+                    _item("bit and bridle"),
+                    special("cold-weather or warm-weather clothes"),
+                    _item("pouch"),
+                    {"money": {"gp": 5}},
+                ]
+            }
+        ]
+    },
+    # «A staff, hunting gear (a shortbow with 20 arrows, or a hunting trap), a set of traveler's clothes, a belt pouch
+    # containing 10 gp.»
+    "tdcs_elemental-warden": {
+        "equipment": [
+            {"_": [_item("staff"), _item("traveler's clothes"), _item("pouch"), {"money": {"gp": 10}}]},
+            {"a": [_item("shortbow"), _item("arrows (20)")], "b": [_item("hunting trap")]},
+        ]
+    },
+    # «Common clothes, shovel, mule with saddlebags, 5 Supply (rations).»: dnd has saddlebags, not a mule.
+    "a5e-ag_farmer": {
+        "equipment": [
+            {
+                "_": [
+                    _item("common clothes"),
+                    _item("shovel"),
+                    special("mule"),
+                    _item("saddlebags"),
+                    special("5 Supply (rations)"),
+                ]
+            }
+        ]
+    },
+}
+
+
+def map_background(record: dict, document: str) -> dict:
+    """The background's draft: `mechanics` = dnd-sheet's background record with what Open5e's typed benefits say
+    (`read_benefits`, then `BACKGROUND_FIXES`): the fixed skills, tools and languages, the `*_any` counts, the
+    language picks the book hints at (`languages_custom_any`, only when there is one), the feature's name and the
+    starting equipment in dnd's shape. A choice the book narrows and A5E's ability increase are
+    no fields: they are effects (`tools.effects.parse` reads them back from the text). Text: Open5e's `desc`, then
+    each benefit as `**<benefit name>:** <desc>` in Open5e's order, then `**Choice by the book:** …` when the reading
+    has one. Unmappable: no benefit the reader reads (`no benefits`), or a benefit text it cannot read whole and no
+    fix covers."""
+    name = _name(record)
+    benefits = [benefit for benefit in record.get("benefits") or [] if isinstance(benefit, dict)]
+    if not any(benefit.get("type") in READ_BENEFITS for benefit in benefits):
+        raise Unmappable("no benefits")
+    reading = read_benefits(benefits, a5e=document.startswith("a5e"))
+    reading = replace(reading, **copy.deepcopy(BACKGROUND_FIXES.get(_str(record.get("key")) or "", {})))
+    if reading.unread:
+        raise Unmappable("; ".join(f"benefit not read: «{' '.join(text.split())}»" for text in reading.unread))
+    mechanics = {
+        "name_en": name,
+        "source_id": document,
+        "edition": "classic",
+        "skill_proficiencies": list(reading.skills),
+        "skill_any": reading.skill_any,
+        "tool_proficiencies": list(reading.tools),
+        "tools_any": reading.tools_any,
+        "languages": list(reading.languages),
+        "languages_any_standard": reading.languages_any_standard,
+        "feature": reading.feature,
+        "starting_equipment": reading.equipment,
+    }
+    assert tuple(mechanics) == BACKGROUND_FIELDS
+    mechanics = with_own_languages(mechanics, [], copy.deepcopy(list(reading.languages_custom_any)))
+    paragraphs = [_text(record.get("desc"))]
+    for benefit in benefits:
+        heading, desc = _str(benefit.get("name")), _text(benefit.get("desc"))
+        paragraphs.append(f"**{heading}:** {desc}".rstrip() if heading else desc)
+    if reading.by_the_book:
+        paragraphs.append(f"**Choice by the book:** {reading.by_the_book}")
+    text = "\n\n".join(part for part in paragraphs if part)
+    return {
+        "name_uk": name,
+        "name_en": name,
+        "text_uk": text,
+        "data": {"feature": reading.feature},
+        "mechanics": mechanics,
+        "features": [],
+    }
+
+
+def renamed(draft: dict, suffix: str) -> dict:
+    """The draft under its name with `suffix` (`name_en`, `name_uk` and the mechanics' `name_en`)."""
+    name = draft["name_en"] + suffix
+    mechanics = draft["mechanics"] | {"name_en": name}
+    return draft | {"name_uk": name, "name_en": name, "mechanics": mechanics}
 
 
 # --- classes ------------------------------------------------------------------
@@ -1366,11 +1540,17 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
     category = _category(kind, record)
     name = (record.get("name") or "").strip()
     outcome = Outcome(category, document.key, record["key"], name)
+    suffix = ""
     if reason := _dnd_offers(kind, record) or _dnd_has(category, name, context.dnd_names.get(category, {})):
-        if record["key"] not in SAME_NAME_AS_DND:
+        if category == "background" and document.key.startswith("a5e-"):
+            suffix = A5E_RENAMED_SUFFIX
+            outcome.name += suffix
+            outcome.note = f"{reason}: A5E's is another background, imported as «{outcome.name}»"
+        elif record["key"] not in SAME_NAME_AS_DND:
             outcome.status, outcome.reason = "skipped-dnd", reason
             return outcome
-        outcome.note = f"{reason}, but this is another one: {SAME_NAME_AS_DND[record['key']]}"
+        else:
+            outcome.note = f"{reason}, but this is another one: {SAME_NAME_AS_DND[record['key']]}"
     if document.license is None:
         outcome.status, outcome.reason = (
             "unmappable",
@@ -1382,17 +1562,12 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
         outcome.status, outcome.reason = "unmappable", reason
         return outcome
     try:
-        if category == "species":
-            draft, parent = map_species(record)
-        elif category == "subclass":
-            draft, parent = map_subclass(record, context.book)
-        elif category == CLASS:
-            draft = map_class(record)
-        else:
-            draft = MAPPERS[category](record)
+        draft, parent = _drafted(category, record, document.key, context.book)
     except Unmappable as error:
         outcome.status, outcome.reason = "unmappable", str(error)
         return outcome
+    if suffix:
+        draft = renamed(draft, suffix)
     batch_record = {
         "source_key": record["key"],
         "kind": category,
@@ -1412,6 +1587,19 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
     outcome.facts = _facts(category, draft["data"])
     outcome.text = draft["text_uk"]
     return outcome
+
+
+def _drafted(category: str, record: dict, document: str, book: SpellBook) -> tuple[dict, str | None]:
+    """The record's draft and the Open5e key of its parent of this run (a species' or a subclass'), or `Unmappable`."""
+    if category == "species":
+        return map_species(record)
+    if category == "subclass":
+        return map_subclass(record, book)
+    if category == CLASS:
+        return map_class(record), None
+    if category == "background":
+        return map_background(record, document), None
+    return MAPPERS[category](record), None
 
 
 def _dnd_offers(kind: Kind, record: dict) -> str | None:
@@ -1468,6 +1656,8 @@ def _facts(category: str, data: dict) -> str:
         return f"size {data['size']}, speed {data['speed']}"
     if category in ("subclass", CLASS):
         return f"class {data.get('class')}"
+    if category == "background":
+        return f"feature {data['feature']}"
     return f"prerequisite {data['prerequisite']}"
 
 

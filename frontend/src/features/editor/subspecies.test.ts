@@ -68,4 +68,15 @@ describe("subspecies", () => {
       { label: "Інструменти", value: "ще 1 на вибір" },
     ]);
   });
+
+  it("parentLines lists the parent's own languages by their Ukrainian names and its hinted picks", () => {
+    const lines = parentLines({
+      languages: ["common"],
+      languages_any_standard: 1,
+      languages_custom: [{ name_en: "Machine Speech", name_uk: "машинна мова" }],
+      languages_custom_any: [{ count: 2, text_uk: "мертві мови" }],
+    });
+
+    expect(lines).toContainEqual({ label: "Мови", value: "common, машинна мова; ще 1 на вибір; ще 2 на вибір (мертві мови)" });
+  });
 });

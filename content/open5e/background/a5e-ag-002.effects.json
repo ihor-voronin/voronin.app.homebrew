@@ -1,0 +1,50 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_urchin",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "deception",
+                "stealth"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "dex",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

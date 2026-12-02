@@ -1,0 +1,231 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ddg_deep-hunter",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Deep Hunter",
+        "name_en": "Deep Hunter",
+        "text_uk": "[No description provided]\n\n**Ability Score Increase:** +1 to Wisdom and one other ability score.\n\n**Adventures and Advancement:** Once you’ve collected a few trophies from your hunts, people start offering you money in exchange for help against the subterranean monsters plaguing their communities. After a few such bounties, you gain the free service of up to 4 scouts (or scout variants). You can ask them to adventure with you or dispatch them to gather information on distant areas.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n### Deep Hunter Connections\n1. The hunter that saved your life.\n2. The rival hunter that pursues the same beast.\n3. The rival hunter that took credit for your kill and branded you a liar.\n4. The intelligent monster that mocks you every time it escapes your grasp.\n5. The community or family that depends on you.\n6. The city alchemist that pays well for your trophies.\n7. A community of fey, deep gnome, or shadow elves that owe you their lives.\n8. A monster you have befriended and sworn to protect.\n9. The surface world ruler from whom you’re hiding.\n10. The monster that hunts you.\n\n### Deep Hunter Mementos\n1. A prized bow string, arrow, whetstone, or other piece of equipment that has never let you down.\n2. A locket containing the picture of a subterranean monster’s victim.\n3. An astonishing assortment of unusual jerkies.\n4. A scar from the monster that got away.\n5. Clothing bedecked with a dozen grisly trophies.\n6. A lucky coin you flip when you’re not sure of the way forward.\n7. The broken horn or tooth that nearly killed you.\n8. A talking monster skull (you hear it talking, anyway).\n9. A copper coin taken from a cavern filled with riches; you stumbled across the cavern while lost and have never found your way back.\n10. A journal detailing your attempts to find a navigable passage to the Midnight Sea.\n\n**Deep Lore:** You always have a sense of how deep you are and which direction is north, provided that you’ve traveled in these regions before. You are also generally aware of the physical and political geography of the region (e.g., “the old dwarf colony is this way and those tunnels are part of the wererat pack’s hunting grounds”). You know where relatively safe places to camp are located and you can usually find fresh sources of water.\n\n**Skill Proficiencies:** Survival, and either Nature or Stealth.\n\n**Suggested Equipment:** chalk, traveler’s clothes, 2 hunting traps\n\n**Tool Proficiencies:** Leatherworker’s tools.\n\n**Choice by the book:** one skill from Nature or Stealth; +1 to Wisdom and +1 to one other ability score.",
+        "data": {
+          "feature": "Deep Lore"
+        },
+        "mechanics": {
+          "name_en": "Deep Hunter",
+          "source_id": "a5e-ddg",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "survival"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [
+            "leatherworker's tools"
+          ],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Deep Lore",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "chalk (1 piece)",
+                  "quantity": 1
+                },
+                {
+                  "item": "traveler's clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "hunting trap",
+                  "quantity": 2
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ddg",
+        "document_title": "Dungeon Delver’s Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ddg_deep-hunter"
+      }
+    },
+    {
+      "source_key": "a5e-ddg_dungeon-robber",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Dungeon Robber",
+        "name_en": "Dungeon Robber",
+        "text_uk": "[No description provided]\n\n**Ability Score Increase:** +1 to Intelligence and one other ability score.\n\n**Adventures and Advancement:** As you build your reputation, shady people approach you with requests to “discover” items of uncertain ownership. After enough successes, a legitimate organization, such as a wizard’s college or esteemed museum, takes an interest in you. They offer you a position, which comes with funding granting a Wealthy lifestyle, access to free spellcasting services, and legal representation when you inevitably run afoul of the law.\n\n**Connection and Memento:** Roll d10, choose, or make up your own.\n\n### Dungeon Robber Connections\n1. A rival who always tries to steal what you rightfully find.\n2. A rival who seeks powerful artifacts for evil ends.\n3. A fence who can find a buyer for anything.\n4. An underworld figure to whom you owe a staggering debt.\n5. A master forger who can replicate plausible records of ownership, permissions to restricted areas, and so on.\n6. An artist who can make perfect copies of artwork and paintings.\n7. A collector who sends you after valuable curios.\n8. Authorities who would like to question you about a relic’s mysterious disappearance.\n9. An admiring urchin who can get you anywhere in their city.\n10. A rambling sage whose bizarre, shocking theories you half believe.\n\n### Dungeon Robber Mementos\n1. A mysterious idol whose origin you seek.\n2. A cultural item from equipment.\n3. A treasure map with no obvious connection to any known land mass.\n4. An ancient piece of machinery that is undoubtedly very powerful, although all it currently does is light up.\n5. A rare book that grants an expertise die on checks related to a specific civilization.\n6. A gold coin bearing the face of a king who never existed.\n7. Identification papers from the institution that has kicked you out.\n8. A tablet carved with indecipherable glyphs.\n9. A giant-sized key to an unknown door.\n10. One piece of a seven-part artifact.\n\n**Languages:** Any six (three of them no longer spoken).\n\n**Skill Proficiencies:** History, and either Investigation or Religion.\n\n**Suggested Equipment:** Cartographers’ tools, miner’s pick, traveler’s clothes, shovel.\n\n**Tool Proficiencies:** Cartographers’ tools.\n\n**Unreliable Intelligence:** You know conspiracy theorists, armchair historians, disgraced academics, and other people with useful, if unreliable, knowledge. While in a city, once per day you can find an NPC who can make an Intelligence check with a +10 bonus to recall a fact. When you do so, the Narrator secretly rolls a d6. On a 1, your contact’s information is dangerously inaccurate.\n\n**Choice by the book:** one skill from Investigation or Religion; six languages of your choice, three of them no longer spoken; +1 to Intelligence and +1 to one other ability score.",
+        "data": {
+          "feature": "Unreliable Intelligence"
+        },
+        "mechanics": {
+          "name_en": "Dungeon Robber",
+          "source_id": "a5e-ddg",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "history"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [
+            "cartographer's tools"
+          ],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "languages_custom_any": [
+            {
+              "count": 6,
+              "text_uk": "any six languages, three of them no longer spoken",
+              "text_en": "any six languages, three of them no longer spoken"
+            }
+          ],
+          "feature": "Unreliable Intelligence",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "cartographer's tools",
+                  "quantity": 1
+                },
+                {
+                  "item": "miner's pick",
+                  "quantity": 1
+                },
+                {
+                  "item": "traveler's clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "shovel",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ddg",
+        "document_title": "Dungeon Delver’s Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ddg_dungeon-robber"
+      }
+    },
+    {
+      "source_key": "a5e-ddg_escapee-from-below",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Escapee from Below",
+        "name_en": "Escapee from Below",
+        "text_uk": "[No description provided]\n\n**Ability Score Increase:** +1 to Constitution and one other ability score.\n\n**Adventures and Advancement:** You find yourself drawn to the lands you once escaped. When you return there, you may have an opportunity to right wrongs or take revenge for past injuries. When you do, other escapees may look to you for leadership.\n\n**Alien Culture:** Your prolonged captivity has granted you insight into the culture that kept you. You understand their customs, traditions, religion, political ties, and to some extent how they think. You are regarded as an expert in this culture and can usually recall some useful detail when you and your companions face a challenge involving this culture.\n\n**Connection and Memento:** Roll d10, choose, or make up your own.\n\n### Escapee from Below Connections\n1. The friend and fellow escapee from whom you were separated.\n2. The family members who remain in captivity.\n3. The cruel overseer who tortured you.\n4. Members of an Underland resistance movement.\n5. An evil commando squad that hunts escapees.\n6. The kindly merchant who took you in when you first reached the surface.\n7. A fellow prisoner, still in captivity, who claimed to be an heir to royalty.\n8. The prominent merchant or politician you saw making deals with evil creatures in the Underland.\n9. A mighty Underland creature with ambitions to conquer the surface world.\n10. A ship captain who sails the Midnight Sea.\n\n### Escapee from Below Mementos\n1. A partial map of your escape route.\n2. Broken shackles or chains.\n3. A precious heirloom, still hidden somewhere in Underland.\n4. A delicious recipe (which no one would eat if they knew the ingredients).\n5. A compass that points back where you came.\n6. Twelve days worth of rations (dried mushrooms).\n7. A tattoo that conceals the hidden routes and passwords you used to gain your freedom.\n8. A trophy taken from the guard you overcame.\n9. A strange board game or toy designed for hands with too many fingers.\n10. A telepathic rat or other unusual pet.\n\n**Skill Proficiencies:** Stealth, and either Perception or Survival.\n\n**Suggested Equipment:** Common clothes, thieves’ tools.\n\n**Tool Proficiencies:** Thieves’ tools.\n\n**Choice by the book:** one skill from Perception or Survival; +1 to Constitution and +1 to one other ability score.",
+        "data": {
+          "feature": "Alien Culture"
+        },
+        "mechanics": {
+          "name_en": "Escapee from Below",
+          "source_id": "a5e-ddg",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "stealth"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [
+            "thieves' tools"
+          ],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Alien Culture",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "thieves' tools",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ddg",
+        "document_title": "Dungeon Delver’s Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ddg_escapee-from-below"
+      }
+    },
+    {
+      "source_key": "a5e-ddg_imposter",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Imposter",
+        "name_en": "Imposter",
+        "text_uk": "[No description provided]\n\n**Ability Score Increase:** +1 to Charisma and one other ability score.\n\n**Adventures and Advancement:** Each of your double’s former acquaintances must be won over, until they like you more than they did your original. Even once that’s accomplished, you won’t truly be free of your past until you have reckoned with it. When evidence of your true nature surfaces—or when the person you are impersonating reappears—you must triumph in the court of public opinion. Once you have done so, you will have permanent, legal access to your former self’s belongings, inheritance rights, and so on.\n\n**Connection and Memento:** Roll d10, choose, or make up your own.\n\n### Imposter Connections\n1. The accomplice who knows your secret and helps you for their own reasons.\n2. The spouse or lover of your other self, whom you must win over.\n3. The enemy of your other self, whose hatred you inherit.\n4. Your other self’s rich or noble relative, from whom you may inherit a fortune.\n5. Your crooked former partner, who still searches for you, unaware of your new identity.\n6. The Underland compatriot who knew both you and the person whose identity you stole.\n7. The suspicious priest who noticed a change in your personality.\n8. An acquaintance whose “inside joke” you pretend to understand.\n9. The family pet that doesn’t recognize you.\n10. The person you left behind when you abandoned your old life.\n\n### Imposter Mementos\n1. The precious diary containing your original self’s secrets.\n2. The locket or signet ring that proves your identity.\n3. The scar that matches the one your original self had.\n4. An anonymous blackmail letter.\n5. An item that proves your real identity, which you keep hidden.\n6. The fingerbone that whispers hints to you at opportune times.\n7. The heirloom weapon you fraudulently wield.\n8. Your trusty hat of disguise.\n9. Your trusty ring of mind shielding.\n10. The implements (useless to you) of your original self’s magical training.\n\n**Cover Story:** Whenever you struggle to maintain the masquerade that you are who you say, a surprising number of people are willing to help you through your “lapses of memory.” They might be deluding themselves, or perhaps they know your secret but provide you cover for reasons of their own. So long as you don’t act completely out of character or get caught in an outrageous lie, you can usually find someone willing to cover for you. This cover most commonly takes  he form of excuses for your strange behavior.\n\n**Skill Proficiencies:** Deception, and either Perception or Survival.\n\n**Suggested Equipment:** Common clothes, disguise kit.\n\n**Tool Proficiencies:** Disguise kit.\n\n**Choice by the book:** one skill from Perception or Survival; +1 to Charisma and +1 to one other ability score.",
+        "data": {
+          "feature": "Cover Story"
+        },
+        "mechanics": {
+          "name_en": "Imposter",
+          "source_id": "a5e-ddg",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "deception"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [
+            "disguise kit"
+          ],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Cover Story",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "disguise kit",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ddg",
+        "document_title": "Dungeon Delver’s Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ddg_imposter"
+      }
+    }
+  ]
+}

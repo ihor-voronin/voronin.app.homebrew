@@ -1,7 +1,7 @@
 # Open5e import: mapping report
 
 Written by `uv run python -m tools.open5e.map` from the records `tools.open5e.fetch` took from
-https://api.open5e.com/v2/; dnd-sheet names at dnd-sheet `d600d244ce0f3ee2fdc2a857dad49ed05d1b620d` (`tools/open5e/dnd_names/`).
+https://api.open5e.com/v2/; dnd-sheet names at dnd-sheet `528a87be524f179c853db5c014022571e1a121ed` (`tools/open5e/dnd_names/`).
 Do not edit: run the mapper again.
 
 ## Counts
@@ -17,6 +17,12 @@ Do not edit: run the mapper again.
 | toh | feat | 13 | 13 | 0 | 0 | 0 |
 | tdcs | feat | 1 | 1 | 0 | 0 | 0 |
 | a5e-ag | feat | 59 | 59 | 0 | 0 | 0 |
+| toh | background | 19 | 19 | 0 | 0 | 0 |
+| tdcs | background | 5 | 4 | 0 | 0 | 1 |
+| a5e-ag | background | 21 | 21 | 0 | 0 | 0 |
+| a5e-ddg | background | 4 | 4 | 0 | 0 | 0 |
+| a5e-gpg | background | 2 | 2 | 0 | 0 | 0 |
+| open5e | background | 2 | 1 | 0 | 1 | 0 |
 | toh | species | 40 | 32 | 7 | 0 | 1 |
 | open5e | species | 1 | 0 | 1 | 0 | 0 |
 | a5e-ag | class | 1 | 0 | 0 | 0 | 1 |
@@ -27,15 +33,17 @@ Do not edit: run the mapper again.
 | **all** | **spell** | **1159** | **837** | **322** | **0** | **0** |
 | **all** | **item** | **1063** | **1063** | **0** | **0** | **0** |
 | **all** | **feat** | **73** | **73** | **0** | **0** | **0** |
+| **all** | **background** | **53** | **51** | **0** | **1** | **1** |
 | **all** | **species** | **41** | **32** | **8** | **0** | **1** |
 | **all** | **class** | **1** | **0** | **0** | **0** | **1** |
 | **all** | **subclass** | **100** | **74** | **17** | **0** | **9** |
 
-## Batches (64 files)
+## Batches (71 files)
 
 - `content/open5e/spell/`: 23
 - `content/open5e/item/`: 27
 - `content/open5e/feat/`: 4
+- `content/open5e/background/`: 7
 - `content/open5e/species/`: 2
 - `content/open5e/class/`: 0
 - `content/open5e/subclass/`: 8
@@ -398,11 +406,17 @@ Do not edit: run the mapper again.
 - `open5e_way-of-shadowdancing` Way of Shadowdancing: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's Way of Shadow»)
 - `open5e_wyrd-magic` Wyrd Magic: an Open5e Original re-creating a subclass dnd-sheet has («Compare to the core book's Wild Magic»)
 
-## Skipped: the same name in another taken document (0)
+## Skipped: the same name in another taken document (1)
 
-None.
+### background (1)
 
-## Unmappable (11)
+- `open5e_scoundrel` Scoundrel: a reprint of `toh_scoundrel` (toh), kept there: texts 85% alike, feature Urban Explorer
+
+## Unmappable (12)
+
+### background (1)
+
+- `tdcs_fate-touched` Fate-Touched: no benefits
 
 ### species (1)
 
@@ -424,7 +438,7 @@ None.
 - `toh_path-of-hellfire` Path of Hellfire: no features in Open5e's data
 - `toh_portal-domain` Portal Domain: spells neither dnd-sheet nor wave 1 has: pierce the veil
 
-## Imported although the name is shared (each keeps its own name) (10)
+## Imported although the name is shared (each keeps its own name) (23)
 
 ### spell (8)
 
@@ -442,6 +456,22 @@ None.
 - `vom_feather-token` Feather Token: dnd-sheet has a item named 'Feather Token', but this is another one: new kinds of feather token (Cloud, ...), not the DMG's Feather Token
 - `vom_spider-staff` Spider Staff: dnd-sheet has a item named 'Spider Staff', but this is another one: a staff of spider-web carving with charges, not Princes of the Apocalypse's Spider Staff
 
+### background (13)
+
+- `a5e-ag_acolyte` Acolyte (A5E): dnd-sheet has a background named 'Acolyte': A5E's is another background, imported as «Acolyte (A5E)»
+- `a5e-ag_charlatan` Charlatan (A5E): dnd-sheet has a background named 'Charlatan': A5E's is another background, imported as «Charlatan (A5E)»
+- `a5e-ag_criminal` Criminal (A5E): dnd-sheet has a background named 'Criminal': A5E's is another background, imported as «Criminal (A5E)»
+- `a5e-ag_entertainer` Entertainer (A5E): dnd-sheet has a background named 'Entertainer': A5E's is another background, imported as «Entertainer (A5E)»
+- `a5e-ag_folk-hero` Folk Hero (A5E): dnd-sheet has a background named 'Folk Hero': A5E's is another background, imported as «Folk Hero (A5E)»
+- `a5e-ag_gambler` Gambler (A5E): dnd-sheet has a background named 'Gambler': A5E's is another background, imported as «Gambler (A5E)»
+- `a5e-ag_hermit` Hermit (A5E): dnd-sheet has a background named 'Hermit': A5E's is another background, imported as «Hermit (A5E)»
+- `a5e-ag_noble` Noble (A5E): dnd-sheet has a background named 'Noble': A5E's is another background, imported as «Noble (A5E)»
+- `a5e-ag_outlander` Outlander (A5E): dnd-sheet has a background named 'Outlander': A5E's is another background, imported as «Outlander (A5E)»
+- `a5e-ag_sage` Sage (A5E): dnd-sheet has a background named 'Sage': A5E's is another background, imported as «Sage (A5E)»
+- `a5e-ag_sailor` Sailor (A5E): dnd-sheet has a background named 'Sailor': A5E's is another background, imported as «Sailor (A5E)»
+- `a5e-ag_soldier` Soldier (A5E): dnd-sheet has a background named 'Soldier': A5E's is another background, imported as «Soldier (A5E)»
+- `a5e-ag_urchin` Urchin (A5E): dnd-sheet has a background named 'Urchin': A5E's is another background, imported as «Urchin (A5E)»
+
 ## Imported with a remark (0)
 
 None.
@@ -456,7 +486,10 @@ Authors as the cards show them: Open5e's, or `AUTHORS` (`common.py`) where the d
 - vom: Phillip Larwood, Jeff Lee, and Christopher Lockey
 - tdcs: Matthew Mercer, James Haeck
 - a5e-ag: EN Publishing
+- a5e-ddg: EN Publishing
+- a5e-gpg: EN Publishing
 - spells-that-dont-suck: Omega Ankh and somanyrobots, with spells by KibblesTasty (`AUTHORS`)
+- open5e: Ean Moody and Open Source Contributors from github.com/open5e-api (`AUTHORS`)
 
 Source text is kept verbatim, its typos and stray characters included (e.g. «modifications:g» in
 `spells-that-dont-suck_reanimation`): the translation leaves such slips out rather than translating them.
