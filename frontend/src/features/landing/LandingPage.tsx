@@ -58,7 +58,8 @@ function CatalogSearch() {
 /** Each kind is a link to the catalog's search for it; its count follows once loaded. Without the counts (still loading,
  * or the request failed) the links work all the same, just without numbers. */
 function CatalogKinds() {
-  const counts = useQuery({ queryKey: ["catalog-kinds"], queryFn: catalogKinds, retry: false });
+  // The server caches the counts 5 minutes (`public, max-age=300`): asking again sooner gains nothing.
+  const counts = useQuery({ queryKey: ["catalog-kinds"], queryFn: catalogKinds, retry: false, staleTime: 5 * 60 * 1000 });
   const countOf = new Map(counts.data?.kinds.map((row) => [row.kind, row.count]));
   return (
     <ul className="app-home-kinds">
@@ -68,8 +69,12 @@ function CatalogKinds() {
           <li key={kind}>
             <Link className="vo-btn vo-btn-secondary app-home-kind" to={`/catalog?kind=${kind}`}>
               <KindIcon kind={kind} />
-              {kindOf(kind)?.singular}
-              {count === undefined ? null : <span className="app-home-kind-count"> · {groupDigits(count)}</span>}
+              {/* One flex item for the words: a bare text node and a count span would be two, and the button's
+                  inline-flex would drop the count's leading space (the gap alone would sit before « · »). */}
+              <span className="app-home-kind-label">
+                {kindOf(kind)?.singular}
+                {count === undefined ? null : <span className="app-home-kind-count"> · {groupDigits(count)}</span>}
+              </span>
             </Link>
           </li>
         );

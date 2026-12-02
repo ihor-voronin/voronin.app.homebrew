@@ -111,6 +111,28 @@ describe("LandingPage", () => {
       ]);
     });
 
+    it("keeps the name and its count in one text box, so the button's flex gap cannot swallow the « · » spacing", async () => {
+      stubApi({ "GET /api/v1/me": NOT_SIGNED_IN, "GET /api/v1/catalog/kinds": LOADED });
+      renderAt(<LandingPage />);
+
+      const spells = await screen.findByRole("link", { name: "Закляття · 1\u202f157" });
+      // The flex items: the icon and one label; the count sits inside the label, after the name, in normal flow.
+      expect(Array.from(spells.children).map((child) => child.tagName.toLowerCase())).toEqual(["svg", "span"]);
+      const label = spells.querySelector(".app-home-kind-label");
+      expect(label?.textContent).toBe("Закляття · 1\u202f157");
+      expect(label?.firstChild?.textContent).toBe("Закляття");
+      expect(label?.querySelector(".app-home-kind-count")?.textContent).toBe(" · 1\u202f157");
+    });
+
+    it("keeps the counts fresh for 5 minutes (the server caches them as long)", async () => {
+      stubApi({ "GET /api/v1/me": NOT_SIGNED_IN, "GET /api/v1/catalog/kinds": LOADED });
+      const { client } = renderAt(<LandingPage />);
+
+      await screen.findByRole("link", { name: "Закляття · 1\u202f157" });
+      const query = client.getQueryCache().find({ queryKey: ["catalog-kinds"] });
+      expect((query?.options as { staleTime?: number } | undefined)?.staleTime).toBe(5 * 60 * 1000);
+    });
+
     it("keeps the buttons, without numbers, when the counts fail", async () => {
       const fetchMock = stubApi({
         "GET /api/v1/me": NOT_SIGNED_IN,

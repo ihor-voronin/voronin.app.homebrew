@@ -10,7 +10,9 @@ from homebrew.shared.errors import AppError
 from homebrew.web.problem import problem
 
 NO_STORE = {"Cache-Control": "private, no-store"}
-#: The routes whose every answer is `NO_STORE`.
+#: `GET /api/v1/catalog/kinds`'s 200: the counts are the same for everyone, so shared caches may keep them 5 minutes.
+KINDS_CACHE = {"Cache-Control": "public, max-age=300"}
+#: The routes whose every answer without its own `Cache-Control` is `NO_STORE` (the search always; the counts' errors).
 CATALOG_PATHS = frozenset({"/api/v1/catalog", "/api/v1/catalog/kinds"})
 
 
@@ -26,8 +28,9 @@ class InvalidCatalogQuery(AppError):
 def install_catalog_errors(app: FastAPI) -> None:
     @app.middleware("http")
     async def no_store(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
-        """Every answer of the routes, FastAPI's own 422 and the generic handlers' problems included, is never cached:
-        the search is personalised by the session, and the counts follow it."""
+        """An answer of the routes without its own `Cache-Control`, FastAPI's own 422 and the generic handlers'
+        problems included, is never cached: the search is personalised by the session. Only the counts' 200 sets
+        its own (`KINDS_CACHE`); their failures stay uncached."""
         response = await call_next(request)
         if request.url.path in CATALOG_PATHS and "cache-control" not in response.headers:
             response.headers.update(NO_STORE)

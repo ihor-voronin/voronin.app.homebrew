@@ -496,7 +496,7 @@ def test_kinds_are_what_the_anonymous_catalog_lists_for_each_kind() -> None:
     response = site.client.get("/api/v1/catalog/kinds")
 
     assert response.status_code == 200
-    assert response.headers["cache-control"] == "private, no-store"
+    assert response.headers["cache-control"] == "public, max-age=300"  # the same for everyone: cached 5 minutes
     kinds = response.json()["kinds"]
     assert [row["kind"] for row in kinds] == list(KINDS)
     assert {row["kind"]: row["count"] for row in kinds} == {
@@ -520,6 +520,23 @@ def test_kinds_are_the_same_for_a_signed_in_visitor() -> None:
 
     assert site.client.get("/api/v1/catalog/kinds").json() == anonymous
     assert {row["kind"]: row["count"] for row in anonymous["kinds"]}["spell"] == PAGE_SIZE + 1
+
+
+def test_a_failing_count_is_never_cached() -> None:
+    class Broken:
+        def kinds(self) -> list[tuple[str, int]]:
+            raise RuntimeError("database down")
+
+    app = create_app(make_settings(), deps=fake_deps())
+    app.state.catalog = Broken()
+
+    response = TestClient(app, base_url="https://testserver", raise_server_exceptions=False).get(
+        "/api/v1/catalog/kinds"
+    )
+
+    assert response.status_code == 500
+    assert "no-store" in response.headers["cache-control"]
+    assert "public" not in response.headers["cache-control"]
 
 
 def test_without_a_store_the_kinds_are_unavailable() -> None:

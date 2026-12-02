@@ -8,8 +8,12 @@
   list-style: none;
 }
 
+/* The name and its count, one flex item of the button: the count's « · » keeps its spaces in normal flow. */
+.app-home-kind-label {
+  white-space: nowrap;
+}
+
 .app-home-kind-count {
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }

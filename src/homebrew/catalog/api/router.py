@@ -9,8 +9,8 @@ joined here, at query time, through an injected callable (`app.state.catalog_nam
 a rename or a hidden name shows at once.
 
 `GET /api/v1/catalog/kinds`: how many entries the catalog lists for each kind (the home page's «Що є в каталозі»), as
-the first page of `GET /api/v1/catalog?kind=…` counts them for a visitor without a session; the same for everyone,
-sent with the catalog's `Cache-Control`."""
+the first page of `GET /api/v1/catalog?kind=…` counts them for a visitor without a session. They are the same for
+everyone, so the 200 is `public, max-age=300`; a 503 or any error is `private, no-store`."""
 
 import re
 import unicodedata
@@ -18,7 +18,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Query, Request, Response
 
-from homebrew.catalog.api.errors import NO_STORE, InvalidCatalogQuery
+from homebrew.catalog.api.errors import KINDS_CACHE, NO_STORE, InvalidCatalogQuery
 from homebrew.catalog.api.lines import RARITIES, line
 from homebrew.catalog.api.schemas import CatalogItem, CatalogKind, CatalogKinds, CatalogResponse, gives_of
 from homebrew.catalog.application.service import MAX_PAGE
@@ -124,8 +124,9 @@ def kinds(request: Request, response: Response):
     catalog = request.app.state.catalog
     if catalog is None:
         return _unavailable(request)
-    response.headers.update(NO_STORE)
-    return CatalogKinds(kinds=[CatalogKind(kind=kind, count=count) for kind, count in catalog.kinds()])
+    counts = catalog.kinds()
+    response.headers.update(KINDS_CACHE)
+    return CatalogKinds(kinds=[CatalogKind(kind=kind, count=count) for kind, count in counts])
 
 
 @router.get("", response_model=CatalogResponse)
