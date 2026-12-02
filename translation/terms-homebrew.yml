@@ -1324,10 +1324,10 @@ terms:
   note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
 - id: rules.game-master
   group: rules
-  en: Game Master; GM
+  en: Game Master; GM; Dungeon Master; DM
   uk: майстер
   variants: []
-  note: BRIEF «Усе українською» (GM → майстер); з малої в тексті
+  note: BRIEF «Усе українською» (GM → майстер); з малої в тексті; DM (tdcs) — теж «майстер»
 - id: rules.burrow-speed
   group: rules
   en: burrow speed
@@ -2354,6 +2354,234 @@ terms:
   context: Лікантроп загалом — «перевертень» (як shapechanger і хвиля 1), окремі види — «вовк-перевертень» («особливість
     «Перевертень» вовка-перевертня»), «щур-перевертень».
   note: dnd «перевертень» (species, items «Кров перевертня»); хвиля 2
+- id: backgrounds.suggested-characteristics
+  group: backgrounds
+  en: Suggested Characteristics
+  uk: Пропоновані характеристики
+  variants:
+  - Пропоновані риси вдачі
+  - Рекомендовані риси
+  note: dnd content/translations/backgrounds/descriptions-02…07 («Пропоновані характеристики» 18 з 22; «риси вдачі» лише
+    descriptions-01); хвиля 3
+- id: backgrounds.suggested-equipment
+  group: backgrounds
+  en: Suggested Equipment (A5E)
+  uk: Пропоноване спорядження
+  variants:
+  - Рекомендоване спорядження
+  note: Suggested — «пропонований», як dnd «Пропоновані характеристики»; хвиля 3
+- id: backgrounds.personality-trait
+  group: backgrounds
+  en: Personality Trait (table)
+  uk: Риса характеру
+  variants: []
+  note: dnd content/translations/backgrounds (заголовок таблиці d8 «Риса/Риси характеру» 12 разів; «Риса особистості» 6,
+    «Риса вдачі» 3); пакет toh
+- id: backgrounds.ideal
+  group: backgrounds
+  en: Ideal
+  uk: Ідеал
+  variants: []
+  note: dnd content/translations/backgrounds (заголовок таблиці d6 «Ідеал»)
+- id: backgrounds.bond
+  group: backgrounds
+  en: Bond
+  uk: Прив’язка
+  variants:
+  - прив’язаність
+  context: «Зв’язок» у цих пакетах — Connection A5E (backgrounds.connection), тому Bond — «прив’язка».
+  note: dnd content/translations/backgrounds/descriptions-02, 05, 07 (заголовок таблиці «Привʼязка»; descriptions-01, 03,
+    04 мають «Звʼязок»); пакет toh 19 записів
+- id: backgrounds.flaw
+  group: backgrounds
+  en: Flaw
+  uk: Вада
+  variants: []
+  note: dnd content/translations/backgrounds (заголовок таблиці d6 «Вада»)
+- id: backgrounds.alignments
+  group: backgrounds
+  en: (Lawful); (Chaotic); (Good); (Evil); (Neutral); (Any) — in Ideal tables
+  uk: (Законний); (Хаотичний); (Добрий); (Злий); (Нейтральний); (Будь-який)
+  variants: []
+  note: dnd content/translations/backgrounds (таблиці ідеалів); пакети однакові
+- id: backgrounds.skill-proficiencies
+  group: backgrounds
+  en: Skill Proficiencies
+  uk: Володіння навичками
+  variants: []
+  note: glossary rules.proficiency («Володіння»); пакети однакові
+- id: backgrounds.tool-proficiencies
+  group: backgrounds
+  en: Tool Proficiencies
+  uk: Володіння інструментами
+  variants: []
+  note: glossary rules.proficiency («Володіння»); пакети однакові
+- id: backgrounds.languages
+  group: backgrounds
+  en: Languages
+  uk: Мови
+  variants: []
+  note: пакети однакові; перелік після заголовка — з великої («Мови:** Злодійський жаргон»), як навички й інструменти
+- id: backgrounds.equipment
+  group: backgrounds
+  en: Equipment
+  uk: Спорядження
+  variants: []
+  note: пакети однакові
+- id: backgrounds.ability-score-increase
+  group: backgrounds
+  en: Ability Score Increase(s) (A5E)
+  uk: Збільшення характеристик
+  variants: []
+  note: пакети однакові («+1 до Сили й ще однієї характеристики»)
+- id: backgrounds.adventures-and-advancement
+  group: backgrounds
+  en: Adventures and Advancement (A5E)
+  uk: Пригоди й розвиток
+  variants: []
+  note: пакети однакові
+- id: backgrounds.choice-by-the-book
+  group: backgrounds
+  en: Choice by the book
+  uk: Вибір за книгою
+  variants: []
+  note: BRIEF-wave3
+- id: backgrounds.connection-and-memento
+  group: backgrounds
+  en: Connection and Memento (A5E)
+  uk: Зв’язок і пам’ятка
+  variants:
+  - Зв’язок і пам’ятна річ
+  note: 'majority: a5e-ag-001 20 записів проти 7 (a5e-ag-002, a5e-ddg-001, a5e-gpg-001); речення після заголовка — «Киньте
+    1d10, оберіть або вигадайте власний варіант.»'
+- id: backgrounds.connection
+  group: backgrounds
+  en: connection (A5E); Connections (table heading)
+  uk: зв’язок; Зв’язки <кого>
+  variants: []
+  note: пакети однакові («#### Зв’язки послушника», «|К10|Зв’язок|»)
+- id: backgrounds.memento
+  group: backgrounds
+  en: memento (A5E); Mementos (table heading)
+  uk: пам’ятка; Пам’ятки <кого>
+  variants:
+  - пам’ятна річ
+  note: 'majority: a5e-ag-001 (20 записів) проти a5e-ag-002, a5e-ddg-001, a5e-gpg-001 («#### Пам’ятки моряка», «|К10|Пам’ятка|»)'
+- id: backgrounds.table-die
+  group: backgrounds
+  en: d10 (d6, d8) in a table header
+  uk: К10 (К6, К8)
+  variants: []
+  note: BRIEF правило 4 («| К10 | Зв’язок |»); у тексті кістка лишається d10
+- id: backgrounds.lifestyle
+  group: backgrounds
+  en: lifestyle (poor, moderate, rich, wealthy)
+  uk: рівень життя (бідний, помірний, багатий, заможний)
+  variants:
+  - спосіб життя
+  context: «Спосіб життя» правильне там, де англійською way of life, а не рівень витрат (tdcs «your lifestyle of
+    deceiving-to-survive», toh_parfumier «changes to one's lifestyle»).
+  note: dnd content/translations/backgrounds/features-01, descriptions-01, 07 («скромному рівні життя», «комфортного рівня
+    життя», «заможний рівень життя», «бідний рівень життя»); moderate, rich (A5E) — majority
+- id: backgrounds.supply
+  group: backgrounds
+  en: Supply (A5E)
+  uk: Припаси
+  variants: []
+  note: 'majority: a5e-ag-001 (з великої, як Supply у A5E: «5 Припасів (пайки)»)'
+- id: backgrounds.narrator
+  group: backgrounds
+  en: Narrator (A5E)
+  uk: Оповідач
+  variants: []
+  note: 'majority: a5e-ag-001, a5e-ddg-001, a5e-gpg-001 (з великої); GM і DM інших книжок — «майстер» (rules.game-master)'
+- id: backgrounds.prestige-center
+  group: backgrounds
+  en: Prestige Center (A5E)
+  uk: Центр престижу
+  variants: []
+  note: 'majority: a5e-ag-001, a5e-gpg-001'
+- id: rules.expertise-die
+  group: rules
+  en: expertise die
+  uk: кість експертизи
+  variants: []
+  note: glossary rules.expertise («Експертиза»); a5e-ag-001, a5e-ddg-001, a5e-gpg-001 однакові
+- id: rules.npc
+  group: rules
+  en: NPC; non-player character
+  uk: неігровий персонаж
+  variants: []
+  note: BRIEF «Усе українською»; tdcs, a5e-ag-001, a5e-ddg-001 однакові
+- id: srd_items.artisans-tools
+  group: srd_items
+  en: artisan's tools
+  uk: інструменти ремісника
+  variants:
+  - ремісничі інструменти
+  note: dnd content/translations/backgrounds/equipment.json («інструменти ремісника (на ваш вибір)» ×4), descriptions-07
+- id: srd_items.leatherworkers-tools
+  group: srd_items
+  en: leatherworker's tools
+  uk: інструменти кожум’яки
+  variants:
+  - інструменти шкірника
+  context: «Інструменти шкірника» — назва предмета в каталозі dnd (names/items); у тексті передісторій (володіння й
+    спорядження) — як на листі dnd.
+  note: dnd лист — src/homebrew/authoring/domain/dnd_reference.json labels.tools («інструменти кожумʼяки»)
+- id: srd_items.gaming-set
+  group: srd_items
+  en: gaming set
+  uk: ігровий набір
+  variants: []
+  note: dnd labels.tools («ігровий набір»), descriptions-06
+- id: srd_items.vehicles
+  group: srd_items
+  en: vehicles (land); vehicles (water); land vehicles; water vehicles
+  uk: транспорт (наземний); транспорт (водний)
+  variants:
+  - наземний транспорт
+  - водний транспорт
+  note: dnd labels.tools («транспорт (наземний)», «транспорт (водний)»), descriptions-06
+- id: srd_items.forgery-kit
+  group: srd_items
+  en: forgery kit
+  uk: набір для підробок
+  variants: []
+  note: dnd labels.tools («набір для підробок»; назва предмета в каталозі — «Набір для підробки»)
+- id: srd_items.disguise-kit
+  group: srd_items
+  en: disguise kit
+  uk: набір для маскування
+  variants: []
+  note: dnd labels.tools, backgrounds/equipment.json
+- id: srd_items.belt-pouch
+  group: srd_items
+  en: belt pouch; pouch (containing coins)
+  uk: поясний гаманець; гаманець
+  variants:
+  - мішечок
+  context: «Мішечок» правильне для мішечка з речами (письмове приладдя tdcs_lyceum-student, земля з могили a5e-gpg_haunted).
+  note: dnd content/translations/backgrounds/equipment.json («поясний гаманець із 15 зм», «гаманець із 25 зм»)
+- id: srd_items.explorers-pack
+  group: srd_items
+  en: explorer's pack
+  uk: набір дослідника
+  variants: []
+  note: 'majority: toh_forest-dweller (у dnd немає)'
+- id: srd_items.clothes
+  group: srd_items
+  en: traveler's clothes; common clothes; fine clothes
+  uk: одяг мандрівника; звичайний одяг; вишуканий одяг
+  variants:
+  - дорожній одяг
+  note: dnd labels.items (clothes-traveler-s «Одяг мандрівника», clothes-common, clothes-fine)
+- id: books.players-handbook
+  group: books
+  en: Player's Handbook; PHB
+  uk: «Книга гравця»
+  variants: []
+  note: dnd content/translations/backgrounds/descriptions-06, features-01 («Книги гравця»); tdcs однаковий
 spells:
 - en: Abhorrent Apparition
   uk: Огидне видіння

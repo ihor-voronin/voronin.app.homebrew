@@ -40,6 +40,12 @@
                 "wis"
               ]
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Печать прокляття: щоразу, коли ви провалюєте перевірку Обману чи Переконання, ваше прокляття проявляється у спосіб, який ви заздалегідь узгоджуєте зі своїм Оповідачем. Провалену перевірку не враховують, і ви негайно робите перевірку Залякування, у якій маєте експертизу, і берете новий результат."
           }
         ],
         "coverage": "full"
@@ -113,12 +119,20 @@
                 "cha"
               ]
             }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Мовчазна допомога: ви отримуєте +2 до пасивної Спостережливості, Розслідування чи Проникливості на ваш вибір залежно від навичок вашого духа."
           }
         ],
-        "coverage": "full"
+        "coverage": "partial"
       },
-      "coverage": "full",
-      "notes": []
+      "coverage": "partial",
+      "notes": [
+        "Silent Aid: +2 to one passive score of the player's choice (Perception, Investigation or Insight): a bonus grant has no choose, so a note"
+      ]
     }
   ]
 }

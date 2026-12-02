@@ -77,3 +77,12 @@ waivers:
   - source_key: toh_gearforged
     problem: "mechanics.speed: числа 30 немає в англійському тексті"
     reason: Owner decision 2026-12-01 (tools/open5e/map.py SPECIES_DEFAULTS) — the text leaves speed to the Race Chassis, which Open5e never states; the species takes Open5e's own default walking speed (API v1 speed.walk 30).
+  - source_key: toh_diplomat
+    problem: "draft.text_uk: загублено число 4"
+    reason: Open5e's Ideal row 3 carries a stray copy of row 4 («(Evil) 4 Freedom. Tyranny is a roadblock to compromise. (Chaotic)»); the translation drops the duplicate and keeps row 4 itself.
+  - source_key: tdcs_crime-syndicate-member
+    problem: "draft.text_uk: зайве число 10"
+    reason: The English writes the coins as «10g», which the checker does not read as a number; the translation writes «10 зм» (the equipment record has money gp 10).
+  - source_key: tdcs_lyceum-student
+    problem: "draft.text_uk: зайве число 10"
+    reason: The English writes the coins as «10g», which the checker does not read as a number; the translation writes «10 зм» (the equipment record has money gp 10).

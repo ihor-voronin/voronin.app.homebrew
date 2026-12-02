@@ -52,6 +52,19 @@
                 "survival"
               ]
             }
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Prestidigitation"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "spells",
+            "text": "Стихійна гармонія: ви вивчаєте заговір *дрібні чари*, але можете створювати лише вкрай незначні ефекти, пов’язані зі стихією обраного вами стихійного племені (Вітер, Вогонь, Земля чи Вода)."
           }
         ],
         "coverage": "full"
@@ -76,6 +89,23 @@
                 "persuasion"
               ]
             }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "tdcs_recovered-cultist",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks",
+            "against": "щоб виявити ознаки культу чи темних послідовників, якщо ви навмисно їх шукаєте"
           }
         ],
         "coverage": "full"
