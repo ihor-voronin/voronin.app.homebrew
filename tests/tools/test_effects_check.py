@@ -195,8 +195,8 @@ def seven_uses(name: str = "Подих") -> dict:
 
 
 def test_a_word_states_a_number_only_in_its_own_features_text():
-    """M3: «seven» in one feature's text is no count of another feature's effect (digits stay the record's: 7 is in
-    none of its texts)."""
+    """M3: «seven» in one feature's text is no count of another feature's effect (7 is a digit of none of its
+    texts)."""
     record = copy.deepcopy(record_of("subclass", "toh_ancient-dragons"))
     tongue, blessing = record["draft"]["features"][:2]
     blessing["text_uk"] += " You can use this blessing seven times."
@@ -217,6 +217,32 @@ def test_a_word_of_a_feature_states_no_number_of_the_record_block():
     assert problems(overlay, record) == ["data.effects.grants.0.uses: 7 is not in the English text"]
 
     record["draft"]["text_uk"] += " Your deities answer you seven times."
+    assert problems(overlay, record) == []
+
+
+def test_a_digit_states_a_number_only_in_its_own_features_text():
+    """M3, digits too: «60 feet» of Wyrmling Blessing is no range of Dragon Tongue's effect."""
+    record = copy.deepcopy(record_of("subclass", "toh_ancient-dragons"))
+    tongue = record["draft"]["features"][0]
+    assert "60" not in tongue["text_uk"] and "60" in record["draft"]["features"][1]["text_uk"]
+    overlay = proposal(record)
+    sense = {"id": "sense-1", "type": "sense", "sense": "darkvision", "range": 60}
+    overlay["features"][0]["effects"]["grants"].append(sense)
+    assert problems(overlay, record) == ["features.0.effects.grants.1.range: 60 is not in the English text"]
+
+    tongue["text_uk"] += " You see in the dark within 60 feet."
+    assert problems(overlay, record) == []
+
+
+def test_a_digit_of_a_feature_states_no_number_of_the_record_block():
+    """M3, digits too: the record's own block is held to the record's digits; a feature's 5 is no count of it."""
+    record = copy.deepcopy(record_of("species", "toh_mutated"))
+    assert "5" not in record["draft"]["text_uk"] and "5" in record["draft"]["features"][0]["text_uk"]
+    overlay = proposal(record)
+    overlay["effects"] = {"format": 1, "grants": [{**seven_uses(), "uses": 5}], "coverage": "partial"}
+    assert problems(overlay, record) == ["data.effects.grants.0.uses: 5 is not in the English text"]
+
+    record["draft"]["text_uk"] += " Your deities answer you 5 times."
     assert problems(overlay, record) == []
 
 
