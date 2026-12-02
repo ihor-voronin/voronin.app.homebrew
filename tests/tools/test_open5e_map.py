@@ -497,19 +497,46 @@ def test_report_counts_per_document_and_kind(tmp_path: Path):
     assert "dnd-sheet `fixture`" in report
 
 
-def test_dnd_names_come_from_every_source_of_the_compendium(tmp_path: Path):
-    from tools.open5e.dnd import compendium_names
+def test_dnd_names_come_from_dnds_contract_reference():
+    """The mapper's names are the distinct English names of `contract/dnd-reference.json` (dnd 30fd265): `spells`
+    and `names.item`, `names.feat`, `names.background`, stripped and sorted."""
+    from tools.open5e.dnd import mapper_names
 
-    for source, category, name in (
-        ("phb", "spell", "Fireball"),
-        ("xge", "spell", "Fireball"),
-        ("dmg", "item", "Bag of Holding"),
-    ):
-        path = tmp_path / source / f"{category}.jsonl"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a", encoding="utf-8") as file:
-            file.write(json.dumps({"name_en": name}) + "\n")
-    assert compendium_names(tmp_path) == {"spell": ["Fireball"], "item": ["Bag of Holding"], "feat": []}
+    reference = {
+        "spells": [["Вогняна куля", "Fireball"], [None, " Fireball "], ["Благословення", "Bless"]],
+        "names": {
+            "item": [[None, "Bag of Holding"]],
+            "feat": [],
+            "background": [["Послушник", "Acolyte"], [None, "Sage"], ["Мудрець", "Sage"]],
+            "species": [["Ельф", "Elf"]],
+        },
+    }
+    assert mapper_names(reference) == {
+        "spell": ["Bless", "Fireball"],
+        "item": ["Bag of Holding"],
+        "feat": [],
+        "background": ["Acolyte", "Sage"],
+    }
+
+
+def test_the_pinned_mapper_names_are_dnds_reference_at_its_commit():
+    """`dnd_names/names.json` is `mapper_names` of the contract's byte copy of dnd's reference, at dnd 30fd265; no
+    kind has fewer names than the content/ pin of 528a87b had (spell 519, item 1136, feat 109, background 94: the
+    origin mechanics' only; the reference adds the compendium's 20)."""
+    from tools.open5e.dnd import mapper_names
+
+    pinned = json.loads(DND_NAMES.read_text(encoding="utf-8"))
+    reference = json.loads((repo_contract_dir() / "dnd-reference.json").read_text(encoding="utf-8"))
+
+    assert pinned.pop("dnd_sheet_commit") == "30fd265ea6bf4767a529f1143b92b0e8a2f3a7c5"
+    assert pinned.pop("source") == "contract/dnd-reference.json"
+    assert pinned == mapper_names(reference)
+    assert {kind: len(names) for kind, names in pinned.items()} == {
+        "spell": 519,
+        "item": 1136,
+        "feat": 109,
+        "background": 114,
+    }
 
 
 def test_srd_name_of_a_spell_dnd_sheet_has_under_its_book_name_is_skipped(tmp_path: Path):
@@ -1684,13 +1711,7 @@ def test_farmers_mule_with_saddlebags_is_a_mule_and_dnds_saddlebags():
     ]
 
 
-def test_dnds_background_names_are_pinned_from_its_origin_mechanics(tmp_path: Path):
-    from tools.open5e.dnd import background_names
-
-    path = tmp_path / "origin-mechanics.json"
-    backgrounds = {"acolyte": {"name_en": "Acolyte"}, "x": {"name_en": " Sage "}, "y": {"name_en": "Acolyte"}}
-    write_json(path, {"species": {"elf": {"name_en": "Elf"}}, "backgrounds": backgrounds})
-    assert background_names(path) == ["Acolyte", "Sage"]
+def test_dnds_background_names_are_pinned():
     pinned = json.loads(DND_NAMES.read_text(encoding="utf-8"))["background"]
     assert set(A5E_SAME_NAMES) <= set(pinned)
     assert "Scoundrel" not in pinned and "Con Artist" not in pinned
