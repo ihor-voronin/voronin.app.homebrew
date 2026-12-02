@@ -261,6 +261,40 @@
       "$comment": "Батько в data.class (subclass) і data.subrace_of (species): ключ dnd малими літерами (cleric, halfling) або id запису homebrew.",
       "dnd": "^[a-z][a-z' -]*$",
       "homebrew": "^homebrew/(class|species)/hb-[a-z0-9]{10}$"
+    },
+    "background_mechanics": {
+      "$comment": "mechanics передісторії homebrew — форма origin-mechanics (mechanics-format.json → required_background) плюс starting_equipment у формі нижче. Текст запису — Markdown автора, тож спорядження dnd читає лише звідси (characters/domain/starting_equipment.py).",
+      "starting_equipment": {
+        "$comment": "Список груп. Група {\"_\": [...]} — дається без вибору; група {\"a\": [...], \"b\": [...], \"c\": [...], …} — гравець обирає один варіант (ключі a, b, c… поспіль, щонайменше два). Кожен список непорожній. Решта умовного й залежного («shortsword (if proficient)», «tools to match your tool proficiency», «1d4 perfume bottles», мул) — special дослівно з книги.",
+        "item": {
+          "item": "назва предмета dnd малими літерами (як name_en у довіднику: «common clothes», «holy symbol»)",
+          "quantity?": "int 1..1000, типово 1",
+          "text_uk?": "str — українська назва, якщо не та, що в словнику предметів dnd"
+        },
+        "equipment_type": {
+          "equipment_type": [
+            "toolArtisan",
+            "instrumentMusical",
+            "setGaming",
+            "weaponSimple",
+            "weaponSimpleMelee",
+            "weaponMartial",
+            "weaponMartialMelee",
+            "focusSpellcastingArcane"
+          ],
+          "except?": "[назва предмета dnd малими літерами, …] — «будь-які ремісничі інструменти, крім алхімічних припасів»",
+          "quantity?": "int 1..1000",
+          "text_uk?": "str — як рядок показати українською (з except — бажано: dnd не перекладає назви у винятках)"
+        },
+        "special": {
+          "special": "str — англійською дослівно з книги",
+          "text_uk": "str — обовʼязково: dnd не перекладає рядки homebrew",
+          "quantity?": "int 1..1000"
+        },
+        "money": {
+          "money": "{pp?, gp?, ep?, sp?, cp?: int >= 1} — лише в групі «_», без інших ключів"
+        }
+      }
     }
   },
   "effects": {

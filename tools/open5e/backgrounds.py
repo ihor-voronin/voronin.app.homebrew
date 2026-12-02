@@ -448,7 +448,10 @@ def _known(phrase: str) -> dict | None:
     if text in EQUIPMENT_TYPES:
         return {"equipment_type": EQUIPMENT_TYPES[text], "quantity": 1}
     if (match := _ANY_EXCEPT.fullmatch(text)) and all(name in ARTISAN_TOOLS for name in _LIST.split(match[1])):
-        return {"equipment_type": "toolArtisan", "except": _LIST.split(match[1]), "quantity": 1}
+        # dnd names no item of an exception in Ukrainian: `text_uk` says the whole line (ruling R8: the English here,
+        # the translation step's Ukrainian later).
+        shown = _verbatim(_LOOKUP_ARTICLE.sub("", phrase.strip()))
+        return {"equipment_type": "toolArtisan", "except": _LIST.split(match[1]), "quantity": 1, "text_uk": shown}
     if text in ITEMS:
         return {"item": ITEMS[text], "quantity": 1}
     if match := _QUANTITY.fullmatch(text):
@@ -457,6 +460,18 @@ def _known(phrase: str) -> dict | None:
             if name in ITEMS:
                 return {"item": ITEMS[name], "quantity": int(match["n"])}
     return None
+
+
+def _verbatim(phrase: str) -> str:
+    """A line of the book as dnd shows it: its first letter in lower case."""
+    phrase = phrase.strip()
+    return phrase[:1].lower() + phrase[1:]
+
+
+def special(text: str) -> dict:
+    """dnd's `special` entry: the book's line, with its `text_uk` (dnd translates no homebrew line, so it is required;
+    ruling R8: the English here, as an `.en.json`'s `name_uk` / `text_uk`, the translation step's Ukrainian later)."""
+    return {"special": text, "text_uk": text, "quantity": 1}
 
 
 def _entry(phrase: str) -> dict:
@@ -470,8 +485,7 @@ def _entry(phrase: str) -> dict:
     known = _known(phrase)
     if known:
         return known
-    special = _SPECIAL_ARTICLE.sub("", phrase.strip())
-    return {"special": special[:1].lower() + special[1:], "quantity": 1}
+    return special(_verbatim(_SPECIAL_ARTICLE.sub("", phrase.strip())))
 
 
 #: Benefit types in the order their fields (and the «by the book» line) are read.

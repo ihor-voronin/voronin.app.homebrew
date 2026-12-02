@@ -267,6 +267,21 @@
   align-items: center;
 }
 
+/* A line of the list that is not an item (money, a special line): its text over the name and quantity columns. */
+.app-equipment-fixed {
+  grid-column: 1 / 3;
+  overflow-wrap: anywhere;
+}
+
+/* The groups kept as they are (a pick: «Вибір: а) … б) …»), read-only. */
+.app-equipment-groups {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 880px) {
   .app-editor {
     grid-template-columns: minmax(0, 1fr) minmax(0, 440px);

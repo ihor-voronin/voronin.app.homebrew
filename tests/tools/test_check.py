@@ -869,6 +869,51 @@ def test_a_species_name_dnd_shows_is_a_name_clash():
     assert found == ["toh_alseid: draft.name_uk: name-clash: «Мінотавр» — так називається вид у dnd-sheet"]
 
 
+def background_en(key: str, name: str) -> dict:
+    mechanics = {
+        "name_en": name,
+        "source_id": "a5e-ag",
+        "edition": "classic",
+        "skill_proficiencies": ["religion"],
+        "skill_any": 0,
+        "tool_proficiencies": [],
+        "tools_any": 0,
+        "languages": [],
+        "languages_any_standard": 1,
+        "feature": None,
+        "starting_equipment": [{"_": [{"item": "common clothes", "quantity": 1}]}],
+    }
+    draft = {"name_uk": name, "name_en": name, "text_uk": "You served a temple.", "data": {"feature": None}}
+    return {
+        "source_key": key,
+        "kind": "background",
+        "draft": {**draft, "mechanics": mechanics, "features": []},
+        "source": {**SOURCE, "document_key": "a5e-ag", "url": f"https://open5e.com/backgrounds/{key}"},
+    }
+
+
+def background_uk(key: str, name: str, name_uk: str) -> dict:
+    record = background_en(key, name)
+    record["draft"].update(name_uk=name_uk, text_uk="Ви служили в храмі.")
+    return record
+
+
+def test_a_background_named_as_dnds_other_background_is_a_name_clash():
+    en, uk = (
+        background_en("a5e-ag_monks-aide", "Monk's Aide"),
+        background_uk("a5e-ag_monks-aide", "Monk's Aide", "Послушник"),
+    )
+    assert [line for line in problems(batch(en), batch(uk)) if "name-clash" in line] == [
+        "a5e-ag_monks-aide: draft.name_uk: name-clash: «Послушник» — так називається передісторія у dnd-sheet"
+    ]
+
+
+def test_an_a5e_background_under_dnds_name_with_the_a5e_mark_is_no_name_clash():
+    en = background_en("a5e-ag_acolyte", "Acolyte (A5E)")
+    uk = background_uk("a5e-ag_acolyte", "Acolyte (A5E)", "Послушник (A5E)")
+    assert [line for line in problems(batch(en), batch(uk)) if "name-clash" in line] == []
+
+
 def test_a_name_clash_ignores_case_apostrophes_and_spaces():
     found = problems(batch(species_en()), batch(species_uk(name="мінотавр ")))
     assert any("name-clash" in line for line in found)

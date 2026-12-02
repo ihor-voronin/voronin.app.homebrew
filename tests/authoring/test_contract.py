@@ -16,14 +16,14 @@ ENTRY_ID = "hb-abcdefgh23"
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 
-# SHA-256 of dnd-sheet `git show 19aa517:contract/<file>`: the copies stay byte for byte.
-DND_SHEET_19AA517 = {
-    "compendium-format.json": "a292468ca36b3c53d67bbf56f0480f01fa7985b4891822557bd5b845e017772b",
+# SHA-256 of dnd-sheet `git show 2a1ff49:contract/<file>`: the copies stay byte for byte.
+DND_SHEET_2A1FF49 = {
+    "compendium-format.json": "11eac3e413624c614ef5cf805c24009c5884bebc8a6973aed60583f76926cf32",
     "compendium-entry.schema.json": "482cb4ce31dcb62e1822d58b8be8b241dbb499249e6348ebc0ccc4067a0f99c3",
-    "mechanics-format.json": "12a955dee9215bb9cfc29715a13571b64a67013e543e08ff3bd8859a6de59e45",
+    "mechanics-format.json": "8ce304960f8128e763bef36d0a212246a0c21715fbbcffa41645dc522d518a91",
     "fixtures/homebrew/records.json": "bddb47ca902695e1b59afb6b906b76af02f989414a17d7deda1e29091f4c9c63",
     "fixtures/homebrew/wave2-library.json": "032158da738169b060b295929d76cfef9d7b5c4214155a41bf5f99ace9475bac",
-    "effects.schema.json": "5bc813eff41b7c86228f97727ffc486e1605a8e8f3a671d90e5da010a4cf719a",
+    "effects.schema.json": "8f5b29a9318b8d3904cbce7eac5f989385a9ecb81f7f570e600c385457926795",
     "fixtures/homebrew/effects-library.json": "d3b7fabbcbbaf8dbec88fd17b99364995151f108fc06e350193c5f655594d85d",
 }
 
@@ -45,14 +45,14 @@ def paths(problems: list[Problem]) -> list[str]:
 
 
 def test_contract_files_are_byte_copies_of_dnd_sheet():
-    for name, digest in DND_SHEET_19AA517.items():
+    for name, digest in DND_SHEET_2A1FF49.items():
         assert hashlib.sha256((repo_contract_dir() / name).read_bytes()).hexdigest() == digest, name
 
 
 def test_readme_names_the_source_commit():
     first_line = (repo_contract_dir() / "README.md").read_text(encoding="utf-8").splitlines()[0]
 
-    assert "19aa517" in first_line
+    assert "2a1ff49" in first_line
     assert "dnd-sheet" in first_line
 
 
@@ -496,8 +496,10 @@ def test_dnd_sheets_homebrew_examples_pass(contract, record):
 # --- skills of mechanics-format.json -------------------------------------------
 
 
-def test_rules_list_eighteen_skills(contract):
-    assert len(contract.skills) == 18
+def test_rules_list_twenty_skills_culture_and_engineering_after_religion(contract):
+    assert len(contract.skills) == 20
+    religion = contract.skills.index("religion")
+    assert contract.skills[religion + 1 : religion + 3] == ("culture", "engineering")
 
 
 @pytest.mark.parametrize(
@@ -833,3 +835,113 @@ def test_feature_effects_only_in_the_feature_categories(contract):
 
     assert [problem.path for problem in found] == ["data.homebrew.features.0"]
     assert "можна effects" in found[0].message_uk
+
+
+# --- dnd 2a1ff49: Culture, Engineering, Thieves' Cant ---------------------------
+
+
+def test_a_background_with_culture_and_thieves_cant_builds(contract):
+    compendium, mechanics = records("background")
+    mechanics["skill_proficiencies"] = ["culture", "engineering"]
+    mechanics["languages"] = ["thieves' cant"]
+
+    assert contract.problems("background", compendium, mechanics) == []
+
+
+def test_an_effect_choosing_culture_passes_the_schema(contract):
+    compendium, mechanics = records("background")
+    grant = {
+        "id": "skill",
+        "type": "proficiency",
+        "category": "skill",
+        "choose": {"count": 1, "from": ["culture", "insight"]},
+    }
+    language = {"id": "cant", "type": "proficiency", "category": "language", "keys": ["thieves' cant"]}
+    compendium["data"]["effects"] = {"format": 1, "grants": [grant, language], "coverage": "full"}
+
+    assert contract.problems("background", compendium, mechanics) == []
+
+
+# --- starting_equipment of a background (compendium-format.json → homebrew.background_mechanics) ------------------
+
+#: dnd-sheet's starting_equipment.py reads it all: a plain group, a choice of three, a kind with an exception, money.
+GOOD_EQUIPMENT = [
+    {
+        "_": [
+            {"item": "common clothes"},
+            {"item": "torch", "quantity": 10},
+            {"special": "letter of introduction", "text_uk": "letter of introduction"},
+            {"equipment_type": "toolArtisan", "except": ["alchemist's supplies"], "text_uk": "artisan's tools"},
+            {"money": {"gp": 10, "sp": 5}},
+        ]
+    },
+    {
+        "a": [{"item": "book"}],
+        "b": [{"special": "prayer wheel", "text_uk": "prayer wheel"}],
+        "c": [{"item": "dagger"}],
+    },
+    {"a": [{"equipment_type": "instrumentMusical"}], "b": [{"equipment_type": "setGaming", "quantity": 1}]},
+]
+
+
+def equipment_problems(contract, equipment) -> list[str]:
+    compendium, mechanics = records("background")
+    mechanics["starting_equipment"] = equipment
+    return paths(contract.problems("background", compendium, mechanics))
+
+
+def test_starting_equipment_in_dnds_shape_passes(contract):
+    assert equipment_problems(contract, GOOD_EQUIPMENT) == []
+    assert equipment_problems(contract, []) == []
+
+
+@pytest.mark.parametrize(
+    ("equipment", "path"),
+    [
+        ({"_": []}, "mechanics.starting_equipment"),
+        ([[]], "mechanics.starting_equipment.0"),
+        ([{}], "mechanics.starting_equipment.0"),
+        ([{"_": []}], "mechanics.starting_equipment.0._"),
+        ([{"a": [{"item": "book"}]}], "mechanics.starting_equipment.0"),
+        ([{"a": [{"item": "book"}], "c": [{"item": "dagger"}]}], "mechanics.starting_equipment.0"),
+        ([{"_": [{"item": "book"}], "a": [{"item": "dagger"}]}], "mechanics.starting_equipment.0"),
+        ([{"_": ["book"]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"item": "book", "special": "book", "text_uk": "x"}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"quantity": 1}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"item": "book", "colour": "red"}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"item": "Book"}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"item": "book "}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"item": " "}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"item": "book", "quantity": 0}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"item": "book", "quantity": 1001}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"item": "book", "quantity": True}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"item": "book", "except": ["dagger"]}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"equipment_type": "toolAny"}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"equipment_type": "toolArtisan", "except": []}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"equipment_type": "toolArtisan", "except": [""]}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"special": "mule"}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"special": "mule", "text_uk": " "}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"money": {}}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"money": {"gp": 0}}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"money": {"zm": 1}}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"_": [{"money": {"gp": 1}, "quantity": 2}]}], "mechanics.starting_equipment.0._.0"),
+        ([{"a": [{"money": {"gp": 1}}], "b": [{"item": "book"}]}], "mechanics.starting_equipment.0.a.0"),
+    ],
+)
+def test_starting_equipment_dnd_would_drop_is_refused(contract, equipment, path):
+    """Each is a record dnd-sheet's `characters/domain/starting_equipment.py` (2a1ff49) refuses, so dnd would drop
+    the whole background: refused here first, with the place it is wrong."""
+    compendium, mechanics = records("background")
+    mechanics["starting_equipment"] = equipment
+
+    problems = contract.problems("background", compendium, mechanics)
+
+    assert paths(problems) == [path]
+    assert CYRILLIC.search(problems[0].message_uk)
+
+
+def test_a_class_starting_equipment_is_not_the_backgrounds(contract):
+    compendium, mechanics = records("class")
+    mechanics["starting_equipment"] = [{"_": [{"special": "mule"}]}]
+
+    assert "mechanics.starting_equipment.0._.0" not in paths(contract.problems("class", compendium, mechanics))

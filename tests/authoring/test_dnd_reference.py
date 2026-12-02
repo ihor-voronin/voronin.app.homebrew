@@ -2,6 +2,8 @@ import pytest
 
 from homebrew.authoring.domain import dnd_reference
 from homebrew.authoring.domain.dnd_reference import (
+    CLASH_CATEGORIES,
+    dnd_clash_names,
     dnd_class,
     dnd_names,
     dnd_shown_names,
@@ -60,3 +62,17 @@ def test_subclass_names_come_from_the_subclass_layer():
     names = {en: uk for uk, en in dnd_reference._reference()["names"]["subclass"]}
     assert names["Arcane Trickster"] == "Містичний шахрай"
     assert all(uk is not None for uk in names.values())
+
+
+def test_the_pin_names_its_dnd_commit():
+    assert dnd_reference._reference()["dnd_sheet_commit"] == "2a1ff4987bda3c5f99f07222f5278a9a90622780"
+
+
+def test_background_names_come_from_the_background_layer():
+    """dnd's backgrounds: the compendium's and the origin mechanics' (the wizard's), Ukrainian by the sha1 of the
+    English name (`content/translations/backgrounds/names.json`)."""
+    names = {en: uk for uk, en in dnd_reference._reference()["names"]["background"]}
+    assert names["Acolyte"] == "Послушник"
+    assert names["Gambler"] == "Картяр"  # in the origin mechanics only
+    assert "background" in CLASH_CATEGORIES
+    assert dnd_clash_names("background")[normalise_name("Послушник")] == frozenset({"acolyte"})

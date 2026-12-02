@@ -3,6 +3,7 @@
 import copy
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -1345,9 +1346,9 @@ def test_court_servant_maps_its_skills_language_and_feature_and_keeps_the_tool_c
             {
                 "_": [
                     {"equipment_type": "toolArtisan", "quantity": 1},
-                    {"special": "unique piece of jewelry", "quantity": 1},
+                    {"special": "unique piece of jewelry", "text_uk": "unique piece of jewelry", "quantity": 1},
                     {"item": "fine clothes", "quantity": 1},
-                    {"special": "handcrafted pipe", "quantity": 1},
+                    {"special": "handcrafted pipe", "text_uk": "handcrafted pipe", "quantity": 1},
                     {"item": "pouch", "quantity": 1},
                     {"money": {"gp": 20}},
                 ]
@@ -1398,7 +1399,7 @@ def test_an_a5e_background_reads_a5es_skills_and_keeps_its_increase_out_of_the_f
 
 def test_an_a5e_skill_dnd_adds_with_the_pin_is_a_field():
     """A5E's Noble: «Culture, History, and either Animal Handling or Persuasion». `culture` is dnd's skill since
-    38c3b77; until homebrew re-pins dnd's contract (Task 7) the contract check refuses it, so this is the draft's."""
+    38c3b77, pinned with dnd 2a1ff49."""
     draft = map_background(BACKGROUNDS["a5e-ag_noble"], "a5e-ag")
     assert draft["mechanics"]["skill_proficiencies"] == ["culture", "history"]
     assert draft["text_uk"].endswith(
@@ -1488,6 +1489,16 @@ def test_mapping_the_backgrounds_twice_gives_the_same_bytes(tmp_path: Path):
     assert {path: path.read_bytes() for path in out.rglob("*") if path.is_file()} == before
 
 
+def test_the_fixtures_backgrounds_map_51_and_pass_the_pinned_contract(tmp_path: Path):
+    """Every mapped record went through the real builder and the contract (dnd 2a1ff49: Culture, Engineering,
+    Thieves' Cant, starting_equipment's shape with `text_uk` on `special`), else it would be unmappable."""
+    outcomes, _ = run(tmp_path, backgrounds=list(BACKGROUNDS.values()))
+    mapped = Counter(outcome.document for outcome in outcomes if outcome.status == "mapped")
+    assert mapped == {"toh": 19, "tdcs": 4, "open5e": 1, "a5e-ag": 21, "a5e-ddg": 4, "a5e-gpg": 2}
+    others = {outcome.key: outcome.status for outcome in outcomes if outcome.status != "mapped"}
+    assert others == {"tdcs_fate-touched": "unmappable", "open5e_scoundrel": "skipped-dup"}
+
+
 # BACKGROUND_FIXES: exact book readings dnd can name, each checked against the benefit's own text.
 
 
@@ -1527,9 +1538,9 @@ def test_a5e_acolytes_holy_symbol_is_an_amulet_or_a_reliquary():
         {"_": [{"item": "common clothes", "quantity": 1}, {"item": "robes", "quantity": 1}]},
         {"a": [{"item": "amulet", "quantity": 1}], "b": [{"item": "reliquary", "quantity": 1}]},
         {
-            "a": [{"special": "prayer book", "quantity": 1}],
-            "b": [{"special": "prayer wheel", "quantity": 1}],
-            "c": [{"special": "prayer beads", "quantity": 1}],
+            "a": [{"special": "prayer book", "text_uk": "prayer book", "quantity": 1}],
+            "b": [{"special": "prayer wheel", "text_uk": "prayer wheel", "quantity": 1}],
+            "c": [{"special": "prayer beads", "text_uk": "prayer beads", "quantity": 1}],
         },
     ]
 
@@ -1541,7 +1552,11 @@ def test_trophy_hunters_donkey_or_mule_with_bit_and_bridle_are_dnds_items():
             "_": [
                 {"item": "donkey or mule", "quantity": 1},
                 {"item": "bit and bridle", "quantity": 1},
-                {"special": "cold-weather or warm-weather clothes", "quantity": 1},
+                {
+                    "special": "cold-weather or warm-weather clothes",
+                    "text_uk": "cold-weather or warm-weather clothes",
+                    "quantity": 1,
+                },
                 {"item": "pouch", "quantity": 1},
                 {"money": {"gp": 5}},
             ]
@@ -1576,9 +1591,9 @@ def test_farmers_mule_with_saddlebags_is_a_mule_and_dnds_saddlebags():
             "_": [
                 {"item": "common clothes", "quantity": 1},
                 {"item": "shovel", "quantity": 1},
-                {"special": "mule", "quantity": 1},
+                {"special": "mule", "text_uk": "mule", "quantity": 1},
                 {"item": "saddlebags", "quantity": 1},
-                {"special": "5 Supply (rations)", "quantity": 1},
+                {"special": "5 Supply (rations)", "text_uk": "5 Supply (rations)", "quantity": 1},
             ]
         }
     ]

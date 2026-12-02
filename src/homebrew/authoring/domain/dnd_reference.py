@@ -1,6 +1,7 @@
 """dnd-sheet's own content, pinned (`dnd_reference.json`, written by `tools/dnd_pin.py`): species mechanics, the
-shown names of species and subclasses, spells and class keys. Wave-2 imports merge subspecies with dnd's parent
-species, refuse names dnd already shows, and check spell and parent-class references against it."""
+shown names of species, subclasses, feats, items and backgrounds, spells and class keys. Wave-2 imports merge
+subspecies with dnd's parent species, refuse names dnd already shows, and check spell and parent-class references
+against it."""
 
 import copy
 import functools
@@ -38,7 +39,7 @@ def dnd_shown_names(category: str) -> frozenset[str]:
 
 #: The categories whose Ukrainian names an Open5e translation must not share with dnd's (`name-clash`): two entries
 #: of one category under one name read as one on the sheet.
-CLASH_CATEGORIES = (*SHOWN_CATEGORIES, "spell", "item", "feat")
+CLASH_CATEGORIES = (*SHOWN_CATEGORIES, "spell", "item", "feat", "background")
 
 
 def dnd_clash_names(category: str) -> dict[str, frozenset[str]]:

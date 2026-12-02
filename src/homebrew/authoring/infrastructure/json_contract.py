@@ -2,7 +2,9 @@
 (format 1 and 2 of `data.homebrew`, `data.subclass_spells`, parents) and the category `data` types of
 `compendium-format.json`, the mechanics fields, skills and `rules` bounds of `mechanics-format.json`, and the effects
 (`data.effects`, `data.item_base`, `data.magic_bonus`, the features' `effects`) against `effects.schema.json` where
-`compendium-format.json` → `effects.where` allows them. Messages are for the author, in Ukrainian."""
+`compendium-format.json` → `effects.where` allows them, and a background's `starting_equipment`
+(`compendium-format.json` → `homebrew.background_mechanics`) as dnd-sheet reads it. Messages are for the author, in
+Ukrainian."""
 
 import copy
 import hashlib
@@ -32,6 +34,12 @@ LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisd
 #: The `data` keys that name a record's parent (`compendium-format.json` → `homebrew.parents`), checked on format 2,
 #: with the category a homebrew parent of that key must be (`homebrew/<category>/hb-…`).
 PARENT_KEYS = {"class": "class", "subrace_of": "species"}
+#: A background's `starting_equipment` (`compendium-format.json` → `homebrew.background_mechanics`), held to the rules
+#: of dnd-sheet's `characters/domain/starting_equipment.py` (2a1ff49): dnd drops a background whose equipment it
+#: refuses, so it is refused here first. The kinds of an entry; the coins and the quantity bound of its `money`.
+EQUIPMENT_ENTRY_KINDS = ("item", "equipment_type", "special", "money")
+COINS = ("pp", "gp", "ep", "sp", "cp")
+MAX_QUANTITY = 1000
 #: Mechanics fields a record may have though `mechanics-format.json` does not require them: every species of dnd's
 #: `origin-mechanics.json` has `tools_any` (dnd reads it, 0 when absent), and so do its wave-2 examples.
 OPTIONAL_MECHANICS: dict[str, tuple[str, ...]] = {"species": ("tools_any",)}
@@ -104,6 +112,7 @@ class JsonFormatContract:
         self.skills: tuple[str, ...] = tuple(self._rules["skills"])
         self._mechanics_checks = _mechanics_checks(self._rules)
         self._homebrew = _HomebrewBlock(format_spec["homebrew"], self._rules["levels"])
+        self._equipment = _equipment_check(format_spec["homebrew"]["background_mechanics"]["starting_equipment"])
 
     @classmethod
     def load(cls, directory: Path) -> "JsonFormatContract":
@@ -236,6 +245,8 @@ class JsonFormatContract:
         for key, check in self._mechanics_checks.items():
             if key in mechanics and key in expected:
                 found += check(f"mechanics.{key}", mechanics[key])
+        if category == "background" and "starting_equipment" in mechanics:
+            found += self._equipment("mechanics.starting_equipment", mechanics["starting_equipment"])
         return found
 
 
@@ -725,6 +736,107 @@ def _mechanics_checks(rules: dict) -> dict[str, Check]:
             f"Вибір бонусу — null або обʼєкт із from: список із {ability_list}",
         ),
     }
+
+
+def _equipment_check(spec: dict) -> Check:
+    """`starting_equipment` as dnd-sheet's `starting_equipment.parse` reads it: null or a list of groups, `{"_": […]}`
+    (given) or `{"a": […], "b": […], …}` (a pick, letters in a row, at least two); every list not empty; each entry
+    as `_equipment_entry` says. One problem per wrong group or entry."""
+    unknown = set(EQUIPMENT_ENTRY_KINDS) - set(spec)
+    if unknown:
+        raise ValueError(f"{FORMAT_FILE}: background_mechanics.starting_equipment has no {sorted(unknown)}")
+    kinds_of_equipment = tuple(spec["equipment_type"]["equipment_type"])
+
+    def entries(path: str, value: Any, *, money_allowed: bool) -> list[Problem]:
+        if not isinstance(value, list) or not value:
+            return [Problem(path, "Має бути непорожнім списком предметів")]
+        messages = [_equipment_entry(item, kinds_of_equipment, money_allowed=money_allowed) for item in value]
+        return [Problem(f"{path}.{index}", message) for index, message in enumerate(messages) if message]
+
+    def check(path: str, value: Any) -> list[Problem]:
+        if value is None:
+            return []
+        if not isinstance(value, list):
+            return [Problem(path, "Стартове спорядження — список груп")]
+        found = []
+        for index, group in enumerate(value):
+            where = f"{path}.{index}"
+            if not isinstance(group, dict) or not group:
+                found.append(Problem(where, "Група — обʼєкт з «_» (без вибору) або з варіантами a, b, …"))
+                continue
+            keys = list(group)
+            if keys == ["_"]:
+                found += entries(f"{where}._", group["_"], money_allowed=True)
+                continue
+            expected = [chr(ord("a") + offset) for offset in range(len(keys))]
+            if sorted(keys) != expected or len(keys) < 2:  # a pick is of two at least
+                found.append(Problem(where, "Варіанти вибору — a, b, c… поспіль (щонайменше два), або лише «_»"))
+                continue
+            for key in expected:
+                found += entries(f"{where}.{key}", group[key], money_allowed=False)
+        return found
+
+    return check
+
+
+def _equipment_entry(item: Any, kinds_of_equipment: tuple[str, ...], *, money_allowed: bool) -> str | None:
+    """What is wrong with one entry, in dnd's order, or None: exactly one of `item` (dnd's item name in lower case),
+    `equipment_type` (one of `kinds_of_equipment`, `except` a list of item names), `special` (with `text_uk`: dnd
+    translates no homebrew line) and `money` (only in `_`, coins ≥ 1, no other key); `quantity` 1..1000 and `text_uk`
+    not blank where they are."""
+    if not isinstance(item, dict):
+        return "Предмет — обʼєкт {item, quantity}"
+    kinds = [kind for kind in EQUIPMENT_ENTRY_KINDS if kind in item]
+    if len(kinds) != 1:
+        return "Має бути рівно одне з: " + ", ".join(EQUIPMENT_ENTRY_KINDS)
+    kind = kinds[0]
+    extra = set(item) - {kind, "quantity", "except", "text_uk"}
+    if extra:
+        return f"Зайві поля: {', '.join(sorted(extra))}"
+    if kind == "money":
+        return _money_message(item, money_allowed=money_allowed)
+    quantity = item.get("quantity", 1)
+    if isinstance(quantity, bool) or not isinstance(quantity, int) or not 1 <= quantity <= MAX_QUANTITY:
+        return f"Кількість — ціле число від 1 до {MAX_QUANTITY}"
+    return _line_message(kind, item, kinds_of_equipment)
+
+
+def _money_message(item: dict, *, money_allowed: bool) -> str | None:
+    coins = item["money"]
+    if not money_allowed:
+        return "Гроші — лише серед того, що дається без вибору («_»), не у варіанті"
+    if (
+        not isinstance(coins, dict)
+        or not coins
+        or set(coins) - set(COINS)
+        or any(isinstance(n, bool) or not isinstance(n, int) or n < 1 for n in coins.values())
+    ):
+        return f"Гроші — {{gp: число, …}} з монет {', '.join(COINS)}, кожне число від 1"
+    if set(item) != {"money"}:
+        return "У грошей немає quantity, except і text_uk"
+    return None
+
+
+def _line_message(kind: str, item: dict, kinds_of_equipment: tuple[str, ...]) -> str | None:  # noqa: PLR0911
+    text = item[kind]
+    if not isinstance(text, str) or not text.strip():
+        return "Не може бути порожнім"
+    if kind == "item" and text != text.strip().casefold():
+        return "Назва предмета — як у довіднику dnd: малими літерами, без пробілів по краях (common clothes)"
+    if kind == "equipment_type" and text not in kinds_of_equipment:
+        return f"Вид спорядження — один із: {', '.join(kinds_of_equipment)}"
+    if "except" in item:
+        names = item["except"]
+        if kind != "equipment_type":
+            return "Виняток (except) буває лише у виду спорядження"
+        if not isinstance(names, list) or not names or not all(isinstance(n, str) and n.strip() for n in names):
+            return "Виняток (except) — непорожній список назв предметів"
+    if "text_uk" in item:
+        if not isinstance(item["text_uk"], str) or not item["text_uk"].strip():
+            return "Українська назва (text_uk) не може бути порожньою"
+    elif kind == "special":
+        return "Особливий предмет потребує text_uk: dnd-sheet не перекладає рядки homebrew"
+    return None
 
 
 def _non_negative(value: Any) -> bool:

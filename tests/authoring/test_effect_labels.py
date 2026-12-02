@@ -33,7 +33,7 @@ def test_keys_come_from_the_schema_not_from_a_copy() -> None:
     assert keys["item_base"]["shield"] == ["shield"]
     assert {"simple", "martial", "longsword"} <= set(keys["weapons"])
     assert keys["armor"] == ["light", "medium", "heavy", "shield"]
-    assert len(keys["skills"]) == 18
+    assert len(keys["skills"]) == 20
 
 
 def test_a_key_without_a_label_is_listed_and_shown_by_its_key() -> None:
@@ -101,3 +101,13 @@ def test_targets_are_composed_from_the_labels() -> None:
     assert target_label("passive:perception") == "Пасивна навичка: Спостережливість"
     assert target_label("hp_max") == "Максимум здоров’я"
     assert target_label("skill:nothing") is None
+
+
+def test_culture_engineering_and_thieves_cant_have_dnds_labels() -> None:
+    rows = reference_keys(CONTRACT.effect_keys())
+    skills = {row["key"]: row["label"] for row in rows["skills"]}
+    languages = {row["key"]: row["label"] for row in rows["languages"]}
+
+    assert (skills["culture"], skills["engineering"]) == ("Культура", "Інженерія")
+    assert languages["thieves' cant"] == "злодійський жаргон"
+    assert target_label("skill:culture") == "Навичка: Культура"

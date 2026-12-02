@@ -264,18 +264,25 @@ def test_equipment_with_an_or_list():
     assert reading.equipment == [
         {
             "_": [
-                {"special": "holy symbol (amulet or reliquary)", "quantity": 1},
+                {
+                    "special": "holy symbol (amulet or reliquary)",
+                    "text_uk": "holy symbol (amulet or reliquary)",
+                    "quantity": 1,
+                },
                 {"item": "common clothes", "quantity": 1},
                 {"item": "robes", "quantity": 1},
             ]
         },
         {
-            "a": [{"special": "prayer book", "quantity": 1}],
-            "b": [{"special": "prayer wheel", "quantity": 1}],
-            "c": [{"special": "prayer beads", "quantity": 1}],
+            "a": [{"special": "prayer book", "text_uk": "prayer book", "quantity": 1}],
+            "b": [{"special": "prayer wheel", "text_uk": "prayer wheel", "quantity": 1}],
+            "c": [{"special": "prayer beads", "text_uk": "prayer beads", "quantity": 1}],
         },
     ]
     assert reading.unread == ()
+
+
+LETTER = "letter of passage from a local minor authority or traveling papers that signify you as a traveling diplomat"
 
 
 def test_coins_in_a_pouch_are_money_after_the_pouch():
@@ -288,8 +295,8 @@ def test_coins_in_a_pouch_are_money_after_the_pouch():
             "_": [
                 {"item": "fine clothes", "quantity": 1},
                 {
-                    "special": "letter of passage from a local minor authority or traveling papers that signify you "
-                    "as a traveling diplomat",
+                    "special": LETTER,
+                    "text_uk": LETTER,
                     "quantity": 1,
                 },
                 {"item": "pouch", "quantity": 1},
@@ -307,7 +314,11 @@ def test_conditional_and_dependent_equipment_is_special_verbatim():
     assert adventurer.equipment == [
         {
             "_": [
-                {"special": "old souvenir from your previous adventuring days", "quantity": 1},
+                {
+                    "special": "old souvenir from your previous adventuring days",
+                    "text_uk": "old souvenir from your previous adventuring days",
+                    "quantity": 1,
+                },
                 {"item": "traveler's clothes", "quantity": 1},
                 {"item": "hempen rope (50 feet)", "quantity": 1},
                 {"item": "pouch", "quantity": 1},
@@ -317,15 +328,23 @@ def test_conditional_and_dependent_equipment_is_special_verbatim():
         {
             "a": [{"item": "dagger", "quantity": 1}],
             "b": [{"item": "quarterstaff", "quantity": 1}],
-            "c": [{"special": "shortsword (if proficient)", "quantity": 1}],
+            "c": [{"special": "shortsword (if proficient)", "text_uk": "shortsword (if proficient)", "quantity": 1}],
         },
     ]
     perfume = record("toh_parfumier").equipment[0]["_"]
-    assert {"special": "1d4 metal or crystal (shatter-proof) perfume bottles", "quantity": 1} in perfume
+    assert {
+        "special": "1d4 metal or crystal (shatter-proof) perfume bottles",
+        "text_uk": "1d4 metal or crystal (shatter-proof) perfume bottles",
+        "quantity": 1,
+    } in perfume
     syndicate = record("tdcs_crime-syndicate-member").equipment[0]["_"]
-    assert {"special": "tools to match your choice of tool proficiency", "quantity": 1} in syndicate
+    assert {
+        "special": "tools to match your choice of tool proficiency",
+        "text_uk": "tools to match your choice of tool proficiency",
+        "quantity": 1,
+    } in syndicate
     farmer = record("a5e-ag_farmer").equipment[0]["_"]
-    assert {"special": "mule with saddlebags", "quantity": 1} in farmer
+    assert {"special": "mule with saddlebags", "text_uk": "mule with saddlebags", "quantity": 1} in farmer
 
 
 def test_counted_items_and_kinds_of_equipment():
@@ -338,7 +357,12 @@ def test_counted_items_and_kinds_of_equipment():
         {"_": [{"equipment_type": "instrumentMusical", "quantity": 1}, {"item": "costume clothes", "quantity": 1}]}
     ]
     assert equipment("One set of artisan's tools or one instrument, traveler's clothes, guild badge.").equipment == [
-        {"_": [{"item": "traveler's clothes", "quantity": 1}, {"special": "guild badge", "quantity": 1}]},
+        {
+            "_": [
+                {"item": "traveler's clothes", "quantity": 1},
+                {"special": "guild badge", "text_uk": "guild badge", "quantity": 1},
+            ]
+        },
         {
             "a": [{"equipment_type": "toolArtisan", "quantity": 1}],
             "b": [{"equipment_type": "instrumentMusical", "quantity": 1}],
@@ -348,13 +372,15 @@ def test_counted_items_and_kinds_of_equipment():
 
 def test_an_or_run_that_is_one_thing_stays_one_verbatim_line():
     minstrel = record("toh_northern-minstrel").equipment
-    assert minstrel[0]["_"][0] == {
-        "special": "book collecting all the songs, poems, or stories you know",
-        "quantity": 1,
-    }
+    book = "book collecting all the songs, poems, or stories you know"
+    assert minstrel[0]["_"][0] == {"special": book, "text_uk": book, "quantity": 1}
     assert len(minstrel) == 1
     adoptee = record("toh_monstrous-adoptee").equipment[0]["_"]
-    assert {"special": "collection of bones, shells, or other natural objects", "quantity": 1} in adoptee
+    assert {
+        "special": "collection of bones, shells, or other natural objects",
+        "text_uk": "collection of bones, shells, or other natural objects",
+        "quantity": 1,
+    } in adoptee
 
 
 def test_an_or_inside_one_part_is_a_choice_only_of_dnds_items():
@@ -366,8 +392,16 @@ def test_an_or_inside_one_part_is_a_choice_only_of_dnds_items():
     assert trophy == [
         {
             "_": [
-                {"special": "donkey or mule with bit and bridle", "quantity": 1},
-                {"special": "cold-weather or warm-weather clothes", "quantity": 1},
+                {
+                    "special": "donkey or mule with bit and bridle",
+                    "text_uk": "donkey or mule with bit and bridle",
+                    "quantity": 1,
+                },
+                {
+                    "special": "cold-weather or warm-weather clothes",
+                    "text_uk": "cold-weather or warm-weather clothes",
+                    "quantity": 1,
+                },
                 {"item": "pouch", "quantity": 1},
                 {"money": {"gp": 5}},
             ]
@@ -375,7 +409,7 @@ def test_an_or_inside_one_part_is_a_choice_only_of_dnds_items():
     ]
     assert record("tdcs_lyceum-student").equipment[0]["_"][-1] == {"money": {"gp": 10}}  # «containing 10g»
     assert record("toh_parfumier").equipment[0]["_"][-2:] == [
-        {"special": "silk purse", "quantity": 1},
+        {"special": "silk purse", "text_uk": "silk purse", "quantity": 1},
         {"money": {"gp": 10}},
     ]
 
@@ -392,19 +426,35 @@ def test_any_artisans_tools_except_one_is_a_kind_with_its_exception():
     assert reading.equipment == [
         {
             "_": [
-                {"equipment_type": "toolArtisan", "except": ["alchemist's supplies"], "quantity": 1},
+                {
+                    "equipment_type": "toolArtisan",
+                    "except": ["alchemist's supplies"],
+                    "quantity": 1,
+                    "text_uk": "any artisan's tools except alchemist's supplies",
+                },
                 {"item": "common clothes", "quantity": 1},
             ]
         }
     ]
     odd = equipment("Any artisan's tools except a dragon's hoard")
-    assert odd.equipment == [{"_": [{"special": "any artisan's tools except a dragon's hoard", "quantity": 1}]}]
+    assert odd.equipment == [
+        {
+            "_": [
+                {
+                    "special": "any artisan's tools except a dragon's hoard",
+                    "text_uk": "any artisan's tools except a dragon's hoard",
+                    "quantity": 1,
+                }
+            ]
+        }
+    ]
 
 
 #: dnd's starting_equipment shape (dnd-sheet `contract/compendium-format.json` homebrew.background_mechanics, commit
-#: 875a3c5): text_uk is the translation step's, so the reader writes none.
-SHAPES = {"item": {"item", "quantity"}, "equipment_type": {"equipment_type", "except", "quantity"}}
-SHAPES |= {"special": {"special", "quantity"}, "money": {"money"}}
+#: 2a1ff49): `text_uk` is required on `special` and written on a kind with `except`; the reader writes the English
+#: there (ruling R8, as `name_uk` / `text_uk` of an `.en.json`), the translation step the Ukrainian.
+SHAPES = {"item": {"item", "quantity"}, "equipment_type": {"equipment_type", "except", "quantity", "text_uk"}}
+SHAPES |= {"special": {"special", "text_uk", "quantity"}, "money": {"money"}}
 
 
 def test_every_equipment_line_has_dnds_shape():
@@ -417,7 +467,15 @@ def test_every_equipment_line_has_dnds_shape():
                 assert entries, key
                 for entry in entries:
                     kind = next(kind for kind in SHAPES if kind in entry)
-                    assert set(entry) <= SHAPES[kind] and set(entry) - {"except", "quantity"} == {kind}, (key, entry)
+                    assert set(entry) <= SHAPES[kind] and set(entry) - {"except", "quantity", "text_uk"} == {kind}, (
+                        key,
+                        entry,
+                    )
+                    if kind == "special" or "except" in entry:
+                        assert entry["text_uk"] == entry.get("special", entry["text_uk"]), (key, entry)
+                        assert entry["text_uk"].strip(), (key, entry)
+                    else:
+                        assert "text_uk" not in entry, (key, entry)
                     if kind == "money":
                         assert keys == ["_"] and set(entry["money"]) <= {"pp", "gp", "ep", "sp", "cp"}, key
                         assert all(isinstance(n, int) and n >= 1 for n in entry["money"].values()), key
@@ -537,7 +595,7 @@ def test_an_or_run_that_is_the_whole_list_or_starts_at_an_article_is_a_pick():
     assert equipment("Dagger, mace, or spear").equipment == [
         {
             "a": [{"item": "dagger", "quantity": 1}],
-            "b": [{"special": "mace", "quantity": 1}],
+            "b": [{"special": "mace", "text_uk": "mace", "quantity": 1}],
             "c": [{"item": "spear", "quantity": 1}],
         }
     ]

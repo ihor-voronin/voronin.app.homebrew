@@ -41,7 +41,7 @@ from homebrew.authoring.domain.dnd_reference import dnd_class, dnd_names, dnd_sp
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import SOURCE_FIELDS, parse_record, resolve
-from tools.open5e.backgrounds import read_benefits
+from tools.open5e.backgrounds import read_benefits, special
 from tools.open5e.common import (
     AUTHORS,
     CATEGORIES,
@@ -1008,10 +1008,6 @@ def _item(name: str, quantity: int = 1) -> dict:
     return {"item": name, "quantity": quantity}
 
 
-def _special(text: str) -> dict:
-    return {"special": text, "quantity": 1}
-
-
 #: Hand fixes over the reader: exact book readings dnd can name (each item is dnd's, `dnd_names/names.json` `item`),
 #: each checked against the background's own benefit text (Task 4's review). Keyed by the Open5e key; each value
 #: replaces the named fields of the reading (`BackgroundReading`), after the reader. A fix covering a benefit the
@@ -1022,7 +1018,7 @@ BACKGROUND_FIXES: dict[str, dict] = {
         "equipment": [
             {"_": [_item("common clothes"), _item("robes")]},
             {"a": [_item("amulet")], "b": [_item("reliquary")]},
-            {"a": [_special("prayer book")], "b": [_special("prayer wheel")], "c": [_special("prayer beads")]},
+            {"a": [special("prayer book")], "b": [special("prayer wheel")], "c": [special("prayer beads")]},
         ]
     },
     # «A donkey or mule with bit and bridle, a set of cold-weather or warm-weather clothes, and a belt pouch
@@ -1033,7 +1029,7 @@ BACKGROUND_FIXES: dict[str, dict] = {
                 "_": [
                     _item("donkey or mule"),
                     _item("bit and bridle"),
-                    _special("cold-weather or warm-weather clothes"),
+                    special("cold-weather or warm-weather clothes"),
                     _item("pouch"),
                     {"money": {"gp": 5}},
                 ]
@@ -1055,9 +1051,9 @@ BACKGROUND_FIXES: dict[str, dict] = {
                 "_": [
                     _item("common clothes"),
                     _item("shovel"),
-                    _special("mule"),
+                    special("mule"),
                     _item("saddlebags"),
-                    _special("5 Supply (rations)"),
+                    special("5 Supply (rations)"),
                 ]
             }
         ]

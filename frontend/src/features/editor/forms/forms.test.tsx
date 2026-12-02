@@ -27,11 +27,20 @@ function Harness({ category, onDraft }: { category: Category; onDraft: (draft: D
 }
 
 describe("skills", () => {
-  it("are dnd-sheet's 18 keys, each with a label", () => {
-    expect(SKILLS).toHaveLength(18);
-    expect(new Set(SKILLS.map((s) => s.key)).size).toBe(18);
+  it("are dnd-sheet's 20 keys, each with a label", () => {
+    expect(SKILLS).toHaveLength(20);
+    expect(new Set(SKILLS.map((s) => s.key)).size).toBe(20);
     expect(SKILLS.map((s) => s.key)).toContain("sleight_of_hand");
     expect(SKILLS.map((s) => s.key)).toContain("animal_handling");
+  });
+
+  it("have Culture and Engineering right after Religion, as dnd's rules.skills", () => {
+    const keys = SKILLS.map((s) => s.key);
+    const religion = keys.indexOf("religion");
+    expect(SKILLS.slice(religion + 1, religion + 3)).toEqual([
+      { key: "culture", label: "Культура" },
+      { key: "engineering", label: "Інженерія" },
+    ]);
   });
 });
 
@@ -80,6 +89,16 @@ describe("forms", () => {
       languages: [],
       starting_equipment: [{ _: [{ item: "pouch", quantity: 1 }] }],
     });
+  });
+
+  it("the background form offers Culture and Engineering among the skills", async () => {
+    let last: Draft = emptyDraft("background");
+    renderAt(<Harness category="background" onDraft={(d) => (last = d)} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Культура" }));
+    await userEvent.click(screen.getByRole("button", { name: "Інженерія" }));
+
+    expect(last.mechanics).toMatchObject({ skill_proficiencies: ["culture", "engineering"] });
   });
 });
 

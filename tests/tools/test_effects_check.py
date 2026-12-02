@@ -635,9 +635,8 @@ def background_record(key: str) -> dict:
 
 
 def pinned_backgrounds() -> list[str]:
-    """The mapped backgrounds whose proposals name only keys the pinned contract has. Culture, Engineering and
-    Thieves' Cant are dnd's keys (dnd 2a1ff49) but homebrew's `contract/effects.schema.json` is re-pinned only in
-    Task 7: the records that pick among them wait for it."""
+    """The mapped backgrounds whose proposals name only keys the pinned contract has: since the pin of dnd 2a1ff49
+    (Culture, Engineering, Thieves' Cant) every one that maps."""
     keys = []
     for key in BACKGROUND_RECORDS:
         try:
@@ -680,6 +679,21 @@ def test_every_background_proposal_with_pinned_keys_checks_clean(key):
 
 def test_pinned_backgrounds_have_the_brief_records():
     assert {"a5e-ag_acolyte", "a5e-ddg_dungeon-robber", "toh_court-servant"} <= set(pinned_backgrounds())
+
+
+#: The records whose picks name Culture, Engineering or Thieves' Cant: checked since the pin of dnd 2a1ff49.
+CULTURE_ENGINEERING_CANT = (
+    "a5e-ag_charlatan",
+    "a5e-ag_entertainer",
+    "a5e-ag_guildmember",
+    "a5e-ag_sage",
+    "a5e-ag_trader",
+    "a5e-gpg_haunted",
+)
+
+
+def test_the_records_that_waited_for_the_pin_are_checked():
+    assert set(CULTURE_ENGINEERING_CANT) <= set(pinned_backgrounds())
 
 
 def test_a_skill_choice_not_in_the_benefit_line_is_refused():

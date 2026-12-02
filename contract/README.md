@@ -1,4 +1,4 @@
-`compendium-format.json`, `compendium-entry.schema.json`, `mechanics-format.json`, `effects.schema.json` and `fixtures/homebrew/` are byte copies of dnd-sheet `contract/` at commit `19aa517` (dnd main; its `contract/` adds the effects contract to `fa3b66b`: `effects.schema.json`, `effects-library.json`, the `effects` section of `compendium-format.json`; `8f15413` allows a magic bonus on ammunition; `42ce73b` lists species under `data.effects`; `19aa517` adds the rule that an effect in a feature never repeats the feature's `uses` and `per`).
+`compendium-format.json`, `compendium-entry.schema.json`, `mechanics-format.json`, `effects.schema.json` and `fixtures/homebrew/` are byte copies of dnd-sheet `contract/` at commit `2a1ff49` (dnd main; its `contract/` adds the effects contract to `fa3b66b`: `effects.schema.json`, `effects-library.json`, the `effects` section of `compendium-format.json`; `8f15413` allows a magic bonus on ammunition; `42ce73b` lists species under `data.effects`; `19aa517` adds the rule that an effect in a feature never repeats the feature's `uses` and `per`; `38c3b77` adds the skills `culture` and `engineering` and the language `thieves' cant`; `2a1ff49` adds `homebrew.background_mechanics`: the shape of a background's `starting_equipment`).
 
 # Format contract
 
@@ -8,7 +8,7 @@ entries, so the format is dnd-sheet's, not ours:
 | File | What it says |
 | --- | --- |
 | `compendium-entry.schema.json` | the JSON schema of one compendium record |
-| `compendium-format.json` | the `data` keys and their types per category, the text skeletons, the `homebrew` block (id, categories, `data.homebrew.features`, `version_key`) |
+| `compendium-format.json` | the `data` keys and their types per category, the text skeletons, the `homebrew` block (id, categories, `data.homebrew.features`, `version_key`, `background_mechanics.starting_equipment`) |
 | `mechanics-format.json` | the required fields of the class, species and background mechanics records, and the `rules` bounds and `skills` |
 | `fixtures/homebrew/records.json` | dnd-sheet's examples of homebrew records; every one passes our contract |
 | `fixtures/homebrew/wave2-library.json` | library items of format 2 (species, subspecies on a homebrew and on a dnd parent, subclasses with prepared and expanded spells), compendium and mechanics; checked by our contract |
@@ -25,5 +25,6 @@ dnd-sheet has no key for goes under `data.homebrew` of the compendium record, ne
 `JsonFormatContract` (`src/homebrew/authoring/infrastructure/json_contract.py`) loads this directory
 and checks a built record: the schema, the `homebrew` block (id, constants, `data.homebrew` of format 1 and 2,
 `data.subclass_spells`, the parents of a format-2 record), the category's `data` types, the mechanics required
-fields, the skill names and the `rules` bounds. R19, the minimum an entry must say before it is published, is ours
-and lives in the domain (`authoring/domain/completeness.py`).
+fields, the skill names, the `rules` bounds and a background's `starting_equipment` (the rules of dnd-sheet's
+`characters/domain/starting_equipment.py`, so a record dnd would drop is refused here). R19, the minimum an entry
+must say before it is published, is ours and lives in the domain (`authoring/domain/completeness.py`).

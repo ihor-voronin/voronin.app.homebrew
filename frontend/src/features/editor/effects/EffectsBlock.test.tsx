@@ -135,6 +135,23 @@ describe("EffectsBlock", () => {
     expect(grantOf(last).keys).toBeUndefined();
   });
 
+  it("proficiency: a pick from Culture and Insight; Thieves' Cant among the languages", async () => {
+    const last = renderBlock();
+    await add("Володіння");
+    await loaded();
+    const proficiency = card("Ефект 1: Володіння");
+
+    await userEvent.click(proficiency.getByRole("checkbox", { name: /Гравець обирає/ }));
+    await userEvent.click(proficiency.getByRole("checkbox", { name: "З усіх навичок" }));
+    await userEvent.selectOptions(proficiency.getByLabelText("З яких навичок: додати"), "Культура");
+    await userEvent.selectOptions(proficiency.getByLabelText("З яких навичок: додати"), "insight");
+    expect(grantOf(last)).toMatchObject({ category: "skill", choose: { count: 1, from: ["culture", "insight"] } });
+
+    await userEvent.selectOptions(proficiency.getByLabelText("Чим володіє"), "language");
+    await userEvent.selectOptions(proficiency.getByLabelText("Мови: додати"), "злодійський жаргон");
+    expect(grantOf(last)).toMatchObject({ category: "language", keys: ["thieves' cant"] });
+  });
+
   it("defense: damage types, or conditions for an immunity", async () => {
     const last = renderBlock();
     await add("Опори й імунітети");

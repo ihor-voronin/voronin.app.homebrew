@@ -103,8 +103,10 @@ benefit; `tools/open5e/backgrounds.py` (`read_benefits`, shared with the effects
 - `mechanics` has exactly dnd-sheet's `required_background` fields: `name_en`, `source_id` (the document key; the
   builder writes `homebrew`), `edition` `classic`, the named skills, tools and languages (dnd's keys), `skill_any`,
   `tools_any`, `languages_any_standard`, `feature` (the `feature` benefit's name; none → null, A5E's Acolyte) and
-  `starting_equipment` in dnd's shape (`{"_": […]}`, `{"a": …, "b": …}` picks; `item`, `equipment_type`, `special`,
-  `money`; the Ukrainian `text_uk` of a `special` is the translation's). `data` is `{"feature": …}`.
+  `starting_equipment` in dnd's shape (dnd 2a1ff49: `{"_": […]}`, `{"a": …, "b": …}` picks; `item`,
+  `equipment_type`, `special`, `money`). A `special` and an `equipment_type` with `except` carry `text_uk` (dnd
+  translates no homebrew line): the mapper writes the English there, as in `name_uk` / `text_uk`; the translation
+  writes the Ukrainian. `data` is `{"feature": …}`.
 - A choice the book narrows (`either Insight or Persuasion`, `one type of artisan's tools`, A5E's «any skill» from
   its 20) and A5E's ability increase are no fields: they are effects, which `tools.effects.parse` reads back from the
   text (`proficiency` grants `choose` from exactly the book's list, or `"any"` for any language; `ability` bonuses,
@@ -124,8 +126,8 @@ benefit; `tools/open5e/backgrounds.py` (`read_benefits`, shared with the effects
   Criminal, … are other backgrounds, mapped as «<Name> (A5E)» (`A5E_RENAMED_SUFFIX`; `name_en`, `name_uk` and the
   mechanics' `name_en`) and listed in the report with a note. Reprints are settled as for the other kinds (facts: the
   feature): Open5e's Scoundrel is Tome of Heroes'.
-- Until homebrew re-pins dnd's contract with Culture, Engineering and Thieves' Cant (Task 7 of the wave-3 plan), a
-  background naming one of them fails the contract check (A5E's Noble: `culture`).
+- The contract check holds every mapped background to dnd's 2a1ff49 contract: Culture, Engineering and Thieves'
+  Cant are dnd's keys (A5E's Noble: `culture`), and `starting_equipment` is checked as dnd reads it.
 
 ### Wave 2: species, subclasses, classes
 

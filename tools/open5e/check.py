@@ -21,9 +21,9 @@ stricter, with homebrew's own rules:
   a Ukrainian abbreviation such as «див.» or «т. д.» never ends one);
 - `name_uk` has no parentheses (the site adds the English) and, for a name dnd-sheet has, is dnd-sheet's
   (`translation/names/`, corrected by `translation/names-override.yml`), except the records in `SAME_NAME_AS_DND`;
-- a species, subclass, spell, item or feat `name_uk` is no `name-clash`: not (normalised: case, apostrophes, spaces)
-  a name dnd-sheet shows for its own of the category (the pinned dnd reference), another record's of the batch, or
-  one of the other translated batches of the kind (the `*.uk.json` next to the file);
+- a species, subclass, spell, item, feat or background `name_uk` is no `name-clash`: not (normalised: case,
+  apostrophes, spaces) a name dnd-sheet shows for its own of the category (the pinned dnd reference), another
+  record's of the batch, or one of the other translated batches of the kind (the `*.uk.json` next to the file);
 - a feature's name and text are translated (its level and uses stay as in the English);
 - every number of a species' `mechanics` (speed, darkvision, ability increases and choice) is in the English text
   (its traits and features): the mapper read it from there, so a number the text does not have is a mapper bug.
@@ -483,12 +483,20 @@ def check_batch(en: object, uk: object, rules: Rules, taken: dict[str, str] | No
 
 
 #: What a `name-clash` says the dnd entry is.
-CLASH_WHAT = {"species": "вид", "subclass": "підклас", "spell": "закляття", "item": "предмет", "feat": "риса"}
+CLASH_WHAT = {
+    "species": "вид",
+    "subclass": "підклас",
+    "spell": "закляття",
+    "item": "предмет",
+    "feat": "риса",
+    "background": "передісторія",
+}
 
 
 def _name_clashes(english: list, by_key: dict[str, dict], taken: dict[str, str]) -> list[Problem]:
-    """`name-clash`: a species, subclass, spell, item or feat whose Ukrainian name (normalised) dnd-sheet shows for
-    its own of the category, an earlier record of the batch has, or another batch of the kind has (`taken`)."""
+    """`name-clash`: a species, subclass, spell, item, feat or background whose Ukrainian name (normalised) dnd-sheet
+    shows for its own of the category, an earlier record of the batch has, or another batch of the kind has
+    (`taken`)."""
     found: list[Problem] = []
     seen: dict[str, str] = {}
     for record in english:
