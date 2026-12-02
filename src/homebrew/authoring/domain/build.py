@@ -143,23 +143,8 @@ def build_records(
     problems += [problem for problem in completeness_problems(category, built_draft) if problem.path not in lone]
     named = {problem.path for problem in problems}  # the contract would only say the same again
     refused = [_in_draft(problem, draft) for problem in contract.problems(category, compendium, mechanics)]
-    inherited = _inherited_languages(mechanics, parent)
-    problems += [problem for problem in refused if problem.path not in named and problem.path not in inherited]
+    problems += [problem for problem in refused if problem.path not in named]
     return problems if problems else (compendium, mechanics)
-
-
-def _inherited_languages(mechanics: dict | None, parent: ParentSpecies | None) -> set[str]:
-    """The paths of the merged `languages` a subspecies has from its parent (`mechanics.languages.<i>`): the contract
-    holds `languages` to dnd's keys (dnd 528a87b), but a parent's are the parent's (dnd's own kenku says `auran`, a
-    homebrew species published before the rule may say any word), so only the subspecies' own are held to it. dnd
-    e78fb62 keeps its own species to its keys, but the reference is still 528a87b's (its source is git-crypt
-    encrypted): the exemption goes once a re-pin is clean (`test_the_parent_language_exemption_waits_for_a_clean_pin`).
-    """
-    if parent is None or not isinstance(mechanics, dict) or not isinstance(mechanics.get("languages"), list):
-        return set()
-    theirs = parent.mechanics.get("languages")
-    theirs = theirs if isinstance(theirs, list) else []
-    return {f"mechanics.languages.{index}" for index, name in enumerate(mechanics["languages"]) if name in theirs}
 
 
 #: A path into a feature's effects in the record (`data.homebrew.features.<index>.effects…`).

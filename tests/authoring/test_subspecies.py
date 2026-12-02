@@ -682,32 +682,36 @@ def test_the_fixture_covers_every_shape():
     }
 
 
-# --- review 8b C1: the dnd-key rule holds the subspecies' own languages, not the parent's -------------------------
+# --- dnd 30fd265: the dnd-key rule holds the whole merged record, the parent's languages too ----------------------
 
 
-@pytest.mark.parametrize("parent", ["kenku", "tortle", "leonin"])
-def test_a_subspecies_of_a_dnd_species_with_a_non_key_language_builds(contract, parent):
-    """dnd's own kenku (`auran`), tortle (`aquan`) and leonin (`other`) say languages that are not dnd's keys: the
-    merged record has them, but they are the parent's, which the author cannot change."""
-    own = [language for language in dnd_parent(parent).mechanics["languages"] if language not in ("common",)]
-    assert own, parent  # the parent really has a non-key language
-    draft = subspecies(parent, **HALFLING_OWN)
+@pytest.mark.parametrize(("parent", "theirs"), [("kenku", "Auran"), ("tortle", "Aquan"), ("leonin", "Leonin")])
+def test_a_subspecies_of_a_dnd_species_with_its_own_language_builds_clean(contract, parent, theirs):
+    """dnd 30fd265: dnd's kenku, tortle and leonin say their own language in `languages_custom`, not in `languages`,
+    so the merged record holds to dnd's keys with no exemption; the own languages join by `name_en`, the parent's
+    first (its Ukrainian name kept)."""
+    parents = dnd_parent(parent).mechanics["languages_custom"]
+    assert [language["name_en"] for language in parents] == [theirs]
+    again = {"name_en": theirs, "name_uk": "інша назва"}
+    draft = subspecies(parent, **HALFLING_OWN, languages_custom=[again, MACHINE])
 
     built = build_records(ENTRY_ID, "species", draft, contract, dnd_parent(parent))
 
     assert isinstance(built, tuple), built
-    assert set(own) <= set(built[1]["languages"])
+    assert built[1]["languages"] == dnd_parent(parent).mechanics["languages"]
+    assert built[1]["languages_custom"] == [*parents, MACHINE]
 
 
-def test_a_subspecies_of_a_homebrew_parent_with_a_legacy_language_builds(contract):
-    """A homebrew species published before dnd 528a87b with a free-text language: its subspecies still publishes."""
+def test_a_subspecies_of_a_homebrew_parent_with_a_legacy_language_is_refused(contract):
+    """A homebrew species published before dnd 528a87b with a free-text language: the merged record says a language
+    that is no dnd key, and dnd would drop it, so the subspecies is refused until the parent is fixed."""
     parent = parent_species(languages=["common", "ignan"])
     draft = subspecies("homebrew/species/hb-pppppppppp", **{**HALFLING_OWN, "languages": ["elvish"]})
 
     built = build_records(ENTRY_ID, "species", draft, contract, parent)
 
-    assert isinstance(built, tuple), built
-    assert built[1]["languages"] == ["common", "ignan", "elvish"]
+    assert isinstance(built, list), built
+    assert [problem.path for problem in built] == ["mechanics.languages.1"]
 
 
 @pytest.mark.parametrize("parent", ["kenku", "halfling"])
@@ -733,20 +737,18 @@ def test_no_dnd_species_language_stops_a_subspecies(contract):
     assert {key: paths for key, paths in found.items() if paths} == {}
 
 
-def test_the_parent_language_exemption_waits_for_a_clean_pin():
-    """Follow-ups 2, item 2: dnd e78fb62 (its 3981722) keeps its own species' `languages` to dnd's keys, but the
-    reference (`dnd_reference.json`) is still dnd 528a87b's: its source, dnd's `content/index/origin-mechanics.json`,
-    is git-crypt encrypted, and a clone without the key cannot re-pin it. While the pinned base species say a language
-    that is no dnd key, `build._inherited_languages` stays. Once a re-pin makes this fail, remove the exemption: the
-    Open5e species (the public homebrew parents) already say dnd's keys only."""
+def test_every_base_species_of_the_pin_says_dnds_keys_only():
+    """dnd 30fd265 (`contract/dnd-reference.json`): a language dnd has no key for is the species' own
+    (`languages_custom`), so every base species' `languages` are dnd's keys; so are the Open5e species' (the public
+    homebrew parents)."""
     keys = set(dnd_reference.dnd_labels("languages"))
-    non_keys = {
-        key: sorted(set(mechanics.get("languages", [])) - keys)
-        for key, mechanics in dnd_reference._reference()["species"].items()
-        if not mechanics.get("subrace_of") and set(mechanics.get("languages", [])) - keys
+    species = dnd_reference._reference()["species"]
+    bases = {key: mechanics for key, mechanics in species.items() if not mechanics.get("subrace_of")}
+
+    assert len(bases) >= 40
+    assert {key: sorted(set(mechanics["languages"]) - keys) for key, mechanics in bases.items()} == {
+        key: [] for key in bases
     }
-    assert dnd_reference._reference()["dnd_sheet_commit"].startswith("528a87b")
-    assert {"kenku": ["auran"], "tortle": ["aquan"], "leonin": ["other"]}.items() <= non_keys.items()
 
     content = Path(__file__).parents[2] / "content" / "open5e" / "species"
     open5e = [

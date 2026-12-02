@@ -15,7 +15,8 @@ REPO = Path(__file__).resolve().parents[2]
 RAW_DIR = REPO / "var" / "open5e" / "raw"
 #: The English batches and the report (committed: the translation's input).
 OUT_DIR = REPO / "content" / "open5e"
-#: The English names of dnd-sheet's compendium per kind, pinned at a dnd-sheet commit (`tools.open5e.dnd`).
+#: The English names of dnd-sheet's spells, items, feats and backgrounds, pinned at a dnd-sheet commit
+#: (`tools.open5e.dnd`).
 DND_NAMES = Path(__file__).resolve().parent / "dnd_names" / "names.json"
 
 #: The documents taken, in order of preference: when the same name is in several, the first one listed keeps it.
@@ -82,9 +83,10 @@ KIND_BY_ENDPOINT = {kind.endpoint: kind for kind in KINDS}
 CLASS = "class"
 #: Every category the mapper writes, in the report's order (a class before its subclasses).
 CATEGORIES = ("spell", "item", "feat", "background", "species", CLASS, "subclass")
-#: The kinds whose dnd-sheet names `tools.open5e.dnd` pins (`dnd_names/names.json`): spells, items and feats from
-#: dnd-sheet's compendium, backgrounds from its `content/index/origin-mechanics.json`; species and subclass names come
-#: from the pinned dnd reference (`homebrew.authoring.domain.dnd_reference`).
+#: The kinds whose dnd-sheet names `tools.open5e.dnd` pins (`dnd_names/names.json`) from dnd-sheet's
+#: `contract/dnd-reference.json` (`spells`, `names.item`, `names.feat`, `names.background`: the compendium's and the
+#: origin mechanics'); species and subclass names come from the pinned dnd reference
+#: (`homebrew.authoring.domain.dnd_reference`).
 PINNED_NAME_KINDS = ("spell", "item", "feat", "background")
 
 #: Open5e's license keys → the license an entry's card states. CC-BY-4.0 wins when a document has both.
