@@ -175,6 +175,21 @@ def test_chips_are_short() -> None:
     assert facets_of(feat)["spells"] == ["fog cloud", "shield"]  # the choice's spells count too
 
 
+def test_a_chip_keeps_an_own_language_by_its_ukrainian_name() -> None:
+    """dnd 528a87b: a language grant may name an own language (`{"custom": {name_en, name_uk}}`); the chip keeps it as
+    the sheet names it (`name_uk`, cut like a name), beside dnd's keys."""
+    void = {"custom": {"name_en": "Void Speech", "name_uk": "мова порожнечі"}}
+    long = {"custom": {"name_en": "Long", "name_uk": "м" * 100}}
+    feat = {
+        "category": "feat",
+        "data": {"effects": block(grant(1, "proficiency", category="language", keys=["abyssal", void, long, "orc"]))},
+    }
+
+    [chip] = facets_of(feat)["gives"]["grants"]
+
+    assert chip["keys"] == ["abyssal", {"custom": {"name_uk": "мова порожнечі"}}, {"custom": {"name_uk": "м" * 60}}]
+
+
 def test_a_chip_keeps_a_choice_as_its_count_and_drops_texts() -> None:
     feat = {
         "category": "feat",

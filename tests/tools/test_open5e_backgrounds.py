@@ -204,16 +204,24 @@ def test_one_language_of_your_choice(desc):
     assert (reading.languages_any_standard, reading.choices, reading.by_the_book) == (1, (), None)
 
 
-def test_six_languages_three_of_them_dead():
+def hinted(count: int, text: str) -> dict:
+    """A hinted pick as the mapper writes it (ruling R8: the English in `text_uk` too; the translation's Ukrainian
+    later)."""
+    return {"count": count, "text_uk": text, "text_en": text}
+
+
+def test_six_languages_three_of_them_dead_are_a_hinted_pick():
+    """Dungeon Robber: dnd has no dead languages, so the six are the player's own text under the book's hint."""
     reading = languages("Any six (three of them no longer spoken).")
-    assert reading.choices == (Choice("language", 6, None),)
-    assert reading.languages_any_standard == 0
+    assert reading.languages_custom_any == (hinted(6, "any six languages, three of them no longer spoken"),)
+    assert (reading.choices, reading.languages_any_standard) == ((), 0)
     assert reading.by_the_book == "six languages of your choice, three of them no longer spoken."
 
 
-def test_haunted_languages_with_the_spirits_own():
+def test_haunted_languages_one_standard_and_the_spirits_own_hinted():
     reading = languages("Two of your choice, one of which is the spirit’s native language.")
-    assert reading.choices == (Choice("language", 2, None),)
+    assert reading.languages_custom_any == (hinted(1, "the spirit's native language"),)
+    assert (reading.choices, reading.languages_any_standard) == ((), 1)
     assert reading.by_the_book == "two languages of your choice, one of which is the spirit's native language."
 
 
@@ -222,10 +230,25 @@ def test_thieves_cant_is_a_named_language():
     assert languages("Sylvan").languages == ("sylvan",)
 
 
-def test_typically_your_adoptive_parents_language():
+def test_typically_your_adoptive_parents_language_is_a_hinted_pick():
     reading = languages("One language of your choice, typically your adopted parents' language (if any)")
-    assert (reading.languages_any_standard, reading.choices) == (1, ())
+    assert reading.languages_custom_any == (hinted(1, "typically your adopted parents' language (if any)"),)
+    assert (reading.languages_any_standard, reading.choices) == (0, ())
     assert reading.by_the_book == "one language of your choice, typically your adopted parents' language (if any)."
+
+
+@pytest.mark.parametrize(
+    "desc",
+    [
+        "Two of your choice, one of which is the language of the ancient and long forgotten spirit that haunts you",
+        "One of your choice, typically the language spoken by the people of the far-off land where you grew up",
+    ],
+)
+def test_a_hint_longer_than_dnd_takes_is_unread(desc):
+    """dnd takes a hint of at most 60 characters: a longer one is not cut, the benefit is unread."""
+    reading = languages(desc)
+    assert reading.unread == (desc,)
+    assert (reading.languages_custom_any, reading.languages_any_standard) == ((), 0)
 
 
 def test_no_additional_languages():
@@ -537,7 +560,7 @@ def _contributed(reading: BackgroundReading, kind: str) -> bool:
     return {
         "skill_proficiency": bool(reading.skills or reading.skill_any or "skill" in picks),
         "tool_proficiency": bool(reading.tools or reading.tools_any or "tool" in picks),
-        "language": bool(reading.languages or reading.languages_any_standard or "language" in picks),
+        "language": bool(reading.languages or reading.languages_any_standard or reading.languages_custom_any),
         "ability_score": bool(reading.ability_fixed or reading.ability_choice),
         "equipment": bool(reading.equipment),
     }[kind]
@@ -570,7 +593,9 @@ def test_every_open5e_background_is_read_or_reported():
 
 def test_a_whole_record_reads_as_the_sum_of_its_benefits():
     reading = record("a5e-gpg_haunted")
-    assert reading.choices == (Choice("skill", 1, A5E_SKILLS), Choice("language", 2, None))
+    assert reading.choices == (Choice("skill", 1, A5E_SKILLS),)
+    spirit = hinted(1, "the spirit's native language")
+    assert (reading.languages_any_standard, reading.languages_custom_any) == (1, (spirit,))
     assert reading.ability_fixed == {"wis": 1}
     assert reading.feature == "Silent Aid"
     assert reading.by_the_book == (

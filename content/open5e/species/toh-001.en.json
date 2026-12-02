@@ -224,10 +224,22 @@
           "weapon_proficiencies": [],
           "tool_proficiencies": [],
           "languages": [
-            "common",
-            "darakhul"
+            "common"
           ],
-          "languages_any_standard": 1,
+          "languages_any_standard": 0,
+          "languages_custom": [
+            {
+              "name_en": "Darakhul",
+              "name_uk": "Darakhul"
+            }
+          ],
+          "languages_custom_any": [
+            {
+              "count": 1,
+              "text_uk": "a language associated with your Heritage Subrace",
+              "text_en": "a language associated with your Heritage Subrace"
+            }
+          ],
           "darkvision": 60,
           "resistances": [
             "necrotic",
@@ -678,10 +690,14 @@
           "skill_any": 0,
           "weapon_proficiencies": [],
           "tool_proficiencies": [],
-          "languages": [
-            "erina"
-          ],
+          "languages": [],
           "languages_any_standard": 0,
+          "languages_custom": [
+            {
+              "name_en": "Erina",
+              "name_uk": "Erina"
+            }
+          ],
           "darkvision": 60,
           "resistances": [
             "poison"
@@ -858,7 +874,20 @@
           "languages": [
             "common"
           ],
-          "languages_any_standard": 1,
+          "languages_any_standard": 0,
+          "languages_custom": [
+            {
+              "name_en": "Machine Speech",
+              "name_uk": "Machine Speech"
+            }
+          ],
+          "languages_custom_any": [
+            {
+              "count": 1,
+              "text_uk": "a language associated with your Race Chassis",
+              "text_en": "a language associated with your Race Chassis"
+            }
+          ],
           "darkvision": 0,
           "resistances": [
             "poison"

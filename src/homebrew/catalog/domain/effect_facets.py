@@ -229,14 +229,16 @@ def _spells(grants: Iterable[Mapping]) -> Iterable[str]:
 
 
 def _chip(grant: Mapping) -> dict[str, Any]:
-    """A grant cut down to what its chip says: no texts, short lists and names; `choose` as its count only."""
+    """A grant cut down to what its chip says: no texts, short lists and names; `choose` as its count only. A
+    language grant's own language (`{"custom": {name_en, name_uk}}`, dnd 528a87b) stays in its list as the sheet
+    names it, `{"custom": {"name_uk": …}}`."""
     chip: dict[str, Any] = {}
     for key in CHIP_KEYS:
         value = grant.get(key)
         if value is None:
             continue
         if isinstance(value, list):
-            value = [item for item in value if isinstance(item, str)][:CHIP_LIST]
+            value = [found for item in value if (found := _chip_item(item)) is not None][:CHIP_LIST]
         elif isinstance(value, str):
             value = value[:CHIP_NAME]
         elif isinstance(value, Mapping):
@@ -248,3 +250,14 @@ def _chip(grant: Mapping) -> dict[str, Any]:
     if isinstance(choose, Mapping):
         chip["choose"] = {"count": choose.get("count") if isinstance(choose.get("count"), int) else 1}
     return chip
+
+
+def _chip_item(item: object) -> str | dict | None:
+    """A list item of a chip: a key, or an own language by its Ukrainian name (cut like a name); None for any other."""
+    if isinstance(item, str):
+        return item
+    custom = item.get("custom") if isinstance(item, Mapping) else None
+    name = custom.get("name_uk") if isinstance(custom, Mapping) else None
+    if isinstance(name, str) and name.strip():
+        return {"custom": {"name_uk": name.strip()[:CHIP_NAME]}}
+    return None

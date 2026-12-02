@@ -321,6 +321,7 @@ function some(names: string[], limit = 2): string {
 /**
  * One grant as a short chip of a catalog result: «КЗ +1», «Темний зір 60 фт», «Опір: вогонь», «Вогняна куля». The
  * catalog sends a grant cut down to these keys (no texts, at most three keys of a list, `choose` as its count only).
+ * An own language in a language grant's keys comes as `{"custom": {"name_uk"}}` and is named so.
  */
 export function chipText(grant: Grant, labels: PreviewLabels = {}): string {
   const words = new Words(labels);
@@ -350,7 +351,7 @@ export function chipText(grant: Grant, labels: PreviewLabels = {}): string {
       const category = typeof grant.category === "string" ? grant.category : "";
       const degree = grant.degree === "expertise" ? "Компетентність" : "Володіння";
       const list = PROFICIENCY_LIST[category];
-      const keys = listOf(grant.keys).map((key) => (list ? words.of(list, key) : key));
+      const keys = keysOf(grant.keys).map((key) => (list ? words.of(list, key) : String(key)));
       const what = grant.choose !== undefined || keys.length === 0 ? (PROFICIENCY_CATEGORY[category] ?? category) : some(keys);
       return `${degree}: ${what}`;
     }

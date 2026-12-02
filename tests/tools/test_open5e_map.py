@@ -674,8 +674,7 @@ def test_a_subspecies_holds_only_its_own_numbers_and_names_its_parent():
     ],
 )
 def test_ability_score_choices(key: str, fixed: dict, choice: dict):
-    record = with_trait(SPECIES[key], "Languages", "You can speak, read, and write Common.")  # Machine Speech
-    mechanics = read_species(record)["mechanics"]
+    mechanics = read_species(SPECIES[key])["mechanics"]
     assert (mechanics["ability_fixed"], mechanics["ability_choice"]) == (fixed, choice)
 
 
@@ -1133,13 +1132,35 @@ def test_another_resistance_wording_is_unmappable(desc: str):
         ("You can speak, read, and write Common and one other language of your choice.", ["common"], 1),
         ("You can speak, read, and write Common and one extra language.", ["common"], 1),
         ("You can speak, read, and write Dwarvish and your choice of Common or Undercommon.", ["dwarvish"], 0),
-        ("You can speak Erina and either Common or Sylvan.", ["erina"], 0),
+        ("You can speak Erina and either Common or Sylvan.", [], 0),  # Erina: the species' own language
         ("You can speak, read, and write Common and one of the following: Abyssal or Infernal.", ["common"], 0),
     ],
 )
 def test_languages_named_any_and_choices(desc: str, languages: list, any_standard: int):
     mechanics = read_species(with_trait(SPECIES["toh_catfolk"], "Languages", desc))["mechanics"]
     assert (mechanics["languages"], mechanics["languages_any_standard"]) == (languages, any_standard)
+
+
+@pytest.mark.parametrize(
+    ("desc", "languages", "own"),
+    [
+        ("You can speak Erina and either Common or Sylvan.", [], ["Erina"]),
+        ("You can speak, read, and write Mushroomfolk and either Common or Undercommon.", [], ["Mushroomfolk"]),
+        ("You can speak, read, and write Common and Elvish.", ["common", "elvish"], []),
+    ],
+)
+def test_a_one_word_language_dnd_has_no_key_for_is_the_species_own(desc: str, languages: list, own: list):
+    """dnd 528a87b: `languages` holds dnd's keys only; a named language dnd lacks is `languages_custom` (the English
+    name in `name_uk` too, R8), right after `languages_any_standard`; none → no field."""
+    mechanics = read_species(with_trait(SPECIES["toh_catfolk"], "Languages", desc))["mechanics"]
+    assert mechanics["languages"] == languages
+    if own:
+        assert mechanics["languages_custom"] == [{"name_en": name, "name_uk": name} for name in own]
+        fields = list(mechanics)
+        assert fields[fields.index("languages_any_standard") + 1] == "languages_custom"
+    else:
+        assert "languages_custom" not in mechanics
+    assert "languages_custom_any" not in mechanics
 
 
 @pytest.mark.parametrize(
@@ -1243,24 +1264,41 @@ def test_a_spellcasting_progression_table_is_no_spell_list(tmp_path: Path):
 # --- owner decision 2026-12-01: Open5e's defaults for three Tome of Heroes families -------------------------------
 
 
+def own(*names: str) -> list[dict]:
+    return [{"name_en": name, "name_uk": name} for name in names]
+
+
+def hinted(*hints: str) -> list[dict]:
+    return [{"count": 1, "text_uk": hint, "text_en": hint} for hint in hints]
+
+
 @pytest.mark.parametrize(
-    ("key", "languages", "any_standard"),
+    ("key", "languages", "own_languages", "picks"),
     [
-        ("toh_darakhul", ["common", "darakhul"], 1),  # + «a language associated with your Heritage Subrace»
-        ("toh_gearforged", ["common"], 1),  # Machine Speech stays text; + the chassis' language
-        ("toh_mushroomfolk", ["mushroomfolk"], 0),  # «your choice of Common or Undercommon» stays text
+        ("toh_darakhul", ["common"], own("Darakhul"), hinted("a language associated with your Heritage Subrace")),
+        ("toh_gearforged", ["common"], own("Machine Speech"), hinted("a language associated with your Race Chassis")),
+        ("toh_mushroomfolk", [], own("Mushroomfolk"), None),  # «your choice of Common or Undercommon»: an effect
     ],
 )
 def test_a_family_whose_subraces_never_state_its_numbers_takes_open5es_defaults(
-    key: str, languages: list, any_standard: int
+    key: str, languages: list, own_languages: list, picks: list | None
 ):
+    """Owner decision 2026-12-01 and Task 8c (dnd 528a87b): the language left to the subrace is a hinted pick with the
+    book's words; Darakhul, Machine Speech and Mushroomfolk are the species' own languages."""
     draft, parent = map_species(SPECIES[key])
 
     mechanics = draft["mechanics"]
     assert parent is None
     assert (mechanics["size"], mechanics["speed"]) == (["medium"], 30)
     assert (draft["data"]["size"], draft["data"]["speed"]) == ("medium", 30)
-    assert (mechanics["languages"], mechanics["languages_any_standard"]) == (languages, any_standard)
+    assert (mechanics["languages"], mechanics["languages_any_standard"]) == (languages, 0)
+    assert (mechanics["languages_custom"], mechanics.get("languages_custom_any")) == (own_languages, picks)
+
+
+def test_a_hint_the_species_text_does_not_say_is_unmappable():
+    record = with_trait(SPECIES["toh_darakhul"], "Languages", "You can speak, read, and write Common and Darakhul.")
+    with pytest.raises(Unmappable, match="language hint not in the text: «a language associated with your Heritage"):
+        map_species(record)
 
 
 def test_open5es_defaults_never_override_what_the_traits_state():
@@ -1363,6 +1401,28 @@ def test_background_mechanics_hold_exactly_the_contracts_background_fields():
     for key in ("toh_court-servant", "a5e-ag_acolyte", "tdcs_elemental-warden"):
         document = BACKGROUNDS[key]["document"]["key"]
         assert list(map_background(BACKGROUNDS[key], document)["mechanics"]) == required
+
+
+@pytest.mark.parametrize(
+    ("key", "any_standard", "picks"),
+    [
+        ("a5e-ddg_dungeon-robber", 0, [{"count": 6, "text": "any six languages, three of them no longer spoken"}]),
+        ("a5e-gpg_haunted", 1, [{"count": 1, "text": "the spirit's native language"}]),
+        ("toh_monstrous-adoptee", 0, [{"count": 1, "text": "typically your adopted parents' language (if any)"}]),
+    ],
+)
+def test_a_language_pick_the_book_hints_at_is_the_backgrounds_hinted_pick(key: str, any_standard: int, picks: list):
+    """dnd 528a87b: «Any six (three of them no longer spoken)», «…, one of which is the spirit's native language»,
+    «…, typically your adopted parents' language» are `languages_custom_any` (the English in `text_uk` too, R8),
+    right after `languages_any_standard`; no language choice is left for the effects."""
+    record = BACKGROUNDS[key]
+    mechanics = map_background(record, record["document"]["key"])["mechanics"]
+    expected = [{"count": pick["count"], "text_uk": pick["text"], "text_en": pick["text"]} for pick in picks]
+    assert (mechanics["languages_any_standard"], mechanics["languages_custom_any"]) == (any_standard, expected)
+    fields = list(mechanics)
+    assert fields[fields.index("languages_any_standard") + 1] == "languages_custom_any"
+    assert "languages_custom" not in mechanics
+    assert all(choice.category != "language" for choice in read_benefits(record["benefits"]).choices)
 
 
 def test_background_text_is_its_desc_then_each_benefit_in_open5es_order_then_the_choice_by_the_book():

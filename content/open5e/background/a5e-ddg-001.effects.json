@@ -64,15 +64,6 @@
             }
           },
           {
-            "id": "proficiency-2",
-            "type": "proficiency",
-            "category": "language",
-            "choose": {
-              "count": 6,
-              "from": "any"
-            }
-          },
-          {
             "id": "ability-1",
             "type": "ability",
             "ability": "int",
@@ -96,12 +87,10 @@
             }
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "Languages: «three of them no longer spoken» stays text: dnd has no dead languages and the note places have no languages line, so proficiency-2 is six from any"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "a5e-ddg_escapee-from-below",

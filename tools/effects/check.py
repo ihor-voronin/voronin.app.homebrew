@@ -34,9 +34,10 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
 - an own language (`{"custom": {"name_en", "name_uk"}}` in a language grant's `keys` or `choose.from`, dnd 528a87b)
   has its `name_uk` in Ukrainian: the sheet shows it as it is, so one still the English (`name_en`) or with no
   Ukrainian letter is not translated;
-- a background's proficiency choice (`choose` of a skill, a tool or a language) is one its benefit lines say, read
-  as the parser reads them (`tools.effects.common.background_reading`): the same category, count and options
-  (`"any"` for any language), so a pick the book narrows is never widened, narrowed otherwise or made up;
+- a background's proficiency choice (`choose` of a skill or a tool) is one its benefit lines say, read as the parser
+  reads them (`tools.effects.common.background_reading`): the same category, count and options, so a pick the book
+  narrows is never widened, narrowed otherwise or made up (a language pick is never one: the book's «of your choice»
+  and its hinted picks are dnd's fields, `languages_any_standard` and `languages_custom_any`);
 - a record marked `full` whose English text has a number that no effect states (but a feature's level) is a
   warning: the coverage may be dishonest. A background's text is only its benefit lines of skills, tools, languages
   and ability scores here: its equipment, tables and story are dnd's fields or text, never an effect;
@@ -305,7 +306,7 @@ def _choice_problems(overlay: dict, english: dict) -> list[str]:
     """A background's proficiency choices that are not ones its benefit lines say (category, count and options);
     each choice the lines say is granted once."""
     reading = background_reading(english)
-    said = [(choice.category, choice.count, _options(choice.options)) for choice in reading.choices]
+    said = [(choice.category, choice.count, tuple(sorted(choice.options))) for choice in reading.choices]
     left = list(said)
     effects = overlay.get("effects")
     grants = effects.get("grants") if isinstance(effects, dict) else None
@@ -347,8 +348,8 @@ def _options(options: Sequence[object] | None) -> tuple[str, ...] | None:
     return None if options is None else tuple(sorted(map(str, options)))
 
 
-def _listed(options: tuple[str, ...] | None) -> str:
-    return "any" if options is None else ", ".join(options)
+def _listed(options: tuple[str, ...]) -> str:
+    return ", ".join(options)
 
 
 # --------------------------------------------------------------------------------------------------- the gate

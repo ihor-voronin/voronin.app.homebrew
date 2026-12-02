@@ -149,11 +149,15 @@ TOOL_GROUPS = {
 
 @dataclass(frozen=True)
 class Choice:
-    """One narrowed pick: `count` of `options` (dnd keys); `options=None` — any language, exotic included."""
+    """One narrowed pick: `count` of `options` (dnd keys)."""
 
-    category: str  # "skill" | "tool" | "language"
+    category: str  # "skill" | "tool"
     count: int
-    options: tuple[str, ...] | None
+    options: tuple[str, ...]
+
+
+#: The longest hint of a hinted language pick dnd takes (`compendium-format.json` → `homebrew.languages` → `limits`).
+MAX_LANGUAGE_HINT = 60
 
 
 @dataclass(frozen=True)
@@ -164,6 +168,9 @@ class BackgroundReading:
     tools_any: int = 0
     languages: tuple[str, ...] = ()
     languages_any_standard: int = 0
+    #: Languages the book hints at (dnd 528a87b `languages_custom_any`): `{count, text_uk, text_en}`, the English in
+    #: `text_uk` too (ruling R8: the translation step writes the Ukrainian).
+    languages_custom_any: tuple[dict, ...] = ()
     choices: tuple[Choice, ...] = ()
     ability_fixed: dict[str, int] = field(default_factory=dict)  # A5E «+1 to Wisdom and …» → {"wis": 1}
     ability_choice: int = 0  # A5E «and one other ability score» → 1 (from the other five)
@@ -212,7 +219,9 @@ class _Reader:
 
     def __init__(self, a5e: bool) -> None:
         self.a5e = a5e
-        self.lists: dict[str, list] = {key: [] for key in ("skills", "tools", "languages", "choices", "equipment")}
+        self.lists: dict[str, list] = {
+            key: [] for key in ("skills", "tools", "languages", "languages_custom_any", "choices", "equipment")
+        }
         self.counts = {"skill_any": 0, "tools_any": 0, "languages_any_standard": 0, "ability_choice": 0}
         self.ability_fixed: dict[str, int] = {}
         self.notes: list[str] = []
@@ -309,29 +318,45 @@ class _Reader:
         self.notes.append(f"{_counted(count, 'tool')} from {_either(labels)}")
 
     # --- languages ---
+    _OWN_OF_WHICH = re.compile(r"one of which is (?P<hint>.+)")
+
     def languages(self, text: str) -> None:
+        """«N of your choice» is dnd's `languages_any_standard` (a standard language or the player's own text); a pick
+        the book hints at is a hinted pick (`languages_custom_any`), the book's words its hint: «…, typically X» (all
+        N), «…, one of which is X» (one of N, the rest standard), «Any N (X)» (dead languages: no standard ones)."""
         lowered = text.lower()
         if lowered == "no additional languages":
             return
         if match := re.fullmatch(r"(\w+) (?:languages? )?of your choice(?:, (?P<rest>.+))?", lowered):
             count, rest = _number(match[1]), match["rest"]
-            if rest is None or rest.startswith("typically "):  # a suggestion does not narrow the pick
+            said = text[len(text) - len(rest) :] if rest else ""
+            if rest is None:
                 self.counts["languages_any_standard"] += count
-            elif rest.startswith("one of which "):  # the spirit's language may be exotic: any language
-                self.lists["choices"].append(Choice("language", count, None))
+            elif rest.startswith("typically "):
+                self._hinted(count, said)
+            elif (own := self._OWN_OF_WHICH.fullmatch(rest)) and count > 1:
+                self.counts["languages_any_standard"] += count - 1
+                self._hinted(1, said[own.start("hint") :])
             else:
                 raise _Unread
             if rest:
-                self.notes.append(f"{_counted(count, 'language')} of your choice, {text[len(text) - len(rest) :]}")
+                self.notes.append(f"{_counted(count, 'language')} of your choice, {said}")
         elif match := re.fullmatch(r"any (\w+) \((?P<note>.+)\)", lowered):  # dead languages are no standard ones
             count = _number(match[1])
-            self.lists["choices"].append(Choice("language", count, None))
-            self.notes.append(f"{_counted(count, 'language')} of your choice, {text[-len(match['note']) - 1 : -1]}")
+            note = text[-len(match["note"]) - 1 : -1]
+            self._hinted(count, f"any {_counted(count, 'language')}, {note}")
+            self.notes.append(f"{_counted(count, 'language')} of your choice, {note}")
         else:
             names = _LIST.split(lowered)
             if any(name not in LANGUAGES + SECRET_LANGUAGES for name in names):
                 raise _Unread
             self.lists["languages"] += names
+
+    def _hinted(self, count: int, hint: str) -> None:
+        """A hinted pick of `count` languages; a hint longer than dnd takes is not cut: the benefit is unread."""
+        if len(hint) > MAX_LANGUAGE_HINT:
+            raise _Unread
+        self.lists["languages_custom_any"].append({"count": count, "text_uk": hint, "text_en": hint})
 
     # --- ability scores ---
     def ability(self, text: str) -> None:
@@ -518,6 +543,7 @@ def read_benefits(benefits: list[dict], *, a5e: bool = False) -> BackgroundReadi
         skills=tuple(dict.fromkeys(reader.lists["skills"])),
         tools=tuple(dict.fromkeys(reader.lists["tools"])),
         languages=tuple(dict.fromkeys(reader.lists["languages"])),
+        languages_custom_any=tuple(reader.lists["languages_custom_any"]),
         choices=tuple(reader.lists["choices"]),
         ability_fixed=reader.ability_fixed,
         equipment=reader.lists["equipment"],

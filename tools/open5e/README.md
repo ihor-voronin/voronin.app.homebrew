@@ -107,9 +107,17 @@ benefit; `tools/open5e/backgrounds.py` (`read_benefits`, shared with the effects
   `equipment_type`, `special`, `money`). A `special` and an `equipment_type` with `except` carry `text_uk` (dnd
   translates no homebrew line): the mapper writes the English there, as in `name_uk` / `text_uk`; the translation
   writes the Ukrainian. `data` is `{"feature": …}`.
+- A language pick the book hints at is dnd's hinted pick (dnd 528a87b `languages_custom_any`, written right after
+  `languages_any_standard` only when there is one): `{count, text_uk, text_en}`, the book's words the hint (the
+  English in `text_uk` too, the translation writes the Ukrainian; a hint over 60 characters is not cut: the benefit
+  is unread). «Any six (three of them no longer spoken)» → six «any six languages, three of them no longer spoken»;
+  «Two of your choice, one of which is the spirit's native language» → `languages_any_standard` 1 and one «the
+  spirit's native language»; «One language of your choice, typically your adopted parents' language (if any)» → one
+  with that hint. A plain «N of your choice» stays `languages_any_standard` (a standard language or the player's own
+  text on dnd's sheet).
 - A choice the book narrows (`either Insight or Persuasion`, `one type of artisan's tools`, A5E's «any skill» from
   its 20) and A5E's ability increase are no fields: they are effects, which `tools.effects.parse` reads back from the
-  text (`proficiency` grants `choose` from exactly the book's list, or `"any"` for any language; `ability` bonuses,
+  text (`proficiency` grants `choose` from exactly the book's list, never a language; `ability` bonuses,
   A5E's «one other ability score» a `choose` from the other five). `tools.effects.check` refuses a proficiency choice
   its benefit lines don't say. A background with nothing narrowed has no overlay record.
 - Text: Open5e's `desc`, then every benefit (the read ones and the rest: feature, suggested characteristics,
@@ -150,17 +158,21 @@ by 1`, `Two different ability scores of your choice increase by 1`, `…, other 
 «Ability Score Increase» trait left unread makes the species unmappable), `walking speed of|is N feet`, `Your size is
 Medium`, darkvision `within N feet` in one sentence (in a «… Darkvision» trait: `see in dim light within N feet`),
 `proficiency in the X (and Y) skill(s)` (a fragment that is no skill: unmappable), the «Languages» trait's `You can
-speak(, read, and write) Common and Elvish` (single-word languages; `one other language of your choice` / `one extra
-language` → `languages_any_standard`; `your choice of …`, `either …`, `one of the following …` stay text; any other
-fragment, or no such phrase, unmappable), unconditional `You have resistance to|against X damage (and Y damage)` (a
+speak(, read, and write) Common and Elvish` (single-word languages: dnd's keys, and a name dnd has no key for —
+Erina, Mushroomfolk — the species' own language, `languages_custom` `{name_en, name_uk}` with the English in
+`name_uk` (dnd 528a87b, right after `languages_any_standard`, only when there is one); `one other language of your
+choice` / `one extra language` → `languages_any_standard`; `your choice of …`, `either …`, `one of the following …`
+stay text, an effect's `choose` in the overlay; any other fragment, or no such phrase, unmappable), unconditional `You have resistance to|against X damage (and Y damage)` (a
 sentence with `while`, `when`, `if`, … stays text; any other resistance wording unmappable). Typographic apostrophes
 count as `'`. Anything else stays text.
 `mechanics` has exactly dnd-sheet's `required_species` fields (without what the builder writes), with dnd-sheet's
 conventions (`dex`, `size: ["medium"]`, lowercase languages); `data` the compendium's `ability_increases`, `size`,
 `speed`, `subrace_of` (null: a subspecies' parent is `parent_key`). A subspecies holds only its own numbers (`size:
 []`, `speed: null` when its traits state none). A base species with no size or no walking speed is unmappable (Open5e
-lost them for Mushroomfolk: «determined by its subrace», which its subraces never state; Darakhul and Gearforged stop
-earlier, at a language fragment). A child whose parent ends up not imported (also after the last reprint check) is
+lost them for Mushroomfolk: «determined by its subrace», which its subraces never state); `SPECIES_DEFAULTS` gives
+Darakhul, Gearforged and Mushroomfolk Open5e's own size and speed (owner decision 2026-12-01), Gearforged its own
+language Machine Speech, and Darakhul and Gearforged the language left to the subrace as a hinted pick
+(`languages_custom_any`) with the book's words, which must be in the species' text. A child whose parent ends up not imported (also after the last reprint check) is
 not imported either.
 Every trait is in the text as `**Name.** text`, except one with an anchored limited use, which is a feature at level
 1.

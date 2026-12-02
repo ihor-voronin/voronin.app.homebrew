@@ -795,8 +795,9 @@ def test_an_a5e_background_gets_its_skill_choice_and_ability_increases():
     }
 
 
-def test_any_languages_the_book_narrows_are_a_choice_of_any():
-    """Dungeon Robber: «Any six (three of them no longer spoken)»: six of any language, dead ones included."""
+def test_languages_the_book_hints_at_are_no_effect():
+    """Dungeon Robber: «Any six (three of them no longer spoken)» is the background's hinted pick (dnd 528a87b
+    `languages_custom_any`, a field), so the parser proposes no language grant: only the skill and the increases."""
     found = parse_record(background_record("a5e-ddg_dungeon-robber"))
     assert [grant for grant in found["effects"]["grants"] if grant["type"] == "proficiency"] == [
         {
@@ -805,16 +806,13 @@ def test_any_languages_the_book_narrows_are_a_choice_of_any():
             "category": "skill",
             "choose": {"count": 1, "from": ["investigation", "religion"]},
         },
-        {"id": "proficiency-2", "type": "proficiency", "category": "language", "choose": {"count": 6, "from": "any"}},
     ]
-    assert [grant["id"] for grant in found["effects"]["grants"]] == [
-        "proficiency-1",
-        "proficiency-2",
-        "ability-1",
-        "ability-2",
-    ]
-    assert found["effects"]["grants"][2]["ability"] == "int"
-    assert found["effects"]["grants"][3]["choose"]["from"] == ["str", "dex", "con", "wis", "cha"]
+    assert [grant["id"] for grant in found["effects"]["grants"]] == ["proficiency-1", "ability-1", "ability-2"]
+    assert found["effects"]["grants"][1]["ability"] == "int"
+    assert found["effects"]["grants"][2]["choose"]["from"] == ["str", "dex", "con", "wis", "cha"]
+    assert (found["coverage"], found["notes"]) == ("full", [])
+    haunted = parse_record(background_record("a5e-gpg_haunted"))
+    assert all(grant.get("category") != "language" for grant in haunted["effects"]["grants"])
 
 
 def test_a_background_with_nothing_narrowed_gets_no_overlay_record():

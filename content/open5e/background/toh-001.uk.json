@@ -829,7 +829,14 @@
           "tool_proficiencies": [],
           "tools_any": 0,
           "languages": [],
-          "languages_any_standard": 1,
+          "languages_any_standard": 0,
+          "languages_custom_any": [
+            {
+              "count": 1,
+              "text_uk": "зазвичай мова ваших прийомних батьків (якщо вона в них є)",
+              "text_en": "typically your adopted parents' language (if any)"
+            }
+          ],
           "feature": "Незвична поведінка",
           "starting_equipment": [
             {

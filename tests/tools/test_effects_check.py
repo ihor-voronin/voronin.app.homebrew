@@ -740,6 +740,19 @@ def test_a_proficiency_choice_of_a_background_with_no_such_line_is_refused():
     ]
 
 
+def test_a_language_pick_the_book_hints_at_is_no_effect():
+    """Dungeon Robber's «Any six (three of them no longer spoken)» is its hinted pick (dnd 528a87b
+    `languages_custom_any`, a field): the old grant of six from any language is refused, a pick the lines no longer
+    say."""
+    record = background_record("a5e-ddg_dungeon-robber")
+    overlay = proposal(record)
+    six = {"id": "proficiency-2", "type": "proficiency", "category": "language", "choose": {"count": 6, "from": "any"}}
+    overlay["effects"]["grants"].insert(1, six)
+    assert problems(overlay, record) == [
+        "data.effects.grants.1.choose: a language choice of 6 from any is not one the benefit lines say (none)"
+    ]
+
+
 def test_a_book_choice_is_granted_once():
     """Acolyte's one skill from Insight or Persuasion, granted twice, is two picks where the book gives one."""
     record = background_record("a5e-ag_acolyte")

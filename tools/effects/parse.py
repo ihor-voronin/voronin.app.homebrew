@@ -20,11 +20,12 @@ same in the Ukrainian batch): the import matches it by `index` and level, since 
 
 A background's effects are what its benefit lines narrow, read back from its English text as the mapper read them
 (`tools.effects.common.background_reading`, Open5e's typed benefits through `read_benefits`): a `proficiency` grant
-`choose {count, from}` per narrowed choice (`from: "any"` when any language will do), an `ability` bonus per A5E fixed
-increase and one `ability` bonus `choose` from the other five abilities for A5E's «and one other ability score». They
-come in the order the record's «Choice by the book» line says them (skills, tools, languages, ability scores); a
-benefit line the reader cannot read whole is a note, never a guess. A background with nothing narrowed has no record:
-its fixed proficiencies and `*_any` counts are dnd's fields (`mechanics`).
+`choose {count, from}` per narrowed skill or tool choice, an `ability` bonus per A5E fixed increase and one `ability`
+bonus `choose` from the other five abilities for A5E's «and one other ability score». They come in the order the
+record's «Choice by the book» line says them (skills, tools, ability scores); a benefit line the reader cannot read
+whole is a note, never a guess. A background with nothing narrowed has no record: its fixed proficiencies, `*_any`
+counts and the language picks the book hints at (`languages_custom_any`, dnd 528a87b) are dnd's fields
+(`mechanics`).
 
 The effects texts the sheet shows (`note`, `action`, `feature`, `on_empty`) are Ukrainian, so the parser writes none
 of them: those are the agents' (`translation/BRIEF-effects.md`). A wave-1 homebrew spell is named
@@ -1409,10 +1410,8 @@ def _background(record: dict) -> dict | None:
     reading = background_reading(record)
     grants: list[dict] = []
     for choice in reading.choices:
-        chosen = list(choice.options) if choice.options is not None else "any"
-        grants.append(
-            {"type": "proficiency", "category": choice.category, "choose": {"count": choice.count, "from": chosen}}
-        )
+        choose = {"count": choice.count, "from": list(choice.options)}
+        grants.append({"type": "proficiency", "category": choice.category, "choose": choose})
     for ability, value in reading.ability_fixed.items():
         grants.append({"type": "ability", "ability": ability, "mode": "bonus", "value": value})
     if reading.ability_choice:
