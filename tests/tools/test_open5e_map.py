@@ -12,11 +12,10 @@ from homebrew.authoring.domain.build import PARENT_UNAVAILABLE, build_records
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import parse_record
-from tools.open5e.backgrounds import Choice, read_benefits
+from tools.open5e.backgrounds import BACKGROUND_FIXES, Choice, read_benefits
 from tools.open5e.common import DND_NAMES, INCLUDED, KIND_BY_ENDPOINT, write_json
 from tools.open5e.map import (
     A5E_RENAMED_SUFFIX,
-    BACKGROUND_FIXES,
     OWN_LANGUAGE_WORDS,
     SpellBook,
     Unmappable,

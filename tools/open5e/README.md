@@ -1,8 +1,8 @@
 # Open5e import tools
 
-Offline tools that take open-licensed spells, magic items, feats, backgrounds, species and subclasses from the [Open5e API](https://api.open5e.com/v2/)
-and turn them into the English batch files the translation starts from. The translated batches are applied on the
-server with `python -m homebrew.imports.open5e apply` (see the repo README). Design:
+Offline tools that take open-licensed spells, magic items, feats, backgrounds, species and subclasses from the [Open5e
+API](https://api.open5e.com/v2/) and turn them into the English batch files the translation starts from. The translated
+batches are applied on the server with `python -m homebrew.imports.open5e apply` (see the repo README). Design:
 `docs/superpowers/specs/2026-11-30-open5e-import-design.md`.
 
 Run everything from the repo root:
@@ -75,15 +75,15 @@ Text is Open5e's Markdown (CRLF → LF, trailing spaces trimmed); the HTML some 
 spells: 3 in the description, 6 in the higher-levels text; tables, headings, lists, bold/italic, quotes) becomes
 Markdown, any other tag makes the record unmappable.
 
-Spells → `level`, `school` (the eight schools; anything else is unmappable), `ritual`, `concentration`,
-`casting_time` (`1 action`, `1 bonus action`, `1 reaction, which you take when …` with the reaction's trigger,
-`10 minutes`, …), `range` (`range_text`), `components` (`V, S, M (material)`; a material text is kept even where
-Open5e's `material` flag is off; Open5e's `material_cost` and `material_consumed` are added in the book's words,
-`worth at least 50 gp`, `which the spell consumes`, where the material text does not say them already), `duration` (`Concentration, up to 1 minute` for concentration spells), `classes`
-(`srd_wizard` → `wizard`; other class keys dropped; none → null), `at_higher_levels` (`higher_level`; when a book
-gives none, Open5e's per-level option texts as a list). Not copied: `target_type`, `target_count`, `range` (number),
-`shape_*`, `saving_throw_ability`, `attack_roll`, `damage_roll`, `damage_types` and the options' numbers — Open5e's machine-readable restatement of the description, which is
-kept whole.
+Spells → `level`, `school` (the eight schools; anything else is unmappable), `ritual`, `concentration`, `casting_time`
+(`1 action`, `1 bonus action`, `1 reaction, which you take when …` with the reaction's trigger, `10 minutes`, …),
+`range` (`range_text`), `components` (`V, S, M (material)`; a material text is kept even where Open5e's `material` flag
+is off; Open5e's `material_cost` and `material_consumed` are added in the book's words, `worth at least 50 gp`, `which
+the spell consumes`, where the material text does not say them already), `duration` (`Concentration, up to 1 minute` for
+concentration spells), `classes` (`srd_wizard` → `wizard`; other class keys dropped; none → null), `at_higher_levels`
+(`higher_level`; when a book gives none, Open5e's per-level option texts as a list). Not copied: `target_type`,
+`target_count`, `range` (number), `shape_*`, `saving_throw_ability`, `attack_roll`, `damage_roll`, `damage_types` and
+the options' numbers — Open5e's machine-readable restatement of the description, which is kept whole.
 
 Magic items → `item_type` (Open5e category), `rarity`, `magical: true`, `attunement`, and from the base weapon or
 armor: `base_item`, `group` (`martial weapon`, `heavy armor`, …), `damage` (`1d8 piercing`), `properties`
@@ -126,10 +126,11 @@ benefit; `tools/open5e/backgrounds.py` (`read_benefits`, shared with the effects
   parser maps the headings back to benefit types, so they stay Open5e's.
 - Unmappable: no benefit of the read types (`no benefits`: Tal'dorei's Fate-Touched has only its feature), or a
   benefit text the reader cannot read whole (`benefit not read: «…»`) that no `BACKGROUND_FIXES` entry covers.
-- `BACKGROUND_FIXES` (`map.py`): hand readings by source key that replace named fields of the reading, each checked
-  against the benefit text and naming only dnd's items (A5E Acolyte's holy symbol: an amulet or a reliquary; Trophy
-  Hunter's donkey or mule and bit and bridle; Elemental Warden's hunting gear: a shortbow and 20 arrows, or a hunting
-  trap; Farmer's mule with saddlebags: a mule and dnd's saddlebags).
+- `BACKGROUND_FIXES` (`backgrounds.py`, applied by `apply_fixes`, which the mapper and the effects tools both call):
+  hand readings by source key that replace named fields of the reading, each checked against the benefit text and
+  naming only dnd's items (A5E Acolyte's holy symbol: an amulet or a reliquary; Trophy Hunter's donkey or mule and bit
+  and bridle; Elemental Warden's hunting gear: a shortbow and 20 arrows, or a hunting trap; Farmer's mule with
+  saddlebags: a mule and dnd's saddlebags).
 - A dnd-sheet background name skips the record, except in an A5E document (`a5e-*`): A5E's Acolyte, Charlatan,
   Criminal, … are other backgrounds, mapped as «<Name> (A5E)» (`A5E_RENAMED_SUFFIX`; `name_en`, `name_uk` and the
   mechanics' `name_en`) and listed in the report with a note. Reprints are settled as for the other kinds (facts: the
@@ -152,28 +153,28 @@ Skipped as dnd-sheet's (`skipped-dnd`): Open5e Originals (a description opening 
 Heroes' Minotaur and Drow with their subspecies), and an English name dnd-sheet shows for a species or subclass (the
 pinned dnd reference, `homebrew.authoring.domain.dnd_reference`).
 
-Species → the species' own numbers, each from one anchored phrase of a trait: `Your Dexterity score increases by 2`
-(and choices: `Your Strength or Dexterity score…`, `you can choose to increase either your Wisdom or Charisma score
-by 1`, `Two different ability scores of your choice increase by 1`, `…, other than Constitution, …`; a number of the
-«Ability Score Increase» trait left unread makes the species unmappable), `walking speed of|is N feet`, `Your size is
-Medium`, darkvision `within N feet` in one sentence (in a «… Darkvision» trait: `see in dim light within N feet`),
-`proficiency in the X (and Y) skill(s)` (a fragment that is no skill: unmappable), the «Languages» trait's `You can
-speak(, read, and write) Common and Elvish` (single-word languages: dnd's keys, and a name dnd has no key for —
-Erina, Mushroomfolk — the species' own language, `languages_custom` `{name_en, name_uk}` with the English in
-`name_uk` (dnd 528a87b, right after `languages_any_standard`, only when there is one); `one other language of your
-choice` / `one extra language` → `languages_any_standard`; `your choice of …`, `either …`, `one of the following …`
-stay text, an effect's `choose` in the overlay; any other fragment, or no such phrase, unmappable), unconditional `You have resistance to|against X damage (and Y damage)` (a
-sentence with `while`, `when`, `if`, … stays text; any other resistance wording unmappable). Typographic apostrophes
-count as `'`. Anything else stays text.
+Species → the species' own numbers, each from one anchored phrase of a trait: `Your Dexterity score increases by 2` (and
+choices: `Your Strength or Dexterity score…`, `you can choose to increase either your Wisdom or Charisma score by 1`,
+`Two different ability scores of your choice increase by 1`, `…, other than Constitution, …`; a number of the «Ability
+Score Increase» trait left unread makes the species unmappable), `walking speed of|is N feet`, `Your size is Medium`,
+darkvision `within N feet` in one sentence (in a «… Darkvision» trait: `see in dim light within N feet`), `proficiency
+in the X (and Y) skill(s)` (a fragment that is no skill: unmappable), the «Languages» trait's `You can speak(, read, and
+write) Common and Elvish` (single-word languages: dnd's keys, and a name dnd has no key for — Erina, Mushroomfolk — the
+species' own language, `languages_custom` `{name_en, name_uk}` with the English in `name_uk` (dnd 528a87b, right after
+`languages_any_standard`, only when there is one); `one other language of your choice` / `one extra language` →
+`languages_any_standard`; `your choice of …`, `either …`, `one of the following …` stay text, an effect's `choose` in
+the overlay; any other fragment, or no such phrase, unmappable), unconditional `You have resistance to|against X damage
+(and Y damage)` (a sentence with `while`, `when`, `if`, … stays text; any other resistance wording unmappable).
+Typographic apostrophes count as `'`. Anything else stays text.
 `mechanics` has exactly dnd-sheet's `required_species` fields (without what the builder writes), with dnd-sheet's
 conventions (`dex`, `size: ["medium"]`, lowercase languages); `data` the compendium's `ability_increases`, `size`,
-`speed`, `subrace_of` (null: a subspecies' parent is `parent_key`). A subspecies holds only its own numbers (`size:
-[]`, `speed: null` when its traits state none). A base species with no size or no walking speed is unmappable (Open5e
-lost them for Mushroomfolk: «determined by its subrace», which its subraces never state); `SPECIES_DEFAULTS` gives
-Darakhul, Gearforged and Mushroomfolk Open5e's own size and speed (owner decision 2026-12-01), Gearforged its own
-language Machine Speech, and Darakhul and Gearforged the language left to the subrace as a hinted pick
-(`languages_custom_any`) with the book's words, which must be in the species' text. A child whose parent ends up not imported (also after the last reprint check) is
-not imported either.
+`speed`, `subrace_of` (null: a subspecies' parent is `parent_key`). A subspecies holds only its own numbers (`size: []`,
+`speed: null` when its traits state none). A base species with no size or no walking speed is unmappable (Open5e lost
+them for Mushroomfolk: «determined by its subrace», which its subraces never state); `SPECIES_DEFAULTS` gives Darakhul,
+Gearforged and Mushroomfolk Open5e's own size and speed (owner decision 2026-12-01), Gearforged its own language Machine
+Speech, and Darakhul and Gearforged the language left to the subrace as a hinted pick (`languages_custom_any`) with the
+book's words, which must be in the species' text. A child whose parent ends up not imported (also after the last reprint
+check) is not imported either.
 Every trait is in the text as `**Name.** text`, except one with an anchored limited use, which is a feature at level
 1.
 
@@ -218,26 +219,26 @@ next to the English batch and runs
 uv run python -m tools.open5e.check content/open5e/<kind>/<document>-NNN.uk.json [--en ENGLISH.en.json]
 ```
 
-which prints `<source_key>: <reason>` per problem and exits 1, or `<file>: записів N, зауважень немає` and 0
-(every path is checked for its English batch first: a usage error exits 2 before anything is printed). It checks:
-records matched by `source_key` (missing, extra, repeated); fields (missing, extra, a non-text field or `name_en`
-changed); and per text: empty; dice and numbers counted both ways (none lost, none added; thousands separators
-dropped, ordinals compared by their number, `3rd` = `3-го`); Markdown link targets (counted) and shape (paragraphs,
-list items, table rows and their `|` counts, headings, `**`, single `*`); Latin-letter words (dice and links aside;
-a Roman numeral only where the English field has it, none in `components`); the glossary's `avoid` patterns and
-homebrew's (any case), a match inside a multi-word dnd-sheet name in any case form allowed; the apostrophe `’`;
-each paragraph of 80+ characters at 60–180% of the English; the sentence count within ±15% (at least one) of the
-English; `name_uk` without parentheses (an A5E background renamed «<Name> (A5E)» keeps that suffix, and only it)
-and equal to dnd-sheet's (overridden) name for a name dnd-sheet has (`SAME_NAME_AS_DND` aside); for a species,
-subclass, spell, item, feat or background, no `name-clash`: its Ukrainian name (case, apostrophes, spaces ignored) is
-not one dnd-sheet shows, nor another record's of the batch or of the other `*.uk.json` next to it; a feature's name
-and text translated, its level and uses unchanged; every species mechanics number in the English text; for a
-background, its equipment unchanged but the entries' `text_uk` (English in the `.en.json`: `не перекладено` while
-it still is, or has no Ukrainian letter; the number rules apply), its feature name (`data.feature` =
-`mechanics.feature`) translated and heading its paragraph (`**<name>:**`); for a species or background, its own
-languages (dnd 528a87b) unchanged but `languages_custom[].name_uk` and `languages_custom_any[].text_uk`, translated
-like the equipment's `text_uk` (`name_en`, `text_en`, `count` byte for byte); `**Choice by the book:**` written
-`**Вибір за книгою:**`, never dropped nor added. Tests: `tests/tools/test_check.py` (a test per rule, correct Ukrainian that must pass,
-the pinned files and overrides, the licenses, the brief's examples).
+which prints `<source_key>: <reason>` per problem and exits 1, or `<file>: записів N, зауважень немає` and 0 (every path
+is checked for its English batch first: a usage error exits 2 before anything is printed). It checks: records matched by
+`source_key` (missing, extra, repeated); fields (missing, extra, a non-text field or `name_en` changed); and per text:
+empty; dice and numbers counted both ways (none lost, none added; thousands separators dropped, ordinals compared by
+their number, `3rd` = `3-го`); Markdown link targets (counted) and shape (paragraphs, list items, table rows and their
+`|` counts, headings, `**`, single `*`); Latin-letter words (dice and links aside; a Roman numeral only where the
+English field has it, none in `components`); the glossary's `avoid` patterns and homebrew's (any case), a match inside a
+multi-word dnd-sheet name in any case form allowed; the apostrophe `’`; each paragraph of 80+ characters at 60–180% of
+the English; the sentence count within ±15% (at least one) of the English; `name_uk` without parentheses (an A5E
+background renamed «<Name> (A5E)» keeps that suffix, and only it) and equal to dnd-sheet's (overridden) name for a name
+dnd-sheet has (`SAME_NAME_AS_DND` aside); for a species, subclass, spell, item, feat or background, no `name-clash`: its
+Ukrainian name (case, apostrophes, spaces ignored) is not one dnd-sheet shows, nor another record's of the batch or of
+the other `*.uk.json` next to it; a feature's name and text translated, its level and uses unchanged; every species
+mechanics number in the English text; for a background, its equipment unchanged but the entries' `text_uk` (English in
+the `.en.json`: `не перекладено` while it still is, or has no Ukrainian letter; the number rules apply), its feature
+name (`data.feature` = `mechanics.feature`) translated and heading its paragraph (`**<name>:**`); for a species or
+background, its own languages (dnd 528a87b) unchanged but `languages_custom[].name_uk` and
+`languages_custom_any[].text_uk`, translated like the equipment's `text_uk` (`name_en`, `text_en`, `count` byte for
+byte); `**Choice by the book:**` written `**Вибір за книгою:**`, never dropped nor added. Tests:
+`tests/tools/test_check.py` (a test per rule, correct Ukrainian that must pass, the pinned files and overrides, the
+licenses, the brief's examples).
 
 Apply only the `*.uk.json` files: `content/open5e` as a whole also holds the English batches and `_excluded/`.

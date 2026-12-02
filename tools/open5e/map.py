@@ -29,7 +29,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
 from pathlib import Path
@@ -42,7 +42,7 @@ from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import SOURCE_FIELDS, parse_record, resolve
 from tools.open5e.backgrounds import LANGUAGES as DND_LANGUAGES
-from tools.open5e.backgrounds import SECRET_LANGUAGES, read_benefits, special
+from tools.open5e.backgrounds import SECRET_LANGUAGES, apply_fixes, read_benefits
 from tools.open5e.common import (
     A5E_RENAMED_SUFFIX,
     AUTHORS,
@@ -1023,79 +1023,8 @@ def _spell_name(text: str) -> str:
 
 # --- backgrounds --------------------------------------------------------------
 
-#: dnd-sheet's `required_background` fields (`contract/mechanics-format.json`), in that order.
-BACKGROUND_FIELDS = (
-    "name_en",
-    "source_id",
-    "edition",
-    "skill_proficiencies",
-    "skill_any",
-    "tool_proficiencies",
-    "tools_any",
-    "languages",
-    "languages_any_standard",
-    "feature",
-    "starting_equipment",
-)
 #: The benefit types `read_benefits` reads; a background with none of them has no mechanics to import.
 READ_BENEFITS = frozenset(("skill_proficiency", "tool_proficiency", "language", "ability_score", "equipment"))
-
-
-def _item(name: str, quantity: int = 1) -> dict:
-    return {"item": name, "quantity": quantity}
-
-
-#: Hand fixes over the reader: exact book readings dnd can name (each item is dnd's, `dnd_names/names.json` `item`),
-#: each checked against the background's own benefit text (Task 4's review). Keyed by the Open5e key; each value
-#: replaces the named fields of the reading (`BackgroundReading`), after the reader. A fix covering a benefit the
-#: reader leaves unread sets the fields it reads and `unread: ()`.
-BACKGROUND_FIXES: dict[str, dict] = {
-    # «Holy symbol (amulet or reliquary), common clothes, robe, and a prayer book, prayer wheel, or prayer beads.»
-    "a5e-ag_acolyte": {
-        "equipment": [
-            {"_": [_item("common clothes"), _item("robes")]},
-            {"a": [_item("amulet")], "b": [_item("reliquary")]},
-            {"a": [special("prayer book")], "b": [special("prayer wheel")], "c": [special("prayer beads")]},
-        ]
-    },
-    # «A donkey or mule with bit and bridle, a set of cold-weather or warm-weather clothes, and a belt pouch
-    # containing 5 gp»
-    "toh_trophy-hunter": {
-        "equipment": [
-            {
-                "_": [
-                    _item("donkey or mule"),
-                    _item("bit and bridle"),
-                    special("cold-weather or warm-weather clothes"),
-                    _item("pouch"),
-                    {"money": {"gp": 5}},
-                ]
-            }
-        ]
-    },
-    # «A staff, hunting gear (a shortbow with 20 arrows, or a hunting trap), a set of traveler's clothes, a belt pouch
-    # containing 10 gp.»
-    "tdcs_elemental-warden": {
-        "equipment": [
-            {"_": [_item("staff"), _item("traveler's clothes"), _item("pouch"), {"money": {"gp": 10}}]},
-            {"a": [_item("shortbow"), _item("arrows (20)")], "b": [_item("hunting trap")]},
-        ]
-    },
-    # «Common clothes, shovel, mule with saddlebags, 5 Supply (rations).»: dnd has saddlebags, not a mule.
-    "a5e-ag_farmer": {
-        "equipment": [
-            {
-                "_": [
-                    _item("common clothes"),
-                    _item("shovel"),
-                    special("mule"),
-                    _item("saddlebags"),
-                    special("5 Supply (rations)"),
-                ]
-            }
-        ]
-    },
-}
 
 
 def map_background(record: dict, document: str) -> dict:
@@ -1111,8 +1040,7 @@ def map_background(record: dict, document: str) -> dict:
     benefits = [benefit for benefit in record.get("benefits") or [] if isinstance(benefit, dict)]
     if not any(benefit.get("type") in READ_BENEFITS for benefit in benefits):
         raise Unmappable("no benefits")
-    reading = read_benefits(benefits, a5e=document.startswith("a5e"))
-    reading = replace(reading, **copy.deepcopy(BACKGROUND_FIXES.get(_str(record.get("key")) or "", {})))
+    reading = apply_fixes(_str(record.get("key")) or "", read_benefits(benefits, a5e=document.startswith("a5e")))
     if reading.unread:
         raise Unmappable("; ".join(f"benefit not read: «{' '.join(text.split())}»" for text in reading.unread))
     mechanics = {
@@ -1128,7 +1056,6 @@ def map_background(record: dict, document: str) -> dict:
         "feature": reading.feature,
         "starting_equipment": reading.equipment,
     }
-    assert tuple(mechanics) == BACKGROUND_FIELDS
     mechanics = with_own_languages(mechanics, [], copy.deepcopy(list(reading.languages_custom_any)))
     paragraphs = [_text(record.get("desc"))]
     for benefit in benefits:

@@ -1,17 +1,15 @@
 """What the effects tools share: the overlay's paths, dnd's keys as the pinned contract lists them, the spells an
 effect may name, how numbers and dice are written, and how a background's benefit lines are read back from its text."""
 
-import copy
 import functools
 import json
 import re
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from homebrew.authoring.domain.dnd_reference import dnd_spells
-from tools.open5e.backgrounds import BackgroundReading, read_benefits
+from tools.open5e.backgrounds import BackgroundReading, apply_fixes, read_benefits
 from tools.open5e.common import OUT_DIR, REPO, SRD_SPELL_NAMES, normalise_name, read_json
-from tools.open5e.map import BACKGROUND_FIXES
 
 #: The pinned contract: shapes, enums and bounds of `effects`, `item_base` and `magic_bonus`.
 SCHEMA = REPO / "contract" / "effects.schema.json"
@@ -62,8 +60,9 @@ BENEFIT_HEADINGS = {
 }
 #: The benefit types an effect comes of: narrowed choices and A5E's ability increase (equipment is dnd's field).
 GRANTING_BENEFITS = ("skill_proficiency", "tool_proficiency", "language", "ability_score")
-#: Where a paragraph with a bold heading starts: the text's start or a blank line.
-_HEADING = re.compile(r"(?:^|\n\n)\*\*(?P<name>[^*\n]+?):\*\*(?: |$)")
+#: Where a paragraph with a bold heading starts: the text's start or a blank line; the heading ends at a space, a line
+#: break or the text's end.
+_HEADING = re.compile(r"(?:^|\n\n)\*\*(?P<name>[^*\n]+?):\*\*(?=\s|$)")
 _DICE = re.compile(r"(\d+)\s*d\s*(\d+)(?:\s*([+-])\s*(\d+))?")
 
 
@@ -233,5 +232,4 @@ def background_reading(record: dict) -> BackgroundReading:
     a5e = str(source.get("document_key") or "").startswith("a5e")
     lines = background_benefits(draft.get("text_uk") or "")
     benefits = [benefit for benefit in lines if benefit["type"] in GRANTING_BENEFITS]
-    reading = read_benefits(benefits, a5e=a5e)
-    return replace(reading, **copy.deepcopy(BACKGROUND_FIXES.get(record.get("source_key") or "", {})))
+    return apply_fixes(record.get("source_key") or "", read_benefits(benefits, a5e=a5e))
