@@ -11,6 +11,7 @@ import pytest
 from authoring.fakes import FixedClock, InMemoryEntryStore, RecordingBus, at
 
 from homebrew.authoring.application.service import SPELL_UNAVAILABLE, AuthoringService
+from homebrew.authoring.domain import dnd_reference
 from homebrew.authoring.domain.build import (
     PARENT_IS_SUBSPECIES,
     PARENT_UNAVAILABLE,
@@ -679,3 +680,54 @@ def test_the_fixture_covers_every_shape():
         "halfling",
         f"homebrew/species/{MUSHROOMFOLK}",
     }
+
+
+# --- review 8b C1: the dnd-key rule holds the subspecies' own languages, not the parent's -------------------------
+
+
+@pytest.mark.parametrize("parent", ["kenku", "tortle", "leonin"])
+def test_a_subspecies_of_a_dnd_species_with_a_non_key_language_builds(contract, parent):
+    """dnd's own kenku (`auran`), tortle (`aquan`) and leonin (`other`) say languages that are not dnd's keys: the
+    merged record has them, but they are the parent's, which the author cannot change."""
+    own = [language for language in dnd_parent(parent).mechanics["languages"] if language not in ("common",)]
+    assert own, parent  # the parent really has a non-key language
+    draft = subspecies(parent, **HALFLING_OWN)
+
+    built = build_records(ENTRY_ID, "species", draft, contract, dnd_parent(parent))
+
+    assert isinstance(built, tuple), built
+    assert set(own) <= set(built[1]["languages"])
+
+
+def test_a_subspecies_of_a_homebrew_parent_with_a_legacy_language_builds(contract):
+    """A homebrew species published before dnd 528a87b with a free-text language: its subspecies still publishes."""
+    parent = parent_species(languages=["common", "ignan"])
+    draft = subspecies("homebrew/species/hb-pppppppppp", **{**HALFLING_OWN, "languages": ["elvish"]})
+
+    built = build_records(ENTRY_ID, "species", draft, contract, parent)
+
+    assert isinstance(built, tuple), built
+    assert built[1]["languages"] == ["common", "ignan", "elvish"]
+
+
+@pytest.mark.parametrize("parent", ["kenku", "halfling"])
+def test_a_subspecies_own_non_key_language_is_still_refused(contract, parent):
+    draft = subspecies(parent, **{**HALFLING_OWN, "languages": ["machine speech"]})
+
+    built = build_records(ENTRY_ID, "species", draft, contract, dnd_parent(parent))
+
+    assert isinstance(built, list), built
+    index = len(dnd_parent(parent).mechanics["languages"])
+    assert [problem.path for problem in built] == [f"mechanics.languages.{index}"]
+
+
+def test_no_dnd_species_language_stops_a_subspecies(contract):
+    """Every base species of the pin (the 16 with `auran`, `aquan`, `other`, `choose`, `terran` among them)."""
+    found = {}
+    for key, mechanics in dnd_reference._reference()["species"].items():
+        if mechanics.get("subrace_of"):
+            continue  # dnd's wizard nests one level: a subspecies is no parent
+        built = build_records(ENTRY_ID, "species", subspecies(key, **HALFLING_OWN), contract, dnd_parent(key))
+        if isinstance(built, list):
+            found[key] = [problem.path for problem in built if problem.path.startswith("mechanics.languages")]
+    assert {key: paths for key, paths in found.items() if paths} == {}

@@ -44,8 +44,8 @@ MAX_QUANTITY = 1000
 #: The languages of a species' or background's mechanics (`compendium-format.json` → `homebrew.languages`), held to
 #: the rules of dnd-sheet's `shared/rules.py` (`custom_languages`, `custom_language_picks`, 528a87b): `languages`
 #: dnd's keys only, a record's own language `{name_en, name_uk}`, a hinted pick `{count, text_uk, text_en?}`; every
-#: text not blank and at most `MAX_LANGUAGE_TEXT` characters (stripped, as dnd reads it), a count
-#: 1..`MAX_LANGUAGE_PICKS`.
+#: text but `text_en` (dnd ignores it) not blank and at most `MAX_LANGUAGE_TEXT` characters (stripped, as dnd reads
+#: it), a count 1..`MAX_LANGUAGE_PICKS`.
 OWN_LANGUAGE_KEYS = (("name_en", "name_uk"), ())
 LANGUAGE_PICK_KEYS = (("count", "text_uk"), ("text_en",))
 MAX_LANGUAGE_TEXT = 60
@@ -912,7 +912,10 @@ def _languages_check(spec: dict, keys: list[str]) -> Callable[[dict], list[Probl
 
 def _language_field(key: str, value: Any) -> str | None:
     """What is wrong with one field of an own language or a hinted pick, or None: `count` a whole number
-    1..`MAX_LANGUAGE_PICKS`, a text not blank and at most `MAX_LANGUAGE_TEXT` characters once stripped."""
+    1..`MAX_LANGUAGE_PICKS`; `text_en` any string (dnd never reads it, and `limits` does not name it: the book's
+    English hint may be long); every other text not blank and at most `MAX_LANGUAGE_TEXT` characters once stripped."""
+    if key == "text_en":
+        return None if isinstance(value, str) else "Має бути рядком"
     if key == "count":
         if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= MAX_LANGUAGE_PICKS:
             return f"Скільки мов — ціле число від 1 до {MAX_LANGUAGE_PICKS}"

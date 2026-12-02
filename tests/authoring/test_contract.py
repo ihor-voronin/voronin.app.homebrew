@@ -1003,8 +1003,7 @@ def test_own_languages_are_not_a_class_field(contract):
         ("languages_custom_any", [{"count": 2}], "mechanics.languages_custom_any.0.text_uk"),
         ("languages_custom_any", [{**DEAD, "text_uk": ""}], "mechanics.languages_custom_any.0.text_uk"),
         ("languages_custom_any", [{**DEAD, "text_uk": "м" * 61}], "mechanics.languages_custom_any.0.text_uk"),
-        ("languages_custom_any", [{**DEAD, "text_en": " "}], "mechanics.languages_custom_any.0.text_en"),
-        ("languages_custom_any", [{**DEAD, "text_en": "d" * 61}], "mechanics.languages_custom_any.0.text_en"),
+        ("languages_custom_any", [{**DEAD, "text_en": 7}], "mechanics.languages_custom_any.0.text_en"),
         ("languages_custom_any", [{**DEAD, "name_uk": "x"}], "mechanics.languages_custom_any.0"),
     ],
 )
@@ -1018,6 +1017,16 @@ def test_a_language_form_dnd_refuses_is_refused(contract, category, field, value
 
     assert paths(problems) == [path]
     assert CYRILLIC.search(problems[0].message_uk)
+
+
+@pytest.mark.parametrize("text_en", ["", " ", "the book's own hint, " * 5])
+def test_text_en_is_any_string_as_dnd_never_reads_it(contract, text_en):
+    """dnd's `custom_language_picks` ignores `text_en` and `limits` names only name_en, name_uk, text_uk: the book's
+    English hint may be long or blank."""
+    compendium, mechanics = records("background")
+    mechanics["languages_custom_any"] = [{**DEAD, "text_en": text_en}]
+
+    assert contract.problems("background", compendium, mechanics) == []
 
 
 def test_sixty_characters_and_ten_picks_are_the_bounds(contract):
