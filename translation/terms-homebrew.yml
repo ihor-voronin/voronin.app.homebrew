@@ -315,6 +315,18 @@ terms:
   uk: Виживання
   variants: []
   note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
+- id: skills.culture
+  group: skills
+  en: Culture
+  uk: Культура
+  variants: []
+  note: 'A5E (Інтелект); dnd frontend/src/labels.ts SKILL_LABELS з 38c3b77'
+- id: skills.engineering
+  group: skills
+  en: Engineering
+  uk: Інженерія
+  variants: []
+  note: 'A5E (Інтелект); dnd frontend/src/labels.ts SKILL_LABELS з 38c3b77'
 - id: languages.common
   group: languages
   en: Common (language)
@@ -436,6 +448,12 @@ terms:
   uk: гриболюдська мова
   variants: []
   note: species toh-002 (Гриболюд)
+- id: languages.thieves-cant
+  group: languages
+  en: Thieves' Cant
+  uk: злодійський жаргон
+  variants: []
+  note: dnd frontend/src/labels.ts (мова з 38c3b77; у переліку мов — малими, як усі мови dnd)
 - id: languages.telepathy
   group: languages
   en: telepathy; telepathically
