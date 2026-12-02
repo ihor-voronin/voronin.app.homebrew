@@ -12,7 +12,11 @@ result row's chips:
   - an item's `attunement`, `charges` (bools), `magic_bonus` (1–3, when it has one), `base` (`BASE_KINDS`) and
     `base_key` (dnd's key, display only);
   - `gives`: what the result row shows (`{"grants": [≤ MAX_CHIPS short grants], "more": n, "charges"?: {max, on}}`),
-    when the sheet applies anything.
+    when the sheet applies anything;
+  - a background's `skills` (decision D5: its mechanics' fixed `skill_proficiencies` and every skill a skill
+    proficiency names, in `keys` or a `choose.from` list), a feat's `abilities` (D6: an `ability` grant's `ability`
+    and `choose.from`, «any» is all six) and a species' `darkvision` (D7: `mechanics.darkvision > 0` or a darkvision
+    `sense` grant) — sorted lists of `SKILLS` and `ABILITIES` keys, a bool (plan 2026-12-02-catalog-facets, Task 2).
 Pure: plain dicts in, plain dicts out."""
 
 from collections.abc import Iterable, Mapping, Sequence
@@ -42,6 +46,30 @@ COVERAGES = ("full", "partial", "none")
 #: `data.item_base.kind`.
 BASE_KINDS = ("armor", "shield", "weapon", "ammunition", "other")
 MAGIC_BONUSES = (1, 2, 3)
+#: dnd's skills and abilities (`contract/mechanics-format.json` → `rules`): its 18 skills and culture, engineering.
+SKILLS = (
+    "athletics",
+    "acrobatics",
+    "sleight_of_hand",
+    "stealth",
+    "arcana",
+    "history",
+    "investigation",
+    "nature",
+    "religion",
+    "culture",
+    "engineering",
+    "animal_handling",
+    "insight",
+    "medicine",
+    "perception",
+    "survival",
+    "deception",
+    "intimidation",
+    "performance",
+    "persuasion",
+)
+ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
 #: The automatic tags: «рух», «чуття», «заряди», «закляття», «захист», «витратний». No «прокляття»: no record says
 #: it in data (only in prose).
 TAGS = ("movement", "senses", "charges", "spells", "protection", "consumable")
@@ -69,6 +97,9 @@ READ_KEYS = (
     "base",
     "base_key",
     "gives",
+    "skills",
+    "abilities",
+    "darkvision",
 )
 
 #: How many grants the result row shows («+N» for the rest).
@@ -100,10 +131,17 @@ CHIP_LIST = 3
 CHIP_NAME = 60
 
 
-def effect_facets(category: str, item_type: object, data: Mapping, grants: Sequence[Mapping]) -> dict[str, Any]:
+def effect_facets(
+    category: str,
+    item_type: object,
+    data: Mapping,
+    grants: Sequence[Mapping],
+    mechanics: Mapping | None = None,
+) -> dict[str, Any]:
     """The effect facets of a record: `data` is its `data` (the `effects_slice` keys suffice), `grants` what
-    `record_effects` gives for it, `item_type` an item's `data.item_type`. Nothing for a kind outside
-    `EFFECT_KINDS`."""
+    `record_effects` gives for it, `item_type` an item's `data.item_type`, `mechanics` its mechanics record's keys
+    (the slice's `mechanics`: a background's `skill_proficiencies`, a species' `darkvision`). Nothing for a kind
+    outside `EFFECT_KINDS`."""
     if category not in EFFECT_KINDS:
         return {}
     shown = [found["grant"] for found in grants if isinstance(found.get("grant"), Mapping)]
@@ -142,7 +180,47 @@ def effect_facets(category: str, item_type: object, data: Mapping, grants: Seque
                 "on": recharge.get("on") if isinstance(recharge, Mapping) else None,
             }
         facets["gives"] = gives
+    mechanics = mechanics or {}
+    if category == "background":
+        facets["skills"] = _skills(mechanics.get("skill_proficiencies"), shown)
+    elif category == "feat":
+        facets["abilities"] = _abilities(shown)
+    elif category == "species":
+        facets["darkvision"] = _darkvision(mechanics.get("darkvision"), shown)
     return facets
+
+
+def _darkvision(feet: object, grants: Iterable[Mapping]) -> bool:
+    """D7: the mechanics' darkvision is more than 0 feet, or a `sense` grant gives darkvision."""
+    if isinstance(feet, int) and not isinstance(feet, bool) and feet > 0:
+        return True
+    return any(grant.get("type") == "sense" and grant.get("sense") == "darkvision" for grant in grants)
+
+
+def _skills(fixed: object, grants: Iterable[Mapping]) -> list[str]:
+    """D5: the fixed skills and every skill a skill proficiency names (`keys`, a `choose.from` list; «any» names
+    none), `SKILLS` only, sorted."""
+    named = list(fixed) if isinstance(fixed, list) else []
+    for grant in grants:
+        if grant.get("type") != "proficiency" or grant.get("category") != "skill":
+            continue
+        choose = grant.get("choose")
+        for listed in (grant.get("keys"), choose.get("from") if isinstance(choose, Mapping) else None):
+            named += listed if isinstance(listed, list) else []
+    return sorted({skill for skill in named if isinstance(skill, str) and skill in SKILLS})
+
+
+def _abilities(grants: Iterable[Mapping]) -> list[str]:
+    """D6: every ability an `ability` grant raises or sets, or offers to choose («any»: all six), sorted."""
+    named: list[object] = []
+    for grant in grants:
+        if grant.get("type") != "ability":
+            continue
+        named.append(grant.get("ability"))
+        choose = grant.get("choose")
+        options = choose.get("from") if isinstance(choose, Mapping) else None
+        named += list(ABILITIES) if options == "any" else options if isinstance(options, list) else []
+    return sorted({ability for ability in named if isinstance(ability, str) and ability in ABILITIES})
 
 
 def _blocks(data: Mapping) -> Iterable[Mapping]:

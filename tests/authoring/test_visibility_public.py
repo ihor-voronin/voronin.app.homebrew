@@ -135,7 +135,14 @@ def test_public_entries_only_public_published_unarchived() -> None:
     assert found.id == wanted
     assert (found.category, found.latest_version, found.show_author) == ("spell", 1, True)
     assert (found.name_uk, found.name_en) == (SPELL["name_uk"], SPELL["name_en"])
-    assert found.facets == {"level": 2, "school": "evocation"}
+    assert found.facets == {  # what the catalog's filters read, as the record has it
+        "level": 2,
+        "school": "evocation",
+        "classes": ["sorcerer", "wizard"],
+        "ritual": False,
+        "concentration": False,
+        "casting_time": "1 дія",
+    }
     assert (found.text_uk, found.effects_record) == (None, None)  # the list loads no bodies
     one = service.public_entry(wanted)
     assert one == replace(found, text_uk=one.text_uk, effects_record=one.effects_record)

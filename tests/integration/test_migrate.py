@@ -26,8 +26,18 @@ ALL = [
     "0006_catalog_game_system",
     "0007_catalog_search_popular",
     "0008_catalog_effect_facets",
+    "0009_catalog_author_handle",
 ]
-TABLES = ["catalog_entries", "entries", "entry_sources", "entry_versions", "library_saves", "sessions", "users"]
+TABLES = [
+    "catalog_author_handles",
+    "catalog_entries",
+    "entries",
+    "entry_sources",
+    "entry_versions",
+    "library_saves",
+    "sessions",
+    "users",
+]
 SOURCE_ROW = (
     "INSERT INTO entry_sources (entry_id, source_key, document_key, document_title, publisher, authors, "
     "game_system, license, url, imported_at) "

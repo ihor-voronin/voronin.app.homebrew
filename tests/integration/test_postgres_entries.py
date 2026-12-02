@@ -12,6 +12,7 @@ from pathlib import Path
 
 import psycopg
 import pytest
+from authoring.fakes import InMemoryEntryStore
 from authoring.feature_texts import BLANK_TEXTS, NOT_BLANK_TEXTS
 from conftest import Postgres
 
@@ -141,7 +142,7 @@ def test_public_entries(store: PostgresEntryStore) -> None:
     assert [p.id for p in found] == [ids["e"], ids["f"], ids["g"]]  # newest publication first, then by id
     e, f, g = found
     assert (e.name_uk, e.latest_version, e.published_at, e.show_author) == ("Нова", 2, late, False)
-    assert e.facets == {"level": 2, "school": "evocation"}
+    assert e.facets == {"level": 2, "school": "evocation", "ritual": False}  # the record's keys only
     assert (f.name_uk, f.name_en) == ("Назва", "Name")
     assert (g.name_en, g.facets) == (None, {"rarity": "rare", "type": "wondrous item"})
     one = store.public_entry(ids["e"])  # one entry: its description and effects' slice too
@@ -543,3 +544,91 @@ def test_two_concurrent_publishes_of_one_name_one_refused(store: PostgresEntrySt
     assert refused.name == "Інеєрод"
     assert len(store.public_names("species")) == 1
     assert sum(store.latest(entry_id) is not None for _, entry_id in entries) == 1
+
+
+def test_public_entries_pick_each_kinds_keys_as_the_fake_does(store: PostgresEntryStore) -> None:
+    """The kind keys the catalog's filters read (plan 2026-12-02-catalog-facets, Task 1), picked out of the jsonb in
+    SQL with their JSON types (a list, a bool, a whole number), and the in-memory store's picks equal to them."""
+    moment = datetime(2026, 11, 30, 9, tzinfo=UTC)
+    compendiums = {
+        "hb-aaaaaaaaaa": (
+            "spell",
+            {
+                "level": 1,
+                "school": "illusion",
+                "classes": ["bard"],
+                "ritual": True,
+                "casting_time": "1 реакція, яку ви виконуєте, коли істота у межах 60 футів чарує закляття",
+            },
+        ),
+        "hb-aaaaaaaaab": ("spell", {"level": 0, "classes": None, "ritual": False, "concentration": True}),
+        "hb-aaaaaaaaac": ("species", {"subrace_of": None, "size": "small", "speed": 25, "homebrew": {"format": 2}}),
+        "hb-aaaaaaaaad": ("species", {"subrace_of": "elf", "size": None, "speed": "fast"}),
+        "hb-aaaaaaaaae": ("feat", {"prerequisite": "Сила 13"}),
+        "hb-aaaaaaaaaf": ("feat", {"prerequisite": None}),
+        "hb-aaaaaaaaaj": ("feat", {"prerequisite": BLANK_TEXTS[-1]}),  # blank as Python's `strip()` says
+        "hb-aaaaaaaaak": ("feat", {"prerequisite": 13}),  # not a text
+        "hb-aaaaaaaaam": ("feat", {"prerequisite": NOT_BLANK_TEXTS[2]}),  # a zero-width space is not blank
+        "hb-aaaaaaaaal": ("spell", {"casting_time": "  1  дія", "concentration": False}),
+        "hb-aaaaaaaaag": ("optionalfeature", {"feature_type": ["maneuver"], "prerequisite": "Воїн 3"}),
+        "hb-aaaaaaaaah": ("item", {"item_type": "ring", "rarity": "rare", "size": "tiny"}),
+        "hb-aaaaaaaaai": ("background", {"feature": "Притулок"}),
+    }
+    fake = InMemoryEntryStore()
+    for entry_id, (category, data) in compendiums.items():
+        for target in (store, fake):
+            target.create(replace(new_entry(entry_id, visibility=Visibility.PUBLIC), category=category))
+            target.add_version(EntryVersion(entry_id, 1, {"name_uk": entry_id, "data": data}, None, "h", moment))
+
+    found = {p.id: p.facets for p in store.public_entries()}
+
+    assert found == {
+        "hb-aaaaaaaaaa": {
+            "level": 1,
+            "school": "illusion",
+            "classes": ["bard"],
+            "ritual": True,
+            "casting_time": "1 реакція, яку ви виконуєте, кол",  # the first `CAST_PREFIX` characters only
+        },
+        "hb-aaaaaaaaab": {"level": 0, "ritual": False, "concentration": True},
+        "hb-aaaaaaaaac": {"format": 2, "size": "small", "speed": 25},
+        "hb-aaaaaaaaad": {"subrace_of": "elf"},  # not a whole number: no speed
+        "hb-aaaaaaaaae": {"prerequisite": True},  # whether it has one, never the text
+        "hb-aaaaaaaaaf": {"prerequisite": False},
+        "hb-aaaaaaaaaj": {"prerequisite": False},
+        "hb-aaaaaaaaak": {"prerequisite": False},
+        "hb-aaaaaaaaam": {"prerequisite": True},
+        "hb-aaaaaaaaal": {"casting_time": "  1  дія", "concentration": False},
+        "hb-aaaaaaaaag": {"feature_type": ["maneuver"]},
+        "hb-aaaaaaaaah": {"rarity": "rare", "type": "ring"},
+        "hb-aaaaaaaaai": {},
+    }
+    assert {p.id: p.facets for p in fake.public_entries()} == found
+
+
+def test_public_entry_reads_the_mechanics_keys_of_the_slice(store: PostgresEntryStore) -> None:
+    """`EFFECTS_SLICE` carries the version's mechanics keys the catalog reads (a background's fixed skills, a
+    species' darkvision) as `effects_slice` does; nothing of a record without them."""
+    moment = datetime(2026, 11, 30, 9, tzinfo=UTC)
+    records = {
+        "hb-aaaaaaaaaa": ("background", {"skill_proficiencies": ["stealth", "insight"], "languages": ["elvish"]}),
+        "hb-aaaaaaaaab": ("species", {"darkvision": 60, "speed": 30, "skill_proficiencies": []}),
+        "hb-aaaaaaaaac": ("species", {"darkvision": None}),
+        "hb-aaaaaaaaad": ("feat", None),
+    }
+    for entry_id, (category, mechanics) in records.items():
+        compendium = {"name_uk": entry_id, "data": {}}
+        store.create(replace(new_entry(entry_id, visibility=Visibility.PUBLIC), category=category))
+        store.add_version(EntryVersion(entry_id, 1, compendium, mechanics, "h", moment))
+
+    for entry_id, (_, mechanics) in records.items():
+        assert store.public_entry(entry_id).effects_record == effects_slice({"data": {}}, mechanics), entry_id
+    assert store.public_entry("hb-aaaaaaaaab").effects_record["mechanics"] == {
+        "darkvision": 60,
+        "skill_proficiencies": [],
+    }
+    fake = InMemoryEntryStore()
+    for entry_id, (category, mechanics) in records.items():
+        fake.create(replace(new_entry(entry_id, visibility=Visibility.PUBLIC), category=category))
+        fake.add_version(EntryVersion(entry_id, 1, {"name_uk": entry_id, "data": {}}, mechanics, "h", moment))
+        assert fake.public_entry(entry_id).effects_record == store.public_entry(entry_id).effects_record

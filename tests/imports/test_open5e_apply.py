@@ -11,6 +11,7 @@ from identity.identity_fakes import fake_deps
 
 from homebrew.authoring.application.service import AuthoringService
 from homebrew.authoring.domain.entry import EntrySource, source_entry_id
+from homebrew.catalog.domain.catalog import CatalogQuery
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
 from homebrew.imports.open5e import (
     EXIT_ABORTED,
@@ -33,6 +34,7 @@ from tools.open5e.common import INCLUDED
 #: The repository's license texts, as the image carries them.
 LICENSES = license_texts(repo_licenses_dir())
 
+REPO = Path(__file__).resolve().parents[2]
 DRAFTS = Path(__file__).resolve().parents[1] / "authoring" / "fixtures"
 SOURCE = {
     "document_key": "deepm",
@@ -974,3 +976,26 @@ def test_a_wave1_ref_to_an_entry_that_is_no_spell_is_rejected_with_the_key(w: Wo
         assert f"{batch}: created 0, updated 0, unchanged 0, rejected 2" in out
         assert f"  rejected {ITEMS[0]}: data.effects.grants.0.spell: запис {feat} не заклинання, а feat" in out
         assert f"  rejected {ITEMS[1]}: data.effects.grants.0.spell: запис {item} не заклинання, а item" in out
+
+
+#: The committed Open5e species without darkvision once built: Gearforged and its chassis subspecies. Every other one
+#: sees in the dark, a subspecies by its parent's (the builder merges darkvision as the larger, `merge_subspecies`).
+NO_DARKVISION = {"Gearforged", "Dwarf Chassis", "Gnome Chassis", "Human Chassis", "Kobold Chassis"}
+
+
+def test_imported_subspecies_of_a_species_with_darkvision_have_it_in_the_catalog(w: World) -> None:
+    """Catalog facets D7 on the import's own path: the catalog reads the built version, whose mechanics a subspecies
+    shares with its parent (Malkin of Catfolk, a heritage of Darakhul…), so `?darkvision=0` lists none that sees in the
+    dark even though the subspecies' own draft says 0."""
+    code, out, _ = w.run(*sorted((REPO / "content" / "open5e" / "species").glob("*.uk.json")))
+    assert code == EXIT_OK, out
+
+    rows = w.catalog.search(CatalogQuery(kind="species"), 100).items
+    seeing = {row.name_en for row in rows if row.facets.get("darkvision") is True}
+    blind = {row.name_en for row in rows if row.facets.get("darkvision") is False}
+
+    assert len(rows) == 32
+    assert blind == NO_DARKVISION
+    assert len(seeing) == 27
+    assert {"Malkin", "Pantheran", "Ravenfolk", "Uncorrupted", "Morel", "Acid Cap"} <= seeing
+    assert all(row.facets["subrace"] == "sub" for row in rows if row.name_en in {"Malkin", "Ravenfolk"})

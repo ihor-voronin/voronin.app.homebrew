@@ -2,8 +2,12 @@
 // need a session and answer 401 `sign_in_required` without one, which the page shows as a prompt, not an error.
 // `in_text=1` searches the descriptions too (name matches first; without `q` the server ignores it); `sort` is `new`
 // (the default: with `q` the best matches first), `name` or `popular` (fewer than 5 players count as none). The effect
-// filters (`effect`, `coverage`, `tag`, `spell`; an item's `attunement`, `charges`, `magic_bonus`, `base`) are sent only
-// for the kinds that take them; each item says what it gives (`gives`).
+// filters (`effect`, `coverage`, `tag`, `spell`; an item's `attunement`, `charges`, `magic_bonus`, `base`), the kind
+// filters (a spell's `school`, `class`, `ritual`, `concentration`, `cast`; an item's `type`; a subclass's `class`; a
+// species' `subrace`, `size`, `speed`, `darkvision`; a feat's `prerequisite`, `ability`; an optional feature's
+// `feature_type`; a background's `skill`) and any kind's `source`, `system` and `author` are sent only for the kinds
+// that take them (the server's `kind_facets.filters_of`; anything else is a 422); each item says what it gives
+// (`gives`) and, when it shows its author, the author's public handle (`author_handle`, what `?author=` takes).
 // `GET /api/v1/catalog/kinds`: how many entries the search lists for each kind alone (the home page's buttons).
 
 import { type Category, request } from "./client";
@@ -29,6 +33,8 @@ export interface CatalogItem {
   /** Ready-made Ukrainian («Закляття, 1-й рівень, втілення»): shown as it is. */
   line: string;
   author: string | null;
+  /** The author's public handle (what `?author=` takes); `null` when the entry hides its author. */
+  author_handle?: string | null;
   version: number;
   /** Open5e's game system of an open material (`5e-2014`, `a5e`, `5e-2024`); `null` for a user's entry. */
   game_system?: string | null;
@@ -67,6 +73,30 @@ export interface CatalogParams {
   charges?: "1" | "0" | null;
   magic_bonus?: "1" | "2" | "3" | null;
   base?: string | null;
+  /** A spell's school, list (`class`: also a subclass's class), `ritual`, `concentration` (`1` / `0`), casting time. */
+  school?: string | null;
+  class?: string | null;
+  ritual?: "1" | "0" | null;
+  concentration?: "1" | "0" | null;
+  cast?: string | null;
+  /** An item's type. */
+  type?: string | null;
+  /** A species: `base` / `sub`, its size, its walking speed in feet, darkvision (`1` / `0`). */
+  subrace?: string | null;
+  size?: string | null;
+  speed?: string | null;
+  darkvision?: "1" | "0" | null;
+  /** A feat: has a prerequisite (`1` / `0`), an ability it raises. */
+  prerequisite?: "1" | "0" | null;
+  ability?: string | null;
+  /** An optional feature's kind. */
+  feature_type?: string | null;
+  /** A background's skill. */
+  skill?: string | null;
+  /** Any kind: `open` / `players`, the game system, an author's public handle. */
+  source?: string | null;
+  system?: string | null;
+  author?: string | null;
 }
 
 /** The effect filters, in the address's order. */
@@ -74,12 +104,55 @@ export const EFFECT_FILTERS = ["effect", "coverage", "tag", "spell", "attunement
 export type EffectFilter = (typeof EFFECT_FILTERS)[number];
 const COMMON_FILTERS: EffectFilter[] = ["effect", "coverage", "tag", "spell"];
 const ITEM_FILTERS: EffectFilter[] = [...COMMON_FILTERS, "attunement", "charges", "magic_bonus", "base"];
+/** The filters of a kind's own facets (the server's `kind_facets.KIND_FILTERS`), in the address's order. */
+export const KIND_FILTERS = [
+  "school",
+  "class",
+  "ritual",
+  "concentration",
+  "cast",
+  "type",
+  "subrace",
+  "size",
+  "speed",
+  "darkvision",
+  "prerequisite",
+  "ability",
+  "feature_type",
+  "skill",
+] as const;
+export type KindFilter = (typeof KIND_FILTERS)[number];
+/** The filters every kind takes, and «all kinds» too (`kind_facets.ANY_FILTERS`). */
+export const ANY_FILTERS = ["source", "system", "author"] as const;
+export type AnyFilter = (typeof ANY_FILTERS)[number];
+/** Every filter, in the address's order. */
+export const FILTERS = [...EFFECT_FILTERS, ...KIND_FILTERS, ...ANY_FILTERS] as const;
+export type Filter = (typeof FILTERS)[number];
+const OWN_FILTERS: Partial<Record<Category, KindFilter[]>> = {
+  spell: ["school", "class", "ritual", "concentration", "cast"],
+  item: ["type"],
+  subclass: ["class"],
+  species: ["subrace", "size", "speed", "darkvision"],
+  feat: ["prerequisite", "ability"],
+  optionalfeature: ["feature_type"],
+  background: ["skill"],
+};
 
 /** Which effect filters a kind takes (the server's `effect_facets.FILTERS`): a spell none, an item all, the other
  * kinds and «all kinds» the common ones. */
-export function filtersOf(kind: Category | null): EffectFilter[] {
+export function effectFiltersOf(kind: Category | null): EffectFilter[] {
   if (kind === "spell") return [];
   return kind === "item" ? ITEM_FILTERS : COMMON_FILTERS;
+}
+
+/** The filters of the kind's own facets (none without a kind). */
+export function kindFiltersOf(kind: Category | null): KindFilter[] {
+  return (kind && OWN_FILTERS[kind]) || [];
+}
+
+/** Every filter a search of the kind takes (the server's `kind_facets.filters_of`). */
+export function filtersOf(kind: Category | null): Filter[] {
+  return [...effectFiltersOf(kind), ...kindFiltersOf(kind), ...ANY_FILTERS];
 }
 
 /** «Нові» (with a query: the best matches first), «За назвою», «Найчастіше додають». */
@@ -97,7 +170,7 @@ export function catalogQuery(params: CatalogParams): string {
   if (params.kind === "item" && params.rarity) query.set("rarity", params.rarity);
   if (params.in_text) query.set("in_text", "1");
   const allowed = filtersOf(params.kind);
-  for (const name of EFFECT_FILTERS) {
+  for (const name of FILTERS) {
     const value = params[name];
     if (value && allowed.includes(name)) query.set(name, value);
   }

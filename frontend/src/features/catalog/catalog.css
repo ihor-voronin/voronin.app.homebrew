@@ -50,31 +50,6 @@
   flex: none;
 }
 
-/* «Що дає на листі»: the effect filters, folded until opened */
-.app-effect-filters {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.app-effect-filters > summary {
-  cursor: pointer;
-  font-weight: 500;
-  min-height: var(--control-height);
-  display: flex;
-  align-items: center;
-}
-
-.app-effect-filters[open] > summary {
-  margin-bottom: var(--space-3);
-}
-
-.app-effect-filters-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
-}
-
 /* A result's chips: what it gives, in short */
 .app-row-en {
   display: block;
@@ -118,14 +93,92 @@
     max-width: none;
   }
 
-  .app-effect-filters-grid {
-    grid-template-columns: 1fr;
-  }
-
   /* The kinds row runs off the right edge: it fades there, so a phone shows there is more to swipe to */
   .app-kinds {
     padding-right: var(--space-6);
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-6)), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - var(--space-6)), transparent);
+  }
+}
+
+/* The filters' sections («Властивості й джерело», «Що дає на листі»), folded until opened */
+.app-filter-group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.app-filter-group > summary {
+  cursor: pointer;
+  font-weight: 500;
+  min-height: var(--control-height);
+  display: flex;
+  align-items: center;
+}
+
+.app-filter-group[open] > summary {
+  margin-bottom: var(--space-3);
+}
+
+.app-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+/* The active author and the phrases of the query that can be a filter: chips that wrap */
+.app-catalog-chips {
+  flex-wrap: wrap;
+}
+
+.app-catalog-chips > .vo-chip {
+  height: auto;
+  min-height: var(--control-height-sm);
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+
+/* A result: the name links to the card over the whole row; the author's name is a link above it */
+.app-result {
+  position: relative;
+}
+
+.app-result:hover {
+  background: var(--surface-raised);
+}
+
+.app-result-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-result-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.app-result-link:focus-visible {
+  outline: none;
+}
+
+/* The ring on the overlay, so it rings the whole row without `:has()` */
+.app-result-link:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* A taller tap target for the author's name: an inline box's padding does not move the line, and a long name still
+   wraps */
+.app-result-author {
+  position: relative;
+  z-index: 1;
+  padding-block: 6px;
+}
+
+@media (max-width: 520px) {
+  .app-filter-grid {
+    grid-template-columns: 1fr;
   }
 }
