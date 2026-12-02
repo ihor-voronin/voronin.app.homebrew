@@ -399,12 +399,15 @@ def _parts(text: str) -> list[str | list[str]]:
         if not part.lower().startswith("or "):
             out.append(part)
             continue
-        start = len(out)
-        while start > 0 and isinstance(out[start - 1], str):
+        start, led = len(out), False
+        while start > 0 and isinstance(out[start - 1], str) and not led:
             start -= 1
-            if _LEADS.match(str(out[start])):
-                break
+            led = bool(_LEADS.match(str(out[start])))
         run = [*map(str, out[start:]), part]
+        if not led and len(run) > 3:
+            # No «a»/«an»/«and» says where the pick starts («Common clothes, dagger, mace, or spear»): the first
+            # parts may be given, not options. Not guessed.
+            raise _Unread
         del out[start:]
         members = [re.sub(r"^(?:and|or) ", "", member, flags=re.IGNORECASE) for member in run]
         # A choice only of dnd's items or short names («prayer book, prayer wheel, or prayer beads»); «a collection

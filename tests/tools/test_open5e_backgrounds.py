@@ -519,3 +519,28 @@ def test_a_whole_record_reads_as_the_sum_of_its_benefits():
         "one skill of your choice that the spirit has imparted to you; two languages of your choice, one of which is "
         "the spirit's native language; +1 to Wisdom and +1 to one other ability score."
     )
+
+
+@pytest.mark.parametrize(
+    "desc",
+    [
+        "Common clothes, dagger, mace, or spear.",  # where the pick starts is not written: common clothes may be given
+        "A club, handaxe, or spear, common clothes, dagger, mace, or spear",  # nor when the walk meets an earlier pick
+    ],
+)
+def test_an_or_run_with_no_word_to_start_it_is_unread(desc):
+    reading = equipment(desc)
+    assert (reading.equipment, reading.unread) == ([], (desc,))
+
+
+def test_an_or_run_that_is_the_whole_list_or_starts_at_an_article_is_a_pick():
+    assert equipment("Dagger, mace, or spear").equipment == [
+        {
+            "a": [{"item": "dagger", "quantity": 1}],
+            "b": [{"special": "mace", "quantity": 1}],
+            "c": [{"item": "spear", "quantity": 1}],
+        }
+    ]
+    assert equipment("Common clothes, shovel, and a dagger, mace, or spear").equipment[0] == {
+        "_": [{"item": "common clothes", "quantity": 1}, {"item": "shovel", "quantity": 1}]
+    }
