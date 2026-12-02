@@ -189,6 +189,37 @@ def test_a_value_is_never_a_word():
     assert problems(overlay, record) == ["data.effects.grants.0.value: 2 is not in the English text"]
 
 
+def seven_uses(name: str = "Подих") -> dict:
+    """A feature granted with seven uses a long rest, its sheet text with no number."""
+    return {"id": "feature-1", "type": "feature", "name": name, "uses": 7, "per": "long", "text": "Ви видихаєте."}
+
+
+def test_a_word_states_a_number_only_in_its_own_features_text():
+    """M3: «seven» in one feature's text is no count of another feature's effect (digits stay the record's: 7 is in
+    none of its texts)."""
+    record = copy.deepcopy(record_of("subclass", "toh_ancient-dragons"))
+    tongue, blessing = record["draft"]["features"][:2]
+    blessing["text_uk"] += " You can use this blessing seven times."
+    overlay = proposal(record)
+    overlay["features"][0]["effects"]["grants"].append(seven_uses())
+    assert problems(overlay, record) == ["features.0.effects.grants.1.uses: 7 is not in the English text"]
+
+    tongue["text_uk"] += " You can breathe seven times."
+    assert problems(overlay, record) == []
+
+
+def test_a_word_of_a_feature_states_no_number_of_the_record_block():
+    """M3: the record's own block is held to the record's text; a feature's «seven» is no count of it."""
+    record = copy.deepcopy(record_of("species", "toh_mutated"))
+    record["draft"]["features"][0]["text_uk"] += " You can use this gift seven times."
+    overlay = proposal(record)
+    overlay["effects"] = {"format": 1, "grants": [seven_uses()], "coverage": "partial"}
+    assert problems(overlay, record) == ["data.effects.grants.0.uses: 7 is not in the English text"]
+
+    record["draft"]["text_uk"] += " Your deities answer you seven times."
+    assert problems(overlay, record) == []
+
+
 def test_dice_of_a_text_are_whole_dice():
     text = "11d6 fire, 1d6 + 1 and 1d10, then 2d4 − 1 or 1d8 + 1d4 (3d6)."
     assert dice_of(text) == ["11d6", "1d6+1", "1d10", "2d4-1", "1d8", "1d4", "3d6"]  # no 1d6, 1d1, 1d8+1

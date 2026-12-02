@@ -484,14 +484,28 @@ def _problems(kind: str, draft: Draft) -> set[tuple[str, str]]:
 
 @dataclass(frozen=True)
 class Texts:
-    """The record's English text, as the numbers check reads it: its whole numbers, its words for numbers, its dice
-    (canonical), the numbers it says are negative, and its feature levels."""
+    """The record's English text, as the numbers check reads it: its whole numbers, its words for numbers (the record's
+    own text's and each feature's, M3), its dice (canonical), the numbers it says are negative, and its feature
+    levels."""
 
     digits: frozenset[int]
     words: frozenset[int]
     dice: frozenset[str]
     negatives: frozenset[int]
     levels: frozenset[int]
+    feature_words: tuple[frozenset[int], ...] = ()
+
+    def words_at(self, where: str) -> frozenset[int]:
+        """The words for numbers that may state a number at `where` (M3): a feature's block (`features.<index>.…`)
+        is held to that feature's text, the record's own block (`data.…`) to the record's text; a word elsewhere in
+        the record states nothing there. Digits stay the whole record's."""
+        head, _, rest = where.partition(".")
+        if head != "features":
+            return self.words
+        index = rest.split(".", 1)[0]
+        if not index.isdecimal() or int(index) >= len(self.feature_words):
+            return frozenset()
+        return self.feature_words[int(index)]
 
 
 def _texts(draft: dict) -> Texts:
@@ -499,16 +513,21 @@ def _texts(draft: dict) -> Texts:
     text = " ".join([draft.get("text_uk") or "", *(feature.get("text_uk") or "" for feature in features)])
     words = {**NUMBER_WORDS, **MORE_WORDS}
     words.pop("a"), words.pop("an")
+
+    def words_of(part: str) -> frozenset[int]:
+        return frozenset(words[word] for word in _WORD.findall(part.lower()) if word in words)
+
     negatives = {int(digits) for digits in (*_MINUS.findall(text), *_REDUCED.findall(text))}
     for penalty in _PENALTY.finditer(text):
         negatives |= set(numbers_of(text[max(0, penalty.start() - _NEAR) : penalty.end() + _NEAR]))
     return Texts(
         # A die's count and sides are no number of the text (M1): `1d6` states no 6.
         digits=frozenset(numbers_of(_TEXT_DICE.sub(" ", text))),
-        words=frozenset(words[word] for word in _WORD.findall(text.lower()) if word in words),
+        words=words_of(draft.get("text_uk") or ""),
         dice=frozenset(dice_of(text)),
         negatives=frozenset(negatives),
         levels=frozenset(feature["level"] for feature in features if isinstance(feature.get("level"), int)),
+        feature_words=tuple(words_of(feature.get("text_uk") or "") for feature in features),
     )
 
 
@@ -535,7 +554,7 @@ def _number_problems(overlay: dict, texts: Texts) -> list[str]:
     for where, value in _walk(_effect_values(overlay)):
         key = where.rsplit(".", 1)[-1]
         for number in _stated(value, key):
-            if not _in_text(number, key, texts):
+            if not _in_text(number, key, texts, texts.words_at(where)):
                 problems.append(f"{where}: {number} is not in the English text")
     return problems
 
@@ -558,7 +577,7 @@ def _stated(value: object, key: str) -> list[int | str]:
     return []
 
 
-def _in_text(number: int | str, key: str, texts: Texts) -> bool:
+def _in_text(number: int | str, key: str, texts: Texts, words: frozenset[int]) -> bool:
     if isinstance(number, str):
         return dice(number) == number and number.lower() in texts.dice
     if key in COUNTS and number == 1:
@@ -567,7 +586,7 @@ def _in_text(number: int | str, key: str, texts: Texts) -> bool:
         return True
     if number < 0:
         return -number in texts.negatives
-    return number in texts.digits or (key in WORDED and number in texts.words)
+    return number in texts.digits or (key in WORDED and number in words)
 
 
 def _walk(value: object, where: str = "") -> Iterator[tuple[str, object]]:
