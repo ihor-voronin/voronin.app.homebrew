@@ -6,7 +6,11 @@ is ignored); `sort` is `new` (the default: with `q` the best matches first), `na
 kinds `FILTERS` gives it (without a kind: the common ones); anything else is 422 `invalid`. Each item carries
 `gives`, what its row shows of the effects (`null`: nothing the sheet applies, or not read yet). Author names are
 joined here, at query time, through an injected callable (`app.state.catalog_names`, identity's batched `names`), so
-a rename or a hidden name shows at once."""
+a rename or a hidden name shows at once.
+
+`GET /api/v1/catalog/kinds`: how many entries the catalog lists for each kind (the home page's «Що є в каталозі»), as
+the first page of `GET /api/v1/catalog?kind=…` counts them for a visitor without a session. They are the same for
+everyone, so the 200 is `public, max-age=300`; a 503 or any error is `private, no-store`."""
 
 import re
 import unicodedata
@@ -14,9 +18,9 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Query, Request, Response
 
-from homebrew.catalog.api.errors import NO_STORE, InvalidCatalogQuery
+from homebrew.catalog.api.errors import KINDS_CACHE, NO_STORE, InvalidCatalogQuery
 from homebrew.catalog.api.lines import RARITIES, line
-from homebrew.catalog.api.schemas import CatalogItem, CatalogResponse, gives_of
+from homebrew.catalog.api.schemas import CatalogItem, CatalogKind, CatalogKinds, CatalogResponse, gives_of
 from homebrew.catalog.application.service import MAX_PAGE
 from homebrew.catalog.domain.catalog import ADDED_SHOWN_FROM, CatalogQuery
 from homebrew.catalog.domain.effect_facets import (
@@ -106,6 +110,25 @@ def _filter_value(name: str, value: str) -> object | None:
     return key if key is not None and BOOK_SPELL.fullmatch(key) else None
 
 
+def _unavailable(request: Request) -> Response:
+    """503 `unavailable`: the app runs without a catalog store."""
+    unavailable = problem(
+        503, "Сервіс недоступний", "Каталог зараз недоступний. Спробуйте за хвилину.", "unavailable", request
+    )
+    unavailable.headers.update(NO_STORE)
+    return unavailable
+
+
+@router.get("/kinds", response_model=CatalogKinds)
+def kinds(request: Request, response: Response):
+    catalog = request.app.state.catalog
+    if catalog is None:
+        return _unavailable(request)
+    counts = catalog.kinds()
+    response.headers.update(KINDS_CACHE)
+    return CatalogKinds(kinds=[CatalogKind(kind=kind, count=count) for kind, count in counts])
+
+
 @router.get("", response_model=CatalogResponse)
 def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
     request: Request,
@@ -128,11 +151,7 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
 ):
     catalog = request.app.state.catalog
     if catalog is None:
-        unavailable = problem(
-            503, "Сервіс недоступний", "Каталог зараз недоступний. Спробуйте за хвилину.", "unavailable", request
-        )
-        unavailable.headers.update(NO_STORE)
-        return unavailable
+        return _unavailable(request)
     text = clean_q(q)
     rarity = (rarity or "").strip().lower() or None
     if level is not None and kind != "spell":

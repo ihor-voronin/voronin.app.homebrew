@@ -4,7 +4,7 @@ import logging
 import threading
 from collections.abc import Callable
 
-from homebrew.catalog.domain.catalog import MAX_PAGE, PAGE_SIZE, CatalogPage, CatalogQuery
+from homebrew.catalog.domain.catalog import KINDS, MAX_PAGE, PAGE_SIZE, CatalogPage, CatalogQuery
 from homebrew.catalog.domain.errors import InvalidPage, SignInRequired
 from homebrew.catalog.domain.ports import CatalogStore, PublicEntrySource
 from homebrew.shared.events import (
@@ -125,6 +125,11 @@ class CatalogService:
         if query.page > 1 and not signed_in:
             raise SignInRequired
         return self._store.search(query, PAGE_SIZE)
+
+    def kinds(self) -> list[tuple[str, int]]:
+        """Each of `KINDS`, in that order, with the number of entries the catalog lists for it alone to a visitor
+        without a session: the `total` of that very `search` (same rows, same count), 0 for a kind with none."""
+        return [(kind, self.search(CatalogQuery(kind=kind), signed_in=False).total) for kind in KINDS]
 
 
 def subscribe(bus: EventBus, catalog: CatalogService) -> None:

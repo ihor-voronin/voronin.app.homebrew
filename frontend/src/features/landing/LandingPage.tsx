@@ -1,12 +1,24 @@
+import { useQuery } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
+import { catalogKinds } from "../../api/catalog";
+import type { Category } from "../../api/client";
 import { loginUrl } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
-import { Button, Field, Section, Tag } from "../../brand";
+import { Button, Field, Section } from "../../brand";
 import { useMe } from "../../session";
+import { KindIcon } from "../catalog/KindIcon";
+import { kindOf } from "../kinds";
+import "./landing.css";
 
-const KINDS = ["Клас", "Підклас", "Вид", "Передісторія", "Риса", "Додаткова риса", "Закляття", "Предмет"];
+/** «Що є в каталозі»: the kinds in the landing order (the server's `KINDS`). */
+const HOME_KINDS: readonly Category[] = ["class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item"];
+
+/** 1157 → «1 157»: thousands split by a narrow no-break space (U+202F). */
+export function groupDigits(count: number): string {
+  return String(count).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+}
 
 const STEPS = [
   { title: "Опишіть", text: "Назва, текст і те, що для цього типу записів потрібно за правилами довідника." },
@@ -40,6 +52,34 @@ function CatalogSearch() {
         Шукати
       </Button>
     </form>
+  );
+}
+
+/** Each kind is a link to the catalog's search for it; its count follows once loaded. Without the counts (still loading,
+ * or the request failed) the links work all the same, just without numbers. */
+function CatalogKinds() {
+  // The server caches the counts 5 minutes (`public, max-age=300`): asking again sooner gains nothing.
+  const counts = useQuery({ queryKey: ["catalog-kinds"], queryFn: catalogKinds, retry: false, staleTime: 5 * 60 * 1000 });
+  const countOf = new Map(counts.data?.kinds.map((row) => [row.kind, row.count]));
+  return (
+    <ul className="app-home-kinds">
+      {HOME_KINDS.map((kind) => {
+        const count = countOf.get(kind);
+        return (
+          <li key={kind}>
+            <Link className="vo-btn vo-btn-secondary app-home-kind" to={`/catalog?kind=${kind}`}>
+              <KindIcon kind={kind} />
+              {/* One flex item for the words: a bare text node and a count span would be two, and the button's
+                  inline-flex would drop the count's leading space (the gap alone would sit before « · »). */}
+              <span className="app-home-kind-label">
+                {kindOf(kind)?.singular}
+                {count === undefined ? null : <span className="app-home-kind-count"> · {groupDigits(count)}</span>}
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -80,12 +120,12 @@ export function LandingPage() {
         </div>
       </div>
       <div className="vo-page app-below">
-        <Section id="kinds" title="Що можна створити" lead="Усе, що довідник dnd знає, крім чудовиськ і правил.">
-          <div className="vo-tags">
-            {KINDS.map((kind) => (
-              <Tag key={kind}>{kind}</Tag>
-            ))}
-          </div>
+        <Section
+          id="kinds"
+          title="Що є в каталозі"
+          lead="Усе, що довідник dnd знає, крім чудовиськ і правил. Оберіть, що шукати, — або створіть своє."
+        >
+          <CatalogKinds />
         </Section>
         <Section id="how" title="Як це працює">
           <ol className="vo-stack app-steps">

@@ -119,6 +119,20 @@ describe("CatalogPage", () => {
     expect(paramsOf(new URLSearchParams("kind=spell&level=0")).level).toBe(0);
   });
 
+  it("opens with the kind from the address selected (the home page's kind buttons): its chip and its results", async () => {
+    const story = { ...ITEM, id: "hb-ffffffffff", kind: "background", name_uk: "Мандрівний оповідач", line: "Передісторія" };
+    const fetchMock = open(
+      { ...GUEST, "GET /api/v1/catalog": { status: 200, body: page({ items: [story], total: 1 }) } },
+      "/catalog?kind=background",
+    );
+
+    expect(await screen.findByRole("link", { name: /Мандрівний оповідач/ })).toHaveAttribute("href", "/e/hb-ffffffffff");
+    expect(screen.getByRole("button", { name: "Передісторії" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Закляття" })).toHaveAttribute("aria-pressed", "false");
+    const url = new URL(catalogCalls(fetchMock)[0], "http://x");
+    expect(Object.fromEntries(url.searchParams)).toEqual({ kind: "background" });
+  });
+
   it("kind chips set ?kind= (and toggle it off), dropping the filters of the other kind", async () => {
     const user = userEvent.setup();
     open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=spell&level=2");

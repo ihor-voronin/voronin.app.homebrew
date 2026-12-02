@@ -48,6 +48,19 @@ class CatalogItem(BaseModel):
     gives: CatalogGives | None = None
 
 
+class CatalogKind(BaseModel):
+    #: The category (`class`, …, `item`).
+    kind: str
+    #: How many entries `GET /api/v1/catalog?kind=<kind>` finds (its `total`); 0 is a count too.
+    count: int
+
+
+class CatalogKinds(BaseModel):
+    """«Що є в каталозі»: every kind in the home page's order."""
+
+    kinds: list[CatalogKind]
+
+
 class CatalogResponse(BaseModel):
     items: list[CatalogItem]
     page: int
