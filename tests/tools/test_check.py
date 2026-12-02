@@ -1297,6 +1297,7 @@ def test_source_names_the_commit_and_every_pinned_file():
         "names-override.yml",
         "BRIEF.md",
         "BRIEF-wave2.md",
+        "BRIEF-wave3.md",
         "BRIEF-effects.md",
         "terms-homebrew.yml",
     }
