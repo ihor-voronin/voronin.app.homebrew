@@ -526,6 +526,7 @@ OPEN_SOURCE = EntrySource(
 CREDIT = {
     "document_key": "deepm",
     "document_title": "Deep Magic for 5th Edition",
+    "document_short": "Deep Magic",
     "publisher": "Kobold Press",
     "authors": "Dan Dillon, Chris Harris",
     "game_system": "5e-2014",

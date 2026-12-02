@@ -65,6 +65,7 @@
       "required": [
         "document_key",
         "document_title",
+        "document_short",
         "publisher",
         "authors",
         "game_system",
@@ -80,6 +81,11 @@
         "document_title": {
           "type": "string",
           "minLength": 1
+        },
+        "document_short": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The short book label for a chip (e.g. Tome of Heroes); the document_title for a book without one."
         },
         "publisher": {
           "type": "string",

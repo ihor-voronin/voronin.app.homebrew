@@ -50,7 +50,7 @@ An item has names and the parent only. There is no text and no mechanics; fetch 
 ```
 
 `source` appears on an open material, and `based_on` on a user's fork of one. A credit is `{document_key,
-document_title, publisher, authors, game_system, license, url}`, all strings (`authors` is one string, not a
+document_title, document_short, publisher, authors, game_system, license, url}`, all strings (`document_short` is the short book label for a chip; `authors` is one string, not a
 list); `document_key` anchors `https://homebrew.voronin.app/licenses`.
 
 A homebrew parent (`subrace_of: "homebrew/species/hb-…"`, `class: "homebrew/class/hb-…"`) is public, published

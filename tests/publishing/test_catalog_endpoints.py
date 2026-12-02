@@ -330,6 +330,7 @@ def test_an_open_material_carries_its_credit() -> None:
     body = w.record(entry_id, "version=1").json()
 
     assert body["source"]["document_key"] == "toh"
+    assert body["source"]["document_short"] == "Tome of Heroes"
     assert "based_on" not in body
     jsonschema.validate(body, schema("entry.schema.json"))
 
