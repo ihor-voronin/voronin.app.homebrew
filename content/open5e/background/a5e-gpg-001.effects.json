@@ -1,0 +1,124 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-gpg_cursed",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "arcana",
+                "nature",
+                "religion"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "cha",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-gpg_haunted",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "athletics",
+                "acrobatics",
+                "sleight_of_hand",
+                "stealth",
+                "arcana",
+                "history",
+                "investigation",
+                "nature",
+                "religion",
+                "animal_handling",
+                "insight",
+                "medicine",
+                "perception",
+                "survival",
+                "deception",
+                "intimidation",
+                "performance",
+                "persuasion",
+                "culture",
+                "engineering"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "language",
+            "choose": {
+              "count": 2,
+              "from": "any"
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "wis",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

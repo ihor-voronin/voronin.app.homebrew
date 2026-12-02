@@ -1,0 +1,276 @@
+{
+  "records": [
+    {
+      "source_key": "toh_court-servant",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "alchemist's supplies",
+                "brewer's supplies",
+                "calligrapher's supplies",
+                "carpenter's tools",
+                "cartographer's tools",
+                "cobbler's tools",
+                "cook's utensils",
+                "glassblower's tools",
+                "jeweler's tools",
+                "leatherworker's tools",
+                "mason's tools",
+                "painter's supplies",
+                "potter's tools",
+                "smith's tools",
+                "tinker's tools",
+                "weaver's tools",
+                "woodcarver's tools"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_innkeeper",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "intimidation",
+                "persuasion"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_mercenary-company-scion",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "dice set",
+                "dragonchess set",
+                "playing card set",
+                "three-dragon ante set"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "bagpipes",
+                "drum",
+                "dulcimer",
+                "flute",
+                "horn",
+                "lute",
+                "lyre",
+                "pan flute",
+                "shawm",
+                "viol"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_mercenary-recruit",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "dice set",
+                "dragonchess set",
+                "playing card set",
+                "three-dragon ante set"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_mysterious-origins",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "alchemist's supplies",
+                "brewer's supplies",
+                "calligrapher's supplies",
+                "carpenter's tools",
+                "cartographer's tools",
+                "cobbler's tools",
+                "cook's utensils",
+                "glassblower's tools",
+                "jeweler's tools",
+                "leatherworker's tools",
+                "mason's tools",
+                "painter's supplies",
+                "potter's tools",
+                "smith's tools",
+                "tinker's tools",
+                "weaver's tools",
+                "woodcarver's tools",
+                "bagpipes",
+                "drum",
+                "dulcimer",
+                "flute",
+                "horn",
+                "lute",
+                "lyre",
+                "pan flute",
+                "shawm",
+                "viol"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_northern-minstrel",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "history",
+                "performance"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "bagpipes",
+                "drum",
+                "dulcimer",
+                "flute",
+                "horn",
+                "lute",
+                "lyre",
+                "pan flute",
+                "shawm",
+                "viol"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_scoundrel",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "dice set",
+                "dragonchess set",
+                "playing card set",
+                "three-dragon ante set"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "toh_sentry",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "dice set",
+                "dragonchess set",
+                "playing card set",
+                "three-dragon ante set"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

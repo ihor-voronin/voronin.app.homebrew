@@ -1,0 +1,87 @@
+{
+  "records": [
+    {
+      "source_key": "tdcs_crime-syndicate-member",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "sleight_of_hand",
+                "stealth"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "tool",
+            "choose": {
+              "count": 1,
+              "from": [
+                "thieves' tools",
+                "forgery kit",
+                "disguise kit"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "tdcs_elemental-warden",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "arcana",
+                "survival"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "tdcs_lyceum-student",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 2,
+              "from": [
+                "arcana",
+                "history",
+                "persuasion"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

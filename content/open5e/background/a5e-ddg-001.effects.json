@@ -1,0 +1,197 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ddg_deep-hunter",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "nature",
+                "stealth"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "wis",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ddg_dungeon-robber",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "investigation",
+                "religion"
+              ]
+            }
+          },
+          {
+            "id": "proficiency-2",
+            "type": "proficiency",
+            "category": "language",
+            "choose": {
+              "count": 6,
+              "from": "any"
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "int",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ddg_escapee-from-below",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "perception",
+                "survival"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "con",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "int",
+                "wis",
+                "cha"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-ddg_imposter",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {
+              "count": 1,
+              "from": [
+                "perception",
+                "survival"
+              ]
+            }
+          },
+          {
+            "id": "ability-1",
+            "type": "ability",
+            "ability": "cha",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "ability-2",
+            "type": "ability",
+            "mode": "bonus",
+            "value": 1,
+            "choose": {
+              "count": 1,
+              "from": [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis"
+              ]
+            }
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

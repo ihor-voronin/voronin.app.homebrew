@@ -1,0 +1,1184 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_acolyte",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Acolyte (A5E)",
+        "name_en": "Acolyte (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Wisdom and one other ability score.\n\n**Adventures and Advancement:** In small settlements without other resources, your authority may extend to such matters as settling disputes and punishing criminals. You might also be expected to deal with local outbreaks of supernatural dangers such as fiendish possessions, cults, and the unquiet dead.\nIf you solve several problems brought to you by members of your faith, you may be promoted (or reinstated) within the hierarchy of your order. You gain the free service of up to 4 acolytes, and direct access to your order’s leaders.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Acolyte Connections\n\n|d10|Connection|\n|---|---|\n|1|A beloved high priest or priestess awaiting your return to the temple once you resolve your crisis of faith.|\n|2|A former priest—exposed by you as a heretic—who swore revenge before fleeing.|\n|3|The wandering herald who rescued you as an orphan and sponsored your entry into your temple.|\n|4|The inquisitor who rooted out your heresy (or framed you) and had you banished from your temple.|\n|5|The fugitive charlatan or cult leader whom you once revered as a holy person.|\n|6|Your scandalous friend, a fellow acolyte who fled the temple in search of worldly pleasures.|\n|7|The high priest who discredited your temple and punished the others of your order.|\n|8|The wandering adventurer whose tales of glory enticed you from your temple.|\n|9|The leader of your order, a former adventurer who sends you on quests to battle your god's enemies.|\n|10|The former leader of your order who inexplicably retired to a life of isolation and penance.|\n\n### Acolyte Memento\n\n|d10|Memento|\n|---|---|\n|1|The timeworn holy symbol bequeathed to you by your beloved mentor on their deathbed.|\n|2|A precious holy relic secretly passed on to you in a moment of great danger.|\n|3|A prayer book which contains strange and sinister deviations from the accepted liturgy.|\n|4|A half-complete book of prophecies which seems to hint at danger for your faith—if only the other half could be found!|\n|5|A gift from a mentor: a book of complex theology which you don't yet understand.|\n|6|Your only possession when you entered the temple as a child: a signet ring bearing a coat of arms.|\n|7|A strange candle which never burns down.|\n|8|The true name of a devil that you glimpsed while tidying up papers for a sinister visitor.|\n|9|A weapon (which seems to exhibit no magical properties) given to you with great solemnity by your mentor.|\n|10|A much-thumbed and heavily underlined prayer book given to you by the fellow acolyte you admire most.|\n\n**Equipment:** Holy symbol (amulet or reliquary), common clothes, robe, and a prayer book, prayer wheel, or prayer beads.\n\n**Languages:** One of your choice.\n\n**Skill Proficiencies:** Religion, and either Insight or Persuasion.\n\n**Choice by the book:** one skill from Insight or Persuasion; +1 to Wisdom and +1 to one other ability score.",
+        "data": {
+          "feature": null
+        },
+        "mechanics": {
+          "name_en": "Acolyte (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "religion"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 1,
+          "feature": null,
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "robes",
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "a": [
+                {
+                  "item": "amulet",
+                  "quantity": 1
+                }
+              ],
+              "b": [
+                {
+                  "item": "reliquary",
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "a": [
+                {
+                  "special": "prayer book",
+                  "text_uk": "prayer book",
+                  "quantity": 1
+                }
+              ],
+              "b": [
+                {
+                  "special": "prayer wheel",
+                  "text_uk": "prayer wheel",
+                  "quantity": 1
+                }
+              ],
+              "c": [
+                {
+                  "special": "prayer beads",
+                  "text_uk": "prayer beads",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_acolyte"
+      }
+    },
+    {
+      "source_key": "a5e-ag_artisan",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Artisan",
+        "name_en": "Artisan",
+        "text_uk": "**Ability Score Increases:** +1 to Intelligence and one other ability score.\n\n**Adventures And Advancement:** If you participate in the creation of a magic item (a “master work”), you will gain the services of up to 8 commoner apprentices with the appropriate tool proficiency.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Artisan Connections\n\n|d10|Connection|\n|---|---|\n|1|The cruel master who worked you nearly to death and now does the same to other apprentices.|\n|2|The kind master who taught you the trade.|\n|3|The powerful figure who refused to pay for your finest work.|\n|4|The jealous rival who made a fortune after stealing your secret technique.|\n|5|The corrupt rival who framed and imprisoned your mentor.|\n|6|The bandit leader who destroyed your mentor's shop and livelihood.|\n|7|The crime boss who bankrupted your mentor.|\n|8|The shady alchemist who always needs dangerous ingredients to advance the state of your art.|\n|9|Your apprentice who went missing.|\n|10|The patron who supports your work.|\n\n### Artisan Mementos\n\n|d10|Memento|\n|---|---|\n|1|*Jeweler:* A 10,000 gold commission for a ruby ring (now all you need is a ruby worth 5,000 gold).|\n|2|*Smith:* Your blacksmith's hammer (treat as a light hammer).|\n|3|*Cook:* A well-seasoned skillet (treat as a mace).|\n|4|*Alchemist:* A formula with exotic ingredients that will produce...something.|\n|5|*Leatherworker:* An exotic monster hide which could be turned into striking-looking leather armor.|\n|6|*Mason:* Your trusty sledgehammer (treat as a warhammer).|\n|7|*Potter:* Your secret technique for vivid colors which is sure to disrupt Big Pottery.|\n|8|*Weaver:* A set of fine clothes (your own work).|\n|9|*Woodcarver:* A longbow, shortbow, or crossbow (your own work).|\n|10|*Calligrapher:* Strange notes you copied from a rambling manifesto. Do they mean something?|\n\n**Equipment:** One set of artisan's tools, traveler's clothes.\n\n**Skill Proficiencies:** Persuasion, and either Insight or History.\n\n**Tool Proficiencies:** One type of artisan’s tools or smith’s tools.\n\n**Trade Mark:** When in a city or town, you have access to a fully-stocked workshop with everything you need to ply your trade. Furthermore, you can expect to earn full price when you sell items you have crafted (though there is no guarantee of a buyer).\n\n**Choice by the book:** one skill from Insight or History; one tool from artisan's tools; +1 to Intelligence and +1 to one other ability score.",
+        "data": {
+          "feature": "Trade Mark"
+        },
+        "mechanics": {
+          "name_en": "Artisan",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "persuasion"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Trade Mark",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "equipment_type": "toolArtisan",
+                  "quantity": 1
+                },
+                {
+                  "item": "traveler's clothes",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_artisan"
+      }
+    },
+    {
+      "source_key": "a5e-ag_charlatan",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Charlatan (A5E)",
+        "name_en": "Charlatan (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Charisma and one other ability score.\n\n**Adventures and Advancement:** If you pull off a long-standing impersonation or false identity with exceptional success, you may eventually legally become that person. If you’re impersonating a real person, they might be considered the impostor. You gain any property and servants associated with your identity.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Charlatan Connections\n\n|d10|Connection|\n|---|---|\n|1|A relentless pursuer: an inspector who you once made a fool of.|\n|2|A relentless pursuer: a mark you once cheated.|\n|3|A relentless pursuer: a former partner just out of jail who blames you for everything.|\n|4|A former partner now gone straight who couldn't possibly be coaxed out of retirement.|\n|5|A respected priest or tavernkeeper who tips you off about rich potential marks.|\n|6|The elusive former partner who ratted you out and sent you to jail.|\n|7|A famous noble or politician who through sheer luck happens to bear a striking resemblance to you.|\n|8|The crook who taught you everything and just can't stay out of trouble.|\n|9|A gullible noble who knows you by one of your former aliases, and who always seems to pop up at inconvenient times.|\n|10|A prominent noble who knows you only under your assumed name and who trusts you as their spiritual advisor, tutor, long-lost relative, or the like.|\n\n#### Charlatan Mementos\n\n|d10|Memento|\n|---|---|\n|1|A die that always comes up 6.|\n|2|A dozen brightly-colored \"potions\".|\n|3|A magical staff that emits a harmless shower of sparks when vigorously thumped.|\n|4|A set of fine clothes suitable for nobility.|\n|5|A genuine document allowing its holder one free release from prison for a non-capital crime.|\n|6|A genuine deed to a valuable property that is, unfortunately, quite haunted.|\n|7|An ornate harlequin mask.|\n|8|Counterfeit gold coins or costume jewelry apparently worth 100 gold (DC 15 Investigation check to notice they're fake).|\n|9|A sword that appears more magical than it really is (its blade is enchanted with continual flame and it is a mundane weapon).|\n|10|A nonmagical crystal ball.|\n\n**Many Identities:** You have a bundle of forged papers of all kinds—property deeds, identification papers, love letters, arrest warrants, and letters of recommendation—all requiring only a few signatures and flourishes to meet the current need. When you encounter a new document or letter, you can add a forged and modified copy to your bundle. If your bundle is lost, you can recreate it with a forgery kit and a day’s work.\n\n**Skill Proficiencies:** Deception, and either Culture, Insight, or Sleight of Hand.\n\n**Suggested Equipment:** Common clothes, disguise kit, forgery kit.\n\n**Tool Proficiencies:** Disguise kit, forgery kit.\n\n**Choice by the book:** one skill from Culture, Insight, or Sleight of Hand; +1 to Charisma and +1 to one other ability score.",
+        "data": {
+          "feature": "Many Identities"
+        },
+        "mechanics": {
+          "name_en": "Charlatan (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "deception"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [
+            "disguise kit",
+            "forgery kit"
+          ],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Many Identities",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "disguise kit",
+                  "quantity": 1
+                },
+                {
+                  "item": "forgery kit",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_charlatan"
+      }
+    },
+    {
+      "source_key": "a5e-ag_criminal",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Criminal (A5E)",
+        "name_en": "Criminal (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Dexterity and one other ability score.\n\n**Adventures And Advancement:** If you pull off several successful jobs or heists, you may be promoted (or reinstated) as a leader in your gang. You may gain the free service of up to 8 **bandits** at any time.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Criminal Connections\n\n|d10|Connection|\n|---|---|\n|1|The master criminal who inducted you into your first gang.|\n|2|The cleric or herald who convinced you to use your skills for good (and who may be legally responsible for your continued good behavior).|\n|3|Your sibling or other relative—who also happens to be a representative of the law.|\n|4|The gang of rascals and pickpockets who once called you their leader.|\n|5|The bounty hunter who has sworn to bring you to justice.|\n|6|Your former partner who made off with all the loot after a big score.|\n|7|The masked courier who occasionally gives you jobs.|\n|8|The crime boss to whom you have sworn loyalty (or to whom you owe an enormous debt).|\n|9|The master thief who once stole something precious from you.|\n|10|The corrupt noble who ruined your once-wealthy family.|\n\n#### Criminal Mementos\n\n|d10|Memento|\n|---|---|\n|1|A golden key to which you haven't discovered the lock.|\n|2|A brand that was burned into your shoulder as punishment for a crime.|\n|3|A scar for which you have sworn revenge.|\n|4|The distinctive mask that gives you your nickname (for instance, the Black Mask or the Red Fox).|\n|5|A gold coin which reappears in your possession a week after you've gotten rid of it.|\n|6|The stolen symbol of a sinister organization; not even your fence will take it off your hands.|\n|7|Documents that incriminate a dangerous noble or politician.|\n|8|The floor plan of a palace.|\n|9|The calling cards you leave after (or before) you strike.|\n|10|A manuscript written by your mentor: *Secret Exits of the World's Most Secure Prisons*.|\n\n**Equipment:** Common clothes, dark cloak, thieves' tools.\n\n**Skill Proficiencies:** Stealth, and either Deception or Intimidation.\n\n**Thieves' Cant:** You know thieves' cant: a set of slang, hand signals, and code terms used by professional criminals. A creature that knows thieves' cant can hide a short message within a seemingly innocent statement. A listener who knows thieves' cant understands the message.\n\n**Tool Proficiencies:** Gaming set, thieves' tools.\n\n**Choice by the book:** one skill from Deception or Intimidation; one tool from gaming sets; +1 to Dexterity and +1 to one other ability score.",
+        "data": {
+          "feature": "Thieves' Cant"
+        },
+        "mechanics": {
+          "name_en": "Criminal (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "stealth"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [
+            "thieves' tools"
+          ],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Thieves' Cant",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "special": "dark cloak",
+                  "text_uk": "dark cloak",
+                  "quantity": 1
+                },
+                {
+                  "item": "thieves' tools",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_criminal"
+      }
+    },
+    {
+      "source_key": "a5e-ag_cultist",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Cultist",
+        "name_en": "Cultist",
+        "text_uk": "**Ability Score Increases:** +1 to Intelligence and one other ability score.\n\n**Adventures and Advancement:** Members of your former order may be hunting you for reenlistment, punishment, or both.\nAdditionally, your cult still seeks to open a portal, effect an apotheosis, or otherwise cause catastrophe. Eventually you may have to face the leader of your cult and perhaps even the being you once worshiped.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Cultist Connections\n\n|d10|Connection|\n|---|---|\n|1|The cult leader whom you left for dead.|\n|2|The cleric or herald who showed you the error of your ways.|\n|3|The voice which still speaks to you in dreams.|\n|4|The charismatic cultist whose honeyed words and promises first tempted you.|\n|5|The friend or loved one still in the cult.|\n|6|Your former best friend who now hunts you for your desertion of the cult.|\n|7|The relentless inquisitor who hunts you for your past heresy.|\n|8|The demon which you and your compatriots accidentally unleashed.|\n|9|The self-proclaimed deity who barely escaped from their angry disciples after their magic tricks and fakeries were revealed.|\n|10|The masked cult leader whose identity you never learned, but whose cruel voice you would recognize anywhere.|\n\n#### Cultist Mementos\n\n|d10|Memento|\n|---|---|\n|1|The sinister tattoo which occasionally speaks to you.|\n|2|The cursed holy symbol which appears in your possession each morning no matter how you try to rid yourself of it.|\n|3|The scar on your palm which aches with pain when you disobey the will of your former master.|\n|4|The curved dagger that carries a secret enchantment able only to destroy the being you once worshiped.|\n|5|The amulet which is said to grant command of a powerful construct.|\n|6|A forbidden tome which your cult would kill to retrieve.|\n|7|An incriminating letter to your cult leader from their master (a noted noble or politician).|\n|8|A compass which points to some distant location or object.|\n|9|A talisman which is said to open a gateway to the realm of a forgotten god.|\n|10|The birthmark which distinguishes you as the chosen vessel of a reborn god.|\n\n**Equipment:** Holy symbol (amulet or reliquary), common clothes, robes, 5 torches.\n\n**Forbidden Lore:** When you fail an Arcana or Religion check, you know what being or book holds the knowledge you seek finding the book or paying the being’s price is another matter.\n\n**Languages:** One of your choice.\n\n**Skill Proficiencies:** Religion, and either Arcana or Deception.\n\n**Choice by the book:** one skill from Arcana or Deception; +1 to Intelligence and +1 to one other ability score.",
+        "data": {
+          "feature": "Forbidden Lore"
+        },
+        "mechanics": {
+          "name_en": "Cultist",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "religion"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 1,
+          "feature": "Forbidden Lore",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "special": "holy symbol (amulet or reliquary)",
+                  "text_uk": "holy symbol (amulet or reliquary)",
+                  "quantity": 1
+                },
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "robes",
+                  "quantity": 1
+                },
+                {
+                  "item": "torch",
+                  "quantity": 5
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_cultist"
+      }
+    },
+    {
+      "source_key": "a5e-ag_entertainer",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Entertainer (A5E)",
+        "name_en": "Entertainer (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Charisma and one other ability score.\n\n**Adventures And Advancement:** Some of your admirers will pay you to plead a cause or smear an enemy. If you succeed at several such quests, your fame will grow. You will be welcome at royal courts, which will support you at a rich lifestyle.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Entertainer Connections\n\n|d10|Connection|\n|---|---|\n|1|Your rival, an equally talented performer.|\n|2|The cruel ringleader of the sinister circus where you learned your trade.|\n|3|A noble who wants vengeance for the song you wrote about him.|\n|4|The actor who says that there's always room in their troupe for you and your companions.|\n|5|The noble who owes you a favor for penning the love poems that won their spouse.|\n|6|Your former partner, a slumming noble with a good ear and bad judgment.|\n|7|The rival who became successful and famous by taking credit for your best work.|\n|8|The highly-placed courtier who is always trying to further your career.|\n|9|A jilted lover who wants revenge.|\n|10|The many tavernkeepers and tailors to whom you owe surprisingly large sums.|\n\n#### Entertainer Mementos\n\n|d10|Memento|\n|---|---|\n|1|Your unfinished masterpiece—if you can find inspiration to overcome your writer's block.|\n|2|Fine clothing suitable for a noble and some reasonably convincing costume jewelry.|\n|3|A love letter from a rich admirer.|\n|4|A broken instrument of masterwork quality—if repaired, what music you could make on it!|\n|5|A stack of slim poetry volumes you just can't sell.|\n|6|Jingling jester's motley.|\n|7|A disguise kit.|\n|8|Water-squirting wands, knotted scarves, trick handcuffs, and other tools of a bizarre new entertainment trend: a nonmagical magic show.|\n|9|A stage dagger.|\n|10|A letter of recommendation from your mentor to a noble or royal court.|\n\n**Equipment:** Lute or other musical instrument, costume.\n\n**Pay the Piper:** In any settlement in which you haven't made yourself unpopular, your performances can earn enough money to support yourself and your companions: the bigger the settlement, the higher your standard of living, up to a moderate lifestyle in a city.\n\n**Skill Proficiencies:** Performance, and either Acrobatics, Culture, or Persuasion.\n\n**Choice by the book:** one skill from Acrobatics, Culture, or Persuasion; +1 to Charisma and +1 to one other ability score.",
+        "data": {
+          "feature": "Pay the Piper"
+        },
+        "mechanics": {
+          "name_en": "Entertainer (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "performance"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Pay the Piper",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "equipment_type": "instrumentMusical",
+                  "quantity": 1
+                },
+                {
+                  "item": "costume clothes",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_entertainer"
+      }
+    },
+    {
+      "source_key": "a5e-ag_exile",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Exile",
+        "name_en": "Exile",
+        "text_uk": "**Ability Score Increases:** +1 to Wisdom and one other ability score.\n\n**Adventures And Advancement:** You may occasionally meet others from your native land. Some may be friends, and some dire enemies; few will be indifferent to you. After a few such encounters, you may become the leader of a faction of exiles. Your followers include up to three NPCs of Challenge Rating ½ or less, such as scouts.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Exile Connections\n\n|d10|Connection|\n|---|---|\n|1|The companions who shared your exile.|\n|2|The kindly local who taught you Common.|\n|3|The shopkeeper or innkeeper who took you in and gave you work.|\n|4|The hunters from your native land who pursue you.|\n|5|The distant ruler who banished you until you redeem yourself.|\n|6|The community of fellow exiles who have banded together in a city neighborhood.|\n|7|The acting or carnival troupe which took you in.|\n|8|The suspicious authorities who were convinced you were a spy.|\n|9|Your first friend after your exile: a grizzled adventurer who traveled with you.|\n|10|A well-connected and unscrupulous celebrity who hails from your homeland.|\n\n#### Exile Mementos\n\n|d10|Memento|\n|---|---|\n|1|A musical instrument which was common in your homeland.|\n|2|A memorized collection of poems or sagas.|\n|3|A locket containing a picture of your betrothed from whom you are separated.|\n|4|Trade, state, or culinary secrets from your native land.|\n|5|A piece of jewelry given to you by someone you will never see again.|\n|6|An inaccurate, ancient map of the land you now live in.|\n|7|Your incomplete travel journals.|\n|8|A letter from a relative directing you to someone who might be able to help you.|\n|9|A precious cultural artifact you must protect.|\n|10|An arrow meant for the heart of your betrayer.|\n\n**Equipment:** Traveler's clothes, 10 days rations.\n\n**Fellow Traveler:** You gain an expertise die on Persuasion checks against others who are away from their land of birth.\n\n**Skill Proficiencies:** Survival, and either History or Performance.\n\n**Choice by the book:** one skill from History or Performance; +1 to Wisdom and +1 to one other ability score.",
+        "data": {
+          "feature": "Fellow Traveler"
+        },
+        "mechanics": {
+          "name_en": "Exile",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "survival"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Fellow Traveler",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "traveler's clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "rations (1 day)",
+                  "quantity": 10
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_exile"
+      }
+    },
+    {
+      "source_key": "a5e-ag_farmer",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Farmer",
+        "name_en": "Farmer",
+        "text_uk": "**Ability Score Increases:** +1 to Wisdom and one other ability score.\n\n**Adventures And Advancement:** You left the farm for a reason but you still have an eye for land. If you acquire farming property, estates, or domains, you can earn twice as much as you otherwise would from their harvests, or be supported by your lands at a lifestyle one level higher than you otherwise would be.\n\n**Bit and Bridle:** You know how to stow and transport food. You and one animal under your care can each carry additional Supply equal to your proficiency bonus.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Farmer Connections\n\n|d10|Connection|\n|---|---|\n|1|The landowner who foreclosed on your family land.|\n|2|The thugs who burned your village.|\n|3|The parents who wait for your return.|\n|4|The strange witch to whom your family owes a debt.|\n|5|The retired adventurer who trained you.|\n|6|The druid who—according to the villagers—laid a drought curse on your land.|\n|7|The village bully who threatened to kill you if you ever returned.|\n|8|The evil wizard who will stop at nothing to take your family heirloom.|\n|9|Your elder sibling who left searching for adventure before you did.|\n|10|The dragon whose foul reek has spoiled your countryside.|\n\n#### Farmer Mementos\n\n|d10|Memento|\n|---|---|\n|1|A strange item you dug up in a field: a key, a lump of unmeltable metal, a glass dagger.|\n|2|The bag of beans your mother warned you not to plant.|\n|3|The shovel, pickaxe, pitchfork, or other tool you used for labor. For you it's a one-handed simple melee weapon that deals 1d6 piercing, slashing, or bludgeoning damage.|\n|4|A debt you must pay.|\n|5|A **mastiff**.|\n|6|Your trusty fishing pole.|\n|7|A corncob pipe.|\n|8|A dried flower from your family garden.|\n|9|Half of a locket given to you by a missing sweetheart.|\n|10|A family weapon said to have magic powers, though it exhibits none at the moment.|\n\n**Equipment:** Common clothes, shovel, mule with saddlebags, 5 Supply (rations).\n\n**Skill Proficiencies:** Nature, and either Animal Handling or Survival.\n\n**Tool Proficiencies:** Land vehicles.\n\n**Choice by the book:** one skill from Animal Handling or Survival; +1 to Wisdom and +1 to one other ability score.",
+        "data": {
+          "feature": "Bit and Bridle"
+        },
+        "mechanics": {
+          "name_en": "Farmer",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "nature"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [
+            "vehicles (land)"
+          ],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Bit and Bridle",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "shovel",
+                  "quantity": 1
+                },
+                {
+                  "special": "mule",
+                  "text_uk": "mule",
+                  "quantity": 1
+                },
+                {
+                  "item": "saddlebags",
+                  "quantity": 1
+                },
+                {
+                  "special": "5 Supply (rations)",
+                  "text_uk": "5 Supply (rations)",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_farmer"
+      }
+    },
+    {
+      "source_key": "a5e-ag_folk-hero",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Folk Hero (A5E)",
+        "name_en": "Folk Hero (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Constitution and one other ability score.\n\n**Adventures And Advancement:** Common folk come to you with all sorts of problems. If you fought an oppressive regime, they bring you tales of injustice. If you fought a monster, they seek you out with monster problems. If you solve many such predicaments, you become universally famous, gaining the benefits of your Local Fame feature in every settled land.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Folk Hero Connections\n\n|d10|Connection|\n|---|---|\n|1|The bard whose song made you legendary and who wants a sequel.|\n|2|Your friend, a traveling merchant whose caravan spreads your fame.|\n|3|A deadly enemy: the heir of the oppressive noble you killed.|\n|4|A deadly enemy: the mother of the monster you killed.|\n|5|A deadly enemy: the leader of the bandits you defeated.|\n|6|A deadly enemy: the tyrant you robbed.|\n|7|A kid who wants to follow your footsteps into danger.|\n|8|The jealous rival who wants to best your monster-slaying prowess, daring deeds, prize pie recipe, or whatever else made your famous.|\n|9|A secret admirer: the heir or heiress of the oppressive noble you defeated.|\n|10|The retired adventurer who trained you and is now in a bit of trouble.|\n\n#### Folk Hero Mementos\n\n|d10|Memento|\n|---|---|\n|1|The mask you used to conceal your identity while fighting oppression (you are only recognized as a folk hero while wearing the mask).|\n|2|A necklace bearing a horn, tooth, or claw from the monster you defeated.|\n|3|A ring given to you by the dead relative whose death you avenged.|\n|4|The weapon you wrestled from the leader of the raid on your village.|\n|5|The trophy, wrestling belt, silver pie plate, or other prize marking you as the county champion.|\n|6|The famous scar you earned in your struggle against your foe.|\n|7|The signature weapon which provides you with your nickname.|\n|8|The injury or physical difference by which your admirers and foes recognize you.|\n|9|The signal whistle or instrument which you used to summon allies and spook enemies.|\n|10|Copies of the ballads and poems written in your honor.|\n\n**Equipment:** Any artisan's tools except alchemist's supplies, common clothes.\n\n**Local Fame:** Unless you conceal your identity, you're universally recognized and admired near the site of your exploits. You and your companions are treated to a moderate lifestyle in any settlement within 100 miles of your Prestige Center.\n\n**Skill Proficiencies:** Survival, and either Animal Handling or Nature.\n\n**Tool Proficiencies:** One type of artisan’s tools, one vehicle.\n\n**Choice by the book:** one skill from Animal Handling or Nature; one tool from artisan's tools; one tool from vehicles; +1 to Constitution and +1 to one other ability score.",
+        "data": {
+          "feature": "Local Fame"
+        },
+        "mechanics": {
+          "name_en": "Folk Hero (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "survival"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Local Fame",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "equipment_type": "toolArtisan",
+                  "except": [
+                    "alchemist's supplies"
+                  ],
+                  "quantity": 1,
+                  "text_uk": "any artisan's tools except alchemist's supplies"
+                },
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_folk-hero"
+      }
+    },
+    {
+      "source_key": "a5e-ag_gambler",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Gambler (A5E)",
+        "name_en": "Gambler (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Charisma and one other ability score.\n\n**Adventures And Advancement:** Once you've had more than your fair share of lucky throws, you attract the attention of richer opponents. You add +1 to all your lucky throws. Additionally, you and your friends may be invited to exclusive games with more at stake than money.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Gambler Connections\n1. The mentor you have now surpassed.\n2. The duelist who will never forgive you for fleecing them.\n3. The legendary gambler you aspire to beat.\n4. The friendly rival who always keeps you on your toes.\n5. The noble who publicly accused you of cheating.\n6. An ink-stained academic who wants you to test a risky theory about how to beat the house.\n7. The gang leader who would rather kill you than pay up.\n8. The kid who strives to emulate you.\n9. The cardsharp rival who cheats to win.\n10. The rival who won something from you that you want back.\n\n#### Gambler Mementos\n\n1. Gambling debts owed you by someone who's gone missing.\n2. Your lucky coin that you've always won back after gambling it away.\n3. The deeds to a monster-infested copper mine, a castle on another plane of existence, and several other valueless properties.\n4. A pawn shop ticket for a valuable item—if you can gather enough money to redeem it.\n5. The hard-to-sell heirloom that someone really wants back.\n6. Loaded dice or marked cards. They grant advantage on gambling checks when used, but can be discovered when carefully examined by someone with the appropriate tool proficiency (dice or cards).\n7. An invitation to an annual high-stakes game to which you can't even afford the ante.\n8. A two-faced coin.\n9. A torn half of a card—a long-lost relative is said to hold the other half.\n10. An ugly trinket that its former owner claimed had hidden magical powers.\n\n**Equipment:** Fine clothes, dice set, playing card set.\n\n**Lady Luck:** Each week you may attempt a “lucky throw” to support yourself by gambling. Roll a d6 to determine the lifestyle you can afford with your week's winnings (1–2: poor, 3–5: moderate, 6: rich).\n\n**Skill Proficiencies:** Deception, and either Insight or Sleight of Hand.\n\n**Choice by the book:** one skill from Insight or Sleight of Hand; +1 to Charisma and +1 to one other ability score.",
+        "data": {
+          "feature": "Lady Luck"
+        },
+        "mechanics": {
+          "name_en": "Gambler (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "deception"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Lady Luck",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "fine clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "dice set",
+                  "quantity": 1
+                },
+                {
+                  "item": "playing card set",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_gambler"
+      }
+    },
+    {
+      "source_key": "a5e-ag_guard",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Guard",
+        "name_en": "Guard",
+        "text_uk": "**Ability Score Increases:** +1 to Strength and one other ability score.\n\n**Adventures and Advancement:** When you visit the city or countryside you once patrolled you’re sure to get embroiled in the same politics  that drove you out. Should you stick around righting wrongs, you might accidentally find yourself in a  position of responsibility.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Guard Connections\n\n|d10|Connection|\n|---|---|\n|1|The corrupt guard captain who framed you.|\n|2|The by-the-book guard captain who found you in violation of a regulation.|\n|3|The mighty guard captain who taught you all you know.|\n|4|The informant who tipped you off about criminal activity.|\n|5|The noble or merchant you protected.|\n|6|The comrade or superior officer you admired.|\n|7|The villain who kidnapped the person you were charged to protect.|\n|8|Your betrayer, the one person you didn't think to mistrust.|\n|9|The noble or merchant who had everyone in their pocket.|\n|10|The diviner wizard who could usually provide you with the missing piece of a puzzle.|\n\n#### Guard Mementos\n\n|d10|Memento|\n|---|---|\n|1|Your badge of office, a symbol of an ideal few could live up to.|\n|2|Your badge of office, a symbol of a corrupt system you could no longer stomach.|\n|3|The arrow-damaged prayer book or playing card deck that saved your life.|\n|4|The whiskey flask that stood you in good stead on many cold patrols.|\n|5|Notes about a series of disappearances you would have liked to put a stop to.|\n|6|A broken sword, torn insignia, or other symbol of your disgrace and banishment.|\n|7|A tattoo or insignia marking you as part of an organization of which you are the last member.|\n|8|The fellow guard's last words which you will never forget.|\n|9|A letter you were asked to deliver.|\n|10|A bloodstained duty roster.|\n\n**Equipment:** Common clothes, halberd, uniform.\n\n**Languages:** One of your choice.\n\n**Natural Authority:** Commoners and civilians sometimes assume you are part of a local constabulary force and defer to you.\n\n**Skill Proficiencies:** Intimidation, and either Athletics or Investigation.\n\n**Choice by the book:** one skill from Athletics or Investigation; +1 to Strength and +1 to one other ability score.",
+        "data": {
+          "feature": "Natural Authority"
+        },
+        "mechanics": {
+          "name_en": "Guard",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "intimidation"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 1,
+          "feature": "Natural Authority",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "halberd",
+                  "quantity": 1
+                },
+                {
+                  "special": "uniform",
+                  "text_uk": "uniform",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_guard"
+      }
+    },
+    {
+      "source_key": "a5e-ag_guildmember",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Guildmember",
+        "name_en": "Guildmember",
+        "text_uk": "**Ability Score Increases:** +1 to Constitution and one other ability score.\n\n**Adventures And Advancement:** Once you have completed several quests or endeavors advancing guild business, you may be promoted to guild officer. You gain access to more lucrative contracts. In addition, the guild supports you at a moderate lifestyle without you having to work.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Guildmember Connections\n\n|d10|Connection|\n|---|---|\n|1|Your guild master who occasionally has secret missions for groups which can keep their mouths shut.|\n|2|Members of a rival guild who might or might not stoop to violence.|\n|3|The master who, recognizing your talent, risked all to teach you dangerous guild secrets.|\n|4|The agent of a rival guild who is trying to steal secrets.|\n|5|The jealous teacher who took credit for your work and got you expelled from the guild.|\n|6|The guild quartermaster who stocks goods of dubious legality.|\n|7|The friendly guild officer who always saves you the most interesting assignments.|\n|8|The rivals who always compete for the same guild jobs.|\n|9|The noble who owes you big.|\n|10|Your guild master's ambitious second-in-command who is recruiting allies for a coup.|\n\n#### Guildmember Mementos\n\n|d10|Memento|\n|---|---|\n|1|*Artisans Guild:* An incomplete masterpiece which your mentor never finished.|\n|2|*Entertainers Guild:* An incomplete masterpiece which your mentor never finished.|\n|3|*Explorers Guild:* A roll of incomplete maps each with a reward for completion.|\n|4|*Laborers Guild:* A badge entitling you to a free round of drinks at most inns and taverns.|\n|5|*Adventurers Guild:* A request from a circus to obtain live exotic animals.|\n|6|*Bounty Hunters Guild:* A set of manacles and a bounty on a fugitive who has already eluded you once.|\n|7|*Mages Guild:* The name of a wizard who has created a rare version of a spell that the guild covets.|\n|8|*Monster Hunters Guild:* A bounty, with no time limit, on a monster far beyond your capability.|\n|9|*Archaeologists Guild:* A map marking the entrance of a distant dungeon.|\n|10|*Thieves Guild:* Blueprints of a bank, casino, mint, or other rich locale.|\n\n**Equipment:** One set of artisan's tools or one instrument, traveler's clothes, guild badge.\n\n**Guild Business:** While in a city or town, you can maintain a moderate lifestyle by plying your trade. Furthermore, the guild occasionally informs you of jobs that need doing. Completing such a job might require performing a downtime activity, or it might require a full adventure. The guild provides a modest reward if you're successful.\n\n**Skill Proficiencies:** Two of your choice.\n\n**Tool Proficiencies:** Either one type of artisan’s tools, musical instrument, or vehicle.\n\n**Choice by the book:** two skills of your choice; one tool from artisan's tools, musical instruments, or vehicles; +1 to Constitution and +1 to one other ability score.",
+        "data": {
+          "feature": "Guild Business"
+        },
+        "mechanics": {
+          "name_en": "Guildmember",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Guild Business",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "traveler's clothes",
+                  "quantity": 1
+                },
+                {
+                  "special": "guild badge",
+                  "text_uk": "guild badge",
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "a": [
+                {
+                  "equipment_type": "toolArtisan",
+                  "quantity": 1
+                }
+              ],
+              "b": [
+                {
+                  "equipment_type": "instrumentMusical",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_guildmember"
+      }
+    },
+    {
+      "source_key": "a5e-ag_hermit",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Hermit (A5E)",
+        "name_en": "Hermit (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Wisdom and one other ability score.\n\n**Adventures And Advancement:** Your inner voice may occasionally prompt you to accept certain adventure opportunities or to avoid certain actions. You are free to obey or disobey this voice. Eventually however it may lead you to a special revelation, adventure, or treasure.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Hermit Connections\n\n|d10|Connection|\n|---|---|\n|1|The high priest who banished you to the wilderness until you repent your heresy.|\n|2|The inquisitor who hunts you even through the most solitary wildlands.|\n|3|The supernatural patron whose temptations and gifts you seek to reject.|\n|4|The inner voice you only hear in solitude.|\n|5|The mentor who trained you in silent contemplation—until they mysteriously turned their back on their own teachings.|\n|6|The villain who destroyed the shreds of your original, worldly life.|\n|7|The noble relatives who seek to return you to the life you rejected.|\n|8|The religious superior whose blasphemies scandalized you into fleeing your religious order.|\n|9|The angel who delivered you a prophecy.|\n|10|The mysterious person you glimpsed several times from a distance—unless it was a hallucination.|\n\n#### Hermit Mementos\n\n|d10|Memento|\n|---|---|\n|1|The (possibly unhinged) manifesto, encyclopedia, or theoretical work that you spent so much time on.|\n|2|The faded set of fine clothes you preserved for so many years.|\n|3|The signet ring bearing the family crest that you were ashamed of for so long.|\n|4|The book of forbidden secrets that led you to your isolated refuge.|\n|5|The beetle, mouse, or other small creature which was your only companion for so long.|\n|6|The seemingly nonmagical item that your inner voice says is important.|\n|7|The magic-defying clay tablets you spent years translating.|\n|8|The holy relic you were duty bound to protect.|\n|9|The meteor metal you found in a crater the day you first heard your inner voice.|\n|10|Your ridiculous-looking sun hat.|\n\n**Equipment:** Healer's satchel, herbalism kit, common clothes, 7 days rations, and a prayer book, prayer wheel, or prayer beads.\n\n**Inner Voice:** You occasionally hear a voice—perhaps your conscience, perhaps a higher power—which you have come to trust. It told you to go into seclusion, and then it advised you when to rejoin the world. You think it is leading you to your destiny (consult with your Narrator about this feature.)\n\n**Skill Proficiencies:** Religion, and either Medicine or Survival.\n\n**Tool Proficiencies:** Herbalism kit.\n\n**Choice by the book:** one skill from Medicine or Survival; +1 to Wisdom and +1 to one other ability score.",
+        "data": {
+          "feature": "Inner Voice"
+        },
+        "mechanics": {
+          "name_en": "Hermit (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "religion"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [
+            "herbalism kit"
+          ],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Inner Voice",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "special": "healer's satchel",
+                  "text_uk": "healer's satchel",
+                  "quantity": 1
+                },
+                {
+                  "item": "herbalism kit",
+                  "quantity": 1
+                },
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "rations (1 day)",
+                  "quantity": 7
+                }
+              ]
+            },
+            {
+              "a": [
+                {
+                  "special": "prayer book",
+                  "text_uk": "prayer book",
+                  "quantity": 1
+                }
+              ],
+              "b": [
+                {
+                  "special": "prayer wheel",
+                  "text_uk": "prayer wheel",
+                  "quantity": 1
+                }
+              ],
+              "c": [
+                {
+                  "special": "prayer beads",
+                  "text_uk": "prayer beads",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_hermit"
+      }
+    },
+    {
+      "source_key": "a5e-ag_marauder",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Marauder",
+        "name_en": "Marauder",
+        "text_uk": "**Ability Score Increases:** +1 to Dexterity and one other ability score.\n\n**Adventures And Advancement:** Allies and informants occasionally give you tips about the whereabouts of poorly-guarded loot. After a few such scores, you may gain the free service of up to 8\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Marauder Connections\n\n|d10|Connection|\n|---|---|\n|1|Your nemesis: a naval captain or captain of the guard who thwarted you on several occasions.|\n|2|Your mentor: a charismatic pirate captain.|\n|3|The stylish highway robber who taught you the trade.|\n|4|The local noble who pursues you obsessively.|\n|5|The three outlaws who hold the other three pieces of your treasure map.|\n|6|The marauder chief who betrayed you and the rest of the gang in exchange for freedom.|\n|7|The child you became an outlaw to protect.|\n|8|The cleric who converted you to a life of law and faith.|\n|9|The scholarly old bandit whose inventions gave you an edge against the pursuing authorities.|\n|10|Your best friend—who is serving a life sentence for your shared crime.|\n\n#### Marauder Mementos\n\n|d10|Memento|\n|---|---|\n|1|The eerie mask by which your victims know you.|\n|2|The one item that you wish you hadn't stolen.|\n|3|A signet ring marking you as heir to a seized estate.|\n|4|A locket containing a picture of the one who betrayed you.|\n|5|A broken compass.|\n|6|A love token from the young heir to a fortune.|\n|7|Half of a torn officer's insignia.|\n|8|The hunter's horn which members of your band use to call allies.|\n|9|A wanted poster bearing your face.|\n|10|Your unfinished thesis from your previous life as an honest scholar.|\n\n**Equipment:** Traveler's clothes, signal whistle, tent (one person).\n\n**Secret Ways:** When you navigate while traveling, pursuers have disadvantage on checks made to track your group.  Additionally, you can travel stealthily at a normal pace.\n\n**Skill Proficiencies:** Survival, and either Intimidation or Stealth.\n\n**Tool Proficiencies:** One type of artisan’s tools or vehicle.\n\n**Choice by the book:** one skill from Intimidation or Stealth; one tool from artisan's tools or vehicles; +1 to Dexterity and +1 to one other ability score.",
+        "data": {
+          "feature": "Secret Ways"
+        },
+        "mechanics": {
+          "name_en": "Marauder",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "survival"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Secret Ways",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "traveler's clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "signal whistle",
+                  "quantity": 1
+                },
+                {
+                  "special": "tent (one person)",
+                  "text_uk": "tent (one person)",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_marauder"
+      }
+    },
+    {
+      "source_key": "a5e-ag_noble",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Noble (A5E)",
+        "name_en": "Noble (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Strength and one other ability score.\n\n**Adventures and Advancement:** Your family may ask you for one or two little favors: convince this relative to marry a family-approved spouse, slay that family foe in a duel, serve under a liege lord in a battle. If you advance your family’s fortunes, you may earn a knighthood along with the free service of a retinue of servants and up to 8 **guards**.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Noble Connections\n|d10|Connection|\n|---|---|\n|1|Your perfect elder sibling to whom you never seem to measure up.|\n|2|The treacherous noble who slaughtered or scattered your family and is now living in your ancestral home.|\n|3|Your family servant, a retired adventurer who taught you more about battle than any fancy dueling master.|\n|4|The foppish friend you carouse with.|\n|5|The common-born sweetheart that your family forbid you from seeing again.|\n|6|The fugitive head of your family whose rebellion caused your family’s lands to be seized and titles to be redistributed.|\n|7|Your foe, the heir of a rival house, with whom you have dueled twice.|\n|8|The crime boss to whom your family is in massive debt.|\n|9|The scion of an allied family to whom you were betrothed from birth.|\n|10|The eccentric knight for whom you trained as a squire or page.|\n\n#### Noble Mementos\n|d10|Momento|\n|---|---|\n|1|A shield or tabard bearing your coat of arms.|\n|2|A keepsake or love letter from a high-born sweetheart.|\n|3|An heirloom weapon—though it’s not magical, it has a name and was used for mighty deeds.|\n|4|A letter of recommendation to a royal court.|\n|5|Perfumed handkerchiefs suitable for blocking the smell of commoners.|\n|6|An extremely fashionable and excessively large hat.|\n|7|A visible scar earned in battle or in a duel.|\n|8|A set of common clothes and a secret commoner identity.|\n|9|IOUs of dubious value that were earned in games of chance against other nobles.|\n|10|A letter from a friend begging for help.|\n\n**Equipment:** Fine clothes, signet ring, writ detailing your family tree.\n\n**High Society:** You know of—or personally know—most of the noble families for hundreds of miles. In most settled areas you (and possibly your companions, if well-behaved) can find a noble host who will feed you, shelter you, and  offer you a rich lifestyle.\n\n**Languages:** One of your choice.\n\n**Skill Proficiencies:** Culture, History, and either Animal Handling or Persuasion.\n\n**Tool Proficiencies:** One gaming set.\n\n**Choice by the book:** one skill from Animal Handling or Persuasion; one tool from gaming sets; +1 to Strength and +1 to one other ability score.",
+        "data": {
+          "feature": "High Society"
+        },
+        "mechanics": {
+          "name_en": "Noble (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "culture",
+            "history"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 1,
+          "feature": "High Society",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "fine clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "signet ring",
+                  "quantity": 1
+                },
+                {
+                  "special": "writ detailing your family tree",
+                  "text_uk": "writ detailing your family tree",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_noble"
+      }
+    },
+    {
+      "source_key": "a5e-ag_outlander",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Outlander (A5E)",
+        "name_en": "Outlander (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Constitution and one other ability score.\n\n**Adventures And Advancement:** During your travels, wilderness dwellers may come to you for help battling monsters and other dangers. If you succeed in several such adventures, you may earn the freely given aid of up to 8 **warriors**.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Outlander Connections\n|d10|Connection|\n|---|---|\n|1|A tribal chief who owes a favor.|\n|2|The chief of a band of marauders who has a grudge against you.|\n|3|A hag to whom you owe a favor.|\n|4|An alchemist or wizard who frequently gives you requests for rare herbs or trophies.|\n|5|A unicorn you’ve glimpsed but never been able to approach.|\n|6|Another outlander: your former best friend who is now a bitter rival.|\n|7|A wise oracle who knows most of what happens in the wilderness and will reveal it for a price.|\n|8|A zany prospector who knows the wild lands almost as well as you.|\n|9|A circus or arena owner who will pay for live animals not yet in their menagerie.|\n|10|A highly civilized poet or painter who has paid you to guide them to wild and inspiring locales.|\n\n#### Outlander Mementos\n|d10|Momento|\n|---|---|\n|1|A trophy from the hunt of a mighty beast, such as an phase monster-horn helmet.|\n|2|A trophy from a battle against a fierce monster, such as a still-wriggling troll finger.|\n|3|A stone from a holy druidic shrine.|\n|4|Tools appropriate to your home terrain, such as pitons or snowshoes.|\n|5|Hand-crafted leather armor, hide armor, or clothing.|\n|6|The handaxe you made yourself.|\n|7|A gift from a dryad or faun.|\n|8|Trading goods worth 30 gold, such as furs or rare herbs.|\n|9|A tiny whistle given to you by a sprite.|\n|10|An incomplete map.|\n\n**Equipment:** Traveler's clothes, waterskin, healer's kit, 7 days rations.\n\n**Skill Proficiencies:** Survival, and either Athletics or Intimidation.\n\n**Trader:** If you're in or near the wilderness and have a trading relationship with a tribe, settlement, or other nearby group, you can maintain a moderate lifestyle for yourself and your companions by trading the products of your hunting and gathering.\n\n**Choice by the book:** one skill from Athletics or Intimidation; +1 to Constitution and +1 to one other ability score.",
+        "data": {
+          "feature": "Trader"
+        },
+        "mechanics": {
+          "name_en": "Outlander (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "survival"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Trader",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "traveler's clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "waterskin",
+                  "quantity": 1
+                },
+                {
+                  "item": "healer's kit",
+                  "quantity": 1
+                },
+                {
+                  "item": "rations (1 day)",
+                  "quantity": 7
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_outlander"
+      }
+    },
+    {
+      "source_key": "a5e-ag_sage",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Sage (A5E)",
+        "name_en": "Sage (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Intelligence and one other ability score.\n\n**Adventures And Advancement:** When you visit libraries and universities you tend to be asked for help in your role as a comparatively rough-and-tumble adventurer. After fetching a few bits of esoteric knowledge and settling a few academic disputes, you may be granted access to the restricted areas of the library (which contain darker secrets and deeper mysteries, such as those answerable with a DC 25 Arcana, Culture, Engineering, History, Nature, or Religion check).\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Sage Connections\n|d10|Connection|\n|---|---|\n|1|Your rival who always seems to be one step ahead of you in the research race.|\n|2|The college dean who banished you for conduct unbefitting a research fellow.|\n|3|A former student of yours who has become a dangerous wizard.|\n|4|The professor who took credit for your research.|\n|5|The rival sage whose cruel nickname for you has made you a laughingstock.|\n|6|The alchemist who will pay for bizarre monster trophies and other ingredients—no questions asked.|\n|7|The peer with a competing cosmological theory that causes endless friendly bickering.|\n|8|The noble who recognized your intelligence at a young age and sponsored your entrance into academia.|\n|9|A talented apprentice who ran away after mastering magical power but not the theoretical foundation to control it.|\n|10|The invading general who burned the library that was once your home.|\n\n#### Sage Mementos\n|d10|Memento|\n|---|---|\n|1|A letter from a colleague asking for research help.|\n|2|Your incomplete manuscript.|\n|3|An ancient scroll in a language that no magic can decipher.|\n|4|A copy of your highly unorthodox theoretical work that got you in so much trouble.|\n|5|A list of the forbidden books that may answer your equally forbidden question.|\n|6|A formula for a legendary magic item for which you have no ingredients.|\n|7|An ancient manuscript of a famous literary work believed to have been lost; only you believe that it is genuine.|\n|8|Your mentor's incomplete bestiary, encyclopedia, or other work that you vowed to complete.|\n|9|Your prize possession: a magic quill pen that takes dictation.|\n|10|The name of a book you need for your research that seems to be missing from every library you've visited.|\n\n**Equipment:** Bottle of ink, pen, 50 sheets of parchment, common clothes.\n\n**Library Privileges:** As a fellow or friend of several universities you have visiting access to the great libraries, most of which are off-limits to the general public. With enough time spent in a library, you can uncover most of the answers you seek (any question answerable with a DC 20 Arcana, Culture, Engineering, History, Nature, or Religion check).\n\n**Skill Proficiencies:** History, and either Arcana, Culture, Engineering, or Religion.\n\n**Choice by the book:** one skill from Arcana, Culture, Engineering, or Religion; +1 to Intelligence and +1 to one other ability score.",
+        "data": {
+          "feature": "Library Privileges"
+        },
+        "mechanics": {
+          "name_en": "Sage (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "history"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Library Privileges",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "ink (1 ounce bottle)",
+                  "quantity": 1
+                },
+                {
+                  "item": "ink pen",
+                  "quantity": 1
+                },
+                {
+                  "item": "parchment (one sheet)",
+                  "quantity": 50
+                },
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_sage"
+      }
+    },
+    {
+      "source_key": "a5e-ag_sailor",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Sailor (A5E)",
+        "name_en": "Sailor (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Constitution and one other ability score.\n\n**Adventures And Advancement:** You and your companions will be able to take passage for free on nearly any commercial ship in exchange for occasional ship duties when all hands are called. In addition, after you have a few naval exploits under your belt your fame makes sailors eager to sail under you. You can hire a ship's crew at half the usual price.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Sailor Mementos\n|d10|Memento|\n|---|---|\n|1|A dagger with a handle carved from a dragon turtle's tooth.|\n|2|A scroll tube filled with nautical charts.|\n|3|A harpoon (treat as a javelin with its butt end fastened to a rope).|\n|4|A scar with a famous tale behind it.|\n|5|A treasure map.|\n|6|A codebook which lets you decipher a certain faction's signal flags.|\n|7|A necklace bearing a scale, shell, tooth, or other nautical trinket.|\n|8|Several bottles of alcohol.|\n|9|A tale of an eerie encounter with a strange monster, a ghost ship, or other mystery.|\n|10|A half-finished manuscript outlining an untested theory about how to rerig a ship to maximize speed.|\n\n#### Sailor Mementos\n|d10|Memento|\n|---|---|\n|1|A dagger with a handle carved from a dragon turtle's tooth.|\n|2|A scroll tube filled with nautical charts.|\n|3|A harpoon (treat as a javelin with its butt end fastened to a rope).|\n|4|A scar with a famous tale behind it.|\n|5|A treasure map.|\n|6|A codebook which lets you decipher a certain faction's signal flags.|\n|7|A necklace bearing a scale, shell, tooth, or other nautical trinket.|\n|8|Several bottles of alcohol.|\n|9|A tale of an eerie encounter with a strange monster, a ghost ship, or other mystery.|\n|10|A half-finished manuscript outlining an untested theory about how to rerig a ship to maximize speed.|\n\n**Equipment:** Common clothes, navigator's tools, 50 feet of rope.\n\n**Sea Salt:** Your nautical jargon and rolling gait mark you unmistakably as a mariner. You can easily enter into shop talk with any sailors that are not hostile to you, learning nautical gossip and ships' comings and goings. You also recognize most large ships by sight and by name, and can make a History orCulturecheck to recall their most recent captain and allegiance.\n\n**Skill Proficiencies:** Athletics, and either Acrobatics or Perception.\n\n**Tool Proficiencies:** Navigator’s tools, water vehicles.\n\n**Choice by the book:** one skill from Acrobatics or Perception; +1 to Constitution and +1 to one other ability score.",
+        "data": {
+          "feature": "Sea Salt"
+        },
+        "mechanics": {
+          "name_en": "Sailor (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "athletics"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [
+            "navigator's tools",
+            "vehicles (water)"
+          ],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Sea Salt",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "navigator's tools",
+                  "quantity": 1
+                },
+                {
+                  "special": "50 feet of rope",
+                  "text_uk": "50 feet of rope",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_sailor"
+      }
+    },
+    {
+      "source_key": "a5e-ag_soldier",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Soldier (A5E)",
+        "name_en": "Soldier (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Strength and one other ability score.\n\n**Adventures and Advancement:** You will occasionally run into old comrades, some of whom may need favors. If you perform a few celebrated martial deeds your old military outfit (or a new one) is likely to offer you an officer’s rank. You gain the free service of up to 8 guards. Your new commanders will occasionally give you objectives: you will be expected to act independently in order to achieve these objectives.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Soldier Connections\n|d10|Connection|\n|---|---|\n|1|Your old commanding officer who still wants you to rejoin.|\n|2|The commander who callously sent your unit into a slaughter.|\n|3|Your shady war buddy who can get their hands on anything with no questions asked.|\n|4|Your best friend who went missing on the battlefield.|\n|5|The comrade who saved your life at the risk of their own.|\n|6|The ghost who haunts you.|\n|7|The superior officer you punched (for abusing civilians? For insulting your honor? For preventing you from looting?)|\n|8|The scary experimental war construct you accompanied on a dangerous mission.|\n|9|The golden-armored knight with ridiculously good teeth who was always giving inspiring speeches.|\n|10|The enemy officer who captured you.|\n\n#### Soldier Mementos\n|d10|Memento|\n|---|---|\n|1|A broken horn, tooth, or other trophy salvaged from a monster's corpse.|\n|2|A trophy won in a battle (a tattered banner, a ceremonial sword, or similar).|\n|3|A gaming set.|\n|4|A letter from your sweetheart.|\n|5|An old wound that twinges in bad weather.|\n|6|A letter you're supposed to deliver to a dead comrade's family.|\n|7|A horrifying memory you can't escape.|\n|8|A horned or plumed helmet.|\n|9|The sword you broke over your knee rather than fight for those bastards another day.|\n|10|A medal for valor.|\n\n**Languages:** One of your choice.\n\n**Military Bearing:** Soldiers recognize their own. Off duty soldiers are usually willing to trade tales and gossip with you. On duty soldiers, while not obeying your orders, are likely to answer your questions and treat you respectfully on the off chance that you’re an unfamiliar officer who can get them in trouble.\n\n**Skill Proficiencies:** Athletics, and either Animal Handling or Intimidation.\n\n**Suggested Equipment:** Uniform, common clothes, 7 days rations.\n\n**Tool Proficiencies:** One type of gaming set.\n\n**Choice by the book:** one skill from Animal Handling or Intimidation; one tool from gaming sets; +1 to Strength and +1 to one other ability score.",
+        "data": {
+          "feature": "Military Bearing"
+        },
+        "mechanics": {
+          "name_en": "Soldier (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "athletics"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 1,
+          "feature": "Military Bearing",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "special": "uniform",
+                  "text_uk": "uniform",
+                  "quantity": 1
+                },
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "rations (1 day)",
+                  "quantity": 7
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_soldier"
+      }
+    },
+    {
+      "source_key": "a5e-ag_trader",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Trader",
+        "name_en": "Trader",
+        "text_uk": "**Ability Score Increases:** +1 to Charisma and one other ability score.\n\n**Adventures And Advancement:** Because of your commercial contacts you may be offered money to lead or escort trade caravans. You'll receive a fee from each trader that reaches their destination safely.\n\n**Connection and Memento:** Roll 1d10, choose, or make up your own.\n\n#### Trader Connections\n|d10|Connection|\n|---|---|\n|1|The parent or relative who wants you to carry on the family business.|\n|2|The sibling who inherited the other half of the family business.|\n|3|The trading company to which you are indentured until you pay off a debt.|\n|4|The powerful merchant who will never forgive the business coup you pulled off.|\n|5|The noble whose horse trampled your poor family's vegetable stall, injuring or killing a relative you dearly loved.|\n|6|The parent or elder sibling who squandered your family fortune.|\n|7|The business partner who cheated you.|\n|8|The customs agent who has sworn to catch you red-handed with illicit goods.|\n|9|The crime boss to whom you wouldn't pay protection money.|\n|10|The smuggler who will pay well for certain commodities.|\n\n#### Trader Mementos\n|d10|Memento|\n|---|---|\n|1|The first gold piece you earned.|\n|2|Thousands of shares in a failed venture.|\n|3|A letter of introduction to a rich merchant in a distant city.|\n|4|A sample of an improved version of a common tool.|\n|5|Scars from a wound sustained when you tried to collect a debt from a vicious noble.|\n|6|A love letter from the heir of a rival trading family.|\n|7|A signet ring bearing your family crest, which is famous in the mercantile world.|\n|8|A contract binding you to a particular trading company for the next few years.|\n|9|A letter from a friend imploring you to invest in an opportunity that can't miss.|\n|10|A trusted family member's travel journals that mix useful geographical knowledge with tall tales.|\n\n**Equipment:** Traveler's clothes, abacus, merchant's scale.\n\n**Skill Proficiencies:** Persuasion, and either Culture, Deception, or Insight.\n\n**Supply and Demand:** When you buy a trade good and sell it elsewhere to a community in need of that good, you gain a 10% bonus to its sale price for every 100 miles between the buy and sell location (maximum of 50%).\n\n**Tool Proficiencies:** One vehicle.\n\n**Choice by the book:** one skill from Culture, Deception, or Insight; one tool from vehicles; +1 to Charisma and +1 to one other ability score.",
+        "data": {
+          "feature": "Supply and Demand"
+        },
+        "mechanics": {
+          "name_en": "Trader",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "persuasion"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Supply and Demand",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "traveler's clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "abacus",
+                  "quantity": 1
+                },
+                {
+                  "item": "merchant's scale",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_trader"
+      }
+    }
+  ]
+}

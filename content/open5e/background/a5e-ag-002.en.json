@@ -1,0 +1,57 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_urchin",
+      "kind": "background",
+      "draft": {
+        "name_uk": "Urchin (A5E)",
+        "name_en": "Urchin (A5E)",
+        "text_uk": "**Ability Score Increases:** +1 to Dexterity and one other ability score.\n\n**Adventures And Advancement:** Street kids are among a settlement's most vulnerable people, especially in cities with lycanthropes, vampires, and other supernatural threats. After you help out a few urchins in trouble, word gets out and you'll be able to consult the street network to gather information. If you roll lower than a 15 on an Investigation check to gather information in a city or town, your roll is treated as a 15.\n\n**Connection and Memento:** #### Urchin Connections\n|d10|Connection|\n|---|---|\n|1|The disreputable thief who taught you thieving skills.|\n|2|The saintly orphanage matron who's so proud of how you've grown.|\n|3|The misery and cruel orphanage administrator who rounds up urchins and runaways.|\n|4|The drunken thief who shared with you what little they could steal.|\n|5|The fellow urchin who has some power to make \"bad stuff\" happen to their enemies.|\n|6|The thieves' guild contact who will pay well for small folk to wriggle through a window or chimney to unlock a front door.|\n|7|The philanthropist (or charlatan?) who took you in, dressed you properly, and tried to teach you upper-class manners.|\n|8|The spymaster or detective who sent you on investigation missions.|\n|9|The noble whose horse trampled you or a friend.|\n|10|The rich family you ran away from.|\n\n#### Urchin Mementos\n|d10|Memento|\n|---|---|\n|1|A locket containing pictures of your parents.|\n|2|A set of (stolen?) fine clothes.|\n|3|A small trained animal, such as a mouse, parrot, or monkey.|\n|4|A map of the sewers.|\n|5|The key or signet ring that was around your neck when you were discovered as a foundling.|\n|6|A battered one-eyed doll.|\n|7|A portfolio of papers given to you by a fleeing, wounded courier.|\n|8|A gold tooth (not yours, and not in your mouth).|\n|9|The flowers or trinkets that you sell.|\n|10|A dangerous secret overheard while at play.|\n\n**Equipment:** Common clothes, disguise kit.\n\n**Guttersnipe:** When you're in a town or city, you can provide a poor lifestyle for yourself and your companions. Also, you know how to get anywhere in town without being spotted by gangs, gossips, or guard patrols.\n\n**Skill Proficiencies:** Sleight of Hand, and either Deception or Stealth.\n\n**Tool Proficiencies:** Disguise kit, thieves’ tools.\n\n**Choice by the book:** one skill from Deception or Stealth; +1 to Dexterity and +1 to one other ability score.",
+        "data": {
+          "feature": "Guttersnipe"
+        },
+        "mechanics": {
+          "name_en": "Urchin (A5E)",
+          "source_id": "a5e-ag",
+          "edition": "classic",
+          "skill_proficiencies": [
+            "sleight_of_hand"
+          ],
+          "skill_any": 0,
+          "tool_proficiencies": [
+            "disguise kit",
+            "thieves' tools"
+          ],
+          "tools_any": 0,
+          "languages": [],
+          "languages_any_standard": 0,
+          "feature": "Guttersnipe",
+          "starting_equipment": [
+            {
+              "_": [
+                {
+                  "item": "common clothes",
+                  "quantity": 1
+                },
+                {
+                  "item": "disguise kit",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/backgrounds/a5e-ag_urchin"
+      }
+    }
+  ]
+}
