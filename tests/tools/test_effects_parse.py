@@ -11,7 +11,7 @@ from homebrew.authoring.domain.build import build_records
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.effects import merge, resolve_spells
-from tools.effects.common import KINDS, dice, overlay_path, spell_index
+from tools.effects.common import BENEFIT_HEADINGS, KINDS, background_reading, dice, overlay_path, spell_index
 from tools.effects.parse import (
     OPEN5E_SPELLS_NOTE,
     OverlayExists,
@@ -21,7 +21,9 @@ from tools.effects.parse import (
     parse_file,
     parse_record,
 )
+from tools.open5e.backgrounds import read_benefits
 from tools.open5e.common import OUT_DIR, read_json
+from tools.open5e.map import Unmappable, map_background
 
 FIXTURES = Path(__file__).parent / "fixtures" / "effects"
 ENTRY_ID = "hb-abcdefgh23"
@@ -728,3 +730,139 @@ def numbers(value, key: str = "") -> list:
     if isinstance(value, str) and dice(value) == value:
         return [value]
     return []
+
+
+# ---------------------------------------------------------------------------------------------------- backgrounds
+
+#: Open5e's 58 background records (`open5e_backgrounds.json`); the batches here are synthetic, mapped from them.
+BACKGROUND_RECORDS = {
+    record["key"]: record
+    for record in json.loads((FIXTURES.parent / "open5e_backgrounds.json").read_text(encoding="utf-8"))
+}
+
+
+def background_record(key: str) -> dict:
+    """The English batch record the mapper makes of the Open5e background `key`."""
+    raw = BACKGROUND_RECORDS[key]
+    document = raw["document"]["key"]
+    return {
+        "source_key": key,
+        "kind": "background",
+        "draft": map_background(raw, document),
+        "source": {"document_key": document},
+    }
+
+
+def mapped_backgrounds() -> list[str]:
+    """The fixture's backgrounds the mapper maps (not the unmappable ones: 2024's packages, Fate-Touched)."""
+    keys = []
+    for key, raw in BACKGROUND_RECORDS.items():
+        try:
+            map_background(raw, raw["document"]["key"])
+        except Unmappable:
+            continue
+        keys.append(key)
+    return keys
+
+
+def test_an_a5e_background_gets_its_skill_choice_and_ability_increases():
+    """Acolyte (A5E): «Religion, and either Insight or Persuasion»; «+1 to Wisdom and one other ability score»."""
+    assert parse_record(background_record("a5e-ag_acolyte")) == {
+        "source_key": "a5e-ag_acolyte",
+        "effects": {
+            "format": 1,
+            "grants": [
+                {
+                    "id": "proficiency-1",
+                    "type": "proficiency",
+                    "category": "skill",
+                    "choose": {"count": 1, "from": ["insight", "persuasion"]},
+                },
+                {"id": "ability-1", "type": "ability", "ability": "wis", "mode": "bonus", "value": 1},
+                {
+                    "id": "ability-2",
+                    "type": "ability",
+                    "mode": "bonus",
+                    "value": 1,
+                    "choose": {"count": 1, "from": ["str", "dex", "con", "int", "cha"]},
+                },
+            ],
+            "coverage": "full",
+        },
+        "coverage": "full",
+        "notes": [],
+        "_open5e": False,
+    }
+
+
+def test_any_languages_the_book_narrows_are_a_choice_of_any():
+    """Dungeon Robber: «Any six (three of them no longer spoken)»: six of any language, dead ones included."""
+    found = parse_record(background_record("a5e-ddg_dungeon-robber"))
+    assert [grant for grant in found["effects"]["grants"] if grant["type"] == "proficiency"] == [
+        {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "skill",
+            "choose": {"count": 1, "from": ["investigation", "religion"]},
+        },
+        {"id": "proficiency-2", "type": "proficiency", "category": "language", "choose": {"count": 6, "from": "any"}},
+    ]
+    assert [grant["id"] for grant in found["effects"]["grants"]] == [
+        "proficiency-1",
+        "proficiency-2",
+        "ability-1",
+        "ability-2",
+    ]
+    assert found["effects"]["grants"][2]["ability"] == "int"
+    assert found["effects"]["grants"][3]["choose"]["from"] == ["str", "dex", "con", "wis", "cha"]
+
+
+def test_a_background_with_nothing_narrowed_gets_no_overlay_record():
+    """Diplomat (Tome of Heroes): fixed skills, «two of your choice» languages, no tool: all of it dnd's fields."""
+    assert parse_record(background_record("toh_diplomat")) is None
+    batch = {"records": [background_record("toh_diplomat"), background_record("toh_court-servant")]}
+    [court_servant] = parse_batch(batch)["records"]
+    assert court_servant["source_key"] == "toh_court-servant"
+    [tool] = court_servant["effects"]["grants"]
+    assert (tool["id"], tool["category"], tool["choose"]["count"]) == ("proficiency-1", "tool", 1)
+    assert "smith's tools" in tool["choose"]["from"]
+
+
+def test_benefit_headings_cover_every_benefit_name_of_the_types_read():
+    """Ruling R1: every name Open5e gives a benefit of the five types the reader reads is in the heading table."""
+    read = {"ability_score", "skill_proficiency", "tool_proficiency", "language", "equipment"}
+    names = {
+        (benefit["type"], benefit["name"])
+        for raw in BACKGROUND_RECORDS.values()
+        for benefit in raw["benefits"]
+        if benefit["type"] in read
+    }
+    assert names
+    assert {(BENEFIT_HEADINGS.get(name), name) for _, name in names} == names
+
+
+@pytest.mark.parametrize("key", mapped_backgrounds())
+def test_the_batch_text_reads_as_the_benefits_do(key):
+    """The parser has only the batch text: its reading of the benefit lines is the reader's of Open5e's benefits."""
+    raw = BACKGROUND_RECORDS[key]
+    reading = read_benefits(raw["benefits"], a5e=raw["document"]["key"].startswith("a5e"))
+    from_text = background_reading(background_record(key))
+    assert (from_text.choices, from_text.ability_fixed, from_text.ability_choice, from_text.unread) == (
+        reading.choices,
+        reading.ability_fixed,
+        reading.ability_choice,
+        (),
+    )
+    found = parse_record(background_record(key))
+    expected = len(reading.choices) + len(reading.ability_fixed) + (1 if reading.ability_choice else 0)
+    assert (len(found["effects"]["grants"]) if found else 0) == expected
+
+
+def test_an_unread_benefit_line_is_a_note_never_a_guess():
+    record = background_record("toh_innkeeper")
+    text = record["draft"]["text_uk"]
+    record["draft"]["text_uk"] = re.sub(r"\*\*Skill Proficiencies:\*\* [^\n]+", "**Skill Proficiencies:** Lots.", text)
+    found = parse_record(record)
+    assert "effects" not in found
+    assert found["coverage"] == "partial"
+    assert found["notes"] == ["benefit not read: «Lots.»"]

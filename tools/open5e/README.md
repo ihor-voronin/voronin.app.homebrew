@@ -107,7 +107,9 @@ benefit; `tools/open5e/backgrounds.py` (`read_benefits`, shared with the effects
   `money`; the Ukrainian `text_uk` of a `special` is the translation's). `data` is `{"feature": …}`.
 - A choice the book narrows (`either Insight or Persuasion`, `one type of artisan's tools`, A5E's «any skill» from
   its 20) and A5E's ability increase are no fields: they are effects, which `tools.effects.parse` reads back from the
-  text.
+  text (`proficiency` grants `choose` from exactly the book's list, or `"any"` for any language; `ability` bonuses,
+  A5E's «one other ability score» a `choose` from the other five). `tools.effects.check` refuses a proficiency choice
+  its benefit lines don't say. A background with nothing narrowed has no overlay record.
 - Text: Open5e's `desc`, then every benefit (the read ones and the rest: feature, suggested characteristics,
   connections, adventures and advancement) as `**<Open5e's benefit name>:** <desc>` in Open5e's order, then, when
   something is narrowed or increased, one line `**Choice by the book:** <what>` (the reader's words). The effects

@@ -20,9 +20,10 @@ from tools.effects.check import (
     numbers_of,
     shipped_coverage,
 )
-from tools.effects.common import KINDS, overlay_path, wave1_spell_keys
+from tools.effects.common import KINDS, overlay_path, proficiency_keys, wave1_spell_keys
 from tools.effects.parse import parse_batch, parse_record
 from tools.open5e.common import read_json, write_json
+from tools.open5e.map import Unmappable, map_background
 
 FIXTURES = Path(__file__).parent / "fixtures" / "effects"
 
@@ -611,3 +612,127 @@ def test_a_one_charge_cost_needs_no_number():
     block = {"format": 1, "charges": {"max": 3, "recharge": {"on": "never"}}, "grants": [spell], "coverage": "full"}
     overlay = {"source_key": "test_item", "effects": block, "coverage": "full", "notes": []}
     assert not [found for found in problems(overlay, record) if "is not in the English text" in found]
+
+
+# ------------------------------------------------------------------------------------------------- backgrounds
+
+#: Open5e's 58 background records; the batches here are synthetic, mapped from them (`map_background`).
+BACKGROUND_RECORDS = {
+    record["key"]: record
+    for record in json.loads((FIXTURES.parent / "open5e_backgrounds.json").read_text(encoding="utf-8"))
+}
+
+
+def background_record(key: str) -> dict:
+    raw = BACKGROUND_RECORDS[key]
+    document = raw["document"]["key"]
+    return {
+        "source_key": key,
+        "kind": "background",
+        "draft": map_background(raw, document),
+        "source": {"document_key": document},
+    }
+
+
+def pinned_backgrounds() -> list[str]:
+    """The mapped backgrounds whose proposals name only keys the pinned contract has. Culture, Engineering and
+    Thieves' Cant are dnd's keys (dnd 2a1ff49) but homebrew's `contract/effects.schema.json` is re-pinned only in
+    Task 7: the records that pick among them wait for it."""
+    keys = []
+    for key in BACKGROUND_RECORDS:
+        try:
+            found = parse_record(background_record(key))
+        except Unmappable:
+            continue
+        grants = found["effects"]["grants"] if found and "effects" in found else []
+        listed = [grant for grant in grants if grant["type"] == "proficiency" and grant["choose"]["from"] != "any"]
+        if all(set(grant["choose"]["from"]) <= set(proficiency_keys(grant["category"])) for grant in listed):
+            keys.append(key)
+    return keys
+
+
+def test_the_three_backgrounds_of_a_batch_check_clean(tmp_path):
+    """Acolyte (A5E), Dungeon Robber, Diplomat (no record): the parser's overlay passes, the «+1» is in the text."""
+    batch = {
+        "records": [background_record(key) for key in ("a5e-ag_acolyte", "a5e-ddg_dungeon-robber", "toh_diplomat")]
+    }
+    english = tmp_path / "a5e-ag-001.en.json"
+    write_json(english, batch)
+    write_json(tmp_path / "a5e-ag-001.uk.json", {"records": [ukrainian(record) for record in batch["records"]]})
+    out = overlay_path(english)
+    write_json(out, parse_batch(batch))
+    assert [record["source_key"] for record in read_json(out)["records"]] == [
+        "a5e-ag_acolyte",
+        "a5e-ddg_dungeon-robber",
+    ]
+    assert check_file(out) == []
+
+
+@pytest.mark.parametrize("key", pinned_backgrounds())
+def test_every_background_proposal_with_pinned_keys_checks_clean(key):
+    record = background_record(key)
+    found = parse_record(record)
+    if found is None:
+        return
+    found.pop("_open5e")
+    assert check_record(found, record, ukrainian(record)) == []
+
+
+def test_pinned_backgrounds_have_the_brief_records():
+    assert {"a5e-ag_acolyte", "a5e-ddg_dungeon-robber", "toh_court-servant"} <= set(pinned_backgrounds())
+
+
+def test_a_skill_choice_not_in_the_benefit_line_is_refused():
+    """Acolyte's line says «either Insight or Persuasion»: a pick from Insight or Stealth is not the book's."""
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    overlay["effects"]["grants"][0]["choose"]["from"] = ["insight", "stealth"]
+    assert problems(overlay, record) == [
+        "data.effects.grants.0.choose: a skill choice of 1 from insight, stealth is not one the benefit lines say "
+        "(skill: 1 from insight, persuasion)"
+    ]
+    overlay["effects"]["grants"][0]["choose"] = {"count": 1, "from": "any"}
+    assert problems(overlay, record) == [
+        "data.effects.grants.0.choose: a skill choice of 1 from any is not one the benefit lines say "
+        "(skill: 1 from insight, persuasion)"
+    ]
+
+
+def test_a_tool_choice_not_in_the_benefit_line_is_refused():
+    """Court Servant's line says «One artisan's tools set of your choice»: a gaming set is not one of them, nor are
+    two of them."""
+    record = background_record("toh_court-servant")
+    overlay = proposal(record)
+    [grant] = overlay["effects"]["grants"]
+    grant["choose"]["from"] = [*grant["choose"]["from"], "dice set"]
+    [problem] = problems(overlay, record)
+    assert problem.startswith("data.effects.grants.0.choose: a tool choice of 1 from alchemist's supplies, ")
+    grant["choose"]["from"].remove("dice set")
+    grant["choose"]["count"] = 2
+    [problem] = problems(overlay, record)
+    assert problem.startswith("data.effects.grants.0.choose: a tool choice of 2 from ")
+    grant["choose"]["count"] = 1
+    assert problems(overlay, record) == []
+
+
+def test_a_proficiency_choice_of_a_background_with_no_such_line_is_refused():
+    record = background_record("toh_court-servant")
+    overlay = proposal(record)
+    overlay["effects"]["grants"].append(
+        {"id": "proficiency-2", "type": "proficiency", "category": "skill", "choose": {"count": 1, "from": ["arcana"]}}
+    )
+    assert problems(overlay, record) == [
+        "data.effects.grants.1.choose: a skill choice of 1 from arcana is not one the benefit lines say (none)"
+    ]
+
+
+def test_a_book_choice_is_granted_once():
+    """Acolyte's one skill from Insight or Persuasion, granted twice, is two picks where the book gives one."""
+    record = background_record("a5e-ag_acolyte")
+    overlay = proposal(record)
+    twice = {**copy.deepcopy(overlay["effects"]["grants"][0]), "id": "proficiency-2"}
+    overlay["effects"]["grants"].append(twice)
+    assert problems(overlay, record) == [
+        "data.effects.grants.3.choose: a skill choice of 1 from insight, persuasion is not one the benefit lines say "
+        "(skill: 1 from insight, persuasion)"
+    ]
