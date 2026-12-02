@@ -267,6 +267,25 @@
   align-items: center;
 }
 
+/* Own languages and hinted language picks: one small group per row, its fields and «Прибрати» under each other. */
+.app-language-rows {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.app-language-row {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.app-language-row > .vo-field {
+  justify-self: stretch;
+}
+
 /* A line of the list that is not an item (money, a special line): its text over the name and quantity columns. */
 .app-equipment-fixed {
   grid-column: 1 / 3;

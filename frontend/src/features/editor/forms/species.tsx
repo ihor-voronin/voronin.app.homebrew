@@ -16,7 +16,8 @@ import { RefField } from "../RefField";
 import { RULES, SHORT_ABILITY, SIZE_OPTIONS } from "../rules";
 import { SKILLS } from "../skills";
 import { parentEntryId, parentLines } from "../subspecies";
-import { IntField, LowerField, mechanicsBinding, NameFields, TextBody, TextField } from "./common";
+import { IntField, LANGUAGES_HINT, LowerField, mechanicsBinding, NameFields, TextBody, TextField } from "./common";
+import { HintedLanguagePicks, OwnLanguages } from "./OwnLanguages";
 
 const SKILL_OPTIONS = SKILLS.map(({ key, label }) => ({ value: key, label }));
 const DAMAGE_TYPES = [
@@ -245,8 +246,14 @@ export function SpeciesForm(props: FormProps) {
 
       <h2 className="vo-h3 app-form-section">Володіння й мови</h2>
       {sub ? <p className="vo-hint">Лише свої: вони додаються до батьківських.</p> : null}
-      <LowerField label="Мови" hint="Англійською: common, elvish. Кілька через кому." {...mech.lower("languages")} />
+      <LowerField label="Мови" hint={LANGUAGES_HINT} {...mech.lower("languages")} />
       <IntField label="Мов на вибір" min={0} max={4} {...mech.int("languages_any_standard")} />
+      <OwnLanguages value={mech.list("languages_custom")} onChange={mech.set("languages_custom")} error={mech.err("languages_custom")} />
+      <HintedLanguagePicks
+        value={mech.list("languages_custom_any")}
+        onChange={mech.set("languages_custom_any")}
+        error={mech.err("languages_custom_any")}
+      />
       <LowerField label="Навички" hint="Володіння навичками, які дає вид." options={SKILL_OPTIONS} {...mech.lower("skill_proficiencies")} />
       <IntField label="Навичок на вибір" min={0} max={4} {...mech.int("skill_any")} />
       <LowerField label="Зброя" hint="Англійською, як у довіднику: longsword, light hammer." {...mech.lower("weapon_proficiencies")} />

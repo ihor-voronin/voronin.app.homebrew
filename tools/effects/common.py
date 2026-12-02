@@ -91,11 +91,19 @@ def enum(name: str) -> tuple[str, ...]:
 
 @functools.cache
 def proficiency_keys(category: str) -> tuple[str, ...]:
-    """The keys a `proficiency` grant of `category` (`skill`, `save`, `armor`, `weapon`, `tool`, `language`) takes."""
+    """The keys a `proficiency` grant of `category` (`skill`, `save`, `armor`, `weapon`, `tool`, `language`) takes:
+    dnd's keys only (a language may also be an own one, `{"custom": …}`, since dnd 528a87b: `items.oneOf`)."""
     for rule in _defs()["grant_proficiency"]["allOf"]:
         if rule["if"]["properties"]["category"]["const"] == category:
-            return tuple(rule["then"]["properties"]["keys"]["items"]["enum"])
+            return tuple(_enum_of(rule["then"]["properties"]["keys"]["items"]))
     raise ValueError(f"unknown proficiency category {category!r}")
+
+
+def _enum_of(schema: dict) -> list:
+    """The `enum` of a schema, or of the first `oneOf` branch that has one."""
+    if "enum" in schema:
+        return list(schema["enum"])
+    return next(list(branch["enum"]) for branch in schema.get("oneOf", ()) if "enum" in branch)
 
 
 @functools.cache

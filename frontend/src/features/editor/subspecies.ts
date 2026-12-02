@@ -17,6 +17,9 @@ export interface ParentLine {
 
 const list = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+/** The objects of a list (an own language `{name_en, name_uk}`, a hinted pick `{count, text_uk}`). */
+const rows = (value: unknown): Record<string, unknown>[] =>
+  Array.isArray(value) ? value.filter((item): item is Record<string, unknown> => typeof item === "object" && item !== null && !Array.isArray(item)) : [];
 const count = (value: unknown): number => (typeof value === "number" && Number.isInteger(value) ? value : 0);
 const sizeLabel = (size: string) => SIZE_OPTIONS.find((option) => option.value === size)?.label ?? size;
 const abilityLabel = (ability: string) => ABILITY_OPTIONS.find((option) => option.value === ability)?.label ?? ability;
@@ -56,7 +59,13 @@ export function parentLines(mechanics: Record<string, unknown>): ParentLine[] {
   }
   add("Темнозір", count(mechanics.darkvision) > 0 ? `${count(mechanics.darkvision)} футів` : "немає");
   add("Опори", list(mechanics.resistances).join(", ") || null);
-  add("Мови", withAny(list(mechanics.languages), count(mechanics.languages_any_standard)));
+  const own = list(rows(mechanics.languages_custom).map((row) => row.name_uk));
+  const hinted = rows(mechanics.languages_custom_any).map((row) => {
+    const hint = typeof row.text_uk === "string" && row.text_uk.trim() ? ` (${row.text_uk.trim()})` : "";
+    return `ще ${count(row.count) || 1} на вибір${hint}`;
+  });
+  const languages = withAny([...list(mechanics.languages), ...own], count(mechanics.languages_any_standard));
+  add("Мови", [...(languages ? [languages] : []), ...hinted].join("; ") || null);
   add("Навички", withAny(list(mechanics.skill_proficiencies).map(skillLabel), count(mechanics.skill_any)));
   add("Зброя", list(mechanics.weapon_proficiencies).join(", ") || null);
   add("Інструменти", withAny(list(mechanics.tool_proficiencies), count(mechanics.tools_any)));

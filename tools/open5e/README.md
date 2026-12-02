@@ -222,7 +222,9 @@ not one dnd-sheet shows, nor another record's of the batch or of the other `*.uk
 and text translated, its level and uses unchanged; every species mechanics number in the English text; for a
 background, its equipment unchanged but the entries' `text_uk` (English in the `.en.json`: `не перекладено` while
 it still is, or has no Ukrainian letter; the number rules apply), its feature name (`data.feature` =
-`mechanics.feature`) translated and heading its paragraph (`**<name>:**`); `**Choice by the book:**` written
+`mechanics.feature`) translated and heading its paragraph (`**<name>:**`); for a species or background, its own
+languages (dnd 528a87b) unchanged but `languages_custom[].name_uk` and `languages_custom_any[].text_uk`, translated
+like the equipment's `text_uk` (`name_en`, `text_en`, `count` byte for byte); `**Choice by the book:**` written
 `**Вибір за книгою:**`, never dropped nor added. Tests: `tests/tools/test_check.py` (a test per rule, correct Ukrainian that must pass,
 the pinned files and overrides, the licenses, the brief's examples).
 

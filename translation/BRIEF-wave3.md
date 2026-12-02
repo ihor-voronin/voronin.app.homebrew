@@ -14,6 +14,7 @@
 | `draft.text_uk` | український текст: опис, кожен абзац переваги `**Назва переваги:** текст`, особливість, таблиці d10 |
 | `draft.data.feature`, `draft.mechanics.feature` | українська назва особливості — **однакова** в обох полях і в тексті як заголовок абзацу `**<назва>:**`; `null` лишається `null` |
 | `draft.mechanics.starting_equipment[…].text_uk` | український переклад цього рядка спорядження (в англійському пакеті там англійська); числа ті самі |
+| `draft.mechanics.languages_custom[…].name_uk`, `draft.mechanics.languages_custom_any[…].text_uk` | своя мова запису й підказка до мов на вибір — українською, як їх покаже лист (в англійському пакеті там англійська); `name_en`, `text_en`, `count` лишити дослівно; числа ті самі |
 | усе інше в `draft.mechanics` і `draft.data` (`skill_proficiencies`, `tool_proficiencies`, `languages`, `*_any`, `item`, `special`, `equipment_type`, `except`, `money`, `quantity`, літери груп `a`/`b`/`c`) | лишити дослівно |
 
 Ефекти (`*.effects.json`) не перекладайте й не змінюйте: у них немає тексту.

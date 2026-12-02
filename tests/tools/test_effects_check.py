@@ -750,3 +750,49 @@ def test_a_book_choice_is_granted_once():
         "data.effects.grants.3.choose: a skill choice of 1 from insight, persuasion is not one the benefit lines say "
         "(skill: 1 from insight, persuasion)"
     ]
+
+
+# ------------------------------------------------------------------------------- own languages (dnd 528a87b)
+
+
+def language_overlay(*languages: object, choose: bool = False) -> tuple[dict, dict]:
+    """An item that grants a language: its record and its overlay record, the languages as `keys` (or as a
+    `choose.from` of one)."""
+    record = item("While you wear this torc, you can speak and understand Void Speech or Abyssal.")
+    grant: dict = {"id": "speech", "type": "proficiency", "category": "language"}
+    grant.update({"choose": {"count": 1, "from": list(languages)}} if choose else {"keys": list(languages)})
+    effects = {"format": 1, "grants": [grant], "coverage": "full"}
+    return record, {"source_key": "test_item", "effects": effects, "coverage": "full", "notes": []}
+
+
+@pytest.mark.parametrize("choose", [False, True])
+def test_an_own_language_in_ukrainian_checks_clean(choose):
+    void = {"custom": {"name_en": "Void Speech", "name_uk": "мова Порожнечі"}}
+    record, overlay = language_overlay("abyssal", void, choose=choose)
+
+    assert problems(overlay, record) == []
+
+
+@pytest.mark.parametrize("choose", [False, True])
+@pytest.mark.parametrize("name_uk", ["Void Speech", "Voidspeak"])
+def test_an_own_language_left_in_english_is_not_translated(choose, name_uk):
+    """The sheet shows `name_uk` as it is: still the English, or with no Ukrainian letter, it is not translated."""
+    void = {"custom": {"name_en": "Void Speech", "name_uk": name_uk}}
+    record, overlay = language_overlay("abyssal", void, choose=choose)
+    where = "choose.from" if choose else "keys"
+
+    assert problems(overlay, record) == [
+        f"data.effects.grants.0.{where}.1.custom.name_uk: «{name_uk}» is not translated (the sheet shows it as it is)"
+    ]
+
+
+def test_an_own_language_in_a_feature_is_checked_too():
+    record = record_of("subclass", "toh_ancient-dragons")
+    overlay = proposal(record)
+    grant = {"id": "speech", "type": "proficiency", "category": "language"}
+    overlay["features"][0]["effects"]["grants"].append(
+        {**grant, "keys": [{"custom": {"name_en": "Wyrmspeech", "name_uk": "Wyrmspeech"}}]}
+    )
+
+    path = "features.0.effects.grants.1.keys.0.custom.name_uk"
+    assert f"{path}: «Wyrmspeech» is not translated (the sheet shows it as it is)" in problems(overlay, record)

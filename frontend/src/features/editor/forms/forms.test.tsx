@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
@@ -89,6 +89,27 @@ describe("forms", () => {
       languages: [],
       starting_equipment: [{ _: [{ item: "pouch", quantity: 1 }] }],
     });
+  });
+
+  it("the background form takes own languages and hinted picks into its mechanics", async () => {
+    let last: Draft = emptyDraft("background");
+    renderAt(<Harness category="background" onDraft={(d) => (last = d)} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Додати свою мову" }));
+    const own = within(screen.getByRole("group", { name: "Своя мова 1" }));
+    await userEvent.type(own.getByLabelText("Назва українською"), "машинна мова");
+    await userEvent.type(own.getByLabelText("Назва англійською"), "Machine Speech");
+    await userEvent.click(screen.getByRole("button", { name: "Додати мови на вибір" }));
+    const pick = within(screen.getByRole("group", { name: "Мови на вибір 1" }));
+    await userEvent.type(pick.getByLabelText("Підказка"), "мертві мови");
+
+    expect(last.mechanics).toMatchObject({
+      languages: [],
+      languages_custom: [{ name_uk: "машинна мова", name_en: "Machine Speech" }],
+      languages_custom_any: [{ count: 1, text_uk: "мертві мови" }],
+    });
+    expect(screen.getByRole("group", { name: "Свої мови" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Мови на вибір із підказкою" })).toBeInTheDocument();
   });
 
   it("the background form offers Culture and Engineering among the skills", async () => {

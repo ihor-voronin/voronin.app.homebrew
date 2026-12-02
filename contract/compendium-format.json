@@ -262,6 +262,12 @@
       "dnd": "^[a-z][a-z' -]*$",
       "homebrew": "^homebrew/(class|species)/hb-[a-z0-9]{10}$"
     },
+    "languages": {
+      "$comment": "Мови в mechanics виду, підвиду й передісторії homebrew. languages — лише ключі dnd (16 стандартних і екзотичних, PHB p. 123, і thieves' cant); старі копії з іншими рядками лист показує як є. Кожен вибір мови (languages_any_standard, languages_custom_any, choose \"any\" в ефекті) гравець може зробити й своїм текстом.",
+      "languages_custom": "[{name_en: str, name_uk: str}] — фіксована своя мова запису (Machine Speech); лист показує name_uk",
+      "languages_custom_any": "[{count: int 1..10, text_uk: str, text_en?: str}] — ще count мов на вибір, над полем — підказка книги («мертві мови», «рідна мова духа»)",
+      "limits": "name_en, name_uk, text_uk — непорожні рядки до 60 символів"
+    },
     "background_mechanics": {
       "$comment": "mechanics передісторії homebrew — форма origin-mechanics (mechanics-format.json → required_background) плюс starting_equipment у формі нижче. Текст запису — Markdown автора, тож спорядження dnd читає лише звідси (characters/domain/starting_equipment.py).",
       "starting_equipment": {
@@ -333,7 +339,8 @@
       "Відновлення dawn і dusk dnd виконує на тривалому відпочинку; кості відновлення кидає сам; on_empty — лише підказка.",
       "ability max — абсолютна стеля (не приріст): «максимум 22» піднімає межу 20 до 22.",
       "recharge.on: special — відновлення за подією, яку dnd не відстежує («після вбивства…», «через 7 днів», «на сонці»): гравець змінює лічильник сам, amount необовʼязковий. «Опівночі», «у сутінки перед світанком» записуються як dawn або dusk; кості — без пробілів (1d6+1).",
-      "sense mode: set (типово) — чуття щонайменше range, береться більше; bonus — додати range до чуття, яке вже є (без нього не діє)."
+      "sense mode: set (типово) — чуття щонайменше range, береться більше; bonus — додати range до чуття, яке вже є (без нього не діє).",
+      "Мова (proficiency, category language): у keys і choose.from поруч із ключами dnd може стояти своя мова {\"custom\": {\"name_en\", \"name_uk\"}} (Void Speech); лист показує name_uk. choose.from \"any\" — 16 мов PHB або свій текст гравця (до 60 символів)."
     ]
   }
 }

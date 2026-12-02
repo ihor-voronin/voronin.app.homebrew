@@ -265,6 +265,7 @@ export function ChooseFields({
   allowAny,
   what,
   error,
+  extra = 0,
 }: {
   choose: unknown;
   onChange: (choose: { count: number; from: string[] | "any" }) => void;
@@ -273,14 +274,17 @@ export function ChooseFields({
   /** «характеристик», «навичок»: what the player picks, for the labels. */
   what: string;
   error?: string;
+  /** Options of `from` the card edits itself (a language grant's own languages): they count, the list leaves them. */
+  extra?: number;
 }) {
   const value = isObject(choose) ? choose : {};
   const count = typeof value.count === "number" ? value.count : 1;
   const any = value.from === "any";
   const from = Array.isArray(value.from) ? value.from.filter((key): key is string => typeof key === "string") : [];
-  const most = any ? 10 : Math.max(1, Math.min(10, from.length || 10));
+  const offered = from.length + extra;
+  const most = any ? 10 : Math.max(1, Math.min(10, offered || 10));
   // The contract wants at least one option (`from` minItems 1): said here, before the publish does.
-  const empty = !any && from.length === 0 ? EMPTY_CHOICE : undefined;
+  const empty = !any && offered === 0 ? EMPTY_CHOICE : undefined;
   return (
     <div className="vo-stack app-choose">
       <BoundedIntField
@@ -308,7 +312,7 @@ export function ChooseFields({
           value={from}
           required
           error={[empty, error].filter(Boolean).join(" ") || undefined}
-          onChange={(next) => onChange({ count: Math.min(count, Math.max(1, next.length)), from: next })}
+          onChange={(next) => onChange({ count: Math.min(count, Math.max(1, next.length + extra)), from: next })}
         />
       )}
     </div>

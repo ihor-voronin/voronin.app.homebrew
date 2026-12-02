@@ -3,7 +3,8 @@
 `compendium-format.json`, the mechanics fields, skills and `rules` bounds of `mechanics-format.json`, and the effects
 (`data.effects`, `data.item_base`, `data.magic_bonus`, the features' `effects`) against `effects.schema.json` where
 `compendium-format.json` → `effects.where` allows them, and a background's `starting_equipment`
-(`compendium-format.json` → `homebrew.background_mechanics`) as dnd-sheet reads it. Messages are for the author, in
+(`compendium-format.json` → `homebrew.background_mechanics`) and the languages of a species or background
+(`compendium-format.json` → `homebrew.languages`) as dnd-sheet reads them. Messages are for the author, in
 Ukrainian."""
 
 import copy
@@ -18,7 +19,7 @@ from typing import Any
 from jsonschema import Draft7Validator, Draft202012Validator, ValidationError
 from jsonschema.exceptions import best_match
 
-from homebrew.authoring.domain.build import CATEGORIES, MECHANICS_CONSTANTS
+from homebrew.authoring.domain.build import CATEGORIES, LANGUAGE_PICKS, MECHANICS_CONSTANTS, OWN_LANGUAGES
 from homebrew.authoring.domain.contract import Problem
 from homebrew.authoring.domain.draft import USES_SCALING, is_int
 from homebrew.authoring.domain.effects import EFFECT_INVALID
@@ -40,9 +41,22 @@ PARENT_KEYS = {"class": "class", "subrace_of": "species"}
 EQUIPMENT_ENTRY_KINDS = ("item", "equipment_type", "special", "money")
 COINS = ("pp", "gp", "ep", "sp", "cp")
 MAX_QUANTITY = 1000
+#: The languages of a species' or background's mechanics (`compendium-format.json` → `homebrew.languages`), held to
+#: the rules of dnd-sheet's `shared/rules.py` (`custom_languages`, `custom_language_picks`, 528a87b): `languages`
+#: dnd's keys only, a record's own language `{name_en, name_uk}`, a hinted pick `{count, text_uk, text_en?}`; every
+#: text not blank and at most `MAX_LANGUAGE_TEXT` characters (stripped, as dnd reads it), a count
+#: 1..`MAX_LANGUAGE_PICKS`.
+OWN_LANGUAGE_KEYS = (("name_en", "name_uk"), ())
+LANGUAGE_PICK_KEYS = (("count", "text_uk"), ("text_en",))
+MAX_LANGUAGE_TEXT = 60
+MAX_LANGUAGE_PICKS = 10
 #: Mechanics fields a record may have though `mechanics-format.json` does not require them: every species of dnd's
-#: `origin-mechanics.json` has `tools_any` (dnd reads it, 0 when absent), and so do its wave-2 examples.
-OPTIONAL_MECHANICS: dict[str, tuple[str, ...]] = {"species": ("tools_any",)}
+#: `origin-mechanics.json` has `tools_any` (dnd reads it, 0 when absent), and so do its wave-2 examples; a species and
+#: a background may have their own languages (`homebrew.languages`, dnd 528a87b; absent or empty = none).
+OPTIONAL_MECHANICS: dict[str, tuple[str, ...]] = {
+    "species": ("tools_any", OWN_LANGUAGES, LANGUAGE_PICKS),
+    "background": (OWN_LANGUAGES, LANGUAGE_PICKS),
+}
 _TYPE_NAMES = {
     "string": "рядок",
     "integer": "ціле число",
@@ -113,6 +127,7 @@ class JsonFormatContract:
         self._mechanics_checks = _mechanics_checks(self._rules)
         self._homebrew = _HomebrewBlock(format_spec["homebrew"], self._rules["levels"])
         self._equipment = _equipment_check(format_spec["homebrew"]["background_mechanics"]["starting_equipment"])
+        self._languages = _languages_check(format_spec["homebrew"]["languages"], self._effect_keys["languages"])
 
     @classmethod
     def load(cls, directory: Path) -> "JsonFormatContract":
@@ -247,6 +262,8 @@ class JsonFormatContract:
                 found += check(f"mechanics.{key}", mechanics[key])
         if category == "background" and "starting_equipment" in mechanics:
             found += self._equipment("mechanics.starting_equipment", mechanics["starting_equipment"])
+        if category in ("species", "background"):
+            found += self._languages(mechanics)
         return found
 
 
@@ -467,6 +484,8 @@ def _effect_keys(defs: dict) -> dict:
                 found: Any = branch["then"]["properties"]
                 for step in path:
                     found = found[step]
+                if "oneOf" in found:  # dnd's keys or an own `{"custom": …}` (a language, since 528a87b)
+                    found = next(branch for branch in found["oneOf"] if "enum" in branch)
                 return list(found.get("enum", [found["const"]] if "const" in found else []))
         raise ValueError(f"{EFFECTS_FILE}: no branch for {field} {value!r}")
 
@@ -836,6 +855,72 @@ def _line_message(kind: str, item: dict, kinds_of_equipment: tuple[str, ...]) ->
             return "Українська назва (text_uk) не може бути порожньою"
     elif kind == "special":
         return "Особливий предмет потребує text_uk: dnd-sheet не перекладає рядки homebrew"
+    return None
+
+
+def _languages_check(spec: dict, keys: list[str]) -> Callable[[dict], list[Problem]]:
+    """A species' or background's languages as dnd-sheet reads them: `languages` a list of dnd's `keys` (or null);
+    `languages_custom` and `languages_custom_any` null or lists of objects of exactly their keys (`OWN_LANGUAGE_KEYS`,
+    `LANGUAGE_PICK_KEYS`), each field as `_language_field` says. One problem per wrong key, object or field."""
+    unknown = {OWN_LANGUAGES, LANGUAGE_PICKS, "limits"} - set(spec)
+    if unknown:
+        raise ValueError(f"{FORMAT_FILE}: homebrew.languages has no {sorted(unknown)}")
+    if not keys:
+        raise ValueError(f"{EFFECTS_FILE}: no language keys")
+    listed = ", ".join(keys)
+
+    def known(path: str, value: Any) -> list[Problem]:
+        if value is None:
+            return []
+        if not isinstance(value, list):
+            return [Problem(path, "Мови — список ключів dnd (common, elvish)")]
+        message = "Невідома мова «{}»: тут лише мови dnd ({}); іншу запишіть як свою мову (languages_custom)"
+        return [
+            Problem(f"{path}.{index}", message.format(name, listed))
+            for index, name in enumerate(value)
+            if name not in keys
+        ]
+
+    def objects(path: str, value: Any, shape: tuple[tuple[str, ...], tuple[str, ...]]) -> list[Problem]:
+        if value is None:
+            return []
+        if not isinstance(value, list):
+            return [Problem(path, "Має бути списком")]
+        required, optional = shape
+        allowed = ", ".join([*required, *(f"{key} (необовʼязково)" for key in optional)])
+        found = []
+        for index, item in enumerate(value):
+            where = f"{path}.{index}"
+            if not isinstance(item, dict) or set(item) - {*required, *optional}:
+                found.append(Problem(where, f"Має бути обʼєктом лише з полями {allowed}"))
+                continue
+            for key in (*required, *(key for key in optional if key in item)):
+                message = _language_field(key, item.get(key))
+                if message:
+                    found.append(Problem(f"{where}.{key}", message))
+        return found
+
+    def check(mechanics: dict) -> list[Problem]:
+        return [
+            *known("mechanics.languages", mechanics.get("languages")),
+            *objects(f"mechanics.{OWN_LANGUAGES}", mechanics.get(OWN_LANGUAGES), OWN_LANGUAGE_KEYS),
+            *objects(f"mechanics.{LANGUAGE_PICKS}", mechanics.get(LANGUAGE_PICKS), LANGUAGE_PICK_KEYS),
+        ]
+
+    return check
+
+
+def _language_field(key: str, value: Any) -> str | None:
+    """What is wrong with one field of an own language or a hinted pick, or None: `count` a whole number
+    1..`MAX_LANGUAGE_PICKS`, a text not blank and at most `MAX_LANGUAGE_TEXT` characters once stripped."""
+    if key == "count":
+        if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= MAX_LANGUAGE_PICKS:
+            return f"Скільки мов — ціле число від 1 до {MAX_LANGUAGE_PICKS}"
+        return None
+    if not isinstance(value, str) or not value.strip():
+        return "Не може бути порожнім"
+    if len(value.strip()) > MAX_LANGUAGE_TEXT:
+        return f"Має бути не довше {MAX_LANGUAGE_TEXT} символів"
     return None
 
 

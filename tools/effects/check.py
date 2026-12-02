@@ -31,6 +31,9 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
   - a negative value needs its minus in the text («-2», «−2») or a number near «penalty» («a penalty of 2»);
   - numbers are checked per record, not per sentence: a 2 of another sentence passes. Whether the number belongs
     where the effect puts it is the reviewer agents' check (`translation/BRIEF-effects.md`);
+- an own language (`{"custom": {"name_en", "name_uk"}}` in a language grant's `keys` or `choose.from`, dnd 528a87b)
+  has its `name_uk` in Ukrainian: the sheet shows it as it is, so one still the English (`name_en`) or with no
+  Ukrainian letter is not translated;
 - a background's proficiency choice (`choose` of a skill, a tool or a language) is one its benefit lines say, read
   as the parser reads them (`tools.effects.common.background_reading`): the same category, count and options
   (`"any"` for any language), so a pick the book narrows is never widened, narrowed otherwise or made up;
@@ -112,6 +115,8 @@ _MINUS = re.compile(r"(?<![\w\d])[-\u2212\u2013]\s?(\d+)(?!\d)")
 _REDUCED = re.compile(r"\b(?:reduc|decreas|lower)\w*\s+by\s+(\d+)(?!\d)", re.IGNORECASE)
 _PENALTY = re.compile(r"penalt(?:y|ies)", re.IGNORECASE)
 _NEAR = 40
+#: A Ukrainian letter: an own language's `name_uk` has one.
+CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 _WORD = re.compile(r"[a-z]+")
 _COVERAGE = ("full", "partial")
 
@@ -200,6 +205,7 @@ def check_record(overlay: dict, english: dict, ukrainian: dict | None = None) ->
         return [(problem, False) for problem in problems]
     problems = _spell_problems(overlay)
     problems += _schema_problems(overlay)
+    problems += _own_language_problems(overlay)
     if english["kind"] == "background":
         problems += _choice_problems(overlay, english)
     if not problems and _effect_values(overlay):
@@ -319,6 +325,20 @@ def _choice_problems(overlay: dict, english: dict) -> list[str]:
             f"data.effects.grants.{index}.choose: a {category} choice of {count} from {listed} is not one the benefit "
             f"lines say ({'; '.join(book) or 'none'})"
         )
+    return problems
+
+
+def _own_language_problems(overlay: dict) -> list[str]:
+    """Every own language (`{"custom": {name_en, name_uk}}`) whose `name_uk` is still the English or has no Ukrainian
+    letter."""
+    problems = []
+    for where, values in _effect_values(overlay).items():
+        for path, value in _walk(values, where):
+            if not path.endswith(".custom") or not isinstance(value, dict):
+                continue
+            name, english = value.get("name_uk"), value.get("name_en")
+            if isinstance(name, str) and (name.strip() == str(english).strip() or not CYRILLIC.search(name)):
+                problems.append(f"{path}.name_uk: «{name}» is not translated (the sheet shows it as it is)")
     return problems
 
 

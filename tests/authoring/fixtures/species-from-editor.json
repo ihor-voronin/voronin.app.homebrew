@@ -42,7 +42,7 @@
     "tool_proficiencies": [],
     "languages": [
       "common",
-      "ignan"
+      "primordial"
     ],
     "languages_any_standard": 0,
     "darkvision": 60,
@@ -51,7 +51,19 @@
     ],
     "shared_cantrips": [],
     "cantrip_choice": null,
-    "granted_spells": []
+    "granted_spells": [],
+    "languages_custom": [
+      {
+        "name_uk": "мова попелу",
+        "name_en": "Ashspeech"
+      }
+    ],
+    "languages_custom_any": [
+      {
+        "count": 1,
+        "text_uk": "мова вулкана"
+      }
+    ]
   },
   "features": [
     {

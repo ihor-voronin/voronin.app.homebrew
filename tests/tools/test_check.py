@@ -1276,6 +1276,92 @@ def test_a_choice_by_the_book_line_the_english_has_not_is_refused():
     )
 
 
+# --- own languages (dnd 528a87b): `languages_custom[].name_uk`, `languages_custom_any[].text_uk` -----------------
+
+
+def with_own_languages(record: dict, names_uk: tuple[str, str], hint_uk: str) -> dict:
+    """`record` with an own language and a hinted pick in its mechanics, their Ukrainian texts as given (the English
+    batch has the English there, for the translation to replace)."""
+    changed = copy.deepcopy(record)
+    mechanics = changed["draft"]["mechanics"]
+    mechanics["languages_custom"] = [
+        {"name_en": "Machine Speech", "name_uk": names_uk[0]},
+        {"name_en": "Void Speech", "name_uk": names_uk[1]},
+    ]
+    mechanics["languages_custom_any"] = [{"count": 2, "text_uk": hint_uk, "text_en": "2 dead languages"}]
+    return changed
+
+
+def own_languages_en() -> dict:
+    return with_own_languages(MYSTERIOUS, ("Machine Speech", "Void Speech"), "2 dead languages")
+
+
+def own_languages_uk() -> dict:
+    return with_own_languages(mysterious_uk(), ("машинна мова", "мова Порожнечі"), "2 мертві мови")
+
+
+def test_own_languages_translated_check_clean():
+    assert background_problems(own_languages_uk(), own_languages_en()) == []
+
+
+@pytest.mark.parametrize(
+    ("change", "path"),
+    [
+        (lambda m: m["languages_custom"][0].update(name_uk="Machine Speech"), "languages_custom.0.name_uk"),
+        (lambda m: m["languages_custom"][1].update(name_uk="Voidspeak"), "languages_custom.1.name_uk"),
+        (lambda m: m["languages_custom_any"][0].update(text_uk="2 dead languages"), "languages_custom_any.0.text_uk"),
+    ],
+)
+def test_an_own_language_left_in_english_is_not_translated(change, path):
+    uk = own_languages_uk()
+    change(uk["draft"]["mechanics"])
+    assert background_problems(uk, own_languages_en()) == [
+        f"toh_mysterious-origins: draft.mechanics.{path}: не перекладено"
+    ]
+
+
+def test_a_hinted_pick_keeps_the_english_numbers():
+    uk = own_languages_uk()
+    uk["draft"]["mechanics"]["languages_custom_any"][0]["text_uk"] = "мертві мови"
+    assert background_problems(uk, own_languages_en()) == [
+        "toh_mysterious-origins: draft.mechanics.languages_custom_any.0.text_uk: загублено число 2"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("change", "line"),
+    [
+        (
+            lambda m: m["languages_custom"][0].update(name_en="Machine Tongue"),
+            "змінено draft.mechanics.languages_custom.0.name_en (було «Machine Speech»)",
+        ),
+        (
+            lambda m: m["languages_custom_any"][0].update(count=3),
+            "змінено draft.mechanics.languages_custom_any.0.count (було «2»)",
+        ),
+        (
+            lambda m: m["languages_custom_any"][0].update(text_en="dead languages"),
+            "змінено draft.mechanics.languages_custom_any.0.text_en (було «2 dead languages»)",
+        ),
+        (
+            lambda m: m["languages_custom_any"][0].pop("text_en"),
+            "немає поля draft.mechanics.languages_custom_any.0.text_en",
+        ),
+    ],
+)
+def test_everything_else_of_the_own_languages_stays_as_in_the_english(change, line):
+    uk = own_languages_uk()
+    change(uk["draft"]["mechanics"])
+    assert background_problems(uk, own_languages_en()) == [f"toh_mysterious-origins: {line}"]
+
+
+def test_an_own_language_added_or_dropped_is_a_change():
+    uk = own_languages_uk()
+    uk["draft"]["mechanics"]["languages_custom"].pop()
+    [line] = background_problems(uk, own_languages_en())
+    assert line.startswith("toh_mysterious-origins: змінено draft.mechanics.languages_custom (було ")
+
+
 # --- pinned dnd-sheet files ---------------------------------------------------
 
 

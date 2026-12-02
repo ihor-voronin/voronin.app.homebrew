@@ -43,6 +43,10 @@ const int = (value: unknown): number | null => (typeof value === "number" && Num
 const signed = (n: number): string => (n >= 0 ? `+${n}` : `${n}`);
 const capital = (text: string): string => text.charAt(0).toLocaleUpperCase("uk") + text.slice(1);
 const listOf = (value: unknown): string[] => (Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []);
+/** A language grant's own language (`{"custom": {name_en, name_uk}}`, dnd 528a87b): the sheet shows its `name_uk`. */
+const customName = (key: unknown): string | null => (isObject(key) && isObject(key.custom) ? str(key.custom.name_uk) : null);
+/** The keys of a proficiency grant: dnd's keys, and a language grant's own languages. */
+const keysOf = (value: unknown): unknown[] => (Array.isArray(value) ? value.filter((item) => typeof item === "string" || customName(item) !== null) : []);
 
 /** «1 заряд», «3 заряди», «5 зарядів». */
 export function chargesWord(n: number): string {
@@ -87,6 +91,8 @@ class Words {
   }
 
   of(list: keyof Omit<ReferenceKeys, "item_base">, key: unknown): string {
+    const custom = list === "languages" ? customName(key) : null;
+    if (custom !== null) return custom;
     if (typeof key !== "string") return NOT_SET;
     if (list === "abilities") return this.ability(key);
     if (list === "note_places" && !this.labels.keys) return NOTE_PLACE_FALLBACK[key] ?? key;
@@ -190,7 +196,7 @@ export function grantText(grant: Grant, labels: PreviewLabels = {}): string {
       const what =
         grant.choose !== undefined
           ? `${PROFICIENCY_CATEGORY[category] ?? category} (${chooseText(grant.choose, name)})`
-          : listOf(grant.keys).map(name).join(", ") || NOT_SET;
+          : keysOf(grant.keys).map(name).join(", ") || NOT_SET;
       return category === "save" && grant.choose === undefined ? `${degree}: рятівні кидки (${what})` : `${degree}: ${what}`;
     }
     case "defense": {

@@ -51,6 +51,8 @@ SPECIES_FIELDS = (
     "tools_any",
     "languages",
     "languages_any_standard",
+    "languages_custom",
+    "languages_custom_any",
     "darkvision",
     "resistances",
     "shared_cantrips",
@@ -68,6 +70,12 @@ MERGED_LISTS = (
     "granted_spells",
 )
 MERGED_COUNTS = ("skill_any", "tools_any", "languages_any_standard")
+#: A record's own languages (`compendium-format.json` → `homebrew.languages`, dnd 528a87b), for which dnd defines no
+#: merge: `languages_custom` joined like the lists, one language per English name (`name_en`), the parent's first;
+#: `languages_custom_any`, picks each with its own hint, the parent's and then the subspecies' own. Written only when
+#: either side has the field.
+OWN_LANGUAGES = "languages_custom"
+LANGUAGE_PICKS = "languages_custom_any"
 #: The problem of a subspecies whose parent the caller could not give: never a record without the parent's numbers.
 SUBRACE_OF = "data.subrace_of"
 PARENT_UNAVAILABLE = "Батьківський вид недоступний"
@@ -238,10 +246,10 @@ def merge_subspecies(own: dict, parent: ParentSpecies) -> dict:
     """The subspecies' mechanics merged with its parent's, as dnd-sheet merges them (`mechanics.py`
     `merge_standard`, `origin.species_rules`): `ability_fixed` summed (the parent's abilities first),
     `own_ability_fixed` the subspecies' own; the lists (`MERGED_LISTS`) joined in order without repeats, the
-    parent's first; the counts (`MERGED_COUNTS`) added; `darkvision` the larger; `ability_choice` and
-    `cantrip_choice` the parent's where the subspecies has none; `size` and `speed` the parent's where the
-    subspecies says none; `subrace_of` the parent's ref. A value of the subspecies that is not of its type is kept
-    as it is, for the contract to name."""
+    parent's first; the counts (`MERGED_COUNTS`) added; the own languages as `OWN_LANGUAGES` says; `darkvision` the
+    larger; `ability_choice` and `cantrip_choice` the parent's where the subspecies has none; `size` and `speed` the
+    parent's where the subspecies says none; `subrace_of` the parent's ref. A value of the subspecies that is not of
+    its type is kept as it is, for the contract to name."""
     base = parent.mechanics
     merged = copy.deepcopy(own)
     merged["subrace_of"] = parent.ref
@@ -265,6 +273,10 @@ def merge_subspecies(own: dict, parent: ParentSpecies) -> dict:
     mine = 0 if own.get("darkvision") is None else own["darkvision"]
     if is_int(mine):
         merged["darkvision"] = max(_count(base.get("darkvision")), mine)
+    for key, join in ((OWN_LANGUAGES, _joined_by_name), (LANGUAGE_PICKS, _concatenated)):
+        mine = [] if own.get(key) is None else own[key]
+        if isinstance(mine, list) and (key in own or key in base):
+            merged[key] = join(base.get(key) if isinstance(base.get(key), list) else [], mine)
     return merged
 
 
@@ -339,6 +351,26 @@ def _joined(parent: list, own: list) -> list:
         if item not in result:
             result.append(copy.deepcopy(item))
     return result
+
+
+def _joined_by_name(parent: list, own: list) -> list:
+    """The parent's own languages and then the subspecies', each English name (`name_en`, case and outer spaces aside)
+    once; an item that is no `{name_en: …}` is kept as it is, for the contract to name."""
+    result: list = []
+    names: set[str] = set()
+    for item in [*parent, *own]:
+        name = item.get("name_en") if isinstance(item, dict) else None
+        key = name.strip().casefold() if isinstance(name, str) else None
+        if key is not None and key in names:
+            continue
+        if key is not None:
+            names.add(key)
+        result.append(copy.deepcopy(item))
+    return result
+
+
+def _concatenated(parent: list, own: list) -> list:
+    return copy.deepcopy([*parent, *own])
 
 
 def _count(value: Any) -> int:

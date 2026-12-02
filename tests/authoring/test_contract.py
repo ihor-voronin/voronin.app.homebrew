@@ -16,14 +16,14 @@ ENTRY_ID = "hb-abcdefgh23"
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 
-# SHA-256 of dnd-sheet `git show 2a1ff49:contract/<file>`: the copies stay byte for byte.
-DND_SHEET_2A1FF49 = {
-    "compendium-format.json": "11eac3e413624c614ef5cf805c24009c5884bebc8a6973aed60583f76926cf32",
+# SHA-256 of dnd-sheet `git show 528a87b:contract/<file>`: the copies stay byte for byte.
+DND_SHEET_528A87B = {
+    "compendium-format.json": "181d50b30da26529d903377c48828d146e286e6cf893d76a1d39681bab5d3cf4",
     "compendium-entry.schema.json": "482cb4ce31dcb62e1822d58b8be8b241dbb499249e6348ebc0ccc4067a0f99c3",
     "mechanics-format.json": "8ce304960f8128e763bef36d0a212246a0c21715fbbcffa41645dc522d518a91",
     "fixtures/homebrew/records.json": "bddb47ca902695e1b59afb6b906b76af02f989414a17d7deda1e29091f4c9c63",
     "fixtures/homebrew/wave2-library.json": "032158da738169b060b295929d76cfef9d7b5c4214155a41bf5f99ace9475bac",
-    "effects.schema.json": "8f5b29a9318b8d3904cbce7eac5f989385a9ecb81f7f570e600c385457926795",
+    "effects.schema.json": "671a3e10221c0c9f689949bdcbe03c859411a5e47b05ae4733a29f989ce573ac",
     "fixtures/homebrew/effects-library.json": "d3b7fabbcbbaf8dbec88fd17b99364995151f108fc06e350193c5f655594d85d",
 }
 
@@ -45,14 +45,14 @@ def paths(problems: list[Problem]) -> list[str]:
 
 
 def test_contract_files_are_byte_copies_of_dnd_sheet():
-    for name, digest in DND_SHEET_2A1FF49.items():
+    for name, digest in DND_SHEET_528A87B.items():
         assert hashlib.sha256((repo_contract_dir() / name).read_bytes()).hexdigest() == digest, name
 
 
 def test_readme_names_the_source_commit():
     first_line = (repo_contract_dir() / "README.md").read_text(encoding="utf-8").splitlines()[0]
 
-    assert "2a1ff49" in first_line
+    assert "528a87b" in first_line
     assert "dnd-sheet" in first_line
 
 
@@ -945,3 +945,122 @@ def test_a_class_starting_equipment_is_not_the_backgrounds(contract):
     mechanics["starting_equipment"] = [{"_": [{"special": "mule"}]}]
 
     assert "mechanics.starting_equipment.0._.0" not in paths(contract.problems("class", compendium, mechanics))
+
+
+# --- dnd 528a87b: own languages (compendium-format.json → homebrew.languages) -------------------------------------
+
+MACHINE = {"name_en": "Machine Speech", "name_uk": "машинна мова"}
+DEAD = {"count": 3, "text_uk": "мертві мови", "text_en": "dead languages"}
+
+
+@pytest.mark.parametrize("category", ["species", "background"])
+def test_own_languages_in_dnds_shape_pass(contract, category):
+    compendium, mechanics = records(category)
+    mechanics["languages"] = ["common", "thieves' cant"]
+    mechanics["languages_custom"] = [MACHINE, {"name_en": "Void Speech", "name_uk": "мова Порожнечі"}]
+    mechanics["languages_custom_any"] = [DEAD, {"count": 1, "text_uk": "рідна мова духа"}]
+
+    assert contract.problems(category, compendium, mechanics) == []
+
+
+@pytest.mark.parametrize("category", ["species", "background"])
+def test_empty_own_languages_pass(contract, category):
+    compendium, mechanics = records(category)
+    mechanics["languages_custom"] = []
+    mechanics["languages_custom_any"] = []
+
+    assert contract.problems(category, compendium, mechanics) == []
+
+
+def test_own_languages_are_not_a_class_field(contract):
+    compendium, mechanics = records("class")
+    mechanics["languages_custom"] = [MACHINE]
+
+    assert paths(contract.problems("class", compendium, mechanics)) == ["mechanics.languages_custom"]
+
+
+@pytest.mark.parametrize("category", ["species", "background"])
+@pytest.mark.parametrize(
+    ("field", "value", "path"),
+    [
+        ("languages", ["common", "machine speech"], "mechanics.languages.1"),
+        ("languages", ["Common"], "mechanics.languages.0"),
+        ("languages", "common", "mechanics.languages"),
+        ("languages_custom", MACHINE, "mechanics.languages_custom"),
+        ("languages_custom", ["machine speech"], "mechanics.languages_custom.0"),
+        ("languages_custom", [{"name_en": "Machine Speech"}], "mechanics.languages_custom.0.name_uk"),
+        ("languages_custom", [{**MACHINE, "name_en": ""}], "mechanics.languages_custom.0.name_en"),
+        ("languages_custom", [{**MACHINE, "name_uk": "  "}], "mechanics.languages_custom.0.name_uk"),
+        ("languages_custom", [{**MACHINE, "name_uk": 7}], "mechanics.languages_custom.0.name_uk"),
+        ("languages_custom", [{**MACHINE, "name_uk": "м" * 61}], "mechanics.languages_custom.0.name_uk"),
+        ("languages_custom", [{**MACHINE, "note": "x"}], "mechanics.languages_custom.0"),
+        ("languages_custom_any", DEAD, "mechanics.languages_custom_any"),
+        ("languages_custom_any", [3], "mechanics.languages_custom_any.0"),
+        ("languages_custom_any", [{**DEAD, "count": 0}], "mechanics.languages_custom_any.0.count"),
+        ("languages_custom_any", [{**DEAD, "count": 11}], "mechanics.languages_custom_any.0.count"),
+        ("languages_custom_any", [{**DEAD, "count": True}], "mechanics.languages_custom_any.0.count"),
+        ("languages_custom_any", [{**DEAD, "count": "2"}], "mechanics.languages_custom_any.0.count"),
+        ("languages_custom_any", [{"count": 2}], "mechanics.languages_custom_any.0.text_uk"),
+        ("languages_custom_any", [{**DEAD, "text_uk": ""}], "mechanics.languages_custom_any.0.text_uk"),
+        ("languages_custom_any", [{**DEAD, "text_uk": "м" * 61}], "mechanics.languages_custom_any.0.text_uk"),
+        ("languages_custom_any", [{**DEAD, "text_en": " "}], "mechanics.languages_custom_any.0.text_en"),
+        ("languages_custom_any", [{**DEAD, "text_en": "d" * 61}], "mechanics.languages_custom_any.0.text_en"),
+        ("languages_custom_any", [{**DEAD, "name_uk": "x"}], "mechanics.languages_custom_any.0"),
+    ],
+)
+def test_a_language_form_dnd_refuses_is_refused(contract, category, field, value, path):
+    """dnd's `shared/rules.py` (`custom_languages`, `custom_language_picks`, 528a87b) refuses a record with a wrong
+    language form, and `languages` holds dnd's keys only: refused here first, with the place it is wrong."""
+    compendium, mechanics = records(category)
+    mechanics[field] = value
+
+    problems = contract.problems(category, compendium, mechanics)
+
+    assert paths(problems) == [path]
+    assert CYRILLIC.search(problems[0].message_uk)
+
+
+def test_sixty_characters_and_ten_picks_are_the_bounds(contract):
+    compendium, mechanics = records("background")
+    mechanics["languages_custom"] = [{"name_en": "e" * 60, "name_uk": "м" * 60}]
+    mechanics["languages_custom_any"] = [{"count": 10, "text_uk": "м" * 60, "text_en": "e" * 60}]
+
+    assert contract.problems("background", compendium, mechanics) == []
+
+
+CUSTOM_VOID = {"custom": {"name_en": "Void Speech", "name_uk": "мова Порожнечі"}}
+
+
+def language_grant_problems(contract, **grant) -> list[str]:
+    compendium, mechanics = records("background")
+    language = {"id": "speech", "type": "proficiency", "category": "language", **grant}
+    compendium["data"]["effects"] = {"format": 1, "grants": [language], "coverage": "full"}
+    return paths(contract.problems("background", compendium, mechanics))
+
+
+def test_a_language_grant_may_name_an_own_language(contract):
+    assert language_grant_problems(contract, keys=["abyssal", CUSTOM_VOID]) == []
+    assert language_grant_problems(contract, choose={"count": 1, "from": ["infernal", CUSTOM_VOID]}) == []
+    assert language_grant_problems(contract, choose={"count": 2, "from": "any"}) == []
+
+
+@pytest.mark.parametrize(
+    "custom",
+    [
+        {"name_en": "Void Speech"},
+        {"name_en": "Void Speech", "name_uk": ""},
+        {"name_en": "Void Speech", "name_uk": "м" * 61},
+        {"name_en": "Void Speech", "name_uk": "мова Порожнечі", "note": "x"},
+    ],
+)
+def test_a_wrong_own_language_in_a_grant_is_refused(contract, custom):
+    assert language_grant_problems(contract, keys=[{"custom": custom}])
+    assert language_grant_problems(contract, choose={"count": 1, "from": [{"custom": custom}]})
+
+
+def test_an_own_language_is_a_language_grants_only(contract):
+    grant = {"id": "s", "type": "proficiency", "category": "skill", "keys": [CUSTOM_VOID]}
+    compendium, mechanics = records("background")
+    compendium["data"]["effects"] = {"format": 1, "grants": [grant], "coverage": "full"}
+
+    assert paths(contract.problems("background", compendium, mechanics))

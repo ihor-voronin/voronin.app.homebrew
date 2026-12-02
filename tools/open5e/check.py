@@ -30,6 +30,9 @@ stricter, with homebrew's own rules:
   exception), which is translated like a name (`не перекладено` when still the English or with no Ukrainian
   letter); its feature name (`data.feature`, `mechanics.feature`) is one translated name that heads its paragraph
   of the text as in the English (`**<name>:**`);
+- a species' or background's own languages (dnd 528a87b) stay as in the English but `languages_custom[].name_uk`
+  and `languages_custom_any[].text_uk`, translated like the equipment's `text_uk` (`name_en`, `text_en`, `count`
+  byte for byte);
 - `**Choice by the book:** …` is translated as `**Вибір за книгою:** …`, and only where the English has it;
 - every number of a species' `mechanics` (speed, darkvision, ability increases and choice) is in the English text
   (its traits and features): the mapper read it from there, so a number the text does not have is a mapper bug.
@@ -62,6 +65,9 @@ TEXT_DATA = {
 #: A background's equipment (`mechanics.starting_equipment`): its entries' `text_uk` are the only text in it (a
 #: `special` line, a kind of equipment with an exception: English in the `.en.json`, Ukrainian in the `.uk.json`).
 EQUIPMENT = "draft.mechanics.starting_equipment"
+#: A species' or background's own languages (`compendium-format.json` → `homebrew.languages`, dnd 528a87b): the list
+#: and the field of its items that is translated (English in the `.en.json`, Ukrainian in the `.uk.json`).
+OWN_LANGUAGES = {"draft.mechanics.languages_custom": "name_uk", "draft.mechanics.languages_custom_any": "text_uk"}
 #: A background's feature name: in `data` and in the mechanics, one translated name.
 FEATURE_PATHS = ("draft.data.feature", "draft.mechanics.feature")
 #: The «by the book» line the mapper writes (English) and its translation.
@@ -373,7 +379,12 @@ def _compare(path: str, en: object, uk: object, prose: dict[str, bool], texts: l
     it is prose) are collected in `texts` for `_check_pair`."""
     if path in prose:
         texts.append((path, en, uk, prose[path]))
-    elif path.startswith(EQUIPMENT) and isinstance(en, list) and isinstance(uk, list) and len(en) == len(uk):
+    elif (
+        (path.startswith(EQUIPMENT) or path in OWN_LANGUAGES)
+        and isinstance(en, list)
+        and isinstance(uk, list)
+        and len(en) == len(uk)
+    ):
         for index, (one_en, one_uk) in enumerate(zip(en, uk, strict=True)):
             yield from _compare(f"{path}.{index}", one_en, one_uk, prose, texts)
     elif path == "draft.features" and isinstance(en, list) and isinstance(uk, list):
@@ -399,7 +410,7 @@ def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
     prose |= {f"draft.data.{field}": True for field in TEXT_DATA.get(en["kind"], ())}
     for index, _ in enumerate(en["draft"].get("features") or []):
         prose |= {f"draft.features.{index}.name": False, f"draft.features.{index}.text_uk": True}
-    names = set(_equipment_texts(en))
+    names = set(_equipment_texts(en)) | set(_own_language_texts(en))
     if en["kind"] == "background":
         names |= set(FEATURE_PATHS)
     prose |= dict.fromkeys(names, False)
@@ -435,6 +446,17 @@ def _equipment_texts(en: dict) -> Iterator[str]:
             for position, entry in enumerate(entries if isinstance(entries, list) else []):
                 if isinstance(entry, dict) and "text_uk" in entry:
                     yield f"{EQUIPMENT}.{index}.{option}.{position}.text_uk"
+
+
+def _own_language_texts(en: dict) -> Iterator[str]:
+    """The paths of the translated field of every own language and hinted pick
+    (`draft.mechanics.languages_custom.0.name_uk`, `draft.mechanics.languages_custom_any.1.text_uk`)."""
+    mechanics = en["draft"].get("mechanics")
+    for path, field in OWN_LANGUAGES.items():
+        items = mechanics.get(path.rsplit(".", 1)[1]) if isinstance(mechanics, dict) else None
+        for index, item in enumerate(items if isinstance(items, list) else []):
+            if isinstance(item, dict) and field in item:
+                yield f"{path}.{index}.{field}"
 
 
 def _untranslated(english: str, translated: object) -> bool:

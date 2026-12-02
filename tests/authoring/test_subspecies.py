@@ -182,7 +182,63 @@ def test_merge_leaves_a_wrong_own_value_for_the_contract(contract):
     assert {key: merged[key] for key in wrong} == wrong
     assert merged["own_ability_fixed"] == {"cha": "1"}
     paths = [problem.path for problem in built]
-    assert paths == ["mechanics.darkvision", "mechanics.ability_fixed", "mechanics.own_ability_fixed"]
+    assert paths == [
+        "mechanics.darkvision",
+        "mechanics.ability_fixed",
+        "mechanics.own_ability_fixed",
+        "mechanics.languages",  # a string, not a list of dnd's keys
+    ]
+
+
+MACHINE = {"name_en": "Machine Speech", "name_uk": "машинна мова"}
+VOID = {"name_en": "Void Speech", "name_uk": "мова Порожнечі"}
+
+
+def test_merge_joins_own_languages_by_their_english_name_and_adds_the_hinted_picks():
+    """dnd (528a87b) defines no merge for its new language fields: like the other lists, the parent's first and each
+    own language once (by `name_en`: the same language, whatever its Ukrainian name); the hinted picks are counts with
+    a hint each, so both lists' picks stay, the parent's first."""
+    dead = {"count": 2, "text_uk": "мертві мови"}
+    spirit = {"count": 1, "text_uk": "рідна мова духа", "text_en": "the spirit's language"}
+    parent = parent_species(languages_custom=[MACHINE], languages_custom_any=[dead])
+    own = {
+        "languages_custom": [{"name_en": "Machine Speech", "name_uk": "мова машин"}, VOID],
+        "languages_custom_any": [spirit, dead],
+    }
+
+    merged = merge_subspecies(own, parent)
+
+    assert merged["languages_custom"] == [MACHINE, VOID]
+    assert merged["languages_custom_any"] == [dead, spirit, dead]
+    assert own["languages_custom"][0]["name_uk"] == "мова машин"  # the input is not changed
+
+
+def test_merge_of_own_languages_said_by_one_side_only():
+    parent = parent_species(languages_custom=[MACHINE])
+
+    assert merge_subspecies({}, parent)["languages_custom"] == [MACHINE]
+    assert "languages_custom_any" not in merge_subspecies({}, parent_species())
+    assert merge_subspecies({"languages_custom_any": [{"count": 1, "text_uk": "x"}]}, dnd_parent("halfling"))[
+        "languages_custom_any"
+    ] == [{"count": 1, "text_uk": "x"}]
+
+
+def test_merge_leaves_a_wrong_own_language_list_for_the_contract(contract):
+    merged = merge_subspecies({"languages_custom": MACHINE}, parent_species(languages_custom=[VOID]))
+
+    assert merged["languages_custom"] == MACHINE
+
+
+def test_a_subspecies_with_own_languages_builds_in_dnds_order(contract):
+    draft = subspecies("halfling", **HALFLING_OWN, languages_custom=[MACHINE])
+
+    built = build_records(ENTRY_ID, "species", draft, contract, dnd_parent("halfling"))
+
+    assert isinstance(built, tuple), built
+    mechanics = built[1]
+    assert mechanics["languages_custom"] == [MACHINE]
+    order = list(mechanics)
+    assert order.index("languages_any_standard") + 1 == order.index("languages_custom")
 
 
 def test_species_without_a_parent_writes_null_and_owns_its_bonuses(contract):

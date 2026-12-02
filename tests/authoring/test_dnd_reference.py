@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import pytest
 
 from homebrew.authoring.domain import dnd_reference
@@ -65,7 +68,14 @@ def test_subclass_names_come_from_the_subclass_layer():
 
 
 def test_the_pin_names_its_dnd_commit():
-    assert dnd_reference._reference()["dnd_sheet_commit"] == "2a1ff4987bda3c5f99f07222f5278a9a90622780"
+    assert dnd_reference._reference()["dnd_sheet_commit"] == "528a87be524f179c853db5c014022571e1a121ed"
+
+
+def test_the_mappers_names_are_pinned_at_the_same_commit():
+    path = Path(__file__).parents[2] / "tools" / "open5e" / "dnd_names" / "names.json"
+    names = json.loads(path.read_text(encoding="utf-8"))
+
+    assert names["dnd_sheet_commit"] == "528a87be524f179c853db5c014022571e1a121ed"
 
 
 def test_background_names_come_from_the_background_layer():
