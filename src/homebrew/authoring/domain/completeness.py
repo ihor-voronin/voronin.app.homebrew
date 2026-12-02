@@ -2,7 +2,8 @@
 
 dnd-sheet's contract allows `null` for an unknown value; a card or a character cannot be made of nothing, so
 the fields below must be filled. A feat or an optional feature needs only its name and text (checked by the
-contract). A subclass names a class dnd has (or a homebrew class), a subspecies a species dnd has (or a homebrew
+contract), and so does a background: dnd allows it no feature (`feature: null`), as the open A5E Acolyte has
+none. A subclass names a class dnd has (or a homebrew class), a subspecies a species dnd has (or a homebrew
 species), and a subclass's spells are dnd's spells or homebrew ids
 (whether such a homebrew spell may be named is the service's: it depends on what is published). The entry's effects
 follow the rules the schema can't say and have what they need to be applied (`effects.effects_problems`). Pure rules
@@ -22,7 +23,7 @@ REQUIRED_FIELDS: dict[str, tuple[tuple[str, str, str], ...]] = {
     "item": (("data", "item_type", "Тип предмета"),),
     "class": (("mechanics", "hit_die", "Кістка хітів"), ("mechanics", "saving_throws", "Рятівні кидки")),
     "species": (("data", "size", "Розмір"), ("data", "speed", "Швидкість")),
-    "background": (("data", "feature", "Особливість"),),
+    "background": (),
     "subclass": (("data", "class", "Клас"), ("data", "level", "Рівень")),
     "feat": (),
     "optionalfeature": (),

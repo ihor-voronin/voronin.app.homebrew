@@ -105,14 +105,18 @@ describe("required fields (R19)", () => {
     }
   });
 
-  it.each([
-    ["item", "Тип"],
-    ["background", "Особливість"],
-  ] as const)("the %s form marks %s", (category, label) => {
-    renderAt(<Harness category={category} onDraft={() => {}} />);
+  it("the item form marks the type", () => {
+    renderAt(<Harness category="item" onDraft={() => {}} />);
 
-    expect(field(label)).toHaveAttribute("aria-required", "true");
-    expect(marked(label)).toBe(true);
+    expect(field("Тип")).toHaveAttribute("aria-required", "true");
+    expect(marked("Тип")).toBe(true);
+  });
+
+  it("the background form keeps the feature but does not require it", () => {
+    renderAt(<Harness category="background" onDraft={() => {}} />);
+
+    expect(field("Особливість")).not.toHaveAttribute("aria-required");
+    expect(marked("Особливість")).toBe(false);
   });
 
   it("the feat form needs nothing but the name", () => {
