@@ -270,7 +270,7 @@ def test_name_uk_has_no_parentheses():
 
 
 def test_a_name_dnd_sheet_has_must_be_dnd_sheets():
-    en, uk = spell_en("deepm_fireball", "Fireball"), spell_uk("deepm_fireball", "Вогняна сфера", "Fireball")
+    en, uk = spell_en("deepm_fireball", "Fireball"), spell_uk("deepm_fireball", "Куля полум’я", "Fireball")
     assert problems(batch(en), batch(uk)) == [
         "deepm_fireball: draft.name_uk: dnd-sheet називає «Fireball» «Вогняна куля» — пишіть так само"
     ]

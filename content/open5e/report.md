@@ -1,7 +1,7 @@
 # Open5e import: mapping report
 
 Written by `uv run python -m tools.open5e.map` from the records `tools.open5e.fetch` took from
-https://api.open5e.com/v2/; dnd-sheet names at dnd-sheet `528a87be524f179c853db5c014022571e1a121ed` (`tools/open5e/dnd_names/`).
+https://api.open5e.com/v2/; dnd-sheet names at dnd-sheet `30fd265ea6bf4767a529f1143b92b0e8a2f3a7c5` (`tools/open5e/dnd_names/`).
 Do not edit: run the mapper again.
 
 ## Counts

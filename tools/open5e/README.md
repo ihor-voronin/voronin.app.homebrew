@@ -10,7 +10,7 @@ Run everything from the repo root:
 ```sh
 uv run python -m tools.open5e.fetch            # API → var/open5e/raw/ (git-ignored cache)
 uv run python -m tools.open5e.map              # raw → content/open5e/<kind>/<document>-NNN.en.json + report.md
-uv run python -m tools.open5e.dnd              # re-pin dnd-sheet's names (needs ../dnd-sheet), then map again
+uv run python -m tools.open5e.dnd              # re-pin dnd-sheet's names (../dnd-sheet's contract/dnd-reference.json), then map again
 uv run python -m tools.open5e.check FILE.uk.json   # a translated batch against its English one (translation/BRIEF.md)
 ```
 
@@ -50,7 +50,7 @@ Every fetched record gets exactly one outcome, counted per document and kind in 
 - **skipped (dnd-sheet)** — dnd-sheet's compendium has an entry of the same kind with the same normalised English
   name (accents, case, apostrophes and punctuation ignored; also with the spaces removed, so `Eye bite` is
   `Eyebite`). The names are pinned in `dnd_names/names.json` with the dnd-sheet commit (`python -m tools.open5e.dnd`:
-  spells, items and feats from `content/compendium/`, backgrounds from `content/index/origin-mechanics.json`), so the
+  spells, items, feats and backgrounds from dnd's `contract/dnd-reference.json`, not encrypted), so the
   tools work without the sibling repo. A spell under its SRD name (`Arcane Hand`) counts as the handbook's
   (`Bigby's Hand`): `SRD_SPELL_NAMES` in `common.py`. Exceptions: `SAME_NAME_AS_DND` in `common.py` lists records that
   share a dnd-sheet name but are other things (vom's Feather Token and Spider Staff); they are imported and the
