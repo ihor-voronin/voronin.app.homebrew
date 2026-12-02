@@ -27,7 +27,8 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
     «1d10»);
   - a count (`uses`, `count`), charges (`charges.max`, `cost.charges`) and a recharge (`recharge.amount`) may be a
     word of the text («three charges», «regains one charge», «twice»); a count of 1 needs no word at all («once a
-    day», «can't … again»);
+    day», «can't … again»). A word counts only in its own block's text (M3): a feature's effects are held to that
+    feature's text, the record's own block to the record's text;
   - a negative value needs its minus in the text («-2», «−2») or a number near «penalty» («a penalty of 2»);
   - a bonus whose target the player picks (`choose` of bonus targets, dnd e78fb62) is held to the text like any bonus:
     its `value` and `choose.count` (the targets are keys, no numbers);
