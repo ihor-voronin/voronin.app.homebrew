@@ -248,11 +248,17 @@ export function SpeciesForm(props: FormProps) {
       {sub ? <p className="vo-hint">Лише свої: вони додаються до батьківських.</p> : null}
       <LowerField label="Мови" hint={LANGUAGES_HINT} {...mech.lower("languages")} />
       <IntField label="Мов на вибір" min={0} max={4} {...mech.int("languages_any_standard")} />
-      <OwnLanguages value={mech.list("languages_custom")} onChange={mech.set("languages_custom")} error={mech.err("languages_custom")} />
+      <OwnLanguages
+        value={mech.list("languages_custom")}
+        onChange={mech.set("languages_custom")}
+        errors={props.errors}
+        path="mechanics.languages_custom"
+      />
       <HintedLanguagePicks
         value={mech.list("languages_custom_any")}
         onChange={mech.set("languages_custom_any")}
-        error={mech.err("languages_custom_any")}
+        errors={props.errors}
+        path="mechanics.languages_custom_any"
       />
       <LowerField label="Навички" hint="Володіння навичками, які дає вид." options={SKILL_OPTIONS} {...mech.lower("skill_proficiencies")} />
       <IntField label="Навичок на вибір" min={0} max={4} {...mech.int("skill_any")} />

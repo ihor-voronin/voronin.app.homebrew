@@ -29,6 +29,8 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
     word of the text («three charges», «regains one charge», «twice»); a count of 1 needs no word at all («once a
     day», «can't … again»);
   - a negative value needs its minus in the text («-2», «−2») or a number near «penalty» («a penalty of 2»);
+  - a bonus whose target the player picks (`choose` of bonus targets, dnd e78fb62) is held to the text like any bonus:
+    its `value` and `choose.count` (the targets are keys, no numbers);
   - numbers are checked per record, not per sentence: a 2 of another sentence passes. Whether the number belongs
     where the effect puts it is the reviewer agents' check (`translation/BRIEF-effects.md`);
 - an own language (`{"custom": {"name_en", "name_uk"}}` in a language grant's `keys` or `choose.from`, dnd 528a87b)

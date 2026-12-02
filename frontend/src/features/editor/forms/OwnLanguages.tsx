@@ -1,6 +1,7 @@
 import { type ReactNode, useId } from "react";
 
 import { Button } from "../../../brand";
+import type { Errors } from "../draft";
 import { BoundedIntField, TextField } from "../fields";
 
 type Row = Record<string, unknown>;
@@ -17,7 +18,32 @@ export interface LanguageRowsProps {
   value: unknown[];
   /** The new list; `undefined` once the last row is taken out (the field leaves the draft). */
   onChange: (value: unknown[] | undefined) => void;
-  error?: string;
+  /** The form's problems by the server's paths; the list shows the ones under `path`, a row's named «Рядок N». */
+  errors?: Errors;
+  /** Where the list is in the draft (`mechanics.languages_custom`; `<path>.<i>…` is row i); `null`: the rows only. */
+  path?: string | null;
+  /** Where each row is, when the rows are not `<path>.<i>` (an effect's own languages among dnd's keys). */
+  rowPaths?: string[];
+  /** Why no row can be added (a limit reached): the add button is off and this is said in place of the hint. */
+  full?: string;
+}
+
+const under = (key: string, path: string) => key === path || key.startsWith(`${path}.`);
+
+/** The problems under `path` (or only the rows' when `path` is `null`), one line: a problem under a row (`rowPaths[i]`)
+ * is named «Рядок i+1: …», as the starting equipment does. */
+export function rowMessages(errors: Errors, path: string | null, rowPaths: string[]): string | undefined {
+  const found = Object.keys(errors).flatMap((key) => {
+    const row = rowPaths.findIndex((rowPath) => under(key, rowPath));
+    if (row >= 0) return [`Рядок ${row + 1}: ${errors[key]}`];
+    return path !== null && under(key, path) ? [errors[key]] : [];
+  });
+  return found.length > 0 ? found.join(" ") : undefined;
+}
+
+/** The problems but the ones under the given paths (shown elsewhere: an own language's under its row). */
+export function errorsOutside(errors: Errors, paths: string[]): Errors {
+  return Object.fromEntries(Object.entries(errors).filter(([key]) => !paths.some((path) => under(key, path))));
 }
 
 /** A list of rows in a fieldset: each row a group of its own, «Прибрати» on each, «Додати …» under them, the server's
@@ -27,7 +53,10 @@ function Rows({
   hint,
   value,
   onChange,
-  error,
+  errors = {},
+  path = null,
+  rowPaths,
+  full,
   rowLegend,
   removeLabel,
   addLabel,
@@ -45,6 +74,7 @@ function Rows({
   const id = useId();
   const rows = value.map((row) => (isRow(row) ? row : {}));
   const save = (next: Row[]) => onChange(next.length > 0 ? next : undefined);
+  const error = rowMessages(errors, path, rowPaths ?? (path === null ? [] : rows.map((_, index) => `${path}.${index}`)));
   return (
     <fieldset className="vo-fieldset vo-field">
       <legend className="vo-label">{legend}</legend>
@@ -70,7 +100,14 @@ function Rows({
         </ul>
       ) : null}
       <div className="vo-actions">
-        <Button type="button" variant="secondary" className="vo-btn-sm" onClick={() => save([...rows, { ...blank }])}>
+        <Button
+          type="button"
+          variant="secondary"
+          className="vo-btn-sm"
+          disabled={full !== undefined}
+          aria-describedby={full !== undefined ? `${id}-full` : undefined}
+          onClick={() => save([...rows, { ...blank }])}
+        >
           {addLabel}
         </Button>
       </div>
@@ -78,7 +115,12 @@ function Rows({
         <p className="vo-error" id={`${id}-err`}>
           {error}
         </p>
-      ) : (
+      ) : null}
+      {full !== undefined ? (
+        <p className="vo-hint" id={`${id}-full`}>
+          {full}
+        </p>
+      ) : error ? null : (
         <p className="vo-hint">{hint}</p>
       )}
     </fieldset>

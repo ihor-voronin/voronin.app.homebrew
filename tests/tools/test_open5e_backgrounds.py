@@ -10,12 +10,14 @@ import pytest
 from tools.open5e.backgrounds import (
     A5E_SKILLS,
     ARTISAN_TOOLS,
+    BACKGROUND_FIXES,
     GAMING_SETS,
     ITEMS,
     MUSICAL_INSTRUMENTS,
     VEHICLES,
     BackgroundReading,
     Choice,
+    apply_fixes,
     read_benefits,
 )
 from tools.open5e.common import DND_NAMES
@@ -519,9 +521,12 @@ def test_every_equipment_line_has_dnds_shape():
                         key,
                         entry,
                     )
-                    if kind == "special" or "except" in entry:
-                        assert entry["text_uk"] == entry.get("special", entry["text_uk"]), (key, entry)
+                    if kind == "special":
+                        assert entry["text_uk"] == entry["special"], (key, entry)
                         assert entry["text_uk"].strip(), (key, entry)
+                    elif "except" in entry:  # the whole line, as the special lines write it (ruling R8)
+                        expected = f"any artisan's tools except {', '.join(entry['except'])}"
+                        assert entry["text_uk"] == expected, (key, entry)
                     else:
                         assert "text_uk" not in entry, (key, entry)
                     if kind == "money":
@@ -652,3 +657,15 @@ def test_an_or_run_that_is_the_whole_list_or_starts_at_an_article_is_a_pick():
     assert equipment("Common clothes, shovel, and a dagger, mace, or spear").equipment[0] == {
         "_": [{"item": "common clothes", "quantity": 1}, {"item": "shovel", "quantity": 1}]
     }
+
+
+def test_a_fix_replaces_its_fields_of_the_reading_with_a_copy():
+    """`apply_fixes`: the one place the mapper and the effects tools take `BACKGROUND_FIXES` from."""
+    reading = read_benefits(RECORDS["a5e-ag_acolyte"]["benefits"], a5e=True)
+    fixed = apply_fixes("a5e-ag_acolyte", reading)
+
+    assert fixed.equipment == BACKGROUND_FIXES["a5e-ag_acolyte"]["equipment"]
+    assert (fixed.skills, fixed.languages, fixed.choices) == (reading.skills, reading.languages, reading.choices)
+    fixed.equipment[0]["_"].clear()
+    assert BACKGROUND_FIXES["a5e-ag_acolyte"]["equipment"][0]["_"]  # the table is never shared
+    assert apply_fixes("toh_innkeeper", reading) == reading

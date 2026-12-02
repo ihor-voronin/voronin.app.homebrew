@@ -485,7 +485,7 @@ def _effect_keys(defs: dict) -> dict:
                 for step in path:
                     found = found[step]
                 if "oneOf" in found:  # dnd's keys or an own `{"custom": …}` (a language, since 528a87b)
-                    found = next(branch for branch in found["oneOf"] if "enum" in branch)
+                    found = next(option for option in found["oneOf"] if "enum" in option)
                 return list(found.get("enum", [found["const"]] if "const" in found else []))
         raise ValueError(f"{EFFECTS_FILE}: no branch for {field} {value!r}")
 

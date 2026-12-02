@@ -1,6 +1,7 @@
 """`tools.effects.parse`: proposals of what an Open5e record grants, read from its English text. The fixtures in
 `fixtures/effects/` are real records of the committed batches, recorded as they are."""
 
+import ast
 import json
 import re
 from pathlib import Path
@@ -11,7 +12,15 @@ from homebrew.authoring.domain.build import build_records
 from homebrew.authoring.domain.draft import Draft
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.effects import merge, resolve_spells
-from tools.effects.common import BENEFIT_HEADINGS, KINDS, background_reading, dice, overlay_path, spell_index
+from tools.effects.common import (
+    BENEFIT_HEADINGS,
+    KINDS,
+    background_benefits,
+    background_reading,
+    dice,
+    overlay_path,
+    spell_index,
+)
 from tools.effects.parse import (
     OPEN5E_SPELLS_NOTE,
     OverlayExists,
@@ -837,6 +846,30 @@ def test_benefit_headings_cover_every_benefit_name_of_the_types_read():
     }
     assert names
     assert {(BENEFIT_HEADINGS.get(name), name) for _, name in names} == names
+
+
+def test_a_benefit_heading_ends_at_a_space_or_a_line_break():
+    """A heading's desc may start on its next line (`**Skill Proficiencies:**` + a line break) or be empty at the
+    text's end."""
+    text = "Intro.\n\n**Skill Proficiencies:**\nHistory, Insight\n\n**Languages:** One of your choice"
+    text += "\n\n**Equipment:**"
+    assert background_benefits(text) == [
+        {"type": "skill_proficiency", "name": "Skill Proficiencies", "desc": "History, Insight"},
+        {"type": "language", "name": "Languages", "desc": "One of your choice"},
+        {"type": "equipment", "name": "Equipment", "desc": ""},
+    ]
+    assert background_benefits("**Languages:**One") == []  # a heading is followed by a space or a line break
+
+
+def test_the_effects_tools_take_the_fixes_from_the_reader_not_the_mapper():
+    """`BACKGROUND_FIXES` and `apply_fixes` live beside the reader (`tools.open5e.backgrounds`): the effects tools need
+    not load the mapper for them."""
+    source = (Path(__file__).resolve().parents[2] / "tools" / "effects" / "common.py").read_text(encoding="utf-8")
+    imported = {
+        node.module for node in ast.walk(ast.parse(source)) if isinstance(node, ast.ImportFrom) and node.module
+    }
+    assert "tools.open5e.map" not in imported
+    assert "tools.open5e.backgrounds" in imported
 
 
 @pytest.mark.parametrize("key", mapped_backgrounds())

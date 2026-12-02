@@ -229,9 +229,10 @@ def _spells(grants: Iterable[Mapping]) -> Iterable[str]:
 
 
 def _chip(grant: Mapping) -> dict[str, Any]:
-    """A grant cut down to what its chip says: no texts, short lists and names; `choose` as its count only. A
-    language grant's own language (`{"custom": {name_en, name_uk}}`, dnd 528a87b) stays in its list as the sheet
-    names it, `{"custom": {"name_uk": …}}`."""
+    """A grant cut down to what its chip says: no texts, short lists and names; `choose` as its count only, but a
+    bonus's (dnd e78fb62) with its targets too, cut like a list: they stand for the bonus's `target`. A language
+    grant's own language (`{"custom": {name_en, name_uk}}`, dnd 528a87b) stays in its list as the sheet names it,
+    `{"custom": {"name_uk": …}}`."""
     chip: dict[str, Any] = {}
     for key in CHIP_KEYS:
         value = grant.get(key)
@@ -249,6 +250,9 @@ def _chip(grant: Mapping) -> dict[str, Any]:
     choose = grant.get("choose")
     if isinstance(choose, Mapping):
         chip["choose"] = {"count": choose.get("count") if isinstance(choose.get("count"), int) else 1}
+        targets = choose.get("from")
+        if grant.get("type") == "bonus" and isinstance(targets, list):
+            chip["choose"]["from"] = [target for target in targets if isinstance(target, str)][:CHIP_LIST]
     return chip
 
 

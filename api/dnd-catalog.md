@@ -1,7 +1,7 @@
 # dnd catalog: homebrew.voronin.app → dnd.voronin.app
 
-What homebrew serves dnd for picking homebrew species, subclasses and backgrounds. homebrew owns this description; dnd pins
-it. The record shapes inside (`compendium`, `mechanics`) are dnd's contract, pinned in this repo's `contract/`.
+What homebrew serves dnd for picking homebrew species, subclasses and backgrounds. homebrew owns this description; dnd
+pins it. The record shapes inside (`compendium`, `mechanics`) are dnd's contract, pinned in this repo's `contract/`.
 
 Files:
 
@@ -51,8 +51,9 @@ An item has names and the parent only. There is no text and no mechanics; fetch 
 ```
 
 `source` appears on an open material, and `based_on` on a user's fork of one. A credit is `{document_key,
-document_title, document_short, publisher, authors, game_system, license, url}`, all strings (`document_short` is the short book label for a chip; `authors` is one string, not a
-list); `document_key` anchors `https://homebrew.voronin.app/licenses`.
+document_title, document_short, publisher, authors, game_system, license, url}`, all strings (`document_short` is the
+short book label for a chip; `authors` is one string, not a list); `document_key` anchors
+`https://homebrew.voronin.app/licenses`.
 
 A homebrew parent (`subrace_of: "homebrew/species/hb-…"`, `class: "homebrew/class/hb-…"`) is public, published
 and not archived when the item is listed, so its records can be read with the record endpoint. It is not

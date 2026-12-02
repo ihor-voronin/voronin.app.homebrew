@@ -297,7 +297,7 @@ def test_a_dry_run_sees_its_own_earlier_backgrounds_names(service):
     run = ImportRun()
     service.import_entry(source("background/toh/a"), "background", fixture("background"), dry_run=True, run=run)
 
-    with pytest.raises(ImportRejected):
+    with pytest.raises(ImportRejected) as rejected:
         service.import_entry(
             source("background/toh/b"),
             "background",
@@ -305,6 +305,8 @@ def test_a_dry_run_sees_its_own_earlier_backgrounds_names(service):
             dry_run=True,
             run=run,
         )
+
+    assert [(p.path, p.code) for p in rejected.value.problems] == [("name_uk", NAME_TAKEN)]
 
 
 # --- the parent must be public --------------------------------------------------------
@@ -402,15 +404,16 @@ class Watching(InMemoryEntryStore):
         super().set_sharing(entry_id, visibility, show_author)
 
 
-def test_the_check_and_the_change_run_under_the_name_lock(contract):
+@pytest.mark.parametrize("category", ["species", "background"])
+def test_the_check_and_the_change_run_under_the_name_lock(contract, category):
     store = Watching()
     service = AuthoringService(store, contract, FixedClock(at(2026, 12, 1)), RecordingBus())
-    entry = service.create(ALICE, "species", fixture("species"))
+    entry = service.create(ALICE, category, fixture(category))
     service.publish(ALICE, entry.id)  # by link: under the lock all the same (its visibility is read there)
     service.set_sharing(ALICE, entry.id, Visibility.PUBLIC, True)
-    service.edit(ALICE, entry.id, fixture("species", text_uk="Інший опис."), store.get(entry.id).draft_rev)
+    service.edit(ALICE, entry.id, fixture(category, text_uk="Інший опис."), store.get(entry.id).draft_rev)
     service.publish(ALICE, entry.id)
-    service.import_entry(source("species/toh/x"), "species", fixture("species", name_uk="Інший", name_en="Other"))
+    service.import_entry(source(f"{category}/toh/x"), category, fixture(category, name_uk="Інший", name_en="Other"))
 
     assert store.held == [
         ("add_version", True),

@@ -112,18 +112,23 @@
             }
           },
           {
-            "id": "note-1",
-            "type": "note",
-            "place": "skills",
-            "text": "Мовчазна допомога: ви отримуєте +2 до пасивної Спостережливості, Розслідування чи Проникливості на ваш вибір залежно від навичок вашого духа."
+            "id": "bonus-1",
+            "type": "bonus",
+            "value": 2,
+            "choose": {
+              "count": 1,
+              "from": [
+                "passive:perception",
+                "passive:investigation",
+                "passive:insight"
+              ]
+            }
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "Silent Aid: +2 to one passive score of the player's choice (Perception, Investigation or Insight): a bonus grant has no choose, so a note"
-      ]
+      "coverage": "full",
+      "notes": []
     }
   ]
 }

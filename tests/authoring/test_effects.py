@@ -209,7 +209,8 @@ BEFORE_EFFECTS = {
     "feat.json": "2a6dee484b9b183403cd7a9c95fb9b555eba78c71302849c93cefd6b792ec2cc",
     "item.json": "43100e75a2567c24b0115f621f3711a3e55b473eba23e5dd3871fb47d2873faa",
     "optionalfeature.json": "db991b10ae057b0a8e1541aafe4a2b9eb15706b181ab2b7a650eb72538093f7f",
-    # the editor's species since dnd 528a87b: a dnd key for «ignan», an own language and a hinted pick (no effects)
+    # the editor's species since dnd 528a87b: dnd's keys (common, primordial), an own language and a hinted pick (no
+    # effects)
     "species-from-editor.json": "e07a07470c83b5554d1e14d74158de4d67a4b62ba029ddd94caf7c4b619699b1",
     "species.json": "0746eb02e91b7a3d3fe5fddb7e59aac24d154f3a7b604bd1eeeeba163daeec52",
     "spell.json": "aeda409d9da4f00690f16b4e8c5526a3d42e963b204be045cc8120d8150156e6",
@@ -484,6 +485,47 @@ def test_a_block_with_both_key_and_choice_says_choose_one(contract):
     found = build_records(ENTRY_ID, "feat", replace(feat, data={**feat.data, "effects": block(both)}), contract)
 
     assert [(problem.path, problem.code) for problem in found] == [("data.effects.grants.0", EFFECT_INVALID)]
+
+
+# --- dnd e78fb62: a bonus may let the player choose its target ---------------------------------------------------
+
+PASSIVES = ["passive:perception", "passive:investigation", "passive:insight"]
+#: A5E Haunted's Silent Aid: +2 to the passive Perception, Investigation or Insight, the player's choice.
+SILENT_AID = {"id": "aid", "type": "bonus", "value": 2, "choose": {"count": 1, "from": PASSIVES}}
+
+
+def background_with(*grants: dict) -> Draft:
+    background = fixture("background")
+    return replace(background, data={**background.data, "effects": block(*grants)})
+
+
+def test_a_bonus_may_let_the_player_choose_its_target(contract):
+    shuffled = {"choose": {"from": PASSIVES, "count": 1}, "value": 2, "type": "bonus", "id": "aid"}
+
+    built = build_records(ENTRY_ID, "background", background_with(shuffled), contract)
+
+    assert isinstance(built, tuple), built
+    [grant] = built[0]["data"]["effects"]["grants"]
+    assert grant == SILENT_AID
+    assert list(grant) == ["id", "type", "value", "choose"]
+    assert list(grant["choose"]) == ["count", "from"]
+
+
+@pytest.mark.parametrize(
+    ("grant", "path"),
+    [
+        ({**SILENT_AID, "target": "initiative"}, "data.effects.grants.0"),  # a target or a choice, not both
+        ({key: value for key, value in SILENT_AID.items() if key != "choose"}, "data.effects.grants.0.target"),
+        ({**SILENT_AID, "choose": {"count": 1, "from": "any"}}, "data.effects.grants.0.choose.from"),  # no «any»
+        (
+            {**SILENT_AID, "choose": {"count": 1, "from": ["passive:perception", "luck"]}},
+            "data.effects.grants.0.choose.from.1",
+        ),
+        ({**SILENT_AID, "choose": {"count": 4, "from": PASSIVES}}, "data.effects.grants.0.choose.count"),
+    ],
+)
+def test_a_bonus_choice_is_of_the_bonus_targets(contract, grant, path):
+    assert problems("background", background_with(grant), contract) == [(path, EFFECT_INVALID)]
 
 
 # --- spells the effects name: only public, published, live homebrew spells (Review Focus 3) --

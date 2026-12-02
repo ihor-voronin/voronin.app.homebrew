@@ -7,8 +7,9 @@ benefit text no rule reads whole goes to `unread` and adds nothing: nothing is g
 
 from __future__ import annotations
 
+import copy
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 # dnd's lists, copied from dnd-sheet `backend/src/dndsheet/shared/rules.py` at commit 38c3b77 (ARTISAN_TOOLS,
 # MUSICAL_INSTRUMENTS, ALL_TOOLS, LANGUAGES, SECRET_LANGUAGES); the gaming sets and vehicles are ALL_TOOLS' own.
@@ -561,3 +562,70 @@ def read_benefits(benefits: list[dict], *, a5e: bool = False) -> BackgroundReadi
         unread=tuple(unread),
         **reader.counts,
     )
+
+
+# --- hand fixes ---------------------------------------------------------------------------
+
+
+def _item(name: str, quantity: int = 1) -> dict:
+    return {"item": name, "quantity": quantity}
+
+
+#: Hand fixes over the reader: exact book readings dnd can name (each item is dnd's, `dnd_names/names.json` `item`),
+#: each checked against the background's own benefit text (Task 4's review). Keyed by the Open5e key; each value
+#: replaces the named fields of the reading (`BackgroundReading`), after the reader. A fix covering a benefit the
+#: reader leaves unread sets the fields it reads and `unread: ()`.
+BACKGROUND_FIXES: dict[str, dict] = {
+    # «Holy symbol (amulet or reliquary), common clothes, robe, and a prayer book, prayer wheel, or prayer beads.»
+    "a5e-ag_acolyte": {
+        "equipment": [
+            {"_": [_item("common clothes"), _item("robes")]},
+            {"a": [_item("amulet")], "b": [_item("reliquary")]},
+            {"a": [special("prayer book")], "b": [special("prayer wheel")], "c": [special("prayer beads")]},
+        ]
+    },
+    # «A donkey or mule with bit and bridle, a set of cold-weather or warm-weather clothes, and a belt pouch
+    # containing 5 gp»
+    "toh_trophy-hunter": {
+        "equipment": [
+            {
+                "_": [
+                    _item("donkey or mule"),
+                    _item("bit and bridle"),
+                    special("cold-weather or warm-weather clothes"),
+                    _item("pouch"),
+                    {"money": {"gp": 5}},
+                ]
+            }
+        ]
+    },
+    # «A staff, hunting gear (a shortbow with 20 arrows, or a hunting trap), a set of traveler's clothes, a belt pouch
+    # containing 10 gp.»
+    "tdcs_elemental-warden": {
+        "equipment": [
+            {"_": [_item("staff"), _item("traveler's clothes"), _item("pouch"), {"money": {"gp": 10}}]},
+            {"a": [_item("shortbow"), _item("arrows (20)")], "b": [_item("hunting trap")]},
+        ]
+    },
+    # «Common clothes, shovel, mule with saddlebags, 5 Supply (rations).»: dnd has saddlebags, not a mule.
+    "a5e-ag_farmer": {
+        "equipment": [
+            {
+                "_": [
+                    _item("common clothes"),
+                    _item("shovel"),
+                    special("mule"),
+                    _item("saddlebags"),
+                    special("5 Supply (rations)"),
+                ]
+            }
+        ]
+    },
+}
+
+
+def apply_fixes(key: str, reading: BackgroundReading) -> BackgroundReading:
+    """The reading with the background's `BACKGROUND_FIXES` (by its Open5e key) over the fields they name, each a copy
+    (the table is never shared); the reading as it is for a background with none. The mapper and the effects tools
+    both read a background through it."""
+    return replace(reading, **copy.deepcopy(BACKGROUND_FIXES.get(key, {})))

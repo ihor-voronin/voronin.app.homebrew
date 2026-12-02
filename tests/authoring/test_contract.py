@@ -16,14 +16,14 @@ ENTRY_ID = "hb-abcdefgh23"
 LONG_ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 CYRILLIC = re.compile("[а-яіїєґ]", re.IGNORECASE)
 
-# SHA-256 of dnd-sheet `git show 528a87b:contract/<file>`: the copies stay byte for byte.
-DND_SHEET_528A87B = {
-    "compendium-format.json": "181d50b30da26529d903377c48828d146e286e6cf893d76a1d39681bab5d3cf4",
+# SHA-256 of dnd-sheet `git show e78fb62:contract/<file>`: the copies stay byte for byte.
+DND_SHEET_E78FB62 = {
+    "compendium-format.json": "d146a0f209ef43b95d5c1890730f2699d368500b1676715aa694712da925f838",
     "compendium-entry.schema.json": "482cb4ce31dcb62e1822d58b8be8b241dbb499249e6348ebc0ccc4067a0f99c3",
     "mechanics-format.json": "8ce304960f8128e763bef36d0a212246a0c21715fbbcffa41645dc522d518a91",
     "fixtures/homebrew/records.json": "bddb47ca902695e1b59afb6b906b76af02f989414a17d7deda1e29091f4c9c63",
     "fixtures/homebrew/wave2-library.json": "032158da738169b060b295929d76cfef9d7b5c4214155a41bf5f99ace9475bac",
-    "effects.schema.json": "671a3e10221c0c9f689949bdcbe03c859411a5e47b05ae4733a29f989ce573ac",
+    "effects.schema.json": "6faeb65fab33672d53ee02a90dce09fc685f5c7a0007033865137f833bf58478",
     "fixtures/homebrew/effects-library.json": "d3b7fabbcbbaf8dbec88fd17b99364995151f108fc06e350193c5f655594d85d",
 }
 
@@ -45,14 +45,14 @@ def paths(problems: list[Problem]) -> list[str]:
 
 
 def test_contract_files_are_byte_copies_of_dnd_sheet():
-    for name, digest in DND_SHEET_528A87B.items():
+    for name, digest in DND_SHEET_E78FB62.items():
         assert hashlib.sha256((repo_contract_dir() / name).read_bytes()).hexdigest() == digest, name
 
 
 def test_readme_names_the_source_commit():
     first_line = (repo_contract_dir() / "README.md").read_text(encoding="utf-8").splitlines()[0]
 
-    assert "528a87b" in first_line
+    assert "e78fb62" in first_line
     assert "dnd-sheet" in first_line
 
 
@@ -1063,8 +1063,9 @@ def test_a_language_grant_may_name_an_own_language(contract):
     ],
 )
 def test_a_wrong_own_language_in_a_grant_is_refused(contract, custom):
-    assert language_grant_problems(contract, keys=[{"custom": custom}])
-    assert language_grant_problems(contract, choose={"count": 1, "from": [{"custom": custom}]})
+    assert language_grant_problems(contract, keys=["abyssal", {"custom": custom}]) == ["data.effects.grants.0.keys.1"]
+    from_ = {"count": 1, "from": ["abyssal", {"custom": custom}]}
+    assert language_grant_problems(contract, choose=from_) == ["data.effects.grants.0.choose.from"]
 
 
 def test_an_own_language_is_a_language_grants_only(contract):
@@ -1072,4 +1073,4 @@ def test_an_own_language_is_a_language_grants_only(contract):
     compendium, mechanics = records("background")
     compendium["data"]["effects"] = {"format": 1, "grants": [grant], "coverage": "full"}
 
-    assert paths(contract.problems("background", compendium, mechanics))
+    assert paths(contract.problems("background", compendium, mechanics)) == ["data.effects.grants.0.keys.0"]

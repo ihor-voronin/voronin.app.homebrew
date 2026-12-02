@@ -302,7 +302,10 @@ export function notePlaceOf(grant: Grant): string | null {
     case "ability":
       return "skills";
     case "bonus": {
-      const target = typeof grant.target === "string" ? grant.target : "";
+      // A bonus the player picks the target of (dnd e78fb62): its first pick says the place.
+      const picks = isObject(grant.choose) && Array.isArray(grant.choose.from) ? grant.choose.from : [];
+      const first: unknown = typeof grant.target === "string" ? grant.target : picks[0];
+      const target = typeof first === "string" ? first : "";
       if (target.startsWith("saving_throws")) return "saving_throws";
       if (target.startsWith("attack") || target.startsWith("damage")) return "attacks";
       if (target === "spell_dc") return "spells";

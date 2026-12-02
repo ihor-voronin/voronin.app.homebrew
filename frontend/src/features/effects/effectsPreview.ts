@@ -116,6 +116,20 @@ function chooseText(choose: unknown, name: (key: unknown) => string): string {
   return from.length > 0 ? `${count} на вибір: ${from.join(", ")}` : `${count} на вибір`;
 }
 
+/** The targets of a bonus the player picks one of (dnd e78fb62), their common part said once: «Пасивна навичка» and
+ * «Спостережливість, Розслідування» for `passive:perception`, `passive:investigation`; «Бонус» and the whole names when
+ * they have none («Ініціатива», «Пасивна навичка: Спостережливість»). */
+function bonusChoice(grant: Grant, words: Words): { subject: string; names: string[] } {
+  const labels = listOf(isObject(grant.choose) ? grant.choose.from : undefined).map((key) => words.of("bonus_targets", key));
+  const split = labels.map((label) => {
+    const at = label.indexOf(": ");
+    return at > 0 ? { head: label.slice(0, at), tail: label.slice(at + 2) } : { head: null, tail: label };
+  });
+  const head = split[0]?.head;
+  if (head && split.every((part) => part.head === head)) return { subject: head, names: split.map((part) => part.tail) };
+  return { subject: "Бонус", names: labels };
+}
+
 const PROFICIENCY_LIST: Record<string, keyof Omit<ReferenceKeys, "item_base">> = {
   skill: "skills",
   save: "abilities",
@@ -209,8 +223,12 @@ export function grantText(grant: Grant, labels: PreviewLabels = {}): string {
       if (conditions.length > 0) parts.push(`стани: ${conditions.join(", ")}`);
       return `${mode}: ${parts.join("; ") || NOT_SET}`;
     }
-    case "bonus":
-      return `${words.of("bonus_targets", grant.target)} ${scalingText(grant.value)}`;
+    case "bonus": {
+      if (grant.choose === undefined) return `${words.of("bonus_targets", grant.target)} ${scalingText(grant.value)}`;
+      const { subject, names } = bonusChoice(grant, words);
+      const count = isObject(grant.choose) ? (int(grant.choose.count) ?? 1) : 1;
+      return `${subject} (${chooseText({ count, from: names }, String)}) ${scalingText(grant.value)}`;
+    }
     case "advantage": {
       const on = words.of("advantage_targets", grant.on);
       const against = str(grant.against);
@@ -320,7 +338,8 @@ function some(names: string[], limit = 2): string {
 
 /**
  * One grant as a short chip of a catalog result: «КЗ +1», «Темний зір 60 фт», «Опір: вогонь», «Вогняна куля». The
- * catalog sends a grant cut down to these keys (no texts, at most three keys of a list, `choose` as its count only).
+ * catalog sends a grant cut down to these keys (no texts, at most three keys of a list, `choose` as its count only, but a
+ * bonus's with its targets: «Пасивна навичка на вибір: Спостережливість, Розслідування… +2»).
  * An own language in a language grant's keys comes as `{"custom": {"name_uk"}}` and is named so.
  */
 export function chipText(grant: Grant, labels: PreviewLabels = {}): string {
@@ -362,8 +381,11 @@ export function chipText(grant: Grant, labels: PreviewLabels = {}): string {
       const what = some([...damage, ...conditions]);
       return what ? `${mode}: ${what}` : mode;
     }
-    case "bonus":
-      return `${words.of("bonus_targets", grant.target)} ${scalingText(grant.value)}`;
+    case "bonus": {
+      if (grant.choose === undefined) return `${words.of("bonus_targets", grant.target)} ${scalingText(grant.value)}`;
+      const { subject, names } = bonusChoice(grant, words);
+      return `${subject} на вибір${names.length > 0 ? `: ${some(names)}` : ""} ${scalingText(grant.value)}`;
+    }
     case "advantage":
       return `${grant.disadvantage === true ? "Завада" : "Перевага"}: ${words.of("advantage_targets", grant.on)}`;
     case "spell":

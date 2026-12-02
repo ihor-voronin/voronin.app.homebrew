@@ -181,6 +181,76 @@ describe("EffectsBlock", () => {
     expect(screen.getByText("Володіння: мови (1 на вибір: мова Порожнечі) — від предмета «Посох»")).toBeInTheDocument();
   });
 
+  it("proficiency: «З усіх мов» waits until the own languages are taken out, never drops them", async () => {
+    const last = renderBlock();
+    await add("Володіння");
+    await loaded();
+    const proficiency = card("Ефект 1: Володіння");
+    const void_ = { custom: { name_uk: "мова Порожнечі", name_en: "Void Speech" } };
+
+    await userEvent.selectOptions(proficiency.getByLabelText("Чим володіє"), "language");
+    await userEvent.click(proficiency.getByRole("button", { name: "Додати свою мову" }));
+    const own = within(proficiency.getByRole("group", { name: "Своя мова 1" }));
+    await userEvent.type(own.getByLabelText("Назва українською"), "мова Порожнечі");
+    await userEvent.type(own.getByLabelText("Назва англійською"), "Void Speech");
+    await userEvent.click(proficiency.getByRole("checkbox", { name: /Гравець обирає/ }));
+    expect(grantOf(last)).toMatchObject({ choose: { count: 1, from: [void_] } });
+
+    const any = proficiency.getByRole("checkbox", { name: /^З усіх мов/ });
+    expect(any).toBeDisabled();
+    expect(proficiency.getByText("Свої мови не входять у вибір з усіх мов — приберіть їх спершу.")).toBeInTheDocument();
+    await userEvent.click(any);
+    expect(grantOf(last)).toMatchObject({ choose: { count: 1, from: [void_] } });
+    expect(proficiency.getByRole("group", { name: "Своя мова 1" })).toBeInTheDocument();
+
+    await userEvent.click(proficiency.getByRole("button", { name: "Прибрати свою мову 1" }));
+    expect(proficiency.getByRole("checkbox", { name: "З усіх мов" })).toBeEnabled();
+    await userEvent.click(proficiency.getByRole("checkbox", { name: "З усіх мов" }));
+    expect(grantOf(last)).toMatchObject({ choose: { count: 1, from: "any" } });
+  });
+
+  it("proficiency: at most 20 keys with the own languages — the adds stop with a message, nothing is cut", async () => {
+    const dnd = ["common", "dwarvish", "elvish", "giant", "gnomish", "goblin", "halfling", "orc"];
+    dnd.push("abyssal", "celestial", "draconic", "deep speech", "infernal", "primordial", "sylvan", "undercommon");
+    const owns = [1, 2, 3, 4].map((n) => ({ custom: { name_uk: `мова ${n}`, name_en: `Speech ${n}` } }));
+    const grant: Grant = { id: "proficiency-abcd", type: "proficiency", category: "language", keys: [...dnd, ...owns] };
+    const last = renderBlock({ format: 1, grants: [grant], coverage: "full" });
+    await loaded();
+    const proficiency = card("Ефект 1: Володіння");
+
+    expect(proficiency.queryByLabelText("Мови: додати")).not.toBeInTheDocument();
+    expect(proficiency.getByRole("button", { name: "Додати свою мову" })).toBeDisabled();
+    expect(proficiency.getAllByText("Не більше 20 мов: щоб додати ще, приберіть одну.").length).toBeGreaterThan(0);
+
+    await userEvent.click(proficiency.getByRole("button", { name: "Прибрати «спільна»" }));
+    expect(grantOf(last).keys).toEqual([...dnd.slice(1), ...owns]);
+    expect(proficiency.getByLabelText("Мови: додати")).toBeInTheDocument();
+    expect(proficiency.getByRole("button", { name: "Додати свою мову" })).toBeEnabled();
+    expect(proficiency.queryByText(/Не більше 20/)).not.toBeInTheDocument();
+  });
+
+  it("proficiency: a problem of an own language names its row, given or among the pick", () => {
+    const owns = [1, 2].map((n) => ({ custom: { name_uk: `мова ${n}`, name_en: "" } }));
+    const given: Grant = { id: "proficiency-abcd", type: "proficiency", category: "language", keys: ["abyssal", ...owns] };
+    const picked: Grant = { id: "proficiency-efgh", type: "proficiency", category: "language", choose: { count: 1, from: ["abyssal", ...owns] } };
+    renderBlock(
+      { format: 1, grants: [given, picked], coverage: "full" },
+      {
+        errors: {
+          "data.effects.grants.0.keys.2.custom.name_en": "Не може бути порожнім.",
+          "data.effects.grants.1.choose.from.1.custom.name_en": "Задовге.",
+        },
+      },
+    );
+
+    const first = card("Ефект 1: Володіння");
+    expect(first.getByText("Рядок 2: Не може бути порожнім.")).toBeInTheDocument();
+    expect(first.queryByText("Не може бути порожнім.")).not.toBeInTheDocument();
+    const second = card("Ефект 2: Володіння");
+    expect(second.getByText("Рядок 1: Задовге.")).toBeInTheDocument();
+    expect(second.queryByText("Задовге.")).not.toBeInTheDocument();
+  });
+
   it("proficiency: the own languages are a language grant's only", async () => {
     renderBlock();
     await add("Володіння");
@@ -237,6 +307,36 @@ describe("EffectsBlock", () => {
     await userEvent.selectOptions(bonus.getByLabelText("Бонус"), "proficiency_bonus");
     expect(grantOf(last)).toEqual({ id: newId("bonus"), type: "bonus", target: "saving_throws", value: "proficiency_bonus" });
     expect(screen.getByText("Рятівні кидки + бонус майстерності — від предмета «Посох»")).toBeInTheDocument();
+  });
+
+  it("bonus: «На вибір гравця» offers targets of dnd's list, of which the player picks one (dnd e78fb62)", async () => {
+    const last = renderBlock();
+    await add("Бонуси");
+    await loaded();
+    const bonus = card("Ефект 1: Бонус");
+    await userEvent.selectOptions(bonus.getByLabelText("До чого"), "passive:perception");
+
+    await userEvent.click(bonus.getByRole("checkbox", { name: /На вибір гравця/ }));
+    expect(grantOf(last)).toEqual({ id: newId("bonus"), type: "bonus", value: 1, choose: { count: 1, from: ["passive:perception"] } });
+    expect(bonus.queryByLabelText("До чого")).not.toBeInTheDocument();
+    const add_ = bonus.getByLabelText("До чого (гравець обирає одне): додати");
+    expect(within(add_).getByRole("option", { name: "Пасивна навичка: Розслідування" })).toBeInTheDocument();
+    await userEvent.selectOptions(add_, "passive:investigation");
+    await userEvent.selectOptions(bonus.getByLabelText("До чого (гравець обирає одне): додати"), "passive:insight");
+    expect(grantOf(last).choose).toEqual({ count: 1, from: ["passive:perception", "passive:investigation", "passive:insight"] });
+    expect(
+      screen.getByText("Пасивна навичка (1 на вибір: Спостережливість, Розслідування, Проникливість) +1 — від предмета «Посох»"),
+    ).toBeInTheDocument();
+
+    await userEvent.click(bonus.getByRole("checkbox", { name: /На вибір гравця/ }));
+    expect(grantOf(last)).toEqual({ id: newId("bonus"), type: "bonus", target: "passive:perception", value: 1 });
+  });
+
+  it("bonus: a choice's problem from the server is shown at the list of targets", () => {
+    const grant: Grant = { id: "aid", type: "bonus", value: 2, choose: { count: 1, from: ["passive:perception"] } };
+    renderBlock({ format: 1, grants: [grant], coverage: "full" }, { errors: { "data.effects.grants.0.choose.from.0": "Недопустиме значення" } });
+
+    expect(card("Ефект 1: Бонус").getByText("Недопустиме значення")).toBeInTheDocument();
   });
 
   it("a conditional numeric effect becomes a note at its place, with a fresh id (decision 9)", async () => {

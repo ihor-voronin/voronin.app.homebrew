@@ -65,6 +65,19 @@ describe("effectsPreview", () => {
     expect(grantText({ id: "a", type: "bonus", value: 1 })).toBe("(не обрано) +1");
   });
 
+  it("names a bonus whose target the player picks (dnd e78fb62), the common part of the targets once", () => {
+    const labels = { keys: REFERENCE_KEYS };
+    const passives = ["passive:perception", "passive:investigation", "passive:insight"];
+    const aid = { id: "a", type: "bonus" as const, value: 2, choose: { count: 1, from: passives } };
+    expect(grantText(aid, labels)).toBe("Пасивна навичка (1 на вибір: Спостережливість, Розслідування, Проникливість) +2");
+    expect(grantText({ ...aid, choose: { count: 1, from: ["initiative", "passive:perception"] } }, labels)).toBe(
+      "Бонус (1 на вибір: Ініціатива, Пасивна навичка: Спостережливість) +2",
+    );
+    expect(grantText({ ...aid, choose: { count: 1, from: [] } }, labels)).toBe("Бонус (1 на вибір) +2");
+    expect(chipText(aid, labels)).toBe("Пасивна навичка на вибір: Спостережливість, Розслідування… +2");
+    expect(chipText({ ...aid, choose: { count: 1 } }, labels)).toBe("Бонус на вибір +2");
+  });
+
   it("names the source by the category", () => {
     expect(sourceLabel("feat", "Пильність")).toBe("від риси «Пильність»");
     expect(sourceLabel("subclass", " ")).toBe("від підкласу");
