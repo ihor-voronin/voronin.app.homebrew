@@ -865,6 +865,47 @@ def test_a_dropped_feature_is_reported():
     assert problems(batch(species_en()), batch(uk)) == ["toh_alseid: змінено draft.features: вмінь було 1, стало 0"]
 
 
+EARS = {"name": "Keen Ears", "level": 1, "text_uk": "You can hear a whisper within 30 feet of you.", "uses": None}
+EARS_UK = {**EARS, "name": "Чуткі вуха", "text_uk": "Ви чуєте шепіт у межах 30 футів від себе."}
+LEAP = {"name": "Leap", "level": 1, "text_uk": "Your long jump is up to 10 feet, with or without a run.", "uses": None}
+LEAP_UK = {**LEAP, "name": "Стрибок", "text_uk": "Ваш стрибок у довжину — до 10 футів, з розбігом чи без."}
+
+
+def two_level_one(en_features: list[dict], uk_features: list[dict]) -> list[str]:
+    """The problems of a species with the given features (after its own Light Hooves) in English and Ukrainian."""
+    en, uk = species_en(), species_uk()
+    en["draft"]["features"] += copy.deepcopy(en_features)
+    uk["draft"]["features"] += copy.deepcopy(uk_features)
+    return problems(batch(en), batch(uk))
+
+
+def test_same_level_features_keep_the_english_order():
+    """M6: the effects overlay addresses a feature by index and level; a translation that swapped two features of
+    one level would get the other's effects. Their numbers, dice, links and Markdown tell them apart."""
+    assert two_level_one([EARS, LEAP], [EARS_UK, LEAP_UK]) == []
+
+    found = two_level_one([EARS, LEAP], [LEAP_UK, EARS_UK])
+
+    order = "порядок вмінь рівня 1 змінено: тут переклад «{}» (вміння {}), а не «{}» — тримайте порядок англійського"
+    assert f"toh_alseid: draft.features.1: {order.format('Leap', 2, 'Keen Ears')}" in found
+    assert f"toh_alseid: draft.features.2: {order.format('Keen Ears', 1, 'Leap')}" in found
+
+
+def test_same_level_features_with_nothing_to_tell_them_apart_are_taken_in_order():
+    """With no number, die, link or Markdown of their own the order is the contract: nothing to compare."""
+    ears = {**EARS, "text_uk": "You can hear a whisper far away."}
+    ears_uk = {**EARS_UK, "text_uk": "Ви чуєте шепіт здалеку."}
+    leap = {**LEAP, "text_uk": "Your long jump is longer, with or without a run."}
+    leap_uk = {**LEAP_UK, "text_uk": "Ваш стрибок у довжину довший, з розбігом чи без."}
+    assert two_level_one([ears, leap], [leap_uk, ears_uk]) == []
+
+
+def test_a_feature_level_or_count_per_level_differing_from_the_english_is_refused():
+    """The levels by index are the English ones: one moved to another level is a changed level."""
+    moved = {**LEAP_UK, "level": 3}
+    assert two_level_one([EARS, LEAP], [EARS_UK, moved]) == ["toh_alseid: змінено draft.features.2.level (було «1»)"]
+
+
 def test_a_species_name_dnd_shows_is_a_name_clash():
     found = problems(batch(species_en()), batch(species_uk(name="Мінотавр")))
     assert found == ["toh_alseid: draft.name_uk: name-clash: «Мінотавр» — так називається вид у dnd-sheet"]

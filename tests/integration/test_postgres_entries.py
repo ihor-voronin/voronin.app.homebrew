@@ -12,10 +12,12 @@ from pathlib import Path
 
 import psycopg
 import pytest
+from authoring.feature_texts import BLANK_TEXTS, NOT_BLANK_TEXTS
 from conftest import Postgres
 
 from homebrew.authoring.application.service import AuthoringService, ImportResult
 from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.effects import effects_slice
 from homebrew.authoring.domain.entry import (
     EntrySource,
     EntryVersion,
@@ -195,6 +197,22 @@ def test_reassign(store: PostgresEntryStore) -> None:
     assert store.count_by_author(ALICE) == 0
     assert store.count_by_author(BOB) == 2
     assert store.get("hb-aaaaaaaaaa").author_sub == BOB
+
+
+def test_public_entry_calls_blank_what_python_strips(store: PostgresEntryStore) -> None:
+    """`EFFECTS_SLICE`'s `has_text` is `effects_slice`'s: a feature whose text is only newlines, tabs, NBSP or other
+    Unicode spaces is blank in SQL too, so the catalog's «частково»/«повністю» never differs between the stores."""
+    texts = [*BLANK_TEXTS, *NOT_BLANK_TEXTS]
+    compendium = {"name_uk": "Назва", "data": {"homebrew": {"features": [{"text": text} for text in texts]}}}
+    store.create(new_entry("hb-aaaaaaaaaa", visibility=Visibility.PUBLIC))
+    store.add_version(EntryVersion("hb-aaaaaaaaaa", 1, compendium, None, "h1", datetime(2026, 11, 30, 9, tzinfo=UTC)))
+
+    found = store.public_entry("hb-aaaaaaaaaa").effects_record
+
+    assert [feature["has_text"] for feature in found["data"]["homebrew"]["features"]] == [False] * len(BLANK_TEXTS) + [
+        True
+    ] * len(NOT_BLANK_TEXTS)
+    assert found == effects_slice(compendium)
 
 
 def test_public_entries_of_species_and_subclasses_carry_parent_and_format(store: PostgresEntryStore) -> None:
