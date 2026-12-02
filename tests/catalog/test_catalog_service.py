@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 import pytest
 
 from homebrew.catalog.application.service import PAGE_SIZE, RECONCILE_BATCH, CatalogService, subscribe
-from homebrew.catalog.domain.catalog import CatalogEntry, CatalogQuery
+from homebrew.catalog.domain.catalog import KINDS, CatalogEntry, CatalogQuery
 from homebrew.catalog.domain.errors import InvalidPage, SignInRequired
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
 from homebrew.shared.events import (
@@ -396,3 +396,37 @@ def test_effect_filters_search_the_facets(world: World) -> None:
     assert found(coverage="none") == ["hb-bbbbbbbbbb"]
     assert found(kind="item", charges=False) == ["hb-bbbbbbbbbb"]
     assert found(kind="item", charges=True) == []
+
+
+# --- «Що є в каталозі»: the count of each kind ----------------------------------------------------------------------
+
+
+def test_kinds_count_what_the_anonymous_search_lists_in_the_landing_order(world: World) -> None:
+    layout = {"spell": 3, "item": 2, "background": 30, "class": 1}  # 30: more than one page of the search
+    for kind, many in layout.items():
+        for n in range(many):
+            entry_id = f"hb-{kind[:4]}{n:06d}"
+            world.source.public[entry_id] = replace(row(entry_id, day=1 + n % 28), category=kind)
+    world.service.reconcile()
+
+    counts = world.service.kinds()
+
+    assert [kind for kind, _ in counts] == list(KINDS)
+    assert KINDS == ("class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item")
+    assert dict(counts) == {kind: layout.get(kind, 0) for kind in KINDS}  # a kind with nothing is 0
+    for kind, count in counts:
+        assert count == world.service.search(CatalogQuery(kind=kind), signed_in=False).total
+
+
+def test_kinds_leave_out_what_the_catalog_does_not_list(world: World) -> None:
+    for entry_id in ("hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-cccccccccc"):
+        world.source.public[entry_id] = row(entry_id)
+    world.service.reconcile()
+    assert dict(world.service.kinds())["spell"] == 3
+
+    del world.source.public["hb-aaaaaaaaaa"]  # made private
+    world.bus.publish(SharingChanged(entry_id="hb-aaaaaaaaaa", visibility="private", show_author=True))
+    del world.source.public["hb-bbbbbbbbbb"]  # archived
+    world.bus.publish(EntryArchived(entry_id="hb-bbbbbbbbbb"))
+
+    assert dict(world.service.kinds())["spell"] == 1

@@ -13,6 +13,8 @@ ADDED_SHOWN_FROM = 5
 #: The orders a visitor can pick: «Нові» (with a query: the best matches first, then the newest), «За назвою»,
 #: «Найчастіше додають» (ties: the newest first).
 SORTS = ("new", "name", "popular")
+#: The categories a catalog row can have, in the home page's order (`GET /api/v1/catalog/kinds` counts each).
+KINDS = ("class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item")
 #: The revision of what a row's full read makes (the description's lemmas, `effect_facets`): a row written by an
 #: older one is read again by the next reconcile (`CatalogStore.unread`). Bump it when `effect_facets` changes.
 READ_REVISION = 2

@@ -12,9 +12,9 @@ from authoring.fakes import FixedClock, at
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
-from homebrew.catalog.api.router import Sort
+from homebrew.catalog.api.router import Kind, Sort
 from homebrew.catalog.application.service import PAGE_SIZE
-from homebrew.catalog.domain.catalog import SORTS, CatalogEntry
+from homebrew.catalog.domain.catalog import KINDS, SORTS, CatalogEntry
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
 from homebrew.catalog.infrastructure.postgres_catalog import POPULAR
 from homebrew.db.migrate import default_directory as migrations_directory
@@ -479,6 +479,57 @@ def test_unknown_sort_or_toggle_is_422(params: dict) -> None:
 
 def test_the_api_sorts_are_the_domains() -> None:
     assert get_args(Sort) == SORTS
+
+
+def test_the_api_kinds_are_the_domains() -> None:
+    assert get_args(Kind) == KINDS
+
+
+# --- `GET /api/v1/catalog/kinds`: «Що є в каталозі» on the home page -------------------------------------------------
+
+
+def test_kinds_are_what_the_anonymous_catalog_lists_for_each_kind() -> None:
+    site = Site(count=3)  # three spells
+    site.store.upsert(entry(10, category="item", facets={"rarity": "rare"}))
+    site.store.upsert(entry(11, category="class", facets={}))
+
+    response = site.client.get("/api/v1/catalog/kinds")
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "private, no-store"
+    kinds = response.json()["kinds"]
+    assert [row["kind"] for row in kinds] == list(KINDS)
+    assert {row["kind"]: row["count"] for row in kinds} == {
+        "class": 1,
+        "subclass": 0,
+        "species": 0,
+        "background": 0,
+        "feat": 0,
+        "optionalfeature": 0,
+        "spell": 3,
+        "item": 1,
+    }
+    for row in kinds:
+        assert row["count"] == site.get(kind=row["kind"]).json()["total"]
+
+
+def test_kinds_are_the_same_for_a_signed_in_visitor() -> None:
+    site = Site(count=PAGE_SIZE + 1)
+    anonymous = site.client.get("/api/v1/catalog/kinds").json()
+    site.login()
+
+    assert site.client.get("/api/v1/catalog/kinds").json() == anonymous
+    assert {row["kind"]: row["count"] for row in anonymous["kinds"]}["spell"] == PAGE_SIZE + 1
+
+
+def test_without_a_store_the_kinds_are_unavailable() -> None:
+    app = create_app(make_settings(), deps=fake_deps())
+
+    response = TestClient(app, base_url="https://testserver").get("/api/v1/catalog/kinds")
+
+    assert response.status_code == 503
+    assert response.json()["code"] == "unavailable"
+    assert response.headers["cache-control"] == "private, no-store"
 
 
 def test_the_popular_index_is_on_the_very_expression_the_query_orders_by() -> None:

@@ -403,6 +403,40 @@ def test_published_public_entry_reaches_the_search_through_events(pg: Postgres) 
     assert catalog_store.is_empty()
 
 
+def test_kinds_count_only_what_the_catalog_lists(pg: Postgres) -> None:
+    """«Що є в каталозі» on PostgreSQL: each count is the anonymous search's `total`; a private, a link-only, an
+    unpublished and an archived entry count nowhere."""
+    migrated(pg)
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    catalog_store = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    bus = EventBus()
+    authoring = AuthoringService(entries, JsonFormatContract.load(repo_contract_dir()), SystemClock(), bus)
+    catalog = CatalogService(catalog_store, AuthoringCatalogSource(authoring))
+    subscribe(bus, catalog)
+    draft = Draft.from_json(json.loads(SPELL.read_text(encoding="utf-8")))
+
+    def spell(name: str, visibility: Visibility | None, *, publish: bool = True) -> str:
+        created = authoring.create(ALICE, "spell", replace(draft, name_uk=name, name_en=None))
+        if publish:
+            authoring.publish(ALICE, created.id)
+        if visibility is not None:
+            authoring.set_sharing(ALICE, created.id, visibility, True)
+        return created.id
+
+    spell("Перша іскра", Visibility.PUBLIC)
+    spell("Друга іскра", Visibility.PUBLIC)
+    spell("Приватна іскра", Visibility.PRIVATE)
+    spell("Іскра за посиланням", None)  # link by default
+    spell("Неопублікована іскра", None, publish=False)
+    authoring.archive(ALICE, spell("Архівна іскра", Visibility.PUBLIC))
+
+    counts = dict(catalog.kinds())
+
+    assert counts == {kind: 2 if kind == "spell" else 0 for kind in counts}
+    for kind, count in counts.items():
+        assert count == catalog.search(CatalogQuery(kind=kind), signed_in=False).total
+
+
 # --- migration 0006 and the game system ------------------------------------------------------
 
 
