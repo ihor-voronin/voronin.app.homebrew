@@ -54,6 +54,7 @@ SOURCE = EntrySource(
 API_SOURCE = {
     "document_key": "deepm",  # the card links /licenses#deepm
     "document_title": "Deep Magic for 5th Edition",
+    "document_short": "Deep Magic",
     "publisher": "Kobold Press",
     "authors": "Dan Dillon, Chris Harris, Rodrigo Garcia Carmona, Wolfgang Baur",
     "game_system": "5e-2014",

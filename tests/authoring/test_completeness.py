@@ -49,7 +49,6 @@ REQUIRED = [
     ("class", ("mechanics", "saving_throws")),
     ("species", ("data", "size")),
     ("species", ("data", "speed")),
-    ("background", ("data", "feature")),
     ("subclass", ("data", "class")),
     ("subclass", ("data", "level")),
 ]
@@ -119,3 +118,12 @@ def test_every_message_is_ukrainian_and_named():
 
         assert problems[0].message_uk.startswith("Заповніть поле «")
         assert problems[0].message_uk.endswith("»")
+
+
+def test_a_background_may_have_no_feature():
+    raw = draft_of("background")
+    raw["data"]["feature"] = None
+    raw["mechanics"]["feature"] = None
+
+    assert completeness_problems("background", Draft.from_json(raw)) == []
+    assert completeness_problems("background", Draft.from_json({"name_uk": "Служка", "data": {}})) == []

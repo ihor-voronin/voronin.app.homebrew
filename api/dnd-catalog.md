@@ -1,6 +1,6 @@
 # dnd catalog: homebrew.voronin.app → dnd.voronin.app
 
-What homebrew serves dnd for picking homebrew species and subclasses. homebrew owns this description; dnd pins
+What homebrew serves dnd for picking homebrew species, subclasses and backgrounds. homebrew owns this description; dnd pins
 it. The record shapes inside (`compendium`, `mechanics`) are dnd's contract, pinned in this repo's `contract/`.
 
 Files:
@@ -27,22 +27,23 @@ cannot be fetched, the answer is `503` (`code: unavailable`, `Retry-After: 60`).
 
 | param   | required         | value                                                                                                        |
 |---------|------------------|--------------------------------------------------------------------------------------------------------------|
-| `kind`  | yes              | `species` (base species and subspecies together) or `subclass`                                               |
+| `kind`  | yes              | `species` (base species and subspecies together), `subclass` or `background`                                 |
 | `class` | for `subclass`   | dnd's class key (`fighter`, lowercase `[a-z][a-z0-9_-]*`) or a homebrew class id `homebrew/class/hb-…`       |
 
-Answer `200`, `{"entries": [item, ...]}`, sorted by `id` (`catalog.schema.json`). It contains the species, or the
-subclasses of that class, that meet all of these:
+Answer `200`, `{"entries": [item, ...]}`, sorted by `id` (`catalog.schema.json`). It contains the species, the
+subclasses of that class, or the backgrounds, that meet all of these:
 
 - public, with a published version, and not archived;
 - latest version built in the current format (`compendium.data.homebrew.format == 2`). Older entries come back
-  once their author publishes again.
+  once their author publishes again. A `background` is the exception: it has no features, so its record is
+  format 1 and it is listed whatever its format.
 - on a homebrew parent (`subrace_of: "homebrew/species/hb-…"`, `class: "homebrew/class/hb-…"`), listed only
   while that parent is public, published and not archived too. dnd's own parents (keys) always pass.
 
 An item has names and the parent only. There is no text and no mechanics; fetch the record for those.
 
 ```json
-{"id": "hb-…", "category": "species|subclass", "version": 3, "name_uk": "…", "name_en": "…",
+{"id": "hb-…", "category": "species|subclass|background", "version": 3, "name_uk": "…", "name_en": "…",
  "class": "fighter",                              // subclass only
  "subrace_of": "halfling | homebrew/species/hb-…", // subspecies only (absent for a base species)
  "game_system": "5e-2014 | a5e | … | null",       // null: a user's entry, see below
@@ -50,7 +51,7 @@ An item has names and the parent only. There is no text and no mechanics; fetch 
 ```
 
 `source` appears on an open material, and `based_on` on a user's fork of one. A credit is `{document_key,
-document_title, publisher, authors, game_system, license, url}`, all strings (`authors` is one string, not a
+document_title, document_short, publisher, authors, game_system, license, url}`, all strings (`document_short` is the short book label for a chip; `authors` is one string, not a
 list); `document_key` anchors `https://homebrew.voronin.app/licenses`.
 
 A homebrew parent (`subrace_of: "homebrew/species/hb-…"`, `class: "homebrew/class/hb-…"`) is public, published
@@ -70,7 +71,7 @@ Errors: `422` `application/problem+json`, `code: invalid`, with `problems: [{"pa
 
 - an unknown or missing `kind`;
 - `subclass` without `class`, or with a malformed `class`;
-- `class` given with `species`.
+- `class` given with `species` or `background`.
 
 A well-formed `class` nobody uses is an empty list, not an error.
 

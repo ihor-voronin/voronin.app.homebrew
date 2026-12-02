@@ -177,12 +177,27 @@ class EntrySource:
             raise ValueError(f"source.url: посилання http(s) на оригінал, а не {self.url!r}")
 
 
+#: The short book label of dnd's chip, by `document_key`; any other document shows its `document_title`.
+DOCUMENT_SHORT: dict[str, str] = {
+    "toh": "Tome of Heroes",
+    "tdcs": "Tal'dorei",
+    "vom": "Vault of Magic",
+    "deepm": "Deep Magic",
+    "a5e-ag": "A5E · Adventurer's Guide",
+    "a5e-ddg": "A5E · Dungeon Delver's Guide",
+    "a5e-gpg": "A5E · Gate Pass Gazette",
+    "spells-that-dont-suck": "Spells That Don't Suck",
+    "open5e": "Open5e",
+}
+
+
 def source_json(source: EntrySource) -> dict[str, str]:
     """A provenance as the APIs give it (the entry page's `source` / `based_on`, dnd-sheet's library): the
     `document_key` anchors `/licenses`; the `source_key` stays internal."""
     return {
         "document_key": source.document_key,
         "document_title": source.document_title,
+        "document_short": DOCUMENT_SHORT.get(source.document_key, source.document_title),
         "publisher": source.publisher,
         "authors": source.authors,
         "game_system": source.game_system,

@@ -258,6 +258,19 @@ def test_wave_1_categories_build_byte_identical(contract, category):
     assert content_hash(*built) == WAVE_1_HASHES[category]
 
 
+def test_a_background_with_a_null_feature_builds_and_passes_the_contract(contract):
+    raw = json.loads((FIXTURES / "background.json").read_text(encoding="utf-8"))
+    raw["data"]["feature"] = None
+    raw["mechanics"]["feature"] = None
+
+    built = build_records(ENTRY_ID, "background", Draft.from_json(raw), contract)
+
+    assert isinstance(built, tuple), built
+    assert built[0]["data"]["feature"] is None
+    assert built[1]["feature"] is None
+    assert contract.problems("background", *built) == []
+
+
 def test_old_drafts_with_uses_count_per_still_build(contract):
     raw = json.loads((FIXTURES / "subclass.json").read_text(encoding="utf-8"))
     assert raw["features"][0]["uses"] == {"count": 3, "per": "long"}  # as wave 1's editor saved it
