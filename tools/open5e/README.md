@@ -1,6 +1,6 @@
 # Open5e import tools
 
-Offline tools that take open-licensed spells, magic items, feats, species and subclasses from the [Open5e API](https://api.open5e.com/v2/)
+Offline tools that take open-licensed spells, magic items, feats, backgrounds, species and subclasses from the [Open5e API](https://api.open5e.com/v2/)
 and turn them into the English batch files the translation starts from. The translated batches are applied on the
 server with `python -m homebrew.imports.open5e apply` (see the repo README). Design:
 `docs/superpowers/specs/2026-11-30-open5e-import-design.md`.
@@ -17,12 +17,13 @@ uv run python -m tools.open5e.check FILE.uk.json   # a translated batch against 
 ## fetch
 
 Writes `var/open5e/raw/documents.json` (each taken document's title, publisher, author, licenses, game system and
-permalink) and `var/open5e/raw/<endpoint>/<document>.json` (`spells`, `magicitems`, `feats`, `species`, `classes`;
-records sorted by key).
+permalink) and `var/open5e/raw/<endpoint>/<document>.json` (`spells`, `magicitems`, `feats`, `backgrounds`,
+`species`, `classes`; records sorted by key).
 One request at a time with a 0.5 s pause (`--delay`), retries with a growing wait on 429/5xx/network errors
 (honouring `Retry-After`), every page cached under `var/open5e/raw/.http/` so a re-run asks for nothing it has;
-`--refresh` starts over. `/spells/` and `/feats/` are asked per document (`document__key`); `/magicitems/` ignores
-that filter, so all of it is read and split by `document.key` here (every kind is checked by `document.key` anyway).
+`--refresh` starts over. Every endpoint but `/magicitems/` is asked per document (`document__key`); `/magicitems/`
+ignores that filter, so all of it is read and split by `document.key` here (every kind is checked by `document.key`
+anyway).
 A listing whose records do not add up to the API's `count` is an error.
 
 ## What is taken
@@ -48,8 +49,9 @@ Every fetched record gets exactly one outcome, counted per document and kind in 
   bytes a letter).
 - **skipped (dnd-sheet)** — dnd-sheet's compendium has an entry of the same kind with the same normalised English
   name (accents, case, apostrophes and punctuation ignored; also with the spaces removed, so `Eye bite` is
-  `Eyebite`). The names are pinned in `dnd_names/names.json` with the dnd-sheet commit (`python -m tools.open5e.dnd`),
-  so the tools work without the sibling repo. A spell under its SRD name (`Arcane Hand`) counts as the handbook's
+  `Eyebite`). The names are pinned in `dnd_names/names.json` with the dnd-sheet commit (`python -m tools.open5e.dnd`:
+  spells, items and feats from `content/compendium/`, backgrounds from `content/index/origin-mechanics.json`), so the
+  tools work without the sibling repo. A spell under its SRD name (`Arcane Hand`) counts as the handbook's
   (`Bigby's Hand`): `SRD_SPELL_NAMES` in `common.py`. Exceptions: `SAME_NAME_AS_DND` in `common.py` lists records that
   share a dnd-sheet name but are other things (vom's Feather Token and Spider Staff); they are imported and the
   report lists them, so the translation keeps their own name instead of dnd-sheet's.
@@ -91,6 +93,37 @@ armor: `base_item`, `group` (`martial weapon`, `heavy armor`, …), `damage` (`1
 
 Feats → `prerequisite` (whole-italic `*…*` unwrapped, `N/A`/empty → null) and text = description + the benefits as one
 list (an item per benefit). Open5e's `type` is `GENERAL` for all of them.
+
+### Wave 3: backgrounds
+
+`/backgrounds/` → `background`, 20 records a batch, `url` `https://open5e.com/backgrounds/<key>`. Open5e types each
+benefit; `tools/open5e/backgrounds.py` (`read_benefits`, shared with the effects parser) reads the
+`skill_proficiency`, `tool_proficiency`, `language`, `ability_score` and `equipment` ones whole or not at all.
+
+- `mechanics` has exactly dnd-sheet's `required_background` fields: `name_en`, `source_id` (the document key; the
+  builder writes `homebrew`), `edition` `classic`, the named skills, tools and languages (dnd's keys), `skill_any`,
+  `tools_any`, `languages_any_standard`, `feature` (the `feature` benefit's name; none → null, A5E's Acolyte) and
+  `starting_equipment` in dnd's shape (`{"_": […]}`, `{"a": …, "b": …}` picks; `item`, `equipment_type`, `special`,
+  `money`; the Ukrainian `text_uk` of a `special` is the translation's). `data` is `{"feature": …}`.
+- A choice the book narrows (`either Insight or Persuasion`, `one type of artisan's tools`, A5E's «any skill» from
+  its 20) and A5E's ability increase are no fields: they are effects, which `tools.effects.parse` reads back from the
+  text.
+- Text: Open5e's `desc`, then every benefit (the read ones and the rest: feature, suggested characteristics,
+  connections, adventures and advancement) as `**<Open5e's benefit name>:** <desc>` in Open5e's order, then, when
+  something is narrowed or increased, one line `**Choice by the book:** <what>` (the reader's words). The effects
+  parser maps the headings back to benefit types, so they stay Open5e's.
+- Unmappable: no benefit of the read types (`no benefits`: Tal'dorei's Fate-Touched has only its feature), or a
+  benefit text the reader cannot read whole (`benefit not read: «…»`) that no `BACKGROUND_FIXES` entry covers.
+- `BACKGROUND_FIXES` (`map.py`): hand readings by source key that replace named fields of the reading, each checked
+  against the benefit text and naming only dnd's items (A5E Acolyte's holy symbol: an amulet or a reliquary; Trophy
+  Hunter's donkey or mule and bit and bridle; Elemental Warden's hunting gear: a shortbow and 20 arrows, or a hunting
+  trap; Farmer's mule with saddlebags: a mule and dnd's saddlebags).
+- A dnd-sheet background name skips the record, except in an A5E document (`a5e-*`): A5E's Acolyte, Charlatan,
+  Criminal, … are other backgrounds, mapped as «<Name> (A5E)» (`A5E_RENAMED_SUFFIX`; `name_en`, `name_uk` and the
+  mechanics' `name_en`) and listed in the report with a note. Reprints are settled as for the other kinds (facts: the
+  feature): Open5e's Scoundrel is Tome of Heroes'.
+- Until homebrew re-pins dnd's contract with Culture, Engineering and Thieves' Cant (Task 7 of the wave-3 plan), a
+  background naming one of them fails the contract check (A5E's Noble: `culture`).
 
 ### Wave 2: species, subclasses, classes
 
@@ -152,7 +185,8 @@ Classes → never guessed: Open5e has no multiclass requirements and gives start
 ## Tests
 
 `tests/tools/test_open5e_fetch.py` (a fake transport) and `tests/tools/test_open5e_map.py` (records recorded from the
-API in `tests/tools/fixtures/open5e/`; edge cases are copies of them changed in the test). No test reaches the
+API in `tests/tools/fixtures/open5e/` and `tests/tools/fixtures/open5e_backgrounds.json`; edge cases are copies of
+them changed in the test); `tests/tools/test_open5e_backgrounds.py` for the benefit reader. No test reaches the
 network.
 
 ## Translation and check

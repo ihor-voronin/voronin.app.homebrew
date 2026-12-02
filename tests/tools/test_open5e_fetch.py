@@ -123,6 +123,7 @@ def test_fetch_all_writes_documents_and_raw_files(tmp_path: Path):
             f"{API}spells/?document__key=toh&limit=500": page([record("toh_s", "toh")], 1),
             f"{API}magicitems/?limit=500": page([record("toh_i", "toh")], 1),
             f"{API}feats/?document__key=toh&limit=500": page([], 0),
+            f"{API}backgrounds/?document__key=toh&limit=500": page([record("toh_bg", "toh")], 1),
             f"{API}species/?document__key=toh&limit=500": page([record("toh_sp", "toh")], 1),
             f"{API}classes/?document__key=toh&limit=500": page([record("toh_sub", "toh")], 1),
         }
@@ -132,6 +133,7 @@ def test_fetch_all_writes_documents_and_raw_files(tmp_path: Path):
         "spells": {"toh": 1},
         "magicitems": {"toh": 1},
         "feats": {"toh": 0},
+        "backgrounds": {"toh": 1},
         "species": {"toh": 1},
         "classes": {"toh": 1},
     }
