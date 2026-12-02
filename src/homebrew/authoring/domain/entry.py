@@ -118,8 +118,10 @@ class EntrySummary:
 @dataclass(frozen=True)
 class PublicEntry:
     """A public, published, not archived entry as the catalog shows it: names and facets of the latest version,
-    picked out of its jsonb in SQL (never a whole body). `facets` has only the keys the category has: spell
-    `level` and `school`, item `rarity` and `type`. One entry (`public_entry`) also carries its description and the
+    picked out of its jsonb in SQL (never a whole body). `facets` has only the keys the category has, as the record
+    has them (`postgres_entries.FACET_KEYS`): spell `level`, `school`, `classes`, `ritual`, `concentration`; item
+    `rarity`, `type`; species `subrace_of`, `format`, `size`, `speed`; subclass `class`, `format`; feat
+    `prerequisite`; optional feature `feature_type`. One entry (`public_entry`) also carries its description and the
     slice of its record the catalog's effect facets are made of."""
 
     id: str

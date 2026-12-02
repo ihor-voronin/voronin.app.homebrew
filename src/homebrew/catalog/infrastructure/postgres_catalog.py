@@ -6,7 +6,8 @@ Search (see the spec, «Search»): with a query, a row matches when
     prefix (typing), lemma or word as typed — word forms («іскрою» → «іскра»);
   - or its words are similar: `q <% search_text` (pg_trgm word similarity ≥ `WORD_SIMILARITY`) — typos («іскар»);
   - or it contains the query: `search_text ILIKE '%q%'`, with `%`, `_` and `\\` escaped — substrings.
-Filters: `kind` exactly, and every other one as `facets @> {…}` (the spell level, the rarity, the effect facets:
+Filters: `kind` exactly, `source` and `system` on the row's columns (`OPEN`; a NULL `game_system` is the 2014 rules),
+and every other one as `facets @> {…}` (the spell level, the rarity, the effect and kind facets:
 `CatalogQuery.facets`), served by the GIN index `catalog_entries_facets_idx` (migration 0008).
 With `in_text` a row also matches when its description's lemmas match the same tsquery (`text_lemmas`; no trigrams:
 a description is long), and every name match comes before every description-only match.
@@ -43,7 +44,9 @@ from homebrew.catalog.domain.catalog import (
     CatalogQuery,
 )
 from homebrew.catalog.domain.effect_facets import READ_KEYS
+from homebrew.catalog.domain.kind_facets import USER_SYSTEM
 from homebrew.catalog.infrastructure.lemmas import normalize
+from homebrew.shared.system_authors import OPEN_MATERIALS_SUB
 
 Lemmas = Callable[[str], list[str]]
 
@@ -69,6 +72,9 @@ NAME_ORDER = (
 #: player's save). Migration 0007's index `catalog_entries_popular_idx` is on this very expression (a test keeps
 #: them equal).
 POPULAR = f"(CASE WHEN library_count >= {ADDED_SHOWN_FROM} THEN library_count ELSE 0 END)"
+#: An open material (`kind_facets.source_of`): its author is the system author, or it has a game system (only an
+#: import sets one). `source=players` is its negation; neither column is NULL-ambiguous (`author_sub` is NOT NULL).
+OPEN = "(game_system IS NOT NULL OR author_sub = %(open_author)s)"
 #: How many players other than the author hold an entry: `{id}` and `{author}` are its id and author's columns.
 COUNT = "(SELECT count(*) FROM library_saves s WHERE s.entry_id = {id} AND s.sub <> {author})"
 
@@ -276,6 +282,12 @@ def _match(query: CatalogQuery, lemmas: Lemmas) -> tuple[str, str | None, list[s
     if facets:
         conditions.append("facets @> %(facets)s")
         params["facets"] = Jsonb(facets)
+    if query.system is not None:
+        conditions.append("coalesce(game_system, %(user_system)s) = %(system)s")
+        params |= {"system": query.system, "user_system": USER_SYSTEM}
+    if query.source is not None:
+        conditions.append(OPEN if query.source == "open" else f"NOT {OPEN}")
+        params["open_author"] = OPEN_MATERIALS_SUB
 
     text = " ".join(normalize(query.q or "").split())
     by_name: str | None = None

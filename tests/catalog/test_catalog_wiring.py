@@ -105,3 +105,28 @@ def test_a_published_item_is_filtered_by_what_it_gives() -> None:
     assert item["gives"]["grants"] == [{"type": "sense", "sense": "darkvision", "range": 60}]
     assert client.get("/api/v1/catalog", params={"tag": "senses"}).json()["total"] == 1
     assert client.get("/api/v1/catalog", params={"coverage": "none"}).json()["total"] == 0
+
+
+def test_a_published_spell_is_found_by_its_kind_facets() -> None:
+    """Authoring's picks (`PublicEntry.facets`) made into the catalog's facets by the adapter (`kind_facets`)."""
+    deps = fake_deps(FixedClock(at(2026, 11, 30)))
+    deps.catalog_store = InMemoryCatalogStore()
+    app = create_app(make_settings(), deps=deps)
+    client = TestClient(app, base_url="https://testserver")
+    client.cookies.set("homebrew_session", app.state.auth.sign_in(IdProfile("sub-alice", "Аліса", None, "s"), "t"))
+    draft = SPELL | {"data": SPELL["data"] | {"school": "Evocation", "classes": ["sorcerer", "wizard"]}}
+    entry_id = client.post("/api/v1/entries", json={"category": "spell", "draft": draft}).json()["id"]
+    client.post(f"/api/v1/entries/{entry_id}/publish")
+    client.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "public", "show_author": True})
+
+    [row] = deps.catalog_store.search(CatalogQuery(kind="spell", classes="wizard", ritual=False), 24).items
+
+    assert row.entry_id == entry_id
+    assert {key: row.facets[key] for key in ("school", "classes", "ritual", "concentration")} == {
+        "school": "evocation",
+        "classes": ["sorcerer", "wizard"],
+        "ritual": False,
+        "concentration": False,
+    }
+    assert deps.catalog_store.search(CatalogQuery(source="players", system="5e-2014"), 24).total == 1
+    assert deps.catalog_store.search(CatalogQuery(source="open"), 24).total == 0

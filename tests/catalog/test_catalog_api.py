@@ -9,6 +9,7 @@ from typing import get_args
 
 import pytest
 from authoring.fakes import FixedClock, at
+from catalog.kind_facet_cases import SEEDED, seeded_rows
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
@@ -247,7 +248,7 @@ def test_lines_follow_the_card_header() -> None:
     assert lines == {
         "Закляття 1": "Закляття, 1-й рівень, втілення",
         "Закляття 2": "Закляття, замовляння, ілюзія",
-        "Закляття 3": "Предмет, дуже рідкісний",
+        "Закляття 3": "Предмет, дуже рідкісний, перстень",
         "Закляття 4": "Вид",
         "Закляття 5": "Предмет",
         "Закляття 6": "Закляття, 3-й рівень",
@@ -693,3 +694,126 @@ def test_bad_stored_charges_are_left_out_never_a_500(charges: object, expected: 
     [item] = response.json()["items"]
     assert item["gives"]["charges"] == expected
     assert (item["gives"]["more"], item["gives"]["magic_bonus"], item["gives"]["base_key"]) == (0, None, None)
+
+
+# --- the kind filters, source and system (plan 2026-12-02-catalog-facets, Task 1) ------------------------------------
+
+
+def kind_site() -> Site:
+    site = Site(count=0)
+    for seeded in seeded_rows():
+        site.store.upsert(seeded)
+    return site
+
+
+@pytest.mark.parametrize(
+    ("params", "expected"),
+    [
+        ({"kind": "spell", "school": "evocation"}, ["Моя іскра", "Вогняна куля"]),
+        ({"kind": "spell", "class": "wizard"}, ["Виявлення магії", "Вогняна куля"]),  # a spell's lists
+        ({"kind": "spell", "ritual": "1"}, ["Виявлення магії"]),
+        ({"kind": "spell", "ritual": "0", "concentration": "1"}, ["Моя іскра"]),
+        ({"kind": "item", "type": "ring"}, ["Перстень захисту"]),
+        ({"kind": "subclass", "class": "barbarian"}, ["Шлях берсерка"]),  # a subclass's class
+        ({"kind": "subclass", "class": "homebrew/class/hb-aaaaaaaaaa"}, ["Мисливець тіней"]),
+        ({"kind": "species", "subrace": "sub"}, ["Лісовий ельф"]),
+        ({"kind": "species", "size": "medium", "speed": "30"}, ["Ельф"]),
+        ({"kind": "feat", "prerequisite": "1"}, ["Важкоброньований"]),
+        ({"kind": "feat", "prerequisite": "0"}, ["Пильний"]),
+        ({"kind": "optionalfeature", "feature_type": "eldritch invocation"}, ["Агонізуючий вибух"]),
+        ({"system": "a5e"}, ["Виявлення магії"]),
+        ({"kind": "item", "source": "players"}, ["Лати світанку"]),
+        ({"kind": "spell", "source": "open", "system": "5e-2014"}, ["Вогняна куля"]),
+        ({"kind": "spell", "school": ""}, ["Моя іскра", "Виявлення магії", "Вогняна куля"]),  # blank: no filter
+    ],
+)
+def test_kind_filters(params: dict, expected: list[str]) -> None:
+    assert found(kind_site(), **params) == expected
+
+
+def test_counts_of_the_seeded_catalog() -> None:
+    site = kind_site()
+
+    def total(**params: object) -> int:
+        response = site.get(**params)
+        assert response.status_code == 200, response.json()
+        return response.json()["total"]
+
+    assert total() == len(SEEDED)
+    assert total(source="open") + total(source="players") == len(SEEDED)
+    assert total(system="5e-2014") + total(system="a5e") + total(system="5e-2024") == len(SEEDED)
+    assert total(system="5e-2014", source="players") == len([s for s in SEEDED if s.system is None])
+    assert total(kind="spell", ritual=1) + total(kind="spell", ritual=0) == total(kind="spell") == 3
+    assert total(kind="spell", concentration=1) + total(kind="spell", concentration=0) == 3
+    assert total(kind="species", subrace="base") + total(kind="species", subrace="sub") == total(kind="species") == 2
+    assert total(kind="feat", prerequisite=1) + total(kind="feat", prerequisite=0) == total(kind="feat") == 2
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"kind": "spell", "school": "pyromancy"},
+        {"kind": "spell", "school": "Evocation"},  # the key, as the page sends it
+        {"kind": "spell", "class": "witch"},
+        {"kind": "spell", "class": "homebrew/class/hb-short"},
+        {"kind": "spell", "ritual": "yes"},
+        {"kind": "spell", "concentration": "2"},
+        {"kind": "item", "type": "boots"},
+        {"kind": "species", "subrace": "half"},
+        {"kind": "species", "size": "big"},
+        {"kind": "species", "speed": "fast"},
+        {"kind": "species", "speed": "121"},
+        {"kind": "species", "speed": "-5"},
+        {"kind": "species", "speed": "030"},
+        {"kind": "feat", "prerequisite": "true"},
+        {"kind": "optionalfeature", "feature_type": "spell"},
+        {"source": "homebrew"},
+        {"system": "5e"},
+        {"system": "pf2e", "kind": "spell"},
+        # a filter of another kind, or without a kind
+        {"kind": "item", "school": "evocation"},
+        {"kind": "spell", "type": "ring"},
+        {"kind": "class", "class": "wizard"},
+        {"kind": "feat", "subrace": "base"},
+        {"kind": "species", "prerequisite": "1"},
+        {"kind": "spell", "feature_type": "maneuver"},
+        {"kind": "background", "size": "medium"},
+        {"school": "evocation"},
+        {"class": "wizard"},
+        {"type": "ring"},
+        {"speed": "30"},
+    ],
+)
+def test_an_unknown_kind_filter_value_or_one_the_kind_does_not_take_is_422(params: dict) -> None:
+    response = kind_site().get(**params)
+
+    assert response.status_code == 422, response.json()
+    assert response.json()["code"] == "invalid"
+    assert response.headers["cache-control"] == "private, no-store"
+
+
+def test_the_item_line_is_rarity_type_and_base() -> None:
+    site = Site(count=0)
+    site.store.upsert(entry(1, category="item", facets={"rarity": "rare", "type": "ring"}))
+    site.store.upsert(entry(2, category="item", facets={"rarity": "uncommon", "type": "armor", "base": "armor"}))
+    site.store.upsert(entry(3, category="item", facets={"rarity": "rare", "type": "wondrous item", "base": "weapon"}))
+    site.store.upsert(entry(4, category="item", facets={"type": "wand", "base": "other"}))
+    site.store.upsert(entry(5, category="item", facets={"base": "shield"}))
+
+    lines = {item["name_uk"]: item["line"] for item in site.get().json()["items"]}
+
+    assert lines == {
+        "Закляття 1": "Предмет, рідкісний, перстень",
+        "Закляття 2": "Предмет, незвичайний, обладунок",  # the base says what the type says: once
+        "Закляття 3": "Предмет, рідкісний, дивовижний предмет, зброя",
+        "Закляття 4": "Предмет, паличка",  # «other»: no word
+        "Закляття 5": "Предмет, щит",
+    }
+
+
+def test_item_line_words_are_the_cards_words() -> None:
+    from homebrew.cards.domain import facts
+    from homebrew.catalog.api import lines
+
+    assert lines.ITEM_TYPES == facts.ITEM_TYPES
+    assert lines.BASE_KINDS == facts.BASE_KINDS

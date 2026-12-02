@@ -15,6 +15,7 @@ from pathlib import Path
 
 import psycopg
 import pytest
+from catalog.kind_facet_cases import CASES, seeded_rows
 from conftest import Postgres
 from psycopg.types.json import Jsonb
 
@@ -85,10 +86,12 @@ class Counting:
             yield connection
 
 
-def public_entry(entries: PostgresEntryStore, entry_id: str, category: str = "spell", n: int = 1) -> None:
+def public_entry(
+    entries: PostgresEntryStore, entry_id: str, category: str = "spell", n: int = 1, author: str = ALICE
+) -> None:
     """An entry the guarded upsert accepts: published (`latest_version = n`) and public."""
     draft = Draft.from_json(json.loads(SPELL.read_text(encoding="utf-8")))
-    entries.create(HomebrewEntry(id=entry_id, author_sub=ALICE, category=category, draft=draft, created_at=DAY))
+    entries.create(HomebrewEntry(id=entry_id, author_sub=author, category=category, draft=draft, created_at=DAY))
     for k in range(1, n + 1):
         entries.add_version(EntryVersion(entry_id, k, {"name_uk": "Назва"}, None, f"h{k}", DAY))
     entries.set_sharing(entry_id, Visibility.PUBLIC, True)
@@ -911,3 +914,61 @@ def test_a_published_item_is_filtered_by_what_it_gives_through_the_services(pg: 
     assert catalog.reconcile() == 1
     assert catalog_store.unread() == set()
     assert names(catalog_store, effect="sense", tag="senses") == [row_.name_uk]
+
+
+# --- the kind filters, source and system (plan 2026-12-02-catalog-facets, Task 1) ------------------------------------
+
+
+def test_kind_filters_find_what_the_in_memory_store_finds(entries: PostgresEntryStore, pg: Postgres) -> None:
+    """The cases `test_catalog_service` runs on the in-memory store: the same rows, the same answers (the open
+    materials' author is the system author migration 0005 adds)."""
+    catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    for seeded in seeded_rows():
+        public_entry(entries, seeded.entry_id, seeded.category, author=seeded.author_sub)
+        catalog.upsert(seeded)
+
+    for query, expected in CASES:
+        page = catalog.search(CatalogQuery(**query), PAGE_SIZE)
+        assert ([item.name_uk for item in page.items], page.total) == (expected, len(expected)), query
+
+
+def test_kind_facets_reach_the_filters_through_the_services(pg: Postgres) -> None:
+    """Authoring picks a record's kind keys in SQL (`PUBLIC`), the catalog makes them its facets: a published spell
+    is found by its class, its flags, its source and its system; an imported one by its own."""
+    migrated(pg)
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    catalog_store = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    bus = EventBus()
+    authoring = AuthoringService(entries, JsonFormatContract.load(repo_contract_dir()), SystemClock(), bus)
+    catalog = CatalogService(catalog_store, AuthoringCatalogSource(authoring))
+    subscribe(bus, catalog)
+    draft = Draft.from_json(json.loads(SPELL.read_text(encoding="utf-8")))  # evocation; sorcerer, wizard
+    own = authoring.create(ALICE, "spell", draft)
+    authoring.publish(ALICE, own.id)
+    authoring.set_sharing(ALICE, own.id, Visibility.PUBLIC, True)
+    source = EntrySource(
+        source_key="spells/a5e-ag/ritual",
+        document_key="a5e-ag",
+        document_title="Adventurer’s Guide",
+        publisher="EN Publishing",
+        authors="EN Publishing",
+        game_system="a5e",
+        license="CC-BY-4.0",
+        url="https://a5esrd.com/a5esrd",
+    )
+    ritual = replace(draft, name_uk="Ритуальна іскра", data=draft.data | {"ritual": True, "classes": ["bard"]})
+    authoring.import_entry(source, "spell", ritual)
+
+    def found(**query: object) -> list[str]:
+        return names(catalog_store, kind="spell", **query)
+
+    assert found(classes="wizard", school="evocation", ritual=False, concentration=False) == [draft.name_uk]
+    assert found(classes="bard", ritual=True) == ["Ритуальна іскра"]
+    assert found(source="players", system="5e-2014") == [draft.name_uk]
+    assert found(source="open", system="a5e") == ["Ритуальна іскра"]
+
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:  # rows from before the kind keys
+        connection.execute("UPDATE catalog_entries SET facets = '{}'")
+    assert found(classes="wizard") == []
+    catalog.reconcile()  # a batch writes them: no read revision needed
+    assert found(classes="wizard", ritual=False) == [draft.name_uk]

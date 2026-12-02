@@ -8,6 +8,7 @@ from homebrew.authoring.domain.effects import record_effects
 from homebrew.authoring.domain.entry import PublicEntry
 from homebrew.catalog.domain.catalog import CatalogEntry
 from homebrew.catalog.domain.effect_facets import effect_facets
+from homebrew.catalog.domain.kind_facets import kind_facets
 
 
 class AuthoringCatalogSource:
@@ -34,12 +35,13 @@ class AuthoringCatalogSource:
 
 
 def _row(public: PublicEntry) -> CatalogEntry:
+    """The row of a public entry: its facets are the catalog's of what authoring picked (`kind_facets`)."""
     return CatalogEntry(
         entry_id=public.id,
         category=public.category,
         name_uk=public.name_uk,
         name_en=public.name_en,
-        facets=dict(public.facets),
+        facets=kind_facets(public.category, public.facets),
         author_sub=public.author_sub,
         show_author=public.show_author,
         latest_version=public.latest_version,

@@ -4,6 +4,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
+from homebrew.catalog.domain.kind_facets import source_of, system_of
+
 PAGE_SIZE = 24
 MAX_PAGE = 1000
 #: «додали N» is shown from this many players up: a smaller number could point at one player's library (spec
@@ -23,8 +25,8 @@ READ_REVISION = 2
 @dataclass(frozen=True)
 class CatalogEntry:
     """A catalog row. Names and `facets` come from the latest published version; `facets` holds only the keys the
-    category has (spell `level`, `school`; item `rarity`, `type`) and, once the version was read whole, its effect
-    facets (`effect_facets`)."""
+    category has (`kind_facets`: spell `level`, `school`, `classes`…; item `rarity`, `type`…) and, once the version
+    was read whole, its effect facets (`effect_facets`)."""
 
     entry_id: str
     category: str
@@ -67,9 +69,28 @@ class CatalogQuery:
     charges: bool | None = None
     magic_bonus: int | None = None
     base: str | None = None
+    #: The kind filters (`kind_facets.KIND_FILTERS`; the API checks the kind and the value): a spell's `school`, one
+    #: class of its lists (`classes`), `ritual`, `concentration`; an item's `item_type`; a subclass's
+    #: `parent_class`; a species' `subrace`, `size`, `speed`; a feat's `prerequisite`; an optional feature's
+    #: `feature_type`. `None`: any.
+    school: str | None = None
+    classes: str | None = None
+    ritual: bool | None = None
+    concentration: bool | None = None
+    item_type: str | None = None
+    parent_class: str | None = None
+    subrace: str | None = None
+    size: str | None = None
+    speed: int | None = None
+    prerequisite: bool | None = None
+    feature_type: str | None = None
+    #: Any kind's: `kind_facets.SOURCES` and `SYSTEMS`, matched on the row's columns (`admits`), not its facets.
+    source: str | None = None
+    system: str | None = None
 
     def facets(self) -> dict[str, Any]:
-        """What a matching row's `facets` contain (`@>`): the spell level, the rarity and the effect filters."""
+        """What a matching row's `facets` contain (`@>`): the spell level, the rarity, the effect filters and the
+        kind filters."""
         found: dict[str, Any] = {}
         scalars = {
             "level": self.level,
@@ -79,11 +100,33 @@ class CatalogQuery:
             "charges": self.charges,
             "magic_bonus": self.magic_bonus,
             "base": self.base,
+            "school": self.school,
+            "ritual": self.ritual,
+            "concentration": self.concentration,
+            "type": self.item_type,
+            "class": self.parent_class,
+            "subrace": self.subrace,
+            "size": self.size,
+            "speed": self.speed,
+            "prerequisite": self.prerequisite,
         }
         found |= {key: value for key, value in scalars.items() if value is not None}
-        lists = {"effects": self.effect, "tags": self.tag, "spells": self.spell}
+        lists = {
+            "effects": self.effect,
+            "tags": self.tag,
+            "spells": self.spell,
+            "classes": self.classes,
+            "feature_type": self.feature_type,
+        }
         found |= {key: [value] for key, value in lists.items() if value is not None}
         return found
+
+    def admits(self, author_sub: str, game_system: str | None) -> bool:
+        """Whether a row of this author and game system passes `source` and `system` (`kind_facets.source_of`,
+        `system_of`; the Postgres store says the same in SQL)."""
+        return (self.source is None or source_of(author_sub, game_system) == self.source) and (
+            self.system is None or system_of(game_system) == self.system
+        )
 
 
 @dataclass(frozen=True)

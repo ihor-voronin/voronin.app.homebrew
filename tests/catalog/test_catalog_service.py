@@ -5,6 +5,7 @@ from dataclasses import replace
 from datetime import UTC, datetime
 
 import pytest
+from catalog.kind_facet_cases import CASES, seeded_rows
 
 from homebrew.catalog.application.service import PAGE_SIZE, RECONCILE_BATCH, CatalogService, subscribe
 from homebrew.catalog.domain.catalog import KINDS, CatalogEntry, CatalogQuery
@@ -430,3 +431,19 @@ def test_kinds_leave_out_what_the_catalog_does_not_list(world: World) -> None:
     world.bus.publish(EntryArchived(entry_id="hb-bbbbbbbbbb"))
 
     assert dict(world.service.kinds())["spell"] == 1
+
+
+# --- the kind filters (plan 2026-12-02-catalog-facets, Task 1) -------------------------------------------------------
+
+
+@pytest.mark.parametrize(("query", "expected"), CASES)
+def test_kind_filters_find_the_right_rows(world: World, query: dict, expected: list[str]) -> None:
+    """The same cases as PostgreSQL's (`integration/test_postgres_catalog`): a reconcile's batch writes the rows."""
+    for seeded in seeded_rows():
+        world.source.public[seeded.entry_id] = seeded
+    world.service.reconcile()
+
+    page = world.service.search(CatalogQuery(**query), signed_in=False)
+
+    assert [item.name_uk for item in page.items] == expected
+    assert page.total == len(expected)

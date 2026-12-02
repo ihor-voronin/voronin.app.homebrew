@@ -6,6 +6,7 @@ from collections.abc import Callable, Collection, Iterator
 from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import replace
 from datetime import datetime
+from typing import Any
 
 import psycopg
 from psycopg.types.json import Jsonb
@@ -48,7 +49,10 @@ PUBLIC = (
     "v.compendium->'data'->>'level', v.compendium->'data'->>'school', "
     "v.compendium->'data'->>'rarity', v.compendium->'data'->>'item_type', s.game_system, "
     "v.compendium->'data'->>'class', v.compendium->'data'->>'subrace_of', "
-    "v.compendium->'data'->'homebrew'->>'format' "
+    "v.compendium->'data'->'homebrew'->>'format', "
+    "v.compendium->'data'->'classes', v.compendium->'data'->'ritual', v.compendium->'data'->'concentration', "
+    "v.compendium->'data'->>'size', v.compendium->'data'->>'speed', v.compendium->'data'->>'prerequisite', "
+    "v.compendium->'data'->'feature_type' "
     "FROM entries e JOIN entry_versions v ON v.entry_id = e.id AND v.n = e.latest_version "
     "LEFT JOIN entry_sources s ON s.entry_id = e.id "
     "WHERE e.visibility = 'public' AND e.latest_version >= 1 AND e.archived_at IS NULL "
@@ -88,16 +92,44 @@ PUBLIC_NAMES = (
 )
 #: The key of a category's name lock (`name_lock`): a transaction-level advisory lock on its `hashtext`.
 NAME_LOCK = "homebrew-names:"
-#: The facet keys each category has: facet name -> key (path) in the record's `data`. A species' or subclass'
-#: parent and the builder's format are what dnd's catalog lists (`PublishingService.catalog`).
+#: The facet keys each category has: facet name -> key (path) in the record's `data`, in `PUBLIC`'s order. A
+#: species' or subclass' parent and the builder's format are what dnd's catalog lists (`PublishingService.catalog`);
+#: the rest are what the catalog's filters read (`catalog.domain.kind_facets`), as the record has them.
 FACET_KEYS = {
-    "spell": {"level": "level", "school": "school"},
+    "spell": {
+        "level": "level",
+        "school": "school",
+        "classes": "classes",
+        "ritual": "ritual",
+        "concentration": "concentration",
+    },
     "item": {"rarity": "rarity", "type": "item_type"},
-    "species": {"subrace_of": "subrace_of", "format": "homebrew.format"},
+    "species": {"subrace_of": "subrace_of", "format": "homebrew.format", "size": "size", "speed": "speed"},
     "subclass": {"class": "class", "format": "homebrew.format"},
+    "feat": {"prerequisite": "prerequisite"},
+    "optionalfeature": {"feature_type": "feature_type"},
 }
-#: Facets that are numbers (jsonb's `->>` gives text).
-INT_FACETS = frozenset({"level", "format"})
+#: Facets that are whole numbers (jsonb's `->>` gives text); `JSON_FACETS` are picked with `->`, as their JSON value
+#: (a list, a bool), the others with `->>`, as text.
+INT_FACETS = frozenset({"level", "format", "speed"})
+JSON_FACETS = frozenset({"classes", "ritual", "concentration", "feature_type"})
+#: The facet names of `PUBLIC`'s columns after the names (and `game_system`, the 13th column).
+PICKED = (
+    "level",
+    "school",
+    "rarity",
+    "type",
+    "class",
+    "subrace_of",
+    "format",
+    "classes",
+    "ritual",
+    "concentration",
+    "size",
+    "speed",
+    "prerequisite",
+    "feature_type",
+)
 
 
 class PostgresEntryStore:
@@ -403,17 +435,9 @@ def _hash_columns(draft_hash: DraftHash | None, draft_rev: int) -> tuple[str | N
 
 def _public(row: tuple) -> PublicEntry:
     id_, author_sub, category, show_author, latest, published, name_uk, name_en = row[:8]
-    level, school, rarity, item_type, game_system, dnd_class, subrace_of, record_format = row[8:]
-    found = {
-        "level": level,
-        "school": school,
-        "rarity": rarity,
-        "type": item_type,
-        "class": dnd_class,
-        "subrace_of": subrace_of,
-        "format": record_format,
-    }
-    facets: dict[str, str | int] = {}
+    game_system = row[12]
+    found = dict(zip(PICKED, row[8:12] + row[13:], strict=True))
+    facets: dict[str, Any] = {}
     for facet in FACET_KEYS.get(category, {}):
         value = found[facet]
         if value is None:

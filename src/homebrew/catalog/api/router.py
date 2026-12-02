@@ -2,11 +2,14 @@
 catalog); more pages need a session. `in_text=1` searches the descriptions too (name matches first; without `q` it
 is ignored); `sort` is `new` (the default: with `q` the best matches first), `name` or `popular` («Найчастіше
 додають», fewer than 5 players count as none). The effect filters (`effect`, `coverage`, `tag`, `spell`; an item's
-`attunement`, `charges` as `1`/`0`, `magic_bonus`, `base`) take the values `effect_facets` knows, each only for the
-kinds `FILTERS` gives it (without a kind: the common ones); anything else is 422 `invalid`. Each item carries
-`gives`, what its row shows of the effects (`null`: nothing the sheet applies, or not read yet). Author names are
-joined here, at query time, through an injected callable (`app.state.catalog_names`, identity's batched `names`), so
-a rename or a hidden name shows at once.
+`attunement`, `charges` as `1`/`0`, `magic_bonus`, `base`), the kind filters (a spell's `school`, `class`, `ritual`,
+`concentration`; an item's `type`; a subclass's `class`; a species' `subrace`, `size`, `speed`; a feat's
+`prerequisite`; an optional feature's `feature_type`; yes/no as `1`/`0`) and any kind's `source` (`open`, `players`)
+and `system` take the values the catalog knows (`effect_facets`, `kind_facets`), each only for the kinds
+`kind_facets.filters_of` gives it (without a kind: the common ones, `source` and `system`); anything else is 422
+`invalid`. Each item carries `gives`, what its row shows of the effects (`null`: nothing the sheet applies, or not
+read yet). Author names are joined here, at query time, through an injected callable (`app.state.catalog_names`,
+identity's batched `names`), so a rename or a hidden name shows at once.
 
 `GET /api/v1/catalog/kinds`: how many entries the catalog lists for each kind (the home page's «Що є в каталозі»), as
 the first page of `GET /api/v1/catalog?kind=…` counts them for a visitor without a session. They are the same for
@@ -23,15 +26,19 @@ from homebrew.catalog.api.lines import RARITIES, line
 from homebrew.catalog.api.schemas import CatalogItem, CatalogKind, CatalogKinds, CatalogResponse, gives_of
 from homebrew.catalog.application.service import MAX_PAGE
 from homebrew.catalog.domain.catalog import ADDED_SHOWN_FROM, CatalogQuery
-from homebrew.catalog.domain.effect_facets import (
-    BASE_KINDS,
-    COMMON_FILTERS,
-    COVERAGES,
-    FILTERS,
-    GRANT_TYPES,
-    MAGIC_BONUSES,
-    TAGS,
-    spell_key,
+from homebrew.catalog.domain.effect_facets import BASE_KINDS, COVERAGES, GRANT_TYPES, MAGIC_BONUSES, TAGS, spell_key
+from homebrew.catalog.domain.kind_facets import (
+    CLASSES,
+    FEATURE_TYPES,
+    HOMEBREW_CLASS,
+    ITEM_TYPES,
+    SCHOOLS,
+    SIZES,
+    SOURCES,
+    SPEED_MAX,
+    SUBRACES,
+    SYSTEMS,
+    filters_of,
 )
 from homebrew.identity.application.auth import SESSION_COOKIE
 from homebrew.web.problem import problem
@@ -70,16 +77,46 @@ FILTER_NAMES = {
     "magic_bonus": "магічний бонус",
     "charges": "заряди",
     "base": "базовий предмет",
+    "school": "школа",
+    "class": "клас",
+    "ritual": "ритуал",
+    "concentration": "концентрація",
+    "type": "тип предмета",
+    "subrace": "вид чи підвид",
+    "size": "розмір",
+    "speed": "швидкість",
+    "prerequisite": "передумова",
+    "feature_type": "різновид",
+    "source": "джерело",
+    "system": "система правил",
 }
 #: The values of the yes/no filters.
 FLAGS = {"1": True, "0": False}
+#: The filters whose value is one of a closed set, as given.
+CLOSED = {
+    "effect": GRANT_TYPES,
+    "coverage": COVERAGES,
+    "tag": TAGS,
+    "base": BASE_KINDS,
+    "school": SCHOOLS,
+    "type": ITEM_TYPES,
+    "subrace": SUBRACES,
+    "size": SIZES,
+    "feature_type": FEATURE_TYPES,
+    "source": SOURCES,
+    "system": SYSTEMS,
+}
+#: A walking speed as the page sends it: a whole number of feet, no leading zero.
+SPEED = re.compile(r"0|[1-9][0-9]{0,2}")
 
 
 def effect_filters(kind: str | None, raw: dict[str, str | None]) -> dict[str, object]:
-    """The effect filters the request set, checked: each one allowed for the kind (`FILTERS`; without a kind the
-    common ones) and its value one the catalog knows. Anything else is `InvalidCatalogQuery` (422), never a search
-    that cannot match."""
-    allowed = FILTERS.get(kind, ()) if kind else COMMON_FILTERS
+    """The filters the request set (effect, kind, source and system), checked: each one allowed for the kind
+    (`kind_facets.filters_of`) and its value one the catalog knows. Anything else is `InvalidCatalogQuery` (422),
+    never a search that cannot match. Keyed by `CatalogQuery`'s fields: `class` is a spell's `classes` and a
+    subclass's `parent_class`, `type` the `item_type`."""
+    allowed = filters_of(kind)
+    fields = {"class": "classes" if kind == "spell" else "parent_class", "type": "item_type"}
     found: dict[str, object] = {}
     for name, given in raw.items():
         value = (given or "").strip()
@@ -91,19 +128,22 @@ def effect_filters(kind: str | None, raw: dict[str, str | None]) -> dict[str, ob
         checked = _filter_value(name, value)
         if checked is None:
             raise InvalidCatalogQuery(f"Невідоме значення фільтра «{FILTER_NAMES[name]}».")
-        found[name] = checked
+        found[fields.get(name, name)] = checked
     return found
 
 
-def _filter_value(name: str, value: str) -> object | None:
+def _filter_value(name: str, value: str) -> object | None:  # noqa: PLR0911 (one return per kind of value)
     """The filter's value as the query takes it, or `None` when the catalog does not know it."""
-    closed = {"effect": GRANT_TYPES, "coverage": COVERAGES, "tag": TAGS, "base": BASE_KINDS}
-    if name in closed:
-        return value if value in closed[name] else None
-    if name in {"attunement", "charges"}:
+    if name in CLOSED:
+        return value if value in CLOSED[name] else None
+    if name in {"attunement", "charges", "ritual", "concentration", "prerequisite"}:
         return FLAGS.get(value)
     if name == "magic_bonus":
         return int(value) if value in {str(bonus) for bonus in MAGIC_BONUSES} else None
+    if name == "speed":
+        return int(value) if SPEED.fullmatch(value) and int(value) <= SPEED_MAX else None
+    if name == "class":
+        return value if value in CLASSES or HOMEBREW_CLASS.fullmatch(value) else None
     if value.startswith("hb-"):
         return value if HOMEBREW_SPELL.fullmatch(value) else None
     key = spell_key({"name_en": value})
@@ -148,6 +188,18 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
     magic_bonus: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
     charges: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
     base: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    school: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    dnd_class: Annotated[str | None, Query(alias="class", max_length=FILTER_LENGTH)] = None,
+    ritual: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    concentration: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    item_type: Annotated[str | None, Query(alias="type", max_length=FILTER_LENGTH)] = None,
+    subrace: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    size: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    speed: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    prerequisite: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    feature_type: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    source: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    system: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
 ):
     catalog = request.app.state.catalog
     if catalog is None:
@@ -171,6 +223,18 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
             "magic_bonus": magic_bonus,
             "charges": charges,
             "base": base,
+            "school": school,
+            "class": dnd_class,
+            "ritual": ritual,
+            "concentration": concentration,
+            "type": item_type,
+            "subrace": subrace,
+            "size": size,
+            "speed": speed,
+            "prerequisite": prerequisite,
+            "feature_type": feature_type,
+            "source": source,
+            "system": system,
         },
     )
     user = request.app.state.auth.current(request.cookies.get(SESSION_COOKIE))
