@@ -4,6 +4,7 @@
 // (the default: with `q` the best matches first), `name` or `popular` (fewer than 5 players count as none). The effect
 // filters (`effect`, `coverage`, `tag`, `spell`; an item's `attunement`, `charges`, `magic_bonus`, `base`) are sent only
 // for the kinds that take them; each item says what it gives (`gives`).
+// `GET /api/v1/catalog/kinds`: how many entries the search lists for each kind alone (the home page's buttons).
 
 import { type Category, request } from "./client";
 
@@ -108,4 +109,15 @@ export function catalogQuery(params: CatalogParams): string {
 
 export function searchCatalog(params: CatalogParams): Promise<CatalogPage> {
   return request("GET", `/catalog${catalogQuery(params)}`);
+}
+
+/** One kind of «Що є в каталозі»: what `GET /api/v1/catalog?kind=<kind>` finds (its `total`; 0 too). */
+export interface CatalogKindCount {
+  kind: Category;
+  count: number;
+}
+
+/** Every kind in the home page's order, with its count. */
+export function catalogKinds(): Promise<{ kinds: CatalogKindCount[] }> {
+  return request("GET", "/catalog/kinds");
 }
