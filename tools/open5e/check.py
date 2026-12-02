@@ -25,7 +25,9 @@ stricter, with homebrew's own rules:
 - a species, subclass, spell, item, feat or background `name_uk` is no `name-clash`: not (normalised: case,
   apostrophes, spaces) a name dnd-sheet shows for its own of the category (the pinned dnd reference), another
   record's of the batch, or one of the other translated batches of the kind (the `*.uk.json` next to the file);
-- a feature's name and text are translated (its level and uses stay as in the English);
+- a feature's name and text are translated (its level and uses stay as in the English), and the features keep the
+  English order (M6: the effects overlay addresses a feature by index and level): a feature whose text has the
+  numbers, dice, links and Markdown of another feature of its level, not its own, is named as moved;
 - a background's equipment stays as in the English but the `text_uk` of its entries (a `special` line, a kind with an
   exception), which is translated like a name (`не перекладено` when still the English or with no Ukrainian
   letter); its feature name (`data.feature`, `mechanics.feature`) is one translated name that heads its paragraph
@@ -416,6 +418,7 @@ def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
     prose |= dict.fromkeys(names, False)
     texts: list[tuple[str, object, object, bool]] = []
     yield from _compare("", en, uk, prose, texts)
+    yield from _feature_order(en["draft"], uk.get("draft"))
     for path, english, translated, is_prose in texts:
         if path in names and isinstance(english, str) and _untranslated(english, translated):
             yield f"{path}: не перекладено"
@@ -435,6 +438,48 @@ def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
         if en["kind"] == "background":
             yield from _feature_name(en["draft"], draft)
         yield from _choice_by_the_book(str(en["draft"].get("text_uk") or ""), draft.get("text_uk"))
+
+
+def _feature_order(en: dict, uk: object) -> Iterator[str]:
+    """M6: the translation keeps the English order of features of one level. The effects overlay (and the import)
+    address a feature by its index and level, so two features of one level swapped would take each other's effects.
+    Levels and counts by index are `_compare`'s (`змінено draft.features.N.level`); here a Ukrainian feature whose
+    text is not its English one's by `_fingerprint` but is exactly another same-level feature's (that one's own,
+    unique in the level) is named. Features nothing tells apart are taken in order: the order is the contract."""
+    features = en.get("features") or []
+    theirs = uk.get("features") if isinstance(uk, dict) else None
+    if not isinstance(theirs, list) or len(theirs) != len(features):
+        return
+    by_level: dict[object, list[int]] = {}
+    for index, feature in enumerate(features):
+        by_level.setdefault(feature.get("level"), []).append(index)
+    for level, indexes in by_level.items():
+        if len(indexes) < 2:
+            continue
+        prints = {index: _fingerprint(features[index].get("text_uk")) for index in indexes}
+        for index in indexes:
+            translated = theirs[index].get("text_uk") if isinstance(theirs[index], dict) else None
+            found = _fingerprint(translated)
+            if found == prints[index]:
+                continue
+            same = [other for other in indexes if prints[other] == found]
+            if len(same) == 1:
+                [other] = same
+                was, now = features[index].get("name"), features[other].get("name")
+                yield (
+                    f"draft.features.{index}: порядок вмінь рівня {level} змінено: тут переклад «{now}» (вміння "
+                    f"{other}), а не «{was}» — тримайте порядок англійського"
+                )
+
+
+def _fingerprint(text: object) -> tuple:
+    """What a text keeps through translation (`_check_text` holds it to it): its numbers, dice, links and Markdown
+    shape."""
+    if not isinstance(text, str):
+        return ()
+    plain = _without_links(text)
+    shape = tuple(json.dumps(count(text)) for _, count in SHAPE)
+    return (sorted(_numbers(text).items()), sorted(_dice(plain).items()), sorted(_links(text).items()), shape)
 
 
 def _equipment_texts(en: dict) -> Iterator[str]:
