@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useId } from "react";
 
 import { Button } from "../../../brand";
 import type { Errors } from "../draft";
@@ -39,22 +39,6 @@ const isPlain = (group: unknown): group is { _: unknown[] } =>
   isEntry(group) && Object.keys(group).length === 1 && Array.isArray(group._);
 /** An item's name as dnd's compendium has it (and the server holds it to): in lower case, no spaces at its ends. */
 const itemName = (name: string) => name.trim().toLowerCase();
-
-/** `groups` with every item's name `itemName`d, in every group; null when every name is already. */
-function withItemNames(groups: unknown[]): unknown[] | null {
-  let changed = false;
-  const fix = (entry: unknown) => {
-    if (!isEntry(entry) || typeof entry.item !== "string" || entry.item === itemName(entry.item)) return entry;
-    changed = true;
-    return { ...entry, item: itemName(entry.item) };
-  };
-  const next = groups.map((group) =>
-    isEntry(group)
-      ? Object.fromEntries(Object.entries(group).map(([key, entries]) => [key, Array.isArray(entries) ? entries.map(fix) : entries]))
-      : group,
-  );
-  return changed ? next : null;
-}
 
 /** The problems under `path`, one line each: a row of the list (`<path>.<plainAt>._.<row>…`) as «Рядок N: …». */
 function messagesOf(errors: Errors, path: string, plainAt: number): string | undefined {
@@ -100,32 +84,20 @@ function choiceLabel(group: Entry): string {
 /** Starting equipment. The first group given without a choice is the list to edit: an item's name and how many; its
  * other lines (money, a special line, a kind of equipment) are shown and kept in their place. Every other group is
  * kept as it is, a pick listed read-only. An item's name is put in lower case as it is typed and trimmed when its
- * field is left; a list loaded with names that are not (an older draft's «Torch», « rope ») is fixed at once, so
- * the publish never refuses them. */
+ * field is left. The list never saves on its own (opening an older draft's «Torch» saves nothing: a save would go
+ * through the editor's edit and drop a pending «restore the local copy» offer); such a name is fixed by one blur,
+ * or the publish names its row («Рядок N: …»). */
 export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.starting_equipment" }: EquipmentListProps) {
   const id = useId();
   const plainAt = value.findIndex(isPlain);
   const plain = plainAt >= 0 ? (value[plainAt] as { _: unknown[] })._ : [];
   const rows: Entry[] = plain.map((entry) => (isEntry(entry) ? entry : {}));
-  // What this list last saved: a value that is not it came from outside (a draft loaded, a copy restored).
-  const saved = useRef<unknown[] | null>(null);
-  const emit = (groups: unknown[]) => {
-    saved.current = groups;
-    onChange(groups);
-  };
-  const emitRef = useRef(emit);
-  emitRef.current = emit;
-  useEffect(() => {
-    if (value === saved.current) return; // what is being typed is trimmed when its field is left, not here
-    const fixed = withItemNames(value);
-    if (fixed) emitRef.current(fixed);
-  }, [value]);
   const save = (next: Entry[]) => {
     const groups = [...value];
     if (plainAt >= 0 && next.length > 0) groups[plainAt] = { _: next };
     else if (plainAt >= 0) groups.splice(plainAt, 1);
     else if (next.length > 0) groups.unshift({ _: next });
-    emit(groups);
+    onChange(groups);
   };
   const error = messagesOf(errors, path, plainAt);
   const change = (index: number, patch: Entry) => save(rows.map((row, at) => (at === index ? { ...row, ...patch } : row)));

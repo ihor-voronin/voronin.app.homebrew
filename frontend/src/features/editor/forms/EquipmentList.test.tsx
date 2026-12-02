@@ -94,23 +94,13 @@ describe("EquipmentList", () => {
     expect(latest()).toEqual([{ _: [{ item: "common clothes", quantity: 1 }] }]);
   });
 
-  it("fixes the item names of an older draft when it is loaded, in every group", () => {
-    const latest = renderList([
-      { _: [{ item: "Torch", quantity: 2 }, { special: "Letter", text_uk: "Лист", quantity: 1 }, { money: { gp: 5 } }] },
-      { a: [{ item: " rope ", quantity: 1 }], b: [{ item: "Dagger", quantity: 1 }] },
-    ]);
-
-    expect(screen.getByLabelText("Предмет 1")).toHaveValue("torch");
-    expect(latest()).toEqual([
-      { _: [{ item: "torch", quantity: 2 }, { special: "Letter", text_uk: "Лист", quantity: 1 }, { money: { gp: 5 } }] },
-      { a: [{ item: "rope", quantity: 1 }], b: [{ item: "dagger", quantity: 1 }] },
-    ]);
-  });
-
-  it("leaves a loaded list that needs no fix as it is", () => {
-    const initial = [{ _: [{ item: "torch", quantity: 1 }] }, PRAYER];
+  it("never saves on its own when a list is opened, even with names that are not dnd's (an older draft's «Torch»)", () => {
+    // A save on opening would go through the editor's edit and drop a pending «restore the local copy» offer: the
+    // author fixes such a name with one blur, or the publish names its row.
+    const initial = [{ _: [{ item: "Torch", quantity: 1 }] }, { a: [{ item: " rope ", quantity: 1 }], b: [{ item: "Dagger", quantity: 1 }] }];
     const latest = renderList(initial);
 
+    expect(screen.getByLabelText("Предмет 1")).toHaveValue("Torch");
     expect(latest()).toBe(initial);
   });
 

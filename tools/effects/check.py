@@ -380,8 +380,10 @@ def _increase(grant: dict) -> _Increase:
 def _increase_label(increase: _Increase) -> str:
     """`+1 to wis`, `+1 to 1 of cha, con, dex, int, str` (a mode other than a bonus is named: `set 19 to str`)."""
     mode, value, ability, count, options = increase
-    shown = f"+{value}" if isinstance(value, int) and value >= 0 else str(value)
-    shown = shown if mode == "bonus" else f"{mode} {value}"
+    if mode != "bonus":
+        shown = f"{mode} {value}"
+    else:
+        shown = f"+{value}" if isinstance(value, int) and value >= 0 else str(value)
     if count is None:
         return f"{shown} to {ability}"
     return f"{shown} to {count} of {_listed(options) if options is not None else 'any'}"
