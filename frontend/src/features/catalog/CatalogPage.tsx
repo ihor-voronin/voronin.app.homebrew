@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { track } from "../../analytics";
@@ -8,7 +8,8 @@ import {
   catalogQuery,
   type CatalogParams,
   type CatalogSort,
-  EFFECT_FILTERS,
+  FILTERS,
+  filtersOf,
   SIGN_IN_REQUIRED,
   SORTS,
   searchCatalog,
@@ -16,7 +17,7 @@ import {
 import { ApiError, getReferenceSpells } from "../../api/client";
 import { loginUrl } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
-import { Button, EmptyState, Field, Notice, Row, Rows, Spinner, Switch, Tag } from "../../brand";
+import { Button, EmptyState, Field, Notice, Rows, Spinner, Switch, Tag } from "../../brand";
 import { useMe } from "../../session";
 import type { PreviewLabels } from "../effects/effectsPreview";
 import { isObject } from "../effects/model";
@@ -24,8 +25,11 @@ import { useReferenceKeys } from "../effects/useReferenceKeys";
 import { isCategory, KINDS } from "../kinds";
 import { systemMarker } from "../systems";
 import "./catalog.css";
-import { activeFilters, EffectFilters, filterValue } from "./EffectFilters";
+import { EffectFilters } from "./EffectFilters";
+import { countSet, filterValue } from "./filters";
+import { KindFilters } from "./KindFilters";
 import { KindIcon } from "./KindIcon";
+import { phraseFilters } from "./phrases";
 import { CoverageBadge, RowDetail } from "./RowGives";
 
 const DEBOUNCE_MS = 300;
@@ -63,20 +67,37 @@ function isSort(value: string | null): value is CatalogSort {
   return SORTS.some((sort) => sort === value);
 }
 
-/** The line under a result's name: the kind's words, the author when shown, «додали N» when N ≥ 5. */
-function rowText(item: CatalogItem): string {
+/** The address of an author's entries in the catalog. */
+const authorHref = (handle: string): string => `/catalog${catalogQuery({ q: "", kind: null, level: null, rarity: null, page: 1, author: handle })}`;
+
+/** The line under a result's name: the kind's words, the author when shown (a link to their entries when the entry
+ * gives their handle), «додали N» when N ≥ 5. */
+function rowText(item: CatalogItem): ReactNode {
   const added = item.added != null && item.added >= ADDED_SHOWN_FROM ? `додали ${item.added}` : null;
-  return [item.line, item.author, added].filter(Boolean).join(" · ");
+  const author = item.author && item.author_handle ? (
+    <Link className="vo-link app-result-author" to={authorHref(item.author_handle)}>
+      {item.author}
+    </Link>
+  ) : (
+    item.author
+  );
+  const parts: ReactNode[] = [item.line, author, added].filter(Boolean);
+  return parts.map((part, index) => (
+    <Fragment key={index}>
+      {index > 0 ? " · " : null}
+      {part}
+    </Fragment>
+  ));
 }
 
 /**
  * What the address says, made safe: an unknown kind, a level outside a spell search, a stray rarity, an unknown sort
- * or an effect filter the kind does not take (or with a value the server does not know) is dropped.
+ * or a filter the kind does not take (or with a value the server does not know) is dropped.
  */
 export function paramsOf(search: URLSearchParams): CatalogParams {
   const kind = search.get("kind");
   const category = isCategory(kind) ? kind : null;
-  const filters = Object.fromEntries(EFFECT_FILTERS.map((name) => [name, filterValue(name, search.get(name), category)]));
+  const filters = Object.fromEntries(FILTERS.map((name) => [name, filterValue(name, search.get(name), category)]));
   const level = Number(search.get("level"));
   const rarity = search.get("rarity");
   const page = Number(search.get("page"));
@@ -123,6 +144,30 @@ function rowEnd(item: CatalogItem) {
   );
 }
 
+/**
+ * One result: its name is the link to the card, stretched over the whole row, so the author's name in the line can be
+ * a link of its own (a link cannot hold another).
+ */
+function ResultRow({ item, labels }: { item: CatalogItem; labels: PreviewLabels }) {
+  const end = rowEnd(item);
+  return (
+    <li className="vo-row app-result">
+      <span className="vo-row-main">
+        <a className="vo-row-title app-result-link" href={`/e/${encodeURIComponent(item.id)}`}>
+          {item.name_uk}
+        </a>
+        <span className="vo-row-text">{rowText(item)}</span>
+        {item.name_en || item.gives ? (
+          <span className="vo-row-detail">
+            <RowDetail nameEn={item.name_en} gives={item.gives} labels={labels} />
+          </span>
+        ) : null}
+      </span>
+      {end ? <span className="vo-row-end">{end}</span> : null}
+    </li>
+  );
+}
+
 function Pager({ page, pages, go }: { page: number; pages: number; go: (page: number) => void }) {
   return (
     <nav className="vo-cluster app-pager" aria-label="Сторінки">
@@ -139,8 +184,9 @@ function Pager({ page, pages, go }: { page: number; pages: number; go: (page: nu
   );
 }
 
-/** «Каталог»: the public entries, searchable by text, kind, spell level, item rarity and what they give on the sheet.
- * The address holds the state. */
+/** «Каталог»: the public entries, searchable by text, kind, spell level, item rarity, the kind's own properties,
+ * source, system, author and what they give on the sheet; a known phrase in the query offers itself as a filter. The
+ * address holds the state. */
 export function CatalogPage() {
   useTitle("Каталог");
   const [search, setSearch] = useSearchParams();
@@ -195,6 +241,10 @@ export function CatalogPage() {
   const labels = useChipLabels(result.data?.items);
   const here = `/catalog${catalogQuery(params)}`;
   const guest = !me.isPending && !me.data;
+  const phrases = phraseFilters(params.q, params.kind, params);
+  const authorName = params.author
+    ? (result.data?.items.find((item) => item.author_handle === params.author)?.author ?? (result.data ? "невідомий" : "…"))
+    : null;
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -228,7 +278,7 @@ export function CatalogPage() {
   } else if (!result.data) {
     body = <Spinner label="Завантажуємо каталог" />;
   } else if (result.data.items.length === 0) {
-    const filtered = Boolean(params.q || params.kind || activeFilters(params) > 0);
+    const filtered = Boolean(params.q || params.kind || countSet(params, filtersOf(params.kind)) > 0);
     body = filtered ? (
       <EmptyState title="Нічого не знайдено" text="Спробуйте інші слова або зніміть фільтри." />
     ) : (
@@ -248,14 +298,7 @@ export function CatalogPage() {
       <div className="vo-stack">
         <Rows label="Записи каталогу">
           {items.map((item) => (
-            <Row
-              key={item.id}
-              title={item.name_uk}
-              text={rowText(item)}
-              detail={item.name_en || item.gives ? <RowDetail nameEn={item.name_en} gives={item.gives} labels={labels} /> : undefined}
-              href={`/e/${encodeURIComponent(item.id)}`}
-              end={rowEnd(item)}
-            />
+            <ResultRow key={item.id} item={item} labels={labels} />
           ))}
         </Rows>
         {me.data && pages > 1 ? <Pager page={page} pages={pages} go={(next) => update({ page: next })} /> : null}
@@ -298,6 +341,27 @@ export function CatalogPage() {
           Шукати
         </Button>
       </form>
+      {authorName !== null || phrases.length > 0 ? (
+        <div className="vo-cluster app-catalog-chips" role="group" aria-label="Фільтри пошуку">
+          {authorName !== null ? (
+            <button
+              className="vo-chip"
+              type="button"
+              aria-pressed="true"
+              aria-label={`Прибрати фільтр «Автор: ${authorName}»`}
+              onClick={() => update({ author: null })}
+            >
+              Автор: {authorName}
+              <span aria-hidden="true">×</span>
+            </button>
+          ) : null}
+          {phrases.map(({ label, patch }) => (
+            <button key={label} className="vo-chip app-phrase-chip" type="button" onClick={() => update(patch)}>
+              Шукати як фільтр: {label}
+            </button>
+          ))}
+        </div>
+      ) : null}
       <div className="app-catalog-options">
         <Switch
           label="Шукати й в описі"
@@ -352,6 +416,7 @@ export function CatalogPage() {
           onChange={(event: { target: { value: string } }) => update({ rarity: event.target.value || null })}
         />
       ) : null}
+      <KindFilters key={`own-${params.kind ?? "all"}`} params={params} update={update} />
       <EffectFilters key={params.kind ?? "all"} params={params} update={update} />
       <div aria-live="polite">{body}</div>
     </main>

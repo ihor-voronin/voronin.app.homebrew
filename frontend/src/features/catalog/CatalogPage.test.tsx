@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
@@ -44,6 +44,13 @@ function open(routes: Parameters<typeof stubApi>[0], path = "/catalog") {
   return fetchMock;
 }
 
+/** A result's whole row: its link to the card is the name, the rest of the row is around it. */
+function rowOf(link: HTMLElement): HTMLElement {
+  const row = link.closest("li");
+  if (!row) throw new Error("not in a result row");
+  return row;
+}
+
 function catalogCalls(fetchMock: ReturnType<typeof stubApi>): string[] {
   return fetchMock.mock.calls.map(([url]) => String(url)).filter((url) => url.startsWith("/api/v1/catalog"));
 }
@@ -55,10 +62,10 @@ describe("CatalogPage", () => {
   it("renders the results as they come: name, the ready-made line, the author, a link to the card", async () => {
     open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } });
 
-    const first = await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+    const first = await screen.findByRole("link", { name: "Іскристий ланцюг" });
     expect(first).toHaveAttribute("href", "/e/hb-aaaaaaaaaa");
-    expect(first).toHaveTextContent("Закляття, 2-й рівень, втілення");
-    expect(first).toHaveTextContent("Ігор");
+    expect(rowOf(first)).toHaveTextContent("Закляття, 2-й рівень, втілення");
+    expect(rowOf(first)).toHaveTextContent("Ігор");
     expect(screen.getByRole("link", { name: /Жезл бурі/ })).toHaveAttribute("href", "/e/hb-bbbbbbbbbb");
     expect(screen.getByRole("heading", { level: 1, name: "Каталог" })).toBeInTheDocument();
   });
@@ -69,10 +76,10 @@ describe("CatalogPage", () => {
     const classic = { ...ITEM, id: "hb-eeeeeeeeee", name_uk: "Чари класичні", game_system: "5e-2014" };
     open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page({ items: [a5e, rules, classic, OTHER], total: 4 }) } });
 
-    expect(await screen.findByRole("link", { name: /Чари A5E/ })).toHaveTextContent("Інша система: Advanced 5th Edition");
-    expect(screen.getByRole("link", { name: /Чари 2024/ })).toHaveTextContent("Правила 2024");
-    expect(screen.getByRole("link", { name: /Чари класичні/ })).not.toHaveTextContent(/Інша система|Правила 2024/);
-    expect(screen.getByRole("link", { name: /Жезл бурі/ })).not.toHaveTextContent(/Інша система|Правила 2024/);
+    expect(rowOf(await screen.findByRole("link", { name: /Чари A5E/ }))).toHaveTextContent("Інша система: Advanced 5th Edition");
+    expect(rowOf(screen.getByRole("link", { name: /Чари 2024/ }))).toHaveTextContent("Правила 2024");
+    expect(rowOf(screen.getByRole("link", { name: /Чари класичні/ }))).not.toHaveTextContent(/Інша система|Правила 2024/);
+    expect(rowOf(screen.getByRole("link", { name: /Жезл бурі/ }))).not.toHaveTextContent(/Інша система|Правила 2024/);
   });
 
   it("reads q, kind, level and page from the address and asks the API for them", async () => {
@@ -221,9 +228,9 @@ describe("CatalogPage", () => {
     const none = { ...OTHER, id: "hb-eeeeeeeeee", name_uk: "Нове", added: null };
     open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page({ items: [held, few, none], total: 3 }) } });
 
-    expect(await screen.findByRole("link", { name: /Улюблене/ })).toHaveTextContent("Закляття, 2-й рівень, втілення · Ігор · додали 42");
-    expect(screen.getByRole("link", { name: /Рідкісне/ })).not.toHaveTextContent("додали");
-    expect(screen.getByRole("link", { name: /Нове/ })).not.toHaveTextContent("додали");
+    expect(rowOf(await screen.findByRole("link", { name: /Улюблене/ }))).toHaveTextContent("Закляття, 2-й рівень, втілення · Ігор · додали 42");
+    expect(rowOf(screen.getByRole("link", { name: /Рідкісне/ }))).not.toHaveTextContent("додали");
+    expect(rowOf(screen.getByRole("link", { name: /Нове/ }))).not.toHaveTextContent("додали");
   });
 
   it("shows the level select only for spells and the rarity select only for items", async () => {
@@ -373,19 +380,19 @@ describe("CatalogPage", () => {
     it("a result shows its chips and the badge «Автоматично на листі» or «Частково»; a text-only one neither", async () => {
       open(WITH_GIVES);
 
-      const wand = await screen.findByRole("link", { name: /Жезл бурі/ });
+      const wand = rowOf(await screen.findByRole("link", { name: /Жезл бурі/ }));
       await waitFor(() => expect(wand).toHaveTextContent("Вогняна куля"));
       expect(wand).toHaveTextContent("Автоматично на листі");
       expect(wand).toHaveTextContent("7 зарядів · світанок");
       expect(wand).toHaveTextContent(/Темний зір 60 фт/i);
       expect(wand).toHaveTextContent("Сила +2");
       expect(wand).toHaveTextContent("ще 2");
-      const plate = screen.getByRole("link", { name: /Світанкові лати/ });
+      const plate = rowOf(screen.getByRole("link", { name: /Світанкові лати/ }));
       expect(plate).toHaveTextContent("Частково");
       expect(plate).not.toHaveTextContent("Автоматично на листі");
       expect(plate).toHaveTextContent(/\+1/);
       expect(plate).toHaveTextContent(/Опір: вогонь/i);
-      const spell = screen.getByRole("link", { name: /Іскристий ланцюг/ });
+      const spell = rowOf(screen.getByRole("link", { name: /Іскристий ланцюг/ }));
       expect(spell).not.toHaveTextContent(/Автоматично|Частково/);
     });
 
@@ -475,6 +482,196 @@ describe("CatalogPage", () => {
 
       expect(gtagEvents().some(([name]) => name === "catalog_search")).toBe(false);
       expect(JSON.stringify(window.dataLayer)).not.toMatch(/charges|tag=/);
+    });
+  });
+
+  describe("the kind's own filters, source and system", () => {
+    const SECTION = "Властивості й джерело";
+    const labelsIn = (select: HTMLElement) => Array.from((select as HTMLSelectElement).options).map((option) => option.text);
+
+    it.each([
+      ["spell", ["Школа", "Клас", "Ритуал", "Концентрація", "Час накладання", "Джерело", "Система правил"]],
+      ["item", ["Тип предмета", "Джерело", "Система правил"]],
+      ["subclass", ["Клас", "Джерело", "Система правил"]],
+      ["species", ["Вид чи підвид", "Розмір", "Швидкість", "Темний зір", "Джерело", "Система правил"]],
+      ["feat", ["Передумова", "Характеристика", "Джерело", "Система правил"]],
+      ["optionalfeature", ["Різновид", "Джерело", "Система правил"]],
+      ["background", ["Навичка", "Джерело", "Система правил"]],
+      ["class", ["Джерело", "Система правил"]],
+    ])("%s: its selects", async (kind, labels) => {
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() }, "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS } }, `/catalog?kind=${kind}`);
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await userEvent.setup().click(screen.getByText(SECTION));
+
+      const section = screen.getByText(SECTION).closest("details") as HTMLElement;
+      const shown = Array.from(section.querySelectorAll("label")).map((label) => label.textContent);
+      expect(shown).toEqual(labels);
+    });
+
+    it("without a kind: source and system only", async () => {
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } });
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await userEvent.setup().click(screen.getByText(SECTION));
+
+      expect(labelsIn(screen.getByLabelText("Джерело"))).toEqual(["Будь-яке", "Відкриті матеріали", "Гравці"]);
+      expect(labelsIn(screen.getByLabelText("Система правил"))).toEqual(["Будь-яка", "5e (2014)", "Advanced 5th Edition", "5e (2024)"]);
+      expect(screen.queryByLabelText("Школа")).not.toBeInTheDocument();
+    });
+
+    it("a spell's words: the schools and classes as the card says them, the casting times", async () => {
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=spell");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await userEvent.setup().click(screen.getByText(SECTION));
+
+      expect(labelsIn(screen.getByLabelText("Школа"))).toContain("Втілення");
+      expect(labelsIn(screen.getByLabelText("Клас"))).toEqual(expect.arrayContaining(["Маг", "Чаклун", "Артифіцер"]));
+      expect(labelsIn(screen.getByLabelText("Ритуал"))).toEqual(["Будь-яке", "Так", "Ні"]);
+      expect(labelsIn(screen.getByLabelText("Час накладання"))).toEqual([
+        "Будь-який", "Дія", "Бонусна дія", "Реакція", "Довше (хвилини, години)", "Інше",
+      ]);
+    });
+
+    it("a species' sizes, the usual walking speeds and darkvision", async () => {
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=species");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await userEvent.setup().click(screen.getByText(SECTION));
+
+      expect(labelsIn(screen.getByLabelText("Вид чи підвид"))).toEqual(["Будь-який", "Основний вид", "Підвид"]);
+      expect(labelsIn(screen.getByLabelText("Розмір"))).toContain("Малий");
+      expect(labelsIn(screen.getByLabelText("Швидкість"))).toEqual(["Будь-яка", "20 фт", "25 фт", "30 фт", "35 фт", "40 фт", "50 фт"]);
+      expect(labelsIn(screen.getByLabelText("Темний зір"))).toEqual(["Будь-який", "Є", "Немає"]);
+    });
+
+    it("a speed from a link that the list does not have is still shown as chosen", async () => {
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=species&speed=45");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+      expect(screen.getByLabelText("Швидкість")).toHaveValue("45");
+      expect(labelsIn(screen.getByLabelText("Швидкість"))).toContain("45 фт");
+    });
+
+    it("a background's skills and a feat's abilities are dnd's words, Culture and Engineering among them", async () => {
+      const user = userEvent.setup();
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() }, "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS } }, "/catalog?kind=background");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await user.click(screen.getByText(SECTION));
+
+      await waitFor(() => expect(labelsIn(screen.getByLabelText("Навичка"))).toContain("Спостережливість"));
+      const skills = labelsIn(screen.getByLabelText("Навичка"));
+      expect(skills).toHaveLength(21);
+      expect(skills).toEqual(expect.arrayContaining(["Культура", "Інженерія", "Скритність"]));
+
+      await user.click(screen.getByRole("button", { name: "Риси" }));
+      await user.click(screen.getByText(SECTION));
+      expect(labelsIn(screen.getByLabelText("Характеристика"))).toEqual(["Будь-яка", "Сила", "Спритність", "Статура", "Інтелект", "Мудрість", "Харизма"]);
+    });
+
+    it("a filter goes to the address and the API, back to page 1; a kind change drops it, source and system stay", async () => {
+      const user = userEvent.setup();
+      const fetchMock = open({ ...SIGNED, "GET /api/v1/catalog": { status: 200, body: page({ pages: 3 }) } }, "/catalog?kind=spell&page=2");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+      await user.click(screen.getByText(SECTION));
+
+      await user.selectOptions(screen.getByLabelText("Школа"), "evocation");
+      await user.selectOptions(screen.getByLabelText("Час накладання"), "bonus");
+      await user.selectOptions(screen.getByLabelText("Джерело"), "open");
+      await user.selectOptions(screen.getByLabelText("Система правил"), "5e-2024");
+      const url = "/catalog?kind=spell&school=evocation&cast=bonus&source=open&system=5e-2024";
+      await waitFor(() => expect(screen.getByTestId("where")).toHaveTextContent(url));
+      await waitFor(() => expect(catalogCalls(fetchMock).at(-1)).toBe(`/api/v1${url}`));
+      expect(screen.getByText(/вибрано: 4/)).toBeInTheDocument();
+
+      await user.click(screen.getByRole("button", { name: "Предмети" }));
+      expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?kind=item&source=open&system=5e-2024$/);
+    });
+
+    it("«Скинути» clears this section's filters only", async () => {
+      const user = userEvent.setup();
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=item&type=ring&source=players&tag=charges");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+      const section = screen.getByText(SECTION).closest("details") as HTMLElement;
+      await user.click(within(section).getByRole("button", { name: "Скинути" }));  // open: a filter is set
+
+      expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?kind=item&tag=charges$/);
+    });
+  });
+
+  describe("an author's entries", () => {
+    const HANDLED = { ...ITEM, author_handle: "aabcdefgh23" };
+
+    it("the author's name links to their entries; the row still links to the card", async () => {
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page({ items: [HANDLED, OTHER] }) } });
+
+      const card = await screen.findByRole("link", { name: "Іскристий ланцюг" });
+      expect(card).toHaveAttribute("href", "/e/hb-aaaaaaaaaa");
+      const author = within(rowOf(card)).getByRole("link", { name: "Ігор" });
+      expect(author).toHaveAttribute("href", "/catalog?author=aabcdefgh23");
+      expect(card).not.toContainElement(author);
+    });
+
+    it("no handle (a hidden or unknown author): no author link", async () => {
+      const named = { ...ITEM, author: "Ігор", author_handle: null };
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page({ items: [named] }) } });
+
+      const row = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
+      expect(row).toHaveTextContent("Ігор");
+      expect(within(row).getAllByRole("link")).toHaveLength(1);
+    });
+
+    it("clicking the name filters by the author: a chip «Автор: …» that takes it off again", async () => {
+      const user = userEvent.setup();
+      const fetchMock = open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page({ items: [HANDLED] }) } }, "/catalog?kind=spell");
+      const card = await screen.findByRole("link", { name: "Іскристий ланцюг" });
+
+      await user.click(within(rowOf(card)).getByRole("link", { name: "Ігор" }));
+      expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?author=aabcdefgh23$/);
+      await waitFor(() => expect(catalogCalls(fetchMock).at(-1)).toBe("/api/v1/catalog?author=aabcdefgh23"));
+
+      const chip = await screen.findByRole("button", { name: "Прибрати фільтр «Автор: Ігор»" });
+      expect(chip).toHaveTextContent("Автор: Ігор");
+      await user.click(chip);
+      expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog$/);
+    });
+
+    it("an author filter with no results still shows its chip", async () => {
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page({ items: [], pages: 0, total: 0 }) } }, "/catalog?author=aabcdefgh23");
+
+      expect(await screen.findByText("Нічого не знайдено")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Прибрати фільтр «Автор: невідомий»" })).toBeInTheDocument();
+    });
+  });
+
+  describe("search words as a filter", () => {
+    it("a known phrase offers «Шукати як фільтр: …»: the filter is set and the phrase leaves the query", async () => {
+      const user = userEvent.setup();
+      const fetchMock = open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, `/catalog?kind=species&q=${encodeURIComponent("темний зір")}`);
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+      await user.click(screen.getByRole("button", { name: "Шукати як фільтр: темний зір" }));
+
+      expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog\?kind=species&darkvision=1$/);
+      expect(screen.getByRole("searchbox")).toHaveValue("");
+      await waitFor(() => expect(catalogCalls(fetchMock).at(-1)).toBe("/api/v1/catalog?kind=species&darkvision=1"));
+      expect(screen.queryByRole("button", { name: /Шукати як фільтр/ })).not.toBeInTheDocument();
+    });
+
+    it("the rest of the query stays; a spell's word picks spells", async () => {
+      const user = userEvent.setup();
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, `/catalog?q=${encodeURIComponent("щит ритуал")}`);
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+      await user.click(screen.getByRole("button", { name: "Шукати як фільтр: закляття-ритуали" }));
+
+      expect(screen.getByTestId("where")).toHaveTextContent(`/catalog?q=${encodeURIComponent("щит")}&kind=spell&ritual=1`);
+      expect(screen.getByRole("searchbox")).toHaveValue("щит");
+    });
+
+    it("no chip for a word the chosen kind cannot filter by", async () => {
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, `/catalog?kind=item&q=${encodeURIComponent("ритуал")}`);
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+      expect(screen.queryByRole("button", { name: /Шукати як фільтр/ })).not.toBeInTheDocument();
     });
   });
 
