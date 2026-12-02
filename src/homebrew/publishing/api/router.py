@@ -1,6 +1,6 @@
 """HTTP for dnd-sheet (server to server): the player's library, the latest version numbers, and dnd's catalog of
-public species and subclasses with the record of any public entry's version (`/api/v1/dnd/…`, described for dnd in
-`api/dnd-catalog.md`).
+public species, subclasses and backgrounds with the record of any public entry's version (`/api/v1/dnd/…`,
+described for dnd in `api/dnd-catalog.md`).
 
 Authenticated only by `Authorization: Bearer <dnd JWT>`; cookies are never looked at, so a browser session gives
 nothing here. Every route is GET, so the cross-site guard does not apply.
@@ -118,8 +118,8 @@ def dnd_catalog(
     dnd_class: Annotated[str | None, Query(alias="class")] = None,
     sub: str = Depends(dnd_reader),
 ) -> Response:
-    """`kind=species|subclass`, `class` (dnd's class key or `homebrew/class/hb-…`) required for subclass. Public
-    entries only, whoever asks: dnd's catalog subject `dnd-catalog` or a player."""
+    """`kind=species|subclass|background`, `class` (dnd's class key or `homebrew/class/hb-…`) required for subclass.
+    Public entries only, whoever asks: dnd's catalog subject `dnd-catalog` or a player."""
     listed = _service(request).catalog(kind.strip(), dnd_class.strip() if dnd_class is not None else None)
     etag = f'"{listed.tag}"'
     headers = {"ETag": etag, "Cache-Control": LIBRARY_CACHE}

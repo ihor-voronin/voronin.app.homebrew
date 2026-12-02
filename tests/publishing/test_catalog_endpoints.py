@@ -178,6 +178,40 @@ def test_the_list_leaves_out_link_private_archived_and_format_1_entries() -> Non
     assert set(listed(w.catalog("kind=species"))) == {shown}
 
 
+def test_public_backgrounds_are_listed_whatever_their_format() -> None:
+    """A background has no features, so its built record is format 1; the format rule is for the feature kinds."""
+    w = World()
+    shown = w.entry("background", fixture("background"))
+    w.entry("background", fixture("background", name_uk="Лінк", name_en="Linked"), visibility="link")
+    w.entry("background", fixture("background", name_uk="Приват", name_en="Private"), visibility="private")
+    archived = w.entry("background", fixture("background", name_uk="Видалений", name_en="Deleted"))
+    assert w.alice.delete(f"/api/v1/entries/{archived}").status_code == 204
+    w.entry("species", species("Інеєрод", "Frostborn"))  # another kind
+
+    response = w.catalog("kind=background")
+    entries = listed(response)
+
+    assert set(entries) == {shown}
+    item = entries[shown]
+    assert item["category"] == "background"
+    assert item["version"] == 1
+    assert "class" not in item
+    assert "subrace_of" not in item
+    jsonschema.validate(response.json(), schema("catalog.schema.json"))
+
+
+def test_an_unpublished_background_is_not_listed() -> None:
+    w = World()
+    draft = w.alice.post("/api/v1/entries", json={"category": "background", "draft": fixture("background")})
+    assert draft.status_code in (200, 201)
+    assert listed(w.catalog("kind=background")) == {}
+
+
+def test_an_unknown_kind_names_the_three_kinds() -> None:
+    response = World().catalog("kind=spell")
+    assert response.json()["problems"][0]["message"] == "kind має бути species, subclass або background"
+
+
 def test_an_entry_on_a_parent_that_is_no_longer_public_is_left_out() -> None:
     """Controller's ruling: no cascade on the parent's side; the list checks the parent now."""
     w = World()
@@ -225,6 +259,7 @@ def test_subclasses_of_one_class() -> None:
         ("kind=subclass&class=Fighter!", "class"),
         ("kind=subclass&class=homebrew/class/nope", "class"),
         ("kind=species&class=fighter", "class"),
+        ("kind=background&class=wizard", "class"),
         ("kind=spell", "kind"),
         ("", "kind"),
     ],

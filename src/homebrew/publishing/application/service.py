@@ -21,7 +21,7 @@ from homebrew.publishing.domain.ports import DndTokenVerifier
 #: Ids one `latest_versions` call may ask about.
 MAX_IDS = 200
 #: What dnd's catalog lists, and the categories each kind reads: the kind's own and its homebrew parents'.
-CATALOG_KINDS = {"species": ("species",), "subclass": ("subclass", "class")}
+CATALOG_KINDS = {"species": ("species",), "subclass": ("subclass", "class"), "background": ("background",)}
 #: The `class` of a subclass query: one of dnd's class keys (lowercase, as dnd's own content writes them), or a
 #: homebrew class's compendium id.
 DND_CLASS_KEY = re.compile(r"[a-z][a-z0-9_-]{0,63}")
@@ -128,16 +128,17 @@ class PublishingService:
         )
 
     def catalog(self, kind: str, dnd_class: str | None) -> CatalogList:
-        """The public, published, not archived species (base and subspecies together) or subclasses of `dnd_class`
-        built in the builder's current format (`data.homebrew.format == 2`; older versions stay readable through
-        `entry` but are not offered to new picks), by id. An entry on a homebrew parent is listed only while that
-        parent is public, published and not archived too. Names and parents are picked out of the versions in SQL:
-        no version body is loaded. `InvalidDndQuery` for an unknown `kind`, a subclass query without a class or with
-        a malformed one, and a class on a species query."""
+        """The public, published, not archived species (base and subspecies together), subclasses of `dnd_class` or
+        backgrounds, by id. Species and subclasses are built in the builder's current format
+        (`data.homebrew.format == 2`; older versions stay readable through `entry` but are not offered to new
+        picks); a background has no features and is listed whatever its format. An entry on a homebrew parent is
+        listed only while that parent is public, published and not archived too. Names and parents are picked out
+        of the versions in SQL: no version body is loaded. `InvalidDndQuery` for an unknown `kind`, a
+        subclass query without a class or with a malformed one, and a class on any other query."""
         categories = CATALOG_KINDS.get(kind)
         if categories is None:
-            raise InvalidDndQuery("kind", "kind має бути species або subclass")
-        if kind == "species" and dnd_class is not None:
+            raise InvalidDndQuery("kind", "kind має бути species, subclass або background")
+        if kind != "subclass" and dnd_class is not None:
             raise InvalidDndQuery("class", "class можна вказати лише для subclass")
         if kind == "subclass":
             if not dnd_class:
@@ -204,7 +205,11 @@ def library_tag(pairs: Iterable[tuple[str, int]], credits: Mapping[str, Credit] 
 def _listed(entry: PublicEntry, kind: str, dnd_class: str | None, live: Mapping[str, str]) -> bool:
     """Whether a public entry belongs in the catalog for `kind` (and `dnd_class`): of the kind, in the current
     format, of the class asked for, and on a parent dnd can read (its own key, or a homebrew entry in `live`)."""
-    if entry.category != kind or entry.facets.get("format") != FORMAT:
+    if entry.category != kind:
+        return False
+    if kind == "background":  # no features and no parent: its built record is format 1
+        return True
+    if entry.facets.get("format") != FORMAT:
         return False
     if kind == "subclass" and entry.facets.get("class") != dnd_class:
         return False
