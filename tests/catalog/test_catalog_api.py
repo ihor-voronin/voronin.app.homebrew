@@ -9,18 +9,20 @@ from typing import get_args
 
 import pytest
 from authoring.fakes import FixedClock, at
-from catalog.kind_facet_cases import SEEDED, seeded_rows
+from catalog.kind_facet_cases import CAROL, SEEDED, seeded_rows
 from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 
 from homebrew.catalog.api.router import Kind, Sort
 from homebrew.catalog.application.service import PAGE_SIZE
+from homebrew.catalog.domain.authors import author_handle
 from homebrew.catalog.domain.catalog import KINDS, SORTS, CatalogEntry
 from homebrew.catalog.infrastructure.memory import InMemoryCatalogStore
 from homebrew.catalog.infrastructure.postgres_catalog import POPULAR
 from homebrew.db.migrate import default_directory as migrations_directory
 from homebrew.identity.domain.user import IdProfile
 from homebrew.main import create_app
+from homebrew.shared.system_authors import OPEN_MATERIALS_SUB
 
 ALICE = "sub-alice"
 
@@ -81,12 +83,14 @@ def test_anonymous_first_page_has_items_total_and_pages() -> None:
         "name_en",
         "line",
         "author",
+        "author_handle",
         "version",
         "game_system",
         "added",
         "gives",
     }
     assert (first["kind"], first["version"], first["author"]) == ("spell", 2, "Аліса")
+    assert first["author_handle"] == author_handle(ALICE)
     assert first["game_system"] is None  # a user's entry has no system marker
     assert first["added"] is None  # nobody holds it
     assert first["gives"] is None  # a spell grants nothing
@@ -196,14 +200,16 @@ def test_hidden_author_is_null() -> None:
     site = Site()
     site.store.upsert(entry(0, show_author=False))
 
-    assert site.get().json()["items"][0]["author"] is None
+    item = site.get().json()["items"][0]
+    assert (item["author"], item["author_handle"]) == (None, None)
 
 
 def test_unknown_author_is_null() -> None:
     site = Site()
     site.store.upsert(entry(0, author_sub="sub-gone"))
 
-    assert site.get().json()["items"][0]["author"] is None
+    item = site.get().json()["items"][0]
+    assert (item["author"], item["author_handle"]) == (None, author_handle("sub-gone"))  # shown: still findable
 
 
 def test_renamed_author_shows_the_new_name_without_a_catalog_refresh() -> None:
@@ -848,3 +854,99 @@ def test_item_line_words_are_the_cards_words() -> None:
 
     assert lines.ITEM_TYPES == facts.ITEM_TYPES
     assert lines.BASE_KINDS == facts.BASE_KINDS
+
+
+# --- the author's handle (plan 2026-12-02-catalog-facets, Task 3, decision D3) ---------------------------------------
+
+
+def handles(site: Site, **params: object) -> dict[str, str | None]:
+    response = site.get(**params)
+    assert response.status_code == 200, response.json()
+    return {item["name_uk"]: item["author_handle"] for item in response.json()["items"]}
+
+
+def test_an_item_carries_its_authors_handle_only_when_the_author_is_shown() -> None:
+    found_handles = handles(kind_site())
+
+    assert found_handles["Моя іскра"] == author_handle(ALICE)
+    assert found_handles["Вогняна куля"] == author_handle(OPEN_MATERIALS_SUB)
+    assert found_handles["Тіньовий клинок"] is None  # Alice hides her name on this one
+    assert found_handles["Мовчазний орден"] is None  # Carol hides hers everywhere
+    assert {value for value in found_handles.values() if value} == {
+        author_handle(ALICE),
+        author_handle(OPEN_MATERIALS_SUB),
+    }
+
+
+@pytest.mark.parametrize(
+    ("params", "expected"),
+    [
+        ({"author": author_handle(ALICE), "kind": "spell"}, ["Моя іскра"]),
+        ({"author": author_handle(ALICE), "kind": "class"}, []),  # her hidden entry never matches
+        ({"author": author_handle(ALICE), "kind": "item", "source": "players"}, ["Лати світанку"]),
+        ({"author": author_handle(OPEN_MATERIALS_SUB), "kind": "spell", "ritual": "1"}, ["Виявлення магії"]),
+        ({"author": author_handle(CAROL)}, []),  # everything hidden: as if she had nothing
+        ({"author": author_handle("sub-nobody")}, []),  # unknown: 200 and nothing, handles are not enumerable
+        ({"author": "aaaaaaaaaaa", "kind": "feat"}, []),
+        ({"author": "", "kind": "class"}, ["Мовчазний орден", "Тіньовий клинок"]),  # blank: no filter
+    ],
+)
+def test_the_author_filter(params: dict, expected: list[str]) -> None:
+    assert found(kind_site(), **params) == expected
+
+
+def test_the_author_filter_finds_every_shown_entry_of_theirs_and_nothing_else() -> None:
+    site = kind_site()
+    mine = [s.name for s in reversed(SEEDED) if s.author == ALICE and s.show]
+
+    assert found(site, author=author_handle(ALICE)) == mine
+    assert set(handles(site, author=author_handle(ALICE)).values()) == {author_handle(ALICE)}
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        ALICE,  # the raw sub is never a handle
+        "a",
+        author_handle(ALICE)[:-1],
+        author_handle(ALICE) + "a",
+        author_handle(ALICE).upper(),
+        "b" + author_handle(ALICE)[1:],
+        "aqwwsjyrio1",
+        "aqwwsjyrio=",
+        "a" + "x" * 20,
+    ],
+)
+def test_an_author_value_of_the_wrong_shape_is_422(value: str) -> None:
+    response = kind_site().get(author=value)
+
+    assert response.status_code == 422, response.json()
+    assert response.json()["code"] == "invalid"
+    assert "автор" in response.json()["detail"]
+    assert ALICE not in response.text
+
+
+def test_no_response_tells_an_authors_sub() -> None:
+    """Shown, hidden, the open materials' author: no item, filter, count or error names a raw `sub`."""
+    site = kind_site()
+    site.login()
+    subs = {s.author for s in SEEDED}
+    requests = [
+        {},
+        {"page": 2},
+        {"kind": "class"},
+        {"author": author_handle(ALICE)},
+        {"author": author_handle(CAROL)},
+        {"author": author_handle(OPEN_MATERIALS_SUB)},
+        {"author": ALICE},
+        {"author": CAROL},
+        {"kind": "class", "author": author_handle(ALICE)},
+        {"q": "клинок"},
+        {"sort": "name"},
+    ]
+    bodies = [site.get(**params).text for params in requests]
+    bodies.append(site.client.get("/api/v1/catalog/kinds").text)
+
+    assert {ALICE, CAROL, OPEN_MATERIALS_SUB} <= subs
+    for body in bodies:
+        assert not [sub for sub in subs if sub in body], body

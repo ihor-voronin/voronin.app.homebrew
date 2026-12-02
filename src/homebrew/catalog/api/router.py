@@ -5,11 +5,13 @@ is ignored); `sort` is `new` (the default: with `q` the best matches first), `na
 `attunement`, `charges` as `1`/`0`, `magic_bonus`, `base`), the kind filters (a spell's `school`, `class`, `ritual`,
 `concentration`, `cast`; an item's `type`; a subclass's `class`; a species' `subrace`, `size`, `speed`, `darkvision`; a
 feat's `prerequisite`, `ability`; an optional feature's `feature_type`; a background's `skill`; yes/no as `1`/`0`) and
-any kind's `source` (`open`, `players`) and `system` take the values the catalog knows (`effect_facets`,
-`kind_facets`), each only for the kinds `kind_facets.filters_of` gives it (without a kind: the common ones, `source`
-and `system`); anything else is 422 `invalid`. Each item carries `gives`, what its row shows of the effects
-(`null`: nothing the sheet applies, or not read yet). Author names are joined here, at query time, through an injected
-callable (`app.state.catalog_names`, identity's batched `names`), so a rename or a hidden name shows at once.
+any kind's `source` (`open`, `players`), `system` and `author` (an author's public handle, `authors.author_handle`:
+well-shaped, else 422; an unknown one finds nothing) take the values the catalog knows (`effect_facets`,
+`kind_facets`), each only for the kinds `kind_facets.filters_of` gives it (without a kind: the common ones, `source`,
+`system` and `author`); anything else is 422 `invalid`. Each item carries `gives`, what its row shows of the effects
+(`null`: nothing the sheet applies, or not read yet), and `author_handle` only when the entry shows its author (no
+response ever carries a raw `sub`). Author names are joined here, at query time, through an injected callable
+(`app.state.catalog_names`, identity's batched `names`), so a rename or a hidden name shows at once.
 
 `GET /api/v1/catalog/kinds`: how many entries the catalog lists for each kind (the home page's «Що є в каталозі»), as
 the first page of `GET /api/v1/catalog?kind=…` counts them for a visitor without a session. They are the same for
@@ -25,6 +27,7 @@ from homebrew.catalog.api.errors import KINDS_CACHE, NO_STORE, InvalidCatalogQue
 from homebrew.catalog.api.lines import RARITIES, line
 from homebrew.catalog.api.schemas import CatalogItem, CatalogKind, CatalogKinds, CatalogResponse, gives_of
 from homebrew.catalog.application.service import MAX_PAGE
+from homebrew.catalog.domain.authors import HANDLE, author_handle
 from homebrew.catalog.domain.catalog import ADDED_SHOWN_FROM, CatalogQuery
 from homebrew.catalog.domain.effect_facets import (
     ABILITIES,
@@ -103,6 +106,7 @@ FILTER_NAMES = {
     "skill": "навичка",
     "ability": "характеристика",
     "darkvision": "темний зір",
+    "author": "автор",
 }
 #: The values of the yes/no filters.
 FLAGS = {"1": True, "0": False}
@@ -161,6 +165,8 @@ def _filter_value(name: str, value: str) -> object | None:  # noqa: PLR0911 (one
         return int(value) if SPEED.fullmatch(value) and int(value) <= SPEED_MAX else None
     if name == "class":
         return value if value in CLASSES or HOMEBREW_CLASS.fullmatch(value) else None
+    if name == "author":  # well-shaped is enough: an unknown handle finds nothing (handles are not enumerable)
+        return value if HANDLE.fullmatch(value) else None
     if value.startswith("hb-"):
         return value if HOMEBREW_SPELL.fullmatch(value) else None
     key = spell_key({"name_en": value})
@@ -221,6 +227,7 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
     skill: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
     ability: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
     darkvision: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
+    author: Annotated[str | None, Query(max_length=FILTER_LENGTH)] = None,
 ):
     catalog = request.app.state.catalog
     if catalog is None:
@@ -260,6 +267,7 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
             "skill": skill,
             "ability": ability,
             "darkvision": darkvision,
+            "author": author,
         },
     )
     user = request.app.state.auth.current(request.cookies.get(SESSION_COOKIE))
@@ -278,6 +286,7 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
                 name_en=row.name_en,
                 line=line(row.category, row.facets),
                 author=names.get(row.author_sub) if row.show_author else None,
+                author_handle=author_handle(row.author_sub) if row.show_author else None,
                 version=row.latest_version,
                 game_system=row.game_system,
                 added=row.library_count if row.library_count >= ADDED_SHOWN_FROM else None,

@@ -78,9 +78,17 @@ def postgres() -> Iterator[Postgres]:
 
 @pytest.fixture
 def pg(postgres: Postgres) -> Postgres:
-    """The database with no tables, as after create-project.sql (default privileges stay)."""
+    """The database with no tables nor the migrations' functions, as after create-project.sql (default privileges and
+    extensions stay)."""
     with psycopg.connect(postgres.owner_url, autocommit=True) as connection:
         tables = connection.execute("SELECT tablename FROM pg_tables WHERE schemaname = 'public'").fetchall()
         for (table,) in tables:
             connection.execute(f'DROP TABLE IF EXISTS "{table}" CASCADE')
+        functions = connection.execute(
+            "SELECT p.oid::regprocedure::text FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace "
+            "WHERE n.nspname = 'public' "
+            "AND NOT EXISTS (SELECT FROM pg_depend d WHERE d.objid = p.oid AND d.deptype = 'e')"
+        ).fetchall()
+        for (function,) in functions:
+            connection.execute(f"DROP FUNCTION IF EXISTS {function} CASCADE")
     return postgres

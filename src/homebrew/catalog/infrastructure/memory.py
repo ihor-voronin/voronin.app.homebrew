@@ -1,7 +1,7 @@
 """An in-memory `CatalogStore`: tests, and the reference for its semantics
 (see the port's docstrings): order `published_at` DESC then `entry_id` DESC, exact `kind`, facets as `@>`, `pages`
-at least 1, a page past the end is empty with the real `total`, `source` and `system` on the row's author and game
-system (`CatalogQuery.admits`). Name matching is a plain substring here (with
+at least 1, a page past the end is empty with the real `total`, `source`, `system` and `author` on the row's author,
+game system and `show_author` (`CatalogQuery.admits`). Name matching is a plain substring here (with
 `in_text`, of the description too, name matches first); the Postgres store does the real (lemma) search.
 `holders` says who holds an entry in their library (`library_count`: all of them but the author)."""
 
@@ -112,7 +112,7 @@ class InMemoryCatalogStore:
             for row in self._ordered(query.sort)
             if (not query.kind or row.category == query.kind)
             and contains(row.facets, wanted)
-            and query.admits(row.author_sub, row.game_system)
+            and query.admits(row.author_sub, row.game_system, row.show_author)
             and found(row)
         ]
         if needle and query.in_text:

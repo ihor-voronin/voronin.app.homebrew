@@ -102,8 +102,8 @@ CAST_PREFIXES = (
     (re.compile(r"\d+ (?:хвилин[аиу]?|годин[аиу]?)(?!\w)"), "longer"),
 )
 
-#: The filters every kind takes, and without a kind too.
-ANY_FILTERS = ("source", "system")
+#: The filters every kind takes, and without a kind too (`author`: an author's public handle, `authors`).
+ANY_FILTERS = ("source", "system", "author")
 #: The filters of a kind's own facets (`?<name>=`). `class` is a spell's lists and a subclass's class; `skill`,
 #: `ability` and `darkvision` match the facets a read writes (`effect_facets`: `skills`, `abilities`, `darkvision`).
 KIND_FILTERS: dict[str, tuple[str, ...]] = {

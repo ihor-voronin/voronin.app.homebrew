@@ -7,8 +7,10 @@ Search (see the spec, «Search»): with a query, a row matches when
   - or its words are similar: `q <% search_text` (pg_trgm word similarity ≥ `WORD_SIMILARITY`) — typos («іскар»);
   - or it contains the query: `search_text ILIKE '%q%'`, with `%`, `_` and `\\` escaped — substrings.
 Filters: `kind` exactly, `source` and `system` on the row's columns (`OPEN`; a NULL `game_system` is the 2014 rules),
-and every other one as `facets @> {…}` (the spell level, the rarity, the effect and kind facets:
-`CatalogQuery.facets`), served by the GIN index `catalog_entries_facets_idx` (migration 0008).
+`author` on the row's generated `author_handle` (migration 0009: the domain's `author_handle` of `author_sub` while
+`show_author`, else NULL; its btree index `catalog_entries_author_handle_idx`), and every other one as
+`facets @> {…}` (the spell level, the rarity, the effect and kind facets: `CatalogQuery.facets`), served by the GIN
+index `catalog_entries_facets_idx` (migration 0008).
 With `in_text` a row also matches when its description's lemmas match the same tsquery (`text_lemmas`; no trigrams:
 a description is long), and every name match comes before every description-only match.
 Order (`sort`): `new` is `ts_rank` (word-form hits first), then `word_similarity`, then newest first (without a
@@ -288,6 +290,9 @@ def _match(query: CatalogQuery, lemmas: Lemmas) -> tuple[str, str | None, list[s
     if query.source is not None:  # a source neither store knows matches nothing, as `CatalogQuery.admits` says
         conditions.append({"open": OPEN, "players": f"NOT {OPEN}"}.get(query.source, "false"))
         params["open_author"] = OPEN_MATERIALS_SUB
+    if query.author is not None:  # the generated column is NULL while the author is hidden; `show_author` says it too
+        conditions.append("author_handle = %(author)s AND show_author")
+        params["author"] = query.author
 
     text = " ".join(normalize(query.q or "").split())
     by_name: str | None = None

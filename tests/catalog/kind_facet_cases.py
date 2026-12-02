@@ -1,15 +1,19 @@
 """One seeded catalog and what each kind filter finds in it (plan 2026-12-02-catalog-facets, Task 1): the in-memory
 store (`test_catalog_service`) and PostgreSQL (`integration/test_postgres_catalog`) run the very same cases, so the
 two stores cannot drift apart. Task 2's derived facets (a spell's `cast`, a background's `skills`, a feat's
-`abilities`, a species' `darkvision`) are seeded as a read writes them."""
+`abilities`, a species' `darkvision`) are seeded as a read writes them. Task 3's `author` (a public handle, decision
+D3) finds only the rows that show their author: Alice hides one of hers, Carol all of hers."""
 
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
+from homebrew.catalog.domain.authors import author_handle
 from homebrew.catalog.domain.catalog import CatalogEntry
 from homebrew.shared.system_authors import OPEN_MATERIALS_SUB
 
 ALICE = "sub-alice"
+#: An author who hides their name on every entry.
+CAROL = "sub-carol"
 DAY = datetime(2026, 11, 1, tzinfo=UTC)
 
 
@@ -20,6 +24,8 @@ class Seeded:
     facets: dict
     author: str = ALICE
     system: str | None = None
+    #: The entry's `show_author`.
+    show: bool = True
 
 
 SEEDED = [
@@ -74,6 +80,8 @@ SEEDED = [
     Seeded("Оборона", "optionalfeature", {"feature_type": ["fighting style", "maneuver"]}),
     Seeded("Мудрець", "background", {"skills": ["arcana", "history"]}, OPEN_MATERIALS_SUB, "5e-2014"),
     Seeded("Нічний перевізник", "background", {"skills": ["insight", "stealth"]}),
+    Seeded("Тіньовий клинок", "class", {}, show=False),
+    Seeded("Мовчазний орден", "class", {}, CAROL, show=False),
 ]
 
 
@@ -87,7 +95,7 @@ def seeded_rows() -> list[CatalogEntry]:
             name_en=None,
             facets=dict(seeded.facets),
             author_sub=seeded.author,
-            show_author=True,
+            show_author=seeded.show,
             latest_version=1,
             published_at=DAY + timedelta(days=n),
             game_system=seeded.system,
@@ -151,4 +159,15 @@ CASES: list[tuple[dict, list[str]]] = [
     ({"kind": "species", "darkvision": True}, ["Ельф"]),
     ({"kind": "species", "darkvision": False}, ["Лісовий ельф"]),
     ({"kind": "species", "darkvision": True, "subrace": "sub"}, []),
+    # Alice's shown entries (not her hidden class); Carol hides all of hers; an unknown handle finds nothing
+    ({"author": author_handle(ALICE)}, newest_first(*(s.name for s in SEEDED if s.author == ALICE and s.show))),
+    ({"author": author_handle(ALICE), "kind": "class"}, []),
+    ({"author": author_handle(ALICE), "kind": "spell", "cast": "bonus"}, ["Моя іскра"]),
+    ({"author": author_handle(ALICE), "source": "open"}, []),
+    ({"author": author_handle(CAROL)}, []),
+    ({"author": author_handle(CAROL), "kind": "class"}, []),
+    ({"author": author_handle(OPEN_MATERIALS_SUB), "kind": "spell"}, ["Виявлення магії", "Вогняна куля"]),
+    ({"author": author_handle("sub-nobody")}, []),
+    ({"author": "aaaaaaaaaaa"}, []),
+    ({"kind": "class"}, ["Мовчазний орден", "Тіньовий клинок"]),  # hidden authors' entries are listed, unnamed
 ]

@@ -26,6 +26,7 @@ from homebrew.authoring.domain.entry import EntrySource, EntryVersion, HomebrewE
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.authoring.infrastructure.postgres_entries import PostgresEntryStore
 from homebrew.catalog.application.service import PAGE_SIZE, CatalogService, subscribe
+from homebrew.catalog.domain.authors import author_handle
 from homebrew.catalog.domain.catalog import CatalogEntry, CatalogQuery
 from homebrew.catalog.infrastructure.authoring_source import AuthoringCatalogSource
 from homebrew.catalog.infrastructure.lemmas import lemmas
@@ -86,15 +87,20 @@ class Counting:
             yield connection
 
 
-def public_entry(
-    entries: PostgresEntryStore, entry_id: str, category: str = "spell", n: int = 1, author: str = ALICE
+def public_entry(  # noqa: PLR0917 (an entry's every choice)
+    entries: PostgresEntryStore,
+    entry_id: str,
+    category: str = "spell",
+    n: int = 1,
+    author: str = ALICE,
+    show_author: bool = True,
 ) -> None:
     """An entry the guarded upsert accepts: published (`latest_version = n`) and public."""
     draft = Draft.from_json(json.loads(SPELL.read_text(encoding="utf-8")))
     entries.create(HomebrewEntry(id=entry_id, author_sub=author, category=category, draft=draft, created_at=DAY))
     for k in range(1, n + 1):
         entries.add_version(EntryVersion(entry_id, k, {"name_uk": "Назва"}, None, f"h{k}", DAY))
-    entries.set_sharing(entry_id, Visibility.PUBLIC, True)
+    entries.set_sharing(entry_id, Visibility.PUBLIC, show_author)
 
 
 def migrated(pg: Postgres) -> None:
@@ -459,6 +465,7 @@ def test_0006_on_a_live_0005_database_adds_a_nullable_game_system(pg: Postgres, 
             "0006_catalog_game_system",
             "0007_catalog_search_popular",
             "0008_catalog_effect_facets",
+            "0009_catalog_author_handle",
         ]
         connection.execute(
             "INSERT INTO catalog_entries (entry_id, category, name_uk, facets, author_sub, show_author, "
@@ -470,6 +477,7 @@ def test_0006_on_a_live_0005_database_adds_a_nullable_game_system(pg: Postgres, 
             "0006_catalog_game_system",
             "0007_catalog_search_popular",
             "0008_catalog_effect_facets",
+            "0009_catalog_author_handle",
         ]
     [item] = catalog.search(CatalogQuery(), PAGE_SIZE).items
     assert (item.entry_id, item.game_system) == (SPARK, None)
@@ -576,8 +584,9 @@ def test_0007_on_a_live_0006_database(pg: Postgres, tmp_path: Path) -> None:
             "VALUES (%s, 'spell', 'Іскра', '{}', %s, true, 1, now(), 'іскра', to_tsvector('simple', 'іскра'))",
             (SPARK, ALICE),
         )
-        assert migrations.pending(connection) == ["0007_catalog_search_popular", "0008_catalog_effect_facets"]
-        assert migrations.migrate(connection) == ["0007_catalog_search_popular", "0008_catalog_effect_facets"]
+        later = ["0007_catalog_search_popular", "0008_catalog_effect_facets", "0009_catalog_author_handle"]
+        assert migrations.pending(connection) == later
+        assert migrations.migrate(connection) == later
         indexes = dict(connection.execute("SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public'"))
     assert "gin (text_lemmas)" in indexes["catalog_entries_text_lemmas_idx"]
     assert (  # PostgreSQL 18 prints the CASE over several lines
@@ -808,8 +817,8 @@ def test_0008_on_a_live_0007_database(pg: Postgres, tmp_path: Path) -> None:
             "to_tsvector('simple', 'опис'))",
             (SPARK, ALICE),
         )
-        assert migrations.pending(connection) == ["0008_catalog_effect_facets"]
-        assert migrations.migrate(connection) == ["0008_catalog_effect_facets"]
+        assert migrations.pending(connection) == ["0008_catalog_effect_facets", "0009_catalog_author_handle"]
+        assert migrations.migrate(connection) == ["0008_catalog_effect_facets", "0009_catalog_author_handle"]
         indexes = dict(connection.execute("SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public'"))
     assert "gin (facets jsonb_path_ops)" in indexes["catalog_entries_facets_idx"]
 
@@ -923,8 +932,12 @@ def test_kind_filters_find_what_the_in_memory_store_finds(entries: PostgresEntry
     """The cases `test_catalog_service` runs on the in-memory store: the same rows, the same answers (the open
     materials' author is the system author migration 0005 adds)."""
     catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        connection.execute("INSERT INTO users (sub, name) VALUES (%s, %s)", (CAROL, CAROL))
     for seeded in seeded_rows():
-        public_entry(entries, seeded.entry_id, seeded.category, author=seeded.author_sub)
+        public_entry(
+            entries, seeded.entry_id, seeded.category, author=seeded.author_sub, show_author=seeded.show_author
+        )
         catalog.upsert(seeded)
 
     for query, expected in CASES:
@@ -1024,3 +1037,89 @@ def test_derived_facets_reach_the_filters_through_the_services(pg: Postgres) -> 
         connection.execute("UPDATE catalog_entries SET facets = '{}', read_rev = 2")
     catalog.reconcile()  # a batch writes the casting time; the read revision reads the rest again
     assert found() == every
+
+
+# --- the author's handle (plan 2026-12-02-catalog-facets, Task 3, decision D3) ---------------------------------------
+
+HANDLE_SUBS = ["sub-alice", "sub-bob", "system:open-materials", "Тест-ʼї", "a'b\\c%_", "x" * 300, ""]
+
+
+def test_the_sql_handle_is_the_domain_handle(pg: Postgres) -> None:
+    """Migration 0009's `catalog_author_handle` (the generated column's) says what `author_handle` says."""
+    migrated(pg)
+    with psycopg.connect(pg.app_url) as connection:
+        for sub in HANDLE_SUBS:
+            assert connection.execute("SELECT catalog_author_handle(%s)", (sub,)).fetchone()[0] == author_handle(sub)
+        assert connection.execute("SELECT catalog_author_handle(NULL)").fetchone()[0] is None
+
+
+def handle_column(pg: Postgres, entry_id: str) -> str | None:
+    with psycopg.connect(pg.app_url) as connection:
+        return connection.execute(
+            "SELECT author_handle FROM catalog_entries WHERE entry_id = %s", (entry_id,)
+        ).fetchone()[0]
+
+
+def test_the_handle_column_follows_the_author_and_their_choice(
+    pg: Postgres, entries: PostgresEntryStore, store: PostgresCatalogStore
+) -> None:
+    """Generated from the row's own `author_sub` and `show_author` (which the upsert takes from `entries`, never from
+    the caller): NULL while the author hides their name; a merge moves it to the new author."""
+    assert handle_column(pg, SPARK) == author_handle(ALICE)
+    assert names(store, author=author_handle(ALICE)) == ["Плащ тіней", "Крижаний вʼязень", "Вогняна іскра"]
+
+    entries.set_sharing(SPARK, Visibility.PUBLIC, False)
+    store.upsert(replace(ROWS[0], show_author=True, author_sub="sub-caller-says"))  # the caller's word is ignored
+    assert handle_column(pg, SPARK) is None
+    assert names(store, author=author_handle(ALICE)) == ["Плащ тіней", "Крижаний вʼязень"]
+    assert names(store, author=author_handle("sub-caller-says")) == []
+
+    store.reassign(ALICE, BOB)
+    assert handle_column(pg, PRISONER) == author_handle(BOB)
+    assert handle_column(pg, SPARK) is None
+    assert names(store, author=author_handle(BOB)) == ["Плащ тіней", "Крижаний вʼязень"]
+    assert names(store, author=author_handle(ALICE)) == []
+
+
+def test_0009_on_a_live_0008_database(pg: Postgres, tmp_path: Path) -> None:
+    """The release migrates a database whose rows were written by 0008's app: every row gets its handle at once (no
+    reconcile needed), a hidden author's none, and the app role finds them by it."""
+    for file in sorted(migrations.default_directory().glob("000[12345678]_*.sql")):
+        shutil.copy(file, tmp_path / file.name)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        assert len(migrations.migrate(connection, tmp_path)) == 8
+    users(pg, ALICE, BOB)
+    entries = PostgresEntryStore(lambda: psycopg.connect(pg.app_url))
+    public_entry(entries, SPARK)
+    public_entry(entries, PRISONER, author=BOB, show_author=False)
+    catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        for entry_id, author, show in ((SPARK, ALICE, True), (PRISONER, BOB, False)):
+            connection.execute(
+                "INSERT INTO catalog_entries (entry_id, category, name_uk, facets, author_sub, show_author, "
+                "latest_version, published_at, search_text, search_lemmas, text_lemmas, read_rev) "
+                "VALUES (%s, 'spell', 'Іскра', '{}', %s, %s, 1, now(), 'іскра', to_tsvector('simple', 'іскра'), "
+                "to_tsvector('simple', 'опис'), 3)",
+                (entry_id, author, show),
+            )
+        assert migrations.pending(connection) == ["0009_catalog_author_handle"]
+        assert migrations.migrate(connection) == ["0009_catalog_author_handle"]
+        indexes = dict(connection.execute("SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public'"))
+    assert "(author_handle) WHERE (author_handle IS NOT NULL)" in indexes["catalog_entries_author_handle_idx"]
+
+    assert (handle_column(pg, SPARK), handle_column(pg, PRISONER)) == (author_handle(ALICE), None)
+    assert [row.entry_id for row in catalog.search(CatalogQuery(author=author_handle(ALICE)), PAGE_SIZE).items] == [
+        SPARK
+    ]
+    assert catalog.search(CatalogQuery(author=author_handle(BOB)), PAGE_SIZE).total == 0
+    with psycopg.connect(pg.app_url) as connection, pytest.raises(psycopg.errors.GeneratedAlways):
+        connection.execute("UPDATE catalog_entries SET author_handle = 'aaaaaaaaaaa'")
+
+
+def test_the_author_filter_uses_the_handle_index(pg: Postgres, store: PostgresCatalogStore) -> None:
+    sql, _, params = search_sql(CatalogQuery(author=author_handle(ALICE)), PAGE_SIZE, lemmas)
+    with psycopg.connect(pg.app_url) as connection:
+        connection.execute("SET LOCAL enable_seqscan = off")  # 3 rows: force the plan a big table would get
+        plan = "\n".join(r[0] for r in connection.execute("EXPLAIN " + sql, params).fetchall())
+
+    assert "catalog_entries_author_handle_idx" in plan, plan

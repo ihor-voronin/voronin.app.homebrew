@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
+from homebrew.catalog.domain.authors import author_handle
 from homebrew.catalog.domain.kind_facets import source_of, system_of
 
 PAGE_SIZE = 24
@@ -93,6 +94,9 @@ class CatalogQuery:
     #: Any kind's: `kind_facets.SOURCES` and `SYSTEMS`, matched on the row's columns (`admits`), not its facets.
     source: str | None = None
     system: str | None = None
+    #: Any kind's: an author's public handle (`authors.author_handle`, decision D3): the rows of that author that show
+    #: their author (`admits`; Postgres: the row's generated `author_handle`). A hidden author's rows never match.
+    author: str | None = None
 
     def facets(self) -> dict[str, Any]:
         """What a matching row's `facets` contain (`@>`): the spell level, the rarity, the effect filters and the
@@ -131,11 +135,14 @@ class CatalogQuery:
         found |= {key: [value] for key, value in lists.items() if value is not None}
         return found
 
-    def admits(self, author_sub: str, game_system: str | None) -> bool:
-        """Whether a row of this author and game system passes `source` and `system` (`kind_facets.source_of`,
-        `system_of`; the Postgres store says the same in SQL)."""
-        return (self.source is None or source_of(author_sub, game_system) == self.source) and (
-            self.system is None or system_of(game_system) == self.system
+    def admits(self, author_sub: str, game_system: str | None, show_author: bool) -> bool:
+        """Whether a row of this author, game system and choice to show the author passes `source`, `system` and
+        `author` (`kind_facets.source_of`, `system_of`, `authors.author_handle`; the Postgres store says the same in
+        SQL)."""
+        return (
+            (self.source is None or source_of(author_sub, game_system) == self.source)
+            and (self.system is None or system_of(game_system) == self.system)
+            and (self.author is None or (show_author and author_handle(author_sub) == self.author))
         )
 
 
