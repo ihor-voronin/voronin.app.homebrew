@@ -550,6 +550,14 @@ describe("CatalogPage", () => {
       expect(labelsIn(screen.getByLabelText("Швидкість"))).toContain("45 фт");
     });
 
+    it("a homebrew class from a link: shown as chosen for a subclass, dropped for a spell", async () => {
+      open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?kind=subclass&class=homebrew/class/hb-abcdefgh23");
+      await screen.findByRole("link", { name: /Іскристий ланцюг/ });
+
+      expect(screen.getByLabelText("Клас")).toHaveValue("homebrew/class/hb-abcdefgh23");
+      expect(labelsIn(screen.getByLabelText("Клас"))).toContain("Клас автора (homebrew)");
+    });
+
     it("a background's skills and a feat's abilities are dnd's words, Culture and Engineering among them", async () => {
       const user = userEvent.setup();
       open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() }, "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS } }, "/catalog?kind=background");
@@ -634,11 +642,11 @@ describe("CatalogPage", () => {
       expect(screen.getByTestId("where")).toHaveTextContent(/^\/catalog$/);
     });
 
-    it("an author filter with no results still shows its chip", async () => {
+    it("an author filter with no results still shows its chip, «Автор: цей автор»", async () => {
       open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page({ items: [], pages: 0, total: 0 }) } }, "/catalog?author=aabcdefgh23");
 
       expect(await screen.findByText("Нічого не знайдено")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Прибрати фільтр «Автор: невідомий»" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Прибрати фільтр «Автор: цей автор»" })).toBeInTheDocument();
     });
   });
 

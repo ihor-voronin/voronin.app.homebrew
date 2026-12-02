@@ -163,14 +163,18 @@
   outline: none;
 }
 
-.app-result:has(.app-result-link:focus-visible) {
+/* The ring on the overlay, so it rings the whole row without `:has()` */
+.app-result-link:focus-visible::after {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
 
+/* A taller tap target for the author's name: an inline box's padding does not move the line, and a long name still
+   wraps */
 .app-result-author {
   position: relative;
   z-index: 1;
+  padding-block: 6px;
 }
 
 @media (max-width: 520px) {

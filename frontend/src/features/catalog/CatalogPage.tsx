@@ -242,8 +242,9 @@ export function CatalogPage() {
   const here = `/catalog${catalogQuery(params)}`;
   const guest = !me.isPending && !me.data;
   const phrases = phraseFilters(params.q, params.kind, params);
+  // The author's name from the results; «цей автор» while they are not known (loading, none, an error).
   const authorName = params.author
-    ? (result.data?.items.find((item) => item.author_handle === params.author)?.author ?? (result.data ? "невідомий" : "…"))
+    ? (result.data?.items.find((item) => item.author_handle === params.author)?.author ?? "цей автор")
     : null;
 
   function onSubmit(event: FormEvent) {

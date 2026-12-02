@@ -47,6 +47,7 @@ describe("the kind's own filters in the address", () => {
     expect(paramsOf(new URLSearchParams("kind=species&speed=125"))).toMatchObject({ speed: null });
     expect(paramsOf(new URLSearchParams("kind=species&speed=120"))).toMatchObject({ speed: "120" });
     expect(paramsOf(new URLSearchParams("kind=spell&class=homebrew/class/hb-x"))).toMatchObject({ class: null });
+    expect(paramsOf(new URLSearchParams("kind=spell&class=homebrew/class/hb-abcdefgh23"))).toMatchObject({ class: null });
     expect(paramsOf(new URLSearchParams("kind=background&skill=stealthiness&ability=str"))).toMatchObject({ skill: null, ability: null });
     expect(paramsOf(new URLSearchParams("school=evocation&darkvision=1"))).toMatchObject({ school: null, darkvision: null });
   });
@@ -104,10 +105,11 @@ describe("search words as a filter (D8)", () => {
   });
 
   it("«опір вогню», «політ», «швидкість», «заряди», «налаштування»", () => {
-    expect(only("плащ опір вогню")).toEqual([{ label: "опори й імунітети", patch: { q: "плащ", effect: "defense" } }]);
-    expect(only("опору кислоті")).toEqual([{ label: "опори й імунітети", patch: { q: "", effect: "defense" } }]);
-    expect(only("чоботи польоту")).toEqual([{ label: "дає швидкість", patch: { q: "чоботи", effect: "speed" } }]);
-    expect(only("літання", "feat")).toEqual([{ label: "дає швидкість", patch: { q: "", effect: "speed" } }]);
+    expect(only("плащ опір вогню")).toEqual([{ label: "опори й імунітети (будь-яка шкода)", patch: { q: "плащ", effect: "defense" } }]);
+    expect(only("опору кислоті")).toEqual([{ label: "опори й імунітети (будь-яка шкода)", patch: { q: "", effect: "defense" } }]);
+    expect(only("амулет опір")).toEqual([{ label: "опори й імунітети", patch: { q: "амулет", effect: "defense" } }]);
+    expect(only("чоботи польоту")).toEqual([{ label: "дає швидкість (будь-яка)", patch: { q: "чоботи", effect: "speed" } }]);
+    expect(only("літання", "feat")).toEqual([{ label: "дає швидкість (будь-яка)", patch: { q: "", effect: "speed" } }]);
     expect(only("швидкість", "species")).toEqual([{ label: "дає швидкість", patch: { q: "", effect: "speed" } }]);
     expect(only("жезл заряди", "item")).toEqual([{ label: "із зарядами", patch: { q: "жезл", charges: "1" } }]);
     expect(only("заряди")).toEqual([{ label: "тег «Заряди»", patch: { q: "", tag: "charges" } }]);

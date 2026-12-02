@@ -8,7 +8,12 @@ import { countSet, FILTER_DEFS, type Option, type OwnFilter, ownFiltersOf } from
 
 /** The section's options of `name`: dnd's own labels for skills and abilities once `GET /reference/keys` answers, and a
  * value from a link the list does not have (a homebrew class, an unusual speed) kept as chosen. */
-function optionsOf(name: OwnFilter, value: string | null | undefined, dnd: Partial<Record<"skill" | "ability", Option[]>>): Option[] {
+function optionsOf(
+  name: OwnFilter,
+  value: string | null | undefined,
+  kind: CatalogParams["kind"],
+  dnd: Partial<Record<"skill" | "ability", Option[]>>,
+): Option[] {
   const known = FILTER_DEFS[name].options;
   let options = known;
   if (name === "skill" || name === "ability") {
@@ -17,7 +22,7 @@ function optionsOf(name: OwnFilter, value: string | null | undefined, dnd: Parti
   }
   if (!value || options.some((option) => option.value === value)) return options;
   if (name === "speed") return [...options, { value, label: `${value} фт` }].sort((a, b) => Number(a.value) - Number(b.value));
-  if (name === "class") return [{ value, label: OWN_CLASS }, ...options];
+  if (name === "class" && kind === "subclass") return [{ value, label: OWN_CLASS }, ...options];
   return options;
 }
 
@@ -55,7 +60,7 @@ export function KindFilters({
             key={name}
             as="select"
             label={FILTER_DEFS[name].label}
-            options={[{ value: "", label: FILTER_DEFS[name].any }, ...optionsOf(name, params[name], dnd)]}
+            options={[{ value: "", label: FILTER_DEFS[name].any }, ...optionsOf(name, params[name], params.kind, dnd)]}
             value={params[name] ?? ""}
             onChange={(event: { target: { value: string } }) => update({ [name]: event.target.value || null })}
           />

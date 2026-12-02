@@ -210,7 +210,7 @@ export function filterValue(name: Filter, raw: string | null, kind: Category | n
   if (name === "spell") return SPELL_KEY.test(raw) ? raw : null;
   if (name === "author") return HANDLE.test(raw) ? raw : null;
   if (name === "speed") return SPEED.test(raw) && Number(raw) <= MAX_SPEED ? raw : null;
-  if (name === "class" && HOMEBREW_CLASS.test(raw)) return raw;
+  if (name === "class" && HOMEBREW_CLASS.test(raw)) return kind === "subclass" ? raw : null; // a spell's lists are dnd's
   const options = name in FILTER_OPTIONS ? FILTER_OPTIONS[name as keyof typeof FILTER_OPTIONS] : FILTER_DEFS[name as OwnFilter].options;
   return options.some((option) => option.value === raw) ? raw : null;
 }

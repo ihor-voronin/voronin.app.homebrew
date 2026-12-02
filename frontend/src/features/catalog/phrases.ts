@@ -34,6 +34,7 @@ const DAMAGE_FORMS: Record<string, string[]> = {
   thunder: ["грому", "громові", "грім"],
 };
 const DAMAGE = Object.values(DAMAGE_FORMS).flat().join("|");
+const DEFENSE = "(?:опір|опору|опори|опорів|імунітет|імунітету|імунітети)";
 
 const PHRASES: { pattern: string; candidates: Candidate[] }[] = [
   {
@@ -44,14 +45,17 @@ const PHRASES: { pattern: string; candidates: Candidate[] }[] = [
     ],
   },
   {
+    // No filter of flying alone: the chip says it is any speed.
     pattern: "політ|польоту|польотом|літання|літати|літає|літаюч(?:ий|а|е|і)",
-    candidates: [{ filter: "effect", value: "speed", label: "дає швидкість" }],
+    candidates: [{ filter: "effect", value: "speed", label: "дає швидкість (будь-яка)" }],
   },
   { pattern: "швидкіст(?:ь|і|ю)", candidates: [{ filter: "effect", value: "speed", label: "дає швидкість" }] },
   {
-    pattern: `(?:опір|опору|опори|опорів|імунітет|імунітету|імунітети)(?: (?:до )?(?:${DAMAGE})(?: шкоди| шкоді)?)?`,
-    candidates: [{ filter: "effect", value: "defense", label: "опори й імунітети" }],
+    // No filter of a damage type: the chip says it is any.
+    pattern: `${DEFENSE} (?:до )?(?:${DAMAGE})(?: шкоди| шкоді)?`,
+    candidates: [{ filter: "effect", value: "defense", label: "опори й імунітети (будь-яка шкода)" }],
   },
+  { pattern: DEFENSE, candidates: [{ filter: "effect", value: "defense", label: "опори й імунітети" }] },
   {
     pattern: "заряд(?:и|ів|ами|ом)?",
     candidates: [
