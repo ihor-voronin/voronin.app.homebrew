@@ -1063,8 +1063,9 @@ def test_a_language_grant_may_name_an_own_language(contract):
     ],
 )
 def test_a_wrong_own_language_in_a_grant_is_refused(contract, custom):
-    assert language_grant_problems(contract, keys=[{"custom": custom}])
-    assert language_grant_problems(contract, choose={"count": 1, "from": [{"custom": custom}]})
+    assert language_grant_problems(contract, keys=["abyssal", {"custom": custom}]) == ["data.effects.grants.0.keys.1"]
+    from_ = {"count": 1, "from": ["abyssal", {"custom": custom}]}
+    assert language_grant_problems(contract, choose=from_) == ["data.effects.grants.0.choose.from"]
 
 
 def test_an_own_language_is_a_language_grants_only(contract):
@@ -1072,4 +1073,4 @@ def test_an_own_language_is_a_language_grants_only(contract):
     compendium, mechanics = records("background")
     compendium["data"]["effects"] = {"format": 1, "grants": [grant], "coverage": "full"}
 
-    assert paths(contract.problems("background", compendium, mechanics))
+    assert paths(contract.problems("background", compendium, mechanics)) == ["data.effects.grants.0.keys.0"]
