@@ -155,7 +155,8 @@ def test_published_entries_are_found_by_their_derived_facets() -> None:
         assert created.status_code == 201, created.json()
         entry_id = created.json()["id"]
         assert client.post(f"/api/v1/entries/{entry_id}/publish").status_code == 200
-        client.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "public", "show_author": True})
+        shared = client.put(f"/api/v1/entries/{entry_id}/sharing", json={"visibility": "public", "show_author": True})
+        assert shared.status_code == 200, shared.json()
 
     def found(**query: object) -> list[str]:
         return [row.category for row in deps.catalog_store.search(CatalogQuery(**query), 24).items]

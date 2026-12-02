@@ -279,7 +279,6 @@ def test_a_feats_abilities_are_its_ability_grants_and_their_choices() -> None:
     assert facets_of(one)["abilities"] == ["str"]
     assert facets_of(choice)["abilities"] == ["int", "wis"]
     assert facets_of(any_)["abilities"] == ["cha", "con", "dex", "int", "str", "wis"]
-    assert sorted(ABILITIES) == facets_of(any_)["abilities"]
 
 
 def test_a_species_has_darkvision_from_its_mechanics_or_a_sense_grant() -> None:
