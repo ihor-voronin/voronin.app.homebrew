@@ -17,6 +17,7 @@ from homebrew.db.postgres import PING_TIMEOUT_S, make_pool, ping
 
 pytestmark = pytest.mark.integration
 
+#: The migrations these tests know, in order; `every()` is them and any later one (a new one breaks no test here).
 ALL = [
     "0001_initial",
     "0002_entries_draft_hash",
@@ -29,6 +30,15 @@ ALL = [
     "0009_catalog_author_handle",
     "0010_cards_languages",
 ]
+
+
+def every() -> list[str]:
+    """Every migration of the package, in order: `ALL` first."""
+    labels = [migration.label for migration in migrations.load()]
+    assert labels[: len(ALL)] == ALL
+    return labels
+
+
 TABLES = [
     "catalog_author_handles",
     "catalog_entries",
@@ -48,8 +58,8 @@ SOURCE_ROW = (
 
 def test_migrate_applies_then_noop(pg: Postgres) -> None:
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
-        assert migrations.pending(connection) == ALL
-        assert migrations.migrate(connection) == ALL
+        assert migrations.pending(connection) == every()
+        assert migrations.migrate(connection) == every()
         assert migrations.migrate(connection) == []
         assert migrations.pending(connection) == []
         found = connection.execute(
@@ -96,7 +106,8 @@ def test_0010_drops_the_stored_cards_of_species_and_backgrounds_only(pg: Postgre
                 (entry_id, b"png bytes"),
             )
 
-        assert migrations.migrate(connection) == ["0010_cards_languages"]
+        assert migrations.migrate(connection) == every()[9:]
+        assert every()[9] == "0010_cards_languages"
 
         stored = connection.execute(
             "SELECT entry_id, card_png IS NOT NULL FROM entry_versions ORDER BY entry_id"
@@ -186,8 +197,8 @@ def test_0005_on_a_live_0004_database(pg: Postgres, tmp_path: Path) -> None:
             "INSERT INTO entries (id, author_sub, category, draft, visibility) "
             "VALUES ('hb-aaaaaaaaaa', 's1', 'spell', '{}', 'public')"
         )
-        assert migrations.pending(connection) == ALL[4:]
-        assert migrations.migrate(connection) == ALL[4:]
+        assert migrations.pending(connection) == every()[4:]
+        assert migrations.migrate(connection) == every()[4:]
         assert migrations.pending(connection) == []
         assert connection.execute("SELECT count(*) FROM entry_sources").fetchone() == (0,)
         assert connection.execute("SELECT count(*) FROM entries").fetchone() == (1,)
