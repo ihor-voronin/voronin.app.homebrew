@@ -28,9 +28,9 @@ export interface PublishDialogProps {
    * a field's problems also go to `onProblems`), so the editor refreshes without leaving. */
   onPublished: (n: number, stay?: boolean) => void;
   /** The server found the entry not ready (a publish's 422 `invalid`, whose problems may carry the code
-   * `parent_not_public`, `effect_invalid`, `effect_spell_unavailable` or `too_long`), or not fit to be public as it is (409
-   * `name_taken`: the name a player already sees; a sharing's 409 `parent_not_public`): the problems by field, as the
-   * server names them (the editor moves a record feature's path, `data.homebrew.features.<k>…`, to the draft's). */
+   * `parent_not_public`, `effect_invalid`, `effect_spell_unavailable` or `too_long`), or not fit to be public as it
+   * is (409 `name_taken`: the name a player already sees; a sharing's 409 `parent_not_public`): the problems by field,
+   * as the server names them (the editor moves a record feature's path, `data.homebrew.features.<k>…`, to the draft's). */
   onProblems: (problems: FieldProblem[]) => void;
 }
 

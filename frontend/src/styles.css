@@ -362,6 +362,11 @@
   margin-top: var(--space-1);
 }
 
+/* «Вибір прибрано. Повернути»: a live region kept in place (empty until a group is taken out). */
+.app-equipment-undo {
+  margin: 0;
+}
+
 @media (min-width: 880px) {
   .app-editor {
     grid-template-columns: minmax(0, 1fr) minmax(0, 440px);

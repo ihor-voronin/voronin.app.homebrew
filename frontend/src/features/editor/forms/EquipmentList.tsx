@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 
 import { Button } from "../../../brand";
 import type { Errors } from "../draft";
@@ -57,6 +57,9 @@ function messagesOf(errors: Errors, path: string, plainAt: number, groups: numbe
   return found.length > 0 ? found.join(" ") : undefined;
 }
 
+/** A message after a place and a colon: «Варіант а, предмет 1: не довше…», as `itemTooLong` says an item's. */
+const lowered = (message: string) => message.charAt(0).toLowerCase() + message.slice(1);
+
 /** Where in a group an entry is: «Варіант б, предмет 1» in a pick (its options lettered as `choiceLabel` letters
  * them), «Предмет 2» in a group given as it is. */
 function placeIn(group: Entry, option: string, row: number): string {
@@ -85,14 +88,14 @@ function groupMessages(errors: Errors, path: string, at: number, group: Entry): 
     .filter((key) => key.startsWith(prefix))
     .map((key) => {
       const [option, row] = key.slice(prefix.length).split(".");
-      return /^\d+$/.test(row ?? "") ? `${placeIn(group, option, Number(row))}: ${errors[key]}` : errors[key];
+      return /^\d+$/.test(row ?? "") ? `${placeIn(group, option, Number(row))}: ${lowered(errors[key])}` : errors[key];
     });
   if (server.length > 0) return server;
   return Object.entries(group).flatMap(([option, entries]) =>
     (Array.isArray(entries) ? entries : []).flatMap((entry, row) =>
       (isEntry(entry) ? stringsOf(entry) : [])
         .filter(([, text]) => lengthOf(text) > MAX_SHORT)
-        .map(([, text]) => `${placeIn(group, option, row)}: ${tooLong(lengthOf(text), MAX_SHORT)}`),
+        .map(([, text]) => `${placeIn(group, option, row)}: ${lowered(tooLong(lengthOf(text), MAX_SHORT))}`),
     ),
   );
 }
@@ -128,8 +131,8 @@ function choiceLabel(group: Entry): string {
 
 /** Starting equipment. The first group given without a choice is the list to edit: an item's name and how many; its
  * other lines (money, a special line, a kind of equipment) are shown and kept in their place. Every other group is
- * kept as it is, a pick listed read-only: it can only be taken out whole («Прибрати»), and says what in it is too
- * long to publish. An item's name is put in lower case as it is typed and trimmed when its
+ * kept as it is, a pick listed read-only: it can only be taken out whole («Прибрати», with «Повернути» until the
+ * list changes again), and says what in it is too long to publish. An item's name is put in lower case as it is typed and trimmed when its
  * field is left. The list never saves on its own (opening an older draft's «Torch» saves nothing: a save would go
  * through the editor's edit and drop a pending «restore the local copy» offer); such a name is fixed by one blur,
  * or the publish names its row («Рядок N: …»). */
@@ -155,6 +158,18 @@ export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.
   const change = (index: number, patch: Entry) => save(rows.map((row, at) => (at === index ? { ...row, ...patch } : row)));
   const remove = (index: number) => save(rows.filter((_, at) => at !== index));
   const numbers = rows.map((_, index) => rows.slice(0, index + 1).filter((row) => typeof row.item === "string").length);
+  // A group taken out can be put back («Повернути») until the list changes again: the form cannot make a pick anew.
+  const [undo, setUndo] = useState<{ before: unknown[]; after: unknown[]; what: string } | null>(null);
+  const undoable = undo !== null && JSON.stringify(undo.after) === JSON.stringify(value) ? undo : null;
+  const takeOut = (at: number, what: string) => {
+    const after = value.filter((_, other) => other !== at);
+    setUndo({ before: value, after, what });
+    onChange(after);
+  };
+  // Each kind of group numbered on its own: «вибір 1, 2», «Також 1».
+  const kindNumbers = others.map(({ group }, index) =>
+    others.slice(0, index + 1).filter((other) => isPlain(other.group) === isPlain(group)).length,
+  );
 
   return (
     <fieldset className="vo-fieldset vo-field">
@@ -216,28 +231,52 @@ export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.
       {others.length > 0 ? (
         <ul className="app-equipment-groups">
           {others.map(({ group, at }, index) => {
-            const name = isPlain(group) ? `Також ${index + 1}` : `Вибір ${index + 1}`;
+            const plainGroup = isPlain(group);
             const problems = groupMessages(errors, path, at, group);
+            const problemId = `${id}-group-${at}`;
             return (
-              <li key={at} className="app-equipment-group" aria-label={name}>
+              <li key={at} className="app-equipment-group">
                 <span className="app-equipment-group-text">
-                  {isPlain(group) ? `Також: ${group._.map(entryLabel).join(", ")}` : choiceLabel(group)}
+                  {plainGroup ? `Також: ${group._.map(entryLabel).join(", ")}` : choiceLabel(group)}
                 </span>
                 <Button
                   type="button"
                   variant="ghost"
                   className="vo-btn-sm"
-                  aria-label={`Прибрати ${isPlain(group) ? "«Також»" : "вибір"} ${index + 1}`}
-                  onClick={() => onChange(value.filter((_, other) => other !== at))}
+                  aria-label={`Прибрати ${plainGroup ? "«Також»" : "вибір"} ${kindNumbers[index]}`}
+                  aria-describedby={problems.length > 0 ? problemId : undefined}
+                  onClick={() => takeOut(at, plainGroup ? "Групу «Також» прибрано." : "Вибір прибрано.")}
                 >
                   Прибрати
                 </Button>
-                {problems.length > 0 ? <p className="vo-error app-equipment-group-error">{problems.join(" ")}</p> : null}
+                {problems.length > 0 ? (
+                  <p className="vo-error app-equipment-group-error" id={problemId}>
+                    {problems.join(" ")}
+                  </p>
+                ) : null}
               </li>
             );
           })}
         </ul>
       ) : null}
+      <p className="vo-hint app-equipment-undo" role="status">
+        {undoable ? (
+          <>
+            {undoable.what}{" "}
+            <Button
+              type="button"
+              variant="ghost"
+              className="vo-btn-sm"
+              onClick={() => {
+                onChange(undoable.before);
+                setUndo(null);
+              }}
+            >
+              Повернути
+            </Button>
+          </>
+        ) : null}
+      </p>
       <div className="vo-actions">
         <Button type="button" variant="secondary" className="vo-btn-sm" onClick={() => save([...rows, { item: "", quantity: 1 }])}>
           Додати предмет
