@@ -9,7 +9,7 @@ export function FeatureCard(props: CardProps) {
       <TextField
         label="Назва вміння"
         required
-        maxLength={120}
+        limit={120}
         value={typeof grant.name === "string" ? grant.name : null}
         error={errorOf(props, "name")}
         onChange={(name) => onPatch({ name: name ?? undefined })}
@@ -18,7 +18,7 @@ export function FeatureCard(props: CardProps) {
         label="Що вміння робить"
         multiline
         required
-        maxLength={4000}
+        limit={4000}
         value={typeof grant.text === "string" ? grant.text : null}
         error={errorOf(props, "text")}
         onChange={(text) => onPatch({ text: text ?? undefined })}

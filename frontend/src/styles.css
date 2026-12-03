@@ -221,6 +221,53 @@
   color: var(--ink-muted);
 }
 
+/* How full a limited field is (`fields/Limit.tsx`), in its hint: the limit in words, the count at the end of the line;
+   from 90 % in the warning colour, past the limit in the error colour (the field then has its error too). */
+.app-counter-hint {
+  display: block;
+}
+
+.app-counter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+}
+
+.app-counter-count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-counter[data-state="near"] .app-counter-count {
+  color: var(--warn);
+}
+
+.app-counter[data-state="over"] .app-counter-count {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.app-counter[data-state="near"] .app-counter-count {
+  font-weight: 600;
+}
+
+/* A word of a list past its limit: marked in words too (a chip wraps rather than widening the page). */
+.app-chip-over {
+  outline: 1px solid var(--danger);
+}
+
+.app-chip-note {
+  flex: none;
+  white-space: nowrap;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.app-equipment-count {
+  grid-column: 1 / -1;
+}
+
 .app-more > summary {
   cursor: pointer;
   color: var(--ink-muted);
@@ -231,6 +278,11 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
+  height: auto;
+  min-height: 24px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .app-chip-remove {

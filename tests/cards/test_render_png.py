@@ -6,13 +6,19 @@ import time
 import pytest
 from PIL import Image, ImageDraw
 
+from homebrew.authoring.domain.limits import MAX_NAME, MAX_SHORT, MAX_TEXT
 from homebrew.cards.domain.card import CardContent
 from homebrew.cards.domain.facts import facts, footer, subtitle
 from homebrew.cards.infrastructure.markdown_text import cells, glued_splits, inline_runs, unglued
 from homebrew.cards.infrastructure.pillow_renderer import (
+    CREDIT_CHARS,
+    FACT_CHARS,
     HEIGHT,
+    MAX_TEXT_CHARS,
+    TITLE_CHARS,
     WIDTH,
     PillowCardRenderer,
+    _capped,
     _clean,
     _drawable,
     load_font,
@@ -362,6 +368,65 @@ def test_a_crafted_text_renders_quickly(text: str) -> None:
     PillowCardRenderer().render(card(text=text))
 
     assert time.perf_counter() - started < 2.0  # generous: about 0.1 s here
+
+
+#: 100 000 characters where a card draws one line or two: an entry published before the length limits (or saved any
+#: other way) took 15–54 s to draw with them. Words wrap, one long word is broken; both are cut before measuring.
+WORDS = "Дуже довга назва " * 6_000
+WORD = "я" * 100_000
+LONG_STRINGS = {
+    "name of words": {"name": WORDS},
+    "name of one word": {"name": WORD},
+    "author": {"author": WORDS},
+    "author of one word": {"author": WORD},
+    "credit": {"credit": "OGL-1.0a · Джерело: " + WORDS},
+    "fact value": {"data": {**SPELL, "casting_time": WORDS, "range": WORD}},
+    "subtitle": {"category": "item", "data": {"item_type": "wondrous item", "rarity": WORD}},
+}
+
+
+@pytest.mark.parametrize("changes", LONG_STRINGS.values(), ids=LONG_STRINGS.keys())
+def test_a_long_name_value_or_credit_renders_quickly(changes: dict) -> None:
+    started = time.perf_counter()
+    png = PillowCardRenderer().render(card(**changes))
+
+    assert time.perf_counter() - started < 1.0  # about 0.05 s here
+    assert Image.open(io.BytesIO(png)).size == (WIDTH, HEIGHT)
+
+
+@pytest.mark.parametrize(
+    ("text", "limit", "expected"),
+    [
+        ("я" * 120, 120, "я" * 120),
+        ("я" * 121, 120, "я" * 119 + "…"),
+        ("Слово " * 100, 300, ("Слово " * 50).rstrip() + "…"),
+        ("", 120, ""),
+    ],
+)
+def test_a_string_is_capped_with_an_ellipsis(text: str, limit: int, expected: str) -> None:
+    assert _capped(text, limit) == expected
+
+
+def test_the_caps_are_the_publishing_limits() -> None:
+    assert (TITLE_CHARS, CREDIT_CHARS, FACT_CHARS, MAX_TEXT_CHARS) == (MAX_NAME, MAX_NAME, MAX_SHORT, MAX_TEXT)
+
+
+def test_title_subtitle_facts_footer_and_credit_are_capped_before_measuring() -> None:
+    layout = PillowCardRenderer().layout(
+        card(
+            category="item",
+            name=WORDS,
+            author=WORD,
+            credit=WORDS,
+            data={"item_type": "wondrous item", "rarity": WORD, "attunement": WORDS},
+        )
+    )
+
+    assert len(" ".join(layout.title_lines)) <= TITLE_CHARS
+    assert len(layout.subtitle) <= FACT_CHARS
+    assert len(" ".join(line.text for line in layout.fact_lines)) <= 2 * FACT_CHARS
+    assert len(layout.footer) <= len("homebrew.voronin.app ·  · v1") + CREDIT_CHARS
+    assert len(layout.credit) <= CREDIT_CHARS
 
 
 @pytest.mark.parametrize("text", ["a* " * 30_000, "a_ " * 30_000, "*a " * 30_000, "*a a* **b " * 9000])

@@ -1,16 +1,28 @@
 import { Tag } from "../../../brand";
 import { AbilityChips } from "../AbilityChips";
-import { type FormProps, mechanicsOf } from "../draft";
+import { type Errors, type FormProps, mechanicsOf } from "../draft";
 import { sourceLabel } from "../../effects/effectsPreview";
 import { featuresOf, FeatureList } from "../FeatureList";
 import { BoundedIntField } from "../fields";
 import { ARMOR_OPTIONS, Multiclass, TOOL_HINT, WEAPON_HINT, WEAPON_WORDS } from "../Multiclass";
+import { MAX_SHORT } from "../limits";
 import { RULES } from "../rules";
 import { SkillChoices } from "../SkillChoices";
 import { SKILLS } from "../skills";
 import { Spellcasting } from "../Spellcasting";
 import { LowerField, mechanicsBinding, NameFields, TextBody, TextField } from "./common";
 import { EquipmentList } from "./EquipmentList";
+
+/** The lists of `multiclass_gained` that show their own problems (`Multiclass`' word lists). */
+const GAINED_LISTS = /^mechanics\.multiclass_gained\.(armor|weapons|tools)(\.|$)/;
+
+/** A problem of `multiclass_gained` that none of its word lists shows (the whole value, an unknown key). */
+function gainedRest(errors: Errors): string | undefined {
+  const keys = Object.keys(errors).filter(
+    (key) => (key === "mechanics.multiclass_gained" || key.startsWith("mechanics.multiclass_gained.")) && !GAINED_LISTS.test(key),
+  );
+  return keys.length > 0 ? keys.map((key) => errors[key]).join(" ") : undefined;
+}
 
 const HIT_DICE = [6, 8, 10, 12].map((size) => ({ value: String(size), label: `к${size}` }));
 
@@ -73,6 +85,7 @@ export function ClassForm(props: FormProps) {
         label="Назва підкласів"
         hint="Як «Священна клятва» у паладина: так лист назве вибір підкласу."
         value={typeof mechanics.subclass_title === "string" ? mechanics.subclass_title : null}
+        limit={MAX_SHORT}
         onChange={mech.set("subclass_title")}
         error={mech.err("subclass_title")}
       />
@@ -89,7 +102,12 @@ export function ClassForm(props: FormProps) {
         gained={mechanics.multiclass_gained}
         onRequirements={mech.set("multiclass_requirements")}
         onGained={mech.set("multiclass_gained")}
-        error={mech.err("multiclass_requirements") ?? mech.err("multiclass_gained")}
+        error={mech.err("multiclass_requirements") ?? gainedRest(props.errors)}
+        gainedErrors={{
+          armor: mech.err("multiclass_gained.armor"),
+          weapons: mech.err("multiclass_gained.weapons"),
+          tools: mech.err("multiclass_gained.tools"),
+        }}
       />
 
       <EquipmentList value={mech.list("starting_equipment")} onChange={mech.set("starting_equipment")} errors={props.errors} />

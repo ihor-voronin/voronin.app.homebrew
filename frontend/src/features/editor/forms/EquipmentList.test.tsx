@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
 
+import { counterOf, description } from "../../../test/limits";
 import { renderAt } from "../../../test/render";
 import type { Errors } from "../draft";
 import { EquipmentList } from "./EquipmentList";
@@ -38,6 +39,17 @@ const TOOLS = {
 };
 
 describe("EquipmentList", () => {
+  it("an item's name has the one-line limit: its counter, and the field invalid past it", () => {
+    renderList([{ _: [{ item: "torch", quantity: 1 }, { item: "x".repeat(305), quantity: 1 }] }]);
+
+    expect(counterOf(screen.getByLabelText("Предмет 1")).textContent).toContain("5 / 300");
+    expect(description(screen.getByLabelText("Предмет 1"))).toContain("До 300 символів.");
+    const long = screen.getByLabelText("Предмет 2");
+    expect(counterOf(long).textContent).toContain("305 / 300 — скоротіть на 5");
+    expect(long).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText("Предмет 1")).not.toHaveAttribute("aria-invalid");
+  });
+
   it("edits the plain list and keeps every choice group as it was", async () => {
     const latest = renderList([{ _: [{ item: "common clothes", quantity: 1 }] }, PRAYER, TOOLS]);
 

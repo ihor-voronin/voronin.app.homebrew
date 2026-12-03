@@ -12,6 +12,7 @@ import { featuresOf, FeatureList } from "../FeatureList";
 import { AbilityIncreasesField, BoolField, BoundedIntField } from "../fields";
 import { TOOL_HINT } from "../Multiclass";
 import { compendiumId, useOwnPublished } from "../ownEntries";
+import { MAX_SHORT } from "../limits";
 import { RefField } from "../RefField";
 import { RULES, SHORT_ABILITY, SIZE_OPTIONS } from "../rules";
 import { SKILLS } from "../skills";
@@ -141,6 +142,7 @@ export function SpeciesForm(props: FormProps) {
           return parent.reference.length > 0 ? "Такого виду немає в книзі гравця: перевірте англійський ключ." : null;
         }}
         value={subraceOf}
+        limit={MAX_SHORT}
         onChange={(value) => both("subrace_of", value, value)}
         error={mech.err("subrace_of") ?? errorOf(props, "data.subrace_of")}
       />

@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import { requiredProps } from "./fields";
+import { limited, requiredProps } from "./fields";
 
 export interface RefOption {
   /** What is saved: a book key (`fighter`) or the compendium id of the author's own entry (`homebrew/class/hb-…`). */
@@ -18,15 +18,18 @@ export interface RefFieldProps {
   hint?: string;
   error?: string;
   required?: boolean;
+  /** How long the value may be to publish (`limits.ts`): a counter under the field. */
+  limit?: number;
 }
 
 /**
  * A reference to another entry: free text (a book key, in lowercase as dnd-sheet keys them) with a list to pick
  * from (`<datalist>`: the input is a combobox). What the value names is said under the field.
  */
-export function RefField({ label, value, onChange, options, describe, hint, error, required }: RefFieldProps) {
+export function RefField({ label, value, onChange, options, describe, required, limit, ...given }: RefFieldProps) {
   const id = useId();
   const said = value ? describe(value) : null;
+  const { hint, error } = limited(value ?? "", limit, given.hint, given.error);
   const notes = [error ? `${id}-err` : null, said ? `${id}-said` : null, hint ? `${id}-hint` : null].filter(Boolean);
   return (
     <div className={["vo-field", requiredProps(required).className].filter(Boolean).join(" ")}>

@@ -2,6 +2,8 @@ import { useId } from "react";
 
 import { Button } from "../../../brand";
 import type { Errors } from "../draft";
+import { Counter } from "../fields";
+import { lengthOf, MAX_SHORT } from "../limits";
 
 type Entry = Record<string, unknown>;
 
@@ -115,6 +117,8 @@ export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.
               <input
                 className="vo-input"
                 aria-label={`Предмет ${numbers[index]}`}
+                aria-describedby={`${id}-count-${index}`}
+                aria-invalid={lengthOf(row.item) > MAX_SHORT ? "true" : undefined}
                 value={row.item}
                 onChange={(event) => change(index, { item: event.target.value.toLowerCase() })}
                 onBlur={(event) => {
@@ -140,6 +144,9 @@ export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.
               >
                 Прибрати
               </Button>
+              <p className="vo-hint app-equipment-count" id={`${id}-count-${index}`}>
+                <Counter length={lengthOf(row.item)} limit={MAX_SHORT} />
+              </p>
             </li>
           ) : (
             <li key={index} className="app-equipment-row">

@@ -7,6 +7,8 @@ import { useTitle } from "../../app/useTitle";
 import { Button, Field, Notice, Radio, Tag } from "../../brand";
 import { isCategory, KINDS } from "../kinds";
 import { emptyDraft } from "./draft";
+import { limited } from "./fields";
+import { MAX_NAME } from "./limits";
 
 /** `/new`: pick a kind, give it a name, create the draft and go to the editor. */
 export function NewPage() {
@@ -76,6 +78,7 @@ export function NewPage() {
           label="Назва українською"
           note="можна пізніше"
           value={name}
+          {...limited(name, MAX_NAME)}
           onChange={(event) => setName(event.target.value)}
         />
         <div className="vo-actions">

@@ -1,6 +1,7 @@
 import { Field } from "../../../brand";
 import { dataOf, errorAt, type FormProps, mechanicsOf, withData, withMechanics, withTop } from "../draft";
-import { BoolField, IntField, LowerField, requiredProps, StrLowerField, TextField } from "../fields";
+import { BoolField, IntField, limited, LowerField, requiredProps, StrLowerField, TextField } from "../fields";
+import { dataLimit, MAX_NAME, MAX_TEXT } from "../limits";
 
 export { BoolField, IntField, LowerField, StrLowerField, TextField };
 
@@ -18,7 +19,7 @@ export function NameFields({ draft, onChange, errors }: FormProps) {
         label="Назва українською"
         {...requiredProps(true)}
         value={str(draft.name_uk)}
-        error={errorAt(errors, "name_uk")}
+        {...limited(str(draft.name_uk), MAX_NAME, undefined, errorAt(errors, "name_uk"))}
         onChange={(event) => onChange(withTop(draft, "name_uk", event.target.value))}
       />
       <TextField
@@ -26,6 +27,7 @@ export function NameFields({ draft, onChange, errors }: FormProps) {
         note="необов'язково"
         hint="Якщо порожньо, на картці й у листі буде українська назва."
         value={typeof draft.name_en === "string" ? draft.name_en : null}
+        limit={MAX_NAME}
         error={errorAt(errors, "name_en")}
         onChange={(value) => onChange(withTop(draft, "name_en", value))}
       />
@@ -40,15 +42,15 @@ export function TextBody({ draft, onChange, errors, label = "Текст", hint }
       as="textarea"
       rows={8}
       label={label}
-      hint={hint}
       value={str(draft.text_uk)}
-      error={errorAt(errors, "text_uk")}
+      {...limited(str(draft.text_uk), MAX_TEXT, hint, errorAt(errors, "text_uk"))}
       onChange={(event) => onChange(withTop(draft, "text_uk", event.target.value))}
     />
   );
 }
 
-/** Bindings of the `data` of a draft to the fields: `useData(props).text("range")` and so on. */
+/** Bindings of the `data` of a draft to the fields: `useData(props).text("range")` and so on. A text has its limit
+ * (`dataLimit`: a long text's or a one-line value's), shown by a text field and ignored by a select. */
 export function dataBinding({ draft, onChange, errors }: FormProps) {
   const data = dataOf(draft);
   const set = (key: string) => (value: unknown) => onChange(withData(draft, key, value));
@@ -58,6 +60,7 @@ export function dataBinding({ draft, onChange, errors }: FormProps) {
       value: typeof data[key] === "string" ? (data[key] as string) : null,
       onChange: set(key),
       error: err(key),
+      limit: dataLimit(key),
     }),
     int: (key: string) => ({
       value: typeof data[key] === "number" ? (data[key] as number) : null,

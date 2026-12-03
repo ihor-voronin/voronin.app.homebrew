@@ -16,6 +16,8 @@ export const AUTOSAVE_MS = 1000;
  */
 export function useAutosave(id: string, initialRev: number) {
   const [status, setStatus] = useState<SaveStatus>("idle");
+  // Why the last save failed, when the server said (`too_large`: the draft weighs more than it takes).
+  const [failure, setFailure] = useState<ApiError | null>(null);
   const rev = useRef(initialRev);
   const pending = useRef<Draft | null>(null);
   const version = useRef(0);
@@ -36,6 +38,7 @@ export function useAutosave(id: string, initialRev: number) {
           stale.current = true;
           setStatus("stale");
         } else {
+          setFailure(error instanceof ApiError ? error : null);
           setStatus("error");
         }
         return false;
@@ -45,6 +48,7 @@ export function useAutosave(id: string, initialRev: number) {
         clearMirror(id);
       }
     }
+    setFailure(null);
     setStatus("saved");
     return true;
   }, [id]);
@@ -76,5 +80,5 @@ export function useAutosave(id: string, initialRev: number) {
     [flush],
   );
 
-  return { status, edit, flush };
+  return { status, failure, edit, flush };
 }

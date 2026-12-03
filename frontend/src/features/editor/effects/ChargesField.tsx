@@ -117,7 +117,7 @@ export function ChargesField({ value, onChange, path, errors }: ChargesFieldProp
             note="необов'язково"
             hint="Лише підказка біля лічильника: «Киньте к20: на 1 предмет розсипається на порох»."
             multiline
-            maxLength={500}
+            limit={500}
             value={typeof value.on_empty === "string" ? value.on_empty : null}
             error={err("on_empty")}
             onChange={(text) => {

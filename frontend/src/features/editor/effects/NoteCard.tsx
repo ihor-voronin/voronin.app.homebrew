@@ -24,7 +24,7 @@ export function NoteCard(props: CardProps) {
         hint="Наприклад: «+2 до КЗ проти дальніх атак», «у люті: опір холоду»."
         multiline
         required
-        maxLength={500}
+        limit={500}
         value={typeof grant.text === "string" ? grant.text : null}
         error={errorOf(props, "text")}
         onChange={(text) => onPatch({ text: text ?? undefined })}

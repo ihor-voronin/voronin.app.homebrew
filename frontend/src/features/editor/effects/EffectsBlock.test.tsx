@@ -1,10 +1,11 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { stubApi } from "../../../test/api";
 import { REFERENCE_KEYS } from "../../../test/referenceKeys";
+import { counterOf } from "../../../test/limits";
 import { renderAt } from "../../../test/render";
 import type { Errors } from "../draft";
 import { EffectsBlock } from "./EffectsBlock";
@@ -445,6 +446,16 @@ describe("EffectsBlock", () => {
     await userEvent.selectOptions(note.getByLabelText("Де на листі"), "defenses");
     await userEvent.type(note.getByLabelText("Текст примітки"), "У люті: опір холоду");
     expect(grantOf(last, 1)).toEqual({ id: newId("note"), type: "note", place: "defenses", text: "У люті: опір холоду" });
+    // The contract's caps stay (typing stops there, counted in characters), each with its counter.
+    expect(counterOf(feature.getByLabelText("Назва вміння")).textContent).toContain("5 / 120");
+    expect(counterOf(feature.getByLabelText("Що вміння робить")).textContent).toContain("15 / 4\u00a0000");
+    expect(counterOf(note.getByLabelText("Текст примітки")).textContent).toContain("До 500 символів.");
+
+    // Past the contract's limit nothing is cut: the counter shows the overflow, the contract refuses it on publish.
+    fireEvent.change(note.getByLabelText("Текст примітки"), { target: { value: "я".repeat(505) } });
+    expect(grantOf(last, 1)).toMatchObject({ text: "я".repeat(505) });
+    expect(counterOf(note.getByLabelText("Текст примітки")).textContent).toContain("505 / 500 — скоротіть на 5");
+    expect(note.getByLabelText("Текст примітки")).toHaveAttribute("aria-invalid", "true");
   });
 
   it("the coverage switch: everything from the text, or partly", async () => {

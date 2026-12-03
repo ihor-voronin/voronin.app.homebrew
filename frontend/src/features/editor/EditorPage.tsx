@@ -17,6 +17,7 @@ import { FORMS } from "./forms";
 import { clearMirror, readMirror, sameDraft } from "./mirror";
 import { draftToPreview } from "./preview";
 import { PublishDialog } from "./PublishDialog";
+import { standing } from "./stale";
 import { useAutosave } from "./useAutosave";
 
 /** The phone layout's two tabs (on a wide screen both panes show side by side and the tabs are hidden). */
@@ -25,11 +26,14 @@ const PANES = [
   ["preview", "Перегляд"],
 ] as const;
 
-/** The paths a form's fields show a problem under (the rest go into the summary): a feature's effects show theirs. */
+/** The paths a form's fields show a problem under (the rest go into the summary): a feature's name, text and effects
+ * show theirs. */
 function shownBy(draft: Draft): (path: string) => boolean {
   return (path) => {
     if (path === "name_uk" || path === "name_en" || path === "text_uk") return true;
     if (shownInFeatures(draft, path)) return true;
+    const feature = /^features\.(\d+)\.(name|text_uk)$/.exec(path);
+    if (feature) return Array.isArray(draft.features) && Number(feature[1]) < draft.features.length;
     const [root, key] = path.split(".");
     if (root === "data") return key in dataOf(draft);
     if (root === "mechanics") return key in mechanicsOf(draft);
@@ -44,7 +48,8 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
   const Form = FORMS[state.category];
   const languageLabels = useLanguageLabels(state.category);
   const [draft, setDraft] = useState<Draft>(state.draft);
-  const [problems, setProblems] = useState<FieldProblem[]>([]);
+  // The publish's problems and the draft they were found in (a length problem holds only while its field is as then).
+  const [refusal, setRefusal] = useState<{ problems: FieldProblem[]; draft: Draft }>({ problems: [], draft: state.draft });
   const [pane, setPane] = useState<"edit" | "preview">("edit");
   const [publishing, setPublishing] = useState(false);
   // A copy in this browser that the server does not have (a failed save, a closed tab): offered, never applied silently.
@@ -57,6 +62,7 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
     return mirror;
   });
   const autosave = useAutosave(id, state.draft_rev);
+  const problems = useMemo(() => standing(refusal.problems, refusal.draft, draft), [refusal, draft]);
   const errors = useMemo(() => errorsOf(problems), [problems]);
   const name = typeof draft.name_uk === "string" ? draft.name_uk.trim() : "";
   useTitle(name ? `Редактор: ${name}` : "Редактор запису");
@@ -128,6 +134,7 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
       <EditorNotices
         status={autosave.status}
         restorable={restorable !== null}
+        tooLarge={autosave.failure?.code === "too_large" ? autosave.failure.detail || autosave.failure.title : null}
         problems={problems}
         shownPaths={shownBy(draft)}
         onRestore={restore}
@@ -196,7 +203,7 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
           }
           navigate(`/e/${id}`);
         }}
-        onProblems={(found) => setProblems(inDraftPaths(found, draft))}
+        onProblems={(found) => setRefusal({ problems: inDraftPaths(found, draft), draft })}
       />
     </main>
   );

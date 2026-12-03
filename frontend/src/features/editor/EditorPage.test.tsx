@@ -191,6 +191,45 @@ describe("EditorPage", () => {
     expect(summary.queryByText("Немає обовʼязкового поля")).not.toBeInTheDocument();
   });
 
+  it("shows a feature's over-long name and text under its own fields, not in the summary", async () => {
+    const subclass = {
+      name_uk: "Шлях бурі",
+      name_en: null,
+      text_uk: "",
+      data: { class: "barbarian", level: 3 },
+      mechanics: null,
+      features: [{ name: "я".repeat(121), level: 3, text_uk: "Текст", uses: null }],
+    };
+    stubApi(
+      routes({
+        [`GET ${DRAFT}`]: { status: 200, body: { ...draftState(subclass), category: "subclass" } },
+        "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 422,
+          contentType: PROBLEM,
+          body: problemBody(422, "invalid", "Запис ще не можна опублікувати", {
+            problems: [
+              { path: "features.0.name", message: "Не довше 120 символів: зараз 121, скоротіть на 1" },
+              { path: "features.0.text_uk", message: "Не довше 20\u00a0000 символів: зараз 20\u00a0001, скоротіть на 1" },
+            ],
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    const name = await screen.findByLabelText("Назва вміння");
+    expect(name).toHaveAccessibleDescription(/121 \/ 120 — скоротіть на 1/);
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+
+    await waitFor(() => expect(name).toHaveAccessibleDescription(/Не довше 120 символів: зараз 121/));
+    expect(screen.getByLabelText("Опис")).toHaveAccessibleDescription(/Не довше 20\u00a0000 символів/);
+    const summary = within(screen.getByText("Запис ще не можна опублікувати").closest(".vo-notice") as HTMLElement);
+    expect(summary.queryByText(/Не довше/)).not.toBeInTheDocument();
+  });
+
   it("shows a taken name on the name field with the clashing name (409 name_taken)", async () => {
     const problems = [{ path: "name_uk", message: "Назва «Іскристий ланцюг» уже є у відкритому записі hb-otherentry: змініть назву", code: "name_taken" }];
     stubApi(
@@ -233,6 +272,111 @@ describe("EditorPage", () => {
     expect(localStorage.getItem(KEY)).toContain("Моя правка");
     await userEvent.click(screen.getByRole("button", { name: "Перезавантажити" }));
     expect(reload).toHaveBeenCalled();
+  });
+
+  it("drops a length problem once its field is edited: the counter and the error never disagree", async () => {
+    const long = "я".repeat(135);
+    stubApi(
+      routes({
+        [`GET ${DRAFT}`]: { status: 200, body: draftState({ ...SPELL_DRAFT, name_uk: long }) },
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 422,
+          contentType: PROBLEM,
+          body: problemBody(422, "invalid", "Запис ще не можна опублікувати", {
+            problems: [
+              { path: "name_uk", message: "Не довше 120 символів: зараз 135, скоротіть на 15", code: "too_long" },
+              { path: "data.casting_time", message: "Немає поля; невідоме значення пишіть як null" },
+            ],
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    const name = await nameField();
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+    await waitFor(() => expect(name).toHaveAccessibleDescription(/зараз 135, скоротіть на 15/));
+
+    // Still too long after an edit: the live counter and the editor's own error, not the stale «зараз 135».
+    await typeName("я".repeat(130));
+    expect(name).not.toHaveAccessibleDescription(/зараз 135/);
+    expect(name).toHaveAccessibleDescription(/130 \/ 120 — скоротіть на 10/);
+    expect(name).toHaveAttribute("aria-invalid", "true");
+
+    // Within the limit: no error at all.
+    await typeName("я".repeat(110));
+    expect(name).not.toHaveAttribute("aria-invalid");
+    expect(name).not.toHaveAccessibleDescription(/скоротіть/);
+    // A problem of another kind stays until the next publish, as before.
+    expect(screen.getByLabelText("Час накладання")).toHaveAccessibleDescription(/Немає поля/);
+  });
+
+  it("shows the contract's refusal of an over-long effect text under that field, and drops it once edited", async () => {
+    const item = {
+      name_uk: "Посох",
+      name_en: null,
+      text_uk: "Текст.",
+      data: {
+        item_type: "staff",
+        magical: true,
+        attunement: false,
+        effects: { format: 1, grants: [{ id: "note-a", type: "note", place: "defenses", text: "я".repeat(505) }], coverage: "partial" },
+      },
+      mechanics: null,
+      features: [],
+    };
+    stubApi(
+      routes({
+        [`GET ${DRAFT}`]: { status: 200, body: { ...draftState(item), category: "item" } },
+        "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 422,
+          contentType: PROBLEM,
+          body: problemBody(422, "invalid", "Запис ще не можна опублікувати", {
+            problems: [
+              { path: "data.effects.grants.0.text", message: "Не довше 500 символів: зараз 505, скоротіть на 5", code: "too_long" },
+            ],
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    const text = await screen.findByLabelText("Текст примітки");
+    expect(text).toHaveValue("я".repeat(505)); // never cut: the counter shows the overflow
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+    await waitFor(() => expect(text).toHaveAccessibleDescription(/Не довше 500 символів: зараз 505, скоротіть на 5/));
+
+    fireEvent.change(text, { target: { value: "я".repeat(400) } });
+
+    expect(text).not.toHaveAccessibleDescription(/Не довше/);
+    expect(text).not.toHaveAttribute("aria-invalid");
+    expect(text).toHaveAccessibleDescription(/400 \/ 500/);
+  });
+
+  it("says plainly when a draft is too big to save", async () => {
+    stubApi(
+      routes({
+        [`PUT ${DRAFT}`]: {
+          status: 413,
+          contentType: PROBLEM,
+          body: problemBody(413, "too_large", "Чернетка завелика", {
+            detail: "Чернетка займає 300 КБ, а можна не більше 256 КБ. Скоротіть текст.",
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    await typeName("Нова назва");
+
+    expect(await screen.findByText("Чернетка завелика")).toBeInTheDocument();
+    expect(screen.getByText(/Чернетка займає 300 КБ, а можна не більше 256 КБ/)).toBeInTheDocument();
+    expect(screen.getByText(/Зміни лишилися в цьому браузері/)).toBeInTheDocument();
   });
 
   it("restores an unsaved draft from localStorage after a failed save", async () => {
