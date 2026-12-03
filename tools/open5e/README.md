@@ -84,7 +84,7 @@ the spell consumes`, where the material text does not say them already), `durati
 concentration spells), `classes` (`srd_wizard` → `wizard`; other class keys dropped; where v2 lists none, Open5e
 v1's `dnd_class` of the spell with the same name, level and school in the same book (a v1 list holding under 90%
 of a v2 book's spells by name and level stops the run; a spell v1 does not match gets a remark), `Sorceror` read as sorcerer, a word naming
-no dnd-sheet class (A5E's Herald) reported, not taken; none → null), `at_higher_levels`
+no dnd-sheet class (A5E's Herald) reported, not taken; none → null; where v2 lists classes without Paladin and v1's `dnd_class` names it, Paladin is added, no other v1 class: v2's lists come from a v1 field with no paladin list), `at_higher_levels`
 (`higher_level`; when a book gives none, Open5e's per-level option texts as a list). Not copied: `target_type`,
 `target_count`, `range` (number), `shape_*`, `saving_throw_ability`, `attack_roll`, `damage_roll`, `damage_types` and
 the options' numbers — Open5e's machine-readable restatement of the description, which is kept whole.

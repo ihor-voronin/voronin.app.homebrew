@@ -38,7 +38,8 @@ INCLUDED = (
 )
 #: Open5e v1's document (`/v1/documents/` `slug`) for a taken v2 document whose spells v2 lists without classes:
 #: `map.py` takes a spell's classes from v1's `dnd_class` of the same spell (same name and level) of this document,
-#: and only where v2's `classes` is empty. Matched on `/v1/documents/` (2026-12-03):
+#: where v2's `classes` is empty, and (only Paladin) where v2 lists classes without it.
+#: Matched on `/v1/documents/` (2026-12-03):
 #: - `dmag` «Deep Magic 5e», `v2_related_key` `deepm` (v2 «Deep Magic for 5th Edition»; the same store page);
 #: - `toh` «Tome of Heroes», `v2_related_key` `toh` (the same title);
 #: - `a5e` «Level Up Advanced 5e», `v2_related_key` `a5e` (no such v2 document: v2 splits A5E into `a5e-ag`,
