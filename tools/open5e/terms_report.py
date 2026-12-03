@@ -23,12 +23,13 @@ hand-written notes (`translation/terms-report-notes.md`, appended verbatim).
 stays byte for byte) and prints what changed and the dnd spells the batches mention that the table lacks. A mention
 is the spell's English name (or its SRD name, `common.SRD_SPELL_NAMES`) in an English text written as a spell's name:
 in italics or starred (`*magic weapon*`, Open5e's mark), as a link, before «spell»/«cantrip» or «(N charges)»
-(`frostbite* (5 charges)` too), after «cast», as a name of «A or B spell» («a true resurrection or wish spell»; not a
-school: «a divination or transmutation spell»), or as a whole item of a list of spells to its clause's end: after
-«cast» («cast cure wounds, lesser restoration, or protection from poison»), after «spells …:» and «spells like»; a
-name of two words or more also after «such as» or «enchanted with», in title case as dnd writes it (`Magic Weapon`)
-(not inside a longer capitalised name: «Mass Faerie Fire») and in sentence case at a sentence's start before a verb
-(«Remove curse functions …»). Never as a plain phrase («this magic weapon», «the plant growth»).
+(`frostbite* (5 charges)` too) or «(DC …», after «cast» or «successful», as a name of «A or B spell» («a true
+resurrection or wish spell»; not a school: «a divination or transmutation spell») or «A, B, or similar magic», or as
+a whole item of a list of spells to its clause's end: after «cast» («cast cure wounds, lesser restoration, or
+protection from poison»), after «spells …:» and «spells like»; a name of two words or more also after «such as» or
+«enchanted with», in title case as dnd writes it (`Magic Weapon`; not inside a longer capitalised name: «Mass Faerie
+Fire») and in sentence case at a sentence's start before a verb («Remove curse functions …»). Never as a plain phrase
+(«this magic weapon», «the plant growth»).
 """
 
 import argparse
@@ -491,18 +492,23 @@ ITEM_AFTER = re.compile(r"\*?(?:\s*\([^)]*\))?(?:\s*(?:[,.;:\n]|$)|\s+(?:or|and)
 #: A sentence's start, where a name of two words or more counts in sentence case («Remove curse functions …») when a
 #: verb follows (`SENTENCE_VERB`; «Magic weapon or not» is no mention).
 SENTENCE_START = r"(?:^|(?<=[.!?]\s)|(?<=\n)|(?<=\|\s)|(?<=\*\*))"
-SENTENCE_VERB = r"(?:may|might|can|cannot|could|will|would|does|is|has|ends|functions|works|removes|and\s+comparable)"
+SENTENCE_VERB = (
+    r"(?:may|might|can|cannot|could|will|would|does|is|has|ends|functions|works|removes|cast|and\s+comparable)"
+)
+#: The end of «A, B, or similar magic» («removed by dispel magic, greater restoration, or more powerful magic»).
+SIMILAR_MAGIC = r"\s+or\s+(?:similar|comparable|more\s+powerful|other)\s+magic\b"
 #: Words that make «A or <word> spell» a generic spell, not a second name («the magic weapon or any spell», «a
 #: divination or transmutation spell»: the schools).
 NOT_A_NAME = (
     r"(?:any|another|other|this|that|its|your|their|a|an|the"
     r"|abjuration|conjuration|divination|enchantment|evocation|illusion|necromancy|transmutation)\b"
 )
-#: What stands before the first name of «A or B spell»: the text's start, a comma, an article, a preposition, «or»,
-#: «and» («by means of a true resurrection or wish spell»; not «true» before «resurrection»).
+#: What stands before the first name of «A or B spell» or «A, B, or similar magic»: the text's start, a comma, an
+#: article, a preposition, «or», «and» («by means of a true resurrection or wish spell»; not «true» before
+#: «resurrection»).
 COORDINATION_BEFORE = (
     "(?:^|"
-    + "|".join(rf"(?<=\b{word}\s)" for word in ("a", "an", "the", "by", "of", "with", "or", "and", "like"))
+    + "|".join(rf"(?<=\b{word}\s)" for word in ("a", "an", "the", "by", "of", "with", "until", "or", "and", "like"))
     + r"|(?<=,\s))"
 )
 NAME_WORD = r"[\w’'/-]+"
@@ -524,7 +530,8 @@ class _Mention:
 
     #: The name anywhere, in any case (an underscore is no letter: `_mass heal_`).
     anywhere: re.Pattern[str]
-    #: Where it reads as the spell by itself: italics, a link, before «spell» or «(N», after «cast», «A or B spell».
+    #: Where it reads as the spell by itself: italics, a link, before «spell», «(N» or «(DC», after «cast» or
+    #: «successful», «A or B spell», «A or similar magic».
     spoken: re.Pattern[str]
     #: Title case and sentence case at a sentence's start before a verb (a name of two words or more), else `None`.
     title: re.Pattern[str] | None
@@ -541,11 +548,13 @@ class _Mention:
         spoken = re.compile(
             rf"[*_]{spell}[*_]"
             rf"|\[{spell}\]\("
-            rf"|(?<!\w){spell}\*?(?=\s+(?:spells?|cantrips?)\b|\s+\(\d)"
+            rf"|(?<!\w){spell}\*?(?=\s+(?:spells?|cantrips?)\b|\s+\((?:\d|DC\b))"
+            rf"|(?<=\bsuccessful\s){spell}(?!\w)"
             rf"|(?<=\bcast\s){spell}(?!\w)|(?<=\bcasts\s){spell}(?!\w)|(?<=\bcasting\s){spell}(?!\w)"
             rf"|(?<=\bcast\sthe\s){spell}(?!\w)|(?<=\bcasts\sthe\s){spell}(?!\w)"
             rf"|{COORDINATION_BEFORE}{spell}(?={listed}\s+(?:or|and)\s+(?:an?\s+|the\s+)?(?!{NOT_A_NAME})"
-            rf"{NAME_WORD}(?:\s+{NAME_WORD}){{0,3}}?\s+(?:spells?|cantrips?)\b)",
+            rf"{NAME_WORD}(?:\s+{NAME_WORD}){{0,3}}?\s+(?:spells?|cantrips?)\b)"
+            rf"|{COORDINATION_BEFORE}{spell}(?={listed}{SIMILAR_MAGIC})",
             re.IGNORECASE,
         )
         one_word = len(re.findall(r"\w+", name)) == 1

@@ -287,11 +287,11 @@ rules:
 the counts that changed and the dnd spells (`translation/names/spells.json`) the batches mention that the table does
 not list. A mention is the spell's English name, or its SRD name (`SRD_SPELL_NAMES`: «floating disk» is Tenser's), in
 an English text, only where it reads as the spell: in italics or starred (`*magic weapon*`, `_mass heal_`), as a link,
-before «spell», «cantrip» or «(N charges)» (`frostbite* (5 charges)` too), after «cast», as a name of «A or B spell»
-(«a true resurrection or wish spell»; a school, «a divination or transmutation spell», is none), or as a whole item of
-a list of spells up to its clause's end — after «cast» («cast cure wounds, lesser restoration, or protection from
-poison»), «spells …:» («the following spells: daylight, bless, …») and «spells like»; a name of two words or more
-also after «such as» and «enchanted with», in title case as dnd writes it (`Magic Weapon`; not inside a longer
+before «spell», «cantrip», «(N charges)» (`frostbite* (5 charges)` too) or «(DC …», after «cast» or «successful», as a
+name of «A or B spell» («a true resurrection or wish spell»; a school, «a divination or transmutation spell», is none)
+or of «A, B, or similar magic», or as a whole item of a list of spells up to its clause's end — after «cast» («cast
+cure wounds, lesser restoration, or protection from poison»), «spells …:» («the following spells: daylight, bless, …»)
+and «spells like»; a name of two words or more also after «such as» and «enchanted with», in title case as dnd writes it (`Magic Weapon`; not inside a longer
 capitalised name, «Mass Faerie Fire», «Conjure Fey Hound») and in sentence case at a sentence's start before a verb
 («Remove curse functions …»). A plain phrase is no mention: «this magic weapon», «the plant growth» are not the
 spells. Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.

@@ -349,6 +349,11 @@ SHADOW = (
         ("Symbol", UNCORRUPTED),
         ("Continual Flame", CHARLATAN),  # «enchanted with A»
         ("Major Image", SHADOW),  # «such as A or B»
+        ("Dispel Magic", "Most effects can be removed by dispel magic, greater restoration, or more powerful magic."),
+        ("Greater Restoration", "The corruption can be removed with greater restoration or similar magic."),
+        ("Remove Curse", "The effect is permanent until remove curse or similar magic is cast on the target."),
+        ("Dispel Magic", "A successful dispel magic (DC 13) cast on you awakens you."),  # «(DC …», «successful …»
+        ("Remove Curse", "You can end the spell early. Remove curse cast at the spell's level also ends the spell."),
     ],
 )
 def test_a_spell_context_covers_a_list_of_names(name, english):
