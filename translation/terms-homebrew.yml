@@ -5394,8 +5394,10 @@ dnd_spells:
   uk: Вогняний удар
   referenced: 2
 - en: Flaming Sphere
-  uk: Палаюча сфера
+  uk: Вогняна сфера
   referenced: 2
+  variants:
+  - палаюча сфера
 - en: Flesh to Stone
   uk: Плоть у камінь
   referenced: 1
@@ -5653,8 +5655,10 @@ dnd_spells:
   uk: Сповільнення
   referenced: 3
 - en: Spare the Dying
-  uk: Догляд за помираючим
+  uk: Догляд за смертельно пораненим
   referenced: 3
+  variants:
+  - догляд за помираючим
 - en: Speak with Animals
   uk: Розмова з тваринами
   referenced: 4
@@ -5685,6 +5689,12 @@ dnd_spells:
 - en: Teleport
   uk: Телепортація
   referenced: 2
+- en: Tenser’s Floating Disk
+  uk: Завислий диск Тензера
+  referenced: 2
+  variants:
+  - літаючий диск Тензера
+  note: referenced пораховано вручну (item/vom-022, item/vom-023; англійською там «floating disk»).
 - en: Thaumaturgy
   uk: Чудотворство
   referenced: 1

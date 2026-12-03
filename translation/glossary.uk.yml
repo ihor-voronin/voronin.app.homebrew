@@ -508,6 +508,16 @@ terms:
   avoid:
   - '[Рр]ейтинг\w* небезпеки'
   - '[Рр]ів(?:ень|ня|нем) небезпеки'
+- id: damage.piercing
+  en: Piercing (damage)
+  uk: Колотий
+  source: own
+  citation: null
+  status: draft
+  note: 'Колотий урон. «Колючий» — про колючки й шипи, не тип урону («колючий диявол» — назва істоти).'
+  avoid:
+  - '[Кк]олюч\w* урон'
+  - '[Дд]робильн\w*, колюч'
 - id: senses.darkvision
   en: Darkvision
   uk: Темний зір

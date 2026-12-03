@@ -546,17 +546,27 @@ def test_russianisms_are_reported(russianism, fixed):
 
 
 def test_a_dnd_sheet_name_is_never_a_forbidden_word():
-    # «Бойовий заклинатель» (War Caster) and «Палаюча сфера» (Flaming Sphere) are dnd-sheet's names.
-    assert one_uk(text(f"{TEXT_UK} Риса «Бойовий заклинатель» і закляття палаюча сфера.")) == []
+    # «Бойовий заклинатель» (War Caster) is dnd-sheet's name; «Вогняна сфера» (Flaming Sphere) too.
+    assert one_uk(text(f"{TEXT_UK} Риса «Бойовий заклинатель» і закляття вогняна сфера.")) == []
 
 
 def test_a_declined_dnd_sheet_name_is_never_a_forbidden_word():
-    declined = "Завдяки рисі бойового заклинателя ви чаруєте палаючу сферу або літаючий диск Тензера з палаючої сфери"
+    declined = "Завдяки рисі бойового заклинателя ви, як і всі з бойових заклинателів, чаруєте вогняну сферу"
     assert one_uk(text(f"{TEXT_UK} {declined}.")) == []
 
 
+@pytest.mark.parametrize(
+    "dropped", ["палаючу сферу", "літаючий диск Тензера", "догляд за помираючим", "надихаючого лідера"]
+)
+def test_a_name_dnd_sheet_has_renamed_is_no_longer_exempt(dropped):
+    # dnd-sheet 30fd265 renamed Flaming Sphere, Tenser's Floating Disk, Spare the Dying and Inspiring Leader.
+    found = one_uk(text(f"{TEXT_UK} Ви чаруєте {dropped}."))
+    assert len(found) == 1
+    assert "— пишіть" in found[0]
+
+
 def test_a_forbidden_word_outside_a_name_is_still_reported():
-    found = one_uk(text(f"{TEXT_UK} Палаючий вогонь лиже палаючу сферу."))
+    found = one_uk(text(f"{TEXT_UK} Палаючий вогонь лиже бойового заклинателя."))
     assert len(found) == 1
     assert found[0].startswith("deepm_abhorrent-apparition: draft.text_uk: «Палаючий» — пишіть")
 
