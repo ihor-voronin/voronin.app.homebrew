@@ -8,7 +8,8 @@
 
 /** `name_uk`, `name_en`, a feature's `name`. */
 export const MAX_NAME = 120;
-/** Every one-line string of `data` or `mechanics`: a top-level value, or a string in a top-level list. */
+/** Every other string of `data` or `mechanics`: a top-level value, an item of a word list (each counted on its own),
+ * a string nested in an object (a starting-equipment item's name, a multiclass proficiency). */
 export const MAX_SHORT = 300;
 /** `text_uk`, a feature's `text_uk` and the long texts of `data` (`LONG_TEXT_KEYS`). */
 export const MAX_TEXT = 20_000;
@@ -20,6 +21,9 @@ export const dataLimit = (key: string): number => (LONG_TEXT_KEYS.includes(key) 
 
 /** Characters as the server counts them (Python `len`): code points, so an emoji is one. */
 export const lengthOf = (text: string): number => Array.from(text).length;
+
+/** An own language's text as dnd-sheet (and the server's contract check) counts it: without the spaces at its ends. */
+export const trimmedLength = (text: string): number => lengthOf(text.trim());
 
 /** «20 000»: thousands with a no-break space, as the server's messages write them. */
 export const formatCount = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
