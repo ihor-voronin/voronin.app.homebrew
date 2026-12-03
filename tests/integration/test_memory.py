@@ -1,6 +1,6 @@
 """The list paths under the production memory limit (N1, `pytest -m integration`): one author with
 `HOMEBREW_MEMORY_ENTRIES` (default 200, the per-author cap) entries whose drafts are near the 256 KB limit, all
-published (each version ~0.5 MB: the text is both `text_uk` and `text_en`), written as an older release left them
+published, written as an older release left them
 (a stored draft hash under another build key; on an image from before N1, no hash at all), so the first `/mine`
 recomputes every hash, as it does after any release that changes the build.
 
@@ -13,6 +13,12 @@ body, then 304, then three bodies at once) and `/api/v1/versions/latest` for eve
 OOM-killed; the cgroup's memory is sampled during each call and logged (`-o log_cli=true --log-cli-level=INFO`, or
 written to the file `HOMEBREW_MEMORY_REPORT` names). `HOMEBREW_MEMORY_IMAGE` runs the same load against another
 image (e.g. one built from an older commit, to compare); `HOMEBREW_MEMORY_CALLS` picks the calls.
+
+Each entry is a class (`near_max_class`): a draft near 256 KB within every length limit (`limits.py`: a text is at
+most 20 000 characters) takes the author's text and several feature texts, which only a class, subclass or species
+has; a class is not name-checked, so all 200 can be public under one name. Its version is ~0.7 MB (the author's text
+and the features' are both `text_uk` and `text_en`, and each feature's text is in `data.homebrew.features` too), a
+heavier load than the spell of before the limits (~0.5 MB).
 """
 
 from __future__ import annotations
@@ -39,8 +45,9 @@ from publishing.dnd_keys import DndKey
 
 from homebrew.authoring.application.service import MAX_DRAFT_BYTES
 from homebrew.authoring.domain.build import build_compendium, build_mechanics, normalize_data
-from homebrew.authoring.domain.draft import Draft
+from homebrew.authoring.domain.draft import Draft, Feature
 from homebrew.authoring.domain.entry import content_hash
+from homebrew.authoring.domain.limits import MAX_TEXT, length_problems
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.catalog.application.service import PAGE_SIZE
 from homebrew.catalog.domain.catalog import CatalogQuery
@@ -55,7 +62,10 @@ IMAGE = os.environ.get("HOMEBREW_MEMORY_IMAGE", "homebrew:local")
 ENTRIES = int(os.environ.get("HOMEBREW_MEMORY_ENTRIES", "200"))
 #: Which calls to make (to measure one path alone against an image where an earlier one is fatal).
 CALLS = os.environ.get("HOMEBREW_MEMORY_CALLS", "catalog,catalog_api,mine,library_me,dnd_library,latest").split(",")
-SPELL = Path(__file__).resolve().parents[1] / "authoring" / "fixtures" / "spell.json"
+CLASS = Path(__file__).resolve().parents[1] / "authoring" / "fixtures" / "class.json"
+CATEGORY = "class"
+#: The seeded entries' name: the catalog search below finds it by a word form («ланцюгом»).
+NAME = "Іскристий ланцюг"
 SUB = "sub-memory"
 #: Production's `mem_limit` (deploy/compose.yml) and the peak this load must stay under.
 LIMIT = "160m"
@@ -64,14 +74,34 @@ MIB = 1024 * 1024
 KEY = DndKey("k-memory")
 
 
-def near_max_spell() -> Draft:
-    """The spell fixture with its text grown to just under `MAX_DRAFT_BYTES` of JSON (Cyrillic: 2 bytes a char)."""
-    base = Draft.from_json(json.loads(SPELL.read_text(encoding="utf-8")))
-    room = MAX_DRAFT_BYTES - len(json.dumps(base.to_json(), ensure_ascii=False).encode()) - 64
-    unit = "Ланцюг іскор перескакує між трьома істотами. ".encode()
-    filler = (unit * (room // len(unit) + 1))[:room].decode("utf-8", "ignore")
-    draft = replace(base, text_uk=base.text_uk + filler)
-    assert MAX_DRAFT_BYTES - 1024 < len(json.dumps(draft.to_json(), ensure_ascii=False).encode()) <= MAX_DRAFT_BYTES
+#: How close to `MAX_DRAFT_BYTES` a seeded draft is.
+NEAR = 16 * 1024
+_UNIT = "Ланцюг іскор перескакує між трьома істотами. "
+
+
+def _text(chars: int) -> str:
+    return (_UNIT * (chars // len(_UNIT) + 1))[:chars]
+
+
+def _size(draft: Draft) -> int:
+    return len(json.dumps(draft.to_json(), ensure_ascii=False).encode())
+
+
+def near_max_class() -> Draft:
+    """The class fixture named `NAME`, its text and its features' texts grown until the draft's JSON is just under
+    `MAX_DRAFT_BYTES` (Cyrillic: 2 bytes a char), each text within `MAX_TEXT` characters: the author's text, then a
+    feature of `MAX_TEXT` at a time, the last one as long as what is left."""
+    base = Draft.from_json(json.loads(CLASS.read_text(encoding="utf-8")))
+    draft = replace(base, name_uk=NAME, text_uk=_text(MAX_TEXT), features=base.features[:1])
+    while (room := MAX_DRAFT_BYTES - _size(draft) - 256) > 1024:  # 256: a feature's own keys
+        chars = MAX_TEXT
+        while len(_text(chars).encode()) > room:
+            chars = chars * room // len(_text(chars).encode()) - 1
+        level = min(len(draft.features) + 1, 20)
+        feature = Feature(f"Вміння {len(draft.features) + 1}", level, _text(chars))
+        draft = replace(draft, features=(*draft.features, feature))
+    assert MAX_DRAFT_BYTES - NEAR < _size(draft) <= MAX_DRAFT_BYTES, _size(draft)
+    assert length_problems(draft) == []
     return draft
 
 
@@ -153,7 +183,7 @@ def seed(owner_url: str, token: str, count: int) -> list[str]:
     creations at 50 a day): drafts near the size limit, each with its built version, and the right draft hash
     stored under another release's build key (so it does not count)."""
     contract = JsonFormatContract.load(repo_contract_dir())
-    draft = near_max_spell()
+    draft = near_max_class()
     draft_json = Jsonb(draft.to_json())
     start = datetime(2026, 11, 1, tzinfo=UTC)
     ids: list[str] = []
@@ -165,18 +195,18 @@ def seed(owner_url: str, token: str, count: int) -> list[str]:
         )
         for n in range(count):
             entry_id = new_entry_id()
-            compendium = build_compendium(entry_id, "spell", draft)
-            compendium["data"] = normalize_data(compendium["data"], contract.data_keys("spell"))
-            mechanics = build_mechanics(entry_id, "spell", draft)
+            compendium = build_compendium(entry_id, CATEGORY, draft)
+            compendium["data"] = normalize_data(compendium["data"], contract.data_keys(CATEGORY))
+            mechanics = build_mechanics(entry_id, CATEGORY, draft)
             with conn.transaction():
                 conn.execute(
                     "INSERT INTO entries (id, author_sub, category, draft, latest_version, created_at) "
-                    "VALUES (%s, %s, 'spell', %s, 1, %s)",
-                    (entry_id, SUB, draft_json, start + timedelta(minutes=n)),
+                    "VALUES (%s, %s, %s, %s, 1, %s)",
+                    (entry_id, SUB, CATEGORY, draft_json, start + timedelta(minutes=n)),
                 )
                 conn.execute(
                     "INSERT INTO entry_versions (entry_id, n, compendium, mechanics, hash) VALUES (%s, 1, %s, %s, %s)",
-                    (entry_id, Jsonb(compendium), None, content_hash(compendium, mechanics)),
+                    (entry_id, Jsonb(compendium), Jsonb(mechanics), content_hash(compendium, mechanics)),
                 )
             ids.append(entry_id)
         has_build = conn.execute(
@@ -260,7 +290,7 @@ def make_public(app: App, cookie: dict[str, str]) -> str:
     # The rows the app wrote, searched as the app does (the HTTP route belongs to the catalog API's task).
     store = PostgresCatalogStore(lambda: psycopg.connect(app.owner_url), lemmas)
     assert store.ids() == set(app.ids)
-    page = store.search(CatalogQuery(q="ланцюгом"), PAGE_SIZE)  # the fixture's «Іскристий ланцюг», a word form
+    page = store.search(CatalogQuery(q="ланцюгом"), PAGE_SIZE)  # `NAME`, «Іскристий ланцюг», by a word form
     assert page.total == len(app.ids) and len(page.items) == min(PAGE_SIZE, len(app.ids)), page.total
     return f"{len(app.ids)} rows; search «ланцюгом»: {page.total} hits"
 
@@ -279,7 +309,7 @@ def catalog_api(app: App, cookie: dict[str, str]) -> str:
         assert status == 200, body[:500]
         status, _, body = get(f"{app.url}/api/v1/catalog?page=2", {})
         assert status == 401 and json.loads(body)["code"] == "sign_in_required", body[:300]
-        status, _, body = get(f"{app.url}/api/v1/catalog?page=2&kind=spell&level=1", cookie)
+        status, _, body = get(f"{app.url}/api/v1/catalog?page=2&kind=class", cookie)
         assert status == 200, body[:500]
     for wildcard in ("%25", "_", "%5C", "%25%25"):  # `%`, `_`, `\`: literal text, never everything, never a 500
         status, _, body = get(f"{app.url}/api/v1/catalog?q={wildcard}", {})
