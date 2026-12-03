@@ -8,6 +8,7 @@ font conversion: the fonts are the `.ttf` files in `fonts/`.
 """
 
 import io
+import logging
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -28,6 +29,8 @@ from homebrew.cards.infrastructure.markdown_text import (
     starts_table,
     unglued,
 )
+
+logger = logging.getLogger("homebrew.cards")
 
 WIDTH, HEIGHT = 750, 1050
 
@@ -120,7 +123,10 @@ class PillowCardRenderer:
             """Every string of the card is drawn through here: only what `_drawable` allows."""
             safe = _drawable(value, font)
             if safe:
-                draw.text(xy, safe, font=font, fill=fill)
+                try:
+                    draw.text(xy, safe, font=font, fill=fill)
+                except LAYOUT_ERRORS:
+                    logger.warning("card %s: a string Pillow cannot draw is left out", card.entry_id, exc_info=True)
 
         text((LEFT, SUBTITLE_Y), layout.subtitle, load_font("sans", True, 24), ACCENT)
         title = load_font("title", True, 54)
@@ -159,7 +165,7 @@ class PillowCardRenderer:
     def layout(self, card: CardContent) -> Layout:
         title_font = load_font("title", True, 54)
         title_lines = _fit(
-            _wrap(_clean(card.name).replace("\n", " "), title_font, TEXT_WIDTH),
+            _wrap(_clean(card.name), title_font, TEXT_WIDTH),
             TITLE_MAX_LINES,
             title_font,
             TEXT_WIDTH,
@@ -176,9 +182,7 @@ class PillowCardRenderer:
         y = rule_1 + 20
         for row in rows:
             width = int(RIGHT - fact_x)
-            lines = _fit(
-                _wrap(_clean(row.value).replace("\n", " "), value_font, width), FACT_MAX_LINES, value_font, width
-            )
+            lines = _fit(_wrap(_clean(row.value), value_font, width), FACT_MAX_LINES, value_font, width)
             for i, text in enumerate(lines):
                 fact_lines.append(FactLine(f"{row.label}:" if i == 0 else None, text, y))
                 y += FACT_LINE
@@ -199,7 +203,7 @@ class PillowCardRenderer:
             text_lines=text_lines,
             text_width=TEXT_WIDTH,
             text_limit=text_limit,
-            footer=_clean(footer(card)).replace("\n", " "),  # the author's name is the author's text too
+            footer=_clean(footer(card)),  # the author's name is the author's text too
             credit=credit,
         )
 
@@ -227,16 +231,28 @@ def sorted_box(x0: int, y0: int, x1: int, y1: int) -> tuple[int, int, int, int]:
 #: renders a drawn string as one bitmap of its box first: 20 000 marks asked for 260 megapixels.
 MAX_MARKS = 2
 
+#: Every line and paragraph break `str.splitlines` knows, `\r\n` as one. Pillow draws a string holding one as several
+#: lines, and with libraqm (Linux) cannot measure or draw it at all (`RuntimeError: raqm_layout() failed`).
+_BREAKS = re.compile(r"\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]")
+#: The breaks between the lines of the author's text (`_blocks`), as the card page reads them.
+_NEWLINES = re.compile(r"\r\n|\r|\n")
+#: What Pillow raises when it cannot lay out or rasterise a string: that string is left out, not the whole card.
+LAYOUT_ERRORS = (RuntimeError, ValueError, OSError)
+
+
+def _one_line(text: str) -> str:
+    """`text` with every line or paragraph break and tab as a space: a string the card draws is always one line."""
+    return _BREAKS.sub(" ", text).replace("\t", " ")
+
 
 def _clean(text: str) -> str:
-    """No control or invisible format characters (they draw as boxes or break measuring); tabs become spaces; at most
-    `MAX_MARKS` combining marks on a character, the rest dropped."""
-    text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\t", " ")
+    """One line of the card as it may be measured and drawn (`_one_line`); no control or invisible format characters
+    (they draw as boxes or break measuring); at most `MAX_MARKS` combining marks on a character, the rest dropped."""
     kept: list[str] = []
     marks = 0
-    for char in text:
+    for char in _one_line(text):
         category = unicodedata.category(char)
-        if char != "\n" and category in ("Cc", "Cf", "Cs"):
+        if category in ("Cc", "Cf", "Cs"):
             continue
         if category in ("Mn", "Me"):
             marks += 1
@@ -248,19 +264,31 @@ def _clean(text: str) -> str:
     return "".join(kept)
 
 
+def _clean_lines(text: str) -> list[str]:
+    """The lines of the author's text, each `_clean`: only LF, CRLF and CR break it, as before; any other break is
+    a space within its line."""
+    return [_clean(line) for line in _NEWLINES.split(text)]
+
+
 def _drawable(text: str, font: ImageFont.FreeTypeFont) -> str | None:
-    """`text` as it may be drawn, or None: Pillow renders a string as one bitmap of its box, so a box wider than the
-    card or taller than three font sizes (a layout this card never makes) is drawn without its combining marks, and
-    not at all if that does not help. Measuring the box allocates nothing."""
+    """`text` as it may be drawn, or None: always one line (`_one_line`). Pillow renders a string as one bitmap of its
+    box, so a box wider than the card or taller than three font sizes (a layout this card never makes) is drawn
+    without its combining marks, and not at all if that does not help. Measuring the box allocates nothing. A string
+    Pillow cannot lay out (`LAYOUT_ERRORS`) is not drawn either."""
 
     def fits(candidate: str) -> bool:
         left, top, right, bottom = font.getbbox(candidate)
         return right - left <= WIDTH and bottom - top <= 3 * font.size
 
-    if fits(text):
-        return text
-    bare = "".join(char for char in text if unicodedata.category(char) not in ("Mn", "Me"))
-    return bare if fits(bare) else None
+    text = _one_line(text)
+    try:
+        if fits(text):
+            return text
+        bare = "".join(char for char in text if unicodedata.category(char) not in ("Mn", "Me"))
+        return bare if fits(bare) else None
+    except LAYOUT_ERRORS:
+        logger.warning("a string Pillow cannot lay out is left out of a card", exc_info=True)
+        return None
 
 
 #: Its closing `#`s are cut in code (`_heading`): a lazy group before `\s*#*\s*$` backtracks cubically.
@@ -312,7 +340,7 @@ def _blocks(markdown: str) -> list[tuple[list[Run], bool, bool]]:
 
     gap = False
     table = False
-    lines = unglued([_QUOTE.sub("", raw) for raw in _clean(markdown[:MAX_TEXT_CHARS]).split("\n")])
+    lines = unglued([_QUOTE.sub("", raw) for raw in _clean_lines(markdown[:MAX_TEXT_CHARS])])
     for index, line in enumerate(lines):
         if not line.strip() or _RULE.match(line):
             flush()

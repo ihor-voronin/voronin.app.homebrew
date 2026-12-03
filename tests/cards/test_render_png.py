@@ -131,6 +131,105 @@ def test_a_string_too_large_to_draw_safely_is_not_drawn() -> None:
     assert _drawable("x" * 5000, font) is None  # wider than the card: never rendered as one bitmap
 
 
+#: Every character `str.splitlines` breaks at: with libraqm (Linux) Pillow cannot lay out a string that holds one
+#: (`RuntimeError: raqm_layout() failed`), so none may reach a drawn or measured single line.
+SEPARATORS = ["\n", "\r", "\r\n", "\v", "\f", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029"]
+SEPARATOR_NAMES = ["LF", "CR", "CRLF", "VT", "FF", "FS", "GS", "RS", "NEL", "LS", "PS"]
+
+
+def drawn_strings(layout) -> list[str]:
+    return [
+        layout.subtitle,
+        *layout.title_lines,
+        *(fact.text for fact in layout.fact_lines),
+        *(fact.label for fact in layout.fact_lines if fact.label),
+        *(text for line in layout.text_lines for text, _ in line.runs),
+        layout.credit or "",
+        layout.footer,
+    ]
+
+
+@pytest.mark.parametrize("separator", SEPARATORS, ids=SEPARATOR_NAMES)
+def test_a_line_or_paragraph_separator_anywhere_on_the_card_is_a_space(separator: str) -> None:
+    """An item's rarity is any lowercase string (the subtitle), the author's name, the import's credit, a fact value
+    and the title may all hold one: the card still draws, each as one line."""
+    content = card(
+        text=f"Перший{separator}другий",
+        category="item",
+        data={"rarity": f"рідкісний{separator}x", "attunement": f"так{separator}ні"},
+        name=f"Назва{separator}друга",
+        author=f"Аліса{separator}Боб",
+        credit=f"OGL-1.0a{separator}Джерело",
+    )
+    renderer = PillowCardRenderer()
+
+    layout = renderer.layout(content)
+    png = renderer.render(content)
+
+    assert Image.open(io.BytesIO(png)).size == (WIDTH, HEIGHT)
+    for text in drawn_strings(layout):
+        assert not any(char in text for char in "".join(SEPARATORS)), repr(text)
+    assert layout.subtitle == "Предмет · рідкісний x"
+    assert layout.footer == "homebrew.voronin.app · Аліса Боб · v1"
+    assert layout.credit == "OGL-1.0a Джерело"
+
+
+@pytest.mark.parametrize("separator", ["\n", "\r\n", "\r"], ids=["LF", "CRLF", "CR"])
+def test_the_body_still_breaks_lines_at_a_newline(separator: str) -> None:
+    layout = PillowCardRenderer().layout(card(text=f"Перший{separator}другий{separator}{separator}Новий абзац"))
+
+    assert [line.text for line in layout.text_lines] == ["Перший", "другий", "Новий абзац"]
+    assert layout.text_lines[2].y - layout.text_lines[1].bottom > 0  # the blank line is a paragraph gap
+
+
+@pytest.mark.parametrize("separator", ["\u2028", "\u2029", "\v", "\f", "\x85"], ids=["LS", "PS", "VT", "FF", "NEL"])
+def test_another_separator_in_the_body_is_a_space(separator: str) -> None:
+    layout = PillowCardRenderer().layout(card(text=f"Перший{separator}другий"))
+
+    assert [line.text for line in layout.text_lines] == ["Перший другий"]
+
+
+class FailingFont:
+    """A font whose layout fails as Pillow's does with libraqm for a string it cannot shape."""
+
+    size = 26
+
+    def __init__(self, error: Exception) -> None:
+        self.error = error
+
+    def getbbox(self, text: str) -> tuple[int, int, int, int]:
+        raise self.error
+
+
+@pytest.mark.parametrize("error", [RuntimeError("raqm_layout() failed"), ValueError("bad"), OSError("raster")])
+def test_a_string_pillow_cannot_lay_out_is_skipped(error: Exception) -> None:
+    assert _drawable("рядок", FailingFont(error)) is None
+
+
+def test_a_bug_in_measuring_is_not_swallowed() -> None:
+    with pytest.raises(TypeError):
+        _drawable("рядок", FailingFont(TypeError("a bug")))
+
+
+def test_a_string_pillow_fails_to_draw_is_skipped_and_the_rest_drawn(monkeypatch: pytest.MonkeyPatch) -> None:
+    drawn: list[str] = []
+    original = ImageDraw.ImageDraw.text
+
+    def text(self, xy, value, *args, **kwargs):
+        if "Аліса" in value:
+            raise RuntimeError("raqm_layout() failed")
+        drawn.append(value)
+        return original(self, xy, value, *args, **kwargs)
+
+    monkeypatch.setattr(ImageDraw.ImageDraw, "text", text)
+
+    png = PillowCardRenderer().render(card())
+
+    assert Image.open(io.BytesIO(png)).size == (WIDTH, HEIGHT)
+    assert "Іскристий ланцюг" in drawn
+    assert not any("Аліса" in value for value in drawn)
+
+
 def test_markdown_is_plain_lines_with_bold_headings() -> None:
     layout = PillowCardRenderer().layout(card(text="# Заголовок\n\nЗвичайний **жирний** _курсив_ `код`.\n\n- пункт"))
 
