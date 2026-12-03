@@ -560,7 +560,8 @@
           "duration": "Концентрація, до 8 годин",
           "classes": [
             "cleric",
-            "druid"
+            "druid",
+            "paladin"
           ],
           "at_higher_levels": null
         },
@@ -702,6 +703,7 @@
           "duration": "Концентрація, до 1 хвилини",
           "classes": [
             "cleric",
+            "paladin",
             "warlock",
             "wizard"
           ],
@@ -845,6 +847,7 @@
           "duration": "Миттєва",
           "classes": [
             "cleric",
+            "paladin",
             "sorcerer",
             "warlock",
             "wizard"
@@ -884,6 +887,7 @@
             "bard",
             "cleric",
             "druid",
+            "paladin",
             "ranger",
             "sorcerer",
             "wizard"
@@ -1135,7 +1139,8 @@
           "components": "В, С",
           "duration": "Миттєва",
           "classes": [
-            "cleric"
+            "cleric",
+            "paladin"
           ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, ви можете збільшити тривалість на 1 раунд за кожен рівень комірки вище 3-го."
         },

@@ -480,14 +480,16 @@ None.
 
 A spell's classes are Open5e v2's `classes`; where v2 lists none, Open5e v1's `dnd_class`
 (https://api.open5e.com/v1/spells/) of the same spell (the same name and level) of the same book
-(`V1_DOCUMENTS`, `common.py`) gives them. Nothing else does: no classes either way, none on the card.
+(`V1_DOCUMENTS`, `common.py`) gives them. Where v2 lists classes but not Paladin and v1's `dnd_class` names
+it, Paladin is added to v2's (v2's lists come from a v1 field with no paladin list); no other v1 class is
+taken there. Nothing else gives classes: none either way, none on the card.
 
-| Document | Spells | Classes from v2 | Classes from v1 | No classes |
-|---|---:|---:|---:|---:|
-| deepm | 511 | 69 | 367 | 75 |
-| toh | 91 | 0 | 91 | 0 |
-| a5e-ag | 55 | 0 | 52 | 3 |
-| spells-that-dont-suck | 180 | 180 | 0 | 0 |
+| Document | Spells | Classes from v2 | v2 and Paladin from v1 | Classes from v1 | No classes |
+|---|---:|---:|---:|---:|---:|
+| deepm | 511 | 58 | 11 | 367 | 75 |
+| toh | 91 | 0 | 0 | 91 | 0 |
+| a5e-ag | 55 | 0 | 0 | 52 | 3 |
+| spells-that-dont-suck | 180 | 180 | 0 | 0 | 0 |
 
 ### Class words v1 names that are no dnd-sheet class (not taken: 1)
 
