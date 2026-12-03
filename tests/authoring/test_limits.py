@@ -7,12 +7,20 @@ from pathlib import Path
 
 import pytest
 
-from homebrew.authoring.domain.build import CATEGORIES, PARENT_UNAVAILABLE, build_records, dnd_parent
+from homebrew.authoring.domain.build import (
+    CATEGORIES,
+    LANGUAGE_PICKS,
+    OWN_LANGUAGES,
+    PARENT_UNAVAILABLE,
+    build_records,
+    dnd_parent,
+)
 from homebrew.authoring.domain.completeness import completeness_problems
 from homebrew.authoring.domain.contract import Problem
 from homebrew.authoring.domain.draft import Draft, Feature
 from homebrew.authoring.domain.effects import parse_effects
 from homebrew.authoring.domain.limits import (
+    CONTRACT_TEXTS,
     LONG_TEXT_KEYS,
     MAX_NAME,
     MAX_SHORT,
@@ -326,3 +334,35 @@ def test_a_blank_own_language_is_no_length_problem(contract) -> None:
     built = build_records(ENTRY_ID, "background", replace(background, mechanics=mechanics), contract)
 
     assert [(p.path, p.code) for p in built] == [("mechanics.languages_custom.0.name_uk", None)]
+
+
+def test_an_own_language_is_counted_by_its_own_rule_only(contract) -> None:
+    """Its names and a pick's hint have dnd's 60 characters without end spaces (the contract's, as the editor counts
+    them): never also the one-line 300, which would say another number."""
+    background = fixture("background")
+    mechanics = {
+        **background.mechanics,
+        "languages_custom": [{"name_en": "Machine Speech", "name_uk": "м" * 350}],
+        "languages_custom_any": [{"count": 1, "text_uk": "р" * 320}],
+    }
+
+    built = build_records(ENTRY_ID, "background", replace(background, mechanics=mechanics), contract)
+
+    assert isinstance(built, list)
+    assert [(p.path, p.message_uk) for p in built] == [
+        ("mechanics.languages_custom.0.name_uk", "Не довше 60 символів: зараз 350, скоротіть на 290"),
+        ("mechanics.languages_custom_any.0.text_uk", "Не довше 60 символів: зараз 320, скоротіть на 260"),
+    ]
+
+
+def test_an_own_language_padded_with_spaces_is_counted_without_them(contract) -> None:
+    background = fixture("background")
+    padded = " " * 250 + "м" * 55
+    mechanics = {**background.mechanics, "languages_custom": [{"name_en": "Machine Speech", "name_uk": padded}]}
+
+    assert length_problems(replace(background, mechanics=mechanics)) == []
+    assert isinstance(build_records(ENTRY_ID, "background", replace(background, mechanics=mechanics), contract), tuple)
+
+
+def test_the_own_language_texts_are_the_builders_keys() -> None:
+    assert set(CONTRACT_TEXTS) == {OWN_LANGUAGES, LANGUAGE_PICKS}

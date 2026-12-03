@@ -27,6 +27,11 @@ MAX_TEXT = 20_000
 LONG_TEXT_KEYS = ("at_higher_levels",)
 #: What is not the author's typed text to count: the effects (the contract's) and the builder's own block.
 SKIPPED_DATA_KEYS = (*EFFECT_DATA_KEYS, "homebrew")
+#: The texts of a record's own languages (`build.OWN_LANGUAGES`, `build.LANGUAGE_PICKS`), by list and key: dnd's own
+#: rule limits them (60 characters without the spaces at their ends), the contract checks it and the editor counts it
+#: so, as with the effects. Not counted here, so the author is never told two numbers for one field.
+CONTRACT_TEXTS = {"languages_custom": ("name_uk", "name_en"), "languages_custom_any": ("text_uk",)}
+
 #: The code of a length problem: the editor drops it once the field it names is edited.
 TOO_LONG = "too_long"
 #: How much of an item a message quotes to say which one it is.
@@ -47,8 +52,9 @@ def excerpt(value: object, limit: int = EXCERPT) -> str:
 def length_problems(draft: Draft) -> list[Problem]:
     """One problem per string of the draft over its limit, in the order of the form: the names, the text, `data`,
     `mechanics` (a value that only mirrors `data`'s under the same key, as a background's `feature`, is named once,
-    under `data`), then the features by their place in the draft. A string of a list is named by its place and start
-    («Пункт 2 («…»): …»): the editor shows a list's problems under the whole list."""
+    under `data`; an own language's texts are left to their own rule, `CONTRACT_TEXTS`), then the features by their
+    place in the draft. A string of a list is named by its place and start («Пункт 2 («…»): …»): the editor shows a
+    list's problems under the whole list."""
     found = _checked("name_uk", draft.name_uk, MAX_NAME)
     found += _checked("name_en", draft.name_en, MAX_NAME)
     found += _checked("text_uk", draft.text_uk, MAX_TEXT)
@@ -56,12 +62,22 @@ def length_problems(draft: Draft) -> list[Problem]:
         if key not in SKIPPED_DATA_KEYS:
             found += _values(f"data.{key}", value, MAX_TEXT if key in LONG_TEXT_KEYS else MAX_SHORT)
     for key, value in (draft.mechanics or {}).items():
+        counted = (
+            [_without(item, CONTRACT_TEXTS[key]) for item in value]
+            if key in CONTRACT_TEXTS and isinstance(value, list)
+            else value
+        )
         if not (key in draft.data and draft.data[key] == value):
-            found += _values(f"mechanics.{key}", value, MAX_SHORT)
+            found += _values(f"mechanics.{key}", counted, MAX_SHORT)
     for index, feature in enumerate(draft.features):
         found += _checked(f"features.{index}.name", feature.name, MAX_NAME)
         found += _checked(f"features.{index}.text_uk", feature.text_uk, MAX_TEXT)
     return found
+
+
+def _without(item: object, keys: tuple[str, ...]) -> object:
+    """An own language without the texts its own rule limits (`CONTRACT_TEXTS`): the rest of it is still counted."""
+    return {key: value for key, value in item.items() if key not in keys} if isinstance(item, dict) else item
 
 
 def _values(path: str, value: object, limit: int) -> list[Problem]:

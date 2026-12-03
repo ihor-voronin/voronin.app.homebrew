@@ -353,6 +353,20 @@
   overflow-wrap: anywhere;
 }
 
+/* A group the form shows read-only: it can be taken out whole, and says what in it is too long to publish. */
+.app-equipment-group > .vo-btn-sm {
+  margin-left: var(--space-2);
+}
+
+.app-equipment-group-error {
+  margin-top: var(--space-1);
+}
+
+/* «Вибір прибрано. Повернути»: a live region kept in place (empty until a group is taken out). */
+.app-equipment-undo {
+  margin: 0;
+}
+
 @media (min-width: 880px) {
   .app-editor {
     grid-template-columns: minmax(0, 1fr) minmax(0, 440px);

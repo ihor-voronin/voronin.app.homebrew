@@ -3,11 +3,12 @@ import { type ReactNode, useId } from "react";
 import { Button } from "../../../brand";
 import type { Errors } from "../draft";
 import { BoundedIntField, TextField } from "../fields";
+import { trimmedLength } from "../limits";
 
 type Row = Record<string, unknown>;
 
 /** dnd's bounds of an own language (`compendium-format.json` → `homebrew.languages`, dnd 528a87b): a name or a hint
- * of at most 60 characters, a pick of 1 to 10 languages. */
+ * of at most 60 characters without the spaces at its ends (counted so: `trimmedLength`), a pick of 1 to 10 languages. */
 export const MAX_LANGUAGE_TEXT = 60;
 const MAX_PICKS = 10;
 
@@ -135,6 +136,7 @@ export function LanguageNames({ row, onChange }: { row: Row; onChange: (patch: R
         label="Назва українською"
         hint="Як її покаже лист: машинна мова."
         limit={MAX_LANGUAGE_TEXT}
+        count={trimmedLength}
         value={textOf(row.name_uk)}
         onChange={(next) => onChange({ name_uk: next ?? "" })}
       />
@@ -142,6 +144,7 @@ export function LanguageNames({ row, onChange }: { row: Row; onChange: (patch: R
         label="Назва англійською"
         hint="Як у книзі: Machine Speech."
         limit={MAX_LANGUAGE_TEXT}
+        count={trimmedLength}
         value={textOf(row.name_en)}
         onChange={(next) => onChange({ name_en: next ?? "" })}
       />
@@ -191,6 +194,7 @@ export function HintedLanguagePicks(props: LanguageRowsProps) {
             label="Підказка"
             hint="Лист покаже її над полем вибору."
             limit={MAX_LANGUAGE_TEXT}
+            count={trimmedLength}
             value={textOf(row.text_uk)}
             onChange={(next) => change({ text_uk: next ?? "" })}
           />

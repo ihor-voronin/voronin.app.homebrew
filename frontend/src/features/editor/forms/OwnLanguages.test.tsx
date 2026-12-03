@@ -29,6 +29,28 @@ function renderList(Component: typeof OwnLanguages | typeof HintedLanguagePicks,
 }
 
 describe("OwnLanguages («Свої мови»)", () => {
+  it("counts a name as the server does: without the spaces at its ends (dnd's rule)", () => {
+    renderList(OwnLanguages, [
+      { name_en: "Machine Speech", name_uk: `  ${"м".repeat(58)}  ` },
+      { name_en: "Void Speech", name_uk: ` ${"м".repeat(62)} ` },
+    ]);
+    const within_ = (n: number) => within(screen.getByRole("group", { name: `Своя мова ${n}` }));
+
+    const fits = within_(1).getByLabelText("Назва українською");
+    expect(counterOf(fits).textContent).toContain("58 / 60");
+    expect(counterOf(fits).textContent).toContain("До 60 символів.");
+    expect(fits).not.toHaveAttribute("aria-invalid");
+    const over = within_(2).getByLabelText("Назва українською");
+    expect(counterOf(over).textContent).toContain("62 / 60 — скоротіть на 2"); // as the server's «зараз 62»
+    expect(over).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("counts a pick's hint the same way", () => {
+    renderList(HintedLanguagePicks, [{ count: 1, text_uk: `   ${"м".repeat(60)}   ` }]);
+
+    expect(counterOf(screen.getByLabelText("Підказка")).textContent).toContain("60 / 60");
+  });
+
   it("adds a language of the record's own by its Ukrainian and English names", async () => {
     const last = renderList(OwnLanguages, undefined);
 

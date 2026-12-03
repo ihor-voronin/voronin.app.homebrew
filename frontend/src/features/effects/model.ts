@@ -1,7 +1,7 @@
 // What an entry grants a character (`effects`), as dnd-sheet's `contract/effects.schema.json` says it: the block, its
 // grants and the words the editor shows for their keys. The server checks the block against the schema and dnd's rules
-// (`effect_invalid`) and puts the keys in the contract's order; the editor keeps the same order so a draft reads the
-// same way before and after a save.
+// (`effect_invalid`; a text over its `maxLength` is `too_long`, as homebrew's own limits) and puts the keys in the
+// contract's order; the editor keeps the same order so a draft reads the same way before and after a save.
 
 export type Active = "carried" | "equipped" | "attuned";
 export type Coverage = "full" | "partial";

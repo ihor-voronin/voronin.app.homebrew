@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
@@ -37,6 +37,9 @@ const TOOLS = {
   a: [{ equipment_type: "toolArtisan", except: ["alchemist's supplies"], quantity: 1, text_uk: "будь-які ремісничі інструменти, крім алхімічних" }],
   b: [{ item: "torch", quantity: 10 }],
 };
+
+/** A group the list shows read-only, by the start of its text. */
+const groupOf = (text: RegExp) => within(screen.getByText(text).closest("li") as HTMLElement);
 
 describe("EquipmentList", () => {
   it("an item's name has the one-line limit: its counter, and the field invalid past it", () => {
@@ -114,6 +117,85 @@ describe("EquipmentList", () => {
 
     expect(screen.getByLabelText("Предмет 1")).toHaveValue("Torch");
     expect(latest()).toBe(initial);
+  });
+
+  it("shows a problem inside a pick under that pick, naming the option and the item, once", () => {
+    const pick = { a: [{ item: "x".repeat(305), quantity: 1 }], b: [{ item: "torch", quantity: 1 }] };
+    const message = "Не довше 300 символів: зараз 305, скоротіть на 5";
+    renderList([{ _: [{ item: "pouch", quantity: 1 }] }, pick], { "mechanics.starting_equipment.1.a.0.item": message });
+
+    const group = groupOf(/^Вибір: а\) x+/);
+    expect(group.getByText("Варіант а, предмет 1: не довше 300 символів: зараз 305, скоротіть на 5")).toBeInTheDocument();
+    expect(screen.getAllByText(/не довше 300 символів|Не довше 300 символів/)).toHaveLength(1);
+    // The group's button is described by what blocks it.
+    expect(screen.getByRole("button", { name: "Прибрати вибір 1" })).toHaveAccessibleDescription(/предмет 1: не довше 300/);
+  });
+
+  it("says an over-long text of a pick before any publish, the way the server will", () => {
+    const pick = { a: [{ special: "x", text_uk: "я".repeat(310) }], b: [{ item: "torch", quantity: 1 }] };
+    renderList([pick]);
+
+    expect(groupOf(/^Вибір: а\) я+/).getByText("Варіант а, предмет 1: не довше 300 символів: зараз 310, скоротіть на 10")).toBeInTheDocument();
+  });
+
+  it("numbers picks and «Також» groups each on their own, and leaves a group's own text as its name", () => {
+    renderList([{ _: [{ item: "pouch", quantity: 1 }] }, PRAYER, { _: [{ item: "rope", quantity: 1 }] }, TOOLS]);
+
+    expect(screen.getAllByRole("button", { name: /^Прибрати (вибір|«Також») \d$/ }).map((button) => button.getAttribute("aria-label"))).toEqual([
+      "Прибрати вибір 1",
+      "Прибрати «Також» 1",
+      "Прибрати вибір 2",
+    ]);
+    expect(screen.getByText("Також: rope").closest("li")).not.toHaveAttribute("aria-label");
+  });
+
+  it("a pick taken out can be put back until the next change of the list", async () => {
+    const original = [{ _: [{ item: "pouch", quantity: 1 }] }, PRAYER, TOOLS];
+    const latest = renderList(original);
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 1" }));
+    expect(latest()).toEqual([{ _: [{ item: "pouch", quantity: 1 }] }, TOOLS]);
+    expect(screen.getByText(/Вибір прибрано/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Повернути" }));
+    expect(latest()).toEqual(original);
+    expect(screen.queryByText(/Вибір прибрано/)).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 2" }));
+    await userEvent.type(screen.getByLabelText("Предмет 1"), "s");
+    expect(screen.queryByRole("button", { name: "Повернути" })).not.toBeInTheDocument();
+  });
+
+  it("two removals in a row are both put back by one «Повернути»", async () => {
+    const original = [{ _: [{ item: "pouch", quantity: 1 }] }, PRAYER, TOOLS];
+    const latest = renderList(original);
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 1" }));
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 1" })); // now TOOLS
+    expect(latest()).toEqual([{ _: [{ item: "pouch", quantity: 1 }] }]);
+    expect(screen.getByText(/Прибрано груп: 2/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Повернути" }));
+    expect(latest()).toEqual(original);
+  });
+
+  it("a group's button keeps its group: the button under a second click is the next group's own, not a reused one", async () => {
+    renderList([{ _: [{ item: "pouch", quantity: 1 }] }, PRAYER, TOOLS]);
+    const tools = screen.getByRole("button", { name: "Прибрати вибір 2" });
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 1" }));
+
+    expect(screen.getByRole("button", { name: "Прибрати вибір 1" })).toBe(tools); // the same element, renumbered
+  });
+
+  it("moves focus to «Повернути» after a removal, and back to the group's button after it", async () => {
+    renderList([{ _: [{ item: "pouch", quantity: 1 }] }, PRAYER, TOOLS]);
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 2" }));
+    expect(screen.getByRole("button", { name: "Повернути" })).toHaveFocus();
+
+    await userEvent.keyboard("{Enter}");
+    expect(screen.getByRole("button", { name: "Прибрати вибір 2" })).toHaveFocus();
   });
 
   it("names the row of a publish error", () => {

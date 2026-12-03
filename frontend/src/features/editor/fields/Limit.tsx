@@ -36,16 +36,18 @@ export function Counter({ length, limit, what }: { length: number; limit: number
 /**
  * The `hint` and `error` of a brand `Field` whose value has a limit: the counter goes under the hint (so the field is
  * described by it), and past the limit the field has an error (the server's, else `TOO_LONG`), so it is
- * `aria-invalid`. Without a limit, both as given.
+ * `aria-invalid`. Without a limit, both as given. `count` measures the value as the server does (code points; an own
+ * language's text without the spaces at its ends, `trimmedLength`).
  */
 export function limited(
   value: string,
   limit: number | undefined,
   hint?: ReactNode,
   error?: string,
+  count: (text: string) => number = lengthOf,
 ): { hint?: ReactNode; error?: string } {
   if (limit === undefined) return { hint, error };
-  const length = lengthOf(value);
+  const length = count(value);
   return {
     hint: (
       <>
