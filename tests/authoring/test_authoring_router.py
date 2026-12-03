@@ -517,3 +517,22 @@ def test_the_endpoint_serves_keys_with_labels_publicly(w: World) -> None:
     assert set(body["item_base"]) == {"armor", "shield", "weapon", "ammunition"}
     assert {"key": "saving_throws:dex", "label": "Рятівні кидки: Спритність"} in body["bonus_targets"]
     assert all(item["label"] != item["key"] for name, items in body.items() if name != "item_base" for item in items)
+
+
+def test_an_effect_past_its_limit_is_saved_and_refused_at_its_field_on_publish(w: World) -> None:
+    """The editor never cuts an effect's text: the draft saves it whole, publishing names it with `too_long`."""
+    klass = draft_of("class")
+    grant = {"id": "feat-a", "type": "feature", "name": "я" * 130, "text": "Текст."}
+    klass["features"][0]["effects"] = {"format": 1, "grants": [grant], "coverage": "partial"}
+    entry_id = w.create(category="class")
+
+    saved = w.alice.put(f"/api/v1/entries/{entry_id}/draft", json={"draft": klass, "draft_rev": 1})
+    published = w.alice.post(f"/api/v1/entries/{entry_id}/publish")
+
+    assert saved.status_code == 200, saved.text
+    body = assert_problem(published, 422, "invalid")
+    assert {
+        "path": "features.0.effects.grants.0.name",
+        "message": "Не довше 120 символів: зараз 130, скоротіть на 10",
+        "code": "too_long",
+    } in body["problems"]

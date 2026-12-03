@@ -158,6 +158,20 @@ def test_an_over_long_draft_is_saved_whole_and_refused_on_publish(service, store
     assert store.versions[entry.id] == []
 
 
+def test_an_effect_over_the_contracts_limit_is_saved_whole_too(service, store):
+    """The editor no longer cuts an effect's text at its cap: autosave keeps it, publishing names it."""
+    note = {"id": "note-a", "type": "note", "place": "defenses", "text": "я" * 600}
+    item = fixture("item")
+    draft = replace(item, data={**item.data, "effects": {"format": 1, "grants": [note], "coverage": "partial"}})
+    entry = service.create(ALICE, "item", fixture("item"))
+    service.edit(ALICE, entry.id, draft, entry.draft_rev)
+
+    result = service.publish(ALICE, entry.id)
+
+    assert store.get(entry.id).draft.data["effects"]["grants"][0]["text"] == "я" * 600
+    assert "data.effects.grants.0.text" in [problem.path for problem in result.problems]
+
+
 def test_stale_draft_409(service):
     entry = service.create(ALICE, "spell", spell())
     rev = service.edit(ALICE, entry.id, spell(), entry.draft_rev)

@@ -11,6 +11,7 @@ from homebrew.authoring.domain.build import CATEGORIES, PARENT_UNAVAILABLE, buil
 from homebrew.authoring.domain.completeness import completeness_problems
 from homebrew.authoring.domain.contract import Problem
 from homebrew.authoring.domain.draft import Draft, Feature
+from homebrew.authoring.domain.effects import parse_effects
 from homebrew.authoring.domain.limits import (
     LONG_TEXT_KEYS,
     MAX_NAME,
@@ -271,3 +272,57 @@ def test_completeness_never_echoes_a_whole_long_value() -> None:
 
     assert len(messages) == 3
     assert all(len(message) < 200 for message in messages)
+
+
+# --- the contract's own limits (the effects, own languages): coded the same, said the same ---
+
+
+def test_an_effect_text_over_the_contracts_limit_is_a_length_problem_at_its_field(contract) -> None:
+    """The editor does not cut an effect's text: the contract refuses it on publish, under that field, and the editor
+    drops the problem once the field is edited (`too_long`)."""
+    item = fixture("item")
+    note = {"id": "note-a", "type": "note", "place": "defenses", "text": "я" * 600}
+    draft = replace(item, data={**item.data, "effects": {"format": 1, "grants": [note], "coverage": "partial"}})
+
+    built = build_records(ENTRY_ID, "item", draft, contract)
+
+    assert isinstance(built, list)
+    assert [(p.path, p.message_uk, p.code) for p in built if p.path.endswith(".text")] == [
+        ("data.effects.grants.0.text", "Не довше 500 символів: зараз 600, скоротіть на 100", TOO_LONG)
+    ]
+
+
+def test_a_feature_effects_name_over_the_contracts_limit_is_named_at_the_drafts_feature(contract) -> None:
+    klass = fixture("class")
+    first, *rest = klass.features
+    grant = {"id": "feat-a", "type": "feature", "name": "я" * 130, "text": "Текст."}
+    effects = parse_effects({"format": 1, "grants": [grant], "coverage": "partial"})
+    draft = replace(klass, features=(replace(first, effects=effects), *rest))
+
+    built = build_records(ENTRY_ID, "class", draft, contract)
+
+    assert isinstance(built, list)
+    assert [(p.path, p.message_uk, p.code) for p in built if p.path.endswith(".name")] == [
+        ("features.0.effects.grants.0.name", "Не довше 120 символів: зараз 130, скоротіть на 10", TOO_LONG)
+    ]
+
+
+def test_an_own_language_over_its_limit_is_a_length_problem(contract) -> None:
+    background = fixture("background")
+    mechanics = {**background.mechanics, "languages_custom": [{"name_en": "Machine Speech", "name_uk": "м" * 61}]}
+
+    built = build_records(ENTRY_ID, "background", replace(background, mechanics=mechanics), contract)
+
+    assert isinstance(built, list)
+    assert [(p.path, p.message_uk, p.code) for p in built] == [
+        ("mechanics.languages_custom.0.name_uk", "Не довше 60 символів: зараз 61, скоротіть на 1", TOO_LONG)
+    ]
+
+
+def test_a_blank_own_language_is_no_length_problem(contract) -> None:
+    background = fixture("background")
+    mechanics = {**background.mechanics, "languages_custom": [{"name_en": "Machine Speech", "name_uk": " "}]}
+
+    built = build_records(ENTRY_ID, "background", replace(background, mechanics=mechanics), contract)
+
+    assert [(p.path, p.code) for p in built] == [("mechanics.languages_custom.0.name_uk", None)]

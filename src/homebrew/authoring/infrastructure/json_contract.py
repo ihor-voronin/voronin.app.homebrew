@@ -23,6 +23,7 @@ from homebrew.authoring.domain.build import CATEGORIES, LANGUAGE_PICKS, MECHANIC
 from homebrew.authoring.domain.contract import Problem
 from homebrew.authoring.domain.draft import USES_SCALING, is_int
 from homebrew.authoring.domain.effects import EFFECT_INVALID
+from homebrew.authoring.domain.limits import TOO_LONG, too_long
 
 SCHEMA_FILE = "compendium-entry.schema.json"
 FORMAT_FILE = "compendium-format.json"
@@ -287,6 +288,9 @@ def _schema_problems(error: ValidationError, prefix: str = "", code: str | None 
             for key in instance
             if key not in known
         ]
+    if error.validator == "maxLength" and isinstance(instance, str):
+        # Said and coded as homebrew's own limits (`limits.py`): the editor drops it once the field is edited.
+        return [Problem(path, too_long(len(instance), error.validator_value), TOO_LONG)]
     return [Problem(path, _schema_message(error), code)]
 
 
@@ -897,7 +901,8 @@ def _languages_check(spec: dict, keys: list[str]) -> Callable[[dict], list[Probl
             for key in (*required, *(key for key in optional if key in item)):
                 message = _language_field(key, item.get(key))
                 if message:
-                    found.append(Problem(f"{where}.{key}", message))
+                    code = TOO_LONG if _language_too_long(key, item.get(key)) else None
+                    found.append(Problem(f"{where}.{key}", message, code))
         return found
 
     def check(mechanics: dict) -> list[Problem]:
@@ -922,9 +927,15 @@ def _language_field(key: str, value: Any) -> str | None:
         return None
     if not isinstance(value, str) or not value.strip():
         return "Не може бути порожнім"
-    if len(value.strip()) > MAX_LANGUAGE_TEXT:
-        return f"Має бути не довше {MAX_LANGUAGE_TEXT} символів"
+    if _language_too_long(key, value):
+        return too_long(len(value.strip()), MAX_LANGUAGE_TEXT)
     return None
+
+
+def _language_too_long(key: str, value: Any) -> bool:
+    """A text of an own language or a pick (not `text_en`) past `MAX_LANGUAGE_TEXT` once stripped: a length problem,
+    said and coded as homebrew's own (`limits.py`)."""
+    return key not in ("text_en", "count") and isinstance(value, str) and len(value.strip()) > MAX_LANGUAGE_TEXT
 
 
 def _non_negative(value: Any) -> bool:
