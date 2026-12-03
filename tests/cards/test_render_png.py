@@ -1,13 +1,22 @@
 """The Pillow card: size, text fitting, glyph coverage, and the key data of each category."""
 
 import io
+import time
 
 import pytest
 from PIL import Image, ImageDraw
 
 from homebrew.cards.domain.card import CardContent
 from homebrew.cards.domain.facts import facts, footer, subtitle
-from homebrew.cards.infrastructure.pillow_renderer import HEIGHT, WIDTH, PillowCardRenderer, load_font
+from homebrew.cards.infrastructure.markdown_text import cells, glued_splits, inline_runs, unglued
+from homebrew.cards.infrastructure.pillow_renderer import (
+    HEIGHT,
+    WIDTH,
+    PillowCardRenderer,
+    _clean,
+    _drawable,
+    load_font,
+)
 
 SPELL = {
     "level": 2,
@@ -84,6 +93,143 @@ def test_cyrillic_and_emoji_render() -> None:
             assert glyph(font, letter) != missing
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("a" + "\u0301" * 20, "a\u0301\u0301"),  # a stack of marks: two stay
+        ("за\u0301мок и\u0306", "за\u0301мок и\u0306"),  # the stress mark and a decomposed «й» stay
+        ("x\u0301\u0302\u0303y\u0301\u20dd\u20dd", "x\u0301\u0302y\u0301\u20dd"),  # the count starts again at a base
+        ("\u0301\u0301\u0301 a", "\u0301\u0301 a"),  # marks with no base
+        ("a\u0301\u200b\u0301\u0301", "a\u0301\u0301"),  # an invisible format char between them does not reset
+    ],
+)
+def test_combining_marks_are_capped_at_two_per_character(text: str, expected: str) -> None:
+    assert _clean(text) == expected
+
+
+def test_a_stack_of_combining_marks_anywhere_on_the_card_draws_no_giant_bitmap() -> None:
+    """With libraqm (Linux) a base letter under 20 000 marks lays out as a glyph 70 000 px tall, a bitmap of
+    260 megapixels: Pillow refuses it, and in 160 MiB it would not fit anyway."""
+    stack = "a" + "\u0301" * 19_990
+    content = card(
+        text=stack,
+        name=stack,
+        author=stack,
+        credit="OGL-1.0a · " + stack,
+        data={**SPELL, "casting_time": stack},
+    )
+
+    png = PillowCardRenderer().render(content)
+
+    assert Image.open(io.BytesIO(png)).size == (WIDTH, HEIGHT)
+
+
+def test_a_string_too_large_to_draw_safely_is_not_drawn() -> None:
+    font = load_font("sans", False, 26)
+
+    assert _drawable("Слово з на\u0301голосом", font) == "Слово з на\u0301голосом"
+    assert _drawable("x" * 5000, font) is None  # wider than the card: never rendered as one bitmap
+
+
+#: Every character `str.splitlines` breaks at: with libraqm (Linux) Pillow cannot lay out a string that holds one
+#: (`RuntimeError: raqm_layout() failed`), so none may reach a drawn or measured single line.
+SEPARATORS = ["\n", "\r", "\r\n", "\v", "\f", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029"]
+SEPARATOR_NAMES = ["LF", "CR", "CRLF", "VT", "FF", "FS", "GS", "RS", "NEL", "LS", "PS"]
+
+
+def drawn_strings(layout) -> list[str]:
+    return [
+        layout.subtitle,
+        *layout.title_lines,
+        *(fact.text for fact in layout.fact_lines),
+        *(fact.label for fact in layout.fact_lines if fact.label),
+        *(text for line in layout.text_lines for text, _ in line.runs),
+        layout.credit or "",
+        layout.footer,
+    ]
+
+
+@pytest.mark.parametrize("separator", SEPARATORS, ids=SEPARATOR_NAMES)
+def test_a_line_or_paragraph_separator_anywhere_on_the_card_is_a_space(separator: str) -> None:
+    """An item's rarity is any lowercase string (the subtitle), the author's name, the import's credit, a fact value
+    and the title may all hold one: the card still draws, each as one line."""
+    content = card(
+        text=f"Перший{separator}другий",
+        category="item",
+        data={"rarity": f"рідкісний{separator}x", "attunement": f"так{separator}ні"},
+        name=f"Назва{separator}друга",
+        author=f"Аліса{separator}Боб",
+        credit=f"OGL-1.0a{separator}Джерело",
+    )
+    renderer = PillowCardRenderer()
+
+    layout = renderer.layout(content)
+    png = renderer.render(content)
+
+    assert Image.open(io.BytesIO(png)).size == (WIDTH, HEIGHT)
+    for text in drawn_strings(layout):
+        assert not any(char in text for char in "".join(SEPARATORS)), repr(text)
+    assert layout.subtitle == "Предмет · рідкісний x"
+    assert layout.footer == "homebrew.voronin.app · Аліса Боб · v1"
+    assert layout.credit == "OGL-1.0a Джерело"
+
+
+@pytest.mark.parametrize("separator", ["\n", "\r\n", "\r"], ids=["LF", "CRLF", "CR"])
+def test_the_body_still_breaks_lines_at_a_newline(separator: str) -> None:
+    layout = PillowCardRenderer().layout(card(text=f"Перший{separator}другий{separator}{separator}Новий абзац"))
+
+    assert [line.text for line in layout.text_lines] == ["Перший", "другий", "Новий абзац"]
+    assert layout.text_lines[2].y - layout.text_lines[1].bottom > 0  # the blank line is a paragraph gap
+
+
+@pytest.mark.parametrize("separator", ["\u2028", "\u2029", "\v", "\f", "\x85"], ids=["LS", "PS", "VT", "FF", "NEL"])
+def test_another_separator_in_the_body_is_a_space(separator: str) -> None:
+    layout = PillowCardRenderer().layout(card(text=f"Перший{separator}другий"))
+
+    assert [line.text for line in layout.text_lines] == ["Перший другий"]
+
+
+class FailingFont:
+    """A font whose layout fails as Pillow's does with libraqm for a string it cannot shape."""
+
+    size = 26
+
+    def __init__(self, error: Exception) -> None:
+        self.error = error
+
+    def getbbox(self, text: str) -> tuple[int, int, int, int]:
+        raise self.error
+
+
+@pytest.mark.parametrize("error", [RuntimeError("raqm_layout() failed"), ValueError("bad"), OSError("raster")])
+def test_a_string_pillow_cannot_lay_out_is_skipped(error: Exception) -> None:
+    assert _drawable("рядок", FailingFont(error)) is None
+
+
+def test_a_bug_in_measuring_is_not_swallowed() -> None:
+    with pytest.raises(TypeError):
+        _drawable("рядок", FailingFont(TypeError("a bug")))
+
+
+def test_a_string_pillow_fails_to_draw_is_skipped_and_the_rest_drawn(monkeypatch: pytest.MonkeyPatch) -> None:
+    drawn: list[str] = []
+    original = ImageDraw.ImageDraw.text
+
+    def text(self, xy, value, *args, **kwargs):
+        if "Аліса" in value:
+            raise RuntimeError("raqm_layout() failed")
+        drawn.append(value)
+        return original(self, xy, value, *args, **kwargs)
+
+    monkeypatch.setattr(ImageDraw.ImageDraw, "text", text)
+
+    png = PillowCardRenderer().render(card())
+
+    assert Image.open(io.BytesIO(png)).size == (WIDTH, HEIGHT)
+    assert "Іскристий ланцюг" in drawn
+    assert not any("Аліса" in value for value in drawn)
+
+
 def test_markdown_is_plain_lines_with_bold_headings() -> None:
     layout = PillowCardRenderer().layout(card(text="# Заголовок\n\nЗвичайний **жирний** _курсив_ `код`.\n\n- пункт"))
 
@@ -92,6 +238,178 @@ def test_markdown_is_plain_lines_with_bold_headings() -> None:
         ("Звичайний жирний курсив код.", False),
         ("• пункт", False),
     ]
+    assert layout.text_lines[1].runs == (("Звичайний ", False), ("жирний", True), (" курсив код.", False))
+
+
+def runs(text: str) -> list[tuple[tuple[str, bool], ...]]:
+    return [line.runs for line in PillowCardRenderer().layout(card(text=text)).text_lines]
+
+
+def test_bold_runs_within_a_line_with_any_marker() -> None:
+    line = (("Сила.", True), (" +1 до ", False), ("Мудрості", True), (" і ", False), ("обох", True))
+    line += ((", курсив.", False),)
+
+    assert runs("**Сила.** +1 до __Мудрості__ і ***обох***, *курсив*.") == [line]
+
+
+@pytest.mark.parametrize("text", ["2 * 3 * 4 і **без пари", "snake_case_name", "a ** b", "кінець*"])
+def test_stray_markers_stay_as_typed(text: str) -> None:
+    assert runs(text) == [((text, False),)]
+
+
+def test_links_are_their_text_and_markup_is_text() -> None:
+    assert runs("Див. **[тихий спочинок](https://api.open5e.com/spells/gentle-repose)** <b>x</b>") == [
+        (("Див. ", False), ("тихий спочинок", True), (" <b>x</b>", False)),
+    ]
+
+
+def test_wrapping_measures_each_run_in_its_own_font() -> None:
+    renderer = PillowCardRenderer()
+    text = " ".join(f"**жирне{i}** звичайне{i}" for i in range(60))
+
+    layout = renderer.layout(card(text=text))
+
+    assert len(layout.text_lines) > 3
+    assert all(renderer.line_width(line) <= layout.text_width for line in layout.text_lines)
+    assert all(len(line.runs) > 1 for line in layout.text_lines)
+    words = " ".join(line.text for line in layout.text_lines).split()
+    assert words[:4] == ["жирне0", "звичайне0", "жирне1", "звичайне1"]
+    bold = [word for line in layout.text_lines for text, is_bold in line.runs if is_bold for word in text.split()]
+    assert bold and all(word.startswith("жирне") for word in bold)
+
+
+def test_a_bold_run_draws_bold() -> None:
+    renderer = PillowCardRenderer()
+
+    assert renderer.render(card(text="**Слово** далі")) != renderer.render(card(text="Слово далі"))
+
+
+def test_a_long_bold_text_is_cut_with_an_ellipsis() -> None:
+    renderer = PillowCardRenderer()
+
+    layout = renderer.layout(card(text="**" + ("Жирне слово " * 800).strip() + "**"))
+
+    assert layout.text_lines[-1].text.endswith("…")
+    assert all(line.bottom <= layout.text_limit for line in layout.text_lines)
+    assert all(renderer.line_width(line) <= layout.text_width for line in layout.text_lines)
+    assert all(is_bold for line in layout.text_lines for _, is_bold in line.runs)
+
+
+def test_a_table_is_one_line_per_row_with_a_bold_header() -> None:
+    text = "**Зв’язок:**\n\n|К10|Зв’язок|\n|:---|---:|\n|1|**Наставник**.|\n| 2 | |\n| | Сам |\n\nПісля."
+
+    assert runs(text) == [
+        (("Зв’язок:", True),),
+        (("К10 · Зв’язок", True),),
+        (("1 · ", False), ("Наставник", True), (".", False)),
+        (("2 · —", False),),  # an empty cell keeps its column
+        (("— · Сам", False),),
+        (("Після.", False),),
+    ]
+
+
+def test_bold_goes_on_over_a_line_break_of_a_paragraph_as_on_the_page() -> None:
+    assert runs("**перший\nдругий** і далі\nтретій") == [
+        (("перший", True),),
+        (("другий", True), (" і далі", False)),
+        (("третій", False),),
+    ]
+    assert runs("рядок **без пари\nдругий") == [(("рядок **без пари", False),), (("другий", False),)]
+
+
+def test_a_list_item_with_no_text_draws_nothing() -> None:
+    assert runs("- \n- пункт\n1. \n2. два") == [(("• пункт", False),), (("2. два", False),)]
+
+
+def test_nested_quotes_lose_every_marker() -> None:
+    assert runs(">> **a**\n> b\n" + ">" * 9000 + " c") == [(("a", True),), (("b", False),), (("c", False),)]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"), [("## Назва ##", "Назва"), ("# Мова C#", "Мова C#"), ("### ###", ""), ("# a   b  ", "a b")]
+)
+def test_a_heading_loses_its_closing_hashes_only(text: str, expected: str) -> None:
+    assert [line.text for line in PillowCardRenderer().layout(card(text=text + "\n\nТекст")).text_lines][:-1] == (
+        [expected] if expected else []
+    )
+
+
+def test_a_long_run_of_markers_nests_deep_without_recursion() -> None:
+    assert runs("*" * 9000 + "слово" + "*" * 9000) == [(("слово", True),)]
+
+
+#: Texts made to be slow (up to MAX_TEXT_CHARS): each took from 1 s to hours with quadratic or cubic parsing and
+#: wrapping (the review of the branch `card-markdown`); now each takes about 0.1 s.
+ADVERSARIAL = {
+    "a header glued after many ` |`": "x |" * 6600 + "\n|---|---|",
+    "many cells over a separator": "| a " * 5000 + "\n|---|---|",
+    "closers with no opener": "a* " * 6666,
+    "underscore closers": "a_ " * 6666,
+    "openers with no closer": "*a " * 6666,
+    "spaces inside a heading": "# a" + " " * 19990 + "b",
+    "one long word": "x" * 19999,
+    "link openings": "[a](" * 5000,
+    "a bracket and a long word": "[" + "a" * 19990,
+    "a separator with spaces": "a|b\n|-" + " " * 19990 + "x",
+    "combining marks": "a" + "\u0301" * 19990,
+    "a deep quote": ">" * 19990 + " x",
+}
+
+
+@pytest.mark.parametrize("text", ADVERSARIAL.values(), ids=ADVERSARIAL.keys())
+def test_a_crafted_text_renders_quickly(text: str) -> None:
+    started = time.perf_counter()
+    PillowCardRenderer().render(card(text=text))
+
+    assert time.perf_counter() - started < 2.0  # generous: about 0.1 s here
+
+
+@pytest.mark.parametrize("text", ["a* " * 30_000, "a_ " * 30_000, "*a " * 30_000, "*a a* **b " * 9000])
+def test_emphasis_matching_is_near_linear(text: str) -> None:
+    """90 k characters (past what a card measures): quadratic matching took ~25 s, linear takes ~0.5 s."""
+    started = time.perf_counter()
+    inline_runs(text)
+
+    assert time.perf_counter() - started < 3.0
+
+
+def test_the_glued_header_search_is_linear() -> None:
+    line = "x |" * 30_000
+
+    started = time.perf_counter()
+    result = unglued([line, "|---|---|"])
+
+    assert time.perf_counter() - started < 3.0  # quadratic took minutes, linear ~0.1 s
+    assert result[1:] == ["|x |x |", "|---|---|"]
+    assert result[0] + " " + result[1] == line
+
+
+@pytest.mark.parametrize(
+    "line",
+    ["a | b | c |", "Текст | d6 | Слиз |", "x \\| y | a | b", "| a | b |  ", "a | \\|b | c \\|", "a |", "a | |"],
+)
+def test_the_counted_splits_agree_with_the_cells(line: str) -> None:
+    assert glued_splits(line) == [
+        (at, len(cells(line[at + 1 :]))) for at in range(len(line) - 1) if line[at : at + 2] == " |"
+    ]
+
+
+def test_a_table_header_glued_to_the_paragraph_is_split_off() -> None:
+    text = "Ціна: 1 | 2 золоті. | d6 | Слиз |\n| --- | --- |\n| 1 | Діпса |"
+
+    assert runs(text) == [
+        (("Ціна: 1 | 2 золоті.", False),),
+        (("d6 · Слиз", True),),
+        (("1 · Діпса", False),),
+    ]
+
+
+def test_lists_keep_their_numbers_and_bullets_and_a_rule_is_a_gap() -> None:
+    layout = PillowCardRenderer().layout(card(text="1. раз\n2) **два**\n\n* * *\n\n- пункт\n* інший"))
+
+    assert [line.text for line in layout.text_lines] == ["1. раз", "2) два", "• пункт", "• інший"]
+    assert layout.text_lines[1].runs == (("2) ", False), ("два", True))
+    assert layout.text_lines[2].y - layout.text_lines[1].bottom > layout.text_lines[3].y - layout.text_lines[2].bottom
 
 
 def test_long_title_wraps_and_is_cut() -> None:

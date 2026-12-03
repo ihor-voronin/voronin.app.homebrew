@@ -14,6 +14,7 @@
   border: 1px solid var(--accent);
   border-radius: var(--radius-lg);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   align-content: start;
 }
@@ -49,8 +50,43 @@
 .hb-card-fact dt { flex: 0 0 9.5em; margin: 0; color: var(--ink-muted); }
 .hb-card-fact dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 
-.hb-card-text { display: grid; gap: var(--space-3); font-size: 15px; line-height: 22px; white-space: pre-line; }
+/* The author's markdown (`CardText`): paragraphs keep their single line breaks; a table wider than the card scrolls in
+   its own box (the `minmax(0, 1fr)` columns keep it from widening the card or the page). */
+.hb-card-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  font-size: 15px;
+  line-height: 22px;
+  white-space: pre-line;
+}
 .hb-card-text p { margin: 0; overflow-wrap: anywhere; }
+.hb-card-text strong { font-weight: 700; }
+.hb-card-text ul,
+.hb-card-text ol { margin: 0; padding-left: 1.4em; display: grid; gap: var(--space-1); }
+.hb-card-text li { overflow-wrap: anywhere; }
+.hb-card-text li::marker { color: var(--accent-text); }
+
+.hb-card-table { overflow-x: auto; border-block: 1px solid var(--line); }
+.hb-card-table:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.hb-card-table table { border-collapse: collapse; min-width: 100%; font-size: 14px; line-height: 20px; white-space: normal; }
+.hb-card-table th,
+.hb-card-table td { padding: var(--space-1) var(--space-2); text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.hb-card-table th:first-child,
+.hb-card-table td:first-child { padding-left: 0; }
+.hb-card-table th { color: var(--accent-text); font-weight: 700; border-bottom: 1px solid var(--line); }
+.hb-card-table tbody tr + tr td { border-top: 1px solid var(--line); }
+
+.hb-card-quote {
+  margin: 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--accent);
+  color: var(--ink-muted);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+.hb-card-rule { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--line); }
 .hb-card-h3 {
   margin: var(--space-2) 0 0;
   font-family: var(--font-display);

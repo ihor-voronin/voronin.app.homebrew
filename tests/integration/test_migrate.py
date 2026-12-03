@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import time
 from pathlib import Path
@@ -29,6 +30,7 @@ ALL = [
     "0008_catalog_effect_facets",
     "0009_catalog_author_handle",
     "0010_cards_languages",
+    "0011_cards_markdown",
 ]
 
 
@@ -106,13 +108,55 @@ def test_0010_drops_the_stored_cards_of_species_and_backgrounds_only(pg: Postgre
                 (entry_id, b"png bytes"),
             )
 
-        assert migrations.migrate(connection) == every()[9:]
         assert every()[9] == "0010_cards_languages"
+        shutil.copy(migrations.default_directory() / "0010_cards_languages.sql", before)
+        assert migrations.migrate(connection, before) == ["0010_cards_languages"]  # alone: 0011 drops every card
 
         stored = connection.execute(
             "SELECT entry_id, card_png IS NOT NULL FROM entry_versions ORDER BY entry_id"
         ).fetchall()
+        assert migrations.migrate(connection) == every()[10:]
     assert stored == [("hb-aaaaaaaaaa", False), ("hb-bbbbbbbbbb", False), ("hb-cccccccccc", True)]
+
+
+def test_0011_drops_every_stored_card_and_nothing_else(pg: Postgres, tmp_path: Path) -> None:
+    before = tmp_path / "migrations"
+    before.mkdir()
+    for file in migrations.default_directory().glob("*.sql"):
+        if file.name < "0011":
+            shutil.copy(file, before / file.name)
+    texts = {
+        "hb-aaaaaaaaaa": "**Сила.** +1.",
+        "hb-bbbbbbbbbb": "|К10|Зв’язок|\n|---|---|\n|1|Наставник|",
+        "hb-cccccccccc": "Подоба жаху*, ектоплазма*.",  # footnote asterisks: drawn as typed now
+        "hb-dddddddddd": "Просто текст.",
+        "hb-eeeeeeeeee": None,
+    }
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        migrations.migrate(connection, before)
+        connection.execute("INSERT INTO users (sub, name) VALUES ('s1', 'Ann')")
+        for entry_id, text in texts.items():
+            compendium = json.dumps({} if text is None else {"text_uk": text})
+            connection.execute(
+                "INSERT INTO entries (id, author_sub, category, draft, latest_version) "
+                "VALUES (%s, 's1', 'feat', '{}', 2)",
+                (entry_id,),
+            )
+            for n, png in ((1, b"png bytes"), (2, None)):  # a version without a stored card stays without one
+                connection.execute(
+                    "INSERT INTO entry_versions (entry_id, n, compendium, hash, card_png) "
+                    "VALUES (%s, %s, %s, 'h', %s)",
+                    (entry_id, n, compendium, png),
+                )
+
+        assert migrations.migrate(connection) == every()[10:]
+        assert every()[10] == "0011_cards_markdown"
+
+        stored = connection.execute(
+            "SELECT entry_id, n, card_png IS NOT NULL, compendium ->> 'text_uk', hash FROM entry_versions "
+            "ORDER BY entry_id, n"
+        ).fetchall()
+    assert stored == [(entry_id, n, False, text, "h") for entry_id, text in texts.items() for n in (1, 2)]
 
 
 def test_changed_applied_migration_refused(pg: Postgres, tmp_path: Path) -> None:
