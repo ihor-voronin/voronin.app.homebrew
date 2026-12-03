@@ -17,7 +17,7 @@ import { FORMS } from "./forms";
 import { clearMirror, readMirror, sameDraft } from "./mirror";
 import { draftToPreview } from "./preview";
 import { PublishDialog } from "./PublishDialog";
-import { standing } from "./stale";
+import { follow } from "./stale";
 import { useAutosave } from "./useAutosave";
 
 /** The phone layout's two tabs (on a wide screen both panes show side by side and the tabs are hidden). */
@@ -48,8 +48,9 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
   const Form = FORMS[state.category];
   const languageLabels = useLanguageLabels(state.category);
   const [draft, setDraft] = useState<Draft>(state.draft);
-  // The publish's problems and the draft they were found in (a length problem holds only while its field is as then).
-  const [refusal, setRefusal] = useState<{ problems: FieldProblem[]; draft: Draft }>({ problems: [], draft: state.draft });
+  // The publish's problems as they stand for the draft they were last carried to: every edit carries them on
+  // (`follow`), so each stays with its item as items are taken out or put in.
+  const [shown, setShown] = useState<{ problems: FieldProblem[]; draft: Draft }>({ problems: [], draft: state.draft });
   const [pane, setPane] = useState<"edit" | "preview">("edit");
   const [publishing, setPublishing] = useState(false);
   // A copy in this browser that the server does not have (a failed save, a closed tab): offered, never applied silently.
@@ -62,19 +63,27 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
     return mirror;
   });
   const autosave = useAutosave(id, state.draft_rev);
-  const problems = useMemo(() => standing(refusal.problems, refusal.draft, draft), [refusal, draft]);
+  const problems = shown.problems;
   const errors = useMemo(() => errorsOf(problems), [problems]);
   const name = typeof draft.name_uk === "string" ? draft.name_uk.trim() : "";
   useTitle(name ? `Редактор: ${name}` : "Редактор запису");
 
-  function edit(next: Draft) {
+  /** The draft's next state, the problems carried to it. */
+  function change(next: Draft) {
     setDraft(next);
+    setShown((was) => (was.problems.length === 0 ? was : { problems: follow(was.problems, was.draft, next), draft: next }));
+  }
+  function edit(next: Draft) {
+    change(next);
     setRestorable(null);
     autosave.edit(next);
   }
   function restore() {
     if (!restorable) return;
+    // A whole other draft (it shares no item with this one): the publish's problems were found in this one, and at
+    // their indexes they would name other items there. They go; the next publish finds the local copy's own.
     setDraft(restorable.draft);
+    setShown({ problems: [], draft: restorable.draft });
     autosave.edit(restorable.draft);
     setRestorable(null);
   }
@@ -203,7 +212,7 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
           }
           navigate(`/e/${id}`);
         }}
-        onProblems={(found) => setRefusal({ problems: inDraftPaths(found, draft), draft })}
+        onProblems={(found) => setShown({ problems: inDraftPaths(found, draft), draft })}
       />
     </main>
   );

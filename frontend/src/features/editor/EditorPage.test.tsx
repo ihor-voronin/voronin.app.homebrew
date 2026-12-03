@@ -358,6 +358,103 @@ describe("EditorPage", () => {
     expect(text).toHaveAccessibleDescription(/400 \/ 500/);
   });
 
+  it("a feature's problems follow it: one before it taken out, then it renamed (no other feature's problem on it)", async () => {
+    const effects = (id: string) => ({ format: 1, grants: [{ id, type: "bonus", value: 1 }], coverage: "full" });
+    const subclass = {
+      name_uk: "Шлях бурі",
+      name_en: null,
+      text_uk: "",
+      data: { class: "barbarian", level: 3 },
+      mechanics: null,
+      features: [
+        { name: "Перше", level: 3, text_uk: "", uses: null, effects: effects("bonus-1") },
+        { name: "Друге", level: 6, text_uk: "", uses: null, effects: effects("bonus-2") },
+      ],
+    };
+    stubApi(
+      routes({
+        [`GET ${DRAFT}`]: { status: 200, body: { ...draftState(subclass), category: "subclass" } },
+        "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 422,
+          contentType: PROBLEM,
+          body: problemBody(422, "invalid", "Запис ще не можна опублікувати", {
+            problems: [
+              { path: "features.0.effects.grants.0.target", message: "Проблема першого", code: "effect_invalid" },
+              { path: "features.1.effects.grants.0.target", message: "Проблема другого", code: "effect_invalid" },
+            ],
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    await nameField();
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+    await waitFor(() => expect(screen.getAllByLabelText("До чого")[1]).toHaveAccessibleDescription(/Проблема другого/));
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вміння «Перше»" }));
+    const target = () => {
+      const fields = screen.getAllByLabelText("До чого");
+      expect(fields).toHaveLength(1);
+      return fields[0];
+    };
+    expect(target()).toHaveAccessibleDescription(/Проблема другого/);
+    expect(target()).not.toHaveAccessibleDescription(/Проблема першого/);
+
+    fireEvent.change(screen.getByLabelText("Назва вміння"), { target: { value: "Друге, нове" } });
+    expect(target()).toHaveAccessibleDescription(/Проблема другого/);
+    expect(target()).not.toHaveAccessibleDescription(/Проблема першого/);
+  });
+
+  it("a starting-equipment row's problem goes with the row: «Додати предмет» after it does not put it on the next row", async () => {
+    const background = {
+      name_uk: "Портовий",
+      name_en: null,
+      text_uk: "",
+      data: { feature: "Свій у порту" },
+      mechanics: {
+        starting_equipment: [{ _: [{ item: "lantern" }, { item: "Torch" }, { item: "Rope" }] }],
+      },
+      features: [],
+    };
+    stubApi(
+      routes({
+        [`GET ${DRAFT}`]: { status: 200, body: { ...draftState(background), category: "background" } },
+        "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 422,
+          contentType: PROBLEM,
+          body: problemBody(422, "invalid", "Запис ще не можна опублікувати", {
+            problems: [
+              { path: "mechanics.starting_equipment.0._.1.item", message: "Факел малими літерами" },
+              { path: "mechanics.starting_equipment.0._.2.item", message: "Мотузка малими літерами" },
+            ],
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    await nameField();
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+    const list = () => within(screen.getByRole("group", { name: "Стартове спорядження" }));
+    await waitFor(() => expect(list().getByText(/Рядок 2: Факел малими літерами/)).toBeInTheDocument());
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати предмет 2" }));
+    expect(list().queryByText(/Факел/)).not.toBeInTheDocument();
+    expect(list().getByText(/Рядок 2: Мотузка малими літерами/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Додати предмет" }));
+    expect(list().queryByText(/Факел/)).not.toBeInTheDocument();
+    expect(list().getByText(/Рядок 2: Мотузка малими літерами/)).toBeInTheDocument();
+    expect(list().queryByText(/Рядок 3/)).not.toBeInTheDocument();
+  });
+
   it("says plainly when a draft is too big to save", async () => {
     stubApi(
       routes({
@@ -404,6 +501,40 @@ describe("EditorPage", () => {
     await userEvent.click(screen.getByRole("button", { name: "Відновити" }));
     expect((await nameField()).value).toBe("Несхоронена назва");
     expect(screen.queryByText("Є незбережені зміни з цього браузера")).not.toBeInTheDocument();
+  });
+
+  it("«Відновити» after a refused publish clears the publish's problems: they were found in another draft", async () => {
+    const local = { ...SPELL_DRAFT, name_uk: "Локальна", data: { ...SPELL_DRAFT.data, casting_time: "1 бонусна дія" } };
+    localStorage.setItem(KEY, JSON.stringify({ draft: local, rev: 1 }));
+    stubApi(
+      routes({
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 422,
+          contentType: PROBLEM,
+          body: problemBody(422, "invalid", "Запис ще не можна опублікувати", {
+            problems: [
+              { path: "data.casting_time", message: "Немає поля; невідоме значення пишіть як null" },
+              { path: "data.classes.1", message: "Клас — як у довіднику dnd" },
+            ],
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    await nameField();
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+    const field = await screen.findByLabelText("Час накладання");
+    await waitFor(() => expect(field).toHaveAccessibleDescription(/Немає поля/));
+
+    await userEvent.click(screen.getByRole("button", { name: "Відновити" }));
+
+    expect((await nameField()).value).toBe("Локальна");
+    expect(screen.getByLabelText("Час накладання")).not.toHaveAccessibleDescription(/Немає поля/);
+    expect(screen.queryByText(/Клас — як у довіднику/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Запис ще не можна опублікувати")).not.toBeInTheDocument();
   });
 
   it("drops the local copy on «Відкинути»", async () => {
