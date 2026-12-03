@@ -1,6 +1,6 @@
 import "./card.css";
 
-import { blocks } from "./blocks";
+import { CardText } from "./CardText";
 import { facts, subtitle } from "./facts";
 
 export interface CardProps {
@@ -54,17 +54,7 @@ export function Card({ compendium, mechanics, languageLabels, author, version, h
           ))}
         </dl>
       ) : null}
-      <div className="hb-card-text">
-        {blocks(str(compendium.text_uk)).map((block, index) =>
-          block.heading ? (
-            <h3 key={index} className="hb-card-h3">
-              {block.text}
-            </h3>
-          ) : (
-            <p key={index}>{block.text}</p>
-          ),
-        )}
-      </div>
+      <CardText source={str(compendium.text_uk)} />
       <footer className="hb-card-foot">{footer}</footer>
     </article>
   );

@@ -140,6 +140,55 @@ describe("Card", () => {
     expect(within(screen.getByRole("article")).getByText("homebrew.voronin.app · Ігор · v3")).toBeInTheDocument();
   });
 
+  it("shows the author's markdown: bold, italic, lists, a table in its own scrolling box, a quote, link text", () => {
+    const text = [
+      "**Збільшення характеристик.** +1 до *Мудрості*.",
+      "#### Зв’язки",
+      "|К10|Зв’язок|\n|---|---|\n|1|**Наставник**.|\n|2||",
+      "- перший\n- другий",
+      "1. раз\n2. два",
+      "> _Порада._",
+      "Див. [тихий спочинок](https://api.open5e.com/spells/gentle-repose).",
+    ].join("\n\n");
+    const { container } = render(
+      <Card compendium={{ category: "background", name_uk: "Послушник", text_uk: text, data: {} }} mechanics={null} author={null} version={1} />,
+    );
+    const body = container.querySelector(".hb-card-text") as HTMLElement;
+
+    expect(within(body).getByText("Збільшення характеристик.").tagName).toBe("STRONG");
+    expect(within(body).getByText("Мудрості").tagName).toBe("EM");
+    expect(within(body).getByRole("heading", { level: 3, name: "Зв’язки" })).toHaveClass("hb-card-h3");
+    const table = within(body).getByRole("table");
+    expect(table.parentElement).toHaveClass("hb-card-table");
+    expect(within(table).getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual(["К10", "Зв’язок"]);
+    expect(within(table).getAllByRole("row").map((row) => [...row.children].map((cell) => cell.textContent))).toEqual([
+      ["К10", "Зв’язок"],
+      ["1", "Наставник."],
+      ["2", ""],
+    ]);
+    expect(within(table).getByText("Наставник").tagName).toBe("STRONG");
+    const [bullets, numbers] = within(body).getAllByRole("list");
+    expect(bullets.tagName).toBe("UL");
+    expect(within(bullets).getAllByRole("listitem").map((item) => item.textContent)).toEqual(["перший", "другий"]);
+    expect(numbers.tagName).toBe("OL");
+    expect(numbers).toHaveAttribute("start", "1");
+    expect(within(body).getByText("Порада.").closest("blockquote")).toHaveClass("hb-card-quote");
+    expect(within(body).getByText("Див. тихий спочинок.").tagName).toBe("P");
+    expect(body.querySelector("a")).toBeNull();
+    expect(body.textContent).not.toMatch(/\*|\||\]\(/);
+  });
+
+  it("markup in the text stays visible text, never HTML", () => {
+    const text = "<script>alert(1)</script> <b>жирний</b> 2 * 3 * 4 **без пари";
+    const { container } = render(
+      <Card compendium={{ category: "feat", name_uk: "Дар", text_uk: text, data: {} }} mechanics={null} author={null} version={1} />,
+    );
+    const body = container.querySelector(".hb-card-text") as HTMLElement;
+
+    expect(body.querySelector("script, b")).toBeNull();
+    expect(body.textContent).toBe(text);
+  });
+
   it("a draft with no name says so instead of an empty title", () => {
     render(<Card compendium={{ category: "feat", name_uk: "", text_uk: "", data: {} }} mechanics={null} author={null} version={null} />);
 
