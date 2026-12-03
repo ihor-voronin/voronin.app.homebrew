@@ -182,3 +182,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* «+ До бібліотеки»: above the stretched card link, like the author's name, with the brand's focus ring; on a phone
+   the row's end is a line of its own and the button keeps to its right */
+.app-result-save-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.app-result-save {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+a.app-result-save {
+  margin-left: auto;
+}
+
+.app-result-save-error {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--danger, var(--ink));
+  text-align: right;
+}

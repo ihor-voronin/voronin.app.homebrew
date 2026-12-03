@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
+import { nav } from "../../app/navigation";
 import { ME, NOT_SIGNED_IN, stubApi } from "../../test/api";
 import { PROBLEM, problemBody } from "../../test/fixtures";
 import { gtagEvents, grantConsent } from "../../test/gtag";
@@ -624,7 +625,8 @@ describe("CatalogPage", () => {
 
       const row = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
       expect(row).toHaveTextContent("Ігор");
-      expect(within(row).getAllByRole("link")).toHaveLength(1);
+      // The card and a guest's «До бібліотеки» (a sign-in link), no author link.
+      expect(within(row).getAllByRole("link").map((link) => link.textContent)).toEqual(["Іскристий ланцюг", "+ До бібліотеки"]);
     });
 
     it("clicking the name filters by the author: a chip «Автор: …» that takes it off again", async () => {
@@ -721,5 +723,170 @@ describe("CatalogPage", () => {
       await waitFor(() => expect(gtagEvents().some(([name]) => name === "catalog_search")).toBe(true));
       expect(gtagEvents().filter(([name]) => name === "catalog_search").at(-1)).toEqual(["catalog_search", {}]);
     });
+  });
+});
+
+describe("CatalogPage «+ До бібліотеки»", () => {
+  const LIBRARY = "GET /api/v1/library/me";
+  const THIRD = { ...ITEM, id: "hb-cccccccccc", name_uk: "Мій щит", kind: "item", line: "Предмет" };
+  const saved = (id: string, origin: "saved" | "created") => ({
+    id,
+    category: "spell",
+    name_uk: "Запис",
+    author_name: "Ігор",
+    latest_version: 1,
+    origin,
+    available: true,
+  });
+
+  function libraryCalls(fetchMock: ReturnType<typeof stubApi>): string[] {
+    return fetchMock.mock.calls.map(([url]) => String(url)).filter((url) => url.startsWith("/api/v1/library"));
+  }
+
+  it("signed in: saves from the row with one click, then says «У бібліотеці»; the card link stays whole", async () => {
+    grantConsent();
+    const user = userEvent.setup();
+    const fetchMock = open({
+      ...SIGNED,
+      "GET /api/v1/catalog": { status: 200, body: page() },
+      [LIBRARY]: { status: 200, body: { items: [] } },
+      "POST /api/v1/library/hb-aaaaaaaaaa": { status: 204 },
+    });
+
+    const link = await screen.findByRole("link", { name: "Іскристий ланцюг" });
+    const add = await within(rowOf(link)).findByRole("button", { name: "До бібліотеки" });
+    expect(add).toBeEnabled();
+    expect(add).toHaveAccessibleDescription("Іскристий ланцюг");
+    expect(add).toHaveTextContent(/^\+ До бібліотеки/);
+    expect(link.contains(add)).toBe(false);
+
+    await user.click(add);
+
+    expect(await within(rowOf(link)).findByRole("button", { name: "У бібліотеці", description: "Іскристий ланцюг" })).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url, init]) => String(url) === "/api/v1/library/hb-aaaaaaaaaa" && init?.method === "POST")).toBe(true);
+    expect(link).toHaveAttribute("href", "/e/hb-aaaaaaaaaa");
+    // The same event as the card page's, with no id and no name.
+    expect(gtagEvents().filter(([name]) => name === "library_add")).toHaveLength(1);
+    expect(JSON.stringify(window.dataLayer)).not.toMatch(/hb-aaaaaaaaaa|Іскристий/);
+  });
+
+  it("asks the library once for the whole page: a saved entry says «У бібліотеці» at once, the player's own has no button", async () => {
+    const fetchMock = open({
+      ...SIGNED,
+      "GET /api/v1/catalog": { status: 200, body: page({ items: [ITEM, OTHER, THIRD], total: 3 }) },
+      [LIBRARY]: { status: 200, body: { items: [saved("hb-bbbbbbbbbb", "saved"), saved("hb-cccccccccc", "created")] } },
+    });
+
+    const first = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
+    expect(await within(first).findByRole("button", { name: "До бібліотеки" })).toBeEnabled();
+    const other = rowOf(screen.getByRole("link", { name: "Жезл бурі" }));
+    expect(await within(other).findByRole("button", { name: "У бібліотеці", description: "Жезл бурі" })).toBeInTheDocument();
+    const own = rowOf(screen.getByRole("link", { name: "Мій щит" }));
+    expect(within(own).queryByRole("button")).not.toBeInTheDocument();
+    expect(within(own).queryByRole("link", { name: /бібліотец/ })).not.toBeInTheDocument();
+    expect(libraryCalls(fetchMock)).toEqual(["/api/v1/library/me"]);
+  });
+
+  it("«У бібліотеці» removes the entry again, as on the card page", async () => {
+    const user = userEvent.setup();
+    const fetchMock = open({
+      ...SIGNED,
+      "GET /api/v1/catalog": { status: 200, body: page() },
+      [LIBRARY]: { status: 200, body: { items: [saved("hb-bbbbbbbbbb", "saved")] } },
+      "DELETE /api/v1/library/hb-bbbbbbbbbb": { status: 204 },
+    });
+    const row = rowOf(await screen.findByRole("link", { name: "Жезл бурі" }));
+
+    await user.click(await within(row).findByRole("button", { name: "У бібліотеці", description: "Жезл бурі" }));
+
+    expect(await within(row).findByRole("button", { name: "До бібліотеки", description: "Жезл бурі" })).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url, init]) => String(url) === "/api/v1/library/hb-bbbbbbbbbb" && init?.method === "DELETE")).toBe(true);
+  });
+
+  it("a guest gets a link to sign in that comes back to the same catalog address", async () => {
+    open({ ...GUEST, "GET /api/v1/catalog": { status: 200, body: page() } }, "/catalog?q=вогонь&kind=spell");
+    const row = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
+
+    const add = within(row).getByRole("link", { name: "До бібліотеки", description: "Іскристий ланцюг" });
+
+    const target = `/catalog?q=${encodeURIComponent("вогонь")}&kind=spell`;
+    expect(add).toHaveAttribute("href", `/api/v1/auth/login?return_to=${encodeURIComponent(target)}`);
+    expect(add).toHaveTextContent(/^\+ До бібліотеки/);
+    expect(within(row).queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("a failed save is a short message in the row, never a broken row", async () => {
+    const user = userEvent.setup();
+    const notFound = { status: 404, contentType: PROBLEM, body: problemBody(404, "not_found", "Не знайдено") };
+    const conflict = { status: 409, contentType: PROBLEM, body: problemBody(409, "conflict", "Конфлікт") };
+    open({
+      ...SIGNED,
+      "GET /api/v1/catalog": { status: 200, body: page() },
+      [LIBRARY]: { status: 200, body: { items: [] } },
+      "POST /api/v1/library/hb-aaaaaaaaaa": notFound,
+      "POST /api/v1/library/hb-bbbbbbbbbb": conflict,
+    });
+    const first = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
+    const other = rowOf(screen.getByRole("link", { name: "Жезл бурі" }));
+
+    await user.click(await within(first).findByRole("button", { name: "До бібліотеки" }));
+    await user.click(within(other).getByRole("button", { name: "До бібліотеки" }));
+
+    expect(await within(first).findByText("Запис більше недоступний.")).toBeInTheDocument();
+    expect(await within(other).findByText("Не вдалося зберегти. Спробуйте ще раз.")).toBeInTheDocument();
+    expect(within(first).getByRole("link", { name: "Іскристий ланцюг" })).toHaveAttribute("href", "/e/hb-aaaaaaaaaa");
+    expect(within(first).getByRole("button", { name: "До бібліотеки" })).toBeEnabled();
+  });
+
+  it("no connection: says so in the row", async () => {
+    const user = userEvent.setup();
+    const base = open({
+      ...SIGNED,
+      "GET /api/v1/catalog": { status: 200, body: page() },
+      [LIBRARY]: { status: 200, body: { items: [] } },
+    }) as unknown as typeof fetch;
+    vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
+      init?.method === "POST" ? Promise.reject(new TypeError("Failed to fetch")) : base(input, init),
+    );
+    const row = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
+
+    await user.click(await within(row).findByRole("button", { name: "До бібліотеки" }));
+
+    expect(await within(row).findByText("Немає зв'язку. Спробуйте ще раз.")).toBeInTheDocument();
+  });
+
+  it("an expired session: the row says so and sign-in starts (back to the address the browser is at)", async () => {
+    const goto = vi.spyOn(nav, "goto").mockImplementation(() => undefined);
+    const user = userEvent.setup();
+    open(
+      {
+        ...SIGNED,
+        "GET /api/v1/catalog": { status: 200, body: page() },
+        [LIBRARY]: { status: 200, body: { items: [] } },
+        "POST /api/v1/library/hb-aaaaaaaaaa": NOT_SIGNED_IN,
+      },
+      "/catalog?kind=spell",
+    );
+    const row = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
+
+    await user.click(await within(row).findByRole("button", { name: "До бібліотеки" }));
+
+    expect(await within(row).findByText("Сесія завершилася: увійдіть знову.")).toBeInTheDocument();
+    // `currentPath()`: the catalog's address in a browser (jsdom's location stays «/» under a MemoryRouter).
+    expect(goto).toHaveBeenCalledWith(`/api/v1/auth/login?return_to=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+    goto.mockRestore();
+  });
+
+  it("while the library loads the button waits, disabled", async () => {
+    let answer: (value: Response) => void = () => undefined;
+    const base = open({ ...SIGNED, "GET /api/v1/catalog": { status: 200, body: page() } }) as unknown as typeof fetch;
+    vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input) === "/api/v1/library/me" ? new Promise<Response>((resolve) => (answer = resolve)) : base(input, init),
+    );
+    const row = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
+
+    expect(await within(row).findByRole("button", { name: "До бібліотеки" })).toBeDisabled();
+    answer(new Response(JSON.stringify({ items: [] }), { status: 200, headers: { "Content-Type": "application/json" } }));
+    await waitFor(() => expect(within(row).getByRole("button", { name: "До бібліотеки" })).toBeEnabled());
   });
 });
