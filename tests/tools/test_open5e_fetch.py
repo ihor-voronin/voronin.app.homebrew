@@ -7,8 +7,8 @@ from urllib.error import HTTPError, URLError
 
 import pytest
 
-from tools.open5e.common import API, KIND_BY_ENDPOINT
-from tools.open5e.fetch import Client, FetchError, Pace, fetch_all, fetch_kind, listing
+from tools.open5e.common import API, API_V1, KIND_BY_ENDPOINT, V1_DOCUMENTS
+from tools.open5e.fetch import Client, FetchError, Pace, fetch_all, fetch_kind, fetch_v1_spells, listing
 
 
 class FakeApi:
@@ -126,6 +126,8 @@ def test_fetch_all_writes_documents_and_raw_files(tmp_path: Path):
             f"{API}backgrounds/?document__key=toh&limit=500": page([record("toh_bg", "toh")], 1),
             f"{API}species/?document__key=toh&limit=500": page([record("toh_sp", "toh")], 1),
             f"{API}classes/?document__key=toh&limit=500": page([record("toh_sub", "toh")], 1),
+            f"{API_V1}documents/?limit=100": page([v1_document("toh")], 1),
+            f"{API_V1}spells/?document__slug=toh&limit=500": page([v1_spell("ambush-chute", "toh")], 1),
         }
     )
     counts = fetch_all(client(api), tmp_path, included=("toh",))
@@ -136,6 +138,7 @@ def test_fetch_all_writes_documents_and_raw_files(tmp_path: Path):
         "backgrounds": {"toh": 1},
         "species": {"toh": 1},
         "classes": {"toh": 1},
+        "v1/spells": {"toh": 1},
     }
     documents = json.loads((tmp_path / "documents.json").read_text(encoding="utf-8"))
     assert list(documents) == ["toh"] and "desc" not in documents["toh"]
@@ -148,3 +151,49 @@ def test_a_taken_document_missing_from_the_api_is_an_error(tmp_path: Path):
     api = FakeApi({f"{API}documents/?limit=100": page([{"key": "srd-2014"}], 1)})
     with pytest.raises(FetchError, match="toh"):
         fetch_all(client(api), tmp_path, included=("toh",))
+
+
+# --- Open5e v1's spells (their `dnd_class`) ----------------------------------
+
+
+def v1_document(slug: str) -> dict:
+    return {"slug": slug, "title": slug, "v2_related_key": slug}
+
+
+def v1_spell(slug: str, document: str, dnd_class: str = "Wizard") -> dict:
+    return {"slug": slug, "name": slug, "level_int": 1, "dnd_class": dnd_class, "document__slug": document}
+
+
+def test_v1_documents_are_the_taken_books():
+    # Open5e v1's document for each taken v2 document whose spells v2 lists without classes.
+    assert V1_DOCUMENTS == {"deepm": "dmag", "toh": "toh", "a5e-ag": "a5e"}
+
+
+def test_the_client_takes_v1_urls_too():
+    url = f"{API_V1}documents/?limit=100"
+    api = FakeApi({url: page([v1_document("toh")], 1)})
+    assert client(api).get_json(url)["count"] == 1
+
+
+def test_v1_spells_are_written_under_the_v2_document_paged_and_checked_for_their_book(tmp_path: Path):
+    first = f"{API_V1}spells/?document__slug=dmag&limit=500"
+    second = f"{API_V1}spells/?document__slug=dmag&limit=500&page=2"
+    api = FakeApi(
+        {
+            f"{API_V1}documents/?limit=100": page([v1_document("dmag"), v1_document("toh")], 2),
+            first: page([v1_spell("b", "dmag"), v1_spell("other-book", "dmag-e")], 3, second),
+            second: page([v1_spell("a", "dmag", "Sorceror, Wizard")], 3),
+        }
+    )
+    counts = fetch_v1_spells(client(api), tmp_path, included=("deepm", "vom"))
+    assert counts == {"deepm": 2}  # vom: no v1 document taken for it
+    raw = json.loads((tmp_path / "v1" / "spells" / "deepm.json").read_text(encoding="utf-8"))
+    assert raw["document"] == "deepm" and raw["v1_document"] == "dmag" and raw["count"] == 2
+    assert [r["slug"] for r in raw["results"]] == ["a", "b"]
+    assert raw["results"][0]["dnd_class"] == "Sorceror, Wizard"
+
+
+def test_a_v1_document_missing_from_the_api_is_an_error(tmp_path: Path):
+    api = FakeApi({f"{API_V1}documents/?limit=100": page([v1_document("toh")], 1)})
+    with pytest.raises(FetchError, match="dmag"):
+        fetch_v1_spells(client(api), tmp_path, included=("deepm",))

@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 API = "https://api.open5e.com/v2/"
+#: Open5e's older API: its spells carry `dnd_class` («Sorceror, Warlock, Wizard») where v2's `classes` is empty.
+API_V1 = "https://api.open5e.com/v1/"
 #: Where an entry's page is on the Open5e site: `<SITE>/<Kind.page>/<record key>`.
 SITE = "https://open5e.com"
 
@@ -34,6 +36,19 @@ INCLUDED = (
     "spells-that-dont-suck",
     "open5e",
 )
+#: Open5e v1's document (`/v1/documents/` `slug`) for a taken v2 document whose spells v2 lists without classes:
+#: `map.py` takes a spell's classes from v1's `dnd_class` of the same spell (same name and level) of this document,
+#: and only where v2's `classes` is empty. Matched on `/v1/documents/` (2026-12-03):
+#: - `dmag` «Deep Magic 5e», `v2_related_key` `deepm` (v2 «Deep Magic for 5th Edition»; the same store page);
+#: - `toh` «Tome of Heroes», `v2_related_key` `toh` (the same title);
+#: - `a5e` «Level Up Advanced 5e», `v2_related_key` `a5e` (no such v2 document: v2 splits A5E into `a5e-ag`,
+#:   `a5e-ddg`, `a5e-gpg`, `a5e-mm`). Its 371 spells are v2 `a5e-ag`'s 371, name for name, level for level and
+#:   school for school; no other v2 A5E document has spells in v1, so v1 `a5e`'s spells are the Adventurer's Guide's.
+#: The other taken documents' spells either have v2 classes (`spells-that-dont-suck`) or are not imported.
+V1_DOCUMENTS = {"deepm": "dmag", "toh": "toh", "a5e-ag": "a5e"}
+#: Where fetch writes v1's spells of a taken document: `<RAW_DIR>/<V1_SPELLS>/<v2 document>.json`.
+V1_SPELLS = "v1/spells"
+
 #: Open-licensed documents left out because their license notice could not be verified (Task 4, 2026-11-30): Open5e
 #: gives no Section 15 for them beyond «© Open Design LLC» (no title, no year), or a license the publisher does not
 #: state. Their English batches are kept in `content/open5e/_excluded/`, not imported.

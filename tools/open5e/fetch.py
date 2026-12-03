@@ -1,7 +1,9 @@
 """`uv run python -m tools.open5e.fetch [--refresh]`: pulls the taken documents' spells, magic items and feats.
 
 Writes `var/open5e/raw/documents.json` (per taken document: title, publisher, author, licenses, game system,
-permalink) and `var/open5e/raw/<endpoint>/<document>.json` (the API's records, sorted by key). Every API page is
+permalink) and `var/open5e/raw/<endpoint>/<document>.json` (the API's records, sorted by key), and, for the taken
+documents in `V1_DOCUMENTS`, Open5e v1's spells of the same book as `var/open5e/raw/v1/spells/<document>.json`
+(sorted by slug; `map` takes a spell's classes from their `dnd_class` where v2 lists none). Every API page is
 cached under `var/open5e/raw/.http/`, so a re-run (or a run after an interruption) asks only for what it does not
 have; `--refresh` empties that cache first.
 
@@ -23,7 +25,18 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from tools.open5e.common import API, INCLUDED, KINDS, RAW_DIR, Kind, read_json, write_json
+from tools.open5e.common import (
+    API,
+    API_V1,
+    INCLUDED,
+    KINDS,
+    RAW_DIR,
+    V1_DOCUMENTS,
+    V1_SPELLS,
+    Kind,
+    read_json,
+    write_json,
+)
 
 logger = logging.getLogger("tools.open5e.fetch")
 
@@ -77,7 +90,7 @@ class Client:
         self.requests = 0
 
     def get_json(self, url: str) -> dict:
-        if not url.startswith(API):
+        if not url.startswith((API, API_V1)):
             raise FetchError(f"not an Open5e API URL: {url}")
         cached = None
         if self._cache_dir is not None:
@@ -121,8 +134,9 @@ class Client:
         raise AssertionError("unreachable")  # pragma: no cover
 
 
-def listing(client: Client, url: str) -> list[dict]:
-    """All records of a listing; `FetchError` when they do not add up to the API's `count` or repeat a key."""
+def listing(client: Client, url: str, key: str = "key") -> list[dict]:
+    """All records of a listing; `FetchError` when they do not add up to the API's `count` or repeat a `key` (v2's
+    `key`, v1's `slug`)."""
     records: list[dict] = []
     count = None
     for page in client.pages(url):
@@ -131,7 +145,7 @@ def listing(client: Client, url: str) -> list[dict]:
         if not isinstance(results, list):
             raise FetchError(f"{url}: a page without `results`")
         records += results
-    keys = [record.get("key") for record in records]
+    keys = [record.get(key) for record in records]
     if len(set(keys)) != len(keys) or len(keys) != count:
         raise FetchError(
             f"{url}: {len(set(keys))} distinct keys in {len(keys)} records, the API counts {count}: "
@@ -168,8 +182,31 @@ def fetch_kind(client: Client, kind: Kind, documents: Sequence[str]) -> dict[str
     return {document: sorted(records, key=lambda r: r["key"]) for document, records in by_document.items()}
 
 
+def fetch_v1_spells(client: Client, raw_dir: Path, included: Sequence[str] = INCLUDED) -> dict[str, int]:
+    """Writes Open5e v1's spells of each taken document in `V1_DOCUMENTS` (by its v1 document) as
+    `<V1_SPELLS>/<document>.json`; the spell counts per (v2) document. `FetchError` when a v1 document is not in the
+    API. Filtered by `document__slug` here in any case, like `fetch_kind`."""
+    wanted = {document: V1_DOCUMENTS[document] for document in included if document in V1_DOCUMENTS}
+    found = {record.get("slug") for record in listing(client, f"{API_V1}documents/?limit=100", key="slug")}
+    missing = [slug for slug in wanted.values() if slug not in found]
+    if missing:
+        raise FetchError(f"v1 documents missing from the API: {', '.join(missing)}")
+    counts: dict[str, int] = {}
+    for document, slug in wanted.items():
+        url = f"{API_V1}spells/?document__slug={slug}&limit={PAGE_SIZE}"
+        records = [record for record in listing(client, url, key="slug") if record.get("document__slug") == slug]
+        records.sort(key=lambda r: r["slug"])
+        write_json(
+            raw_dir / V1_SPELLS / f"{document}.json",
+            {"document": document, "v1_document": slug, "count": len(records), "results": records},
+        )
+        counts[document] = len(records)
+    return counts
+
+
 def fetch_all(client: Client, raw_dir: Path, included: Sequence[str] = INCLUDED) -> dict[str, dict[str, int]]:
-    """Writes `documents.json` and every `<endpoint>/<document>.json`; the record counts per endpoint and document."""
+    """Writes `documents.json`, every `<endpoint>/<document>.json` and v1's spells (`fetch_v1_spells`); the record
+    counts per endpoint (`v1/spells` for v1's) and document."""
     documents = fetch_documents(client, included)
     write_json(raw_dir / "documents.json", documents)
     counts: dict[str, dict[str, int]] = {}
@@ -182,6 +219,7 @@ def fetch_all(client: Client, raw_dir: Path, included: Sequence[str] = INCLUDED)
                 {"document": document, "endpoint": kind.endpoint, "count": len(records), "results": records},
             )
             counts[kind.endpoint][document] = len(records)
+    counts[V1_SPELLS] = fetch_v1_spells(client, raw_dir, list(documents))
     return counts
 
 

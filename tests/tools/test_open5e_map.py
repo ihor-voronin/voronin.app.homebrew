@@ -9,11 +9,12 @@ from pathlib import Path
 import pytest
 
 from homebrew.authoring.domain.build import PARENT_UNAVAILABLE, build_records
+from homebrew.authoring.domain.dnd_reference import dnd_class
 from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import parse_record
 from tools.open5e.backgrounds import BACKGROUND_FIXES, Choice, read_benefits
-from tools.open5e.common import DND_NAMES, INCLUDED, KIND_BY_ENDPOINT, write_json
+from tools.open5e.common import DND_NAMES, INCLUDED, KIND_BY_ENDPOINT, V1_SPELLS, write_json
 from tools.open5e.map import (
     A5E_RENAMED_SUFFIX,
     OWN_LANGUAGE_WORDS,
@@ -33,7 +34,9 @@ from tools.open5e.map import (
     read_uses,
     run_map,
     source_of,
+    v1_classes,
 )
+from tools.open5e.map import CLASSES as V2_SPELL_CLASSES
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "open5e"
 CONTRACT = JsonFormatContract.load(repo_contract_dir())
@@ -73,11 +76,22 @@ def documents() -> dict:
 
 
 def raw_dir(
-    tmp_path: Path, *, spells=None, items=None, feats=None, species=None, classes=None, backgrounds=None
+    tmp_path: Path,
+    *,
+    spells=None,
+    items=None,
+    feats=None,
+    species=None,
+    classes=None,
+    backgrounds=None,
+    v1_spells=None,
 ) -> Path:
-    """The fetch's layout (`documents.json`, `<endpoint>/<document>.json`) made of the given records."""
+    """The fetch's layout (`documents.json`, `<endpoint>/<document>.json`, `v1/spells/<document>.json`) made of the
+    given records (`v1_spells`: v1's spells by the v2 document they are of)."""
     raw = tmp_path / "raw"
     write_json(raw / "documents.json", documents())
+    for document, found in (v1_spells or {}).items():
+        write_json(raw / V1_SPELLS / f"{document}.json", {"document": document, "results": found})
     kinds = (
         ("spells", spells),
         ("magicitems", items),
@@ -153,6 +167,68 @@ def test_spell_unknown_class_is_dropped():
     record = spell("deepm_blood-armor")
     record["classes"] = [*record["classes"], {"name": "Herald", "key": "a5e-ag_herald"}]
     assert map_spell(record)["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
+
+
+def v1_spell(name: str, level: int, dnd_class: str, document: str = "a5e") -> dict:
+    """An Open5e v1 spell as fetch keeps it (the fields the mapper reads, and a few it does not)."""
+    slug = name.lower().replace(" ", "-")
+    return {"slug": slug, "name": name, "level_int": level, "dnd_class": dnd_class, "document__slug": document}
+
+
+def test_v1_classes_are_split_trimmed_their_typos_fixed_and_unknown_words_kept_apart():
+    assert v1_classes("Sorceror, Warlock, Wizard") == (["sorcerer", "warlock", "wizard"], [])
+    assert v1_classes(" wizard ,Artificer,  CLERIC") == (["artificer", "cleric", "wizard"], [])
+    assert v1_classes("Cleric, Herald, Herald") == (["cleric"], ["Herald"])
+    assert v1_classes("") == ([], [])
+    assert v1_classes(", ,") == ([], [])
+
+
+def test_v2_class_keys_name_dnd_classes_only():
+    assert V2_SPELL_CLASSES and all(dnd_class(name) for name in V2_SPELL_CLASSES.values())
+
+
+def test_spell_without_v2_classes_takes_v1s():
+    record = SPELLS["a5e-ag_arcane-riposte"]
+    assert map_spell(record, "Bard, Sorceror, Herald")["data"]["classes"] == ["bard", "sorcerer"]
+    assert map_spell(record, "Herald")["data"]["classes"] is None  # no class dnd-sheet has: null, not []
+    assert map_spell(record, "")["data"]["classes"] is None
+
+
+def test_spell_with_v2_classes_keeps_them_whatever_v1_says():
+    assert map_spell(SPELLS["deepm_blood-armor"], "Druid")["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
+
+
+def test_run_takes_v1_classes_of_the_same_spell_of_the_same_book_only(tmp_path: Path):
+    riposte = SPELLS["a5e-ag_arcane-riposte"]
+    chute = variant(riposte, "toh_ambush-chute", "toh", name="Ambush Chute")
+    lower = variant(riposte, "deepm_lower-spell", "deepm", name="Lower Spell")
+    v1 = {
+        "a5e-ag": [v1_spell("Arcane Riposte", 1, "Bard, Herald, Sorceror"), v1_spell("Other", 1, "Druid")],
+        # The same name in another book's v1 list is not this spell: Ambush Chute stays without classes.
+        "deepm": [v1_spell("Ambush Chute", 1, "Wizard", "dmag"), v1_spell("Lower Spell", 2, "Wizard", "dmag")],
+    }
+    outcomes, out = run(tmp_path, spells=[riposte, chute, lower], v1_spells=v1)
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert all(outcome.status == "mapped" for outcome in outcomes)
+    classes = {key: o.record["draft"]["data"]["classes"] for key, o in by_key.items() if o.record is not None}
+    assert classes == {
+        "a5e-ag_arcane-riposte": ["bard", "sorcerer"],
+        "toh_ambush-chute": None,
+        "deepm_lower-spell": None,
+    }
+    assert "level 2" in by_key["deepm_lower-spell"].remark  # same name, another level: not the same spell
+    report = (out / "report.md").read_text(encoding="utf-8")
+    section = report.split("## Spell classes from Open5e v1", 1)[1].split("\n## ", 1)[0]
+    assert "| a5e-ag | 1 | 0 | 1 | 0 |" in section
+    assert "| toh | 1 | 0 | 0 | 1 |" in section
+    assert "| deepm | 1 | 0 | 0 | 1 |" in section
+    assert "- Herald: `a5e-ag_arcane-riposte`" in section
+
+
+def test_run_without_v1_spells_keeps_v2_classes_only(tmp_path: Path):
+    outcomes, _ = run(tmp_path, spells=[SPELLS["a5e-ag_arcane-riposte"], SPELLS["deepm_blood-armor"]])
+    classes = {o.key: o.record["draft"]["data"]["classes"] for o in outcomes if o.record is not None}
+    assert classes == {"a5e-ag_arcane-riposte": None, "deepm_blood-armor": ["sorcerer", "warlock", "wizard"]}
 
 
 def test_spell_material_text_without_the_material_flag_is_kept():
