@@ -458,6 +458,19 @@ describe("EffectsBlock", () => {
     expect(note.getByLabelText("Текст примітки")).toHaveAttribute("aria-invalid", "true");
   });
 
+  it("a paste past an effect's limit stays whole, counted and invalid until shortened", async () => {
+    const last = renderBlock();
+    await add("Уміння");
+    const feature = card("Ефект 1: Уміння");
+
+    await userEvent.click(feature.getByLabelText("Назва вміння"));
+    await userEvent.paste("я".repeat(130));
+
+    expect(grantOf(last)).toMatchObject({ name: "я".repeat(130) });
+    expect(counterOf(feature.getByLabelText("Назва вміння")).textContent).toContain("130 / 120 — скоротіть на 10");
+    expect(feature.getByLabelText("Назва вміння")).toHaveAttribute("aria-invalid", "true");
+  });
+
   it("the coverage switch: everything from the text, or partly", async () => {
     const last = renderBlock();
     await add("Клас захисту");

@@ -269,8 +269,9 @@ class JsonFormatContract:
 
 
 def _schema_problems(error: ValidationError, prefix: str = "", code: str | None = None) -> list[Problem]:
-    """The author's problems of one schema error, at its path (after `prefix`). A `oneOf` / `anyOf` that no option
-    fits says what is wrong with the option that came closest."""
+    """The author's problems of one schema error, at its path (after `prefix`), with `code`. A `oneOf` / `anyOf` that
+    no option fits says what is wrong with the option that came closest. A text over its `maxLength` is said and coded
+    as homebrew's own limits (`limits.too_long`, `TOO_LONG`), whatever `code` is."""
     if error.validator in ("oneOf", "anyOf") and error.context:
         return _schema_problems(best_match(error.context), prefix, code)
     path = _join(prefix, ".".join(str(part) for part in error.absolute_path))
@@ -520,8 +521,9 @@ def _effect_keys(defs: dict) -> dict:
 class _Effects:
     """Where `compendium-format.json` → `effects.where` allows the effects keys (`data.effects`, `data.item_base`,
     `data.magic_bonus` by category, a format-2 feature's `effects`), each checked against its `$defs` of
-    `effects.schema.json` (JSON Schema 2020-12). Their problems are `EFFECT_INVALID`; the rules the schema can't say
-    are the domain's (`effects.effects_problems`)."""
+    `effects.schema.json` (JSON Schema 2020-12). Their problems are `EFFECT_INVALID`, but a text over its `maxLength`,
+    which is `TOO_LONG` and said as homebrew's own limits (`_schema_problems`); the rules the schema can't say are the
+    domain's (`effects.effects_problems`)."""
 
     def __init__(self, spec: dict, schema: dict) -> None:
         where: dict[str, list[str]] = spec["where"]

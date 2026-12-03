@@ -92,6 +92,18 @@ describe("the counter of a limited field", () => {
     expect(live().textContent).not.toBe(near);
   });
 
+  it("a paste past the limit stays whole: the counter shows the overflow and the field is invalid", async () => {
+    render(<Controlled initial={"я".repeat(50)} limit={60} />);
+    const field = screen.getByLabelText("Дистанція");
+
+    await userEvent.click(field);
+    await userEvent.paste("x".repeat(25));
+
+    expect(field).toHaveValue("я".repeat(50) + "x".repeat(25));
+    expect(counterOf(field).textContent).toContain("75 / 60 — скоротіть на 15");
+    expect(field).toHaveAttribute("aria-invalid", "true");
+  });
+
   it("an emoji is one character", () => {
     render(<Controlled initial={"😀".repeat(120)} limit={120} />);
 
