@@ -21,9 +21,10 @@ hand-written notes (`translation/terms-report-notes.md`, appended verbatim).
 
 `--referenced` refreshes `dnd_spells[*].referenced` in the table by editing those lines only (the rest of the file
 stays byte for byte) and prints what changed and the dnd spells the batches mention that the table lacks. A mention
-is the spell's English name (or its SRD name, `common.SRD_SPELL_NAMES`) in an English text: anywhere for a name of
-two words or more; for a one-word name (`Light`, `Wish`) only as a spell — in italics, as a link, before
-«spell»/«cantrip» or «(N charges)» (`frostbite* (5 charges)` too), after «cast».
+is the spell's English name (or its SRD name, `common.SRD_SPELL_NAMES`) in an English text written as a spell's name:
+in italics or starred (`*magic weapon*`, Open5e's mark), as a link, before «spell»/«cantrip» or «(N charges)»
+(`frostbite* (5 charges)` too), after «cast»; a name of two words or more also in title case as dnd writes it
+(`Magic Weapon`), never as a plain phrase («this magic weapon»).
 """
 
 import argparse
@@ -466,13 +467,16 @@ SRD_NAME = {dnd: srd for srd, dnd in SRD_SPELL_NAMES.items()}
 
 
 def _mention_pattern(name: str) -> re.Pattern[str]:
+    """A mention of the dnd spell `name` as a spell's name (see the module's doc): a generic phrase that happens to
+    be a spell's name («this magic weapon», «as often as you wish») is none."""
     names = [name] + ([SRD_NAME[name.replace("’", "'")]] if name.replace("’", "'") in SRD_NAME else [])
     alternatives = "|".join(r"\s+".join(_english_word(word) for word in one.split()) for one in names)
     spell = rf"(?:{alternatives})"
-    if len(re.findall(r"\w+", name)) > 1:
-        return re.compile(rf"(?<!\w){spell}(?!\w)", re.IGNORECASE)
+    # Title case as dnd writes it (`Magic Weapon`, `Beacon of Hope`), for a name of two words or more: one capital
+    # word may be a sentence's start, two are a name.
+    title = rf"(?-i:(?<!\w){spell}(?!\w))|" if len(re.findall(r"\w+", name)) > 1 else ""
     return re.compile(
-        rf"[*_]{spell}[*_]"
+        rf"{title}[*_]{spell}[*_]"
         rf"|\[{spell}\]\("
         rf"|(?<!\w){spell}\*?(?=\s+(?:spells?|cantrips?)\b|\s+\(\d)"
         rf"|(?<=\bcast\s){spell}(?!\w)|(?<=\bcasts\s){spell}(?!\w)|(?<=\bcasting\s){spell}(?!\w)"

@@ -13,7 +13,6 @@ import pytest
 
 from tools.open5e.common import REPO
 from tools.open5e.terms_report import (
-    TERMS as TABLE,
     Batch,
     Record,
     Term,
@@ -33,6 +32,8 @@ FIXTURE = Path(__file__).resolve().parent / "fixtures" / "terms_report"
 TERMS = FIXTURE / "terms.yml"
 NOTES = FIXTURE / "notes.md"
 CONTENT = FIXTURE / "content"
+#: The real term table.
+TABLE = REPO / "translation" / "terms-homebrew.yml"
 
 
 @pytest.fixture(scope="module")
@@ -212,6 +213,42 @@ def test_referenced_counts_spell_mentions():
     found = referenced_counts(load_terms(TERMS, section="dnd_spells"), read_batches(CONTENT))
     # Arcane Lock: both mentions; Wish: «cast wish» and «wish* (3 charges)», not «as often as you wish».
     assert found == {"Arcane Lock": 2, "Wish": 2}
+
+
+def mentions(name: str, english: str) -> int:
+    record = Record("vom_x", (english,), ("текст",))
+    return referenced_counts([name], [Batch("item/vom-001", (record,))])[name]
+
+
+@pytest.mark.parametrize(
+    "english",
+    [
+        "You can cast Magic Weapon on it.",  # title case, as dnd writes the name
+        "It works like *magic weapon*, but longer.",  # starred: Open5e's mark for a spell's name
+        "It works like _magic weapon_, but longer.",
+        "Only one target, as with [magic weapon](https://api.open5e.com/spells/magic-weapon).",
+        "It works like the magic weapon spell.",  # what one-word names count too: before «spell», after «cast»
+        "You can cast magic weapon (2 charges).",
+        "A creature that casts magic weapon on it.",
+        "Evard’s Black Tentacles and Black Tentacles",  # the SRD name too: two mentions of one spell
+    ],
+)
+def test_a_multi_word_spell_counts_written_as_a_name(english):
+    name = "Evard’s Black Tentacles" if "Tentacles" in english else "Magic Weapon"
+    assert mentions(name, english) == (2 if "Tentacles" in english else 1)
+
+
+@pytest.mark.parametrize(
+    "english",
+    [
+        "You gain a +1 bonus to attack and damage rolls made with this magic weapon.",
+        "While holding the magic weapon, you can speak its command word.",
+        "Magic weapon or not, it breaks.",  # one capital is a sentence's, not the name's
+        "a magic Weapon",
+    ],
+)
+def test_a_multi_word_spell_name_as_a_plain_phrase_is_no_mention(english):
+    assert mentions("Magic Weapon", english) == 0
 
 
 def test_refresh_referenced_edits_only_the_counts():

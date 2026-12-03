@@ -283,6 +283,7 @@ The same files give the same bytes; regenerate after a batch or the table change
 `--referenced` rewrites only the `referenced:` lines of `dnd_spells` (every other byte of the table stays), prints
 the counts that changed and the dnd spells (`translation/names/spells.json`) the batches mention that the table does
 not list. A mention is the spell's English name, or its SRD name (`SRD_SPELL_NAMES`: «floating disk» is Tenser's), in
-an English text: anywhere for a name of two words or more, and for a one-word name (`Light`, `Wish`) only where it
-reads as the spell: in italics, as a link, before «spell», «cantrip» or «(N charges)» (`frostbite* (5 charges)` too),
-after «cast». Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.
+an English text, only where it reads as the spell: in italics or starred (`*magic weapon*`, `_mass heal_`), as a link,
+before «spell», «cantrip» or «(N charges)» (`frostbite* (5 charges)` too), after «cast»; a name of two words or more
+also in title case as dnd writes it (`Magic Weapon`). A plain phrase is no mention: «this magic weapon» is not the
+spell (Magic Weapon was 181 before this rule, 0 after). Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.
