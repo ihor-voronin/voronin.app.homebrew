@@ -288,4 +288,4 @@ not list. A mention is the spell's English name, or its SRD name (`SRD_SPELL_NAM
 an English text, only where it reads as the spell: in italics or starred (`*magic weapon*`, `_mass heal_`), as a link,
 before «spell», «cantrip» or «(N charges)» (`frostbite* (5 charges)` too), after «cast»; a name of two words or more
 also in title case as dnd writes it (`Magic Weapon`). A plain phrase is no mention: «this magic weapon» is not the
-spell (Magic Weapon was 181 before this rule, 0 after). Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.
+spell. Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.
