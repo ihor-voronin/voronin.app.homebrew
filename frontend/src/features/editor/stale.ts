@@ -13,8 +13,10 @@ export function valueAt(draft: Draft, path: string): unknown {
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
-/** Whether a list on the way to `path` has lost or gained items and what is now at the path's place in it is not
- * what was there: the problem was about an item that has moved or gone (a starting-equipment group taken out). */
+/** Whether a list on the way to `path` has lost or gained items and the path's item has moved or gone with it: the
+ * items before it changed (one was taken out or put in before it: a starting-equipment group removed), or it is past
+ * the list's end now. An item that kept its place (the list grew or shrank after it, or it was edited itself) keeps
+ * its problems. */
 function moved(path: string, refused: Draft, now: Draft): boolean {
   const keys = path.split(".");
   return keys.some((key, depth) => {
@@ -23,7 +25,8 @@ function moved(path: string, refused: Draft, now: Draft): boolean {
     const before = valueAt(refused, container);
     const after = valueAt(now, container);
     if (!Array.isArray(before) || !Array.isArray(after) || before.length === after.length) return false;
-    return !same(before[Number(key)], after[Number(key)]);
+    const at = Number(key);
+    return at >= after.length || !same(before.slice(0, at), after.slice(0, at));
   });
 }
 
@@ -32,8 +35,8 @@ function moved(path: string, refused: Draft, now: Draft): boolean {
  * - A length problem (`too_long`) holds only while its value is as it was refused: once the author edits it, the
  *   field's live counter says how long it is (and the field's own error, while it is still too long), so the two
  *   never disagree.
- * - A problem of any kind goes once a list on its way has lost or gained items and its place there now holds
- *   something else (its item moved or went): it would name the wrong one.
+ * - A problem of any kind goes once a list on its way has lost or gained items before its item, or its item is gone
+ *   (`moved`): it would name the wrong one.
  * - Any other problem stays until the next publish, as before.
  */
 export function standing(problems: FieldProblem[], refused: Draft, now: Draft): FieldProblem[] {

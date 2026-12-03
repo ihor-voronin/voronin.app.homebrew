@@ -34,6 +34,21 @@ describe("standing", () => {
     expect(standing([problem], refused, draft([], [feature, { ...feature, name: "Друге" }]))).toEqual([problem]);
   });
 
+  it("keeps a problem when the list grew after its item and then the item itself was edited", () => {
+    const problem = { path: "features.0.effects.grants.0.target", message: "Немає обовʼязкового поля", code: "effect_invalid" };
+    const feature = { name: "Лють", level: 1, text_uk: "", uses: null };
+    const refused = draft([], [feature]);
+
+    const grown = draft([], [{ ...feature, name: "Шал" }, { ...feature, name: "Друге" }]);
+    expect(standing([problem], refused, grown)).toEqual([problem]);
+  });
+
+  it("drops a problem whose item is gone from the end of its list", () => {
+    const problem = { path: "mechanics.starting_equipment.1.a.0.item", message: "Назва предмета — як у довіднику dnd" };
+
+    expect(standing([problem], draft([A, B]), draft([A]))).toEqual([]);
+  });
+
   it("keeps a problem whose own item was edited but not moved, as before (only a length problem goes then)", () => {
     const problem = { path: "mechanics.starting_equipment.0.a.0.item", message: "Назва предмета — як у довіднику dnd" };
 
