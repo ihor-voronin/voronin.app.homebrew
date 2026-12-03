@@ -82,7 +82,8 @@ Spells → `level`, `school` (the eight schools; anything else is unmappable), `
 is off; Open5e's `material_cost` and `material_consumed` are added in the book's words, `worth at least 50 gp`, `which
 the spell consumes`, where the material text does not say them already), `duration` (`Concentration, up to 1 minute` for
 concentration spells), `classes` (`srd_wizard` → `wizard`; other class keys dropped; where v2 lists none, Open5e
-v1's `dnd_class` of the spell with the same name and level in the same book, `Sorceror` read as sorcerer, a word naming
+v1's `dnd_class` of the spell with the same name, level and school in the same book (a v1 list holding under 90%
+of a v2 book's spells by name and level stops the run; a spell v1 does not match gets a remark), `Sorceror` read as sorcerer, a word naming
 no dnd-sheet class (A5E's Herald) reported, not taken; none → null), `at_higher_levels`
 (`higher_level`; when a book gives none, Open5e's per-level option texts as a list). Not copied: `target_type`,
 `target_count`, `range` (number), `shape_*`, `saving_throw_ability`, `attack_roll`, `damage_roll`, `damage_types` and

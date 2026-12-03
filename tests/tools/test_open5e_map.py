@@ -20,6 +20,7 @@ from tools.open5e.map import (
     OWN_LANGUAGE_WORDS,
     SpellBook,
     Unmappable,
+    V1BookMismatch,
     check_record,
     load_documents,
     map_background,
@@ -169,10 +170,17 @@ def test_spell_unknown_class_is_dropped():
     assert map_spell(record)["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
 
 
-def v1_spell(name: str, level: int, dnd_class: str, document: str = "a5e") -> dict:
+def v1_spell(name: str, level: int, dnd_class: str, document: str = "a5e", school: str = "Evocation") -> dict:
     """An Open5e v1 spell as fetch keeps it (the fields the mapper reads, and a few it does not)."""
     slug = name.lower().replace(" ", "-")
-    return {"slug": slug, "name": name, "level_int": level, "dnd_class": dnd_class, "document__slug": document}
+    return {
+        "slug": slug,
+        "name": name,
+        "level_int": level,
+        "school": school,
+        "dnd_class": dnd_class,
+        "document__slug": document,
+    }
 
 
 def test_v1_classes_are_split_trimmed_their_typos_fixed_and_unknown_words_kept_apart():
@@ -199,30 +207,59 @@ def test_spell_with_v2_classes_keeps_them_whatever_v1_says():
 
 
 def test_run_takes_v1_classes_of_the_same_spell_of_the_same_book_only(tmp_path: Path):
-    riposte = SPELLS["a5e-ag_arcane-riposte"]
+    riposte = SPELLS["a5e-ag_arcane-riposte"]  # level 1, evocation
     chute = variant(riposte, "toh_ambush-chute", "toh", name="Ambush Chute")
+    # deepm: 20 spells v1 has alike, so the book is v1's (21 of 23 by name and level: at least 90%), and three
+    # it does not match.
+    fillers = [variant(riposte, f"deepm_filler-{n}", "deepm", name=f"Filler {n}") for n in range(20)]
     lower = variant(riposte, "deepm_lower-spell", "deepm", name="Lower Spell")
+    abjured = variant(riposte, "deepm_abjured", "deepm", name="Abjured")
+    missing = variant(riposte, "deepm_missing", "deepm", name="Missing")
     v1 = {
         "a5e-ag": [v1_spell("Arcane Riposte", 1, "Bard, Herald, Sorceror"), v1_spell("Other", 1, "Druid")],
-        # The same name in another book's v1 list is not this spell: Ambush Chute stays without classes.
-        "deepm": [v1_spell("Ambush Chute", 1, "Wizard", "dmag"), v1_spell("Lower Spell", 2, "Wizard", "dmag")],
+        "deepm": [
+            *(v1_spell(f"Filler {n}", 1, "Wizard", "dmag", "evocation") for n in range(20)),
+            # The same name in another book's v1 list is not this spell: Ambush Chute stays without classes.
+            v1_spell("Ambush Chute", 1, "Wizard", "dmag"),
+            v1_spell("Lower Spell", 2, "Wizard", "dmag"),
+            v1_spell("Abjured", 1, "Wizard", "dmag", "abjuration"),
+        ],
     }
-    outcomes, out = run(tmp_path, spells=[riposte, chute, lower], v1_spells=v1)
+    spells = [riposte, chute, *fillers, lower, abjured, missing]
+    outcomes, out = run(tmp_path, spells=spells, v1_spells=v1)
     by_key = {outcome.key: outcome for outcome in outcomes}
     assert all(outcome.status == "mapped" for outcome in outcomes)
     classes = {key: o.record["draft"]["data"]["classes"] for key, o in by_key.items() if o.record is not None}
     assert classes == {
         "a5e-ag_arcane-riposte": ["bard", "sorcerer"],
         "toh_ambush-chute": None,
+        **{f"deepm_filler-{n}": ["wizard"] for n in range(20)},
         "deepm_lower-spell": None,
+        "deepm_abjured": None,
+        "deepm_missing": None,
     }
     assert "level 2" in by_key["deepm_lower-spell"].remark  # same name, another level: not the same spell
+    assert "abjuration" in by_key["deepm_abjured"].remark  # same name and level, another school: not either
+    assert "no Open5e v1 spell" in by_key["deepm_missing"].remark  # v1 lost or renamed it: shown, not silent
+    assert by_key["toh_ambush-chute"].remark == ""  # no v1 list for the book at all: nothing to say
     report = (out / "report.md").read_text(encoding="utf-8")
     section = report.split("## Spell classes from Open5e v1", 1)[1].split("\n## ", 1)[0]
     assert "| a5e-ag | 1 | 0 | 1 | 0 |" in section
     assert "| toh | 1 | 0 | 0 | 1 |" in section
-    assert "| deepm | 1 | 0 | 0 | 1 |" in section
+    assert "| deepm | 23 | 0 | 20 | 3 |" in section
     assert "- Herald: `a5e-ag_arcane-riposte`" in section
+    assert "## Imported with a remark (3)" in report  # the three deepm spells v1 does not match, counted
+
+
+def test_a_v1_book_that_is_not_the_v2_book_is_an_error(tmp_path: Path):
+    riposte = SPELLS["a5e-ag_arcane-riposte"]
+    spells = [riposte, *(variant(riposte, f"a5e-ag_s-{n}", "a5e-ag", name=f"S {n}") for n in range(9))]
+    # 9 of v2's 10 by name and level (90%): the same book; 8 of 10: not.
+    same = [v1_spell("Arcane Riposte", 1, "Bard"), *(v1_spell(f"S {n}", 1, "Bard") for n in range(8))]
+    run(tmp_path / "same", spells=spells, v1_spells={"a5e-ag": same})
+    other = [v1_spell("Arcane Riposte", 1, "Bard"), *(v1_spell(f"S {n}", 1, "Bard") for n in range(7))]
+    with pytest.raises(V1BookMismatch, match="a5e-ag: 8 of 10"):
+        run(tmp_path / "other", spells=spells, v1_spells={"a5e-ag": other})
 
 
 def test_run_without_v1_spells_keeps_v2_classes_only(tmp_path: Path):
