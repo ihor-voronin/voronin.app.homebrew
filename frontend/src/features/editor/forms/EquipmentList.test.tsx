@@ -166,6 +166,38 @@ describe("EquipmentList", () => {
     expect(screen.queryByRole("button", { name: "Повернути" })).not.toBeInTheDocument();
   });
 
+  it("two removals in a row are both put back by one «Повернути»", async () => {
+    const original = [{ _: [{ item: "pouch", quantity: 1 }] }, PRAYER, TOOLS];
+    const latest = renderList(original);
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 1" }));
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 1" })); // now TOOLS
+    expect(latest()).toEqual([{ _: [{ item: "pouch", quantity: 1 }] }]);
+    expect(screen.getByText(/Прибрано груп: 2/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Повернути" }));
+    expect(latest()).toEqual(original);
+  });
+
+  it("a group's button keeps its group: the button under a second click is the next group's own, not a reused one", async () => {
+    renderList([{ _: [{ item: "pouch", quantity: 1 }] }, PRAYER, TOOLS]);
+    const tools = screen.getByRole("button", { name: "Прибрати вибір 2" });
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 1" }));
+
+    expect(screen.getByRole("button", { name: "Прибрати вибір 1" })).toBe(tools); // the same element, renumbered
+  });
+
+  it("moves focus to «Повернути» after a removal, and back to the group's button after it", async () => {
+    renderList([{ _: [{ item: "pouch", quantity: 1 }] }, PRAYER, TOOLS]);
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 2" }));
+    expect(screen.getByRole("button", { name: "Повернути" })).toHaveFocus();
+
+    await userEvent.keyboard("{Enter}");
+    expect(screen.getByRole("button", { name: "Прибрати вибір 2" })).toHaveFocus();
+  });
+
   it("names the row of a publish error", () => {
     renderList([PRAYER, { _: [{ item: "torch", quantity: 1 }, { money: { gp: 5 } }, { item: "Rope ", quantity: 1 }] }], {
       "mechanics.starting_equipment.0": "Варіанти вибору — a, b, c… поспіль",

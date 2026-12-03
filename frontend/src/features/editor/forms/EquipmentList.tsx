@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 import { Button } from "../../../brand";
 import type { Errors } from "../draft";
@@ -56,6 +56,19 @@ function messagesOf(errors: Errors, path: string, plainAt: number, groups: numbe
     });
   return found.length > 0 ? found.join(" ") : undefined;
 }
+
+/** A group's key that stays with the group when one before it is taken out (its content, and which copy of that
+ * content it is), so a button under the pointer is never the next group's reused one. Safe for an id. */
+function groupKey(groups: unknown[], at: number): string {
+  const content = JSON.stringify(groups[at]);
+  const copy = groups.slice(0, at).filter((group) => JSON.stringify(group) === content).length;
+  let hash = 0;
+  for (const char of content) hash = (Math.imul(hash, 31) + (char.codePointAt(0) ?? 0)) | 0;
+  return `${(hash >>> 0).toString(36)}-${copy}`;
+}
+
+/** What the offer says after one group is taken out. */
+const removedWord = (group: unknown) => (isPlain(group) ? "Групу «Також» прибрано." : "Вибір прибрано.");
 
 /** A message after a place and a colon: «Варіант а, предмет 1: не довше…», as `itemTooLong` says an item's. */
 const lowered = (message: string) => message.charAt(0).toLowerCase() + message.slice(1);
@@ -159,12 +172,33 @@ export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.
   const remove = (index: number) => save(rows.filter((_, at) => at !== index));
   const numbers = rows.map((_, index) => rows.slice(0, index + 1).filter((row) => typeof row.item === "string").length);
   // A group taken out can be put back («Повернути») until the list changes again: the form cannot make a pick anew.
-  const [undo, setUndo] = useState<{ before: unknown[]; after: unknown[]; what: string } | null>(null);
+  // Several removals in a row are one offer: «Повернути» gives back the list as it was before the first. `first` is
+  // where the first removed group was, for the focus to go back to.
+  const [undo, setUndo] = useState<{ before: unknown[]; after: unknown[]; count: number; first: number } | null>(null);
   const undoable = undo !== null && JSON.stringify(undo.after) === JSON.stringify(value) ? undo : null;
-  const takeOut = (at: number, what: string) => {
+  // Where the focus goes after a removal («Повернути») and after «Повернути» (the restored group's «Прибрати»): the
+  // button that was focused is gone, or is the next group's.
+  const [focus, setFocus] = useState<string | null>(null);
+  useEffect(() => {
+    if (focus === null) return;
+    document.getElementById(focus)?.focus();
+    setFocus(null);
+  }, [focus]);
+  const takeOut = (at: number) => {
     const after = value.filter((_, other) => other !== at);
-    setUndo({ before: value, after, what });
+    setUndo({
+      before: undoable?.before ?? value,
+      after,
+      count: (undoable?.count ?? 0) + 1,
+      first: undoable?.first ?? at,
+    });
     onChange(after);
+    setFocus(`${id}-undo`);
+  };
+  const putBack = (offer: NonNullable<typeof undoable>) => {
+    onChange(offer.before);
+    setUndo(null);
+    setFocus(`${id}-remove-${groupKey(offer.before, offer.first)}`);
   };
   // Each kind of group numbered on its own: «вибір 1, 2», «Також 1».
   const kindNumbers = others.map(({ group }, index) =>
@@ -235,7 +269,7 @@ export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.
             const problems = groupMessages(errors, path, at, group);
             const problemId = `${id}-group-${at}`;
             return (
-              <li key={at} className="app-equipment-group">
+              <li key={groupKey(value, at)} className="app-equipment-group">
                 <span className="app-equipment-group-text">
                   {plainGroup ? `Також: ${group._.map(entryLabel).join(", ")}` : choiceLabel(group)}
                 </span>
@@ -243,9 +277,10 @@ export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.
                   type="button"
                   variant="ghost"
                   className="vo-btn-sm"
+                  id={`${id}-remove-${groupKey(value, at)}`}
                   aria-label={`Прибрати ${plainGroup ? "«Також»" : "вибір"} ${kindNumbers[index]}`}
                   aria-describedby={problems.length > 0 ? problemId : undefined}
-                  onClick={() => takeOut(at, plainGroup ? "Групу «Також» прибрано." : "Вибір прибрано.")}
+                  onClick={() => takeOut(at)}
                 >
                   Прибрати
                 </Button>
@@ -262,16 +297,8 @@ export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.
       <p className="vo-hint app-equipment-undo" role="status">
         {undoable ? (
           <>
-            {undoable.what}{" "}
-            <Button
-              type="button"
-              variant="ghost"
-              className="vo-btn-sm"
-              onClick={() => {
-                onChange(undoable.before);
-                setUndo(null);
-              }}
-            >
+            {undoable.count > 1 ? `Прибрано груп: ${undoable.count}.` : removedWord(undoable.before[undoable.first])}{" "}
+            <Button id={`${id}-undo`} type="button" variant="ghost" className="vo-btn-sm" onClick={() => putBack(undoable)}>
               Повернути
             </Button>
           </>
