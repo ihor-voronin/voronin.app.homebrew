@@ -20,6 +20,8 @@ from tools.open5e.check import (
     name_rows,
     read_overrides,
     read_source,
+    read_waivers,
+    split_waived,
 )
 from tools.open5e.common import A5E_RENAMED_SUFFIX, INCLUDED, NO_NOTICE, REPO
 from tools.open5e.map import map_background, renamed
@@ -845,7 +847,7 @@ def test_command_reads_the_committed_waivers_by_default(capsys):
     """The command applies every committed waiver as the gate below does: the batches that hold the waived records
     pass, and each waived problem is printed as waived."""
     waivers = read_waivers()
-    keys = {waiver["source_key"] for waiver in waivers}
+    keys = {waiver.source_key for waiver in waivers}
     paths = [
         path
         for path in committed_translations()
@@ -854,7 +856,7 @@ def test_command_reads_the_committed_waivers_by_default(capsys):
     assert main([str(path) for path in paths]) == 0
     out = capsys.readouterr().out.splitlines()
     for waiver in waivers:
-        assert f"{waiver['source_key']}: {waiver['problem']} (виняток з check-waivers.yml)" in out
+        assert f"{waiver.source_key}: {waiver.problem} (виняток з check-waivers.yml)" in out
 
 
 def test_command_needs_an_english_file(tmp_path):
@@ -1619,21 +1621,23 @@ def committed_translations() -> list[Path]:
     )
 
 
-def read_waivers() -> list[dict[str, str]]:
+def waiver_entries() -> list[dict[str, str]]:
+    """The waivers file as written (the checker reads it with `read_waivers`)."""
     return list(yaml.safe_load(read(CONTENT / "check-waivers.yml"))["waivers"] or [])
 
 
 def test_the_waivers_file_is_well_formed():
-    for waiver in read_waivers():
+    for waiver in waiver_entries():
         assert set(waiver) == {"source_key", "problem", "reason"}, waiver
         assert all(isinstance(value, str) and value.strip() for value in waiver.values()), waiver
 
 
 def test_every_committed_translation_passes_the_check():
     """The gate: the import does not run the checker (it is not in the image), so what is merged must be clean, with
-    every exception reviewed in content/open5e/check-waivers.yml. Vacuous until the first translated batch."""
-    waivers = {(waiver["source_key"], waiver["problem"]) for waiver in read_waivers()}
-    used: set[tuple[str, str]] = set()
+    every exception reviewed in content/open5e/check-waivers.yml, matched as the command matches them
+    (`read_waivers`, `split_waived`). Vacuous until the first translated batch."""
+    waivers = read_waivers()
+    used = set()
     failures: list[str] = []
     for path in committed_translations():
         english = english_path(path)
@@ -1641,11 +1645,9 @@ def test_every_committed_translation_passes_the_check():
             failures.append(f"{path.relative_to(REPO)}: no English batch beside it")
             continue
         uk = json.loads(read(path))
-        for problem in check_batch(json.loads(read(english)), uk, RULES):
-            if (problem.key, problem.reason) in waivers:
-                used.add((problem.key, problem.reason))
-            else:
-                failures.append(f"{path.relative_to(REPO)}: {problem.line()}")
+        kept, waived = split_waived(check_batch(json.loads(read(english)), uk, RULES), waivers)
+        failures += [f"{path.relative_to(REPO)}: {problem.line()}" for problem in kept]
+        used |= {waiver for waiver in waivers for problem in waived if waiver.waives(problem)}
         for record in uk.get("records", []):
             source = record.get("source") or {}
             key = source.get("document_key")
@@ -1653,7 +1655,7 @@ def test_every_committed_translation_passes_the_check():
             if key not in INCLUDED or heading is None or heading not in read(LICENSES / f"{key}.md"):
                 failures.append(f"{path.relative_to(REPO)}: {record.get('source_key')}: no license text for {key}")
     assert failures == []
-    assert sorted(waivers - used) == [], "waivers no batch needs any more"
+    assert [waiver for waiver in waivers if waiver not in used] == [], "waivers no batch needs any more"
 
 
 def test_the_gate_takes_translations_only():
