@@ -187,6 +187,26 @@ describe("Card", () => {
     expect(container.querySelector("blockquote")).toHaveTextContent("x");
   });
 
+  it("emphasis about 5 000 levels deep mounts and unmounts: past 8 levels its text is plain", () => {
+    const text = "*".repeat(9990) + "слово" + "*".repeat(9990) + " і далі";
+    const { container, unmount } = render(
+      <Card compendium={{ category: "feat", name_uk: "Дар", text_uk: text, data: {} }} mechanics={null} author={null} version={1} />,
+    );
+    const body = container.querySelector(".hb-card-text") as HTMLElement;
+
+    expect(body.textContent).toBe("слово і далі");
+    expect(body.querySelectorAll("strong, em").length).toBe(8);
+    expect(() => unmount()).not.toThrow();
+  });
+
+  it("a few levels of emphasis keep their tags", () => {
+    const { container } = render(
+      <Card compendium={{ category: "feat", name_uk: "Дар", text_uk: "***a** b*", data: {} }} mechanics={null} author={null} version={1} />,
+    );
+
+    expect(container.querySelector(".hb-card-text em > strong")).toHaveTextContent("a");
+  });
+
   it("markup in the text stays visible text, never HTML", () => {
     const text = "<script>alert(1)</script> <b>жирний</b> 2 * 3 * 4 **без пари";
     const { container } = render(

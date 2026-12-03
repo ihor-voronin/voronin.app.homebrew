@@ -1,6 +1,23 @@
 import { type Block, type Inline, parseMarkdown } from "./markdown";
 
-function Inlines({ content }: { content: Inline[] }) {
+/** How deep `strong` / `em` nest on the card; deeper (a long run of markers), the rest is plain text. React's own
+ * recursion overflows the stack at a few thousand levels. */
+const MAX_EMPHASIS_DEPTH = 8;
+
+/** The text of inline nodes, without their emphasis (no recursion, however deep they nest). */
+function plainText(content: Inline[]): string {
+  let text = "";
+  const stack = [...content].reverse();
+  while (stack.length > 0) {
+    const node = stack.pop() as Inline;
+    if (typeof node === "string") text += node;
+    else for (let at = node.children.length - 1; at >= 0; at--) stack.push(node.children[at]);
+  }
+  return text;
+}
+
+function Inlines({ content, depth = 0 }: { content: Inline[]; depth?: number }) {
+  if (depth >= MAX_EMPHASIS_DEPTH) return <>{plainText(content)}</>;
   return (
     <>
       {content.map((node, index) =>
@@ -8,11 +25,11 @@ function Inlines({ content }: { content: Inline[] }) {
           node
         ) : node.kind === "strong" ? (
           <strong key={index}>
-            <Inlines content={node.children} />
+            <Inlines content={node.children} depth={depth + 1} />
           </strong>
         ) : (
           <em key={index}>
-            <Inlines content={node.children} />
+            <Inlines content={node.children} depth={depth + 1} />
           </em>
         ),
       )}
