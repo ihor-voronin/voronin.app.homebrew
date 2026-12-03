@@ -15,6 +15,8 @@ export const STATUS_TEXT: Record<SaveStatus, string> = {
 interface Props {
   status: SaveStatus;
   restorable: boolean;
+  /** The server's word on a draft too big to save (`too_large`: «Чернетка займає … КБ, а можна не більше … КБ»). */
+  tooLarge?: string | null;
   problems: FieldProblem[];
   /** Whether a field of the form shows this path, so the summary lists only what no field shows. */
   shownPaths: (path: string) => boolean;
@@ -25,7 +27,7 @@ interface Props {
 }
 
 /** The Notices above the form: a draft to restore, a save that failed, another tab, the publish problems. */
-export function EditorNotices({ status, restorable, problems, shownPaths, onRestore, onDiscard, onRetry, onReload }: Props) {
+export function EditorNotices({ status, restorable, tooLarge, problems, shownPaths, onRestore, onDiscard, onRetry, onReload }: Props) {
   const loose = problems.filter((problem) => !shownPaths(problem.path));
   return (
     <div className="vo-stack app-editor-notices">
@@ -53,7 +55,17 @@ export function EditorNotices({ status, restorable, problems, shownPaths, onRest
           </span>
         </Notice>
       ) : null}
-      {status === "error" ? (
+      {status === "error" && tooLarge ? (
+        <Notice tone="error" title="Чернетка завелика">
+          {tooLarge} Сервер її не збереже, доки вона не стане меншою: скоротіть найдовші тексти (текст запису, тексти
+          вмінь). Зміни лишилися в цьому браузері.
+          <span className="vo-actions app-notice-actions">
+            <Button variant="secondary" className="vo-btn-sm" type="button" onClick={onRetry}>
+              Зберегти ще раз
+            </Button>
+          </span>
+        </Notice>
+      ) : status === "error" ? (
         <Notice tone="warn" title="Не вдалося зберегти">
           Зміни лишилися в цьому браузері. Спробуємо ще раз при наступній правці.
           <span className="vo-actions app-notice-actions">

@@ -20,7 +20,7 @@ export const dataLimit = (key: string): number => (LONG_TEXT_KEYS.includes(key) 
 export const lengthOf = (text: string): number => Array.from(text).length;
 
 /** «20 000»: thousands with a no-break space, as the server's messages write them. */
-export const formatCount = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+export const formatCount = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
 
 /** How full a field is: `near` from 90 % of its limit, `over` past it. */
 export type Fullness = "ok" | "near" | "over";
@@ -28,4 +28,26 @@ export type Fullness = "ok" | "near" | "over";
 export function fullness(length: number, limit: number): Fullness {
   if (length > limit) return "over";
   return length >= limit * 0.9 ? "near" : "ok";
+}
+
+/** The code of the server's length problem: the editor drops it once the field it names is edited. */
+export const TOO_LONG_CODE = "too_long";
+
+/** How much of an item a message quotes to say which one it is (the server's `EXCERPT`). */
+export const EXCERPT = 24;
+
+/** The server's message: «Не довше 120 символів: зараз 135, скоротіть на 15». */
+export const tooLong = (length: number, limit: number): string =>
+  `Не довше ${formatCount(limit)} символів: зараз ${formatCount(length)}, скоротіть на ${formatCount(length - limit)}`;
+
+/** `text` of at most `limit` characters: its start and «…» when it is longer (the server's `excerpt`). */
+export function excerpt(text: string, limit = EXCERPT): string {
+  const chars = Array.from(text);
+  return chars.length <= limit ? text : `${chars.slice(0, limit - 1).join("").trimEnd()}…`;
+}
+
+/** The server's message for an item of a list: «Пункт 2 («…»): не довше 300 символів: …». */
+export function itemTooLong(index: number, item: string, limit: number): string {
+  const message = tooLong(lengthOf(item), limit);
+  return `Пункт ${index + 1} («${excerpt(item)}»): ${message[0].toLowerCase()}${message.slice(1)}`;
 }

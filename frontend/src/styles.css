@@ -248,6 +248,26 @@
   font-weight: 600;
 }
 
+.app-counter[data-state="near"] .app-counter-count {
+  font-weight: 600;
+}
+
+/* A word of a list past its limit: marked in words too (a chip wraps rather than widening the page). */
+.app-chip-over {
+  outline: 1px solid var(--danger);
+}
+
+.app-chip-note {
+  flex: none;
+  white-space: nowrap;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.app-equipment-count {
+  grid-column: 1 / -1;
+}
+
 .app-more > summary {
   cursor: pointer;
   color: var(--ink-muted);
@@ -258,6 +278,11 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
+  height: auto;
+  min-height: 24px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .app-chip-remove {

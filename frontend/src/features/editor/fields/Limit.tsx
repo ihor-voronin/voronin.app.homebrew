@@ -9,18 +9,22 @@ export const TOO_LONG = "Задовго: скоротіть, щоб опублі
  * every keystroke (the count itself is read with the field's description). */
 const ANNOUNCED = { ok: "", near: "Поле майже заповнене.", over: "Поле задовге." } as const;
 
+/** What the count says besides the numbers: the colour is never the only cue. */
+const SAID = { ok: "", near: " — майже ліміт", over: "" } as const;
+
 /**
- * How full a limited field is, always under it: «До 120 символів.» and «45 / 120»; from 90 % in the warning colour,
- * past the limit in the error colour with how many to cut («135 / 120 — скоротіть на 15»).
+ * How full a limited field is, always under it: «До 120 символів.» (or `what`, «Кожен пункт до 300 символів.») and
+ * «45 / 120»; from 90 % in the warning colour and «— майже ліміт», past the limit in the error colour with how many to
+ * cut («135 / 120 — скоротіть на 15»).
  */
-export function Counter({ length, limit }: { length: number; limit: number }) {
+export function Counter({ length, limit, what }: { length: number; limit: number; what?: string }) {
   const state = fullness(length, limit);
   const count = `${formatCount(length)} / ${formatCount(limit)}`;
   return (
     <span className="app-counter" data-state={state}>
-      <span>До {formatCount(limit)} символів.</span>
+      <span>{what ?? `До ${formatCount(limit)} символів.`}</span>
       <span className="app-counter-count">
-        {state === "over" ? `${count} — скоротіть на ${formatCount(length - limit)}` : count}
+        {state === "over" ? `${count} — скоротіть на ${formatCount(length - limit)}` : `${count}${SAID[state]}`}
       </span>
       <span className="vo-sr" aria-live="polite">
         {ANNOUNCED[state]}

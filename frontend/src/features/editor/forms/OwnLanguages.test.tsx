@@ -38,7 +38,6 @@ describe("OwnLanguages («Свої мови»)", () => {
     await userEvent.type(row.getByLabelText("Назва англійською"), "Machine Speech");
 
     expect(last()).toEqual([{ name_uk: "машинна мова", name_en: "Machine Speech" }]);
-    expect(row.getByLabelText("Назва англійською")).toHaveAttribute("maxlength", "60");
     expect(counterOf(row.getByLabelText("Назва англійською")).textContent).toContain("14 / 60");
   });
 

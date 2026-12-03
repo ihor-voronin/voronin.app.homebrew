@@ -446,10 +446,9 @@ describe("EffectsBlock", () => {
     await userEvent.selectOptions(note.getByLabelText("Де на листі"), "defenses");
     await userEvent.type(note.getByLabelText("Текст примітки"), "У люті: опір холоду");
     expect(grantOf(last, 1)).toEqual({ id: newId("note"), type: "note", place: "defenses", text: "У люті: опір холоду" });
-    // The contract's caps stay (typing stops there), each with its counter.
-    expect(feature.getByLabelText("Назва вміння")).toHaveAttribute("maxlength", "120");
+    // The contract's caps stay (typing stops there, counted in characters), each with its counter.
     expect(counterOf(feature.getByLabelText("Назва вміння")).textContent).toContain("5 / 120");
-    expect(counterOf(feature.getByLabelText("Що вміння робить")).textContent).toContain("15 / 4 000");
+    expect(counterOf(feature.getByLabelText("Що вміння робить")).textContent).toContain("15 / 4\u00a0000");
     expect(counterOf(note.getByLabelText("Текст примітки")).textContent).toContain("До 500 символів.");
   });
 

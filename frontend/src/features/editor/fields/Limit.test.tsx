@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { counterOf, description } from "../../../test/limits";
 import { dataLimit, formatCount, fullness, lengthOf, MAX_NAME, MAX_SHORT, MAX_TEXT } from "../limits";
 import { TOO_LONG } from "./Limit";
+import { LowerField } from "./LowerField";
 import { TextField } from "./TextField";
 
 function Controlled({ initial = null, limit, maxLength }: { initial?: string | null; limit?: number; maxLength?: number }) {
@@ -23,7 +24,7 @@ describe("limits", () => {
   it("count code points, as the server does", () => {
     expect(lengthOf("😀😀")).toBe(2);
     expect(lengthOf("е́")).toBe(2);
-    expect(formatCount(20_000)).toBe("20 000");
+    expect(formatCount(20_000)).toBe("20\u00a0000");
     expect(formatCount(120)).toBe("120");
   });
 
@@ -56,7 +57,7 @@ describe("the counter of a limited field", () => {
 
     await userEvent.type(field, "ab");
 
-    expect(counterOf(field).textContent).toContain("270 / 300");
+    expect(counterOf(field).textContent).toContain("270 / 300 — майже ліміт"); // not by colour alone
     expect(counterOf(field).dataset.state).toBe("near");
   });
 
@@ -105,18 +106,69 @@ describe("the counter of a limited field", () => {
     expect(description(field)).not.toContain(TOO_LONG);
   });
 
-  it("an effect field keeps its maxlength and gets the counter for it", () => {
+  it("an effect field stops at its cap, counted in characters as its counter and the contract count", () => {
     render(<Controlled initial="Лють" maxLength={60} />);
     const field = screen.getByLabelText("Дистанція");
-
-    expect(field).toHaveAttribute("maxlength", "60");
     expect(counterOf(field).textContent).toContain("4 / 60");
     expect(counterOf(field).textContent).toContain("До 60 символів.");
+
+    // The browser's maxlength counts UTF-16 units (an emoji is 2): the cap counts code points instead.
+    expect(field).not.toHaveAttribute("maxlength");
+    fireEvent.change(field, { target: { value: "😀".repeat(70) } });
+
+    expect(field).toHaveValue("😀".repeat(60));
+    expect(counterOf(field).textContent).toContain("60 / 60");
   });
 
   it("a select has no counter", () => {
     render(<TextField label="Школа" value={null} onChange={() => {}} limit={300} options={[{ value: "evocation", label: "Втілення" }]} />);
 
     expect(screen.getByLabelText("Школа").closest(".vo-field")!.querySelector(".app-counter")).toBeNull();
+  });
+});
+
+function Chips({ initial = null, error }: { initial?: string[] | null; error?: string }) {
+  const [value, setValue] = useState<string[] | null>(initial);
+  return <LowerField label="Мови" hint="Кілька через кому." value={value} onChange={setValue} error={error} />;
+}
+
+describe("a list of typed words", () => {
+  it("states each item's limit and counts the word being typed", async () => {
+    render(<Chips />);
+    const field = screen.getByLabelText("Мови", { selector: "input" });
+
+    expect(description(field)).toContain("Кожен пункт до 300 символів.");
+    expect(counterOf(field).textContent).toContain("0 / 300");
+    await userEvent.type(field, "elvish");
+    expect(counterOf(field).textContent).toContain("6 / 300");
+  });
+
+  it("an over-long word being typed is over, and nothing is cut", async () => {
+    render(<Chips />);
+    const field = screen.getByLabelText("Мови", { selector: "input" });
+
+    fireEvent.change(field, { target: { value: "a".repeat(310) } });
+
+    expect(field).toHaveValue("a".repeat(310));
+    expect(counterOf(field).textContent).toContain("310 / 300 — скоротіть на 10");
+    expect(field).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("an over-long item is marked, and the message names it by its place and start", () => {
+    const long = "дуже довга мова з буфера обміну ".repeat(10).trim();
+    render(<Chips initial={["common", long]} />);
+    const field = screen.getByLabelText("Мови", { selector: "input" });
+
+    expect(screen.getByText(/задовге/)).toBeInTheDocument();
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(description(field)).toContain(
+      `Пункт 2 («дуже довга мова з буфер…»): не довше 300 символів: зараз ${[...long].length}, скоротіть на ${[...long].length - 300}`,
+    );
+  });
+
+  it("a list of fixed toggles has no counter", () => {
+    render(<LowerField label="Класи" value={null} onChange={() => {}} options={[{ value: "wizard", label: "Маг" }]} />);
+
+    expect(document.querySelector(".app-counter")).toBeNull();
   });
 });

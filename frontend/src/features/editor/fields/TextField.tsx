@@ -14,7 +14,9 @@ export interface TextFieldProps {
   /** A fixed list: the field is a select; the values are what is saved. */
   options?: { value: string; label: string }[];
   placeholder?: string;
-  /** A hard cap the contract sets (an effect's field): typing stops there. It gets the counter too. */
+  /** A hard cap the contract sets (an effect's field): typing stops there, counted in characters (code points) as the
+   * contract and the counter count them, not as the browser's `maxlength` (UTF-16: an emoji is 2). It gets the
+   * counter too. */
   maxLength?: number;
   /** How long the value may be to publish (`limits.ts`): a counter under the field, nothing is cut. */
   limit?: number;
@@ -24,9 +26,12 @@ export interface TextFieldProps {
 
 /** `str`: one line or several, or a select of fixed values. Blank is `null`, as the contract says. A text field with a
  * `limit` (or a `maxLength`) shows how full it is (`Counter`); a select has no counter. */
-export function TextField({ label, value, onChange, options, multiline, required, hint, error, limit, ...rest }: TextFieldProps) {
+export function TextField({ label, value, onChange, options, multiline, required, hint, error, limit, maxLength, ...rest }: TextFieldProps) {
   const shown = value ?? "";
-  const set = (next: string) => onChange(next.trim() === "" ? null : next);
+  const set = (typed: string) => {
+    const next = maxLength !== undefined ? Array.from(typed).slice(0, maxLength).join("") : typed;
+    onChange(next.trim() === "" ? null : next);
+  };
   if (options) {
     const known = options.some((option) => option.value === shown);
     const list = [
@@ -55,7 +60,7 @@ export function TextField({ label, value, onChange, options, multiline, required
       value={shown}
       rows={multiline ? 4 : undefined}
       onChange={(event) => set(event.target.value)}
-      {...limited(shown, limit ?? rest.maxLength, hint, error)}
+      {...limited(shown, limit ?? maxLength, hint, error)}
       {...requiredProps(required)}
       {...rest}
     />
