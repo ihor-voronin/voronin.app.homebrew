@@ -16,7 +16,12 @@
           "range": "120 футів",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, урон збільшується на 1d8, і ви можете створити один додатковий струмінь пари за кожен рівень комірки вище 3-го. Істота в області кількох струменів пари зазнає дії лише один раз."
         },
         "mechanics": null,
@@ -48,7 +53,11 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "До 1 хвилини",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "warlock"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -80,7 +89,12 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "Концентрація, до 10 хвилин",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, урон вибуху збільшується на 1d10 за кожен рівень комірки вище 4-го. Крім того, якщо ви чаруєте це закляття, використовуючи комірку закляття 6-го рівня або вище, тривалість — 1 година. Якщо ви чаруєте це закляття, використовуючи комірку закляття 8-го рівня або вище, тривалість — 8 годин. Використання комірки закляття 6-го рівня або вище дає тривалість, що не потребує концентрації."
         },
         "mechanics": null,
@@ -112,7 +126,9 @@
           "range": "60 футів",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -144,7 +160,11 @@
           "range": "30 футів",
           "components": "В, С, М",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -176,7 +196,11 @@
           "range": "30 футів",
           "components": "В, С, М",
           "duration": "1 година",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -208,7 +232,13 @@
           "range": "60 футів",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, ви можете обрати ціллю одну додаткову істоту за кожен рівень комірки вище 2-го. Під час вибору цілей істоти мають перебувати в межах 30 футів одна від одної."
         },
         "mechanics": null,
@@ -240,7 +270,13 @@
           "range": "30 футів",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, ви можете обрати ціллю одну додаткову істоту за кожен рівень комірки вище 4-го. Під час вибору цілей істоти мають перебувати в межах 30 футів одна від одної."
         },
         "mechanics": null,
@@ -272,7 +308,10 @@
           "range": "30 футів",
           "components": "В, С",
           "duration": "1 година",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -304,7 +343,11 @@
           "range": "На себе",
           "components": "М",
           "duration": "1 хвилина",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -336,7 +379,11 @@
           "range": "30 футів",
           "components": "В, С, М",
           "duration": "24 години",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,

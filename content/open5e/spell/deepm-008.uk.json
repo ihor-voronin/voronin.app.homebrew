@@ -16,7 +16,10 @@
           "range": "60 футів",
           "components": "В, С, М (шматок льоду, збереженого з плану стихійного льоду)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -48,7 +51,11 @@
           "range": "30 футів",
           "components": "В",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -80,7 +87,10 @@
           "range": "Дотик",
           "components": "В, С, М (світлячок)",
           "duration": "Концентрація, до 1 години",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, тривалість становить концентрацію до 8 годин. Якщо ви використовуєте комірку закляття 5-го рівня або вище, тривалість становить концентрацію до 24 годин."
         },
         "mechanics": null,
@@ -112,7 +122,11 @@
           "range": "40 футів",
           "components": "В, С, М (зламана ланка ланцюга)",
           "duration": "Концентрація, до 2 раундів",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, тривалість продовжується на 1 раунд за кожні два рівні комірки вище 3-го."
         },
         "mechanics": null,
@@ -144,7 +158,11 @@
           "range": "На себе",
           "components": "В, С, М (паперове кільце)",
           "duration": "Концентрація, до 10 хвилин",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -176,7 +194,14 @@
           "range": "Дотик",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -208,7 +233,11 @@
           "range": "60 футів",
           "components": "В",
           "duration": "1 година",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "paladin"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -304,7 +333,9 @@
           "range": "120 футів",
           "components": "В, С, М (петля шпагату)",
           "duration": "24 години",
-          "classes": null,
+          "classes": [
+            "ranger"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, ви можете створити одну додаткову петлю за кожен рівень комірки вище 3-го. Коли ви отримуєте ментальний сигнал про спрацювання пастки, ви знаєте, яка саме петля спрацювала, якщо їх у вас більше однієї."
         },
         "mechanics": null,
@@ -336,7 +367,11 @@
           "range": "30 футів",
           "components": "В, С, М (шматок вугілля)",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, ви можете обрати ціллю один додатковий предмет за кожен рівень комірки вище 3-го."
         },
         "mechanics": null,
@@ -368,7 +403,11 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "Концентрація, до 1 години",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -432,7 +471,11 @@
           "range": "На себе",
           "components": "В, С, М (кільчастий локон волосся нежиті)",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "warlock"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, урон зростає на 1d6 за кожен рівень комірки вище 4-го."
         },
         "mechanics": null,
@@ -464,7 +507,9 @@
           "range": "300 футів",
           "components": "В, С, М (дичина, яку слід принести в жертву як частину чарування закляття)",
           "duration": "24 години",
-          "classes": null,
+          "classes": [
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -496,7 +541,13 @@
           "range": "Дотик",
           "components": "С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 6-го рівня або вище, урон зростає на 1d10 за кожен рівень комірки вище 5-го."
         },
         "mechanics": null,
@@ -528,7 +579,13 @@
           "range": "Дотик",
           "components": "В, С, М (луска кобольда)",
           "duration": "1 раунд",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -560,7 +617,13 @@
           "range": "На себе",
           "components": "В, С, М (шматок чистого пергаменту)",
           "duration": "Концентрація, до 1 години",
-          "classes": null,
+          "classes": [
+            "bard",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -592,7 +655,10 @@
           "range": "60 футів",
           "components": "В, С, М (дохла миша)",
           "duration": "1 раунд",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 6-го рівня або вище, урон зростає на 2d8 за кожен рівень комірки вище 5-го."
         },
         "mechanics": null,
@@ -624,7 +690,12 @@
           "range": "60 футів",
           "components": "В, С, М (уламок кістки чи кристала)",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, урон зростає на 1d8 за кожен рівень комірки вище 2-го."
         },
         "mechanics": null,
@@ -688,7 +759,10 @@
           "range": "40 футів",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 8-го або 9-го рівня, урон від обох хвиль зростає на 1d6 за кожен рівень комірки вище 7-го."
         },
         "mechanics": null,
@@ -752,7 +826,10 @@
           "range": "На себе",
           "components": "В, С, М (дрібка могильної землі)",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -784,7 +861,10 @@
           "range": "60 футів",
           "components": "В, С, М (срібний сувій, що описує ціль закляття, вартістю щонайменше 1 000 зм, який закляття витрачає)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -816,7 +896,11 @@
           "range": "60 футів",
           "components": "В, С, М (іграшковий солдатик)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -848,7 +932,11 @@
           "range": "60 футів",
           "components": "В, С, М (жолудь або горіх)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard",
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, отруйний урон легіону зростає на 1d6 за кожен рівень комірки вище 3-го."
         },
         "mechanics": null,
@@ -880,7 +968,11 @@
           "range": "30 футів",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -944,7 +1036,10 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, урон зростає на 1d6 за кожен рівень комірки вище 3-го."
         },
         "mechanics": null,
@@ -1008,7 +1103,16 @@
           "range": "На себе",
           "components": "В, С, М (прозорий шматок кварцу)",
           "duration": "Концентрація, до 10 хвилин",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1040,7 +1144,10 @@
           "range": "120 футів",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, урон закляття й кількість зціленої шкоди зростають на 1d6 за кожен рівень комірки вище 1-го."
         },
         "mechanics": null,
@@ -1072,7 +1179,9 @@
           "range": "30 футів",
           "components": "В, С",
           "duration": "1 хвилина",
-          "classes": null,
+          "classes": [
+            "paladin"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1136,7 +1245,11 @@
           "range": "60 футів",
           "components": "В, С, М (дрібка іржі й металевої стружки)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, ви можете обрати ціллю одну додаткову істоту за кожен рівень комірки вище 2-го."
         },
         "mechanics": null,
@@ -1168,7 +1281,13 @@
           "range": "Дотик",
           "components": "В, С, М (шматок мотузки, скручений у петлю)",
           "duration": "8 годин",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1200,7 +1319,13 @@
           "range": "90 футів",
           "components": "В, С, М (жменя пелюсток червоних троянд)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, радіус сфери зростає на 5 футів за кожен рівень комірки вище 4-го."
         },
         "mechanics": null,
@@ -1264,7 +1389,13 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,

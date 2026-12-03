@@ -476,6 +476,23 @@ Do not edit: run the mapper again.
 
 None.
 
+## Spell classes from Open5e v1
+
+A spell's classes are Open5e v2's `classes`; where v2 lists none, Open5e v1's `dnd_class`
+(https://api.open5e.com/v1/spells/) of the same spell (the same name and level) of the same book
+(`V1_DOCUMENTS`, `common.py`) gives them. Nothing else does: no classes either way, none on the card.
+
+| Document | Spells | Classes from v2 | Classes from v1 | No classes |
+|---|---:|---:|---:|---:|
+| deepm | 511 | 69 | 367 | 75 |
+| toh | 91 | 0 | 91 | 0 |
+| a5e-ag | 55 | 0 | 52 | 3 |
+| spells-that-dont-suck | 180 | 180 | 0 | 0 |
+
+### Class words v1 names that are no dnd-sheet class (not taken: 1)
+
+- Herald: `a5e-ag_altered-strike`, `a5e-ag_arcane-muscles`, `a5e-ag_blood-writ-bargain`, `a5e-ag_calculated-retribution`, `a5e-ag_crushing-haymaker`, `a5e-ag_deadweight`, `a5e-ag_force-of-will`, `a5e-ag_mental-grip`, `a5e-ag_wind-up`
+
 ## Authors and source text
 
 Authors as the cards show them: Open5e's, or `AUTHORS` (`common.py`) where the document's own notice

@@ -16,7 +16,11 @@
           "range": "Self",
           "components": "V, S, M (an obsidian acorn worth 500 gp, which is consumed in the casting)",
           "duration": "1 year",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -80,7 +84,12 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "bard",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -112,7 +121,12 @@
           "range": "Touch",
           "components": "V, S, M (a wing feather from any bird)",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, you can target one additional target for each slot level above 4th."
         },
         "mechanics": null,
@@ -144,7 +158,11 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the target is shoved an additional 30 feet for each slot level above 3rd."
         },
         "mechanics": null,
@@ -176,7 +194,11 @@
           "range": "Self",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -208,7 +230,12 @@
           "range": "150 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a 9th‐level spell slot, the cube is 20 feet on a side."
         },
         "mechanics": null,
@@ -240,7 +267,13 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -272,7 +305,15 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -304,7 +345,11 @@
           "range": "Self",
           "components": "V, S, M (a blue crystal)",
           "duration": "Concentration, up to 3 rounds",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -336,7 +381,11 @@
           "range": "Self",
           "components": "V, S, M (a dead coal or a fistful of ashes)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a 3rd-level spell slot, the purple fire extends 10 feet from you, you take 1d8 cold damage, and other creatures take 1d10 cold damage. When you cast this spell using a 4th‐level slot, the fire extends 15 feet from you, you take1d10 cold damage, and other creatures take 1d12 cold damage. When you cast this spell using a slot of 5th level or higher, the fire extends to 20 feet, you take 1d12 cold damage, and other creatures take 1d20 cold damage."
         },
         "mechanics": null,
@@ -368,7 +417,12 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -400,7 +454,11 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Concentration, up to 5 rounds",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -432,7 +490,12 @@
           "range": "Self",
           "components": "V, S, M (a vial of poison)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -496,7 +559,10 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -528,7 +594,11 @@
           "range": "40 feet",
           "components": "V, S, M (bacon fat)",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -560,7 +630,11 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -592,7 +666,10 @@
           "range": "Self",
           "components": "V",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "paladin"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, the extra cold damage and the cold damage dealt to the secondary creatures increases by 1d6 for each slot level above 1st."
         },
         "mechanics": null,
@@ -624,7 +701,11 @@
           "range": "Self",
           "components": "V, S, M (a piece of a dragon’s tooth)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 6th level or higher, the damage increases by 2d6 for each slot level above 5th."
         },
         "mechanics": null,
@@ -656,7 +737,11 @@
           "range": "30 feet",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "This spell’s damage increases by 1d4 when you reach 5th level (2d4), 11th level (3d4), and 17th level (4d4)."
         },
         "mechanics": null,
@@ -688,7 +773,11 @@
           "range": "90 feet",
           "components": "V, S, M (a small piece of flotsam or seaweed)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, you can target one additional creature for each slot level above 3rd.\n\nNOTE: Midgard Heroes Handbook has a very different [drown-heroes-handbook/drown](https://api.open5e.com/spells/drown) spell."
         },
         "mechanics": null,
@@ -752,7 +841,11 @@
           "range": "Self",
           "components": "V, S, M (a piece of shale or slate)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -848,7 +941,16 @@
           "range": "60 feet",
           "components": "V, S, M (a pinch of bone dust)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 for each slot level above 2nd."
         },
         "mechanics": null,
@@ -880,7 +982,12 @@
           "range": "Self",
           "components": "V, S, M (a string tied in a knot)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -912,7 +1019,16 @@
           "range": "Self",
           "components": "V, S, M (corvid entrails, a dried opium poppy, and a glass dagger)",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -944,7 +1060,12 @@
           "range": "Touch",
           "components": "V, S, M (a brass wand)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 2d6 for each slot level above 2nd."
         },
         "mechanics": null,
@@ -976,7 +1097,10 @@
           "range": "Self",
           "components": "V, S, M (a thin piece of copper twisted around itself)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1008,7 +1132,16 @@
           "range": "90 feet",
           "components": "V, S, M (a fistful of grave earth and a vial of child’s blood)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 6th or 7th level, you call forth two ghosts. If you cast it using a spell slot of 8th or 9th level, you call forth three ghosts."
         },
         "mechanics": null,
@@ -1040,7 +1173,11 @@
           "range": "Touch",
           "components": "V, S, M (500 gp worth of diamond dust, which the spell consumes)",
           "duration": "Permanent until discharged",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1072,7 +1209,12 @@
           "range": "150 feet",
           "components": "V, S, M (a drop of blood smeared on a silver rod worth 100 gp)",
           "duration": "12 hours",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 7th level or higher, the effect lasts for an additional 12 hours for each slot level above 6th.\n\n***Ritual Focus.*** If you expend your ritual focus, the spell’s duration increases by 12 hours, and it cannot be dispelled by a spell that creates light, even if that spell is cast using a higher-level spell slot."
         },
         "mechanics": null,
@@ -1104,7 +1246,13 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1136,7 +1284,11 @@
           "range": "Touch",
           "components": "V, S, M (a ring worth at least 200 gp, which the spell consumes)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "If you cast this spell using a spell slot of 7th or 8th level, the duration is 8 hours. If you use a 9th‐level spell slot, the duration is 24 hours."
         },
         "mechanics": null,
@@ -1168,7 +1320,12 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1200,7 +1357,13 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, you can include one additional ally in its effect for each slot level above 4th. Affected allies must be within 15 feet of you."
         },
         "mechanics": null,
@@ -1232,7 +1395,13 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the duration of the spell increases by 1 minute, and another 10 feet can be added to its range, for each slot level above 2nd."
         },
         "mechanics": null,
@@ -1264,7 +1433,11 @@
           "range": "90 feet",
           "components": "V, S, M (a chip of granite)",
           "duration": "8 hours",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,

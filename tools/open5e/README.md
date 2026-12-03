@@ -18,7 +18,8 @@ uv run python -m tools.open5e.check FILE.uk.json   # a translated batch against 
 
 Writes `var/open5e/raw/documents.json` (each taken document's title, publisher, author, licenses, game system and
 permalink) and `var/open5e/raw/<endpoint>/<document>.json` (`spells`, `magicitems`, `feats`, `backgrounds`,
-`species`, `classes`; records sorted by key).
+`species`, `classes`; records sorted by key), and for `deepm`, `toh` and `a5e-ag` Open5e v1's spells of the same book
+(`V1_DOCUMENTS` in `common.py`: v1 `dmag`, `toh`, `a5e`) as `var/open5e/raw/v1/spells/<document>.json` (sorted by slug).
 One request at a time with a 0.5 s pause (`--delay`), retries with a growing wait on 429/5xx/network errors
 (honouring `Retry-After`), every page cached under `var/open5e/raw/.http/` so a re-run asks for nothing it has;
 `--refresh` starts over. Every endpoint but `/magicitems/` is asked per document (`document__key`); `/magicitems/`
@@ -80,7 +81,10 @@ Spells → `level`, `school` (the eight schools; anything else is unmappable), `
 `range` (`range_text`), `components` (`V, S, M (material)`; a material text is kept even where Open5e's `material` flag
 is off; Open5e's `material_cost` and `material_consumed` are added in the book's words, `worth at least 50 gp`, `which
 the spell consumes`, where the material text does not say them already), `duration` (`Concentration, up to 1 minute` for
-concentration spells), `classes` (`srd_wizard` → `wizard`; other class keys dropped; none → null), `at_higher_levels`
+concentration spells), `classes` (`srd_wizard` → `wizard`; other class keys dropped; where v2 lists none, Open5e
+v1's `dnd_class` of the spell with the same name, level and school in the same book (a v1 list holding under 90%
+of a v2 book's spells by name and level stops the run; a spell v1 does not match gets a remark), `Sorceror` read as sorcerer, a word naming
+no dnd-sheet class (A5E's Herald) reported, not taken; none → null), `at_higher_levels`
 (`higher_level`; when a book gives none, Open5e's per-level option texts as a list). Not copied: `target_type`,
 `target_count`, `range` (number), `shape_*`, `saving_throw_ability`, `attack_roll`, `damage_roll`, `damage_types` and
 the options' numbers — Open5e's machine-readable restatement of the description, which is kept whole.

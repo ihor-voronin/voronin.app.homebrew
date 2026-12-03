@@ -16,7 +16,10 @@
           "range": "Self",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "ranger",
+            "warlock"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -48,7 +51,10 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "paladin",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -80,7 +86,10 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric"
+          ],
           "at_higher_levels": "If you cast this spell using a spell slot of 3rd level or higher, the duration is concentration, up to 1 hour. If you use a spell slot of 5th level or higher, the duration is 8 hours. If you use a spell slot of 7th level or higher, the duration is 24 hours. If you use a 9th level spell slot, the duration is 1 year. Using a spell slot of 5th level or higher grants a duration that doesn't require concentration."
         },
         "mechanics": null,
@@ -112,7 +121,9 @@
           "range": "Self",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "paladin"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -144,7 +155,13 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, the duration increases by 2 hours for each slot level above 1st."
         },
         "mechanics": null,
@@ -176,7 +193,12 @@
           "range": "30 feet",
           "components": "V",
           "duration": "7 days",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -208,7 +230,12 @@
           "range": "40 feet",
           "components": "V, S, M",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for each slot level above 2nd."
         },
         "mechanics": null,
@@ -240,7 +267,10 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -272,7 +302,9 @@
           "range": "Self",
           "components": "V",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "paladin"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -304,7 +336,10 @@
           "range": "90 feet",
           "components": "V",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -336,7 +371,9 @@
           "range": "30 feet",
           "components": "S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -368,7 +405,10 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -400,7 +440,13 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, the extra damage increases by 1d6 for each slot level above 1st."
         },
         "mechanics": null,
@@ -432,7 +478,12 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "paladin",
+            "ranger"
+          ],
           "at_higher_levels": "If you cast this spell using a spell slot of 6th level or higher, the target doesn't have disadvantage on its first death saving throw."
         },
         "mechanics": null,
@@ -464,7 +515,10 @@
           "range": "30 feet",
           "components": "V",
           "duration": "10 days",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -496,7 +550,14 @@
           "range": "30 feet",
           "components": "S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "paladin",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -528,7 +589,10 @@
           "range": "30 feet",
           "components": "V, S, M",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each spell slot above 2nd."
         },
         "mechanics": null,
@@ -560,7 +624,9 @@
           "range": "120 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 7th level or higher, the damage increases by 1d10 for each slot level above 6th."
         },
         "mechanics": null,
@@ -592,7 +658,11 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -624,7 +694,10 @@
           "range": "300 feet",
           "components": "V, S, M",
           "duration": "1 round",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the range increases by 100 feet and the duration increases by 1 round for each slot level above 3rd. Each round added to the duration allows one additional creature to move through the portal before the spell ends."
         },
         "mechanics": null,
@@ -656,7 +729,13 @@
           "range": "60 feet",
           "components": "V",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, you can create one additional portal for each slot level above 2nd."
         },
         "mechanics": null,
@@ -688,7 +767,11 @@
           "range": "30 feet",
           "components": "V",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the distance you can fling the target increases by 5 feet, and the damage from impacting a surface or creature increases by 1d6 for each slot level above 3rd."
         },
         "mechanics": null,
@@ -720,7 +803,12 @@
           "range": "90 feet",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, you can target one additional creature for each slot level above 4th. The creatures must be within 30 feet of each other when you target them."
         },
         "mechanics": null,
@@ -752,7 +840,13 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the healing increases by 1d8 for each slot level above 4th."
         },
         "mechanics": null,
@@ -784,7 +878,9 @@
           "range": "30 feet",
           "components": "V, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd. This increase allows the beam to jump an additional time, reducing the damage it deals by 1d6 with each bounce as normal."
         },
         "mechanics": null,
@@ -816,7 +912,12 @@
           "range": "120 feet",
           "components": "V, S, M",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the damage increases by 1d8 for each slot level above 4th."
         },
         "mechanics": null,
@@ -848,7 +949,9 @@
           "range": "Self",
           "components": "V",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -880,7 +983,13 @@
           "range": "120 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, the cube of debris and objects you can halt increases by 5 feet for each slot level above 1st."
         },
         "mechanics": null,
@@ -912,7 +1021,10 @@
           "range": "60 feet",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -944,7 +1056,11 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -976,7 +1092,9 @@
           "range": "30 feet",
           "components": "S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "paladin"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1008,7 +1126,11 @@
           "range": "Self",
           "components": "V, S",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1040,7 +1162,9 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, this spell no longer causes creatures to have advantage against the spell's targets."
         },
         "mechanics": null,
@@ -1072,7 +1196,11 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for each slot level above 2nd."
         },
         "mechanics": null,
@@ -1104,7 +1232,12 @@
           "range": "Self",
           "components": "V, S",
           "duration": "1 round",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the duration is concentration, up to 1 minute. When you use a spell slot of 5th level or higher, the duration is concentration, up to 10 minutes. When you use a spell slot of 7th level or higher, the duration is concentration, up to 1 hour."
         },
         "mechanics": null,
@@ -1136,7 +1269,10 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1168,7 +1304,11 @@
           "range": "120 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage (both initial and later) increases by 1d8 for each slot level above 2nd."
         },
         "mechanics": null,
@@ -1200,7 +1340,12 @@
           "range": "30 feet",
           "components": "S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1232,7 +1377,10 @@
           "range": "90 feet",
           "components": "V, M",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the number of barriers you create increases by two for each slot level above 3rd."
         },
         "mechanics": null,
@@ -1264,7 +1412,11 @@
           "range": "Self",
           "components": "S",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 for each slot level above 2nd."
         },
         "mechanics": null,

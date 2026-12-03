@@ -16,7 +16,12 @@
           "range": "120 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d8, and you can create one additional gout of steam for each slot level above 3rd. A creature in the area of more than one gout of steam is affected only once."
         },
         "mechanics": null,
@@ -48,7 +53,11 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "warlock"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -80,7 +89,12 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the explosion damage increases by 1d10 for each slot level above 4th. In addition, when you cast this spell using a spell slot of 6th level or higher, the duration is 1 hour. When you cast this spell using a spell slot of 8th level or higher, the duration is 8 hours. Using a spell slot of 6th level or higher grants a duration that doesn't require concentration."
         },
         "mechanics": null,
@@ -112,7 +126,9 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -144,7 +160,11 @@
           "range": "30 feet",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -176,7 +196,11 @@
           "range": "30 feet",
           "components": "V, S, M",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -208,7 +232,13 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd. The creatures must be within 30 feet of each other when you target them."
         },
         "mechanics": null,
@@ -240,7 +270,13 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, you can target one additional creature for each slot level above 4th. The creatures must be within 30 feet of each other when you target them."
         },
         "mechanics": null,
@@ -272,7 +308,10 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -304,7 +343,11 @@
           "range": "Self",
           "components": "M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -336,7 +379,11 @@
           "range": "30 feet",
           "components": "V, S, M",
           "duration": "24 hours",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,

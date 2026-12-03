@@ -16,7 +16,11 @@
           "range": "Дотик",
           "components": "В, С",
           "duration": "1 хвилина, доки не буде витрачено",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -48,7 +52,10 @@
           "range": "Дотик",
           "components": "В, С",
           "duration": "10 хвилин",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -80,7 +87,11 @@
           "range": "Дотик",
           "components": "В, С, М (паличка пахощів вартістю 20 зм)",
           "duration": "8 годин",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -112,7 +123,11 @@
           "range": "60 футів",
           "components": "В, С",
           "duration": "Концентрація, до 10 хвилин",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 8-го рівня або вище, урон від усіх ефектів ліній зростає на 1d8 за кожен рівень комірки вище 7-го."
         },
         "mechanics": null,
@@ -144,7 +159,14 @@
           "range": "На себе",
           "components": "В",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -176,7 +198,13 @@
           "range": "60 футів",
           "components": "В, С, М (шматок сонячного каменю)",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -208,7 +236,11 @@
           "range": "На себе",
           "components": "В, С, М (набір міфрилових дротиків вартістю 25 зм)",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, урон зростає на 1d6 за кожен рівень комірки вище 3-го."
         },
         "mechanics": null,
@@ -240,7 +272,13 @@
           "range": "60 футів",
           "components": "В, С, М (ліщинова чи дубова паличка)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, ви можете обрати ціллю одного додаткового гуманоїда за кожен рівень комірки вище 3-го. Гуманоїди мають перебувати в межах 30 футів один від одного, коли ви їх обираєте."
         },
         "mechanics": null,
@@ -304,7 +342,12 @@
           "range": "На себе",
           "components": "В",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, відстань, на яку ви можете переміститися, збільшується на 10 футів, а атака завдає додаткових 1d6 громового урону за кожен рівень комірки вище 1-го."
         },
         "mechanics": null,
@@ -336,7 +379,11 @@
           "range": "На себе",
           "components": "В",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, відстань, на яку можуть переміститися ваші цілі, збільшується на 10 футів, а атака завдає додаткових 1d6 громового урону за кожен рівень комірки вище 2-го."
         },
         "mechanics": null,
@@ -368,7 +415,11 @@
           "range": "90 футів",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -432,7 +483,11 @@
           "range": "На себе",
           "components": "В, С, М (шматок викинутої морем деревини)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -464,7 +519,12 @@
           "range": "У полі зору",
           "components": "В",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -496,7 +556,11 @@
           "range": "Дотик",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -528,7 +592,14 @@
           "range": "30 футів",
           "components": "В, С, М (металева петля)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -560,7 +631,10 @@
           "range": "60 футів",
           "components": "В, С, М (серце хаотичної істоти з показником небезпеки 5 або вище вартістю 500 зм)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -592,7 +666,13 @@
           "range": "На себе",
           "components": "В",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "ranger",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -624,7 +704,11 @@
           "range": "90 футів",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, радіус сфери збільшується на 5 футів за кожен рівень комірки вище 4-го."
         },
         "mechanics": null,
@@ -656,7 +740,11 @@
           "range": "25 футів",
           "components": "В, С, М (жменя піску чи землі, підкинута в повітря)",
           "duration": "3 раунди",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -688,7 +776,11 @@
           "range": "Дотик",
           "components": "С, М (вічно заведена пружина вартістю 50 зм)",
           "duration": "24 години",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -720,7 +812,12 @@
           "range": "30 футів",
           "components": "В, С",
           "duration": "Доки не розвіють",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -752,7 +849,12 @@
           "range": "30 футів",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -816,7 +918,12 @@
           "range": "Дотик",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, урон зростає на 1d6 за кожен рівень комірки вище 3-го."
         },
         "mechanics": null,
@@ -848,7 +955,10 @@
           "range": "На себе",
           "components": "В, С, М (крапля яскравої фарби)",
           "duration": "8 годин",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -912,7 +1022,9 @@
           "range": "Дотик",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -944,7 +1056,10 @@
           "range": "Дотик",
           "components": "С, М (кленова сережка)",
           "duration": "Концентрація, до 1 години",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1008,7 +1123,14 @@
           "range": "60 футів",
           "components": "В, С",
           "duration": "Постійна",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня або вище, ви можете збільшити ширину рову на 5 футів або довжину на 30 футів за кожен рівень комірки вище 2-го. Ви можете зробити різний вибір (ширина чи довжина) для кожного рівня комірки вище 2-го."
         },
         "mechanics": null,
@@ -1040,7 +1162,13 @@
           "range": "30 футів",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1072,7 +1200,11 @@
           "range": "100 футів",
           "components": "В, С, М (камінь, видобутий із льодовикової криги)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1104,7 +1236,12 @@
           "range": "30 футів",
           "components": "С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1136,7 +1273,11 @@
           "range": "120 футів",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1168,7 +1309,11 @@
           "range": "На себе",
           "components": "В, С, М (дзьоб качконоса)",
           "duration": "1 година",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 8-го рівня або вище, ви отримуєте додаткову мутацію за кожен рівень комірки вище 7-го. Ви отримуєте один рівень виснаження за кожну мутацію, яку намагаєтеся контролювати.\n ## Неконтрольоване перетворення\n| К10 | Мутація |\n|---|---|\n| 1 | З вашого плеча виростає тонка третя рука. Бонусною дією ви можете використовувати її для атаки легкою зброєю. Ви маєте перевагу на перевірки Спритності (Спритність рук) і будь-які перевірки, що потребують поводження з інструментами. |\n| 2 | Ваша шкіра вкривається грубою лускою, що збільшує ваш КЗ на 1 і дає вам опір до випадкового типу урону (киньте за таблицею «Тип урону»). |\n| 3 | На вашій спині виростає зморшкуватий отвір. Ви можете силою випускати з нього повітря, отримуючи швидкість польоту 30 футів. Наприкінці свого ходу ви мусите приземлитися. Крім того, бонусною дією ви можете спробувати відштовхнути істоту поривом повітря. Ціль відштовхується на 5 футів від вас, якщо провалює рятівний кидок Сили з КС, що дорівнює 10 + ваш модифікатор Статури. |\n| 4 | На потилиці з’являється друге обличчя. Ви отримуєте темний зір на дистанцію 120 футів і перевагу на перевірки Мудрості (Спостережливість), що ґрунтуються на зорі й нюху. Ви вправно ведете розмови із самим собою. |\n| 5 | У вас виростають зябра, які не лише дозволяють дихати під водою, а й фільтрують отруту з повітря. Ви отримуєте імунітет до отрут, що вдихаються. |\n| 6 | Ваша задня частина тіла видовжується, і у вас виростає друга пара ніг. Ваша базова швидкість ходьби збільшується на 10 футів, а ваша вантажопідйомність стає вашим значенням Сили, помноженим на 20. |\n| 7 | Ви стаєте безтілесним і можете проходити крізь інших істот і предмети, ніби вони складна місцевість. Ви отримуєте 1d10 силового урону, якщо закінчуєте свій хід усередині предмета. Ви не можете піднімати чи взаємодіяти з фізичними предметами, яких не несли, коли стали безтілесним. |\n| 8 | Ваші кінцівки видовжуються й сплющуються в чіпкі ласти. Ви отримуєте швидкість плавання, що дорівнює вашій базовій швидкості ходьби, і маєте перевагу на перевірки Сили (Атлетика), зроблені для лазіння чи плавання. Крім того, ваші беззбройні удари завдають 1d6 дробильного урону. |\n| 9 | Ваша голова наповнюється легким газом і розбухає до чотирикратного звичайного розміру, через що ваше волосся випадає. Ви маєте перевагу на перевірки характеристик Інтелекту та Мудрості й можете левітувати до 5 футів над землею. |\n| 10 | У вас виростають три пари пернатих крил, що дають вам швидкість польоту, що дорівнює вашій швидкості ходьби, і здатність ширяти. |\n\n ## Тип урону\n\n| d10 | Тип урону |\n|---|---|\n| 1 | Кислотний |\n| 2 | Холодом |\n| 3 | Вогняний |\n| 4 | Силовий |\n| 5 | Блискавкою |\n| 6 | Некротичний |\n| 7 | Отруйний |\n| 8 | Психічний |\n| 9 | Променистий |\n| 10 | Громовий |"
         },
         "mechanics": null,
@@ -1200,7 +1345,11 @@
           "range": "30 футів",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1232,7 +1381,10 @@
           "range": "30 футів",
           "components": "В, С, М (дрібка землі з могили)",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,

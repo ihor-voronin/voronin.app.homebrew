@@ -58,6 +58,7 @@ from tools.open5e.common import (
     RAW_DIR,
     SAME_NAME_AS_DND,
     SRD_SPELL_NAMES,
+    V1_SPELLS,
     Kind,
     compact_name,
     entry_license,
@@ -87,6 +88,11 @@ class Unmappable(Exception):
     """The record cannot be said in homebrew's format; the message is why."""
 
 
+class V1BookMismatch(Exception):
+    """Open5e v1's spells fetched for a taken document (`V1_DOCUMENTS`) are not that book's: too few of the v2 book's
+    spells (by name and level) are among them. The message names the document and the counts."""
+
+
 # --- spells -------------------------------------------------------------------
 
 SCHOOLS = (
@@ -103,6 +109,11 @@ SCHOOLS = (
 CLASSES = {
     f"srd_{name}": name for name in ("bard", "cleric", "druid", "paladin", "ranger", "sorcerer", "warlock", "wizard")
 }
+#: The least share of a v2 book's spells (`normalise_name` and level) that Open5e v1's list for it (`V1_DOCUMENTS`)
+#: must have for the two to be one book; less is `V1BookMismatch` (deepm 514 of 515, toh 91 of 91, a5e-ag 371 of 371).
+V1_MATCH_RATIO = 0.9
+#: Open5e v1's misspelt class words (`dnd_class`, casefolded) → the word as dnd-sheet's class key spells it.
+CLASS_WORD_FIXES = {"sorceror": "sorcerer"}
 CASTING_TIMES = {
     "action": "1 action",
     "bonus-action": "1 bonus action",
@@ -117,7 +128,9 @@ SLOT_OPTION = re.compile(r"slot_level_(\d)")
 PLAYER_OPTION = re.compile(r"player_level_(\d+)")
 
 
-def map_spell(record: dict) -> dict:
+def map_spell(record: dict, v1_dnd_class: str | None = None) -> dict:
+    """The spell's draft. Its classes are v2's `classes`; where those are empty, `v1_dnd_class` (Open5e v1's
+    `dnd_class` of the same spell of the same book, `_v1_spell`) gives them (`v1_classes`)."""
     name = _name(record)
     level = record.get("level")
     if not isinstance(level, int) or isinstance(level, bool):
@@ -129,6 +142,8 @@ def map_spell(record: dict) -> dict:
         raise Unmappable(f"unknown school {school!r}")
     concentration = bool(record.get("concentration"))
     classes = sorted({CLASSES[key] for key in (_key(c) for c in record.get("classes") or []) if key in CLASSES})
+    if not record.get("classes") and v1_dnd_class:
+        classes = v1_classes(v1_dnd_class)[0]
     data = {
         "level": level,
         "school": school,
@@ -142,6 +157,23 @@ def map_spell(record: dict) -> dict:
         "at_higher_levels": _higher_levels(record),
     }
     return _draft(name, _text(record.get("desc")), data)
+
+
+def v1_classes(text: str) -> tuple[list[str], list[str]]:
+    """Open5e v1's `dnd_class` («Sorceror, Warlock, Wizard») → dnd-sheet's class keys (sorted, each once) and the
+    words that name no dnd-sheet class (in order, each once: reported, never a class). A word is trimmed, casefolded
+    and its known typo fixed (`CLASS_WORD_FIXES`); an empty word is no class."""
+    keys: set[str] = set()
+    unknown: list[str] = []
+    for word in (part.strip() for part in text.split(",")):
+        if not word:
+            continue
+        key = CLASS_WORD_FIXES.get(word.casefold(), word.casefold())
+        if dnd_class(key):
+            keys.add(key)
+        elif word not in unknown:
+            unknown.append(word)
+    return sorted(keys), unknown
 
 
 def _casting_time(record: dict) -> str:
@@ -1315,6 +1347,8 @@ class Outcome:
     text: str = ""
     note: str = ""  # a mapped record sharing its name with another one: why it is imported all the same
     remark: str = ""  # a mapped record with something the reader should know (a spell table not read)
+    classes_from: str = ""  # a mapped spell's classes: "v2", "v1" (Open5e v1's `dnd_class`) or "" (none)
+    unknown_classes: tuple[str, ...] = ()  # v1's class words naming no dnd-sheet class (not taken)
 
 
 def check_record(record: dict, contract: FormatContract, parents: dict[str, dict] | None = None) -> list[str]:
@@ -1381,11 +1415,14 @@ def map_records(
     documents: dict[str, Document],
     dnd_names: dict[str, dict[str, str]],
     contract: FormatContract,
+    v1_spells: dict[str, dict[str, dict | None]] | None = None,
 ) -> list[Outcome]:
-    """Every fetched record's outcome. `raw`: records by (endpoint, document). Spells, items and feats first (their
+    """Every fetched record's outcome. `raw`: records by (endpoint, document); `v1_spells`: Open5e v1's spells
+    (`load_v1_spells`), where a spell v2 lists without classes takes them from. Spells, items and feats first (their
     reprints settled), so a subclass's spells can name this run's wave-1 spells; within species and classes, the
     records with no parent first, so a subspecies or a subclass of a book class knows whether its parent is
     imported."""
+    check_v1_books(raw, v1_spells or {})
     outcomes: list[Outcome] = []
     by_key: dict[str, Outcome] = {}
     book: SpellBook | None = None
@@ -1400,7 +1437,7 @@ def map_records(
         ]
         records.sort(key=lambda pair: _parent_of(kind, pair[1]) is not None)  # stable: parents first
         for document, record in records:
-            context = Context(dnd_names, contract, book or SpellBook({}), by_key)
+            context = Context(dnd_names, contract, book or SpellBook({}), by_key, v1_spells or {})
             outcome = _map_one(kind, record, documents[document], context)
             if outcome.key in by_key:  # source keys must be unique across kinds: the entry id hashes it
                 outcome.status, outcome.reason, outcome.record = (
@@ -1442,13 +1479,14 @@ def wave1_spells(outcomes: Iterable[Outcome]) -> dict[str, str | None]:
 
 @dataclass(frozen=True)
 class Context:
-    """What mapping one record may consult: dnd-sheet's names, the contract, the spells a subclass may name and the
-    outcomes so far by source key (a parent's)."""
+    """What mapping one record may consult: dnd-sheet's names, the contract, the spells a subclass may name, the
+    outcomes so far by source key (a parent's) and Open5e v1's spells of the taken books (`load_v1_spells`)."""
 
     dnd_names: dict[str, dict[str, str]]
     contract: FormatContract
     book: SpellBook
     outcomes: dict[str, Outcome]
+    v1_spells: dict[str, dict[str, dict | None]] = field(default_factory=dict)
 
 
 def _category(kind: Kind, record: dict) -> str:
@@ -1488,8 +1526,9 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
     if parent is not None and (reason := _parent_missing(category, parent, context.outcomes)):
         outcome.status, outcome.reason = "unmappable", reason
         return outcome
+    v1_class, outcome.remark = _v1_spell(category, record, context.v1_spells.get(document.key))
     try:
-        draft, parent = _drafted(category, record, document.key, context.book)
+        draft, parent = _drafted(category, record, document.key, context.book, v1_class)
     except Unmappable as error:
         outcome.status, outcome.reason = "unmappable", str(error)
         return outcome
@@ -1513,11 +1552,62 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
         outcome.remark = "a spell table not read, left in the text: " + ", ".join(f"«{name}»" for name in tables)
     outcome.facts = _facts(category, draft["data"])
     outcome.text = draft["text_uk"]
+    if category == "spell":
+        _note_classes(outcome, draft["data"]["classes"], v1_class)
     return outcome
 
 
-def _drafted(category: str, record: dict, document: str, book: SpellBook) -> tuple[dict, str | None]:
-    """The record's draft and the Open5e key of its parent of this run (a species' or a subclass'), or `Unmappable`."""
+def _note_classes(outcome: Outcome, classes: list[str] | None, v1_class: str | None) -> None:
+    """Where a mapped spell's classes come from, and v1's class words it did not take (the report's)."""
+    outcome.classes_from = ("v1" if v1_class else "v2") if classes else ""
+    outcome.unknown_classes = tuple(v1_classes(v1_class)[1]) if v1_class else ()
+
+
+def _v1_spell(category: str, record: dict, v1_spells: dict[str, dict | None] | None) -> tuple[str | None, str]:
+    """For a spell v2 lists without classes: Open5e v1's `dnd_class` for it (v1's spell of the same book with the same
+    `normalise_name`, level and school; `v1_spells`: the book's, `load_v1_spells`, None when v1 has no list for the
+    book), or None; and a remark when v1's list has no spell of the name (so a change in v1's data shows), a v1 spell
+    has the name but is not this spell (another level or school), or two v1 spells share the name (which one would be
+    a guess)."""
+    if category != "spell" or record.get("classes") or v1_spells is None:
+        return None, ""
+    name = normalise_name(_name(record))
+    if name not in v1_spells:
+        return None, "no Open5e v1 spell of the name in this book: no classes taken from v1"
+    found = v1_spells[name]
+    if found is None:
+        return None, "two Open5e v1 spells of this book have the name: no classes taken from v1"
+    if found.get("level_int") != record.get("level"):
+        levels = f"level {found.get('level_int')}, not {record.get('level')}"
+        return None, f"Open5e v1's spell of the name is {levels}: its classes not taken"
+    school, v1_school = _key(record.get("school")), str(found.get("school") or "").strip().casefold()
+    if v1_school != school:
+        schools = f"{v1_school or 'of no school'}, not {school}"
+        return None, f"Open5e v1's spell of the name is {schools}: its classes not taken"
+    return (found.get("dnd_class") or "").strip() or None, ""
+
+
+def check_v1_books(raw: dict[tuple[str, str], list[dict]], v1_spells: dict[str, dict[str, dict | None]]) -> None:
+    """`V1BookMismatch` unless, for each document Open5e v1's spells were fetched for, at least `V1_MATCH_RATIO` of the
+    v2 book's spells (by `normalise_name` and level) are among v1's: v1's classes are taken only from the same book."""
+    for document, by_name in v1_spells.items():
+        v2 = {(normalise_name(_name(r)), r.get("level")) for r in raw.get(("spells", document), [])}
+        if not v2:
+            continue
+        v1 = {(name, spell.get("level_int")) for name, spell in by_name.items() if spell is not None}
+        found = len(v2 & v1)
+        if found < V1_MATCH_RATIO * len(v2):
+            raise V1BookMismatch(
+                f"{document}: {found} of {len(v2)} v2 spells are in Open5e v1's list for it (by name and level), "
+                f"under {V1_MATCH_RATIO:.0%}: not the same book (`V1_DOCUMENTS`)"
+            )
+
+
+def _drafted(
+    category: str, record: dict, document: str, book: SpellBook, v1_class: str | None = None
+) -> tuple[dict, str | None]:
+    """The record's draft and the Open5e key of its parent of this run (a species' or a subclass'), or `Unmappable`.
+    `v1_class`: a spell's classes from Open5e v1 (`_v1_spell`)."""
     if category == "species":
         return map_species(record)
     if category == "subclass":
@@ -1526,6 +1616,8 @@ def _drafted(category: str, record: dict, document: str, book: SpellBook) -> tup
         return map_class(record), None
     if category == "background":
         return map_background(record, document), None
+    if category == "spell":
+        return map_spell(record, v1_class), None
     return MAPPERS[category](record), None
 
 
@@ -1642,6 +1734,24 @@ def load_raw(raw_dir: Path) -> dict[tuple[str, str], list[dict]]:
     return found
 
 
+def load_v1_spells(raw_dir: Path) -> dict[str, dict[str, dict | None]]:
+    """Open5e v1's spells fetch wrote (`<V1_SPELLS>/<document>.json`), per taken (v2) document by `normalise_name`;
+    None for a name two of them share. Empty when fetch wrote none."""
+    found: dict[str, dict[str, dict | None]] = {}
+    for document in INCLUDED:
+        path = raw_dir / V1_SPELLS / f"{document}.json"
+        if not path.exists():
+            continue
+        content = read_json(path)
+        assert isinstance(content, dict)
+        by_name: dict[str, dict | None] = {}
+        for spell in content["results"]:
+            name = normalise_name(spell.get("name") or "")
+            by_name[name] = None if name in by_name else spell
+        found[document] = by_name
+    return found
+
+
 def load_dnd_names(path: Path) -> tuple[dict[str, dict[str, str]], str]:
     """dnd-sheet's English names per kind (by `normalise_name` and by `compact_name` → as dnd-sheet spells it; the
     first in sorted order when several spellings normalise alike) and the dnd-sheet commit they were taken at:
@@ -1725,8 +1835,38 @@ def report(
     _list_section(lines, "Imported although the name is shared (each keeps its own name)", noted, lambda o: o.note)
     remarked = [outcome for outcome in outcomes if outcome.status == "mapped" and outcome.remark]
     _list_section(lines, "Imported with a remark", remarked, lambda o: o.remark)
+    _spell_classes_section(lines, outcomes)
     _authors_section(lines, outcomes, documents or {})
     return "\n".join(lines) + "\n"
+
+
+def _spell_classes_section(lines: list[str], outcomes: Sequence[Outcome]) -> None:
+    """Where the imported spells' classes come from, per document, and v1's class words not taken."""
+    spells = [o for o in outcomes if o.category == "spell" and o.status == "mapped"]
+    lines += [
+        "",
+        "## Spell classes from Open5e v1",
+        "",
+        "A spell's classes are Open5e v2's `classes`; where v2 lists none, Open5e v1's `dnd_class`",
+        "(https://api.open5e.com/v1/spells/) of the same spell (the same name and level) of the same book",
+        "(`V1_DOCUMENTS`, `common.py`) gives them. Nothing else does: no classes either way, none on the card.",
+        "",
+        "| Document | Spells | Classes from v2 | Classes from v1 | No classes |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for document in INCLUDED:
+        found = Counter(o.classes_from for o in spells if o.document == document)
+        if found:
+            counts = (sum(found.values()), found["v2"], found["v1"], found[""])
+            lines.append(f"| {document} | " + " | ".join(str(count) for count in counts) + " |")
+    unknown: dict[str, list[str]] = defaultdict(list)
+    for outcome in sorted(spells, key=lambda o: o.key):
+        for word in outcome.unknown_classes:
+            unknown[word].append(outcome.key)
+    lines += ["", f"### Class words v1 names that are no dnd-sheet class (not taken: {len(unknown)})", ""]
+    lines += [f"- {word}: " + ", ".join(f"`{key}`" for key in keys) for word, keys in sorted(unknown.items())]
+    if not unknown:
+        lines.append("None.")
 
 
 def _authors_section(lines: list[str], outcomes: Sequence[Outcome], documents: dict[str, Document]) -> None:
@@ -1776,7 +1916,7 @@ def run_map(raw_dir: Path, out_dir: Path, dnd_names_path: Path = DND_NAMES) -> l
     contract = JsonFormatContract.load(repo_contract_dir())
     dnd_names, dnd_commit = load_dnd_names(dnd_names_path)
     documents = load_documents(raw_dir)
-    outcomes = map_records(load_raw(raw_dir), documents, dnd_names, contract)
+    outcomes = map_records(load_raw(raw_dir), documents, dnd_names, contract, load_v1_spells(raw_dir))
     batches = write_batches(out_dir, outcomes)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "report.md").write_bytes(report(outcomes, dnd_commit, batches, documents).encode("utf-8"))
@@ -1793,7 +1933,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not (args.raw_dir / "documents.json").exists():
         logger.error("%s has no documents.json: run `python -m tools.open5e.fetch` first", args.raw_dir)
         return 1
-    outcomes = run_map(args.raw_dir, args.out_dir, args.dnd_names)
+    try:
+        outcomes = run_map(args.raw_dir, args.out_dir, args.dnd_names)
+    except V1BookMismatch as error:
+        logger.error("map failed: %s", error)
+        return 1
     tally = Counter((o.category, o.status) for o in outcomes)
     for category in CATEGORIES:
         logger.info("%s: %s", category, ", ".join(f"{s} {tally.get((category, s), 0)}" for s in STATUSES))

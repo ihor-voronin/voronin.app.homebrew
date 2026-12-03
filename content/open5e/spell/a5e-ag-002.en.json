@@ -16,7 +16,10 @@
           "range": "Self",
           "components": "S, M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": "The damage increases by 1d6 for each slot level above 2nd."
         },
         "mechanics": null,
@@ -48,7 +51,13 @@
           "range": "120 feet",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "You create one additional orb for each slot level above 2nd."
         },
         "mechanics": null,
@@ -80,7 +89,11 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -112,7 +125,12 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -144,7 +162,13 @@
           "range": "120 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "cleric",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When using a 6th-level spell slot or higher, if you are able to make more than one attack when you take the Attack action, you may make an additional melee weapon attack against the target. When using a 7th-level spell slot, you may choose an additional target within 30 feet of the target for each spell slot level above 6th, forcing each additional target to make a Dexterity saving throw or take 6d8 lightning damage."
         },
         "mechanics": null,
@@ -176,7 +200,9 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "Concentration, up to 3 rounds",
-          "classes": null,
+          "classes": [
+            "bard"
+          ],
           "at_higher_levels": "The damage increases by 2d4 for each slot level above 4th."
         },
         "mechanics": null,
@@ -240,7 +266,11 @@
           "range": "120 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -272,7 +302,9 @@
           "range": "Touch",
           "components": "S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": "For each slot level above 2nd, the initial damage increases by 1d6 and target regains an additional 1d4 hit points."
         },
         "mechanics": null,
@@ -304,7 +336,10 @@
           "range": "120 feet",
           "components": "V, S, M",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "The damage increases by 1d8 for each slot level above the 6th."
         },
         "mechanics": null,
@@ -368,7 +403,11 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "The extra thunder damage increases by 1d6 for each slot level above 3rd."
         },
         "mechanics": null,
@@ -400,7 +439,12 @@
           "range": "Self",
           "components": "S",
           "duration": "8 hours",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -432,7 +476,13 @@
           "range": "150 miles",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -464,7 +514,10 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
