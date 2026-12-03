@@ -300,7 +300,7 @@ def test_a_negative_of_a_feature_is_no_negative_of_the_record_block():
     record["draft"]["features"][0]["text_uk"] += " You take a penalty of 2 to attack rolls."
     overlay = proposal(record)
     overlay["effects"] = {"format": 1, "grants": [a_note("Ви маєте -2 до атак.")], "coverage": "partial"}
-    assert "data.effects.grants.0.text: -2 is not in the English text" in problems(overlay, record)
+    assert problems(overlay, record) == ["data.effects.grants.0.text: -2 is not in the English text"]
 
     record["draft"]["text_uk"] += " You take a penalty of 2 to attack rolls."
     assert problems(overlay, record) == []

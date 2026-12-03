@@ -148,9 +148,9 @@ def map_spell(record: dict, v1_dnd_class: str | None = None) -> dict:
     if school not in SCHOOLS:
         raise Unmappable(f"unknown school {school!r}")
     concentration = bool(record.get("concentration"))
-    classes = sorted({CLASSES[key] for key in (_key(c) for c in record.get("classes") or []) if key in CLASSES})
+    classes = v2_classes(record)
     if v1_dnd_class:
-        if not record.get("classes"):
+        if not classes:
             classes = v1_classes(v1_dnd_class)[0]
         elif PALADIN_FROM_V1 in v1_classes(v1_dnd_class)[0]:
             classes = sorted({*classes, PALADIN_FROM_V1})
@@ -167,6 +167,11 @@ def map_spell(record: dict, v1_dnd_class: str | None = None) -> dict:
         "at_higher_levels": _higher_levels(record),
     }
     return _draft(name, _text(record.get("desc")), data)
+
+
+def v2_classes(record: dict) -> list[str]:
+    """The dnd-sheet classes of a v2 spell's `classes` (sorted, each once); a list naming none of them is none."""
+    return sorted({CLASSES[key] for key in (_key(c) for c in record.get("classes") or []) if key in CLASSES})
 
 
 def v1_classes(text: str) -> tuple[list[str], list[str]]:
@@ -1564,16 +1569,15 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
     outcome.facts = _facts(category, draft["data"])
     outcome.text = draft["text_uk"]
     if category == "spell":
-        _note_classes(outcome, draft["data"]["classes"], v1_class, record.get("classes"))
+        _note_classes(outcome, draft["data"]["classes"], v1_class, v2_classes(record))
     return outcome
 
 
-def _note_classes(outcome: Outcome, classes: list[str] | None, v1_class: str | None, v2_raw: list | None) -> None:
+def _note_classes(outcome: Outcome, classes: list[str] | None, v1_class: str | None, v2_listed: list[str]) -> None:
     """Where a mapped spell's classes come from, and v1's class words it did not take (the report's; only for a spell
     v2 lists no classes for: v1's other words beside Paladin are not looked at there)."""
-    if v2_raw:
-        v2_paladin = any(_key(c) == f"srd_{PALADIN_FROM_V1}" for c in v2_raw)
-        added = PALADIN_FROM_V1 in (classes or []) and not v2_paladin
+    if v2_listed:
+        added = PALADIN_FROM_V1 in (classes or []) and PALADIN_FROM_V1 not in v2_listed
         outcome.classes_from = FROM_V2_AND_V1_PALADIN if added else "v2"
         return
     outcome.classes_from = ("v1" if v1_class else "v2") if classes else ""
@@ -1588,7 +1592,7 @@ def _v1_spell(category: str, record: dict, v1_spells: dict[str, dict | None] | N
     level or school), or two v1 spells share the name (which one would be a guess)."""
     if category != "spell" or v1_spells is None:
         return None, ""
-    listed = bool(record.get("classes"))  # v2 has classes: v1 only adds Paladin (`map_spell`), no remark either way
+    listed = bool(v2_classes(record))  # v2 has classes: v1 only adds Paladin (`map_spell`), no remark either way
     name = normalise_name(_name(record))
     if name not in v1_spells:
         return None, "" if listed else "no Open5e v1 spell of the name in this book: no classes taken from v1"

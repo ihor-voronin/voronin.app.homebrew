@@ -220,6 +220,47 @@ def test_spell_with_v2_classes_gets_paladin_from_v1_and_nothing_else():
     assert map_spell(record, None)["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
 
 
+def test_v2_classes_naming_no_dnd_class_count_as_none_and_v1_gives_them_in_full(tmp_path: Path):
+    blood = SPELLS["deepm_blood-armor"]
+    odd = variant(blood, "deepm_odd", "deepm", name="Odd", classes=[{"name": "Herald", "key": "a5e-ag_herald"}])
+    lost = variant(blood, "deepm_lost", "deepm", name="Lost", classes=[{"name": "Herald", "key": "a5e-ag_herald"}])
+    assert map_spell(odd, "Paladin, Ranger")["data"]["classes"] == ["paladin", "ranger"]
+    level, school = blood["level"], str(blood["school"]["key"]).capitalize()
+    fillers = [variant(blood, f"deepm_filler-{n}", "deepm", name=f"Filler {n}") for n in range(20)]
+    v1 = {
+        "deepm": [
+            v1_spell("Odd", level, "Paladin, Ranger, Herald", "dmag", school),
+            *(v1_spell(f"Filler {n}", level, "Wizard", "dmag", school) for n in range(20)),
+        ]
+    }
+    outcomes, _ = run(tmp_path, spells=[odd, lost, *fillers], v1_spells=v1)
+    by_key = {o.key: o for o in outcomes}
+    assert by_key["deepm_odd"].record["draft"]["data"]["classes"] == ["paladin", "ranger"]
+    assert by_key["deepm_odd"].classes_from == "v1"
+    assert by_key["deepm_odd"].unknown_classes == ("Herald",)
+    assert by_key["deepm_lost"].record["draft"]["data"]["classes"] is None
+    assert by_key["deepm_lost"].classes_from == ""  # as an empty list: no v1 spell, a remark
+    assert "no Open5e v1 spell" in by_key["deepm_lost"].remark
+
+
+def test_v2_listed_spell_whose_name_two_v1_spells_share_gets_no_paladin_and_no_remark(tmp_path: Path):
+    blood = SPELLS["deepm_blood-armor"]
+    level, school = blood["level"], str(blood["school"]["key"]).capitalize()
+    fillers = [variant(blood, f"deepm_filler-{n}", "deepm", name=f"Filler {n}") for n in range(20)]
+    v1 = {
+        "deepm": [
+            v1_spell("Blood Armor", level, "Paladin, Wizard", "dmag", school),
+            v1_spell("Blood  Armor", level, "Paladin", "dmag", school),
+            *(v1_spell(f"Filler {n}", level, "Wizard", "dmag", school) for n in range(20)),
+        ]
+    }
+    outcomes, _ = run(tmp_path, spells=[blood, *fillers], v1_spells=v1)
+    by_key = {o.key: o for o in outcomes}
+    assert by_key["deepm_blood-armor"].record["draft"]["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
+    assert by_key["deepm_blood-armor"].remark == ""
+    assert by_key["deepm_blood-armor"].classes_from == "v2"
+
+
 def test_run_adds_paladin_from_the_same_spell_of_the_same_book_only(tmp_path: Path):
     blood = SPELLS["deepm_blood-armor"]  # level and school as in the recorded record; v2 has classes
     level, school = blood["level"], str(blood["school"]["key"]).capitalize()
