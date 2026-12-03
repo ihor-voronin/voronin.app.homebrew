@@ -1,7 +1,9 @@
 /**
  * How long what the author types may be before the entry is published: the server refuses a longer field with a
  * problem at its path, but saves the draft whatever its length. Mirrors `src/homebrew/authoring/domain/limits.py`:
- * change both together. The effects' own limits (`maxLength` of `contract/effects.schema.json`) stay on their fields.
+ * change both together. The effects' own limits (`maxLength` of `contract/effects.schema.json`) and an own language's
+ * (60) are their fields' `limit`s the same way: counted, never cut; the contract refuses a longer one on publish, said
+ * and coded as these (`too_long`).
  */
 
 /** `name_uk`, `name_en`, a feature's `name`. */

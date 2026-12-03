@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -450,6 +450,12 @@ describe("EffectsBlock", () => {
     expect(counterOf(feature.getByLabelText("Назва вміння")).textContent).toContain("5 / 120");
     expect(counterOf(feature.getByLabelText("Що вміння робить")).textContent).toContain("15 / 4\u00a0000");
     expect(counterOf(note.getByLabelText("Текст примітки")).textContent).toContain("До 500 символів.");
+
+    // Past the contract's limit nothing is cut: the counter shows the overflow, the contract refuses it on publish.
+    fireEvent.change(note.getByLabelText("Текст примітки"), { target: { value: "я".repeat(505) } });
+    expect(grantOf(last, 1)).toMatchObject({ text: "я".repeat(505) });
+    expect(counterOf(note.getByLabelText("Текст примітки")).textContent).toContain("505 / 500 — скоротіть на 5");
+    expect(note.getByLabelText("Текст примітки")).toHaveAttribute("aria-invalid", "true");
   });
 
   it("the coverage switch: everything from the text, or partly", async () => {

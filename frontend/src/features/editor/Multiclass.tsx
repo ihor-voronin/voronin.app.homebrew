@@ -28,7 +28,10 @@ export interface MulticlassProps {
   gained: unknown;
   onRequirements: (value: Record<string, number>[]) => void;
   onGained: (value: Gained) => void;
+  /** The requirements' problem, or one with `multiclass_gained` as a whole. */
   error?: string;
+  /** The problems of each list of `multiclass_gained` (an item too long), shown under that list only. */
+  gainedErrors?: Partial<Record<keyof Gained, string>>;
 }
 
 function gainedOf(value: unknown): Gained {
@@ -38,7 +41,7 @@ function gainedOf(value: unknown): Gained {
 }
 
 /** What a character needs to take this class as a second one, and what it gets then. */
-export function Multiclass({ requirements, gained, onRequirements, onGained, error }: MulticlassProps) {
+export function Multiclass({ requirements, gained, onRequirements, onGained, error, gainedErrors = {} }: MulticlassProps) {
   const first = (requirements[0] && typeof requirements[0] === "object" ? requirements[0] : {}) as Record<string, number>;
   const rows = Object.entries(first) as [Ability, number][];
   const save = (next: [string, number][]) => onRequirements(next.length > 0 ? [Object.fromEntries(next)] : []);
@@ -103,9 +106,23 @@ export function Multiclass({ requirements, gained, onRequirements, onGained, err
         options={ARMOR_OPTIONS}
         value={get.armor.length > 0 ? get.armor : null}
         onChange={setGained("armor")}
+        error={gainedErrors.armor}
       />
-      <LowerField label="Зброя" hint={WEAPON_HINT} suggestions={WEAPON_WORDS} value={get.weapons.length > 0 ? get.weapons : null} onChange={setGained("weapons")} />
-      <LowerField label="Інструменти" hint={TOOL_HINT} value={get.tools.length > 0 ? get.tools : null} onChange={setGained("tools")} />
+      <LowerField
+        label="Зброя"
+        hint={WEAPON_HINT}
+        suggestions={WEAPON_WORDS}
+        value={get.weapons.length > 0 ? get.weapons : null}
+        onChange={setGained("weapons")}
+        error={gainedErrors.weapons}
+      />
+      <LowerField
+        label="Інструменти"
+        hint={TOOL_HINT}
+        value={get.tools.length > 0 ? get.tools : null}
+        onChange={setGained("tools")}
+        error={gainedErrors.tools}
+      />
     </fieldset>
   );
 }

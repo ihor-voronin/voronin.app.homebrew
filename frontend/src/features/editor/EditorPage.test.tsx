@@ -313,6 +313,51 @@ describe("EditorPage", () => {
     expect(screen.getByLabelText("Час накладання")).toHaveAccessibleDescription(/Немає поля/);
   });
 
+  it("shows the contract's refusal of an over-long effect text under that field, and drops it once edited", async () => {
+    const item = {
+      name_uk: "Посох",
+      name_en: null,
+      text_uk: "Текст.",
+      data: {
+        item_type: "staff",
+        magical: true,
+        attunement: false,
+        effects: { format: 1, grants: [{ id: "note-a", type: "note", place: "defenses", text: "я".repeat(505) }], coverage: "partial" },
+      },
+      mechanics: null,
+      features: [],
+    };
+    stubApi(
+      routes({
+        [`GET ${DRAFT}`]: { status: 200, body: { ...draftState(item), category: "item" } },
+        "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 422,
+          contentType: PROBLEM,
+          body: problemBody(422, "invalid", "Запис ще не можна опублікувати", {
+            problems: [
+              { path: "data.effects.grants.0.text", message: "Не довше 500 символів: зараз 505, скоротіть на 5", code: "too_long" },
+            ],
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    const text = await screen.findByLabelText("Текст примітки");
+    expect(text).toHaveValue("я".repeat(505)); // never cut: the counter shows the overflow
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+    await waitFor(() => expect(text).toHaveAccessibleDescription(/Не довше 500 символів: зараз 505, скоротіть на 5/));
+
+    fireEvent.change(text, { target: { value: "я".repeat(400) } });
+
+    expect(text).not.toHaveAccessibleDescription(/Не довше/);
+    expect(text).not.toHaveAttribute("aria-invalid");
+    expect(text).toHaveAccessibleDescription(/400 \/ 500/);
+  });
+
   it("says plainly when a draft is too big to save", async () => {
     stubApi(
       routes({

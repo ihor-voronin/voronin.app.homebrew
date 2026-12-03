@@ -19,7 +19,7 @@ export function AdvantageCard(props: CardProps) {
         label="Проти чого чи коли"
         note="необов'язково"
         hint="Якщо перевага умовна, напишіть умову: «проти отрути», «у темряві». Лист покаже її приміткою біля кидка."
-        maxLength={200}
+        limit={200}
         value={typeof grant.against === "string" ? grant.against : null}
         error={errorOf(props, "against")}
         onChange={(against) => onPatch({ against: against ?? undefined })}

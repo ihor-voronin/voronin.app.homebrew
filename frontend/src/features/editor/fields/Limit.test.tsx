@@ -9,9 +9,9 @@ import { TOO_LONG } from "./Limit";
 import { LowerField } from "./LowerField";
 import { TextField } from "./TextField";
 
-function Controlled({ initial = null, limit, maxLength }: { initial?: string | null; limit?: number; maxLength?: number }) {
+function Controlled({ initial = null, limit }: { initial?: string | null; limit?: number }) {
   const [value, setValue] = useState<string | null>(initial);
-  return <TextField label="Дистанція" hint="Наприклад: на дотик." value={value} onChange={setValue} limit={limit} maxLength={maxLength} />;
+  return <TextField label="Дистанція" hint="Наприклад: на дотик." value={value} onChange={setValue} limit={limit} />;
 }
 
 describe("limits", () => {
@@ -106,18 +106,18 @@ describe("the counter of a limited field", () => {
     expect(description(field)).not.toContain(TOO_LONG);
   });
 
-  it("an effect field stops at its cap, counted in characters as its counter and the contract count", () => {
-    render(<Controlled initial="Лють" maxLength={60} />);
-    const field = screen.getByLabelText("Дистанція");
-    expect(counterOf(field).textContent).toContain("4 / 60");
+  it("an effect field is limited like the rest: nothing is cut, the overflow is counted and invalid", async () => {
+    render(<Controlled initial={"я".repeat(58)} limit={60} />);
+    const field = screen.getByLabelText("Дистанція") as HTMLInputElement;
     expect(counterOf(field).textContent).toContain("До 60 символів.");
 
-    // The browser's maxlength counts UTF-16 units (an emoji is 2): the cap counts code points instead.
-    expect(field).not.toHaveAttribute("maxlength");
-    fireEvent.change(field, { target: { value: "😀".repeat(70) } });
+    // Typed in the middle past the limit: the end of the text stays, in code points (an emoji is one).
+    await userEvent.type(field, "😀😀😀😀😀😀😀", { initialSelectionStart: 29, initialSelectionEnd: 29 });
 
-    expect(field).toHaveValue("😀".repeat(60));
-    expect(counterOf(field).textContent).toContain("60 / 60");
+    expect(field).not.toHaveAttribute("maxlength");
+    expect(field.value).toBe("я".repeat(29) + "😀".repeat(7) + "я".repeat(29));
+    expect(counterOf(field).textContent).toContain("65 / 60 — скоротіть на 5");
+    expect(field).toHaveAttribute("aria-invalid", "true");
   });
 
   it("a select has no counter", () => {

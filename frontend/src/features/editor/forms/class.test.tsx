@@ -6,6 +6,7 @@ import { stubApi } from "../../../test/api";
 import { renderForm } from "../../../test/form";
 import { cellAt } from "../../../test/levels";
 import { readRepoJson, sharedFixture } from "../../../test/repo";
+import { emptyDraft } from "../draft";
 
 const TABLES = readRepoJson("src/homebrew/authoring/domain/slot_tables.json");
 const mech = (draft: Record<string, unknown>) => draft.mechanics as Record<string, unknown>;
@@ -145,4 +146,26 @@ describe("ClassForm", () => {
     });
     expect(cellAt(2, "Вміння")).toBe("Удар блискавки");
   }, 30_000);
+});
+
+describe("ClassForm: a long multiclass proficiency", () => {
+  it("is named once, under its own word list", () => {
+    const long = "довга зброя ".repeat(30).trim();
+    const draft = emptyDraft("class");
+    const mechanics = { ...(draft.mechanics as Record<string, unknown>), multiclass_gained: { armor: [], weapons: ["simple", long], tools: [] } };
+    const message = "Пункт 2 («довга зброя довга зброя…»): не довше 300 символів: зараз 359, скоротіть на 59";
+    renderForm("class", { ...draft, mechanics }, { "mechanics.multiclass_gained.weapons.1": message });
+
+    expect(screen.getAllByText(message)).toHaveLength(1);
+    const multiclass = within(screen.getByRole("group", { name: "Мультиклас" }));
+    expect(multiclass.getByLabelText("Зброя", { selector: "input" })).toHaveAccessibleDescription(new RegExp(`^${message.slice(0, 8)}`));
+  });
+});
+
+describe("ClassForm: a problem of multiclass_gained as a whole", () => {
+  it("shows on the multiclass fieldset", () => {
+    renderForm("class", emptyDraft("class"), { "mechanics.multiclass_gained.skills": "Зайве поле: формат dnd-sheet його не знає" });
+
+    expect(within(screen.getByRole("group", { name: "Мультиклас" })).getByText("Зайве поле: формат dnd-sheet його не знає")).toBeInTheDocument();
+  });
 });

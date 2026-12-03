@@ -31,7 +31,7 @@ export function ActionCard(props: CardProps) {
       <TextField
         label="Назва дії"
         required
-        maxLength={120}
+        limit={120}
         value={typeof grant.name === "string" ? grant.name : null}
         error={errorOf(props, "name")}
         onChange={(name) => onPatch({ name: name ?? undefined })}
@@ -40,7 +40,7 @@ export function ActionCard(props: CardProps) {
         label="Що дія робить"
         multiline
         required
-        maxLength={4000}
+        limit={4000}
         value={typeof grant.text === "string" ? grant.text : null}
         error={errorOf(props, "text")}
         onChange={(text) => onPatch({ text: text ?? undefined })}
@@ -57,7 +57,7 @@ export function ActionCard(props: CardProps) {
         <TextField
           label="Дальність"
           note="необов'язково"
-          maxLength={60}
+          limit={60}
           hint="У футах, як у книзі: 30 фт, на дотик, конус 15 фт."
           value={typeof grant.range === "string" ? grant.range : null}
           error={errorOf(props, "range")}

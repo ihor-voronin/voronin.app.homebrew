@@ -134,14 +134,14 @@ export function LanguageNames({ row, onChange }: { row: Row; onChange: (patch: R
       <TextField
         label="Назва українською"
         hint="Як її покаже лист: машинна мова."
-        maxLength={MAX_LANGUAGE_TEXT}
+        limit={MAX_LANGUAGE_TEXT}
         value={textOf(row.name_uk)}
         onChange={(next) => onChange({ name_uk: next ?? "" })}
       />
       <TextField
         label="Назва англійською"
         hint="Як у книзі: Machine Speech."
-        maxLength={MAX_LANGUAGE_TEXT}
+        limit={MAX_LANGUAGE_TEXT}
         value={textOf(row.name_en)}
         onChange={(next) => onChange({ name_en: next ?? "" })}
       />
@@ -190,7 +190,7 @@ export function HintedLanguagePicks(props: LanguageRowsProps) {
           <TextField
             label="Підказка"
             hint="Лист покаже її над полем вибору."
-            maxLength={MAX_LANGUAGE_TEXT}
+            limit={MAX_LANGUAGE_TEXT}
             value={textOf(row.text_uk)}
             onChange={(next) => change({ text_uk: next ?? "" })}
           />
