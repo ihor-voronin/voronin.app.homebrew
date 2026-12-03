@@ -339,6 +339,14 @@ def test_a_real_table_stays_a_table_and_a_quoted_one_too() -> None:
     ]
 
 
+def test_a_later_separator_looking_line_in_a_table_is_a_row_as_on_the_page() -> None:
+    assert runs("a | b\n|---|---|\n|---|---|\n1 | 2") == [
+        (("a · b", True),),
+        (("--- · ---", False),),
+        (("1 · 2", False),),
+    ]
+
+
 def test_a_quoted_header_over_an_unquoted_separator_is_no_table() -> None:
     """The quote ends before the separator, as on the page."""
     assert runs("> a | b\n|---|---|") == [(("a | b", False),), (("|---|---|", False),)]

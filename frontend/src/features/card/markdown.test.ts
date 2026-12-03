@@ -136,6 +136,19 @@ describe("parseMarkdown", () => {
     expect(parseMarkdown(`${first}\n|---|---|`)).toEqual([block, { kind: "paragraph", content: ["|---|---|"] }]);
   });
 
+  it("a separator-looking line after the header's own is a row of dashes", () => {
+    const [table] = parseMarkdown("a | b\n|---|---|\n|---|---|\n1 | 2");
+
+    expect(table).toEqual({
+      kind: "table",
+      header: [["a"], ["b"]],
+      rows: [
+        [["---"], ["---"]],
+        [["1"], ["2"]],
+      ],
+    });
+  });
+
   it("a header without the outer pipes is a header", () => {
     const [table] = parseMarkdown("Рівень жерця | Закляття |\n|---|---|\n| 1 | світло |");
 

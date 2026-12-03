@@ -25,7 +25,6 @@ from homebrew.cards.infrastructure.markdown_text import (
     Run,
     cells,
     inline_runs,
-    is_separator,
     merged,
     split_lines,
     starts_table,
@@ -392,6 +391,7 @@ def _blocks(markdown: str) -> list[tuple[list[Run], bool, bool]]:
 
     gap = False
     table = False
+    header_at = -2
     lines, quoted = _quoted_lines(markdown)
     for index, line in enumerate(lines):
         if index and quoted[index] != quoted[index - 1]:
@@ -410,9 +410,9 @@ def _blocks(markdown: str) -> list[tuple[list[Run], bool, bool]]:
         if is_start:
             flush()
             blocks.append((_bold(_row(line)), False, gap))
-            table = True
-        elif table and is_separator(line):
-            continue
+            table, header_at = True, index
+        elif table and index == header_at + 1:
+            continue  # the header's own separator row; a later one is a row, as on the page
         elif table and "|" in line and not (starts_table(lines, index) and quoted[index] == quoted[index + 1]):
             blocks.append((_row(line), False, gap))
         elif match := _HEADING.match(line):
