@@ -244,12 +244,14 @@ def mentions(name: str, english: str) -> int:
         "It works like the magic weapon spell.",  # what one-word names count too: before «spell», after «cast»
         "You can cast magic weapon (2 charges).",
         "A creature that casts magic weapon on it.",
-        "Evard’s Black Tentacles and Black Tentacles",  # the SRD name too: two mentions of one spell
     ],
 )
 def test_a_multi_word_spell_counts_written_as_a_name(english):
-    name = "Evard’s Black Tentacles" if "Tentacles" in english else "Magic Weapon"
-    assert mentions(name, english) == (2 if "Tentacles" in english else 1)
+    assert mentions("Magic Weapon", english) == 1
+
+
+def test_a_spell_counts_by_its_srd_name_too():
+    assert mentions("Evard’s Black Tentacles", "Evard’s Black Tentacles and Black Tentacles") == 2
 
 
 @pytest.mark.parametrize(
