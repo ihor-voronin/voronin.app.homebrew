@@ -520,6 +520,11 @@ def test_a_homebrew_avoid_hit_is_reported():
     assert found == ["deepm_abhorrent-apparition: draft.data.at_higher_levels: «уровн» — пишіть «Рівень»"]
 
 
+def test_the_wrong_genitive_plural_of_spells_is_reported():
+    found = one_uk(text(f"{TEXT_UK} Ви чаруєте одне з таких закляттів."))
+    assert found == ["deepm_abhorrent-apparition: draft.text_uk: «закляттів» — пишіть «заклять»"]
+
+
 def test_a_spelling_both_lists_forbid_is_reported_once_by_the_glossary():
     found = one_uk(lambda r: r["draft"]["data"].update(at_higher_levels=HIGHER_UK.replace("комірку", "ячейку")))
     assert found == [
@@ -594,6 +599,9 @@ CORRECT_UKRAINIAN = (
     "заклинання",
     "заклинань",
     "заклинач",
+    "заклять",
+    "закляттям",
+    "закляттях",
     "заговори",
     "заговору",
     "паличка",

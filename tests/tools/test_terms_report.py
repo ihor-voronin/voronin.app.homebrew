@@ -13,6 +13,8 @@ import pytest
 
 from tools.open5e.common import REPO
 from tools.open5e.terms_report import (
+    TERMS as TABLE,
+    Batch,
     Record,
     Term,
     _Matcher,
@@ -149,6 +151,14 @@ def test_a_phrase_the_context_allows_is_left(counts):
 def test_a_spell_counts_where_the_english_names_it(counts):
     slither = counts["spells: deepm_slither"]
     assert (slither.records, slither.canon, slither.replace) == (2, 1, 1)
+
+
+def test_the_table_catches_the_wrong_genitive_plural_where_the_english_says_spells():
+    """«закляттів» (right: «заклять») where the English says «spells», as in «cast one of the following spells»."""
+    terms = [term for term in load_terms(TABLE, section="terms") if "закляттів" in term.variants]
+    record = Record("vom_x", ("You can cast one of the following spells.",), ("Ви чаруєте одне з таких закляттів.",))
+    found = count_terms(terms, [Batch("item/vom-001", (record,))])
+    assert [(one.records, one.replace) for one in found if one.replace] == [(1, 1)]
 
 
 # --- the report -----------------------------------------------------------------
