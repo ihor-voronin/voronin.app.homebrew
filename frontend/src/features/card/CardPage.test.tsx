@@ -554,3 +554,36 @@ describe("CardPage: what the entry gives", () => {
     expect(document.body.textContent).not.toMatch(/hb-/);
   });
 });
+
+describe("CardPage «Мови»", () => {
+  const SPECIES = {
+    compendium: { category: "species", name_uk: "Морозянин", text_uk: "Вид.", data: { size: "medium", speed: 30 } },
+    mechanics: {
+      languages: ["common", "elvish"],
+      languages_custom: [{ name_en: "Auran", name_uk: "ауранська" }],
+      languages_any_standard: 1,
+      languages_custom_any: [{ count: 2, text_uk: "мертві мови" }],
+    },
+  };
+
+  it("names a species' languages by dnd's labels", async () => {
+    open({
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("species") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPECIES },
+      "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+    });
+
+    const term = await screen.findByText("Мови");
+    expect(term.closest("div")).toHaveTextContent("Спільна, ельфійська, ауранська, 1 на вибір, 2: мертві мови");
+  });
+
+  it("without the keys endpoint (after its one retry) the keys stand in for the labels", async () => {
+    open({
+      [`GET /api/v1/entries/${ID}`]: { status: 200, body: entry("species") },
+      [`GET /api/v1/entries/${ID}/versions/3`]: { status: 200, body: SPECIES },
+    });
+
+    const term = await screen.findByText("Мови", {}, { timeout: 4000 });
+    expect(term.closest("div")).toHaveTextContent("Common, elvish, ауранська, 1 на вибір, 2: мертві мови");
+  });
+});

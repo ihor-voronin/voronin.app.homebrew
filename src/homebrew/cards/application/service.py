@@ -4,6 +4,7 @@ import logging
 from dataclasses import dataclass
 
 from homebrew.authoring.application.service import AuthoringService
+from homebrew.authoring.domain.dnd_reference import dnd_labels
 from homebrew.authoring.domain.entry import EntryVersion, HomebrewEntry
 from homebrew.cards.domain.card import CardContent
 from homebrew.cards.domain.ports import CardRenderer, CardStore
@@ -62,6 +63,7 @@ class CardService:
             mechanics=version.mechanics,
             author=self._author(entry),
             credit=self._credit(entry),
+            language_labels=dnd_labels("languages"),
         )
 
     def _credit(self, entry: HomebrewEntry) -> str | None:

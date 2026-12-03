@@ -90,6 +90,9 @@ export interface FactsInput {
   category: string;
   data: Data;
   mechanics: Data | null;
+  /** dnd's Ukrainian label of each language key (`GET /reference/keys` → `languages`), for «Мови»; `null` while they
+   * load (the line waits, so a raw key never flashes); left out: the keys as they are. */
+  languageLabels?: Record<string, string> | null;
 }
 
 /** The category line: `Закляття · 2-й рівень`, `Предмет · Рідкісний`. */
@@ -109,7 +112,7 @@ export function subtitle({ category, data }: FactsInput): string {
 }
 
 /** The key data of the category, in reading order; empty values are left out. */
-export function facts({ category, data, mechanics }: FactsInput): Fact[] {
+export function facts({ category, data, mechanics, languageLabels }: FactsInput): Fact[] {
   const m = mechanics ?? {};
   let rows: [string, string | null][];
   switch (category) {
@@ -143,10 +146,14 @@ export function facts({ category, data, mechanics }: FactsInput): Fact[] {
       rows = [
         ["Розмір", mapped(data.size, SIZES)],
         ["Швидкість", typeof data.speed === "number" ? `${data.speed} фт` : null],
+        ["Мови", languageLabels === null ? null : languagesText(m, languageLabels ?? {})],
       ];
       break;
     case "background":
-      rows = [["Особливість", text(data.feature)]];
+      rows = [
+        ["Особливість", text(data.feature)],
+        ["Мови", languageLabels === null ? null : languagesText(m, languageLabels ?? {})],
+      ];
       break;
     case "feat":
     case "optionalfeature":
@@ -163,6 +170,38 @@ export function facts({ category, data, mechanics }: FactsInput): Fact[] {
   }
   return rows.filter((row): row is [string, string] => Boolean(row[1])).map(([label, value]) => ({ label, value }));
 }
+
+/**
+ * «Мови» of a species, subspecies or background: dnd's keys by dnd's labels (a string that is not a key, as an old copy
+ * may hold, as it is), the record's own languages, then «N на вибір» of any standard language and «N: <підказка>» of
+ * each own pick. Mirrors `_languages` of `cards/domain/facts.py`: change both together.
+ */
+export function languagesText(mechanics: Data, labels: Record<string, string>): string | null {
+  const parts = list(mechanics.languages)
+    .filter(filled)
+    .map((key) => (labels[key] ?? key).trim());
+  for (const own of list(mechanics.languages_custom)) {
+    const name = field(own, "name_uk");
+    if (filled(name)) parts.push(name.trim());
+  }
+  const any = count(mechanics.languages_any_standard);
+  if (any !== null) parts.push(`${any} на вибір`);
+  for (const pick of list(mechanics.languages_custom_any)) {
+    const picks = count(field(pick, "count"));
+    if (picks === null) continue;
+    const hint = field(pick, "text_uk");
+    parts.push(filled(hint) ? `${picks}: ${hint.trim()}` : `${picks} на вибір`);
+  }
+  const joined = parts.join(", ");
+  return joined ? joined.charAt(0).toUpperCase() + joined.slice(1) : null;
+}
+
+const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
+const field = (value: unknown, key: string): unknown =>
+  value !== null && typeof value === "object" && !Array.isArray(value) ? (value as Data)[key] : undefined;
+const filled = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
+/** A positive whole count; anything else (0, a boolean, a string) is none. */
+const count = (value: unknown): number | null => (typeof value === "number" && Number.isInteger(value) && value > 0 ? value : null);
 
 /** A subclass of the author's own class names it by its compendium id; the card says whose class it is instead. */
 function ownClass(value: unknown): string | null {

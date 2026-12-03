@@ -114,6 +114,13 @@ their forks, as the owner role:
 entry_sources UNION SELECT e.id FROM entries e JOIN t ON e.forked_from = t.id) SELECT id FROM t);` They are drawn
 again, with the credit, on the next request.
 
+**Cards after a change of their lines**: a stored PNG is drawn once and dropped only on an event, so a release that
+changes what a card says drops the stored cards it changes in a migration (0010: the species' and backgrounds', for
+«Мови»). A card the previous release draws between that migration and the new release's start, or after a rollback
+below that release, keeps the old lines; drop them again as the owner role, e.g. for 0010:
+`UPDATE entry_versions v SET card_png = NULL FROM entries e WHERE e.id = v.entry_id AND e.category IN ('species',
+'background') AND v.card_png IS NOT NULL;` They are drawn again on the next request.
+
 **Runbook**: Sentry reports a failed catalog refresh → the row was dropped (fail closed); the next event or a restart
 (the startup reconcile) repairs it. A failed recount after a library save («catalog row of … was not recounted»)
 leaves that row's «додали N» stale until the next save of it or a restart. The first start after migrations 0007 and

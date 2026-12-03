@@ -7,6 +7,9 @@ export interface CardProps {
   /** The published compendium record (or what the editor builds from a draft: `category`, `name_uk`, `data`, `text_uk`). */
   compendium: Record<string, unknown>;
   mechanics: Record<string, unknown> | null;
+  /** dnd's labels of the language keys, for «Мови» of a species or background (`useLanguageLabels`); `null` while
+   * they load. */
+  languageLabels?: Record<string, string> | null;
   /** The author's name when the entry shows it. */
   author: string | null;
   version: number | null;
@@ -21,10 +24,10 @@ const str = (value: unknown): string => (typeof value === "string" ? value : "")
  * One component for the screen and the editor's preview; the PNG is drawn by the server
  * with the same labels (`facts.ts` mirrors `cards/domain/facts.py`).
  */
-export function Card({ compendium, mechanics, author, version, headingLevel = 2 }: CardProps) {
+export function Card({ compendium, mechanics, languageLabels, author, version, headingLevel = 2 }: CardProps) {
   const category = str(compendium.category);
   const data = (compendium.data && typeof compendium.data === "object" ? compendium.data : {}) as Record<string, unknown>;
-  const input = { category, data, mechanics };
+  const input = { category, data, mechanics, languageLabels };
   const Title = headingLevel === 1 ? "h1" : "h2";
   const name = str(compendium.name_uk).trim();
   const english = str(compendium.name_en).trim();
