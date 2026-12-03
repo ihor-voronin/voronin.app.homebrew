@@ -745,11 +745,17 @@ class Waiver:
 
 
 def read_waivers(path: Path = WAIVERS) -> list[Waiver]:
-    """The waivers of `path` (`waivers: [{source_key, problem, reason}]`); no file, none."""
+    """The waivers of `path` (`waivers: [{source_key, problem, reason}]`); no file, none. An entry without its
+    `source_key` or `problem` is a `ValueError`."""
     if not path.exists():
         return []
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    return [Waiver(str(one["source_key"]), str(one["problem"])) for one in data.get("waivers") or []]
+    waivers = []
+    for index, one in enumerate(data.get("waivers") or [], start=1):
+        if not isinstance(one, dict) or not all(one.get(field) for field in ("source_key", "problem")):
+            raise ValueError(f"{path.name}: waiver {index} needs a source_key and a problem: {one!r}")
+        waivers.append(Waiver(str(one["source_key"]), str(one["problem"])))
+    return waivers
 
 
 def split_waived(problems: list[Problem], waivers: Sequence[Waiver]) -> tuple[list[Problem], list[Problem]]:
@@ -761,13 +767,22 @@ def split_waived(problems: list[Problem], waivers: Sequence[Waiver]) -> tuple[li
     return kept, waived
 
 
+def _waivers_of(parser: argparse.ArgumentParser, given: Path | None) -> tuple[Path, list[Waiver]]:
+    """`--waivers` (a usage error when the file is missing or an entry malformed), else the committed file."""
+    if given is not None and not given.is_file():
+        parser.error(f"--waivers {given}: no such file")
+    path = given or WAIVERS
+    try:
+        return path, read_waivers(path)
+    except ValueError as error:
+        parser.error(str(error))
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tools.open5e.check", description=__doc__.split("\n")[0])
     parser.add_argument("files", nargs="+", type=Path, help="translated batches (<document>-NNN.uk.json)")
     parser.add_argument("--en", type=Path, help="the English batch (default: the .en.json next to the file)")
-    parser.add_argument(
-        "--waivers", type=Path, default=WAIVERS, help="reviewed exceptions (default: content/open5e/check-waivers.yml)"
-    )
+    parser.add_argument("--waivers", type=Path, help="reviewed exceptions (default: content/open5e/check-waivers.yml)")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -778,7 +793,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if en_path is None or not en_path.exists():
             parser.error(f"{path}: no English batch (name it <document>-NNN.uk.json next to the .en.json, or --en)")
     rules = load_rules()
-    waivers = read_waivers(args.waivers)
+    args.waivers, waivers = _waivers_of(parser, args.waivers)
     failed = False
     checked: set[str] = set()
     used: set[Waiver] = set()

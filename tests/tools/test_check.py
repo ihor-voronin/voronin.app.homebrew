@@ -843,6 +843,25 @@ def test_command_reports_a_waiver_that_matches_nothing(tmp_path, capsys):
     ]
 
 
+def test_command_refuses_a_waivers_file_that_does_not_exist(tmp_path):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk = write(tmp_path / "deepm-001.uk.json", batch(spell_uk()))
+    with pytest.raises(SystemExit) as stopped:
+        main([str(uk), "--waivers", str(tmp_path / "check-waiver.yml")])
+    assert stopped.value.code == 2
+
+
+def test_command_refuses_a_waiver_without_its_problem(tmp_path, capsys):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk = write(tmp_path / "deepm-001.uk.json", batch(spell_uk()))
+    waivers = tmp_path / "check-waivers.yml"
+    waivers.write_text("waivers:\n  - source_key: deepm_abhorrent-apparition\n    reason: x\n", encoding="utf-8")
+    with pytest.raises(SystemExit) as stopped:
+        main([str(uk), "--waivers", str(waivers)])
+    assert stopped.value.code == 2
+    assert "check-waivers.yml" in capsys.readouterr().err
+
+
 def test_command_reads_the_committed_waivers_by_default(capsys):
     """The command applies every committed waiver as the gate below does: the batches that hold the waived records
     pass, and each waived problem is printed as waived."""
