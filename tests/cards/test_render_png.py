@@ -347,6 +347,15 @@ def test_a_later_separator_looking_line_in_a_table_is_a_row_as_on_the_page() -> 
     ]
 
 
+def test_a_quote_ends_a_table_and_a_glued_header_is_split_within_one_stretch_only() -> None:
+    assert runs("a | b\n|---|---|\n> 1 | 2") == [(("a · b", True),), (("1 | 2", False),)]
+    assert runs("> text | a | b\n|---|---|\n| 1 | 2 |") == [
+        (("text | a | b", False),),
+        (("|---|---|", False),),
+        (("| 1 | 2 |", False),),
+    ]
+
+
 def test_a_quoted_header_over_an_unquoted_separator_is_no_table() -> None:
     """The quote ends before the separator, as on the page."""
     assert runs("> a | b\n|---|---|") == [(("a | b", False),), (("|---|---|", False),)]

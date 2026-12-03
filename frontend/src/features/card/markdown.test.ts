@@ -149,6 +149,17 @@ describe("parseMarkdown", () => {
     });
   });
 
+  it("a quote line ends a table, and a glued header is split within one quote stretch only", () => {
+    expect(parseMarkdown("a | b\n|---|---|\n> 1 | 2")).toEqual([
+      { kind: "table", header: [["a"], ["b"]], rows: [] },
+      { kind: "quote", blocks: [{ kind: "paragraph", content: ["1 | 2"] }] },
+    ]);
+    expect(parseMarkdown("> text | a | b\n|---|---|\n| 1 | 2 |")).toEqual([
+      { kind: "quote", blocks: [{ kind: "paragraph", content: ["text | a | b"] }] },
+      { kind: "paragraph", content: ["|---|---|\n| 1 | 2 |"] },
+    ]);
+  });
+
   it("a header without the outer pipes is a header", () => {
     const [table] = parseMarkdown("Рівень жерця | Закляття |\n|---|---|\n| 1 | світло |");
 
