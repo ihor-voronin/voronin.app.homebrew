@@ -128,7 +128,7 @@ aberration — «аберація», beast — «звір», celestial (creature
 
 Закляття пакетів (`spells`) без розбіжностей: 836 із 837.
 
-Закляття dnd-sheet (`dnd_spells`) без розбіжностей: 247 із 247.
+Закляття dnd-sheet (`dnd_spells`) без розбіжностей: 256 із 256.
 
 ## Виправлення BRIEF
 

@@ -226,7 +226,7 @@ def test_the_tables_dnd_spells_are_dnd_sheets_names_in_order():
     names = [entry["en"] for entry in entries]
     assert names == sorted(names)
     assert [entry["en"] for entry in entries if by_en.get(entry["en"]) != entry["uk"]] == []
-    assert {"Shillelagh", "Conjure Elemental", "Evard’s Black Tentacles", "Fireball", "Mass Heal"} <= set(names)
+    assert {"Shillelagh", "Mass Heal", "Contact Other Plane", "Continual Flame"} <= set(names)
 
 
 def mentions(name: str, english: str) -> int:
@@ -265,6 +265,101 @@ def test_a_spell_counts_by_its_srd_name_too():
 )
 def test_a_multi_word_spell_name_as_a_plain_phrase_is_no_mention(english):
     assert mentions("Magic Weapon", english) == 0
+
+
+#: Real sentences of the batches where a spell context covers a list or a coordination of names.
+SHABTI = (
+    "You can use a bonus action to command it to cast cure wounds (4th-level version), lesser restoration, or "
+    "protection from poison on one creature you can see within 30 feet of you."
+)
+ROD = (
+    "You can use an action to cast one of the following spells from the rod: daylight, lesser restoration, or "
+    "shield of faith."
+)
+LIBRAM = (
+    "The following spells are written in the book: beacon of hope, bless, calm emotions, commune, cure wounds, "
+    "daylight, detect evil and good, divine favor, flame strike, gentle repose, guidance, guiding bolt, heroism, "
+    "lesser restoration, light, produce flame, protection from evil and good, sacred flame."
+)
+EIBON = (
+    "The book holds the following spells: semblance of dread*, ectoplasm*, animate dead, speak with dead, emanation "
+    "of Yoth*, green decay*, yellow sign*, eldritch communion*, create undead, gate, harm, astral projection, and "
+    "Void rift*. Spells marked with an asterisk (*) can be found in Deep Magic for 5th Edition."
+)
+SITAR = (
+    "You can use an action to play the sitar and cast one of the following spells from it, using your spell save DC "
+    "and spellcasting ability: create food and water, fly, insect plague, invisibility, levitate."
+)
+DOUBLOON = "You can be restored to life only by means of a true resurrection or wish spell."
+BINDING = "A remove curse or greater restoration spell cast on the creature restores the creature's memory."
+INJUNCTION = "Remove curse functions only if the spell slot used to cast it is equal to or higher than this one."
+UNCORRUPTED = (
+    "You have advantage on saving throws against effects that inflict insanity, such as spells like contact other "
+    "plane and symbol, and effects that cause short-term madness."
+)
+CHARLATAN = (
+    "A sword that appears more magical than it really is (its blade is enchanted with continual flame and it is a "
+    "mundane weapon)."
+)
+SHADOW = (
+    "These can be replaced with spells related to darkness, illusion, or shadows, such as invisibility or major image."
+)
+
+
+@pytest.mark.parametrize(
+    ("name", "english"),
+    [
+        ("Cure Wounds", SHABTI),
+        ("Lesser Restoration", SHABTI),  # «cast A, B, or C»
+        ("Protection from Poison", SHABTI),
+        ("Lesser Restoration", ROD),  # «the following spells …: A, B, or C»
+        ("Shield of Faith", ROD),
+        ("Daylight", ROD),
+        ("Beacon of Hope", LIBRAM),
+        ("Divine Favor", LIBRAM),
+        ("Produce Flame", LIBRAM),
+        ("Light", LIBRAM),
+        ("Create Undead", EIBON),
+        ("Astral Projection", EIBON),
+        ("Create Food and Water", SITAR),
+        ("Fly", SITAR),
+        ("True Resurrection", DOUBLOON),  # «A or B spell»
+        ("Wish", DOUBLOON),
+        ("Remove Curse", BINDING),
+        ("Greater Restoration", BINDING),
+        ("Remove Curse", INJUNCTION),  # sentence case at a sentence's start, before a verb
+        ("Contact Other Plane", UNCORRUPTED),  # «spells like A and B»
+        ("Symbol", UNCORRUPTED),
+        ("Continual Flame", CHARLATAN),  # «enchanted with A»
+        ("Major Image", SHADOW),  # «such as A or B»
+    ],
+)
+def test_a_spell_context_covers_a_list_of_names(name, english):
+    assert mentions(name, english) == 1
+
+
+@pytest.mark.parametrize(
+    ("name", "english"),
+    [
+        ("Magic Weapon", "You cast the spell on a sword, and the magic weapon glows."),
+        ("Magic Weapon", "Such as this magic weapon, the others glow."),
+        ("Plant Growth", "A successful Wisdom saving throw negates the damage but doesn’t prevent the plant growth."),
+        ("Plant Growth", "It needs natural plant growth, such as the deck of a ship or inside a building."),
+        ("Command", "You cast it, and command the creature to flee."),
+        ("Resurrection", DOUBLOON),  # the end of «true resurrection», not a name of the coordination
+        ("Divination", "It must be a divination or transmutation spell of your choice."),  # schools
+        ("Darkness", "Other effects that would obscure your vision, such as rain or darkness, affect you normally."),
+        ("Resistance", "The spell is cast but its damage is halved after saving throws, resistance, and the rest."),
+    ],
+)
+def test_a_name_outside_a_list_item_is_no_mention(name, english):
+    """A spell context covers whole items of its list, up to the clause's end; a name inside another item is none."""
+    assert mentions(name, english) == 0
+
+
+def test_a_list_ends_with_its_clause():
+    # «light» the list's item, not «The light fades» after it.
+    assert mentions("Light", "Spells of this list: fire bolt, light. The light fades.") == 1
 
 
 def test_refresh_referenced_edits_only_the_counts():
