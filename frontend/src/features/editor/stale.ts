@@ -13,10 +13,15 @@ export function valueAt(draft: Draft, path: string): unknown {
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
-/** Whether a list on the way to `path` has lost or gained items and the path's item has moved or gone with it: the
- * items before it changed (one was taken out or put in before it: a starting-equipment group removed), or it is past
- * the list's end now. An item that kept its place (the list grew or shrank after it, or it was edited itself) keeps
- * its problems. */
+/**
+ * Whether a list on the way to `path` has lost or gained items and the path's item is no longer at its place:
+ * - an item before it changed (one was taken out, put in or edited before it): moved;
+ * - it is past the list's end now: gone;
+ * - it is still there, unchanged: it kept its place (the list grew or shrank after it);
+ * - something else is there now: if that is a later item that slid in (it was among the items after it), or the item
+ *   itself now sits further on (something was put in before it), it moved or went; else it was edited in place.
+ * Identical copies of an item are taken for one another: their problems are the same.
+ */
 function moved(path: string, refused: Draft, now: Draft): boolean {
   const keys = path.split(".");
   return keys.some((key, depth) => {
@@ -26,7 +31,11 @@ function moved(path: string, refused: Draft, now: Draft): boolean {
     const after = valueAt(now, container);
     if (!Array.isArray(before) || !Array.isArray(after) || before.length === after.length) return false;
     const at = Number(key);
-    return at >= after.length || !same(before.slice(0, at), after.slice(0, at));
+    if (at >= after.length || !same(before.slice(0, at), after.slice(0, at))) return true;
+    if (same(before[at], after[at])) return false;
+    const slidIn = before.slice(at + 1).some((item) => same(item, after[at]));
+    const pushedOn = after.slice(at + 1).some((item) => same(item, before[at]));
+    return slidIn || pushedOn;
   });
 }
 
@@ -35,7 +44,7 @@ function moved(path: string, refused: Draft, now: Draft): boolean {
  * - A length problem (`too_long`) holds only while its value is as it was refused: once the author edits it, the
  *   field's live counter says how long it is (and the field's own error, while it is still too long), so the two
  *   never disagree.
- * - A problem of any kind goes once a list on its way has lost or gained items before its item, or its item is gone
+ * - A problem of any kind goes once a list on its way has lost or gained items and its item moved or went
  *   (`moved`): it would name the wrong one.
  * - Any other problem stays until the next publish, as before.
  */

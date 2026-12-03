@@ -55,3 +55,35 @@ describe("standing", () => {
     expect(standing([problem], draft([A]), draft([{ ...A, b: [] }]))).toEqual([problem]);
   });
 });
+
+describe("standing: the problem's own item", () => {
+  const D = { a: [{ item: "pouch" }], b: [{ item: "sack" }] };
+  const onB = { path: "mechanics.starting_equipment.1.a.0.item", message: "Назва предмета — як у довіднику dnd" };
+
+  it("removed from the middle: the problem goes with it, never onto the item that slid into its place", () => {
+    expect(standing([onB], draft([A, B, C]), draft([A, C]))).toEqual([]);
+    expect(standing([onB], draft([A, B, C, D]), draft([A, C]))).toEqual([]); // and another one after it
+  });
+
+  it("an item removed after it: the problem stays", () => {
+    expect(standing([onB], draft([A, B, C]), draft([A, B]))).toEqual([onB]);
+  });
+
+  it("an item appended: the problem stays", () => {
+    expect(standing([onB], draft([A, B]), draft([A, B, C]))).toEqual([onB]);
+  });
+
+  it("an item put in before it: the problem goes", () => {
+    expect(standing([onB], draft([A, B]), draft([A, D, B]))).toEqual([]);
+  });
+
+  it("edited in place: the problem stays", () => {
+    const edited = { ...B, b: [{ item: "flute" }] };
+    expect(standing([onB], draft([A, B, C]), draft([A, edited, C]))).toEqual([onB]);
+  });
+
+  it("an earlier item edited while the list's length changed: the problem goes (it may show again on publish)", () => {
+    const edited = { ...A, b: [] };
+    expect(standing([onB], draft([A, B]), draft([edited, B, C]))).toEqual([]);
+  });
+});
