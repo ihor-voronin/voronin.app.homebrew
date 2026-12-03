@@ -1,12 +1,14 @@
 """How long a draft's names, one-line values and texts may be before it is published (`limits.length_problems`)."""
 
 import json
+import re
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
-from homebrew.authoring.domain.build import CATEGORIES, build_records
+from homebrew.authoring.domain.build import CATEGORIES, PARENT_UNAVAILABLE, build_records, dnd_parent
+from homebrew.authoring.domain.completeness import completeness_problems
 from homebrew.authoring.domain.contract import Problem
 from homebrew.authoring.domain.draft import Draft, Feature
 from homebrew.authoring.domain.limits import (
@@ -14,12 +16,16 @@ from homebrew.authoring.domain.limits import (
     MAX_NAME,
     MAX_SHORT,
     MAX_TEXT,
+    TOO_LONG,
+    excerpt,
     length_problems,
     too_long,
 )
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 
 FIXTURES = Path(__file__).parent / "fixtures"
+#: The editor's copy of the limits (`limits.ts`): the two must agree.
+EDITOR_LIMITS = Path(__file__).parents[2] / "frontend" / "src" / "features" / "editor" / "limits.ts"
 ENTRY_ID = "hb-abcdefgh23"
 
 
@@ -41,6 +47,21 @@ def test_the_limits() -> None:
     assert LONG_TEXT_KEYS == ("at_higher_levels",)
 
 
+def test_the_editor_mirrors_the_limits() -> None:
+    """`limits.ts` says the same numbers and long-text keys (it says it mirrors this module)."""
+    source = EDITOR_LIMITS.read_text(encoding="utf-8")
+
+    def number(name: str) -> int:
+        match = re.search(rf"export const {name} = ([\d_]+);", source)
+        assert match, name
+        return int(match[1].replace("_", ""))
+
+    keys = re.search(r"export const LONG_TEXT_KEYS: readonly string\[\] = \[([^\]]*)\];", source)
+    assert keys
+    assert (number("MAX_NAME"), number("MAX_SHORT"), number("MAX_TEXT")) == (MAX_NAME, MAX_SHORT, MAX_TEXT)
+    assert tuple(re.findall(r'"([^"]+)"', keys[1])) == LONG_TEXT_KEYS
+
+
 @pytest.mark.parametrize("category", CATEGORIES)
 def test_the_fixtures_are_within_every_limit(category: str) -> None:
     assert length_problems(fixture(category)) == []
@@ -48,15 +69,16 @@ def test_the_fixtures_are_within_every_limit(category: str) -> None:
 
 def test_the_message_says_the_limit_and_how_much_to_cut() -> None:
     assert too_long(135, 120) == "Не довше 120 символів: зараз 135, скоротіть на 15"
-    assert too_long(20_001, 20_000) == "Не довше 20 000 символів: зараз 20 001, скоротіть на 1"
+    assert too_long(20_001, 20_000) == "Не довше 20\u00a0000 символів: зараз 20\u00a0001, скоротіть на 1"
 
 
 @pytest.mark.parametrize("key", ["name_uk", "name_en"])
 def test_a_name_is_up_to_120_characters(key: str) -> None:
     assert length_problems(replace(fixture("spell"), **{key: "я" * 120})) == []
     assert length_problems(replace(fixture("spell"), **{key: "я" * 135})) == [
-        Problem(key, "Не довше 120 символів: зараз 135, скоротіть на 15")
+        Problem(key, "Не довше 120 символів: зараз 135, скоротіть на 15", TOO_LONG)
     ]
+    assert TOO_LONG == "too_long"
 
 
 def test_characters_are_code_points_as_typed() -> None:
@@ -78,8 +100,8 @@ def test_a_one_line_value_of_data_is_up_to_300_characters() -> None:
 
     assert length_problems(within) == []
     assert length_problems(over) == [
-        Problem("data.casting_time", "Не довше 300 символів: зараз 301, скоротіть на 1"),
-        Problem("data.duration", "Не довше 300 символів: зараз 400, скоротіть на 100"),
+        Problem("data.casting_time", "Не довше 300 символів: зараз 301, скоротіть на 1", TOO_LONG),
+        Problem("data.duration", "Не довше 300 символів: зараз 400, скоротіть на 100", TOO_LONG),
     ]
 
 
@@ -88,6 +110,28 @@ def test_each_string_of_a_list_is_a_one_line_value() -> None:
     draft = replace(spell, data={**spell.data, "classes": ["wizard", "я" * 301, "я" * 300]})
 
     assert paths(draft) == ["data.classes.1"]
+
+
+def test_an_item_of_a_list_is_named_by_its_place_and_its_start() -> None:
+    """The editor shows the whole list's problems under the list: the message says which item."""
+    spell = fixture("spell")
+    item = "Дуже довга назва класу, яку вставили з буфера " * 7
+    draft = replace(spell, data={**spell.data, "classes": ["wizard", item]})
+
+    assert length_problems(draft) == [
+        Problem(
+            "data.classes.1",
+            f"Пункт 2 («Дуже довга назва класу,…»): не довше 300 символів: зараз {len(item)}, "
+            f"скоротіть на {len(item) - 300}",
+            TOO_LONG,
+        )
+    ]
+
+
+def test_an_excerpt_is_cut_with_an_ellipsis() -> None:
+    assert excerpt("коротко", 24) == "коротко"
+    assert excerpt("я" * 30, 24) == "я" * 23 + "…"
+    assert excerpt("слово " * 10, 24) == ("слово " * 4).rstrip() + "…"
 
 
 def test_at_higher_levels_is_a_long_text() -> None:
@@ -138,12 +182,31 @@ def test_the_effects_and_anything_not_a_string_are_left_to_the_contract() -> Non
         "magic_bonus": 1,
         "homebrew": {"features": [{"name": long}]},
         "weight": None,
-        "nested": {"text": long},
-        "rows": [{"text": long}, 3, None],
+        "rows": [3, None, True, {"count": 2}],
     }
     feature = Feature("Вміння", 1, "", effects=None)
 
     assert length_problems(replace(item, data=data, features=(feature,))) == []
+
+
+def test_a_string_nested_in_an_object_or_its_lists_is_a_one_line_value() -> None:
+    """A starting-equipment item's name and a multiclass proficiency are typed too: each at its own path."""
+    klass = fixture("class")
+    long = "я" * 301
+    mechanics = {
+        **klass.mechanics,
+        "multiclass_gained": {"armor": ["light"], "weapons": ["simple", long], "tools": []},
+        "starting_equipment": [
+            {"a": [{"item": "chain mail", "quantity": 1}], "b": [{"item": long, "quantity": 1}]},
+            {"_": [{"item": "explorer's pack", "quantity": 1}, {"special": "x", "text_uk": long}]},
+        ],
+    }
+
+    assert paths(replace(klass, mechanics=mechanics)) == [
+        "mechanics.multiclass_gained.weapons.1",
+        "mechanics.starting_equipment.0.b.0.item",
+        "mechanics.starting_equipment.1._.1.text_uk",
+    ]
 
 
 def test_publishing_refuses_an_over_long_draft_with_the_fields_problems(contract) -> None:
@@ -163,3 +226,48 @@ def test_an_over_long_draft_also_lists_what_else_is_missing(contract) -> None:
     built = build_records(ENTRY_ID, "spell", draft, contract)
 
     assert [problem.path for problem in built] == ["data.level", "name_uk"]
+
+
+def test_a_subspecies_without_its_parent_lists_its_lengths_too(contract) -> None:
+    species = fixture("species")
+    draft = replace(species, name_uk="я" * 200, data={**species.data, "subrace_of": "halfling"})
+
+    built = build_records(ENTRY_ID, "species", draft, contract)  # no parent given
+
+    assert [(problem.path, problem.message_uk) for problem in built] == [
+        ("data.subrace_of", PARENT_UNAVAILABLE),
+        ("name_uk", "Не довше 120 символів: зараз 200, скоротіть на 80"),
+    ]
+
+
+def test_a_subspecies_with_an_unknown_over_long_parent_names_it_once_and_shortly(contract) -> None:
+    species = fixture("species")
+    ref = "x" * 400
+    draft = replace(species, name_uk="я" * 200, data={**species.data, "subrace_of": ref})
+
+    built = build_records(ENTRY_ID, "species", draft, contract, dnd_parent("halfling"))
+
+    assert [problem.path for problem in built] == ["data.subrace_of", "name_uk"]
+    assert "x" * 60 not in built[0].message_uk
+    assert len(built[0].message_uk) < 160
+
+
+def test_a_builder_error_lists_the_lengths_too(contract) -> None:
+    klass = fixture("class")
+    draft = replace(klass, name_uk="я" * 121, mechanics={**klass.mechanics, "caster_progression": "weird"})
+
+    built = build_records(ENTRY_ID, "class", draft, contract)
+
+    assert [problem.path for problem in built] == ["draft", "name_uk"]
+
+
+def test_completeness_never_echoes_a_whole_long_value() -> None:
+    subclass = fixture("subclass")
+    long = "z" * 5000
+    spells = {"mode": "prepared", "by_level": {"3": [{"name_en": long}, {"homebrew": long}]}}
+    draft = replace(subclass, data={**subclass.data, "class": long, "subclass_spells": spells})
+
+    messages = [problem.message_uk for problem in completeness_problems("subclass", draft)]
+
+    assert len(messages) == 3
+    assert all(len(message) < 200 for message in messages)

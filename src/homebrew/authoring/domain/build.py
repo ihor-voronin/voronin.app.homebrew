@@ -130,14 +130,14 @@ def build_records(
         parent = None
     elif parent is None or parent.ref != ref:
         named = [problem for problem in completeness_problems(category, draft) if problem.path == SUBRACE_OF]
-        return named or [Problem(SUBRACE_OF, PARENT_UNAVAILABLE)]
+        return _with_lengths(named or [Problem(SUBRACE_OF, PARENT_UNAVAILABLE)], draft)
     elif HOMEBREW_SPECIES.fullmatch(parent.ref) and _is_subspecies(parent):
-        return [Problem(SUBRACE_OF, PARENT_IS_SUBSPECIES)]
+        return _with_lengths([Problem(SUBRACE_OF, PARENT_IS_SUBSPECIES)], draft)
     try:
         compendium = build_compendium(entry_id, category, draft, parent)
         mechanics = build_mechanics(entry_id, category, draft, parent)
     except ValueError as error:
-        return [Problem("draft", str(error))]
+        return _with_lengths([Problem("draft", str(error))], draft)
     compendium["data"] = normalize_data(compendium["data"], contract.data_keys(category))
     problems = _own_or_parents_problems(draft) if parent is not None else []
     lone = {problem.path for problem in problems}
@@ -148,6 +148,13 @@ def build_records(
     refused = [_in_draft(problem, draft) for problem in contract.problems(category, compendium, mechanics)]
     problems += [problem for problem in refused if problem.path not in named]
     return problems if problems else (compendium, mechanics)
+
+
+def _with_lengths(problems: list[Problem], draft: Draft) -> list[Problem]:
+    """What stopped the build early, and what is too long in the draft besides (a path already named is not repeated),
+    so the author sees every problem at once."""
+    named = {problem.path for problem in problems}
+    return [*problems, *(problem for problem in length_problems(draft) if problem.path not in named)]
 
 
 #: A path into a feature's effects in the record (`data.homebrew.features.<index>.effects…`).

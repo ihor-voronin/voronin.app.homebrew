@@ -16,6 +16,7 @@ from homebrew.authoring.domain.contract import Problem
 from homebrew.authoring.domain.dnd_reference import dnd_class, dnd_species, dnd_spell
 from homebrew.authoring.domain.draft import MAX_LEVEL, Draft
 from homebrew.authoring.domain.effects import effects_problems
+from homebrew.authoring.domain.limits import excerpt
 
 #: Per category: (where the field lives in the draft, key, the author's name for it), in the order listed.
 REQUIRED_FIELDS: dict[str, tuple[tuple[str, str, str], ...]] = {
@@ -39,6 +40,8 @@ HOMEBREW_CLASS = re.compile(r"homebrew/class/hb-[a-z2-7]{10}")
 #: A subspecies of one of the homebrew species: the parent's compendium id (`build.ENTRY_ID` in it, as group 1).
 HOMEBREW_SPECIES = re.compile(r"homebrew/species/(hb-[a-z2-7]{10})")
 SPELLS = "data.subclass_spells"
+#: How much of a value a message quotes when it names what dnd does not have (the value may be any length).
+NAMED = 60
 
 
 def completeness_problems(category: str, draft: Draft) -> list[Problem]:
@@ -90,10 +93,11 @@ def _ref_problem(ref: Any) -> str | None:
         name = ref["name_en"]
         if isinstance(name, str) and dnd_spell(name):
             return None
-        return f"Закляття «{name}» немає в книзі гравця: вкажіть його англійську назву, як у книзі, або ваше закляття"
+        how = "вкажіть його англійську назву, як у книзі, або ваше закляття"
+        return f"Закляття «{excerpt(name, NAMED)}» немає в книзі гравця: {how}"
     if isinstance(ref["homebrew"], str) and HOMEBREW_SPELL.fullmatch(ref["homebrew"]):
         return None
-    return f"«{ref['homebrew']}» — не id закляття homebrew (hb-…)"
+    return f"«{excerpt(ref['homebrew'], NAMED)}» — не id закляття homebrew (hb-…)"
 
 
 def _class_problems(value: Any) -> list[Problem]:
@@ -101,7 +105,8 @@ def _class_problems(value: Any) -> list[Problem]:
     A blank one is already `Заповніть`."""
     if blank(value) or (isinstance(value, str) and (dnd_class(value) or HOMEBREW_CLASS.fullmatch(value))):
         return []
-    return [Problem("data.class", f"Класу «{value}» немає в книзі гравця: вкажіть його ключ (fighter) або ваш клас")]
+    message = f"Класу «{excerpt(value, NAMED)}» немає в книзі гравця: вкажіть його ключ (fighter) або ваш клас"
+    return [Problem("data.class", message)]
 
 
 def _species_parent_problems(value: Any) -> list[Problem]:
@@ -109,7 +114,7 @@ def _species_parent_problems(value: Any) -> list[Problem]:
     (`homebrew/species/hb-…`). None for a species that is no subspecies."""
     if blank(value) or (isinstance(value, str) and (dnd_species(value) or HOMEBREW_SPECIES.fullmatch(value))):
         return []
-    message = f"Виду «{value}» немає в книзі гравця: вкажіть його ключ (halfling) або ваш вид"
+    message = f"Виду «{excerpt(value, NAMED)}» немає в книзі гравця: вкажіть його ключ (halfling) або ваш вид"
     return [Problem("data.subrace_of", message)]
 
 
