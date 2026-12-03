@@ -21,9 +21,15 @@ hand-written notes (`translation/terms-report-notes.md`, appended verbatim).
 
 `--referenced` refreshes `dnd_spells[*].referenced` in the table by editing those lines only (the rest of the file
 stays byte for byte) and prints what changed and the dnd spells the batches mention that the table lacks. A mention
-is the spell's English name (or its SRD name, `common.SRD_SPELL_NAMES`) in an English text: anywhere for a name of
-two words or more; for a one-word name (`Light`, `Wish`) only as a spell — in italics, as a link, before
-«spell»/«cantrip» or «(N charges)» (`frostbite* (5 charges)` too), after «cast».
+is the spell's English name (or its SRD name, `common.SRD_SPELL_NAMES`) in an English text written as a spell's name:
+in italics or starred (`*magic weapon*`, Open5e's mark), as a link, before «spell»/«cantrip» or «(N charges)»
+(`frostbite* (5 charges)` too) or «(DC …», after «cast» or «successful», as a name of «A or B spell» («a true
+resurrection or wish spell»; not a school: «a divination or transmutation spell») or «A, B, or similar magic», or as
+a whole item of a list of spells to its clause's end: after «cast» («cast cure wounds, lesser restoration, or
+protection from poison»), after «spells …:» and «spells like»; a name of two words or more also after «such as» or
+«enchanted with», in title case as dnd writes it (`Magic Weapon`; not inside a longer capitalised name: «Mass Faerie
+Fire») and in sentence case at a sentence's start before a verb («Remove curse functions …»). Never as a plain phrase
+(«this magic weapon», «the plant growth»).
 """
 
 import argparse
@@ -31,7 +37,7 @@ import json
 import re
 import sys
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -465,30 +471,168 @@ def render(counts: list[TermCount], notes: str) -> str:
 SRD_NAME = {dnd: srd for srd, dnd in SRD_SPELL_NAMES.items()}
 
 
-def _mention_pattern(name: str) -> re.Pattern[str]:
-    names = [name] + ([SRD_NAME[name.replace("’", "'")]] if name.replace("’", "'") in SRD_NAME else [])
-    alternatives = "|".join(r"\s+".join(_english_word(word) for word in one.split()) for one in names)
-    spell = rf"(?:{alternatives})"
-    if len(re.findall(r"\w+", name)) > 1:
-        return re.compile(rf"(?<!\w){spell}(?!\w)", re.IGNORECASE)
-    return re.compile(
-        rf"[*_]{spell}[*_]"
-        rf"|\[{spell}\]\("
-        rf"|(?<!\w){spell}\*?(?=\s+(?:spells?|cantrips?)\b|\s+\(\d)"
-        rf"|(?<=\bcast\s){spell}(?!\w)|(?<=\bcasts\s){spell}(?!\w)|(?<=\bcasting\s){spell}(?!\w)"
-        rf"|(?<=\bcast\sthe\s){spell}(?!\w)|(?<=\bcasts\sthe\s){spell}(?!\w)",
-        re.IGNORECASE,
-    )
+#: Where a list of spell names starts: after «cast(s, ing) (the)» (not «is cast»), after «spells …:» (the colon), after
+#: «spells like». It runs to its clause's end (`CLAUSE_END`): «cast cure wounds, lesser restoration, or protection
+#: from poison on one creature», «the following spells: daylight, bless, …».
+LIST_START = re.compile(
+    r"(?<!\bis\s)(?<!\bbe\s)(?<!\bwas\s)(?<!\bare\s)(?<!\bbeen\s)\bcast(?:s|ing)?\s+(?:the\s+)?"
+    r"|\b(?:spells?|cantrips?)\b[^.;:\n]*:\s*"
+    r"|\bspells?\s+like\s+",
+    re.IGNORECASE,
+)
+#: A weaker start, for a name of two words or more only: «such as invisibility or major image», «enchanted with
+#: continual flame» (but «such as rain or darkness» is no spell).
+NAMED_LIST_START = re.compile(r"\b(?:such\s+as|enchanted\s+with)\s+", re.IGNORECASE)
+CLAUSE_END = re.compile(r"[.;:\n]")
+#: What stands before a list's item that is not its first: «, », « or », «, and ».
+ITEM_BEFORE = re.compile(r"(?:,|\s(?:or|and))\s+$", re.IGNORECASE)
+#: What ends a list's item (a one-word name, `light`, counts in a list only as a whole item): a star, a parenthesis
+#: («(2 charges)»), then a comma, «or»/«and» or the clause's end.
+ITEM_AFTER = re.compile(r"\*?(?:\s*\([^)]*\))?(?:\s*(?:[,.;:\n]|$)|\s+(?:or|and)\b)", re.IGNORECASE)
+#: A sentence's start, where a name of two words or more counts in sentence case («Remove curse functions …») when a
+#: verb follows (`SENTENCE_VERB`; «Magic weapon or not» is no mention).
+SENTENCE_START = r"(?:^|(?<=[.!?]\s)|(?<=\n)|(?<=\|\s)|(?<=\*\*))"
+SENTENCE_VERB = (
+    r"(?:may|might|can|cannot|could|will|would|does|is|has|ends|functions|works|removes|cast|and\s+comparable)"
+)
+#: The end of «A, B, or similar magic» («removed by dispel magic, greater restoration, or more powerful magic»).
+SIMILAR_MAGIC = r"\s+or\s+(?:similar|comparable|more\s+powerful|other)\s+magic\b"
+#: Words that make «A or <word> spell» a generic spell, not a second name («the magic weapon or any spell», «a
+#: divination or transmutation spell»: the schools).
+NOT_A_NAME = (
+    r"(?:any|another|other|this|that|its|your|their|a|an|the"
+    r"|abjuration|conjuration|divination|enchantment|evocation|illusion|necromancy|transmutation)\b"
+)
+#: What stands before the first name of «A or B spell» or «A, B, or similar magic»: the text's start, a comma, an
+#: article, a preposition, «or», «and» («by means of a true resurrection or wish spell»; not «true» before
+#: «resurrection»).
+COORDINATION_BEFORE = (
+    "(?:^|"
+    + "|".join(rf"(?<=\b{word}\s)" for word in ("a", "an", "the", "by", "of", "with", "until", "or", "and", "like"))
+    + r"|(?<=,\s))"
+)
+NAME_WORD = r"[\w’'/-]+"
+
+
+def _names(name: str) -> list[str]:
+    """The dnd spell's English name and its SRD name (`common.SRD_SPELL_NAMES`), if it has one."""
+    plain = name.replace("’", "'")
+    return [name] + ([SRD_NAME[plain]] if plain in SRD_NAME else [])
+
+
+def _words(name: str, case: Callable[[int, str], str] = lambda _, word: word) -> str:
+    return r"\s+".join(_english_word(case(index, word)) for index, word in enumerate(name.split()))
+
+
+@dataclass(frozen=True)
+class _Mention:
+    """How a dnd spell's name is found in an English text (see the module's doc)."""
+
+    #: The name anywhere, in any case (an underscore is no letter: `_mass heal_`).
+    anywhere: re.Pattern[str]
+    #: Where it reads as the spell by itself: italics, a link, before «spell», «(N» or «(DC», after «cast» or
+    #: «successful», «A or B spell», «A or similar magic».
+    spoken: re.Pattern[str]
+    #: Title case and sentence case at a sentence's start before a verb (a name of two words or more), else `None`.
+    title: re.Pattern[str] | None
+    one_word: bool
+    #: What a text holds (lowercase, `'` for `’`, one space) when the name is in it.
+    needles: tuple[str, ...]
+
+    @classmethod
+    def of(cls, name: str) -> "_Mention":
+        names = _names(name)
+        spell = "(?:" + "|".join(_words(one) for one in names) + ")"
+        anywhere = re.compile(rf"(?<![^\W_]){spell}(?![^\W_])", re.IGNORECASE)
+        listed = rf"(?:,\s+{NAME_WORD}(?:\s+{NAME_WORD}){{0,3}})*,?"
+        spoken = re.compile(
+            rf"[*_]{spell}[*_]"
+            rf"|\[{spell}\]\("
+            rf"|(?<!\w){spell}\*?(?=\s+(?:spells?|cantrips?)\b|\s+\((?:\d|DC\b))"
+            rf"|(?<=\bsuccessful\s){spell}(?!\w)"
+            rf"|(?<=\bcast\s){spell}(?!\w)|(?<=\bcasts\s){spell}(?!\w)|(?<=\bcasting\s){spell}(?!\w)"
+            rf"|(?<=\bcast\sthe\s){spell}(?!\w)|(?<=\bcasts\sthe\s){spell}(?!\w)"
+            rf"|{COORDINATION_BEFORE}{spell}(?={listed}\s+(?:or|and)\s+(?:an?\s+|the\s+)?(?!{NOT_A_NAME})"
+            rf"{NAME_WORD}(?:\s+{NAME_WORD}){{0,3}}?\s+(?:spells?|cantrips?)\b)"
+            rf"|{COORDINATION_BEFORE}{spell}(?={listed}{SIMILAR_MAGIC})",
+            re.IGNORECASE,
+        )
+        one_word = len(re.findall(r"\w+", name)) == 1
+        title = None
+        if not one_word:
+            sentence = "|".join(_words(one, lambda index, word: word if index == 0 else word.lower()) for one in names)
+            title = re.compile(
+                rf"(?<![^\W_])(?:{spell})(?![^\W_])"
+                rf"|{SENTENCE_START}(?:{sentence})(?=\s+{SENTENCE_VERB}\b)"
+            )
+        needles = tuple(dict.fromkeys(_needle(one) for one in names))
+        return cls(anywhere, spoken, title, one_word, needles)
+
+    def count(self, text: str, plain: str, lists: list[tuple[tuple[int, int], bool]]) -> int:
+        """How many times `text` (`plain`: `_needle` of it; `lists`: its `spell_lists`) mentions the spell."""
+        if not any(needle in plain for needle in self.needles):
+            return 0
+        spans = [span for span, named in lists if not (named and self.one_word)]
+        spoken = [found.span() for found in self.spoken.finditer(text)]
+        titled = set()
+        for found in self.title.finditer(text) if self.title else ():
+            if not _inside_a_name(text, *found.span()):
+                titled.add(found.span())
+        found = 0
+        for written in self.anywhere.finditer(text):
+            start, end = written.span()
+            if (
+                any(left < end and start < right for left, right in spoken)
+                or (start, end) in titled
+                or self._listed(text, start, end, spans)
+            ):
+                found += 1
+        return found
+
+    def _listed(self, text: str, start: int, end: int, lists: list[tuple[int, int]]) -> bool:
+        """The name is a whole item of a list of spells (a name of two words or more: it starts one)."""
+        for first, last in lists:
+            if first <= start and end <= last:
+                before = text[first:start]
+                if (not before or ITEM_BEFORE.search(before)) and (not self.one_word or ITEM_AFTER.match(text, end)):
+                    return True
+        return False
+
+
+#: A capitalised word right before or after a title-case name, on its line: the name is part of a longer one
+#: («Conjure Fey Hound», «Mass Faerie Fire», «Red Dragon’s Breath»).
+CAPITAL_BEFORE = re.compile(r"[A-Z][\w’'-]*[ \t]+$")
+CAPITAL_AFTER = re.compile(r"[ \t]+[A-Z]")
+
+
+def _inside_a_name(text: str, start: int, end: int) -> bool:
+    return bool(CAPITAL_BEFORE.search(text, max(0, start - 40), start) or CAPITAL_AFTER.match(text, end))
+
+
+def _needle(text: str) -> str:
+    return re.sub(r"\s+", " ", text.lower().replace("’", "'"))
+
+
+def spell_lists(text: str) -> list[tuple[tuple[int, int], bool]]:
+    """The spans of `text` that list spells (`LIST_START` or `NAMED_LIST_START` to `CLAUSE_END`), each with whether
+    it lists names of two words or more only (`NAMED_LIST_START`)."""
+    found = []
+    for pattern, named in ((LIST_START, False), (NAMED_LIST_START, True)):
+        for start in pattern.finditer(text):
+            end = CLAUSE_END.search(text, start.end())
+            found.append(((start.end(), end.start() if end else len(text)), named))
+    return sorted(found)
 
 
 def referenced_counts(spells: list[Term] | list[str], batches: list[Batch]) -> dict[str, int]:
     """How many times the English texts mention each dnd spell (by its English name)."""
     names = [one.en if isinstance(one, Term) else one for one in spells]
     texts = ["\n".join(record.english) for batch in batches for record in batch.records]
+    read = [(text, _needle(text), spell_lists(text)) for text in texts]
     found = {}
     for name in names:
-        pattern = _mention_pattern(name)
-        found[name] = sum(len(pattern.findall(text)) for text in texts)
+        mention = _Mention.of(name)
+        found[name] = sum(mention.count(text, plain, lists) for text, plain, lists in read)
     return found
 
 

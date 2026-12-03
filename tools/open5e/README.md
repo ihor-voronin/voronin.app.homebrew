@@ -225,7 +225,12 @@ uv run python -m tools.open5e.check content/open5e/<kind>/<document>-NNN.uk.json
 ```
 
 which prints `<source_key>: <reason>` per problem and exits 1, or `<file>: записів N, зауважень немає` and 0 (every path
-is checked for its English batch first: a usage error exits 2 before anything is printed). It checks: records matched by
+is checked for its English batch first: a usage error exits 2 before anything is printed). The reviewed exceptions in
+`content/open5e/check-waivers.yml` (`--waivers` for another file; a usage error when it is missing or an entry lacks
+`source_key` or `problem`) apply as in the gate test: a waived problem is printed with «(виняток з check-waivers.yml)»
+and counted as `винятків N`, not as a problem; a waiver of a record the run checked that matches nothing is printed as
+stale (`виняток нічого не знаходить`) and exits 1, so `uv run python -m tools.open5e.check content/open5e/*/*.uk.json`
+exits 0 on the committed batches. It checks: records matched by
 `source_key` (missing, extra, repeated); fields (missing, extra, a non-text field or `name_en` changed); and per text:
 empty; dice and numbers counted both ways (none lost, none added; thousands separators dropped, ordinals compared by
 their number, `3rd` = `3-го`); Markdown link targets (counted) and shape (paragraphs, list items, table rows and their
@@ -259,7 +264,9 @@ uv run python -m tools.open5e.terms_report --referenced  # refreshes dnd_spells[
 `dnd_spells`), how many records count, how often the canon already stands in them and how often each variant still
 does, in which word forms and batches; a table of the largest differences on top, the terms without one after, and
 the hand-written notes `translation/terms-report-notes.md` appended verbatim (edit them there, never in the report).
-The same files give the same bytes; regenerate after a batch or the table changes. The rules:
+The same files give the same bytes; regenerate after a batch, the table or the notes change
+(`test_the_committed_report_is_current` in `tests/tools/test_terms_report.py`, run in CI, fails on a stale report). The
+rules:
 
 - A record counts for a term only if its English text (the fields `check.py` reads as text, `record_texts`) has the
   term's `en`: split at `;` and ` / `, a parenthesis dropped (one holding `;` gives more alternatives), whole words,
@@ -279,6 +286,12 @@ The same files give the same bytes; regenerate after a batch or the table change
 `--referenced` rewrites only the `referenced:` lines of `dnd_spells` (every other byte of the table stays), prints
 the counts that changed and the dnd spells (`translation/names/spells.json`) the batches mention that the table does
 not list. A mention is the spell's English name, or its SRD name (`SRD_SPELL_NAMES`: «floating disk» is Tenser's), in
-an English text: anywhere for a name of two words or more, and for a one-word name (`Light`, `Wish`) only where it
-reads as the spell: in italics, as a link, before «spell», «cantrip» or «(N charges)» (`frostbite* (5 charges)` too),
-after «cast». Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.
+an English text, only where it reads as the spell: in italics or starred (`*magic weapon*`, `_mass heal_`), as a link,
+before «spell», «cantrip», «(N charges)» (`frostbite* (5 charges)` too) or «(DC …», after «cast» or «successful», as a
+name of «A or B spell» («a true resurrection or wish spell»; a school, «a divination or transmutation spell», is none)
+or of «A, B, or similar magic», or as a whole item of a list of spells up to its clause's end — after «cast» («cast
+cure wounds, lesser restoration, or protection from poison»), «spells …:» («the following spells: daylight, bless, …»)
+and «spells like»; a name of two words or more also after «such as» and «enchanted with», in title case as dnd writes it (`Magic Weapon`; not inside a longer
+capitalised name, «Mass Faerie Fire», «Conjure Fey Hound») and in sentence case at a sentence's start before a verb
+(«Remove curse functions …»). A plain phrase is no mention: «this magic weapon», «the plant growth» are not the
+spells. Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.

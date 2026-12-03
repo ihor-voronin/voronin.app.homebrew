@@ -20,6 +20,8 @@ from tools.open5e.check import (
     name_rows,
     read_overrides,
     read_source,
+    read_waivers,
+    split_waived,
 )
 from tools.open5e.common import A5E_RENAMED_SUFFIX, INCLUDED, NO_NOTICE, REPO
 from tools.open5e.map import map_background, renamed
@@ -520,6 +522,11 @@ def test_a_homebrew_avoid_hit_is_reported():
     assert found == ["deepm_abhorrent-apparition: draft.data.at_higher_levels: «уровн» — пишіть «Рівень»"]
 
 
+def test_the_wrong_genitive_plural_of_spells_is_reported():
+    found = one_uk(text(f"{TEXT_UK} Ви чаруєте одне з таких закляттів."))
+    assert found == ["deepm_abhorrent-apparition: draft.text_uk: «закляттів» — пишіть «заклять»"]
+
+
 def test_a_spelling_both_lists_forbid_is_reported_once_by_the_glossary():
     found = one_uk(lambda r: r["draft"]["data"].update(at_higher_levels=HIGHER_UK.replace("комірку", "ячейку")))
     assert found == [
@@ -594,6 +601,9 @@ CORRECT_UKRAINIAN = (
     "заклинання",
     "заклинань",
     "заклинач",
+    "заклять",
+    "закляттям",
+    "закляттях",
     "заговори",
     "заговору",
     "паличка",
@@ -778,6 +788,94 @@ def test_command_reports_unreadable_json(tmp_path, capsys):
     uk.write_text("{", encoding="utf-8")
     assert main([str(uk)]) == 1
     assert "файл: невалідний JSON" in capsys.readouterr().out
+
+
+def write_waivers(path: Path, *waivers: tuple[str, str]) -> Path:
+    entries = [{"source_key": key, "problem": problem, "reason": "Reviewed."} for key, problem in waivers]
+    path.write_text(yaml.safe_dump({"waivers": entries}, allow_unicode=True), encoding="utf-8")
+    return path
+
+
+def test_command_applies_the_waivers_and_prints_what_it_waived(tmp_path, capsys):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk_record = spell_uk()
+    uk_record["draft"]["text_uk"] += " 7"
+    uk = write(tmp_path / "deepm-001.uk.json", batch(uk_record))
+    waivers = write_waivers(
+        tmp_path / "check-waivers.yml", ("deepm_abhorrent-apparition", "draft.text_uk: зайве число 7")
+    )
+    assert main([str(uk), "--waivers", str(waivers)]) == 0
+    assert capsys.readouterr().out.splitlines() == [
+        "deepm_abhorrent-apparition: draft.text_uk: зайве число 7 (виняток з check-waivers.yml)",
+        "deepm-001.uk.json: записів 1, зауважень немає, винятків 1",
+    ]
+
+
+def test_command_still_fails_on_a_problem_no_waiver_names(tmp_path, capsys):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk_record = spell_uk()
+    uk_record["draft"]["text_uk"] += " 7 8"
+    uk = write(tmp_path / "deepm-001.uk.json", batch(uk_record))
+    waivers = write_waivers(
+        tmp_path / "check-waivers.yml", ("deepm_abhorrent-apparition", "draft.text_uk: зайве число 7")
+    )
+    assert main([str(uk), "--waivers", str(waivers)]) == 1
+    lines = capsys.readouterr().out.splitlines()
+    assert "deepm_abhorrent-apparition: draft.text_uk: зайве число 8" in lines
+    assert "deepm-001.uk.json: записів 1, зауважень 1, винятків 1" in lines
+
+
+def test_command_reports_a_waiver_that_matches_nothing(tmp_path, capsys):
+    """A waiver of a record the command checked that no problem matches is stale (a failure, as in the gate); one of
+    a record it did not check is not its business (a run on one batch)."""
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk = write(tmp_path / "deepm-001.uk.json", batch(spell_uk()))
+    waivers = write_waivers(
+        tmp_path / "check-waivers.yml",
+        ("deepm_abhorrent-apparition", "draft.text_uk: зайве число 7"),
+        ("vom_somewhere-else", "draft.text_uk: зайве число 9"),
+    )
+    assert main([str(uk), "--waivers", str(waivers)]) == 1
+    assert capsys.readouterr().out.splitlines() == [
+        "deepm-001.uk.json: записів 1, зауважень немає",
+        "check-waivers.yml: виняток нічого не знаходить (приберіть його): "
+        "deepm_abhorrent-apparition: draft.text_uk: зайве число 7",
+    ]
+
+
+def test_command_refuses_a_waivers_file_that_does_not_exist(tmp_path):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk = write(tmp_path / "deepm-001.uk.json", batch(spell_uk()))
+    with pytest.raises(SystemExit) as stopped:
+        main([str(uk), "--waivers", str(tmp_path / "check-waiver.yml")])
+    assert stopped.value.code == 2
+
+
+def test_command_refuses_a_waiver_without_its_problem(tmp_path, capsys):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk = write(tmp_path / "deepm-001.uk.json", batch(spell_uk()))
+    waivers = tmp_path / "check-waivers.yml"
+    waivers.write_text("waivers:\n  - source_key: deepm_abhorrent-apparition\n    reason: x\n", encoding="utf-8")
+    with pytest.raises(SystemExit) as stopped:
+        main([str(uk), "--waivers", str(waivers)])
+    assert stopped.value.code == 2
+    assert "check-waivers.yml" in capsys.readouterr().err
+
+
+def test_command_reads_the_committed_waivers_by_default(capsys):
+    """The command applies every committed waiver as the gate below does: the batches that hold the waived records
+    pass, and each waived problem is printed as waived."""
+    waivers = read_waivers()
+    keys = {waiver.source_key for waiver in waivers}
+    paths = [
+        path
+        for path in committed_translations()
+        if keys & {record["source_key"] for record in json.loads(read(path))["records"]}
+    ]
+    assert main([str(path) for path in paths]) == 0
+    out = capsys.readouterr().out.splitlines()
+    for waiver in waivers:
+        assert f"{waiver.source_key}: {waiver.problem} (виняток з check-waivers.yml)" in out
 
 
 def test_command_needs_an_english_file(tmp_path):
@@ -1542,21 +1640,23 @@ def committed_translations() -> list[Path]:
     )
 
 
-def read_waivers() -> list[dict[str, str]]:
+def waiver_entries() -> list[dict[str, str]]:
+    """The waivers file as written (the checker reads it with `read_waivers`)."""
     return list(yaml.safe_load(read(CONTENT / "check-waivers.yml"))["waivers"] or [])
 
 
 def test_the_waivers_file_is_well_formed():
-    for waiver in read_waivers():
+    for waiver in waiver_entries():
         assert set(waiver) == {"source_key", "problem", "reason"}, waiver
         assert all(isinstance(value, str) and value.strip() for value in waiver.values()), waiver
 
 
 def test_every_committed_translation_passes_the_check():
     """The gate: the import does not run the checker (it is not in the image), so what is merged must be clean, with
-    every exception reviewed in content/open5e/check-waivers.yml. Vacuous until the first translated batch."""
-    waivers = {(waiver["source_key"], waiver["problem"]) for waiver in read_waivers()}
-    used: set[tuple[str, str]] = set()
+    every exception reviewed in content/open5e/check-waivers.yml, matched as the command matches them
+    (`read_waivers`, `split_waived`). Vacuous until the first translated batch."""
+    waivers = read_waivers()
+    used = set()
     failures: list[str] = []
     for path in committed_translations():
         english = english_path(path)
@@ -1564,11 +1664,9 @@ def test_every_committed_translation_passes_the_check():
             failures.append(f"{path.relative_to(REPO)}: no English batch beside it")
             continue
         uk = json.loads(read(path))
-        for problem in check_batch(json.loads(read(english)), uk, RULES):
-            if (problem.key, problem.reason) in waivers:
-                used.add((problem.key, problem.reason))
-            else:
-                failures.append(f"{path.relative_to(REPO)}: {problem.line()}")
+        kept, waived = split_waived(check_batch(json.loads(read(english)), uk, RULES), waivers)
+        failures += [f"{path.relative_to(REPO)}: {problem.line()}" for problem in kept]
+        used |= {waiver for waiver in waivers for problem in waived if waiver.waives(problem)}
         for record in uk.get("records", []):
             source = record.get("source") or {}
             key = source.get("document_key")
@@ -1576,7 +1674,7 @@ def test_every_committed_translation_passes_the_check():
             if key not in INCLUDED or heading is None or heading not in read(LICENSES / f"{key}.md"):
                 failures.append(f"{path.relative_to(REPO)}: {record.get('source_key')}: no license text for {key}")
     assert failures == []
-    assert sorted(waivers - used) == [], "waivers no batch needs any more"
+    assert [waiver for waiver in waivers if waiver not in used] == [], "waivers no batch needs any more"
 
 
 def test_the_gate_takes_translations_only():
