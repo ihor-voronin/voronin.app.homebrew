@@ -3,7 +3,7 @@ import { useId } from "react";
 import { Button } from "../../../brand";
 import type { Errors } from "../draft";
 import { Counter } from "../fields";
-import { lengthOf, MAX_SHORT } from "../limits";
+import { lengthOf, MAX_SHORT, tooLong } from "../limits";
 
 type Entry = Record<string, unknown>;
 
@@ -13,7 +13,8 @@ export interface EquipmentListProps {
    * `{equipment_type, except?, quantity?, text_uk?}`, `{special, text_uk, quantity?}` or `{money}`. */
   value: unknown[];
   onChange: (value: unknown[]) => void;
-  /** The form's problems by the server's paths; the list shows the ones under `path`, a row's named «Рядок N». */
+  /** The form's problems by the server's paths; the list shows the ones under `path`, a row's named «Рядок N», and a
+   * group shown read-only shows its own under it («Варіант а, предмет 1: …»). */
   errors?: Errors;
   /** Where the list is in the draft (`mechanics.starting_equipment.<group>._.<row>` is a row of the list). */
   path?: string;
@@ -42,16 +43,58 @@ const isPlain = (group: unknown): group is { _: unknown[] } =>
 /** An item's name as dnd's compendium has it (and the server holds it to): in lower case, no spaces at its ends. */
 const itemName = (name: string) => name.trim().toLowerCase();
 
-/** The problems under `path`, one line each: a row of the list (`<path>.<plainAt>._.<row>…`) as «Рядок N: …». */
-function messagesOf(errors: Errors, path: string, plainAt: number): string | undefined {
+/** The problems under `path`, one line each: a row of the list (`<path>.<plainAt>._.<row>…`) as «Рядок N: …». A
+ * problem inside another group (`<path>.<group>.<…>`) is that group's (`groupMessages`), not the list's. */
+function messagesOf(errors: Errors, path: string, plainAt: number, groups: number[]): string | undefined {
   const rows = `${path}.${plainAt}._.`;
   const found = Object.keys(errors)
     .filter((key) => key === path || key.startsWith(`${path}.`))
+    .filter((key) => !groups.some((at) => key.startsWith(`${path}.${at}.`)))
     .map((key) => {
       const row = plainAt >= 0 && key.startsWith(rows) ? /^\d+/.exec(key.slice(rows.length)) : null;
       return row ? `Рядок ${Number(row[0]) + 1}: ${errors[key]}` : errors[key];
     });
   return found.length > 0 ? found.join(" ") : undefined;
+}
+
+/** Where in a group an entry is: «Варіант б, предмет 1» in a pick (its options lettered as `choiceLabel` letters
+ * them), «Предмет 2» in a group given as it is. */
+function placeIn(group: Entry, option: string, row: number): string {
+  if (isPlain(group)) return `Предмет ${row + 1}`;
+  const index = Object.keys(group).sort().indexOf(option);
+  return `Варіант ${LETTERS[index] ?? option}, предмет ${row + 1}`;
+}
+
+/** The strings of an entry, at their keys (an `except` list's at `except.<i>`). */
+function stringsOf(entry: Entry): [string, string][] {
+  return Object.entries(entry).flatMap(([key, value]): [string, string][] => {
+    if (typeof value === "string") return [[key, value]];
+    if (Array.isArray(value)) return value.flatMap((item, at): [string, string][] => (typeof item === "string" ? [[`${key}.${at}`, item]] : []));
+    return [];
+  });
+}
+
+/**
+ * The problems inside a group the form shows read-only (`<path>.<at>.<option>.<row>…`), each named by its place
+ * («Варіант а, предмет 1: …»): the server's, else what is over the one-line limit now (said as the server will say
+ * it), so a pick the author cannot edit here still says what blocks the publish (the way out: take the pick out).
+ */
+function groupMessages(errors: Errors, path: string, at: number, group: Entry): string[] {
+  const prefix = `${path}.${at}.`;
+  const server = Object.keys(errors)
+    .filter((key) => key.startsWith(prefix))
+    .map((key) => {
+      const [option, row] = key.slice(prefix.length).split(".");
+      return /^\d+$/.test(row ?? "") ? `${placeIn(group, option, Number(row))}: ${errors[key]}` : errors[key];
+    });
+  if (server.length > 0) return server;
+  return Object.entries(group).flatMap(([option, entries]) =>
+    (Array.isArray(entries) ? entries : []).flatMap((entry, row) =>
+      (isEntry(entry) ? stringsOf(entry) : [])
+        .filter(([, text]) => lengthOf(text) > MAX_SHORT)
+        .map(([, text]) => `${placeIn(group, option, row)}: ${tooLong(lengthOf(text), MAX_SHORT)}`),
+    ),
+  );
 }
 
 /** How the sheet shows an entry: its `text_uk`, else the item or the special; a kind of equipment by dnd's name. */
@@ -85,7 +128,8 @@ function choiceLabel(group: Entry): string {
 
 /** Starting equipment. The first group given without a choice is the list to edit: an item's name and how many; its
  * other lines (money, a special line, a kind of equipment) are shown and kept in their place. Every other group is
- * kept as it is, a pick listed read-only. An item's name is put in lower case as it is typed and trimmed when its
+ * kept as it is, a pick listed read-only: it can only be taken out whole («Прибрати»), and says what in it is too
+ * long to publish. An item's name is put in lower case as it is typed and trimmed when its
  * field is left. The list never saves on its own (opening an older draft's «Torch» saves nothing: a save would go
  * through the editor's edit and drop a pending «restore the local copy» offer); such a name is fixed by one blur,
  * or the publish names its row («Рядок N: …»). */
@@ -101,10 +145,15 @@ export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.
     else if (next.length > 0) groups.unshift({ _: next });
     onChange(groups);
   };
-  const error = messagesOf(errors, path, plainAt);
+  const others = value.flatMap((group, at) => (at !== plainAt && isEntry(group) ? [{ group, at }] : []));
+  const error = messagesOf(
+    errors,
+    path,
+    plainAt,
+    others.map(({ at }) => at),
+  );
   const change = (index: number, patch: Entry) => save(rows.map((row, at) => (at === index ? { ...row, ...patch } : row)));
   const remove = (index: number) => save(rows.filter((_, at) => at !== index));
-  const others = value.filter((group, index): group is Entry => index !== plainAt && isEntry(group));
   const numbers = rows.map((_, index) => rows.slice(0, index + 1).filter((row) => typeof row.item === "string").length);
 
   return (
@@ -166,9 +215,27 @@ export function EquipmentList({ value, onChange, errors = {}, path = "mechanics.
       </ul>
       {others.length > 0 ? (
         <ul className="app-equipment-groups">
-          {others.map((group, index) => (
-            <li key={index}>{isPlain(group) ? `Також: ${group._.map(entryLabel).join(", ")}` : choiceLabel(group)}</li>
-          ))}
+          {others.map(({ group, at }, index) => {
+            const name = isPlain(group) ? `Також ${index + 1}` : `Вибір ${index + 1}`;
+            const problems = groupMessages(errors, path, at, group);
+            return (
+              <li key={at} className="app-equipment-group" aria-label={name}>
+                <span className="app-equipment-group-text">
+                  {isPlain(group) ? `Також: ${group._.map(entryLabel).join(", ")}` : choiceLabel(group)}
+                </span>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="vo-btn-sm"
+                  aria-label={`Прибрати ${isPlain(group) ? "«Також»" : "вибір"} ${index + 1}`}
+                  onClick={() => onChange(value.filter((_, other) => other !== at))}
+                >
+                  Прибрати
+                </Button>
+                {problems.length > 0 ? <p className="vo-error app-equipment-group-error">{problems.join(" ")}</p> : null}
+              </li>
+            );
+          })}
         </ul>
       ) : null}
       <div className="vo-actions">

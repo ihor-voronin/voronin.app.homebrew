@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
@@ -114,6 +114,35 @@ describe("EquipmentList", () => {
 
     expect(screen.getByLabelText("Предмет 1")).toHaveValue("Torch");
     expect(latest()).toBe(initial);
+  });
+
+  it("shows a problem inside a pick under that pick, naming the option and the item, once", () => {
+    const pick = { a: [{ item: "x".repeat(305), quantity: 1 }], b: [{ item: "torch", quantity: 1 }] };
+    const message = "Не довше 300 символів: зараз 305, скоротіть на 5";
+    renderList([{ _: [{ item: "pouch", quantity: 1 }] }, pick], { "mechanics.starting_equipment.1.a.0.item": message });
+
+    const group = within(screen.getByRole("listitem", { name: "Вибір 1" }));
+    expect(group.getByText(`Варіант а, предмет 1: ${message}`)).toBeInTheDocument();
+    expect(screen.getAllByText(new RegExp(message))).toHaveLength(1);
+  });
+
+  it("says an over-long text of a pick before any publish, the way the server will", () => {
+    const pick = { a: [{ special: "x", text_uk: "я".repeat(310) }], b: [{ item: "torch", quantity: 1 }] };
+    renderList([pick]);
+
+    expect(
+      within(screen.getByRole("listitem", { name: "Вибір 1" })).getByText(
+        "Варіант а, предмет 1: Не довше 300 символів: зараз 310, скоротіть на 10",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("a pick the form cannot edit can be taken out", async () => {
+    const latest = renderList([{ _: [{ item: "pouch", quantity: 1 }] }, PRAYER, TOOLS]);
+
+    await userEvent.click(screen.getByRole("button", { name: "Прибрати вибір 1" }));
+
+    expect(latest()).toEqual([{ _: [{ item: "pouch", quantity: 1 }] }, TOOLS]);
   });
 
   it("names the row of a publish error", () => {
