@@ -2,9 +2,11 @@
 
 Compares each translated batch (`content/open5e/<kind>/<document>-NNN.uk.json`) with its English one (the file next to
 it, `.en.json`, or `--en`), record by record by `source_key` (never by position), and prints every problem as
-`<source_key>: <reason>` (`файл: …` for the file itself). Exit 0: no problems; 1: problems (or a file it cannot
-read); 2: usage (checked for every file before any is read). A port of dnd-sheet's `scripts/rules_uk_check.py`,
-stricter, with homebrew's own rules:
+`<source_key>: <reason>` (`файл: …` for the file itself). A problem `content/open5e/check-waivers.yml` waives (or
+`--waivers`; the reviewed exceptions the gate in `tests/tools/test_check.py` applies too) is printed with «(виняток з
+check-waivers.yml)» and fails nothing; a waiver of a checked record that matches no problem is printed as stale and
+fails. Exit 0: no problems; 1: problems, a stale waiver (or a file it cannot read); 2: usage (checked for every file
+before any is read). A port of dnd-sheet's `scripts/rules_uk_check.py`, stricter, with homebrew's own rules:
 
 - every English record is translated, none added or repeated; every field is there and none is added;
 - what is not text stays as in the English: `kind`, `source`, `draft.name_en`, numbers, flags and keys of `data`
@@ -52,11 +54,14 @@ from pathlib import Path
 import yaml
 
 from homebrew.authoring.domain.dnd_reference import CLASH_CATEGORIES, dnd_clash_names, normalise_name
-from tools.open5e.common import A5E_RENAMED_SUFFIX, REPO, SAME_NAME_AS_DND, compact_name
+from tools.open5e.common import A5E_RENAMED_SUFFIX, OUT_DIR, REPO, SAME_NAME_AS_DND, compact_name
 
 #: The translation kit: dnd-sheet's pinned rules, glossary and names (`SOURCE`), homebrew's avoid list and name
 #: overrides, the brief, the licenses.
 TRANSLATION = REPO / "translation"
+#: Reviewed exceptions for the committed batches (`source_key` and the reason as printed): the command prints a waived
+#: problem as waived and does not fail on it; a waiver of a checked record that matches nothing fails (stale).
+WAIVERS = OUT_DIR / "check-waivers.yml"
 
 #: The text fields of `draft.data` per kind (translated); every other field of `data` must stay as in the English.
 TEXT_DATA = {
@@ -727,10 +732,42 @@ def _read(path: Path) -> tuple[object, str | None]:
         return None, str(exc)
 
 
+@dataclass(frozen=True)
+class Waiver:
+    """A reviewed exception (`check-waivers.yml`): the checker is wrong about one problem of one record."""
+
+    source_key: str
+    #: The reason exactly as the checker prints it after «<source_key>: ».
+    problem: str
+
+    def waives(self, problem: Problem) -> bool:
+        return (problem.key, problem.reason) == (self.source_key, self.problem)
+
+
+def read_waivers(path: Path = WAIVERS) -> list[Waiver]:
+    """The waivers of `path` (`waivers: [{source_key, problem, reason}]`); no file, none."""
+    if not path.exists():
+        return []
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return [Waiver(str(one["source_key"]), str(one["problem"])) for one in data.get("waivers") or []]
+
+
+def split_waived(problems: list[Problem], waivers: Sequence[Waiver]) -> tuple[list[Problem], list[Problem]]:
+    """`problems` as (still problems, waived)."""
+    kept: list[Problem] = []
+    waived: list[Problem] = []
+    for problem in problems:
+        (waived if any(waiver.waives(problem) for waiver in waivers) else kept).append(problem)
+    return kept, waived
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tools.open5e.check", description=__doc__.split("\n")[0])
     parser.add_argument("files", nargs="+", type=Path, help="translated batches (<document>-NNN.uk.json)")
     parser.add_argument("--en", type=Path, help="the English batch (default: the .en.json next to the file)")
+    parser.add_argument(
+        "--waivers", type=Path, default=WAIVERS, help="reviewed exceptions (default: content/open5e/check-waivers.yml)"
+    )
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -741,20 +778,37 @@ def main(argv: Sequence[str] | None = None) -> int:
         if en_path is None or not en_path.exists():
             parser.error(f"{path}: no English batch (name it <document>-NNN.uk.json next to the .en.json, or --en)")
     rules = load_rules()
+    waivers = read_waivers(args.waivers)
     failed = False
+    checked: set[str] = set()
+    used: set[Waiver] = set()
     for path, en_path in pairs:
         en, en_error = _read(en_path)
         uk, uk_error = _read(path)
+        waived: list[Problem] = []
         if en_error or uk_error:
             problems = [Problem("файл", f"невалідний JSON — {en_error or uk_error}")]
         else:
-            problems = check_batch(en, uk, rules, taken_names(path))
+            problems, waived = split_waived(check_batch(en, uk, rules, taken_names(path)), waivers)
+            checked |= {str(record.get("source_key")) for record in _records(en) or [] if isinstance(record, dict)}
+        used |= {waiver for waiver in waivers for problem in waived if waiver.waives(problem)}
         for problem in problems:
             sys.stdout.write(problem.line() + "\n")
+        for problem in waived:
+            sys.stdout.write(f"{problem.line()} (виняток з {args.waivers.name})\n")
         count = len(_records(uk) or [])
         summary = f"зауважень {len(problems)}" if problems else "зауважень немає"
+        summary += f", винятків {len(waived)}" if waived else ""
         sys.stdout.write(f"{path.name}: записів {count}, {summary}\n")
         failed = failed or bool(problems)
+    # A waiver of a record checked here that nothing matched is stale; one of a record not checked here is left alone.
+    for waiver in waivers:
+        if waiver.source_key in checked and waiver not in used:
+            sys.stdout.write(
+                f"{args.waivers.name}: виняток нічого не знаходить (приберіть його): "
+                f"{waiver.source_key}: {waiver.problem}\n"
+            )
+            failed = True
     return 1 if failed else 0
 
 

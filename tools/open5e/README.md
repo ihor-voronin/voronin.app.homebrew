@@ -225,7 +225,11 @@ uv run python -m tools.open5e.check content/open5e/<kind>/<document>-NNN.uk.json
 ```
 
 which prints `<source_key>: <reason>` per problem and exits 1, or `<file>: записів N, зауважень немає` and 0 (every path
-is checked for its English batch first: a usage error exits 2 before anything is printed). It checks: records matched by
+is checked for its English batch first: a usage error exits 2 before anything is printed). The reviewed exceptions in
+`content/open5e/check-waivers.yml` (`--waivers` for another file) apply as in the gate test: a waived problem is
+printed with «(виняток з check-waivers.yml)» and counted as `винятків N`, not as a problem; a waiver of a record the
+run checked that matches nothing is printed as stale (`виняток нічого не знаходить`) and exits 1, so
+`uv run python -m tools.open5e.check content/open5e/*/*.uk.json` exits 0 on the committed batches. It checks: records matched by
 `source_key` (missing, extra, repeated); fields (missing, extra, a non-text field or `name_en` changed); and per text:
 empty; dice and numbers counted both ways (none lost, none added; thousands separators dropped, ordinals compared by
 their number, `3rd` = `3-го`); Markdown link targets (counted) and shape (paragraphs, list items, table rows and their

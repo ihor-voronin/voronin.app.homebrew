@@ -780,6 +780,75 @@ def test_command_reports_unreadable_json(tmp_path, capsys):
     assert "файл: невалідний JSON" in capsys.readouterr().out
 
 
+def write_waivers(path: Path, *waivers: tuple[str, str]) -> Path:
+    entries = [{"source_key": key, "problem": problem, "reason": "Reviewed."} for key, problem in waivers]
+    path.write_text(yaml.safe_dump({"waivers": entries}, allow_unicode=True), encoding="utf-8")
+    return path
+
+
+def test_command_applies_the_waivers_and_prints_what_it_waived(tmp_path, capsys):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk_record = spell_uk()
+    uk_record["draft"]["text_uk"] += " 7"
+    uk = write(tmp_path / "deepm-001.uk.json", batch(uk_record))
+    waivers = write_waivers(
+        tmp_path / "check-waivers.yml", ("deepm_abhorrent-apparition", "draft.text_uk: зайве число 7")
+    )
+    assert main([str(uk), "--waivers", str(waivers)]) == 0
+    assert capsys.readouterr().out.splitlines() == [
+        "deepm_abhorrent-apparition: draft.text_uk: зайве число 7 (виняток з check-waivers.yml)",
+        "deepm-001.uk.json: записів 1, зауважень немає, винятків 1",
+    ]
+
+
+def test_command_still_fails_on_a_problem_no_waiver_names(tmp_path, capsys):
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk_record = spell_uk()
+    uk_record["draft"]["text_uk"] += " 7 8"
+    uk = write(tmp_path / "deepm-001.uk.json", batch(uk_record))
+    waivers = write_waivers(
+        tmp_path / "check-waivers.yml", ("deepm_abhorrent-apparition", "draft.text_uk: зайве число 7")
+    )
+    assert main([str(uk), "--waivers", str(waivers)]) == 1
+    lines = capsys.readouterr().out.splitlines()
+    assert "deepm_abhorrent-apparition: draft.text_uk: зайве число 8" in lines
+    assert "deepm-001.uk.json: записів 1, зауважень 1, винятків 1" in lines
+
+
+def test_command_reports_a_waiver_that_matches_nothing(tmp_path, capsys):
+    """A waiver of a record the command checked that no problem matches is stale (a failure, as in the gate); one of
+    a record it did not check is not its business (a run on one batch)."""
+    write(tmp_path / "deepm-001.en.json", batch(spell_en()))
+    uk = write(tmp_path / "deepm-001.uk.json", batch(spell_uk()))
+    waivers = write_waivers(
+        tmp_path / "check-waivers.yml",
+        ("deepm_abhorrent-apparition", "draft.text_uk: зайве число 7"),
+        ("vom_somewhere-else", "draft.text_uk: зайве число 9"),
+    )
+    assert main([str(uk), "--waivers", str(waivers)]) == 1
+    assert capsys.readouterr().out.splitlines() == [
+        "deepm-001.uk.json: записів 1, зауважень немає",
+        "check-waivers.yml: виняток нічого не знаходить (приберіть його): "
+        "deepm_abhorrent-apparition: draft.text_uk: зайве число 7",
+    ]
+
+
+def test_command_reads_the_committed_waivers_by_default(capsys):
+    """The command applies every committed waiver as the gate below does: the batches that hold the waived records
+    pass, and each waived problem is printed as waived."""
+    waivers = read_waivers()
+    keys = {waiver["source_key"] for waiver in waivers}
+    paths = [
+        path
+        for path in committed_translations()
+        if keys & {record["source_key"] for record in json.loads(read(path))["records"]}
+    ]
+    assert main([str(path) for path in paths]) == 0
+    out = capsys.readouterr().out.splitlines()
+    for waiver in waivers:
+        assert f"{waiver['source_key']}: {waiver['problem']} (виняток з check-waivers.yml)" in out
+
+
 def test_command_needs_an_english_file(tmp_path):
     uk = write(tmp_path / "notes.json", batch(spell_uk()))
     with pytest.raises(SystemExit) as stopped:
