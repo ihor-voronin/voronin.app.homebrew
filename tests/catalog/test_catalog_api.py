@@ -879,10 +879,12 @@ def test_an_item_carries_its_authors_handle_only_when_the_author_is_shown() -> N
     found_handles = handles(site)
 
     assert found_handles["Моя іскра"] == by_author[ALICE]
-    assert found_handles["Вогняна куля"] == by_author[OPEN_MATERIALS_SUB]
+    assert (
+        found_handles["Вогняна куля"] is None
+    )  # the open materials: «source=open» covers them, a link would filter nothing
     assert found_handles["Тіньовий клинок"] is None  # Alice hides her name on this one
     assert found_handles["Мовчазний орден"] is None  # Carol hides hers everywhere
-    assert {value for value in found_handles.values() if value} == {by_author[ALICE], by_author[OPEN_MATERIALS_SUB]}
+    assert {value for value in found_handles.values() if value} == {by_author[ALICE]}
 
 
 @pytest.mark.parametrize(
