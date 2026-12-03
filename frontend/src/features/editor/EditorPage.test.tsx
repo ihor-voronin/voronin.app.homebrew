@@ -191,6 +191,45 @@ describe("EditorPage", () => {
     expect(summary.queryByText("Немає обовʼязкового поля")).not.toBeInTheDocument();
   });
 
+  it("shows a feature's over-long name and text under its own fields, not in the summary", async () => {
+    const subclass = {
+      name_uk: "Шлях бурі",
+      name_en: null,
+      text_uk: "",
+      data: { class: "barbarian", level: 3 },
+      mechanics: null,
+      features: [{ name: "я".repeat(121), level: 3, text_uk: "Текст", uses: null }],
+    };
+    stubApi(
+      routes({
+        [`GET ${DRAFT}`]: { status: 200, body: { ...draftState(subclass), category: "subclass" } },
+        "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+        [`PUT /api/v1/entries/${ID}/sharing`]: { status: 200, body: { visibility: "link", show_author: true } },
+        [`POST /api/v1/entries/${ID}/publish`]: {
+          status: 422,
+          contentType: PROBLEM,
+          body: problemBody(422, "invalid", "Запис ще не можна опублікувати", {
+            problems: [
+              { path: "features.0.name", message: "Не довше 120 символів: зараз 121, скоротіть на 1" },
+              { path: "features.0.text_uk", message: "Не довше 20 000 символів: зараз 20 001, скоротіть на 1" },
+            ],
+          }),
+        },
+      }),
+    );
+    renderEditor();
+
+    const name = await screen.findByLabelText("Назва вміння");
+    expect(name).toHaveAccessibleDescription(/121 \/ 120 — скоротіть на 1/);
+    await userEvent.click(screen.getByRole("button", { name: "Опублікувати" }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Опублікувати" }));
+
+    await waitFor(() => expect(name).toHaveAccessibleDescription(/Не довше 120 символів: зараз 121/));
+    expect(screen.getByLabelText("Опис")).toHaveAccessibleDescription(/Не довше 20 000 символів/);
+    const summary = within(screen.getByText("Запис ще не можна опублікувати").closest(".vo-notice") as HTMLElement);
+    expect(summary.queryByText(/Не довше/)).not.toBeInTheDocument();
+  });
+
   it("shows a taken name on the name field with the clashing name (409 name_taken)", async () => {
     const problems = [{ path: "name_uk", message: "Назва «Іскристий ланцюг» уже є у відкритому записі hb-otherentry: змініть назву", code: "name_taken" }];
     stubApi(

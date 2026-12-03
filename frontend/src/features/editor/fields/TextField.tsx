@@ -1,4 +1,5 @@
 import { Field } from "../../../brand";
+import { limited } from "./Limit";
 import { requiredProps } from "./required";
 
 export interface TextFieldProps {
@@ -13,13 +14,17 @@ export interface TextFieldProps {
   /** A fixed list: the field is a select; the values are what is saved. */
   options?: { value: string; label: string }[];
   placeholder?: string;
+  /** A hard cap the contract sets (an effect's field): typing stops there. It gets the counter too. */
   maxLength?: number;
+  /** How long the value may be to publish (`limits.ts`): a counter under the field, nothing is cut. */
+  limit?: number;
   /** Must be filled before publishing: marked with an asterisk and `aria-required`. */
   required?: boolean;
 }
 
-/** `str`: one line or several, or a select of fixed values. Blank is `null`, as the contract says. */
-export function TextField({ label, value, onChange, options, multiline, required, ...rest }: TextFieldProps) {
+/** `str`: one line or several, or a select of fixed values. Blank is `null`, as the contract says. A text field with a
+ * `limit` (or a `maxLength`) shows how full it is (`Counter`); a select has no counter. */
+export function TextField({ label, value, onChange, options, multiline, required, hint, error, limit, ...rest }: TextFieldProps) {
   const shown = value ?? "";
   const set = (next: string) => onChange(next.trim() === "" ? null : next);
   if (options) {
@@ -29,7 +34,19 @@ export function TextField({ label, value, onChange, options, multiline, required
       ...(shown && !known ? [{ value: shown, label: shown }] : []),
       ...options,
     ];
-    return <Field as="select" label={label} options={list} value={shown} onChange={(event) => set(event.target.value)} {...requiredProps(required)} {...rest} />;
+    return (
+      <Field
+        as="select"
+        label={label}
+        options={list}
+        value={shown}
+        onChange={(event) => set(event.target.value)}
+        hint={hint}
+        error={error}
+        {...requiredProps(required)}
+        {...rest}
+      />
+    );
   }
   return (
     <Field
@@ -38,6 +55,7 @@ export function TextField({ label, value, onChange, options, multiline, required
       value={shown}
       rows={multiline ? 4 : undefined}
       onChange={(event) => set(event.target.value)}
+      {...limited(shown, limit ?? rest.maxLength, hint, error)}
       {...requiredProps(required)}
       {...rest}
     />

@@ -5,6 +5,7 @@ import { sourceLabel } from "../../effects/effectsPreview";
 import { featuresOf, FeatureList } from "../FeatureList";
 import { BoundedIntField } from "../fields";
 import { ARMOR_OPTIONS, Multiclass, TOOL_HINT, WEAPON_HINT, WEAPON_WORDS } from "../Multiclass";
+import { MAX_SHORT } from "../limits";
 import { RULES } from "../rules";
 import { SkillChoices } from "../SkillChoices";
 import { SKILLS } from "../skills";
@@ -73,6 +74,7 @@ export function ClassForm(props: FormProps) {
         label="Назва підкласів"
         hint="Як «Священна клятва» у паладина: так лист назве вибір підкласу."
         value={typeof mechanics.subclass_title === "string" ? mechanics.subclass_title : null}
+        limit={MAX_SHORT}
         onChange={mech.set("subclass_title")}
         error={mech.err("subclass_title")}
       />

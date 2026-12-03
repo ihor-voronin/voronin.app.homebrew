@@ -25,11 +25,14 @@ const PANES = [
   ["preview", "Перегляд"],
 ] as const;
 
-/** The paths a form's fields show a problem under (the rest go into the summary): a feature's effects show theirs. */
+/** The paths a form's fields show a problem under (the rest go into the summary): a feature's name, text and effects
+ * show theirs. */
 function shownBy(draft: Draft): (path: string) => boolean {
   return (path) => {
     if (path === "name_uk" || path === "name_en" || path === "text_uk") return true;
     if (shownInFeatures(draft, path)) return true;
+    const feature = /^features\.(\d+)\.(name|text_uk)$/.exec(path);
+    if (feature) return Array.isArray(draft.features) && Number(feature[1]) < draft.features.length;
     const [root, key] = path.split(".");
     if (root === "data") return key in dataOf(draft);
     if (root === "mechanics") return key in mechanicsOf(draft);

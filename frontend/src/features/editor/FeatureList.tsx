@@ -2,10 +2,11 @@ import { useId, useRef, useState } from "react";
 
 import type { Draft } from "../../api/client";
 import { Button, Field } from "../../brand";
-import type { Errors } from "./draft";
+import { errorAt, type Errors } from "./draft";
 import { EffectsBlock } from "./effects/EffectsBlock";
 import { type Effects, effectsOf, idsOf } from "../effects/model";
-import { BoolField, BoundedIntField } from "./fields";
+import { BoolField, BoundedIntField, limited } from "./fields";
+import { MAX_NAME, MAX_TEXT } from "./limits";
 import { RULES } from "./rules";
 
 /** How many uses grow with the character (the server's `USES_SCALING`): the sheet counts at least 1. */
@@ -46,8 +47,8 @@ export function featuresOf(draft: Draft): Feature[] {
 }
 
 /** The name of a feature. The server refuses a feature without one, so a blank name is never given: the field says
- * so and gets the last name back when it is left. */
-function NameInput({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+ * so and gets the last name back when it is left. `error`: the server's problem with the name. */
+function NameInput({ value, onChange, error }: { value: string; onChange: (value: string) => void; error?: string }) {
   const [raw, setRaw] = useState(value);
   const [seen, setSeen] = useState(value);
   if (value !== seen) {
@@ -58,7 +59,7 @@ function NameInput({ value, onChange }: { value: string; onChange: (value: strin
     <Field
       label="Назва вміння"
       value={raw}
-      error={raw.trim() ? undefined : "Вміння без назви не збережеться."}
+      {...limited(raw, MAX_NAME, undefined, raw.trim() ? error : "Вміння без назви не збережеться.")}
       onChange={(event) => {
         setRaw(event.target.value);
         if (event.target.value.trim()) {
@@ -77,7 +78,8 @@ export interface FeatureListProps {
   /** The level a new feature starts at (a subclass's own level); otherwise the last feature's level, or 1. */
   firstLevel?: number | null;
   hint?: string;
-  /** The server's problems by path: a feature's effects show theirs (`features.<i>.effects…`). */
+  /** The server's problems by path: a feature's name, text and effects show theirs (`features.<i>.name`,
+   * `features.<i>.text_uk`, `features.<i>.effects…`). */
   errors?: Errors;
   /** Where the sheet says a feature's effects come from: «від підкласу «X»». */
   source?: string;
@@ -123,7 +125,11 @@ export function FeatureList({ value, onChange, firstLevel, hint, errors = {}, so
         <fieldset key={keys[index] ?? `new-${index}`} className="vo-fieldset app-feature">
           <legend className="vo-label">Вміння {index + 1}</legend>
           <div className="app-feature-head">
-            <NameInput value={feature.name} onChange={(name) => change(index, { name })} />
+            <NameInput
+              value={feature.name}
+              onChange={(name) => change(index, { name })}
+              error={errorAt(errors, `features.${index}.name`)}
+            />
             <BoundedIntField
               label="Рівень"
               bound="Рівень уміння"
@@ -139,6 +145,7 @@ export function FeatureList({ value, onChange, firstLevel, hint, errors = {}, so
             rows={4}
             label="Опис"
             value={feature.text_uk}
+            {...limited(feature.text_uk, MAX_TEXT, undefined, errorAt(errors, `features.${index}.text_uk`))}
             onChange={(event) => change(index, { text_uk: event.target.value })}
           />
           <BoolField

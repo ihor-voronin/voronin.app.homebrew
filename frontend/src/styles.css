@@ -221,6 +221,33 @@
   color: var(--ink-muted);
 }
 
+/* How full a limited field is (`fields/Limit.tsx`), in its hint: the limit in words, the count at the end of the line;
+   from 90 % in the warning colour, past the limit in the error colour (the field then has its error too). */
+.app-counter-hint {
+  display: block;
+}
+
+.app-counter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+}
+
+.app-counter-count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-counter[data-state="near"] .app-counter-count {
+  color: var(--warn);
+}
+
+.app-counter[data-state="over"] .app-counter-count {
+  color: var(--danger);
+  font-weight: 600;
+}
+
 .app-more > summary {
   cursor: pointer;
   color: var(--ink-muted);

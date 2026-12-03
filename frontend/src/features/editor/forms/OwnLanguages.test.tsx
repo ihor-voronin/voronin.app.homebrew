@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
 
+import { counterOf } from "../../../test/limits";
 import { renderAt } from "../../../test/render";
 import type { Errors } from "../draft";
 import { HintedLanguagePicks, OwnLanguages } from "./OwnLanguages";
@@ -37,6 +38,8 @@ describe("OwnLanguages («Свої мови»)", () => {
     await userEvent.type(row.getByLabelText("Назва англійською"), "Machine Speech");
 
     expect(last()).toEqual([{ name_uk: "машинна мова", name_en: "Machine Speech" }]);
+    expect(row.getByLabelText("Назва англійською")).toHaveAttribute("maxlength", "60");
+    expect(counterOf(row.getByLabelText("Назва англійською")).textContent).toContain("14 / 60");
   });
 
   it("takes a language out, and the field out of the draft with the last one", async () => {
