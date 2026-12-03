@@ -27,8 +27,8 @@ in italics or starred (`*magic weapon*`, Open5e's mark), as a link, before «spe
 school: «a divination or transmutation spell»), or as a whole item of a list of spells to its clause's end: after
 «cast» («cast cure wounds, lesser restoration, or protection from poison»), after «spells …:» and «spells like»; a
 name of two words or more also after «such as» or «enchanted with», in title case as dnd writes it (`Magic Weapon`)
-and in sentence case at a sentence's start before a verb («Remove curse functions …»). Never as a plain phrase («this
-magic weapon», «the plant growth»).
+(not inside a longer capitalised name: «Mass Faerie Fire») and in sentence case at a sentence's start before a verb
+(«Remove curse functions …»). Never as a plain phrase («this magic weapon», «the plant growth»).
 """
 
 import argparse
@@ -565,7 +565,10 @@ class _Mention:
             return 0
         spans = [span for span, named in lists if not (named and self.one_word)]
         spoken = [found.span() for found in self.spoken.finditer(text)]
-        titled = {found.span() for found in self.title.finditer(text)} if self.title else set()
+        titled = set()
+        for found in self.title.finditer(text) if self.title else ():
+            if not _inside_a_name(text, *found.span()):
+                titled.add(found.span())
         found = 0
         for written in self.anywhere.finditer(text):
             start, end = written.span()
@@ -585,6 +588,16 @@ class _Mention:
                 if (not before or ITEM_BEFORE.search(before)) and (not self.one_word or ITEM_AFTER.match(text, end)):
                     return True
         return False
+
+
+#: A capitalised word right before or after a title-case name, on its line: the name is part of a longer one
+#: («Conjure Fey Hound», «Mass Faerie Fire», «Red Dragon’s Breath»).
+CAPITAL_BEFORE = re.compile(r"[A-Z][\w’'-]*[ \t]+$")
+CAPITAL_AFTER = re.compile(r"[ \t]+[A-Z]")
+
+
+def _inside_a_name(text: str, start: int, end: int) -> bool:
+    return bool(CAPITAL_BEFORE.search(text, max(0, start - 40), start) or CAPITAL_AFTER.match(text, end))
 
 
 def _needle(text: str) -> str:

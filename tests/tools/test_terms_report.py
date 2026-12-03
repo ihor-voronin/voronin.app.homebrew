@@ -250,6 +250,23 @@ def test_a_multi_word_spell_counts_written_as_a_name(english):
     assert mentions("Magic Weapon", english) == 1
 
 
+@pytest.mark.parametrize(
+    ("name", "english"),
+    [
+        ("Conjure Fey", "Conjure Fey Hound You summon a fey hound."),
+        ("Faerie Fire", "Mass Faerie Fire You can place up to three motes."),
+        ("Life Transference", "Life Transference Arrow You create a glowing arrow."),
+        ("Dragon’s Breath", "Red Dragon’s Breath (Very Rare). This firework explodes."),
+    ],
+)
+def test_title_case_inside_a_longer_capitalised_name_is_no_mention(name, english):
+    assert mentions(name, english) == 0
+
+
+def test_title_case_as_a_heading_is_a_mention():
+    assert mentions("Fog Cloud", "The gas dissipates. Fog Cloud. While holding the wand, you can cast it.") == 1
+
+
 def test_a_spell_counts_by_its_srd_name_too():
     assert mentions("Evard’s Black Tentacles", "Evard’s Black Tentacles and Black Tentacles") == 2
 

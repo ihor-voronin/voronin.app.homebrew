@@ -291,6 +291,7 @@ before «spell», «cantrip» or «(N charges)» (`frostbite* (5 charges)` too),
 («a true resurrection or wish spell»; a school, «a divination or transmutation spell», is none), or as a whole item of
 a list of spells up to its clause's end — after «cast» («cast cure wounds, lesser restoration, or protection from
 poison»), «spells …:» («the following spells: daylight, bless, …») and «spells like»; a name of two words or more
-also after «such as» and «enchanted with», in title case as dnd writes it (`Magic Weapon`) and in sentence case at a
-sentence's start before a verb («Remove curse functions …»). A plain phrase is no mention: «this magic weapon», «the
-plant growth» are not the spells. Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.
+also after «such as» and «enchanted with», in title case as dnd writes it (`Magic Weapon`; not inside a longer
+capitalised name, «Mass Faerie Fire», «Conjure Fey Hound») and in sentence case at a sentence's start before a verb
+(«Remove curse functions …»). A plain phrase is no mention: «this magic weapon», «the plant growth» are not the
+spells. Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.
