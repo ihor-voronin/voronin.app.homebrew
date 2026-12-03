@@ -81,6 +81,13 @@ describe("parseMarkdown", () => {
     ]);
   });
 
+  it("a line right after an item that is not indented is a paragraph of its own (as the imported texts mean it)", () => {
+    expect(parseMarkdown("* поле;\n* сад.\nЖиві істоти відпочивають.")).toEqual([
+      { kind: "list", ordered: false, start: 1, items: [["поле;"], ["сад."]] },
+      { kind: "paragraph", content: ["Живі істоти відпочивають."] },
+    ]);
+  });
+
   it("numbered lists keep their first number", () => {
     expect(parseMarkdown("3. **Три**\n4. чотири\n- окремий")).toEqual([
       { kind: "list", ordered: true, start: 3, items: [[{ kind: "strong", children: ["Три"] }], ["чотири"]] },

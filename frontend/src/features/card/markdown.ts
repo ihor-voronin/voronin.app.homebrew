@@ -170,9 +170,11 @@ function readList(lines: string[], start: number, result: Block[]): number {
       const after = next < lines.length ? ITEM.exec(lines[next]) : null;
       if (!after || RULE.test(lines[next]) || (after[1] !== undefined) !== ordered) break;
       index = next; // a blank line between the items of one list
-    } else {
-      items[items.length - 1] += `\n${lines[index].trim()}`; // the item's text goes on
+    } else if (/^\s/.test(lines[index])) {
+      items[items.length - 1] += `\n${lines[index].trim()}`; // an indented line: the item's text goes on
       index++;
+    } else {
+      break; // not indented: in the imported texts that is a new paragraph after the list
     }
   }
   result.push({
