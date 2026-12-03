@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tools.open5e import terms_report
 from tools.open5e.common import REPO
 from tools.open5e.terms_report import (
     Batch,
@@ -302,3 +303,18 @@ def test_command_writes_the_report_and_refreshes(tmp_path, capsys):
     assert main([*argv, "--referenced"]) == 0
     assert "  referenced: 2\n" in terms.read_text(encoding="utf-8")
     assert "Arcane Lock: 16 → 2" in capsys.readouterr().out
+
+
+# --- the committed report -------------------------------------------------------------------------------------------
+
+
+def test_the_committed_report_is_current():
+    """content/open5e/terms-report.md is what the generator writes from the committed table, notes and batches (about
+    10 s: every batch, every term)."""
+    rendered = render(
+        count_terms(load_terms(terms_report.TERMS), read_batches(terms_report.OUT_DIR)),
+        terms_report.NOTES.read_text(encoding="utf-8"),
+    )
+    assert rendered.encode("utf-8") == terms_report.REPORT.read_bytes(), (
+        "content/open5e/terms-report.md is stale: run `uv run python -m tools.open5e.terms_report`"
+    )

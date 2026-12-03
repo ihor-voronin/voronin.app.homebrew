@@ -263,7 +263,9 @@ uv run python -m tools.open5e.terms_report --referenced  # refreshes dnd_spells[
 `dnd_spells`), how many records count, how often the canon already stands in them and how often each variant still
 does, in which word forms and batches; a table of the largest differences on top, the terms without one after, and
 the hand-written notes `translation/terms-report-notes.md` appended verbatim (edit them there, never in the report).
-The same files give the same bytes; regenerate after a batch or the table changes. The rules:
+The same files give the same bytes; regenerate after a batch, the table or the notes change
+(`test_the_committed_report_is_current` in `tests/tools/test_terms_report.py`, run in CI, fails on a stale report). The
+rules:
 
 - A record counts for a term only if its English text (the fields `check.py` reads as text, `record_texts`) has the
   term's `en`: split at `;` and ` / `, a parenthesis dropped (one holding `;` gives more alternatives), whole words,
