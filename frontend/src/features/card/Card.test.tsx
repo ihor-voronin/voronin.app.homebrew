@@ -89,6 +89,12 @@ describe("«Мови»: the same line as the PNG card", () => {
     expect(facts(input)).toEqual([{ label: "Мови", value: "Common" }]);
   });
 
+  it("a stray string named like an object's own property is shown as it is", () => {
+    const input = { category: "species", data: {}, mechanics: { languages: ["toString", "common"] }, languageLabels: LABELS };
+
+    expect(facts(input)).toEqual([{ label: "Мови", value: "ToString, спільна" }]);
+  });
+
   it("other kinds never say languages", () => {
     expect(facts({ category: "feat", data: {}, mechanics: LANGUAGES, languageLabels: LABELS })).toEqual([]);
   });

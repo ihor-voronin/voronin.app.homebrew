@@ -145,9 +145,9 @@ function rowTags(item: CatalogItem) {
   );
 }
 
-/** What the reader can do with the library from a row: nothing yet (`null`: who they are is not known), a guest's
- * sign-in link, or the signed-in player's library state of each entry. */
-type RowLibrary = { here: string; stateOf: (id: string) => LibraryState | "guest" } | null;
+/** What the reader can do with the library from a row: a guest's sign-in link, or the signed-in player's library state
+ * of each entry (`pending`, a waiting button, while who they are or their library is not known yet). */
+type RowLibrary = { here: string; stateOf: (id: string) => LibraryState | "guest" };
 
 /**
  * One result: its name is the link to the card, stretched over the whole row, so the author's name in the line can be
@@ -156,11 +156,9 @@ type RowLibrary = { here: string; stateOf: (id: string) => LibraryState | "guest
 function ResultRow({ item, labels, library }: { item: CatalogItem; labels: PreviewLabels; library: RowLibrary }) {
   const titleId = useId();
   const tags = rowTags(item);
-  const state = library?.stateOf(item.id);
+  const state = library.stateOf(item.id);
   const save =
-    library && state && state !== "created" ? (
-      <LibraryButton id={item.id} describedBy={titleId} state={state} here={library.here} />
-    ) : null;
+    state !== "created" ? <LibraryButton id={item.id} describedBy={titleId} state={state} here={library.here} /> : null;
   return (
     <li className="vo-row app-result">
       <span className="vo-row-main">
@@ -258,16 +256,22 @@ export function CatalogPage() {
   const here = `/catalog${catalogQuery(params)}`;
   const guest = !me.isPending && !me.data;
   // The whole library in one request (the card page's query, so a save there or here is seen in both), never one per row.
-  const library = useQuery({ queryKey: ["library"], queryFn: getLibrary, enabled: Boolean(me.data), retry: false });
+  // 30 s: paging and filtering do not ask again; a save here invalidates it.
+  const library = useQuery({
+    queryKey: ["library"],
+    queryFn: getLibrary,
+    enabled: Boolean(me.data),
+    retry: false,
+    staleTime: 30_000,
+  });
   const origins = new Map<string, LibraryState>(
     (library.data ?? []).map((entry) => [entry.id, entry.origin === "created" ? "created" : "saved"]),
   );
-  const rowLibrary: RowLibrary = me.isPending
-    ? null
-    : {
-        here,
-        stateOf: (id) => (guest ? "guest" : library.isPending ? "pending" : (origins.get(id) ?? "none")),
-      };
+  // While who the reader is loads, every row holds a waiting button: no shift when it turns into a link or a state.
+  const rowLibrary: RowLibrary = {
+    here,
+    stateOf: (id) => (me.isPending ? "pending" : guest ? "guest" : library.isPending ? "pending" : (origins.get(id) ?? "none")),
+  };
   const phrases = phraseFilters(params.q, params.kind, params);
   // The author's name from the results; «цей автор» while they are not known (loading, none, an error).
   const authorName = params.author

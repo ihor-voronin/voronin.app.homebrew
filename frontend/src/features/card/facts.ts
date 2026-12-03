@@ -179,7 +179,7 @@ export function facts({ category, data, mechanics, languageLabels }: FactsInput)
 export function languagesText(mechanics: Data, labels: Record<string, string>): string | null {
   const parts = list(mechanics.languages)
     .filter(filled)
-    .map((key) => (labels[key] ?? key).trim());
+    .map((key) => (Object.hasOwn(labels, key) ? labels[key] : key).trim());
   for (const own of list(mechanics.languages_custom)) {
     const name = field(own, "name_uk");
     if (filled(name)) parts.push(name.trim());

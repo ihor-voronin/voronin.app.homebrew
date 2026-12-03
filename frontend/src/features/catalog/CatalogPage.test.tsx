@@ -755,7 +755,7 @@ describe("CatalogPage «+ До бібліотеки»", () => {
 
     const link = await screen.findByRole("link", { name: "Іскристий ланцюг" });
     const add = await within(rowOf(link)).findByRole("button", { name: "До бібліотеки" });
-    expect(add).toBeEnabled();
+    expect(add).not.toHaveAttribute("aria-disabled");
     expect(add).toHaveAccessibleDescription("Іскристий ланцюг");
     expect(add).toHaveTextContent(/^\+ До бібліотеки/);
     expect(link.contains(add)).toBe(false);
@@ -778,7 +778,7 @@ describe("CatalogPage «+ До бібліотеки»", () => {
     });
 
     const first = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
-    expect(await within(first).findByRole("button", { name: "До бібліотеки" })).toBeEnabled();
+    expect(await within(first).findByRole("button", { name: "До бібліотеки" })).not.toHaveAttribute("aria-disabled");
     const other = rowOf(screen.getByRole("link", { name: "Жезл бурі" }));
     expect(await within(other).findByRole("button", { name: "У бібліотеці", description: "Жезл бурі" })).toBeInTheDocument();
     const own = rowOf(screen.getByRole("link", { name: "Мій щит" }));
@@ -787,20 +787,52 @@ describe("CatalogPage «+ До бібліотеки»", () => {
     expect(libraryCalls(fetchMock)).toEqual(["/api/v1/library/me"]);
   });
 
-  it("«У бібліотеці» removes the entry again, as on the card page", async () => {
+  it("the row only adds: a saved entry's «У бібліотеці» does nothing and keeps the focus", async () => {
     const user = userEvent.setup();
     const fetchMock = open({
       ...SIGNED,
       "GET /api/v1/catalog": { status: 200, body: page() },
       [LIBRARY]: { status: 200, body: { items: [saved("hb-bbbbbbbbbb", "saved")] } },
-      "DELETE /api/v1/library/hb-bbbbbbbbbb": { status: 204 },
     });
     const row = rowOf(await screen.findByRole("link", { name: "Жезл бурі" }));
+    const button = await within(row).findByRole("button", { name: "У бібліотеці", description: "Жезл бурі" });
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).not.toBeDisabled(); // focusable: never the `disabled` attribute
 
-    await user.click(await within(row).findByRole("button", { name: "У бібліотеці", description: "Жезл бурі" }));
+    await user.click(button);
+    button.focus();
+    await user.keyboard("{Enter}");
 
-    expect(await within(row).findByRole("button", { name: "До бібліотеки", description: "Жезл бурі" })).toBeInTheDocument();
-    expect(fetchMock.mock.calls.some(([url, init]) => String(url) === "/api/v1/library/hb-bbbbbbbbbb" && init?.method === "DELETE")).toBe(true);
+    expect(document.activeElement).toBe(button);
+    expect(within(row).getByRole("button", { name: "У бібліотеці" })).toBe(button);
+    expect(fetchMock.mock.calls.filter(([, init]) => init?.method && init.method !== "GET")).toEqual([]);
+  });
+
+  it("Enter saves and the focus stays on the row's button while it saves and after", async () => {
+    const user = userEvent.setup();
+    let answer: (value: Response) => void = () => undefined;
+    const base = open({
+      ...SIGNED,
+      "GET /api/v1/catalog": { status: 200, body: page() },
+      [LIBRARY]: { status: 200, body: { items: [] } },
+    }) as unknown as typeof fetch;
+    vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
+      init?.method === "POST" ? new Promise<Response>((resolve) => (answer = resolve)) : base(input, init),
+    );
+    const row = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
+    const button = await within(row).findByRole("button", { name: "До бібліотеки" });
+    await waitFor(() => expect(button).not.toHaveAttribute("aria-disabled"));
+
+    button.focus();
+    await user.keyboard("{Enter}");
+
+    await waitFor(() => expect(button).toHaveAttribute("aria-busy", "true"));
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(document.activeElement).toBe(button);
+    await user.keyboard("{Enter}"); // a second press while it saves sends nothing more
+    answer(new Response(null, { status: 204 }));
+    await waitFor(() => expect(button).toHaveTextContent("У бібліотеці"));
+    expect(document.activeElement).toBe(button);
   });
 
   it("a guest gets a link to sign in that comes back to the same catalog address", async () => {
@@ -835,7 +867,8 @@ describe("CatalogPage «+ До бібліотеки»", () => {
     expect(await within(first).findByText("Запис більше недоступний.")).toBeInTheDocument();
     expect(await within(other).findByText("Не вдалося зберегти. Спробуйте ще раз.")).toBeInTheDocument();
     expect(within(first).getByRole("link", { name: "Іскристий ланцюг" })).toHaveAttribute("href", "/e/hb-aaaaaaaaaa");
-    expect(within(first).getByRole("button", { name: "До бібліотеки" })).toBeEnabled();
+    expect(within(first).getByRole("button", { name: "До бібліотеки" })).not.toHaveAttribute("aria-disabled");
+    expect(within(first).getByRole("status")).toHaveTextContent("Запис більше недоступний.");
   });
 
   it("no connection: says so in the row", async () => {
@@ -877,7 +910,7 @@ describe("CatalogPage «+ До бібліотеки»", () => {
     goto.mockRestore();
   });
 
-  it("while the library loads the button waits, disabled", async () => {
+  it("while the library loads the button waits (aria-disabled, still focusable)", async () => {
     let answer: (value: Response) => void = () => undefined;
     const base = open({ ...SIGNED, "GET /api/v1/catalog": { status: 200, body: page() } }) as unknown as typeof fetch;
     vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
@@ -885,8 +918,24 @@ describe("CatalogPage «+ До бібліотеки»", () => {
     );
     const row = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
 
-    expect(await within(row).findByRole("button", { name: "До бібліотеки" })).toBeDisabled();
+    expect(await within(row).findByRole("button", { name: "До бібліотеки" })).toHaveAttribute("aria-disabled", "true");
     answer(new Response(JSON.stringify({ items: [] }), { status: 200, headers: { "Content-Type": "application/json" } }));
-    await waitFor(() => expect(within(row).getByRole("button", { name: "До бібліотеки" })).toBeEnabled());
+    await waitFor(() => expect(within(row).getByRole("button", { name: "До бібліотеки" })).not.toHaveAttribute("aria-disabled"));
+  });
+
+  it("while who the reader is loads, each row holds a waiting button (no shift when it becomes a link)", async () => {
+    const base = stubApi({ "GET /api/v1/catalog": { status: 200, body: page() } }) as unknown as typeof fetch;
+    vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input) === "/api/v1/me" ? new Promise<Response>(() => undefined) : base(input, init),
+    );
+    renderAt(
+      <Routes>
+        <Route path="/catalog" element={<CatalogPage />} />
+      </Routes>,
+      "/catalog",
+    );
+    const row = rowOf(await screen.findByRole("link", { name: "Іскристий ланцюг" }));
+
+    expect(within(row).getByRole("button", { name: "До бібліотеки" })).toHaveAttribute("aria-disabled", "true");
   });
 });

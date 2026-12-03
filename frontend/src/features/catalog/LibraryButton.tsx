@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { track } from "../../analytics";
-import { ApiError, saveToLibrary, unsave } from "../../api/client";
+import { ApiError, saveToLibrary } from "../../api/client";
 import { loginUrl } from "../../app/navigation";
 
 /** Where the signed-in player's library stands for one result: `pending` while `GET /library/me` loads, `created` for
@@ -11,18 +11,19 @@ import { loginUrl } from "../../app/navigation";
 export type LibraryState = "pending" | "created" | "saved" | "none";
 
 /** A short reason in the row; a 401 also sends the browser through sign-in (`saving` requests do), back here. */
-function failureText(error: unknown, removing: boolean): string {
+function failureText(error: unknown): string {
   if (error instanceof ApiError && error.status === 0) return "Немає зв'язку. Спробуйте ще раз.";
   if (error instanceof ApiError && error.status === 401) return "Сесія завершилася: увійдіть знову.";
   if (error instanceof ApiError && error.status === 404) return "Запис більше недоступний.";
-  return removing ? "Не вдалося прибрати. Спробуйте ще раз." : "Не вдалося зберегти. Спробуйте ще раз.";
+  return "Не вдалося зберегти. Спробуйте ще раз.";
 }
 
 /**
- * «+ До бібліотеки» at the end of a catalog result: it saves the entry (the card page's library API) and then says «У
- * бібліотеці», which removes it again, as the card page's button does. A guest gets a link to sign in that comes back
- * to `here`; the player's own entry gets nothing. It sits above the row's stretched card link (`app-result-save`), and
- * the entry's name is its description.
+ * «+ До бібліотеки» at the end of a catalog result: it saves the entry (the card page's library API) and then says «✓ У
+ * бібліотеці». The row only adds: a saved entry's button does nothing (removing is on the card page and in «Моє
+ * homebrew»). A guest gets a link to sign in that comes back to `here`; the player's own entry gets nothing. It is never
+ * `disabled` (that would drop the keyboard focus while it saves): `aria-disabled` and a guarded click instead. It sits
+ * above the row's stretched card link (`app-result-save-wrap`), and the entry's name is its description.
  */
 export function LibraryButton({
   id,
@@ -37,15 +38,15 @@ export function LibraryButton({
   here: string;
 }) {
   const client = useQueryClient();
-  // What this row did last, while the library's answer is still the one it changed (its refetch then speaks for itself).
-  const [done, setDone] = useState<{ saved: boolean; over: LibraryState | "guest" } | null>(null);
-  const saved = done && done.over === state ? done.saved : state === "saved";
-  const toggle = useMutation({
-    mutationFn: (save: boolean) => (save ? saveToLibrary(id) : unsave(id)),
-    onSuccess: (_, save) => {
+  // Saved from this row: it stays «У бібліотеці» whatever the library's refetch is still saying.
+  const [savedHere, setSavedHere] = useState(false);
+  const saved = savedHere || state === "saved";
+  const save = useMutation({
+    mutationFn: () => saveToLibrary(id),
+    onSuccess: () => {
       // The same event as the card page's: no id, no name.
-      if (save) track("library_add");
-      setDone({ saved: save, over: state });
+      track("library_add");
+      setSavedHere(true);
       void client.invalidateQueries({ queryKey: ["library"] });
     },
   });
@@ -53,21 +54,25 @@ export function LibraryButton({
   if (state === "created") return null;
   if (state === "guest") {
     return (
-      <a className="vo-btn vo-btn-secondary vo-btn-sm app-result-save" href={loginUrl(here)} aria-describedby={describedBy}>
-        <span aria-hidden="true">+ </span>До бібліотеки
-      </a>
+      <span className="app-result-save-wrap">
+        <a className="vo-btn vo-btn-secondary vo-btn-sm app-result-save" href={loginUrl(here)} aria-describedby={describedBy}>
+          <span aria-hidden="true">+ </span>До бібліотеки
+        </a>
+      </span>
     );
   }
+  const inert = saved || state === "pending" || save.isPending;
   return (
     <span className="app-result-save-wrap">
       <button
         type="button"
-        className="vo-btn vo-btn-secondary vo-btn-sm app-result-save"
-        disabled={state === "pending" || toggle.isPending}
-        aria-busy={toggle.isPending || undefined}
+        className={saved ? "vo-btn vo-btn-secondary vo-btn-sm app-result-save app-result-saved" : "vo-btn vo-btn-secondary vo-btn-sm app-result-save"}
+        aria-disabled={inert || undefined}
+        aria-busy={save.isPending || undefined}
         aria-describedby={describedBy}
-        title={saved ? "Прибрати з бібліотеки" : undefined}
-        onClick={() => toggle.mutate(!saved)}
+        onClick={() => {
+          if (!inert) save.mutate();
+        }}
       >
         {saved ? (
           <>
@@ -79,7 +84,11 @@ export function LibraryButton({
           </>
         )}
       </button>
-      {toggle.isError ? <span className="app-result-save-error">{failureText(toggle.error, toggle.variables === false)}</span> : null}
+      {save.isError ? (
+        <span className="app-result-save-error" role="status">
+          {failureText(save.error)}
+        </span>
+      ) : null}
     </span>
   );
 }
