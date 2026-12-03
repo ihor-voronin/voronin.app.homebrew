@@ -92,6 +92,91 @@ def test_markdown_is_plain_lines_with_bold_headings() -> None:
         ("Звичайний жирний курсив код.", False),
         ("• пункт", False),
     ]
+    assert layout.text_lines[1].runs == (("Звичайний ", False), ("жирний", True), (" курсив код.", False))
+
+
+def runs(text: str) -> list[tuple[tuple[str, bool], ...]]:
+    return [line.runs for line in PillowCardRenderer().layout(card(text=text)).text_lines]
+
+
+def test_bold_runs_within_a_line_with_any_marker() -> None:
+    line = (("Сила.", True), (" +1 до ", False), ("Мудрості", True), (" і ", False), ("обох", True))
+    line += ((", курсив.", False),)
+
+    assert runs("**Сила.** +1 до __Мудрості__ і ***обох***, *курсив*.") == [line]
+
+
+@pytest.mark.parametrize("text", ["2 * 3 * 4 і **без пари", "snake_case_name", "a ** b", "кінець*"])
+def test_stray_markers_stay_as_typed(text: str) -> None:
+    assert runs(text) == [((text, False),)]
+
+
+def test_links_are_their_text_and_markup_is_text() -> None:
+    assert runs("Див. **[тихий спочинок](https://api.open5e.com/spells/gentle-repose)** <b>x</b>") == [
+        (("Див. ", False), ("тихий спочинок", True), (" <b>x</b>", False)),
+    ]
+
+
+def test_wrapping_measures_each_run_in_its_own_font() -> None:
+    renderer = PillowCardRenderer()
+    text = " ".join(f"**жирне{i}** звичайне{i}" for i in range(60))
+
+    layout = renderer.layout(card(text=text))
+
+    assert len(layout.text_lines) > 3
+    assert all(renderer.line_width(line) <= layout.text_width for line in layout.text_lines)
+    assert all(len(line.runs) > 1 for line in layout.text_lines)
+    words = " ".join(line.text for line in layout.text_lines).split()
+    assert words[:4] == ["жирне0", "звичайне0", "жирне1", "звичайне1"]
+    bold = [word for line in layout.text_lines for text, is_bold in line.runs if is_bold for word in text.split()]
+    assert bold and all(word.startswith("жирне") for word in bold)
+
+
+def test_a_bold_run_draws_bold() -> None:
+    renderer = PillowCardRenderer()
+
+    assert renderer.render(card(text="**Слово** далі")) != renderer.render(card(text="Слово далі"))
+
+
+def test_a_long_bold_text_is_cut_with_an_ellipsis() -> None:
+    renderer = PillowCardRenderer()
+
+    layout = renderer.layout(card(text="**" + ("Жирне слово " * 800).strip() + "**"))
+
+    assert layout.text_lines[-1].text.endswith("…")
+    assert all(line.bottom <= layout.text_limit for line in layout.text_lines)
+    assert all(renderer.line_width(line) <= layout.text_width for line in layout.text_lines)
+    assert all(is_bold for line in layout.text_lines for _, is_bold in line.runs)
+
+
+def test_a_table_is_one_line_per_row_with_a_bold_header() -> None:
+    text = "**Зв’язок:**\n\n|К10|Зв’язок|\n|:---|---:|\n|1|**Наставник**.|\n| 2 | |\n\nПісля."
+
+    assert runs(text) == [
+        (("Зв’язок:", True),),
+        (("К10 · Зв’язок", True),),
+        (("1 · ", False), ("Наставник", True), (".", False)),
+        (("2", False),),
+        (("Після.", False),),
+    ]
+
+
+def test_a_table_header_glued_to_the_paragraph_is_split_off() -> None:
+    text = "Ціна: 1 | 2 золоті. | d6 | Слиз |\n| --- | --- |\n| 1 | Діпса |"
+
+    assert runs(text) == [
+        (("Ціна: 1 | 2 золоті.", False),),
+        (("d6 · Слиз", True),),
+        (("1 · Діпса", False),),
+    ]
+
+
+def test_lists_keep_their_numbers_and_bullets_and_a_rule_is_a_gap() -> None:
+    layout = PillowCardRenderer().layout(card(text="1. раз\n2) **два**\n\n* * *\n\n- пункт\n* інший"))
+
+    assert [line.text for line in layout.text_lines] == ["1. раз", "2) два", "• пункт", "• інший"]
+    assert layout.text_lines[1].runs == (("2) ", False), ("два", True))
+    assert layout.text_lines[2].y - layout.text_lines[1].bottom > layout.text_lines[3].y - layout.text_lines[2].bottom
 
 
 def test_long_title_wraps_and_is_cut() -> None:
