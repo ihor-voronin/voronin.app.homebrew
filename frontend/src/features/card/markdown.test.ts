@@ -127,6 +127,15 @@ describe("parseMarkdown", () => {
     expect(table).toEqual({ kind: "table", header: [["a"], ["b"]], rows: [[["1"], ["2"], ["3"]]] });
   });
 
+  it.each([
+    ["# a | b", { kind: "heading", content: ["a | b"] }],
+    ["- a | b", { kind: "list", ordered: false, start: 1, items: [["a | b"]] }],
+    ["1. a | b", { kind: "list", ordered: true, start: 1, items: [["a | b"]] }],
+    ["> a | b", { kind: "quote", blocks: [{ kind: "paragraph", content: ["a | b"] }] }],
+  ])("%s over a separator is that block, then a plain line (the PNG reads it the same)", (first, block) => {
+    expect(parseMarkdown(`${first}\n|---|---|`)).toEqual([block, { kind: "paragraph", content: ["|---|---|"] }]);
+  });
+
   it("a header without the outer pipes is a header", () => {
     const [table] = parseMarkdown("Рівень жерця | Закляття |\n|---|---|\n| 1 | світло |");
 

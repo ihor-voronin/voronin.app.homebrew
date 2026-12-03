@@ -139,7 +139,7 @@ export function parseMarkdown(source: string): Block[] {
       const inner: string[] = [];
       while (index < lines.length && QUOTE.test(lines[index])) inner.push(lines[index++].replace(QUOTES, ""));
       result.push({ kind: "quote", blocks: parseMarkdown(inner.join("\n")) });
-    } else if (tableStartsAt(lines, index)) {
+    } else if (!ITEM.test(line) && tableStartsAt(lines, index)) {
       index = readTable(lines, index, result);
     } else {
       index = readList(lines, index, result);
