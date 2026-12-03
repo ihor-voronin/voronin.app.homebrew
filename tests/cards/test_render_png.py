@@ -9,7 +9,14 @@ from PIL import Image, ImageDraw
 from homebrew.cards.domain.card import CardContent
 from homebrew.cards.domain.facts import facts, footer, subtitle
 from homebrew.cards.infrastructure.markdown_text import cells, glued_splits, inline_runs, unglued
-from homebrew.cards.infrastructure.pillow_renderer import HEIGHT, WIDTH, PillowCardRenderer, load_font
+from homebrew.cards.infrastructure.pillow_renderer import (
+    HEIGHT,
+    WIDTH,
+    PillowCardRenderer,
+    _clean,
+    _drawable,
+    load_font,
+)
 
 SPELL = {
     "level": 2,
@@ -84,6 +91,44 @@ def test_cyrillic_and_emoji_render() -> None:
         missing = glyph(font, "\U0001f409")
         for letter in "єїіґЄЇІҐ":
             assert glyph(font, letter) != missing
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("a" + "\u0301" * 20, "a\u0301\u0301"),  # a stack of marks: two stay
+        ("за\u0301мок и\u0306", "за\u0301мок и\u0306"),  # the stress mark and a decomposed «й» stay
+        ("x\u0301\u0302\u0303y\u0301\u20dd\u20dd", "x\u0301\u0302y\u0301\u20dd"),  # the count starts again at a base
+        ("\u0301\u0301\u0301 a", "\u0301\u0301 a"),  # marks with no base
+        ("a\u0301\u200b\u0301\u0301", "a\u0301\u0301"),  # an invisible format char between them does not reset
+    ],
+)
+def test_combining_marks_are_capped_at_two_per_character(text: str, expected: str) -> None:
+    assert _clean(text) == expected
+
+
+def test_a_stack_of_combining_marks_anywhere_on_the_card_draws_no_giant_bitmap() -> None:
+    """With libraqm (Linux) a base letter under 20 000 marks lays out as a glyph 70 000 px tall, a bitmap of
+    260 megapixels: Pillow refuses it, and in 160 MiB it would not fit anyway."""
+    stack = "a" + "\u0301" * 19_990
+    content = card(
+        text=stack,
+        name=stack,
+        author=stack,
+        credit="OGL-1.0a · " + stack,
+        data={**SPELL, "casting_time": stack},
+    )
+
+    png = PillowCardRenderer().render(content)
+
+    assert Image.open(io.BytesIO(png)).size == (WIDTH, HEIGHT)
+
+
+def test_a_string_too_large_to_draw_safely_is_not_drawn() -> None:
+    font = load_font("sans", False, 26)
+
+    assert _drawable("Слово з на\u0301голосом", font) == "Слово з на\u0301голосом"
+    assert _drawable("x" * 5000, font) is None  # wider than the card: never rendered as one bitmap
 
 
 def test_markdown_is_plain_lines_with_bold_headings() -> None:
@@ -207,7 +252,7 @@ ADVERSARIAL = {
     "link openings": "[a](" * 5000,
     "a bracket and a long word": "[" + "a" * 19990,
     "a separator with spaces": "a|b\n|-" + " " * 19990 + "x",
-    "combining marks": "a" + "́" * 19990,
+    "combining marks": "a" + "\u0301" * 19990,
     "a deep quote": ">" * 19990 + " x",
 }
 

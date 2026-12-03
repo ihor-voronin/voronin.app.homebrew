@@ -115,28 +115,35 @@ class PillowCardRenderer:
         image = Image.new("RGB", (WIDTH, HEIGHT), BG)
         draw = ImageDraw.Draw(image)
         _frame(draw)
-        draw.text((LEFT, SUBTITLE_Y), layout.subtitle, font=load_font("sans", True, 24), fill=ACCENT)
+
+        def text(xy: tuple[float, float], value: str, font: ImageFont.FreeTypeFont, fill: str) -> None:
+            """Every string of the card is drawn through here: only what `_drawable` allows."""
+            safe = _drawable(value, font)
+            if safe:
+                draw.text(xy, safe, font=font, fill=fill)
+
+        text((LEFT, SUBTITLE_Y), layout.subtitle, load_font("sans", True, 24), ACCENT)
         title = load_font("title", True, 54)
-        for text, y in zip(layout.title_lines, layout.title_ys, strict=True):
-            draw.text((LEFT, y), text, font=title, fill=INK)
+        for line_text, y in zip(layout.title_lines, layout.title_ys, strict=True):
+            text((LEFT, y), line_text, title, INK)
         for y in layout.rule_ys:
             draw.line((LEFT, y, RIGHT, y), fill=LINE, width=2)
         label_font, value_font = load_font("sans", False, 24), load_font("sans", True, 24)
         for fact in layout.fact_lines:
             if fact.label is not None:
-                draw.text((LEFT, fact.y), fact.label, font=label_font, fill=MUTED)
-            draw.text((layout.fact_x, fact.y), fact.text, font=value_font, fill=INK)
+                text((LEFT, fact.y), fact.label, label_font, MUTED)
+            text((layout.fact_x, fact.y), fact.text, value_font, INK)
         for line in layout.text_lines:
             x: float = line.x
-            for text, bold in line.runs:
+            for run, bold in line.runs:
                 font = load_font("sans", bold, 26)
-                draw.text((x, line.y), text, font=font, fill=ACCENT if line.heading else INK)
-                x += font.getlength(text)
+                text((x, line.y), run, font, ACCENT if line.heading else INK)
+                x += font.getlength(run)
         footer_font = load_font("sans", False, 22)
         if layout.credit is not None:
-            draw.text((LEFT, CREDIT_Y), layout.credit, font=footer_font, fill=MUTED)
+            text((LEFT, CREDIT_Y), layout.credit, footer_font, MUTED)
         draw.line((LEFT, FOOTER_RULE_Y, RIGHT, FOOTER_RULE_Y), fill=ACCENT, width=2)
-        draw.text((LEFT, FOOTER_Y), _cut(layout.footer, footer_font, TEXT_WIDTH), font=footer_font, fill=MUTED)
+        text((LEFT, FOOTER_Y), _cut(layout.footer, footer_font, TEXT_WIDTH), footer_font, MUTED)
         out = io.BytesIO()
         image.save(out, "PNG")
         return out.getvalue()
@@ -183,7 +190,7 @@ class PillowCardRenderer:
         text_lines = _text_lines(card.text, y + 22, text_limit)
         credit = None if card.credit is None else _cut(_clean(card.credit), load_font("sans", False, 22), TEXT_WIDTH)
         return Layout(
-            subtitle=subtitle(card),
+            subtitle=_clean(subtitle(card)),
             title_lines=title_lines,
             title_ys=title_ys,
             rule_ys=rule_ys,
@@ -192,7 +199,7 @@ class PillowCardRenderer:
             text_lines=text_lines,
             text_width=TEXT_WIDTH,
             text_limit=text_limit,
-            footer=footer(card),
+            footer=_clean(footer(card)).replace("\n", " "),  # the author's name is the author's text too
             credit=credit,
         )
 
@@ -215,10 +222,45 @@ def sorted_box(x0: int, y0: int, x1: int, y1: int) -> tuple[int, int, int, int]:
 # --- text ----------------------------------------------------------------------------------
 
 
+#: Combining marks (Mn, Me) kept on one character: enough for Ukrainian (a decomposed «й», the stress mark) and Latin.
+#: With libraqm (Linux) a letter under a long stack of them lays out as one glyph thousands of pixels tall, and Pillow
+#: renders a drawn string as one bitmap of its box first: 20 000 marks asked for 260 megapixels.
+MAX_MARKS = 2
+
+
 def _clean(text: str) -> str:
-    """No control or invisible format characters (they draw as boxes or break measuring); tabs become spaces."""
+    """No control or invisible format characters (they draw as boxes or break measuring); tabs become spaces; at most
+    `MAX_MARKS` combining marks on a character, the rest dropped."""
     text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\t", " ")
-    return "".join(ch for ch in text if ch == "\n" or unicodedata.category(ch) not in ("Cc", "Cf", "Cs"))
+    kept: list[str] = []
+    marks = 0
+    for char in text:
+        category = unicodedata.category(char)
+        if char != "\n" and category in ("Cc", "Cf", "Cs"):
+            continue
+        if category in ("Mn", "Me"):
+            marks += 1
+            if marks > MAX_MARKS:
+                continue
+        else:
+            marks = 0
+        kept.append(char)
+    return "".join(kept)
+
+
+def _drawable(text: str, font: ImageFont.FreeTypeFont) -> str | None:
+    """`text` as it may be drawn, or None: Pillow renders a string as one bitmap of its box, so a box wider than the
+    card or taller than three font sizes (a layout this card never makes) is drawn without its combining marks, and
+    not at all if that does not help. Measuring the box allocates nothing."""
+
+    def fits(candidate: str) -> bool:
+        left, top, right, bottom = font.getbbox(candidate)
+        return right - left <= WIDTH and bottom - top <= 3 * font.size
+
+    if fits(text):
+        return text
+    bare = "".join(char for char in text if unicodedata.category(char) not in ("Mn", "Me"))
+    return bare if fits(bare) else None
 
 
 #: Its closing `#`s are cut in code (`_heading`): a lazy group before `\s*#*\s*$` backtracks cubically.
