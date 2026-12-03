@@ -178,6 +178,15 @@ describe("Card", () => {
     expect(body.textContent).not.toMatch(/\*|\||\]\(/);
   });
 
+  it("a quote 8 000 levels deep renders as one quote", () => {
+    const { container } = render(
+      <Card compendium={{ category: "feat", name_uk: "Дар", text_uk: ">".repeat(8000) + " x", data: {} }} mechanics={null} author={null} version={1} />,
+    );
+
+    expect(container.querySelectorAll("blockquote")).toHaveLength(1);
+    expect(container.querySelector("blockquote")).toHaveTextContent("x");
+  });
+
   it("markup in the text stays visible text, never HTML", () => {
     const text = "<script>alert(1)</script> <b>жирний</b> 2 * 3 * 4 **без пари";
     const { container } = render(

@@ -184,4 +184,30 @@ describe("parseMarkdown", () => {
     expect(parseMarkdown("  \n\n")).toEqual([]);
     expect(parseMarkdown("а\r\nб")).toEqual([{ kind: "paragraph", content: ["а\nб"] }]);
   });
+
+  it("nested quotes read as one quote, however deep: no recursion per level", () => {
+    expect(parseMarkdown("> a\n>> b\n> > c")).toEqual([{ kind: "quote", blocks: [{ kind: "paragraph", content: ["a\nb\nc"] }] }]);
+    expect(parseMarkdown(">".repeat(8000) + " x")).toEqual([{ kind: "quote", blocks: [{ kind: "paragraph", content: ["x"] }] }]);
+  });
+
+  it("a list item with no text shows nothing; a numbered list starts at its first item with text", () => {
+    expect(parseMarkdown("- \n- пункт\n\n1. \n2. два\n3. три")).toEqual([
+      { kind: "list", ordered: false, start: 1, items: [["пункт"]] },
+      { kind: "list", ordered: true, start: 2, items: [["два"], ["три"]] },
+    ]);
+    expect(parseMarkdown("- \n* ")).toEqual([]);
+  });
+
+  it("crafted long texts parse in near linear time (90 k characters: quadratic took ~10 s)", () => {
+    for (const text of ["a* ".repeat(30_000), "a_ ".repeat(30_000), "*a ".repeat(30_000), "*a a* **b ".repeat(9_000)]) {
+      const started = performance.now();
+      parseInline(text);
+      expect(performance.now() - started).toBeLessThan(2_000);
+    }
+    const started = performance.now();
+    const [paragraph, table] = parseMarkdown("x |".repeat(30_000) + "\n|---|---|");
+    expect(performance.now() - started).toBeLessThan(2_000);
+    expect(paragraph.kind).toBe("paragraph");
+    expect(table).toEqual({ kind: "table", header: [["x"], ["x"]], rows: [] });
+  });
 });
