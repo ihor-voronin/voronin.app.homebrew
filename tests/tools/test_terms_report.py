@@ -2,12 +2,20 @@
 several forms and two batches, a variant the term's `context` allows in one phrase, a record whose English lacks the
 term, a spell, and two dnd spells to refresh."""
 
+import os
 import shutil
+import stat
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
+from tools.open5e.common import REPO
 from tools.open5e.terms_report import (
+    Record,
+    Term,
+    _Matcher,
     count_terms,
     english_pattern,
     load_terms,
@@ -90,6 +98,29 @@ def test_english_alternatives_and_plurals():
     assert english_pattern("Quarterstaff", any_case=True).search("a quarterstaff")
 
 
+def matcher(en: str, section: str = "terms") -> _Matcher:
+    return _Matcher(Term("test", en, en, "лема", (), "", section))
+
+
+@pytest.mark.parametrize(
+    ("en", "section", "english"),
+    [
+        ("monstrosity", "terms", "It works on beasts and monstrosities."),
+        ("<Name> Domain Spells; Circle Spells; Oath Spells", "terms", "**Wind Domain Spells (table)**"),
+        ("Identify", "dnd_spells", "The rod identifies the item."),
+    ],
+)
+def test_a_record_the_english_pattern_matches_counts(en, section, english):
+    """The quick text check before the pattern never drops a record the pattern itself matches."""
+    found = matcher(en, section)
+    assert found.english.search(english)
+    assert found.counts_for(Record("key", (english,), ("текст",)))
+
+
+def test_a_record_without_the_term_does_not_count():
+    assert not matcher("monstrosity").counts_for(Record("key", ("A monster.",), ("текст",)))
+
+
 # --- counts ---------------------------------------------------------------------
 
 
@@ -152,11 +183,16 @@ def test_report_terms_without_differences_and_notes(report):
     assert report.endswith("## Нотатки вручну\n\nЦей розділ переноситься у звіт дослівно.\n")
 
 
-def test_report_is_deterministic():
-    terms = load_terms(TERMS)
-    notes = NOTES.read_text(encoding="utf-8")
-    first = render(count_terms(terms, read_batches(CONTENT)), notes)
-    assert render(count_terms(terms, read_batches(CONTENT)), notes) == first
+def test_report_bytes_do_not_depend_on_the_hash_seed(tmp_path):
+    """Two processes with different string hashing (set and dict order of strings) write the same bytes."""
+    written = []
+    for seed in ("0", "1"):
+        out = tmp_path / f"report-{seed}.md"
+        args = ["--terms", str(TERMS), "--notes", str(NOTES), "--content", str(CONTENT), "--out", str(out)]
+        env = {**os.environ, "PYTHONHASHSEED": seed}
+        subprocess.run([sys.executable, "-m", "tools.open5e.terms_report", *args], cwd=REPO, env=env, check=True)
+        written.append(out.read_bytes())
+    assert written[0] == written[1]
 
 
 # --- referenced -------------------------------------------------------------------
@@ -172,6 +208,26 @@ def test_refresh_referenced_edits_only_the_counts():
     text = TERMS.read_text(encoding="utf-8")
     refreshed = refresh_referenced(text, {"Arcane Lock": 2, "Wish": 1})
     assert refreshed == text.replace("  referenced: 16\n", "  referenced: 2\n")
+
+
+def test_refresh_referenced_refuses_an_entry_without_the_line():
+    text = TERMS.read_text(encoding="utf-8").replace("  referenced: 1\n", "")
+    with pytest.raises(ValueError, match="Wish"):
+        refresh_referenced(text, {"Arcane Lock": 2, "Wish": 2})
+
+
+def test_refresh_leaves_the_file_alone_when_nothing_changes(tmp_path, capsys):
+    terms = tmp_path / "terms.yml"
+    shutil.copy(TERMS, terms)
+    argv = ["--terms", str(terms), "--content", str(CONTENT), "--referenced"]
+    assert main(argv) == 0
+    capsys.readouterr()
+    terms.chmod(stat.S_IREAD)  # a write now fails
+    try:
+        assert main(argv) == 0
+    finally:
+        terms.chmod(stat.S_IREAD | stat.S_IWRITE)
+    assert "referenced: без змін" in capsys.readouterr().out
 
 
 def test_command_writes_the_report_and_refreshes(tmp_path, capsys):

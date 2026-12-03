@@ -168,13 +168,30 @@ def english_pattern(en: str, any_case: bool = False) -> re.Pattern[str]:
             pattern = pattern[:-1] + "(?:y|ie)"  # monstrosity, monstrosities
         return pattern if word[:1].isupper() and not any_case else f"(?i:{pattern})"
 
-    alternatives = []
+    alternatives = [r"[\s-]+".join(word_pattern(word) for word in words) for words in _english_words(en)]
+    body = "|".join(alternatives) or r"(?!)"
+    return re.compile(rf"(?<!\w)(?:{body})(?:e?s|{APOSTROPHES}s|s{APOSTROPHES})?(?!\w)")
+
+
+def _english_words(en: str) -> list[list[str]]:
+    """The words of each English alternative, as `english_pattern` matches them (`<placeholders>` and `…` out)."""
+    found = []
     for one in _alternatives(en):
         words = re.findall(r"\w+(?:['’]\w+)*", re.sub(r"<[^>]*>|…", " ", one))
         if words:
-            alternatives.append(r"[\s-]+".join(word_pattern(word) for word in words))
-    body = "|".join(alternatives) or r"(?!)"
-    return re.compile(rf"(?<!\w)(?:{body})(?:e?s|{APOSTROPHES}s|s{APOSTROPHES})?(?!\w)")
+            found.append(words)
+    return found
+
+
+def english_prefilter(en: str) -> list[str]:
+    """Lowercase text one of which any English text `english_pattern(en)` matches holds: each alternative's first
+    word up to its first apostrophe, a final `y` dropped (`monstrosit` is in «monstrosities»). Cheaper than the
+    pattern, never stricter."""
+    found = []
+    for words in _english_words(en):
+        first = re.split(r"['’]", words[0].lower())[0]
+        found.append(first[:-1] if first.endswith("y") else first)
+    return found
 
 
 # --- the table and the batches ------------------------------------------------------------------------------------
@@ -315,7 +332,7 @@ class _Matcher:
     def __init__(self, term: Term) -> None:
         self.term = term
         self.english = english_pattern(term.en, any_case=term.section != "terms" or term.group in ANY_CASE_GROUPS)
-        self.english_words = [word.lower() for one in _alternatives(term.en) for word in re.findall(r"\w+", one)[:1]]
+        self.english_words = english_prefilter(term.en)
         #: (lemma, its pattern, index: -1 the canon, else the variant's).
         self.lemmas = [(lemma, term_pattern(lemma), -1) for lemma in _alternatives(term.uk) if _clean(lemma)]
         self.lemmas += [(variant, term_pattern(variant), index) for index, variant in enumerate(term.variants)]
@@ -476,11 +493,12 @@ def referenced_counts(spells: list[Term] | list[str], batches: list[Batch]) -> d
 
 
 def refresh_referenced(text: str, counts: dict[str, int]) -> str:
-    """The table with each `dnd_spells` entry's `referenced:` line set to its count, every other byte kept."""
+    """The table with each `dnd_spells` entry's `referenced:` line set to its count, every other byte kept. An
+    entry without that line is an error (it is not added: the line's place in the entry would be a guess)."""
     entries = yaml.safe_load(text).get("dnd_spells") or []
     lines = text.splitlines(keepends=True)
     start = next(index for index, line in enumerate(lines) if line.rstrip("\r\n") == "dnd_spells:")
-    entry = -1
+    entry, seen = -1, set()
     for index in range(start + 1, len(lines)):
         line = lines[index]
         if line.startswith("- "):
@@ -489,11 +507,15 @@ def refresh_referenced(text: str, counts: dict[str, int]) -> str:
             break
         found = re.match(r"(\s+referenced: )(\d+)(\s*)$", line) if not line.startswith("- ") else None
         if found and entry >= 0:
+            seen.add(entry)
             name = entries[entry]["en"]
             if name in counts:
                 lines[index] = f"{found.group(1)}{counts[name]}{found.group(3)}"
     if entry + 1 != len(entries):
         raise ValueError(f"dnd_spells: read {entry + 1} entries by line, YAML has {len(entries)}")
+    without = [str(one["en"]) for index, one in enumerate(entries) if index not in seen]
+    if without:
+        raise ValueError(f"dnd_spells: no «referenced:» line in {', '.join(without)}")
     return "".join(lines)
 
 
@@ -521,10 +543,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.referenced:
         spells = load_terms(args.terms, section="dnd_spells")
         counts = referenced_counts(spells, batches)
-        text = args.terms.read_text(encoding="utf-8")
+        text = args.terms.read_bytes().decode("utf-8")
         old = {entry["en"]: entry.get("referenced") for entry in yaml.safe_load(text).get("dnd_spells") or []}
-        with args.terms.open("w", encoding="utf-8", newline="") as out:
-            out.write(refresh_referenced(text, counts))
+        refreshed = refresh_referenced(text, counts)
+        if refreshed != text:
+            args.terms.write_bytes(refreshed.encode("utf-8"))
         changed = [f"{name}: {old[name]} → {n}" for name, n in counts.items() if old.get(name) != n]
         sys.stdout.write("".join(f"{line}\n" for line in changed) or "referenced: без змін\n")
         known = {spell.en.replace("’", "'") for spell in spells}
