@@ -24,6 +24,7 @@ from homebrew.cards.infrastructure.markdown_text import (
     inline_runs,
     is_separator,
     merged,
+    split_lines,
     starts_table,
     unglued,
 )
@@ -220,13 +221,26 @@ def _clean(text: str) -> str:
     return "".join(ch for ch in text if ch == "\n" or unicodedata.category(ch) not in ("Cc", "Cf", "Cs"))
 
 
-_HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$")
+#: Its closing `#`s are cut in code (`_heading`): a lazy group before `\s*#*\s*$` backtracks cubically.
+_HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.*)$")
 _BULLET = re.compile(r"^\s*[-*+]\s+(.*)$")
 _NUMBERED = re.compile(r"^\s*(\d{1,9}[.)])\s+(.*)$")
 _RULE = re.compile(r"^\s{0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$")
-_QUOTE = re.compile(r"^\s{0,3}>\s?")
-#: Between the cells of a table's row, drawn as one line.
+#: Every level of a quote's markers, as on the card page (nested quotes read as one).
+_QUOTE = re.compile(r"^(?:\s{0,3}>\s?)+")
+#: Between the cells of a table's row, drawn as one line; an empty cell is drawn as a dash, so the columns keep
+#: their meaning.
 CELL_JOIN = " · "
+EMPTY_CELL = "—"
+
+
+def _heading(text: str) -> str:
+    """A heading's text without its closing `#`s (`## Назва ##`): they close it only after a space."""
+    text = text.strip()
+    bare = text.rstrip("#")
+    if bare != text and (not bare or bare[-1].isspace()):
+        text = bare.rstrip()
+    return text
 
 
 def _bold(runs: list[Run]) -> list[Run]:
@@ -234,26 +248,36 @@ def _bold(runs: list[Run]) -> list[Run]:
 
 
 def _row(line: str) -> list[Run]:
-    """A table row as one line: its non-empty cells joined with « · »."""
+    """A table row as one line: its cells joined with « · », an empty one as «—»."""
     row: list[Run] = []
-    for cell in (inline_runs(cell) for cell in cells(line)):
-        if cell:
-            row.extend([*([(CELL_JOIN, False)] if row else []), *cell])
+    for index, cell in enumerate(inline_runs(cell) for cell in cells(line)):
+        row.extend([*([(CELL_JOIN, False)] if index else []), *(cell or [(EMPTY_CELL, False)])])
     return merged(row)
 
 
 def _blocks(markdown: str) -> list[tuple[list[Run], bool, bool]]:
     """The author's markdown as (runs, heading, gap before) per source line; blank lines and rules become a gap.
-    A table is a line per row (a header row bold), its separator row skipped."""
+    A table is a line per row (a header row bold), its separator row skipped. The lines of a paragraph are read
+    together, as on the card page, so bold may go on over a line break; each still draws as a line of its own."""
     blocks: list[tuple[list[Run], bool, bool]] = []
+    paragraph: list[str] = []
+    paragraph_gap = False
+
+    def flush() -> None:
+        for at, runs in enumerate(split_lines(inline_runs("\n".join(paragraph)))):
+            blocks.append((runs, False, paragraph_gap and at == 0))
+        paragraph.clear()
+
     gap = False
     table = False
     lines = unglued([_QUOTE.sub("", raw) for raw in _clean(markdown[:MAX_TEXT_CHARS]).split("\n")])
     for index, line in enumerate(lines):
         if not line.strip() or _RULE.match(line):
+            flush()
             gap, table = bool(blocks), False
             continue
         if starts_table(lines, index):
+            flush()
             blocks.append((_bold(_row(line)), False, gap))
             table = True
         elif table and is_separator(line):
@@ -261,28 +285,34 @@ def _blocks(markdown: str) -> list[tuple[list[Run], bool, bool]]:
         elif table and "|" in line:
             blocks.append((_row(line), False, gap))
         elif match := _HEADING.match(line):
-            blocks.append((_bold(inline_runs(match.group(1))), True, gap))
+            flush()
+            blocks.append((_bold(inline_runs(_heading(match.group(1)))), True, gap))
             table = False
-        elif match := _NUMBERED.match(line):
-            blocks.append((merged([(f"{match.group(1)} ", False), *inline_runs(match.group(2))]), False, gap))
-            table = False
-        elif match := _BULLET.match(line):
-            blocks.append((merged([("• ", False), *inline_runs(match.group(1))]), False, gap))
+        elif match := _NUMBERED.match(line) or _BULLET.match(line):
+            flush()
+            item = inline_runs(match.group(match.lastindex or 1))
+            if item:  # an item with no text draws nothing
+                marker = f"{match.group(1)} " if match.re is _NUMBERED else "• "
+                blocks.append((merged([(marker, False), *item]), False, gap))
             table = False
         else:
-            blocks.append((inline_runs(line), False, gap))
+            if not paragraph:
+                paragraph_gap = gap
+            paragraph.append(line)
             table = False
         gap = False
+    flush()
     return [block for block in blocks if block[0]]
 
 
 def _text_lines(markdown: str, top: int, limit: int = TEXT_LIMIT) -> list[Line]:
-    """The text as wrapped lines from `top` down to `limit`; when more is left, the last line ends with «…»."""
+    """The text as wrapped lines from `top` down to `limit`; when more is left, the last line ends with «…». A block
+    is wrapped only as far as the lines left can show (one more tells that the text goes on)."""
     lines: list[Line] = []
     y = top
     for runs, heading, gap in _blocks(markdown):
         y += PARAGRAPH_GAP if gap and lines else 0
-        for piece in _wrap_runs(runs, TEXT_WIDTH):
+        for piece in _wrap_runs(runs, TEXT_WIDTH, max(0, (limit - y) // TEXT_LINE) + 1):
             if y + TEXT_LINE > limit:
                 if lines:
                     last = lines[-1]
@@ -333,10 +363,32 @@ def _split_runs(runs: list[Run], at: int) -> tuple[list[Run], list[Run]]:
     return head, tail
 
 
-def _wrap_runs(runs: list[Run], width: float) -> list[tuple[Run, ...]]:
-    """Greedy wrap by measured width, each run in its own font; a word wider than the line is broken."""
+def _fitting(runs: list[Run], width: float) -> int:
+    """How many characters of `runs` fit in `width` (each run in its own font). Only a prefix about a line long is
+    measured, however long the runs are: the search doubles a cap from 64 characters, then halves."""
+    size = sum(len(text) for text, _ in runs)
+    cap = min(size, 64)
+    while cap < size and _runs_width(_split_runs(runs, cap)[0]) <= width:
+        cap = min(size, cap * 2)
+    low, high = 0, cap
+    while low < high:
+        mid = (low + high + 1) // 2
+        if _runs_width(_split_runs(runs, mid)[0]) <= width:
+            low = mid
+        else:
+            high = mid - 1
+    return low
+
+
+def _wrap_runs(runs: list[Run], width: float, max_lines: int | None = None) -> list[tuple[Run, ...]]:
+    """Greedy wrap by measured width, each run in its own font; a word wider than the line is broken. With
+    `max_lines`, the wrap stops once it has that many lines."""
     lines: list[list[Run]] = []
     current: list[Run] = []
+
+    def full() -> bool:
+        return max_lines is not None and len(lines) >= max_lines
+
     for word in _words(runs):
         space = [(" ", current[-1][1] and word[0][1])] if current else []
         candidate = [*current, *space, *word]
@@ -346,18 +398,15 @@ def _wrap_runs(runs: list[Run], width: float) -> list[tuple[Run, ...]]:
         if current:
             lines.append(current)
         rest = word
-        while _runs_width(rest) > width:
-            size = sum(len(text) for text, _ in rest)
-            low, high = 0, size
-            while low < high:
-                mid = (low + high + 1) // 2
-                if _runs_width(_split_runs(rest, mid)[0]) <= width:
-                    low = mid
-                else:
-                    high = mid - 1
-            head, rest = _split_runs(rest, max(1, low))
+        while not full():
+            fits = _fitting(rest, width)
+            if fits >= sum(len(text) for text, _ in rest):
+                break
+            head, rest = _split_runs(rest, max(1, fits))
             lines.append(head)
         current = rest
+        if full():
+            return [tuple(merged(line)) for line in lines]
     if current:
         lines.append(current)
     return [tuple(merged(line)) for line in lines]
@@ -367,15 +416,20 @@ def _runs_with_ellipsis(runs: tuple[Run, ...], width: float) -> tuple[Run, ...]:
     """The line with «…» at its end, shortened until it fits; the «…» takes the weight of the text before it."""
     chars = [(char, bold) for text, bold in runs for char in text]
 
-    def trim() -> None:
-        while chars and chars[-1][0].isspace():
-            chars.pop()
+    def ended(count: int) -> list[Run]:
+        kept = chars[:count]
+        while kept and kept[-1][0].isspace():
+            kept.pop()
+        return [*kept, (ELLIPSIS, kept[-1][1] if kept else False)]
 
-    trim()
-    while chars and _runs_width([*chars, (ELLIPSIS, chars[-1][1])]) > width:
-        chars.pop()
-        trim()
-    return tuple(merged([*chars, (ELLIPSIS, chars[-1][1] if chars else False)]))
+    low, high = 0, len(chars)
+    while low < high:  # the longest start of the line that fits with «…»
+        mid = (low + high + 1) // 2
+        if _runs_width(ended(mid)) <= width:
+            low = mid
+        else:
+            high = mid - 1
+    return tuple(merged(ended(low)))
 
 
 def _wrap(text: str, font: ImageFont.FreeTypeFont, width: float) -> list[str]:

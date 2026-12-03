@@ -1,12 +1,14 @@
 """The Pillow card: size, text fitting, glyph coverage, and the key data of each category."""
 
 import io
+import time
 
 import pytest
 from PIL import Image, ImageDraw
 
 from homebrew.cards.domain.card import CardContent
 from homebrew.cards.domain.facts import facts, footer, subtitle
+from homebrew.cards.infrastructure.markdown_text import cells, glued_splits, inline_runs, unglued
 from homebrew.cards.infrastructure.pillow_renderer import HEIGHT, WIDTH, PillowCardRenderer, load_font
 
 SPELL = {
@@ -150,14 +152,101 @@ def test_a_long_bold_text_is_cut_with_an_ellipsis() -> None:
 
 
 def test_a_table_is_one_line_per_row_with_a_bold_header() -> None:
-    text = "**Зв’язок:**\n\n|К10|Зв’язок|\n|:---|---:|\n|1|**Наставник**.|\n| 2 | |\n\nПісля."
+    text = "**Зв’язок:**\n\n|К10|Зв’язок|\n|:---|---:|\n|1|**Наставник**.|\n| 2 | |\n| | Сам |\n\nПісля."
 
     assert runs(text) == [
         (("Зв’язок:", True),),
         (("К10 · Зв’язок", True),),
         (("1 · ", False), ("Наставник", True), (".", False)),
-        (("2", False),),
+        (("2 · —", False),),  # an empty cell keeps its column
+        (("— · Сам", False),),
         (("Після.", False),),
+    ]
+
+
+def test_bold_goes_on_over_a_line_break_of_a_paragraph_as_on_the_page() -> None:
+    assert runs("**перший\nдругий** і далі\nтретій") == [
+        (("перший", True),),
+        (("другий", True), (" і далі", False)),
+        (("третій", False),),
+    ]
+    assert runs("рядок **без пари\nдругий") == [(("рядок **без пари", False),), (("другий", False),)]
+
+
+def test_a_list_item_with_no_text_draws_nothing() -> None:
+    assert runs("- \n- пункт\n1. \n2. два") == [(("• пункт", False),), (("2. два", False),)]
+
+
+def test_nested_quotes_lose_every_marker() -> None:
+    assert runs(">> **a**\n> b\n" + ">" * 9000 + " c") == [(("a", True),), (("b", False),), (("c", False),)]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"), [("## Назва ##", "Назва"), ("# Мова C#", "Мова C#"), ("### ###", ""), ("# a   b  ", "a b")]
+)
+def test_a_heading_loses_its_closing_hashes_only(text: str, expected: str) -> None:
+    assert [line.text for line in PillowCardRenderer().layout(card(text=text + "\n\nТекст")).text_lines][:-1] == (
+        [expected] if expected else []
+    )
+
+
+def test_a_long_run_of_markers_nests_deep_without_recursion() -> None:
+    assert runs("*" * 9000 + "слово" + "*" * 9000) == [(("слово", True),)]
+
+
+#: Texts made to be slow (up to MAX_TEXT_CHARS): each took from 1 s to hours with quadratic or cubic parsing and
+#: wrapping (the review of the branch `card-markdown`); now each takes about 0.1 s.
+ADVERSARIAL = {
+    "a header glued after many ` |`": "x |" * 6600 + "\n|---|---|",
+    "many cells over a separator": "| a " * 5000 + "\n|---|---|",
+    "closers with no opener": "a* " * 6666,
+    "underscore closers": "a_ " * 6666,
+    "openers with no closer": "*a " * 6666,
+    "spaces inside a heading": "# a" + " " * 19990 + "b",
+    "one long word": "x" * 19999,
+    "link openings": "[a](" * 5000,
+    "a bracket and a long word": "[" + "a" * 19990,
+    "a separator with spaces": "a|b\n|-" + " " * 19990 + "x",
+    "combining marks": "a" + "́" * 19990,
+    "a deep quote": ">" * 19990 + " x",
+}
+
+
+@pytest.mark.parametrize("text", ADVERSARIAL.values(), ids=ADVERSARIAL.keys())
+def test_a_crafted_text_renders_quickly(text: str) -> None:
+    started = time.perf_counter()
+    PillowCardRenderer().render(card(text=text))
+
+    assert time.perf_counter() - started < 2.0  # generous: about 0.1 s here
+
+
+@pytest.mark.parametrize("text", ["a* " * 30_000, "a_ " * 30_000, "*a " * 30_000, "*a a* **b " * 9000])
+def test_emphasis_matching_is_near_linear(text: str) -> None:
+    """90 k characters (past what a card measures): quadratic matching took ~25 s, linear takes ~0.5 s."""
+    started = time.perf_counter()
+    inline_runs(text)
+
+    assert time.perf_counter() - started < 3.0
+
+
+def test_the_glued_header_search_is_linear() -> None:
+    line = "x |" * 30_000
+
+    started = time.perf_counter()
+    result = unglued([line, "|---|---|"])
+
+    assert time.perf_counter() - started < 3.0  # quadratic took minutes, linear ~0.1 s
+    assert result[1:] == ["|x |x |", "|---|---|"]
+    assert result[0] + " " + result[1] == line
+
+
+@pytest.mark.parametrize(
+    "line",
+    ["a | b | c |", "Текст | d6 | Слиз |", "x \\| y | a | b", "| a | b |  ", "a | \\|b | c \\|", "a |", "a | |"],
+)
+def test_the_counted_splits_agree_with_the_cells(line: str) -> None:
+    assert glued_splits(line) == [
+        (at, len(cells(line[at + 1 :]))) for at in range(len(line) - 1) if line[at : at + 2] == " |"
     ]
 
 
