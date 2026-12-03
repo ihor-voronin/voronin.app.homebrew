@@ -1,56 +1,108 @@
 import type { Draft, FieldProblem } from "../../api/client";
 import { TOO_LONG_CODE } from "./limits";
 
-/** The value at a problem's path in the draft (`name_uk`, `data.classes.1`, `features.0.name`), or `undefined`. */
-export function valueAt(draft: Draft, path: string): unknown {
-  let at: unknown = draft;
-  for (const key of path.split(".")) {
-    if (at === null || typeof at !== "object") return undefined;
-    at = (at as Record<string, unknown>)[key];
+/** Two values of a draft alike: the same object first (the editor's updates keep an unchanged part's identity), else
+ * the same content. Nothing is serialised. */
+function alike(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  if (Array.isArray(a)) {
+    const other = b as unknown[];
+    return a.length === other.length && a.every((item, at) => alike(item, other[at]));
   }
+  const left = a as Record<string, unknown>;
+  const right = b as Record<string, unknown>;
+  const keys = Object.keys(left);
+  return keys.length === Object.keys(right).length && keys.every((key) => key in right && alike(left[key], right[key]));
+}
+
+/** How a list changed from one draft to the next: in place (same length), one item taken out or put in at `at`, or
+ * anything else. */
+type Change = { kind: "kept" } | { kind: "removed"; at: number } | { kind: "inserted"; at: number } | { kind: "other" };
+
+/** Whether `longer` is `shorter` with one item put in, and where (the first place they differ). */
+function oneMore(longer: unknown[], shorter: unknown[]): number | null {
+  let at = 0;
+  while (at < shorter.length && alike(longer[at], shorter[at])) at += 1;
+  for (let rest = at; rest < shorter.length; rest += 1) if (!alike(longer[rest + 1], shorter[rest])) return null;
   return at;
 }
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+function changeOf(before: unknown[], after: unknown[]): Change {
+  if (before.length === after.length) return { kind: "kept" };
+  if (before.length === after.length + 1) {
+    const at = oneMore(before, after);
+    return at === null ? { kind: "other" } : { kind: "removed", at };
+  }
+  if (after.length === before.length + 1) {
+    const at = oneMore(after, before);
+    return at === null ? { kind: "other" } : { kind: "inserted", at };
+  }
+  return { kind: "other" };
+}
+
+const INDEX = /^(0|[1-9]\d*)$/;
 
 /**
- * Whether a list on the way to `path` has lost or gained items and the path's item is no longer at its place:
- * - an item before it changed (one was taken out, put in or edited before it): moved;
- * - it is past the list's end now: gone;
- * - it is still there, unchanged: it kept its place (the list grew or shrank after it);
- * - something else is there now: if that is a later item that slid in (it was among the items after it), or the item
- *   itself now sits further on (something was put in before it), it moved or went; else it was edited in place.
- * Identical copies of an item are taken for one another: their problems are the same.
+ * A problem's path in the next draft, or `null` once it no longer holds. Each list on the way, the outer one first:
+ * kept its length: the item was edited in place, the index stays; one item taken out: its problems go, a later
+ * item's move down by one; one put in: the problems from there on move up by one; anything else (several at once,
+ * the list gone): that list's problems go. A length problem (`too_long`) goes once its value is edited: the field's
+ * live counter says how long it is then (and its own error, while still too long), so the two never disagree.
  */
-function moved(path: string, refused: Draft, now: Draft): boolean {
-  const keys = path.split(".");
-  return keys.some((key, depth) => {
-    if (depth === 0) return false;
-    const container = keys.slice(0, depth).join(".");
-    const before = valueAt(refused, container);
-    const after = valueAt(now, container);
-    if (!Array.isArray(before) || !Array.isArray(after) || before.length === after.length) return false;
-    const at = Number(key);
-    if (at >= after.length || !same(before.slice(0, at), after.slice(0, at))) return true;
-    if (same(before[at], after[at])) return false;
-    const slidIn = before.slice(at + 1).some((item) => same(item, after[at]));
-    const pushedOn = after.slice(at + 1).some((item) => same(item, before[at]));
-    return slidIn || pushedOn;
-  });
+function followed(problem: FieldProblem, before: Draft, after: Draft, changes: Map<unknown[], Map<unknown[], Change>>): string | null {
+  const keys = problem.path.split(".");
+  let was: unknown = before;
+  let now: unknown = after;
+  let moved = false;
+  const path = [...keys];
+  for (let depth = 0; depth < keys.length; depth += 1) {
+    const key = keys[depth];
+    if (Array.isArray(was) && INDEX.test(key)) {
+      if (!Array.isArray(now)) return null;
+      let byAfter = changes.get(was);
+      if (!byAfter) changes.set(was, (byAfter = new Map()));
+      let change = byAfter.get(now);
+      if (!change) byAfter.set(now, (change = changeOf(was, now)));
+      let index = Number(key);
+      if (change.kind === "other") return null;
+      if (change.kind === "removed") {
+        if (index === change.at) return null;
+        if (index > change.at) index -= 1;
+      }
+      if (change.kind === "inserted" && index >= change.at) index += 1;
+      if (index !== Number(key)) {
+        path[depth] = String(index);
+        moved = true;
+      }
+      was = was[Number(key)];
+      now = now[index];
+      continue;
+    }
+    was = was !== null && typeof was === "object" ? (was as Record<string, unknown>)[key] : undefined;
+    now = now !== null && typeof now === "object" ? (now as Record<string, unknown>)[key] : undefined;
+  }
+  if (problem.code === TOO_LONG_CODE && !alike(was, now)) return null;
+  return moved ? path.join(".") : problem.path;
 }
 
 /**
- * The publish's problems that still hold for the draft as it is now.
- * - A length problem (`too_long`) holds only while its value is as it was refused: once the author edits it, the
- *   field's live counter says how long it is (and the field's own error, while it is still too long), so the two
- *   never disagree.
- * - A problem of any kind goes once a list on its way has lost or gained items and its item moved or went
- *   (`moved`): it would name the wrong one.
- * - Any other problem stays until the next publish, as before.
+ * The problems of a publish attempt carried from one state of the draft to the next (every edit), so each stays
+ * with its item as items are taken out or put in (`followed`). Unchanged, the same array comes back.
  */
-export function standing(problems: FieldProblem[], refused: Draft, now: Draft): FieldProblem[] {
-  return problems.filter((problem) => {
-    if (moved(problem.path, refused, now)) return false;
-    return problem.code !== TOO_LONG_CODE || same(valueAt(refused, problem.path), valueAt(now, problem.path));
-  });
+export function follow(problems: FieldProblem[], before: Draft, after: Draft): FieldProblem[] {
+  if (problems.length === 0 || before === after) return problems;
+  const changes = new Map<unknown[], Map<unknown[], Change>>();
+  let changed = false;
+  const next: FieldProblem[] = [];
+  for (const problem of problems) {
+    const path = followed(problem, before, after, changes);
+    if (path === null) changed = true;
+    else if (path !== problem.path) {
+      changed = true;
+      next.push({ ...problem, path });
+    } else next.push(problem);
+  }
+  return changed ? next : problems;
 }
