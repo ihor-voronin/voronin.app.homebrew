@@ -32,9 +32,9 @@ its Ukrainian batch (`<doc>-NNN.uk.json`). For every record:
   - a negative value needs its minus in the text («-2», «−2») or a number near «penalty» («a penalty of 2»);
   - a bonus whose target the player picks (`choose` of bonus targets, dnd e78fb62) is held to the text like any bonus:
     its `value` and `choose.count` (the targets are keys, no numbers);
-  - per block, the whole numbers and the number words are the block's text's: a 60 or a «three» of another feature
-    (or of the record's text, for a feature) states nothing. Dice and negatives (minus, «penalty», «reduced by») are
-    still read from the whole record, and so is a `full` coverage's warning (the whole text's numbers);
+  - per block, the whole numbers, the number words, the dice and the negatives (minus, «penalty», «reduced by») are the
+    block's text's: a 60, a «three», a 1d8 or a -2 of another feature (or of the record's text, for a feature) states
+    nothing. Only a `full` coverage's warning reads the whole record's text (all its numbers);
   - numbers are checked per block, not per sentence: a 2 of another sentence of the same text passes. Whether the
     number belongs where the effect puts it is the reviewer agents' check (`translation/BRIEF-effects.md`);
 - an own language (`{"custom": {"name_en", "name_uk"}}` in a language grant's `keys` or `choose.from`, dnd 528a87b)
@@ -488,21 +488,22 @@ def _problems(kind: str, draft: Draft) -> set[tuple[str, str]]:
 
 @dataclass(frozen=True)
 class Block:
-    """The numbers one block's text states (M3): its whole numbers and its words for numbers."""
+    """What one block's text states (M3): its whole numbers, its words for numbers, its dice (canonical) and the
+    numbers it says are negative."""
 
     digits: frozenset[int] = frozenset()
     words: frozenset[int] = frozenset()
+    dice: frozenset[str] = frozenset()
+    negatives: frozenset[int] = frozenset()
 
 
 @dataclass(frozen=True)
 class Texts:
     """The record's English text, as the numbers check reads it: its whole numbers (all of it: what a `full` coverage
-    is held to), its dice (canonical), the numbers it says are negative, its feature levels, and per block (M3) the
-    numbers and number words of the record's own text (`record`) and of each feature's (`features`)."""
+    is held to), its feature levels, and per block (M3) the numbers, number words, dice and negatives of the record's
+    own text (`record`) and of each feature's (`features`)."""
 
     digits: frozenset[int]
-    dice: frozenset[str]
-    negatives: frozenset[int]
     levels: frozenset[int]
     record: Block = Block()
     features: tuple[Block, ...] = ()
@@ -530,16 +531,22 @@ def _texts(draft: dict) -> Texts:
         # A die's count and sides are no number of the text (M1): `1d6` states no 6.
         return frozenset(numbers_of(_TEXT_DICE.sub(" ", part)))
 
-    def block_of(part: str) -> Block:
-        return Block(digits_of(part), frozenset(words[word] for word in _WORD.findall(part.lower()) if word in words))
+    def negatives_of(part: str) -> frozenset[int]:
+        negatives = {int(digits) for digits in (*_MINUS.findall(part), *_REDUCED.findall(part))}
+        for penalty in _PENALTY.finditer(part):
+            negatives |= set(numbers_of(part[max(0, penalty.start() - _NEAR) : penalty.end() + _NEAR]))
+        return frozenset(negatives)
 
-    negatives = {int(digits) for digits in (*_MINUS.findall(text), *_REDUCED.findall(text))}
-    for penalty in _PENALTY.finditer(text):
-        negatives |= set(numbers_of(text[max(0, penalty.start() - _NEAR) : penalty.end() + _NEAR]))
+    def block_of(part: str) -> Block:
+        return Block(
+            digits_of(part),
+            frozenset(words[word] for word in _WORD.findall(part.lower()) if word in words),
+            frozenset(dice_of(part)),
+            negatives_of(part),
+        )
+
     return Texts(
         digits=digits_of(text),
-        dice=frozenset(dice_of(text)),
-        negatives=frozenset(negatives),
         levels=frozenset(feature["level"] for feature in features if isinstance(feature.get("level"), int)),
         record=block_of(draft.get("text_uk") or ""),
         features=tuple(block_of(feature.get("text_uk") or "") for feature in features),
@@ -594,13 +601,13 @@ def _stated(value: object, key: str) -> list[int | str]:
 
 def _in_text(number: int | str, key: str, texts: Texts, block: Block) -> bool:
     if isinstance(number, str):
-        return dice(number) == number and number.lower() in texts.dice
+        return dice(number) == number and number.lower() in block.dice
     if key in COUNTS and number == 1:
         return True
     if key in LEVELS and number in texts.levels:
         return True
     if number < 0:
-        return -number in texts.negatives
+        return -number in block.negatives
     return number in block.digits or (key in WORDED and number in block.words)
 
 
