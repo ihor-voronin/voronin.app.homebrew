@@ -18,6 +18,7 @@ from homebrew.authoring.domain.dnd_reference import dnd_species
 from homebrew.authoring.domain.draft import Draft, Feature, is_int
 from homebrew.authoring.domain.effects import DATA_KEYS as EFFECT_DATA_KEYS
 from homebrew.authoring.domain.effects import item_base, parse_effects
+from homebrew.authoring.domain.limits import length_problems
 
 CATEGORIES = ("class", "subclass", "species", "background", "feat", "optionalfeature", "spell", "item")
 MECHANICS_CATEGORIES = ("class", "species", "background")
@@ -117,12 +118,13 @@ def build_records(
     entry_id: str, category: str, draft: Draft, contract: FormatContract, parent: ParentSpecies | None = None
 ) -> tuple[dict, dict | None] | list[Problem]:
     """Both records of the draft, exactly as publishing makes them (the compendium's `data` in the contract's key
-    order), or everything that stops them: the builder's error, what is incomplete, and what the contract refuses
-    (a path already named as incomplete is not repeated). A subspecies is merged with `parent`, which must be the
-    species its `subrace_of` names: without it nothing is built (`PARENT_UNAVAILABLE`, or what is wrong with the
-    name); a homebrew parent must be a base species itself (`PARENT_IS_SUBSPECIES`), and the subspecies says its own
-    size and speed in both records or in neither (`OWN_OR_PARENTS`). A parent given for a species that names none
-    is ignored. Its code is part of the build key, with this module."""
+    order), or everything that stops them: the builder's error, what is incomplete, what is longer than its limit
+    (`length_problems`; a draft is saved whatever its length) and what the contract refuses (a path already named is
+    not repeated). A subspecies is merged with `parent`, which must be the species its `subrace_of` names: without
+    it nothing is built (`PARENT_UNAVAILABLE`, or what is wrong with the name); a homebrew parent must be a base
+    species itself (`PARENT_IS_SUBSPECIES`), and the subspecies says its own size and speed in both records or in
+    neither (`OWN_OR_PARENTS`). A parent given for a species that names none is ignored. Its code is part of the
+    build key, with this module."""
     ref = _subrace_of(draft) if category == "species" else None
     if ref is None:
         parent = None
@@ -141,6 +143,7 @@ def build_records(
     lone = {problem.path for problem in problems}
     built_draft = species_draft(draft, parent) if category == "species" else draft
     problems += [problem for problem in completeness_problems(category, built_draft) if problem.path not in lone]
+    problems += length_problems(draft)
     named = {problem.path for problem in problems}  # the contract would only say the same again
     refused = [_in_draft(problem, draft) for problem in contract.problems(category, compendium, mechanics)]
     problems += [problem for problem in refused if problem.path not in named]

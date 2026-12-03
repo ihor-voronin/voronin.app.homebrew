@@ -142,6 +142,22 @@ def test_publish_reports_builder_errors_as_problems(service, store):
     assert store.versions[entry.id] == []
 
 
+def test_an_over_long_draft_is_saved_whole_and_refused_on_publish(service, store):
+    """Autosave never loses the author's text: the length limits stop publishing only, with the fields' problems."""
+    entry = service.create(ALICE, "spell", spell())
+    long_name = "я" * 135
+    service.edit(ALICE, entry.id, spell(name_uk=long_name), entry.draft_rev)
+
+    result = service.publish(ALICE, entry.id)
+
+    assert store.get(entry.id).draft.name_uk == long_name
+    assert result.changed is False
+    assert [(problem.path, problem.message_uk) for problem in result.problems] == [
+        ("name_uk", "Не довше 120 символів: зараз 135, скоротіть на 15")
+    ]
+    assert store.versions[entry.id] == []
+
+
 def test_stale_draft_409(service):
     entry = service.create(ALICE, "spell", spell())
     rev = service.edit(ALICE, entry.id, spell(), entry.draft_rev)
