@@ -80,7 +80,10 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
   }
   function restore() {
     if (!restorable) return;
-    change(restorable.draft);
+    // A whole other draft (it shares no item with this one): the publish's problems were found in this one, and at
+    // their indexes they would name other items there. They go; the next publish finds the local copy's own.
+    setDraft(restorable.draft);
+    setShown({ problems: [], draft: restorable.draft });
     autosave.edit(restorable.draft);
     setRestorable(null);
   }
