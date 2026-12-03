@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from identity.identity_fakes import fake_deps, make_settings
 from PIL import Image
 
+from homebrew.cards.domain.facts import facts
 from homebrew.identity.domain.user import IdProfile
 from homebrew.main import Deps, create_app
 
@@ -139,3 +140,21 @@ def test_show_author_false_card_has_no_author_and_change_drops_the_stored_card(w
     assert w.deps.cards.png(entry_id, 1) is None  # the stored card named the author
 
     assert w.anon.get(card_url(entry_id)).content != with_author
+
+
+def test_a_species_card_names_its_languages_by_dnds_labels() -> None:
+    drawn = []
+
+    class Capturing:
+        def render(self, card) -> bytes:
+            drawn.append(card)
+            return b"png"
+
+    deps = fake_deps(FixedClock(at(2026, 11, 30)))
+    deps.card_renderer = Capturing()
+    w = World(deps)
+
+    w.published("species")  # the fixture: `common` and one standard language of the player's choice
+
+    values = {fact.label: fact.value for fact in facts(drawn[-1])}
+    assert values["Мови"] == "Спільна, 1 на вибір"

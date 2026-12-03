@@ -332,3 +332,26 @@ describe("EditorPage", () => {
     expect(preview).toHaveAttribute("aria-selected", "true");
   });
 });
+
+describe("EditorPage preview «Мови»", () => {
+  it("the preview card of a background names its languages by dnd's labels", async () => {
+    const background = {
+      name_uk: "Портовий",
+      text_uk: "",
+      data: { feature: "Свій у порту" },
+      mechanics: { languages: ["elvish"], languages_any_standard: 1 },
+      features: [],
+    };
+    stubApi(
+      routes({
+        [`GET ${DRAFT}`]: { status: 200, body: { ...draftState(background), category: "background" } },
+        "GET /api/v1/reference/keys": { status: 200, body: REFERENCE_KEYS },
+      }),
+    );
+    renderEditor();
+
+    const preview = within(await screen.findByRole("complementary", { name: "Перегляд картки" }));
+    const term = await preview.findByText("Мови");
+    expect(term.closest("div")).toHaveTextContent("Ельфійська, 1 на вибір");
+  });
+});

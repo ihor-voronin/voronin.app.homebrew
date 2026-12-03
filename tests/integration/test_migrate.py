@@ -17,6 +17,7 @@ from homebrew.db.postgres import PING_TIMEOUT_S, make_pool, ping
 
 pytestmark = pytest.mark.integration
 
+#: The migrations these tests know, in order; `every()` is them and any later one (a new one breaks no test here).
 ALL = [
     "0001_initial",
     "0002_entries_draft_hash",
@@ -27,7 +28,17 @@ ALL = [
     "0007_catalog_search_popular",
     "0008_catalog_effect_facets",
     "0009_catalog_author_handle",
+    "0010_cards_languages",
 ]
+
+
+def every() -> list[str]:
+    """Every migration of the package, in order: `ALL` first."""
+    labels = [migration.label for migration in migrations.load()]
+    assert labels[: len(ALL)] == ALL
+    return labels
+
+
 TABLES = [
     "catalog_author_handles",
     "catalog_entries",
@@ -47,8 +58,8 @@ SOURCE_ROW = (
 
 def test_migrate_applies_then_noop(pg: Postgres) -> None:
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
-        assert migrations.pending(connection) == ALL
-        assert migrations.migrate(connection) == ALL
+        assert migrations.pending(connection) == every()
+        assert migrations.migrate(connection) == every()
         assert migrations.migrate(connection) == []
         assert migrations.pending(connection) == []
         found = connection.execute(
@@ -73,6 +84,35 @@ def test_0003_allows_public_and_nothing_else(pg: Postgres) -> None:
                 "INSERT INTO entries (id, author_sub, category, draft, visibility) "
                 "VALUES ('hb-aaaaaaaaad', 's1', 'spell', '{}', 'everyone')"
             )
+
+
+def test_0010_drops_the_stored_cards_of_species_and_backgrounds_only(pg: Postgres, tmp_path: Path) -> None:
+    before = tmp_path / "migrations"
+    before.mkdir()
+    for file in migrations.default_directory().glob("*.sql"):
+        if file.name < "0010":
+            shutil.copy(file, before / file.name)
+    with psycopg.connect(pg.owner_url, autocommit=True) as connection:
+        migrations.migrate(connection, before)
+        connection.execute("INSERT INTO users (sub, name) VALUES ('s1', 'Ann')")
+        kinds = {"hb-aaaaaaaaaa": "species", "hb-bbbbbbbbbb": "background", "hb-cccccccccc": "spell"}
+        for entry_id, category in kinds.items():
+            connection.execute(
+                "INSERT INTO entries (id, author_sub, category, draft, latest_version) VALUES (%s, 's1', %s, '{}', 1)",
+                (entry_id, category),
+            )
+            connection.execute(
+                "INSERT INTO entry_versions (entry_id, n, compendium, hash, card_png) VALUES (%s, 1, '{}', 'h', %s)",
+                (entry_id, b"png bytes"),
+            )
+
+        assert migrations.migrate(connection) == every()[9:]
+        assert every()[9] == "0010_cards_languages"
+
+        stored = connection.execute(
+            "SELECT entry_id, card_png IS NOT NULL FROM entry_versions ORDER BY entry_id"
+        ).fetchall()
+    assert stored == [("hb-aaaaaaaaaa", False), ("hb-bbbbbbbbbb", False), ("hb-cccccccccc", True)]
 
 
 def test_changed_applied_migration_refused(pg: Postgres, tmp_path: Path) -> None:
@@ -157,8 +197,8 @@ def test_0005_on_a_live_0004_database(pg: Postgres, tmp_path: Path) -> None:
             "INSERT INTO entries (id, author_sub, category, draft, visibility) "
             "VALUES ('hb-aaaaaaaaaa', 's1', 'spell', '{}', 'public')"
         )
-        assert migrations.pending(connection) == ALL[4:]
-        assert migrations.migrate(connection) == ALL[4:]
+        assert migrations.pending(connection) == every()[4:]
+        assert migrations.migrate(connection) == every()[4:]
         assert migrations.pending(connection) == []
         assert connection.execute("SELECT count(*) FROM entry_sources").fetchone() == (0,)
         assert connection.execute("SELECT count(*) FROM entries").fetchone() == (1,)

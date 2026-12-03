@@ -182,3 +182,38 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* «+ До бібліотеки»: the control and its error above the stretched card link, like the author's name, with the brand's
+   focus ring; on a phone the row's end is a line of its own and the control keeps to its right */
+.app-result-save-wrap {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.app-result-save {
+  white-space: nowrap;
+}
+
+/* Never `disabled` (the focus stays on it): waiting looks like the brand's disabled button, «У бібліотеці» is a state */
+.app-result-save[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.app-result-save.app-result-saved[aria-disabled="true"] {
+  opacity: 1;
+  cursor: default;
+  background: transparent;
+}
+
+.app-result-save-error {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--danger, var(--ink));
+  text-align: right;
+}

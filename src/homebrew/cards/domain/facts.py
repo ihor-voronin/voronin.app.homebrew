@@ -1,6 +1,7 @@
 """The card's header and key data per category, in Ukrainian. Values come from the compendium `data` and the
 mechanics record; what the author left empty is skipped."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from homebrew.cards.domain.card import CardContent
@@ -138,9 +139,13 @@ def facts(card: CardContent) -> list[Fact]:
             rows = [
                 ("Розмір", _mapped(data.get("size"), SIZES)),
                 ("Швидкість", None if speed is None else f"{speed} фт"),
+                ("Мови", _languages(mechanics, card.language_labels)),
             ]
         case "background":
-            rows = [("Особливість", _text(data.get("feature")))]
+            rows = [
+                ("Особливість", _text(data.get("feature"))),
+                ("Мови", _languages(mechanics, card.language_labels)),
+            ]
         case "feat" | "optionalfeature":
             rows = [("Передумова", _text(data.get("prerequisite")))]
         case "subclass":
@@ -170,6 +175,41 @@ def _item_gives(data: dict) -> str | None:
     if isinstance(maximum, int) and not isinstance(maximum, bool):
         parts.append(_charges_word(maximum))
     return " · ".join(parts) or None
+
+
+def _languages(mechanics: dict, labels: Mapping[str, str]) -> str | None:
+    """«Мови» of a species, subspecies or background (`compendium-format.json` → `homebrew.languages`): dnd's keys by
+    dnd's labels (a string that is not a key, as an old copy may hold, as it is), the record's own languages, then
+    «N на вибір» of any standard language and «N: <підказка>» of each own pick. Mirrors `languagesText` of the card
+    page (`frontend/src/features/card/facts.ts`): change both together."""
+    parts = [labels.get(key, key).strip() for key in _list(mechanics.get("languages")) if _filled(key)]
+    own = [_get(language, "name_uk") for language in _list(mechanics.get("languages_custom"))]
+    parts += [name.strip() for name in own if _filled(name)]
+    if (count := _count(mechanics.get("languages_any_standard"))) is not None:
+        parts.append(f"{count} на вибір")
+    for pick in _list(mechanics.get("languages_custom_any")):
+        if (count := _count(_get(pick, "count"))) is not None:
+            hint = _get(pick, "text_uk")
+            parts.append(f"{count}: {hint.strip()}" if _filled(hint) else f"{count} на вибір")
+    text = ", ".join(parts)
+    return text[:1].upper() + text[1:] or None
+
+
+def _list(value: object) -> list:
+    return value if isinstance(value, list) else []
+
+
+def _get(value: object, key: str) -> object:
+    return value.get(key) if isinstance(value, dict) else None
+
+
+def _filled(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _count(value: object) -> int | None:
+    """A positive whole count; anything else (0, a bool, a string) is none."""
+    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
 
 
 def _charges_word(n: int) -> str:

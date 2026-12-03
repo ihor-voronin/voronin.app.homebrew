@@ -104,6 +104,14 @@ def public_entry(  # noqa: PLR0917 (an entry's every choice)
     entries.set_sharing(entry_id, Visibility.PUBLIC, show_author)
 
 
+def pending_from(label: str) -> list[str]:
+    """What a database migrated up to just before `label` has pending: `label` and every later migration (so a new
+    migration does not break the tests of an older one); `label` must exist."""
+    labels = [migration.label for migration in migrations.load()]
+    assert label in labels
+    return labels[labels.index(label) :]
+
+
 def migrated(pg: Postgres) -> None:
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
         migrations.migrate(connection)
@@ -462,24 +470,21 @@ def test_0006_on_a_live_0005_database_adds_a_nullable_game_system(pg: Postgres, 
     catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
         assert migrations.pending(connection, tmp_path) == []
-        assert migrations.pending(connection) == [
+        later = pending_from("0006_catalog_game_system")
+        assert later[:4] == [
             "0006_catalog_game_system",
             "0007_catalog_search_popular",
             "0008_catalog_effect_facets",
             "0009_catalog_author_handle",
         ]
+        assert migrations.pending(connection) == later
         connection.execute(
             "INSERT INTO catalog_entries (entry_id, category, name_uk, facets, author_sub, show_author, "
             "latest_version, published_at, search_text, search_lemmas) "
             "VALUES (%s, 'spell', 'Іскра', '{}', %s, true, 1, now(), 'іскра', to_tsvector('simple', 'іскра'))",
             (SPARK, ALICE),
         )
-        assert migrations.migrate(connection) == [
-            "0006_catalog_game_system",
-            "0007_catalog_search_popular",
-            "0008_catalog_effect_facets",
-            "0009_catalog_author_handle",
-        ]
+        assert migrations.migrate(connection) == later
     [item] = catalog.search(CatalogQuery(), PAGE_SIZE).items
     assert (item.entry_id, item.game_system) == (SPARK, None)
     catalog.upsert(replace(ROWS[0], game_system="a5e"))  # the app role writes the new column
@@ -585,7 +590,7 @@ def test_0007_on_a_live_0006_database(pg: Postgres, tmp_path: Path) -> None:
             "VALUES (%s, 'spell', 'Іскра', '{}', %s, true, 1, now(), 'іскра', to_tsvector('simple', 'іскра'))",
             (SPARK, ALICE),
         )
-        later = ["0007_catalog_search_popular", "0008_catalog_effect_facets", "0009_catalog_author_handle"]
+        later = pending_from("0007_catalog_search_popular")
         assert migrations.pending(connection) == later
         assert migrations.migrate(connection) == later
         indexes = dict(connection.execute("SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public'"))
@@ -818,8 +823,9 @@ def test_0008_on_a_live_0007_database(pg: Postgres, tmp_path: Path) -> None:
             "to_tsvector('simple', 'опис'))",
             (SPARK, ALICE),
         )
-        assert migrations.pending(connection) == ["0008_catalog_effect_facets", "0009_catalog_author_handle"]
-        assert migrations.migrate(connection) == ["0008_catalog_effect_facets", "0009_catalog_author_handle"]
+        later = pending_from("0008_catalog_effect_facets")
+        assert migrations.pending(connection) == later
+        assert migrations.migrate(connection) == later
         indexes = dict(connection.execute("SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public'"))
     assert "gin (facets jsonb_path_ops)" in indexes["catalog_entries_facets_idx"]
 
@@ -1131,8 +1137,9 @@ def test_0009_on_a_live_0008_database(pg: Postgres, tmp_path: Path) -> None:
                 "to_tsvector('simple', 'опис'), 3)",
                 (entry_id, author, show),
             )
-        assert migrations.pending(connection) == ["0009_catalog_author_handle"]
-        assert migrations.migrate(connection) == ["0009_catalog_author_handle"]
+        later = pending_from("0009_catalog_author_handle")
+        assert migrations.pending(connection) == later
+        assert migrations.migrate(connection) == later
         indexes = dict(connection.execute("SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public'"))
     assert "UNIQUE INDEX" in indexes["catalog_author_handles_handle_key"]
     catalog = PostgresCatalogStore(lambda: psycopg.connect(pg.app_url), lemmas)  # the app role

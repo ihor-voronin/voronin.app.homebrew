@@ -7,6 +7,7 @@ import { loginUrl, nav } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
 import { Button, EmptyState, Notice, Spinner, Tag } from "../../brand";
 import { Card } from "../card/Card";
+import { useLanguageLabels } from "../card/useLanguageLabels";
 import { kindOf } from "../kinds";
 import { dataOf, errorsOf, mechanicsOf } from "./draft";
 import { inDraftPaths, shownInFeatures } from "./effects/problems";
@@ -41,6 +42,7 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
   const queryClient = useQueryClient();
   const kind = kindOf(state.category);
   const Form = FORMS[state.category];
+  const languageLabels = useLanguageLabels(state.category);
   const [draft, setDraft] = useState<Draft>(state.draft);
   const [problems, setProblems] = useState<FieldProblem[]>([]);
   const [pane, setPane] = useState<"edit" | "preview">("edit");
@@ -162,7 +164,13 @@ function Editor({ id, state }: { id: string; state: DraftState }) {
           <Form draft={draft} onChange={edit} errors={errors} />
         </form>
         <aside className="app-editor-preview" aria-label="Перегляд картки">
-          <Card compendium={preview.compendium} mechanics={preview.mechanics} author={null} version={null} />
+          <Card
+            compendium={preview.compendium}
+            mechanics={preview.mechanics}
+            languageLabels={languageLabels}
+            author={null}
+            version={null}
+          />
         </aside>
       </div>
       <PublishDialog

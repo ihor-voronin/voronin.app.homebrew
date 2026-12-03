@@ -15,6 +15,7 @@ import { downloadCard } from "./downloadCard";
 import { Gives } from "./GivesSection";
 import { SharingSettings } from "./SharingSettings";
 import { SourceBlock } from "./SourceBlock";
+import { useLanguageLabels } from "./useLanguageLabels";
 
 /** Where a spell or an item is added to a character: dnd's wizard takes `hb=<id>@<n>`. */
 const ADD_URL = "https://dnd.voronin.app/add";
@@ -81,6 +82,7 @@ export function CardPage() {
 
   const name = String(version.data?.compendium.name_uk ?? "");
   const kind = kindOf(entry.data?.category ?? "");
+  const languageLabels = useLanguageLabels(entry.data?.category ?? "");
   useTitle(name && kind ? `${name} — homebrew ${kind.singular.toLowerCase()} для D&D 5e` : "Картка запису");
 
   if (entry.isError) return <Failure error={entry.error} />;
@@ -127,6 +129,7 @@ export function CardPage() {
       <Card
         compendium={version.data.compendium}
         mechanics={version.data.mechanics}
+        languageLabels={languageLabels}
         author={info.author?.name ?? null}
         version={latest}
         headingLevel={1}

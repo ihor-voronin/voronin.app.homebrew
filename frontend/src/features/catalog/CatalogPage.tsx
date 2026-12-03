@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { type FormEvent, Fragment, type ReactNode, useEffect, useRef, useState } from "react";
+import { type FormEvent, Fragment, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { track } from "../../analytics";
@@ -14,7 +14,7 @@ import {
   SORTS,
   searchCatalog,
 } from "../../api/catalog";
-import { ApiError, getReferenceSpells } from "../../api/client";
+import { ApiError, getLibrary, getReferenceSpells } from "../../api/client";
 import { loginUrl } from "../../app/navigation";
 import { useTitle } from "../../app/useTitle";
 import { Button, EmptyState, Field, Notice, Rows, Spinner, Switch, Tag } from "../../brand";
@@ -29,6 +29,7 @@ import { EffectFilters } from "./EffectFilters";
 import { countSet, filterValue } from "./filters";
 import { KindFilters } from "./KindFilters";
 import { KindIcon } from "./KindIcon";
+import { LibraryButton, type LibraryState } from "./LibraryButton";
 import { phraseFilters } from "./phrases";
 import { CoverageBadge, RowDetail } from "./RowGives";
 
@@ -132,10 +133,10 @@ function useChipLabels(items: CatalogItem[] | undefined): PreviewLabels {
   };
 }
 
-/** The row's end: the badge of what the sheet applies, and an open material's system other than 5e 2014. */
-function rowEnd(item: CatalogItem) {
+/** The row's tags: the badge of what the sheet applies, and an open material's system other than 5e 2014. */
+function rowTags(item: CatalogItem) {
   const system = systemMarker(item.game_system);
-  if (!item.gives && !system) return undefined;
+  if (!item.gives && !system) return null;
   return (
     <span className="app-row-tags">
       {item.gives ? <CoverageBadge gives={item.gives} /> : null}
@@ -144,16 +145,24 @@ function rowEnd(item: CatalogItem) {
   );
 }
 
+/** What the reader can do with the library from a row: a guest's sign-in link, or the signed-in player's library state
+ * of each entry (`pending`, a waiting button, while who they are or their library is not known yet). */
+type RowLibrary = { here: string; stateOf: (id: string) => LibraryState | "guest" };
+
 /**
  * One result: its name is the link to the card, stretched over the whole row, so the author's name in the line can be
  * a link of its own (a link cannot hold another).
  */
-function ResultRow({ item, labels }: { item: CatalogItem; labels: PreviewLabels }) {
-  const end = rowEnd(item);
+function ResultRow({ item, labels, library }: { item: CatalogItem; labels: PreviewLabels; library: RowLibrary }) {
+  const titleId = useId();
+  const tags = rowTags(item);
+  const state = library.stateOf(item.id);
+  const save =
+    state !== "created" ? <LibraryButton id={item.id} describedBy={titleId} state={state} here={library.here} /> : null;
   return (
     <li className="vo-row app-result">
       <span className="vo-row-main">
-        <a className="vo-row-title app-result-link" href={`/e/${encodeURIComponent(item.id)}`}>
+        <a id={titleId} className="vo-row-title app-result-link" href={`/e/${encodeURIComponent(item.id)}`}>
           {item.name_uk}
         </a>
         <span className="vo-row-text">{rowText(item)}</span>
@@ -163,7 +172,12 @@ function ResultRow({ item, labels }: { item: CatalogItem; labels: PreviewLabels 
           </span>
         ) : null}
       </span>
-      {end ? <span className="vo-row-end">{end}</span> : null}
+      {tags || save ? (
+        <span className="vo-row-end">
+          {tags}
+          {save}
+        </span>
+      ) : null}
     </li>
   );
 }
@@ -241,6 +255,23 @@ export function CatalogPage() {
   const labels = useChipLabels(result.data?.items);
   const here = `/catalog${catalogQuery(params)}`;
   const guest = !me.isPending && !me.data;
+  // The whole library in one request (the card page's query, so a save there or here is seen in both), never one per row.
+  // 30 s: paging and filtering do not ask again; a save here invalidates it.
+  const library = useQuery({
+    queryKey: ["library"],
+    queryFn: getLibrary,
+    enabled: Boolean(me.data),
+    retry: false,
+    staleTime: 30_000,
+  });
+  const origins = new Map<string, LibraryState>(
+    (library.data ?? []).map((entry) => [entry.id, entry.origin === "created" ? "created" : "saved"]),
+  );
+  // While who the reader is loads, every row holds a waiting button: no shift when it turns into a link or a state.
+  const rowLibrary: RowLibrary = {
+    here,
+    stateOf: (id) => (me.isPending ? "pending" : guest ? "guest" : library.isPending ? "pending" : (origins.get(id) ?? "none")),
+  };
   const phrases = phraseFilters(params.q, params.kind, params);
   // The author's name from the results; «цей автор» while they are not known (loading, none, an error).
   const authorName = params.author
@@ -299,7 +330,7 @@ export function CatalogPage() {
       <div className="vo-stack">
         <Rows label="Записи каталогу">
           {items.map((item) => (
-            <ResultRow key={item.id} item={item} labels={labels} />
+            <ResultRow key={item.id} item={item} labels={labels} library={rowLibrary} />
           ))}
         </Rows>
         {me.data && pages > 1 ? <Pager page={page} pages={pages} go={(next) => update({ page: next })} /> : null}

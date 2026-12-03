@@ -207,3 +207,85 @@ def test_an_item_without_effects_has_no_gives_line() -> None:
     labels = [fact.label for fact in facts(card(category="item", data={"item_type": "ring"}))]
 
     assert "Дає" not in labels
+
+
+LANGUAGE_LABELS = {"common": "спільна", "elvish": "ельфійська"}
+LANGUAGES = {
+    "languages": ["common", "elvish", "старе наріччя"],
+    "languages_custom": [{"name_en": "Auran", "name_uk": "ауранська"}],
+    "languages_any_standard": 1,
+    "languages_custom_any": [{"count": 2, "text_uk": "мертві мови"}],
+}
+
+
+@pytest.mark.parametrize(
+    ("category", "data", "expected"),
+    [
+        ("species", {"size": "medium", "speed": 30}, ["Розмір", "Швидкість", "Мови"]),
+        ("background", {"feature": "Свій у порту"}, ["Особливість", "Мови"]),
+    ],
+)
+def test_species_and_background_say_their_languages(category: str, data: dict, expected: list[str]) -> None:
+    content = card(category=category, data=data, mechanics=LANGUAGES, language_labels=LANGUAGE_LABELS)
+
+    rows = facts(content)
+
+    assert [fact.label for fact in rows] == expected
+    # dnd's keys by dnd's labels (a stray string as it is), own languages, then the picks.
+    assert rows[-1].value == "Спільна, ельфійська, старе наріччя, ауранська, 1 на вибір, 2: мертві мови"
+
+
+def test_a_subspecies_says_its_languages_too() -> None:
+    data = {"size": "small", "speed": 25, "subrace_of": "halfling"}
+    mechanics = {"languages": ["common"], "languages_any_standard": 2}
+
+    values = {
+        fact.label: fact.value
+        for fact in facts(card(category="species", data=data, mechanics=mechanics, language_labels=LANGUAGE_LABELS))
+    }
+
+    assert values["Мови"] == "Спільна, 2 на вибір"
+
+
+@pytest.mark.parametrize(
+    "mechanics",
+    [
+        None,
+        {},
+        {"languages": [], "languages_any_standard": 0, "languages_custom": [], "languages_custom_any": []},
+        # What a stored record should never hold is left out, never a broken card.
+        {"languages": [None, ""], "languages_any_standard": True, "languages_custom": ["Auran", {"name_uk": " "}]},
+        {"languages": "common", "languages_custom_any": [{"count": 0, "text_uk": "будь-які"}, "дві"]},
+    ],
+)
+def test_no_languages_no_languages_line(mechanics: dict | None) -> None:
+    labels = [fact.label for fact in facts(card(category="species", data={"size": "medium"}, mechanics=mechanics))]
+
+    assert "Мови" not in labels
+
+
+def test_a_pick_without_its_hint_is_a_plain_choice() -> None:
+    mechanics = {"languages_custom_any": [{"count": 1, "text_uk": ""}]}
+
+    values = {fact.label: fact.value for fact in facts(card(category="background", data={}, mechanics=mechanics))}
+
+    assert values["Мови"] == "1 на вибір"
+
+
+def test_other_kinds_never_say_languages() -> None:
+    labels = [
+        fact.label
+        for fact in facts(card(category="feat", data={}, mechanics=LANGUAGES, language_labels=LANGUAGE_LABELS))
+    ]
+
+    assert "Мови" not in labels
+
+
+def test_a_long_languages_line_wraps_on_the_png() -> None:
+    mechanics = {"languages_custom": [{"name_en": f"L{i}", "name_uk": f"мова номер {i}"} for i in range(12)]}
+    content = card(category="species", data={"size": "medium"}, mechanics=mechanics)
+
+    lines = [line for line in PillowCardRenderer().layout(content).fact_lines if line.label in ("Мови:", None)]
+
+    assert lines[0].label == "Мови:"
+    assert len(lines) > 1

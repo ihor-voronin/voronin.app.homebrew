@@ -41,7 +41,80 @@ describe("facts", () => {
   });
 });
 
+const LABELS = { common: "спільна", elvish: "ельфійська" };
+const LANGUAGES = {
+  languages: ["common", "elvish", "старе наріччя"],
+  languages_custom: [{ name_en: "Auran", name_uk: "ауранська" }],
+  languages_any_standard: 1,
+  languages_custom_any: [{ count: 2, text_uk: "мертві мови" }],
+};
+
+describe("«Мови»: the same line as the PNG card", () => {
+  it("a species and a background: dnd's keys by dnd's labels, own languages, then the picks", () => {
+    for (const [category, data, labels] of [
+      ["species", { size: "medium", speed: 30 }, ["Розмір", "Швидкість", "Мови"]],
+      ["background", { feature: "Свій у порту" }, ["Особливість", "Мови"]],
+    ] as const) {
+      const rows = facts({ category, data, mechanics: LANGUAGES, languageLabels: LABELS });
+
+      expect(rows.map((row) => row.label)).toEqual(labels);
+      expect(rows.at(-1)?.value).toBe("Спільна, ельфійська, старе наріччя, ауранська, 1 на вибір, 2: мертві мови");
+    }
+  });
+
+  it("a subspecies too; a pick without its hint is a plain choice", () => {
+    const subspecies = { category: "species", data: { subrace_of: "halfling" }, mechanics: { languages: ["common"], languages_any_standard: 2 } };
+    const background = { category: "background", data: {}, mechanics: { languages_custom_any: [{ count: 1, text_uk: " " }] } };
+
+    expect(facts({ ...subspecies, languageLabels: LABELS })).toEqual([{ label: "Мови", value: "Спільна, 2 на вибір" }]);
+    expect(facts(background)).toEqual([{ label: "Мови", value: "1 на вибір" }]);
+  });
+
+  it("no languages, or only what a record should never hold: no line", () => {
+    for (const mechanics of [
+      null,
+      {},
+      { languages: [], languages_any_standard: 0, languages_custom: [], languages_custom_any: [] },
+      { languages: [null, ""], languages_any_standard: true, languages_custom: ["Auran", { name_uk: " " }] },
+      { languages: "common", languages_custom_any: [{ count: 0, text_uk: "будь-які" }, "дві"] },
+    ]) {
+      expect(facts({ category: "species", data: {}, mechanics }).map((row) => row.label)).not.toContain("Мови");
+    }
+  });
+
+  it("waits for dnd's labels (null) instead of showing a raw key; without them at all, keys as they are", () => {
+    const input = { category: "species", data: {}, mechanics: { languages: ["common"] } };
+
+    expect(facts({ ...input, languageLabels: null })).toEqual([]);
+    expect(facts(input)).toEqual([{ label: "Мови", value: "Common" }]);
+  });
+
+  it("a stray string named like an object's own property is shown as it is", () => {
+    const input = { category: "species", data: {}, mechanics: { languages: ["toString", "common"] }, languageLabels: LABELS };
+
+    expect(facts(input)).toEqual([{ label: "Мови", value: "ToString, спільна" }]);
+  });
+
+  it("other kinds never say languages", () => {
+    expect(facts({ category: "feat", data: {}, mechanics: LANGUAGES, languageLabels: LABELS })).toEqual([]);
+  });
+});
+
 describe("Card", () => {
+  it("shows «Мови» of a species with the labels it is given", () => {
+    render(
+      <Card
+        compendium={{ category: "species", name_uk: "Морозянин", text_uk: "", data: { size: "medium" } }}
+        mechanics={{ languages: ["common"], languages_any_standard: 1 }}
+        languageLabels={LABELS}
+        author={null}
+        version={1}
+      />,
+    );
+
+    expect(screen.getByText("Мови").closest("div")).toHaveTextContent("Спільна, 1 на вибір");
+  });
+
   it("shows the title, facts as lines, the text and the footer with the author and version", () => {
     render(
       <Card
