@@ -16,7 +16,11 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "1 minute, until expended",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -48,7 +52,10 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -80,7 +87,11 @@
           "range": "Touch",
           "components": "V, S, M (a stick of incense worth 20 gp)",
           "duration": "8 hours",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -112,7 +123,11 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 8th level or higher, the damage from all effects of the lines increases by 1d8 for each slot level above 7th."
         },
         "mechanics": null,
@@ -144,7 +159,14 @@
           "range": "Self",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -176,7 +198,13 @@
           "range": "60 feet",
           "components": "V, S, M (a piece of sunstone)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -208,7 +236,11 @@
           "range": "Self",
           "components": "V, S, M (a set of mithral darts worth 25 gp)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd."
         },
         "mechanics": null,
@@ -240,7 +272,13 @@
           "range": "60 feet",
           "components": "V, S, M (a hazel or oak wand)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, you can target one additional humanoid for each slot level above 3rd. The humanoids must be within 30 feet of each other when you target them."
         },
         "mechanics": null,
@@ -304,7 +342,12 @@
           "range": "Self",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, the distance you can move increases by 10 feet, and the attack deals an additional 1d6 thunder damage, for each slot level above 1st."
         },
         "mechanics": null,
@@ -336,7 +379,11 @@
           "range": "Self",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the distance your targets can move increases by 10 feet, and the attack deals an additional 1d6 thunder damage, for each slot level above 2nd."
         },
         "mechanics": null,
@@ -368,7 +415,11 @@
           "range": "90 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -432,7 +483,11 @@
           "range": "Self",
           "components": "V, S, M (a piece of driftwood)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -464,7 +519,12 @@
           "range": "Sight",
           "components": "V",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -496,7 +556,11 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -528,7 +592,14 @@
           "range": "30 feet",
           "components": "V, S, M (a metal loop)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -560,7 +631,10 @@
           "range": "60 feet",
           "components": "V, S, M (the heart of a chaotic creature of challenge rating 5 or higher, worth 500 gp)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -592,7 +666,13 @@
           "range": "Self",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "ranger",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -624,7 +704,11 @@
           "range": "90 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the radius of the sphere increases by 5 feet for each slot level above 4th."
         },
         "mechanics": null,
@@ -656,7 +740,11 @@
           "range": "25 feet",
           "components": "V, S, M (a handful of sand or dirt thrown in the air)",
           "duration": "3 rounds",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -688,7 +776,11 @@
           "range": "Touch",
           "components": "S, M (an ever-wound spring worth 50 gp)",
           "duration": "24 hours",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -720,7 +812,12 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Until dispelled",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -752,7 +849,12 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -816,7 +918,12 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the damage increases by 1d6 for each slot level above 3rd."
         },
         "mechanics": null,
@@ -848,7 +955,10 @@
           "range": "Self",
           "components": "V, S, M (a drop of bright paint)",
           "duration": "8 hours",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -912,7 +1022,9 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -944,7 +1056,10 @@
           "range": "Touch",
           "components": "S, M (a maple catkin)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1008,7 +1123,14 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Permanent",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, you can increase the width of the trench by 5 feet or the length by 30 feet for each slot level above 2nd. You can make a different choice (width or length) for each slot level above 2nd."
         },
         "mechanics": null,
@@ -1040,7 +1162,13 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1072,7 +1200,11 @@
           "range": "100 feet",
           "components": "V, S, M (a stone extracted from glacial ice)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1104,7 +1236,12 @@
           "range": "30 feet",
           "components": "S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1136,7 +1273,11 @@
           "range": "120 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1168,7 +1309,11 @@
           "range": "Self",
           "components": "V, S, M (the bill of a platypus)",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 8th level or higher, you gain an additional mutation for each slot level above 7th. You gain one level of exhaustion for each mutation you try to control.\n ## Uncontrollable Transformation\n| D10 | Mutation |\n|---|---|\n| 1 | A spindly third arm sprouts from your shoulder. As a bonus action, you can use it to attack with a light weapon. You have advantage on Dexterity (Sleight of Hand) checks and any checks that require the manipulation of tools. |\n| 2 | Your skin is covered by rough scales that increase your AC by 1 and give you resistance to a random damage type (roll on the Damage Type table). |\n| 3 | A puckered orifice grows on your back. You can forcefully expel air from it, granting you a flying speed of 30 feet. You must land at the end of your turn. In addition, as a bonus action, you can try to push a creature away with a blast of air. The target is pushed 5 feet away from you if it fails a Strength saving throw with a DC equal to 10 + your Constitution modifier. |\n| 4 | A second face appears on the back of your head. You gain darkvision out to a range of 120 feet and advantage on sight‐based and scent-based Wisdom (Perception) checks. You become adept at carrying on conversations with yourself. |\n| 5 | You grow gills that not only allow you to breathe underwater but also filter poison out of the air. You gain immunity to inhaled poisons. |\n| 6 | Your hindquarters elongate, and you grow a second set of legs. Your base walking speed increases by 10 feet, and your carrying capacity becomes your Strength score multiplied by 20. |\n| 7 | You become incorporeal and can move through other creatures and objects as if they were difficult terrain. You take 1d10 force damage if you end your turn inside an object. You can’t pick up or interact with physical objects that you weren’t carrying when you became incorporeal. |\n| 8 | Your limbs elongate and flatten into prehensile paddles. You gain a swimming speed equal to your base walking speed and have advantage on Strength (Athletics) checks made to climb or swim. In addition, your unarmed strikes deal 1d6 bludgeoning damage. |\n| 9 | Your head fills with a light gas and swells to four times its normal size, causing your hair to fall out. You have advantage on Intelligence and Wisdom ability checks and can levitate up to 5 feet above the ground. |\n| 10 | You grow three sets of feathered wings that give you a flying speed equal to your walking speed and the ability to hover. |\n\n ## Damage Type\n\n| d10 | Damage Type |\n|---|---|\n| 1 | Acid |\n| 2 | Cold |\n| 3 | Fire |\n| 4 | Force |\n| 5 | Lightning |\n| 6 | Necrotic |\n| 7 | Poison |\n| 8 | Psychic |\n| 9 | Radiant |\n| 10 | Thunder |"
         },
         "mechanics": null,
@@ -1200,7 +1345,11 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1232,7 +1381,10 @@
           "range": "30 feet",
           "components": "V, S, M (a pinch of earth from a grave)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,

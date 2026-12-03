@@ -16,7 +16,13 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -48,7 +54,10 @@
           "range": "Self",
           "components": "V, S, M (a magnetized needle)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -112,7 +121,11 @@
           "range": "Touch",
           "components": "V, S, M (an icicle)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -144,7 +157,11 @@
           "range": "10 feet",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, the target takes an additional 2d4 psychic damage for each slot level above 1st."
         },
         "mechanics": null,
@@ -176,7 +193,12 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "ranger",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -208,7 +230,14 @@
           "range": "90 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "paladin",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -240,7 +269,11 @@
           "range": "60 feet",
           "components": "V, S, M (a dog’s tooth)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -272,7 +305,11 @@
           "range": "Touch",
           "components": "V, S, M (an amethyst worth 250 gp, which the spell consumes)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the time since the chaos magic surge can be 1 minute longer for each slot level above 3rd."
         },
         "mechanics": null,
@@ -304,7 +341,11 @@
           "range": "10 feet",
           "components": "V, S, M (a blessed candle)",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -368,7 +409,12 @@
           "range": "Self",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the damage done by your attack increases by 1d10 for each slot level above 3rd."
         },
         "mechanics": null,
@@ -400,7 +446,13 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the number of targets increases by one for each slot level above 2nd, to a maximum of six targets."
         },
         "mechanics": null,
@@ -432,7 +484,11 @@
           "range": "Self",
           "components": "V, S, M (a chip of bone pitted by acid)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -464,7 +520,12 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "This spell’s damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8)."
         },
         "mechanics": null,
@@ -496,7 +557,12 @@
           "range": "90 feet",
           "components": "V, S, M (a small party favor)",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 8th level or higher, the spell lasts for an additional hour for each slot level above 7th.\n\n***Ritual Focus.*** If you expend your ritual focus, an unaffected intelligent creature must make a new saving throw every time it starts its turn in the area, even if it has previously succeeded on a save against the spell."
         },
         "mechanics": null,
@@ -560,7 +626,10 @@
           "range": "Self",
           "components": "V, S, M (an iron chain link dipped in blood)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the psychic damage increases by 1d6 for each slot level above 4th."
         },
         "mechanics": null,
@@ -624,7 +693,11 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the duration increases by 10 minutes for each slot level above 4th."
         },
         "mechanics": null,
@@ -656,7 +729,11 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the maximum Hit Dice of the affected creature increases by 2 for each slot level above 2nd.\n ## Hit Point Flux\n| SIZE | HP |\n|---|---|\n| 01–09 | 0 |\n| 10–39 | 1 |\n| 40–69 | 25 percent of total |\n| 70–84 | 50 percent of total |\n| 85–94 | 75 percent of total |\n| 95–99 | 100 percent of total |\n| 100 | 200 percent of total, and both creatures gain the effect of a haste spell that lasts for 1 round per caster level |"
         },
         "mechanics": null,
@@ -688,7 +765,11 @@
           "range": "60 feet",
           "components": "V, M (seven irregular pieces of colored cloth that you throw into the air)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -720,7 +801,11 @@
           "range": "30 feet",
           "components": "V, S, M (a strip of paper with writing on it)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -752,7 +837,10 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st."
         },
         "mechanics": null,
@@ -784,7 +872,11 @@
           "range": "Self",
           "components": "V, S, M (a crystal ring)",
           "duration": "8 hours",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -816,7 +908,12 @@
           "range": "Self",
           "components": "V, S, M (a piece of cracked glass)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d6 for each slot level above 5th. You decide whether each extra die deals bludgeoning or cold damage."
         },
         "mechanics": null,
@@ -848,7 +945,11 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -880,7 +981,12 @@
           "range": "60 feet",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 6th level or higher, the damage done by the attack increases by 1d8 and the range increases by 10 feet for each slot level above 5th."
         },
         "mechanics": null,
@@ -912,7 +1018,11 @@
           "range": "40 feet",
           "components": "V, S",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the spell lasts for an additional hour for each slot level above 2nd.\n\n***Ritual Focus.*** If you expend your ritual focus, plant creatures in the area must make a successful Constitution saving throw or be affected as though by a [enlarge/reduce](https://api.open5e.com/spells/enlargereduce) spell."
         },
         "mechanics": null,
@@ -976,7 +1086,11 @@
           "range": "60 feet",
           "components": "V, S, M (an arrow or crossbow bolt)",
           "duration": "1 round",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": "This spell deals more damage when you reach higher levels. At 5th level, the ranged attack deals an extra 1d8 slashing damage to the target, and the target takes an additional 1d8 slashing damage (2d8 total) if the embedded ammunition isn’t removed. Both damage amounts increase by 1d8 again at 11th level and at 17th level."
         },
         "mechanics": null,
@@ -1008,7 +1122,11 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, you can target one additional creature for each slot level above 3rd."
         },
         "mechanics": null,
@@ -1072,7 +1190,11 @@
           "range": "60 feet",
           "components": "V, S, M (the embalmed body of a millipede with its right legs removed, worth at least 50 gp)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the number of creatures you can affect increases by one for every two slot levels above 3rd."
         },
         "mechanics": null,
@@ -1168,7 +1290,12 @@
           "range": "30 feet",
           "components": "V, S, M (a broken compass)",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1200,7 +1327,12 @@
           "range": "60 feet",
           "components": "V, S, M (a wooden or metal whistle)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 7th level or higher, you summon two hounds. When you cast this spell using a 9th-level spell slot, you summon three hounds."
         },
         "mechanics": null,
@@ -1264,7 +1396,11 @@
           "range": "60 feet",
           "components": "V, S, M (a handful of bone dust, a crystal prism worth at least 100 gp, and a platinum coin)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a 9th‐level spell slot, you summon a [deathwisp](https://api.open5e.com/monsters/deathwisp) or two [ghosts](https://api.open5e.com/monsters/ghost) instead."
         },
         "mechanics": null,

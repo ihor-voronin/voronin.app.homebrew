@@ -16,7 +16,12 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -80,7 +85,11 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -112,7 +121,11 @@
           "range": "Self",
           "components": "V, S, M (a piece of the dragon whose lair you are raiding)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "ranger",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -144,7 +157,10 @@
           "range": "25 feet",
           "components": "V, S, M (shard of metal from a weapon)",
           "duration": "4 rounds",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 6th level or higher, an unbroken blade can be picked up and used as a magical +1 weapon until it disappears."
         },
         "mechanics": null,
@@ -208,7 +224,12 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -240,7 +261,11 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, the bonus to damage increases by 1 for each slot level above 2nd."
         },
         "mechanics": null,
@@ -272,7 +297,12 @@
           "range": "30 feet",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the spell targets one additional friendly creature for each slot level above 4th."
         },
         "mechanics": null,
@@ -304,7 +334,13 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, you can affect one additional creature for each slot level above 4th."
         },
         "mechanics": null,
@@ -336,7 +372,11 @@
           "range": "Self",
           "components": "V, S, M (a metal ring)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 for each slot level above 2nd."
         },
         "mechanics": null,
@@ -368,7 +408,10 @@
           "range": "Touch",
           "components": "V, S, M (emeralds worth 100 gp, which the spell consumes)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -400,7 +443,16 @@
           "range": "Self",
           "components": "V, S, M (seven black candles and a circle of powdered charred bone or basalt)",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -432,7 +484,11 @@
           "range": "Self",
           "components": "V, S, M (two metal rings)",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, you can affect up to two additional rings for each spell slot level above 1st."
         },
         "mechanics": null,
@@ -464,7 +520,11 @@
           "range": "Self",
           "components": "V, S, M (an iron ring worth 200 gp, which the spell consumes)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -496,7 +556,11 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "1 round",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -528,7 +592,11 @@
           "range": "Self",
           "components": "V, S, M (a sliver of metal from a gong)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d8 for each slot level above 2nd."
         },
         "mechanics": null,
@@ -560,7 +628,11 @@
           "range": "Touch",
           "components": "V, M (a rotting piece of flesh from an undead creature)",
           "duration": "3 days",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, you can affect one additional corpse for each slot level above 2nd."
         },
         "mechanics": null,
@@ -592,7 +664,10 @@
           "range": "30 feet",
           "components": "V, S, M (ink)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -688,7 +763,12 @@
           "range": "5 feet",
           "components": "V, S, M (a miniature dagger)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -720,7 +800,14 @@
           "range": "30 feet",
           "components": "V, S, M (a piece of rotten meat)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the number of affected targets increases by one for each slot level above 4th."
         },
         "mechanics": null,
@@ -752,7 +839,12 @@
           "range": "Touch",
           "components": "V, S, M (1 ounce of pure water)",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -784,7 +876,11 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, you create one additional ray for each slot level above 1st. You can direct the rays at one target or several."
         },
         "mechanics": null,
@@ -816,7 +912,11 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -848,7 +948,15 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -880,7 +988,11 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, you can sculpt one additional Large object for each slot level above 2nd. Two Large objects can be replaced with one Huge object."
         },
         "mechanics": null,
@@ -912,7 +1024,11 @@
           "range": "Touch",
           "components": "V, S, M (incense and special inks worth 250 gp, which the spell consumes)",
           "duration": "24 hours",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -944,7 +1060,12 @@
           "range": "200 feet",
           "components": "V, S, M (a magnifying lens)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -976,7 +1097,12 @@
           "range": "Touch",
           "components": "V, S, M (a transparent crystal)",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "druid",
+            "ranger",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1008,7 +1134,16 @@
           "range": "60 feet",
           "components": "V, S, M (five teeth from a still-living humanoid and a vial of the caster’s blood)",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1040,7 +1175,12 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "3 days",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1072,7 +1212,14 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1104,7 +1251,16 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1136,7 +1292,13 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Concentration, up to 10 minutes",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the duration of the spell increases by 10 minutes for each slot level above 2nd."
         },
         "mechanics": null,
@@ -1168,7 +1330,11 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1232,7 +1398,10 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "1 round",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1264,7 +1433,10 @@
           "range": "Self",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, the damage dealt by the attack increases by 2d4 for each slot level above 1st."
         },
         "mechanics": null,

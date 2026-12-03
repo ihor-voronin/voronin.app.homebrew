@@ -16,7 +16,9 @@
           "range": "30 футів",
           "components": "В, С, М",
           "duration": "Концентрація, до 6 раундів",
-          "classes": null,
+          "classes": [
+            "bard"
+          ],
           "at_higher_levels": "Тривалість вашої концентрації на цьому закляття збільшується на 2 раунди за кожен рівень комірки вище 4-го."
         },
         "mechanics": null,
@@ -48,7 +50,11 @@
           "range": "30 футів",
           "components": "В",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "bard",
+            "warlock"
+          ],
           "at_higher_levels": "Дистанція закляття збільшується на 30 футів за кожен рівень комірки вище 1-го."
         },
         "mechanics": null,
@@ -80,7 +86,12 @@
           "range": "На себе",
           "components": "В, С, М",
           "duration": "1 раунд",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "Коли ви досягаєте 5-го рівня, ви можете обрати як матеріал срібло чи міфрил. Коли ви досягаєте 11-го рівня, якщо ви маєте уміння «Додаткова атака», ви робите дві атаки зброєю ближнього бою в межах чарування цього закляття замість однієї. Крім того, ви можете обрати як матеріал адамантин.\n\nКоли ви досягаєте 17-го рівня, ваші атаки цим закляттям завдають додатково 1d6 урону."
         },
         "mechanics": null,
@@ -112,7 +123,10 @@
           "range": "30 футів",
           "components": "В",
           "duration": "7 днів",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": "Урон і тривалість збільшуються до 45 променистого урону й 1 року, якщо використовується комірка закляття 8-го рівня, або до 50 урону й «доки не розвіють», якщо використовується комірка закляття 9-го рівня."
         },
         "mechanics": null,
@@ -144,7 +158,12 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "1 хвилина",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -176,7 +195,12 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Закляття завдає додатково 1d6 урону за кожен рівень комірки вище 1-го. Якщо використовується комірка закляття 4-го рівня, ви можете обрати психічний, променистий чи некротичний урон. Якщо використовується комірка закляття 6-го рівня, ви можете обрати силовий урон."
         },
         "mechanics": null,
@@ -208,7 +232,10 @@
           "range": "На себе",
           "components": "В",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard",
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -240,7 +267,9 @@
           "range": "30 футів",
           "components": "В, С, М",
           "duration": "Концентрація, до особливої тривалості",
-          "classes": null,
+          "classes": [
+            "bard"
+          ],
           "at_higher_levels": "Ви можете підтримувати концентрацію на цьому закляття ще один раунд за кожен рівень комірки вище 3-го."
         },
         "mechanics": null,
@@ -272,7 +301,11 @@
           "range": "Дотик",
           "components": "В, С, М",
           "duration": "13 днів",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Сукупний показник небезпеки скликаних істот збільшується на 2, а тривалість — на 13 днів за кожен рівень комірки вище 3-го."
         },
         "mechanics": null,
@@ -304,7 +337,12 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "Концентрація, до 1 години",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -336,7 +374,11 @@
           "range": "На себе",
           "components": "В, С, М",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "cleric",
+            "warlock"
+          ],
           "at_higher_levels": "Ви можете використовувати свою реакцію, щоб вдвічі зменшити урон атаки проти вас, до кількості разів, що дорівнює рівню використаної комірки закляття, отримуючи щоразу заряд відплати, що триває до 1 раунду після закінчення закляття.\n\nВи все одно мусите робити рятівні кидки Статури для підтримання концентрації на цьому закляття, але робите їх із перевагою, а якщо вже маєте перевагу, то автоматично успішно."
         },
         "mechanics": null,
@@ -368,7 +410,9 @@
           "range": "На себе",
           "components": "С, М",
           "duration": "5 хвилин",
-          "classes": null,
+          "classes": [
+            "bard"
+          ],
           "at_higher_levels": "Тривалість цього закляття збільшується, коли ви досягаєте 5-го рівня (10 хвилин), 11-го рівня (30 хвилин) та 17-го рівня (1 година)."
         },
         "mechanics": null,
@@ -432,7 +476,13 @@
           "range": "60 футів",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Ви обираєте ціллю один додатковий труп за кожні 2 рівні комірки вище 1-го."
         },
         "mechanics": null,
@@ -464,7 +514,12 @@
           "range": "На себе",
           "components": "В, С, М",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "cleric",
+            "sorcerer",
+            "warlock"
+          ],
           "at_higher_levels": "Закляття завдає додатково 1d6 громового урону за кожен рівень комірки вище 3-го."
         },
         "mechanics": null,
@@ -496,7 +551,11 @@
           "range": "На себе",
           "components": "В, С, М",
           "duration": "8 годин",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -528,7 +587,12 @@
           "range": "Дотик",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -560,7 +624,9 @@
           "range": "30 футів",
           "components": "В, С, М",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard"
+          ],
           "at_higher_levels": "Урон збільшується на 1d4 за кожен рівень комірки вище 1-го."
         },
         "mechanics": null,
@@ -592,7 +658,9 @@
           "range": "30 футів",
           "components": "В, С",
           "duration": "1 хвилина",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -624,7 +692,11 @@
           "range": "120 футів",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -656,7 +728,12 @@
           "range": "120 футів",
           "components": "В, С, М",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -688,7 +765,11 @@
           "range": "Дотик",
           "components": "С, М",
           "duration": "1 година",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock"
+          ],
           "at_higher_levels": "Ви можете обрати ціллю одну додаткову істоту за кожен рівень комірки вище 2-го."
         },
         "mechanics": null,
@@ -720,7 +801,10 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid"
+          ],
           "at_higher_levels": "Урон зменшується додатково на 1d10 за кожен рівень комірки вище 2-го."
         },
         "mechanics": null,
@@ -752,7 +836,11 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "sorcerer",
+            "warlock"
+          ],
           "at_higher_levels": "Урон збільшується на 1d8 за кожен рівень комірки вище 1-го."
         },
         "mechanics": null,
@@ -784,7 +872,9 @@
           "range": "120 футів",
           "components": "В, С, М",
           "duration": "Концентрація, до 8 годин",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -816,7 +906,9 @@
           "range": "100 миль",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -848,7 +940,9 @@
           "range": "На себе",
           "components": "В, С, М",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -880,7 +974,10 @@
           "range": "На себе",
           "components": "В, С, М",
           "duration": "24 години",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -912,7 +1009,10 @@
           "range": "60 футів",
           "components": "В, С, М",
           "duration": "Особлива",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "Урон збільшується на 1d10 за кожен рівень комірки вище 7-го."
         },
         "mechanics": null,
@@ -944,7 +1044,9 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "10 хвилин",
-          "classes": null,
+          "classes": [
+            "warlock"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -976,7 +1078,12 @@
           "range": "Дотик",
           "components": "В, С, М",
           "duration": "Концентрація, до 10 хвилин",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "druid",
+            "sorcerer",
+            "warlock"
+          ],
           "at_higher_levels": "Коли ви чаруєте це закляття, використовуючи комірку закляття 3-го рівня, додатковий урон збільшується з 1d4 до 1d6. Коли ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня, додатковий урон збільшується до 1d8.\n\nКоли ви чаруєте це закляття, використовуючи комірку закляття 7-го рівня, додатковий урон збільшується до 1d10."
         },
         "mechanics": null,
@@ -1008,7 +1115,11 @@
           "range": "На себе",
           "components": "В",
           "duration": "1 хід",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1040,7 +1151,12 @@
           "range": "60 футів",
           "components": "В, С, М",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1072,7 +1188,12 @@
           "range": "Дотик",
           "components": "В, С",
           "duration": "Концентрація, до 10 хвилин",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1104,7 +1225,13 @@
           "range": "60 футів",
           "components": "В, С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Урон цього закляття збільшується на 1d4, коли ви досягаєте 5-го рівня (2d4), 10-го рівня (3d4) та 15-го рівня (4d4)."
         },
         "mechanics": null,
@@ -1136,7 +1263,10 @@
           "range": "На себе",
           "components": "С",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "bard",
+            "warlock"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1168,7 +1298,11 @@
           "range": "Дотик",
           "components": "В, С, М",
           "duration": "Концентрація, до 10 хвилин",
-          "classes": null,
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Шкіра цілі також вкривається слизом, що дає їй перевагу на рятівні кидки й перевірки, зроблені, щоб опиратися схопленню чи стриманості. Крім того, урон збільшується на 1d6 за кожен рівень комірки вище 3-го."
         },
         "mechanics": null,
@@ -1200,7 +1334,10 @@
           "range": "На себе",
           "components": "В, М",
           "duration": "1 хвилина",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо використовується комірка закляття 5-го або 6-го рівня, урон збільшується до 5d8.\n\nЯкщо використовується комірка закляття 7-го або 8-го рівня, урон збільшується до 6d8. Якщо використовується комірка закляття 9-го рівня, урон збільшується до 7d8."
         },
         "mechanics": null,
@@ -1232,7 +1369,10 @@
           "range": "На себе",
           "components": "В, С, М",
           "duration": "Концентрація, до 24 годин",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1264,7 +1404,11 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Істоти стають оглухлими ще на 1 раунд за кожен рівень комірки вище 1-го."
         },
         "mechanics": null,

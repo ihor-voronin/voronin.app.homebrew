@@ -16,7 +16,10 @@
           "range": "На себе",
           "components": "С, М",
           "duration": "1 хвилина",
-          "classes": null,
+          "classes": [
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": "Урон збільшується на 1d6 за кожен рівень комірки вище 2-го."
         },
         "mechanics": null,
@@ -48,7 +51,13 @@
           "range": "120 футів",
           "components": "В, С, М",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Ви створюєте одну додаткову кулю за кожен рівень комірки вище 2-го."
         },
         "mechanics": null,
@@ -80,7 +89,11 @@
           "range": "Дотик",
           "components": "В, С, М",
           "duration": "Концентрація, до 1 хвилини",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -112,7 +125,12 @@
           "range": "60 футів",
           "components": "В, С, М",
           "duration": "Концентрація, до 10 хвилин",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -144,7 +162,13 @@
           "range": "120 футів",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "artificer",
+            "cleric",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "Якщо використовується комірка закляття 6-го рівня або вище, а ви можете робити більше однієї атаки, коли виконуєте дію «Атака», ви можете зробити додаткову атаку зброєю ближнього бою по цілі. Якщо використовується комірка закляття 7-го рівня, ви можете обрати додаткову ціль у межах 30 футів від цілі за кожен рівень комірки вище 6-го, змушуючи кожну додаткову ціль зробити рятівний кидок Спритності, інакше вона отримає 6d8 урону блискавкою."
         },
         "mechanics": null,
@@ -176,7 +200,9 @@
           "range": "На себе",
           "components": "В, С, М",
           "duration": "Концентрація, до 3 раундів",
-          "classes": null,
+          "classes": [
+            "bard"
+          ],
           "at_higher_levels": "Урон збільшується на 2d4 за кожен рівень комірки вище 4-го."
         },
         "mechanics": null,
@@ -240,7 +266,11 @@
           "range": "120 футів",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -272,7 +302,9 @@
           "range": "Дотик",
           "components": "С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": "За кожен рівень комірки вище 2-го початковий урон збільшується на 1d6, а ціль відновлює додатково 1d4 хітів."
         },
         "mechanics": null,
@@ -304,7 +336,10 @@
           "range": "120 футів",
           "components": "В, С, М",
           "duration": "Концентрація, до 10 хвилин",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "Урон збільшується на 1d8 за кожен рівень комірки вище 6-го."
         },
         "mechanics": null,
@@ -368,7 +403,11 @@
           "range": "На себе",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "Додатковий громовий урон збільшується на 1d6 за кожен рівень комірки вище 3-го."
         },
         "mechanics": null,
@@ -400,7 +439,12 @@
           "range": "На себе",
           "components": "С",
           "duration": "8 годин",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -432,7 +476,13 @@
           "range": "150 миль",
           "components": "В, С",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -464,7 +514,10 @@
           "range": "На себе",
           "components": "В, С, М",
           "duration": "Миттєва",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
