@@ -280,5 +280,5 @@ The same files give the same bytes; regenerate after a batch or the table change
 the counts that changed and the dnd spells (`translation/names/spells.json`) the batches mention that the table does
 not list. A mention is the spell's English name, or its SRD name (`SRD_SPELL_NAMES`: «floating disk» is Tenser's), in
 an English text: anywhere for a name of two words or more, and for a one-word name (`Light`, `Wish`) only where it
-reads as the spell (in italics, as a link, before «spell», «cantrip» or «(N charges)», after «cast»).
-Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.
+reads as the spell: in italics, as a link, before «spell», «cantrip» or «(N charges)» (`frostbite* (5 charges)` too),
+after «cast». Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.

@@ -23,7 +23,7 @@ hand-written notes (`translation/terms-report-notes.md`, appended verbatim).
 stays byte for byte) and prints what changed and the dnd spells the batches mention that the table lacks. A mention
 is the spell's English name (or its SRD name, `common.SRD_SPELL_NAMES`) in an English text: anywhere for a name of
 two words or more; for a one-word name (`Light`, `Wish`) only as a spell — in italics, as a link, before
-«spell»/«cantrip» or «(N charges)», after «cast».
+«spell»/«cantrip» or «(N charges)» (`frostbite* (5 charges)` too), after «cast».
 """
 
 import argparse
@@ -457,7 +457,7 @@ def _mention_pattern(name: str) -> re.Pattern[str]:
     return re.compile(
         rf"[*_]{spell}[*_]"
         rf"|\[{spell}\]\("
-        rf"|(?<!\w){spell}(?=\s+(?:spells?|cantrips?)\b|\s+\(\d)"
+        rf"|(?<!\w){spell}\*?(?=\s+(?:spells?|cantrips?)\b|\s+\(\d)"
         rf"|(?<=\bcast\s){spell}(?!\w)|(?<=\bcasts\s){spell}(?!\w)|(?<=\bcasting\s){spell}(?!\w)"
         rf"|(?<=\bcast\sthe\s){spell}(?!\w)|(?<=\bcasts\sthe\s){spell}(?!\w)",
         re.IGNORECASE,

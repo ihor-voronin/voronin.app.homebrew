@@ -164,8 +164,8 @@ def test_report_is_deterministic():
 
 def test_referenced_counts_spell_mentions():
     found = referenced_counts(load_terms(TERMS, section="dnd_spells"), read_batches(CONTENT))
-    # Arcane Lock: both mentions; Wish: «cast wish», not «as often as you wish».
-    assert found == {"Arcane Lock": 2, "Wish": 1}
+    # Arcane Lock: both mentions; Wish: «cast wish» and «wish* (3 charges)», not «as often as you wish».
+    assert found == {"Arcane Lock": 2, "Wish": 2}
 
 
 def test_refresh_referenced_edits_only_the_counts():
