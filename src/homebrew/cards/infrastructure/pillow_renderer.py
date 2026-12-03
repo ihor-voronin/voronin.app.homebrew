@@ -2,7 +2,8 @@
 
 Layout, top to bottom: the category line, the title (Alegreya Bold), a rule, the key data as lines, a rule, the
 author's text as wrapped lines with its bold runs drawn bold (`markdown_text.py`; cut with «…» when it does not fit),
-the credit line of an open-licensed source (when there is one) and, under a rule, the footer. The frame
+the credit line of an open-licensed source (when there is one) and, under a rule, the footer. Every string is cut to
+the publishing limits (`limits.py`) before it is measured, whatever was published before them. The frame
 has brass corner marks (brand `docs/projects/homebrew.md`, «Картка»). No headless browser, no network, no runtime
 font conversion: the fonts are the `.ttf` files in `fonts/`.
 """
@@ -11,12 +12,13 @@ import io
 import logging
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from homebrew.authoring.domain.limits import MAX_NAME, MAX_SHORT, MAX_TEXT
 from homebrew.cards.domain.card import CardContent
 from homebrew.cards.domain.facts import facts, footer, subtitle
 from homebrew.cards.infrastructure.markdown_text import (
@@ -54,7 +56,12 @@ TEXT_LIMIT = FOOTER_RULE_Y - 18
 #: The credit line sits over the footer rule; the text stops above it.
 CREDIT_Y = FOOTER_RULE_Y - 36
 CREDIT_TEXT_LIMIT = CREDIT_Y - 10
-MAX_TEXT_CHARS = 20_000  # what could ever fit is a few hundred; the rest is never measured
+#: What of each string the card measures at most (the publishing limits, `limits.py`): what could ever fit is far
+#: less, and an entry published before the limits (or saved any other way) stays cheap to draw. Cut with «…».
+MAX_TEXT_CHARS = MAX_TEXT  # the author's text
+TITLE_CHARS = MAX_NAME
+CREDIT_CHARS = MAX_NAME  # the credit line, and the author's name in the footer
+FACT_CHARS = MAX_SHORT  # the subtitle and each fact's value
 ELLIPSIS = "…"
 
 
@@ -163,6 +170,7 @@ class PillowCardRenderer:
         return _runs_width(line.runs)
 
     def layout(self, card: CardContent) -> Layout:
+        card = _capped_card(card)
         title_font = load_font("title", True, 54)
         title_lines = _fit(
             _wrap(_clean(card.name), title_font, TEXT_WIDTH),
@@ -182,7 +190,8 @@ class PillowCardRenderer:
         y = rule_1 + 20
         for row in rows:
             width = int(RIGHT - fact_x)
-            lines = _fit(_wrap(_clean(row.value), value_font, width), FACT_MAX_LINES, value_font, width)
+            value = _clean(_capped(row.value, FACT_CHARS))
+            lines = _fit(_wrap(value, value_font, width), FACT_MAX_LINES, value_font, width)
             for i, text in enumerate(lines):
                 fact_lines.append(FactLine(f"{row.label}:" if i == 0 else None, text, y))
                 y += FACT_LINE
@@ -194,7 +203,7 @@ class PillowCardRenderer:
         text_lines = _text_lines(card.text, y + 22, text_limit)
         credit = None if card.credit is None else _cut(_clean(card.credit), load_font("sans", False, 22), TEXT_WIDTH)
         return Layout(
-            subtitle=_clean(subtitle(card)),
+            subtitle=_clean(_capped(subtitle(card), FACT_CHARS)),
             title_lines=title_lines,
             title_ys=title_ys,
             rule_ys=rule_ys,
@@ -206,6 +215,23 @@ class PillowCardRenderer:
             footer=_clean(footer(card)),  # the author's name is the author's text too
             credit=credit,
         )
+
+
+def _capped(text: str, limit: int) -> str:
+    """`text` as it is, or its first `limit` characters with «…» last (in place of the last one, spaces before it
+    dropped)."""
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + ELLIPSIS
+
+
+def _capped_card(card: CardContent) -> CardContent:
+    """The card with its title, author and credit cut to their caps (`TITLE_CHARS`, `CREDIT_CHARS`); the text is cut
+    where it is read (`_blocks`)."""
+    return replace(
+        card,
+        name=_capped(card.name, TITLE_CHARS),
+        author=None if card.author is None else _capped(card.author, CREDIT_CHARS),
+        credit=None if card.credit is None else _capped(card.credit, CREDIT_CHARS),
+    )
 
 
 def _frame(draw: ImageDraw.ImageDraw) -> None:
