@@ -108,16 +108,18 @@ def test_0010_drops_the_stored_cards_of_species_and_backgrounds_only(pg: Postgre
                 (entry_id, b"png bytes"),
             )
 
-        assert migrations.migrate(connection) == every()[9:]
         assert every()[9] == "0010_cards_languages"
+        shutil.copy(migrations.default_directory() / "0010_cards_languages.sql", before)
+        assert migrations.migrate(connection, before) == ["0010_cards_languages"]  # alone: 0011 drops every card
 
         stored = connection.execute(
             "SELECT entry_id, card_png IS NOT NULL FROM entry_versions ORDER BY entry_id"
         ).fetchall()
+        assert migrations.migrate(connection) == every()[10:]
     assert stored == [("hb-aaaaaaaaaa", False), ("hb-bbbbbbbbbb", False), ("hb-cccccccccc", True)]
 
 
-def test_0011_drops_the_stored_cards_whose_text_has_bold_or_a_table(pg: Postgres, tmp_path: Path) -> None:
+def test_0011_drops_every_stored_card_and_nothing_else(pg: Postgres, tmp_path: Path) -> None:
     before = tmp_path / "migrations"
     before.mkdir()
     for file in migrations.default_directory().glob("*.sql"):
@@ -125,12 +127,10 @@ def test_0011_drops_the_stored_cards_whose_text_has_bold_or_a_table(pg: Postgres
             shutil.copy(file, before / file.name)
     texts = {
         "hb-aaaaaaaaaa": "**Сила.** +1.",
-        "hb-bbbbbbbbbb": "Текст і __жирне__.",
-        "hb-cccccccccc": "Вступ.\n\n|К10|Зв’язок|\n|---|---|\n|1|Наставник|",
-        "hb-dddddddddd": "Вступ.\n  | a | b |",
-        "hb-eeeeeeeeee": "| a | b |",
-        "hb-ffffffffff": "Лише *курсив*, 2 | 3 і snake_case.",
-        "hb-gggggggggg": None,
+        "hb-bbbbbbbbbb": "|К10|Зв’язок|\n|---|---|\n|1|Наставник|",
+        "hb-cccccccccc": "Подоба жаху*, ектоплазма*.",  # footnote asterisks: drawn as typed now
+        "hb-dddddddddd": "Просто текст.",
+        "hb-eeeeeeeeee": None,
     }
     with psycopg.connect(pg.owner_url, autocommit=True) as connection:
         migrations.migrate(connection, before)
@@ -142,21 +142,21 @@ def test_0011_drops_the_stored_cards_whose_text_has_bold_or_a_table(pg: Postgres
                 "VALUES (%s, 's1', 'feat', '{}', 2)",
                 (entry_id,),
             )
-            for n in (1, 2):  # every version by its own text: the first one plain
+            for n, png in ((1, b"png bytes"), (2, None)):  # a version without a stored card stays without one
                 connection.execute(
                     "INSERT INTO entry_versions (entry_id, n, compendium, hash, card_png) "
                     "VALUES (%s, %s, %s, 'h', %s)",
-                    (entry_id, n, compendium if n == 2 else '{"text_uk": "Просто."}', b"png bytes"),
+                    (entry_id, n, compendium, png),
                 )
 
         assert migrations.migrate(connection) == every()[10:]
         assert every()[10] == "0011_cards_markdown"
 
         stored = connection.execute(
-            "SELECT entry_id, n, card_png IS NOT NULL FROM entry_versions ORDER BY entry_id, n"
+            "SELECT entry_id, n, card_png IS NOT NULL, compendium ->> 'text_uk', hash FROM entry_versions "
+            "ORDER BY entry_id, n"
         ).fetchall()
-    dropped = {"hb-aaaaaaaaaa", "hb-bbbbbbbbbb", "hb-cccccccccc", "hb-dddddddddd", "hb-eeeeeeeeee"}
-    assert stored == [(entry_id, n, n == 1 or entry_id not in dropped) for entry_id in texts for n in (1, 2)]
+    assert stored == [(entry_id, n, False, text, "h") for entry_id, text in texts.items() for n in (1, 2)]
 
 
 def test_changed_applied_migration_refused(pg: Postgres, tmp_path: Path) -> None:
