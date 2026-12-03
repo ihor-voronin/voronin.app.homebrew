@@ -2,6 +2,7 @@
 several forms and two batches, a variant the term's `context` allows in one phrase, a record whose English lacks the
 term, a spell, and two dnd spells to refresh."""
 
+import json
 import os
 import shutil
 import stat
@@ -10,6 +11,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 from tools.open5e.common import REPO
 from tools.open5e.terms_report import (
@@ -213,6 +215,17 @@ def test_referenced_counts_spell_mentions():
     found = referenced_counts(load_terms(TERMS, section="dnd_spells"), read_batches(CONTENT))
     # Arcane Lock: both mentions; Wish: «cast wish» and «wish* (3 charges)», not «as often as you wish».
     assert found == {"Arcane Lock": 2, "Wish": 2}
+
+
+def test_the_tables_dnd_spells_are_dnd_sheets_names_in_order():
+    """`dnd_spells` keeps dnd-sheet's pinned Ukrainian names (`translation/names/spells.json`), sorted by the English,
+    and lists the spells the batches name (`--referenced` prints those it lacks; a few of them here)."""
+    by_en = {row["en"]: row["name_uk"] for row in json.loads((REPO / "translation/names/spells.json").read_bytes())}
+    entries = yaml.safe_load(TABLE.read_text(encoding="utf-8"))["dnd_spells"]
+    names = [entry["en"] for entry in entries]
+    assert names == sorted(names)
+    assert [entry["en"] for entry in entries if by_en.get(entry["en"]) != entry["uk"]] == []
+    assert {"Shillelagh", "Conjure Elemental", "Evard’s Black Tentacles", "Fireball", "Mass Heal"} <= set(names)
 
 
 def mentions(name: str, english: str) -> int:
