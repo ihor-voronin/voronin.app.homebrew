@@ -55,6 +55,7 @@ from homebrew.catalog.domain.kind_facets import (
     filters_of,
 )
 from homebrew.identity.application.auth import SESSION_COOKIE
+from homebrew.shared.system_authors import OPEN_MATERIALS_SUB
 from homebrew.web.problem import problem
 
 router = APIRouter(prefix="/api/v1/catalog", tags=["catalog"])
@@ -287,8 +288,13 @@ def search(  # noqa: PLR0913, PLR0917 (one query parameter each)
                 name_en=row.name_en,
                 line=line(row.category, row.facets),
                 author=names.get(row.author_sub) if row.show_author else None,
-                # no name to link from (hidden, or the account is gone): no handle either
-                author_handle=row.author_handle if row.show_author and names.get(row.author_sub) else None,
+                # no name to link from (hidden, or the account is gone): no handle either; nor for the open materials,
+                # whose link would filter nothing (every one of them has that author: `source=open` is the filter)
+                author_handle=(
+                    row.author_handle
+                    if row.show_author and names.get(row.author_sub) and row.author_sub != OPEN_MATERIALS_SUB
+                    else None
+                ),
                 version=row.latest_version,
                 game_system=row.game_system,
                 added=row.library_count if row.library_count >= ADDED_SHOWN_FROM else None,
