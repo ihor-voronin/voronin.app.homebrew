@@ -5,7 +5,7 @@
 #   avoid  — Python regular expressions; a translated text that matches one is rejected by tools/open5e/check.py.
 # The patterns here are matched ignoring case («ЯЧЕЙКА» too); the glossary's are not (its «ОС» relies on case).
 # A match inside one of dnd-sheet's own multi-word names (translation/names/, after names-override.yml), in any case
-# form («палаючої сфери», «бойового заклинателя»), is allowed: a name dnd-sheet already has is written as dnd-sheet
+# form («бойового заклинателя»), is allowed: a name dnd-sheet already has is written as dnd-sheet
 # writes it. tests/tools/test_check.py keeps the glossary's canonical terms and a list of correct Ukrainian words
 # («з’являються», «цілющий», «наносять отруту», «заклинання»…) clear of every pattern here.
 #

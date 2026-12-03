@@ -162,7 +162,7 @@ Hit = tuple[Forbidden, re.Match[str]]
 
 def name_pattern(name: str) -> re.Pattern[str]:
     """A dnd-sheet name in any case form: word by word, each word's stem (its last letters may change) and any
-    ending, whole words only (`Палаюча сфера` matches «палаючої сфери»)."""
+    ending, whole words only (`Бойовий заклинатель` matches «бойового заклинателя»)."""
 
     def stem(word: str) -> str:
         if len(word) <= 3:
