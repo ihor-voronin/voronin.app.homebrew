@@ -160,17 +160,19 @@ class Forbidden:
 Hit = tuple[Forbidden, re.Match[str]]
 
 
-def name_pattern(name: str) -> re.Pattern[str]:
+def _any_ending(word: str) -> str:
+    """A word's stem (its last letters may change) and any ending; a word of three letters or fewer as it is."""
+    if len(word) <= 3:
+        return re.escape(word)
+    return re.escape(word[: -2 if len(word) >= 6 else -1]) + r"\w*"
+
+
+def name_pattern(name: str, word: Callable[[str], str] = _any_ending) -> re.Pattern[str]:
     """A dnd-sheet name in any case form: word by word, each word's stem (its last letters may change) and any
-    ending, whole words only (`Бойовий заклинатель` matches «бойового заклинателя»)."""
-
-    def stem(word: str) -> str:
-        if len(word) <= 3:
-            return re.escape(word)
-        return re.escape(word[: -2 if len(word) >= 6 else -1]) + r"\w*"
-
+    ending, whole words only (`Бойовий заклинатель` matches «бойового заклинателя»). `word` gives one word's
+    pattern (`tools.open5e.terms_report` passes its own, Ukrainian inflections)."""
     words = re.findall(r"\w+(?:[’']\w+)*", name)
-    return re.compile(r"\b" + r"\W+".join(stem(word) for word in words) + r"\b", re.IGNORECASE)
+    return re.compile(r"\b" + r"\W+".join(word(one) for one in words) + r"\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -406,8 +408,9 @@ def _compare(path: str, en: object, uk: object, prose: dict[str, bool], texts: l
         yield f"змінено {path} (було «{_shown(en)}»)"
 
 
-def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
-    yield from _mechanics_in_text(en)
+def _text_paths(en: dict) -> tuple[dict[str, bool], set[str]]:
+    """The translated fields of an English record (path → whether it is prose) and those of them translated like a
+    name (a background's equipment and own-language lines, its feature)."""
     prose = {"draft.name_uk": False, "draft.text_uk": True}
     prose |= {f"draft.data.{field}": True for field in TEXT_DATA.get(en["kind"], ())}
     for index, _ in enumerate(en["draft"].get("features") or []):
@@ -416,6 +419,20 @@ def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
     if en["kind"] == "background":
         names |= set(FEATURE_PATHS)
     prose |= dict.fromkeys(names, False)
+    return prose, names
+
+
+def record_texts(en: dict, uk: dict) -> list[tuple[str, object, object]]:
+    """Every translated field of a record as the checker reads it: `(path, English, Ukrainian)`."""
+    texts: list[tuple[str, object, object, bool]] = []
+    for _ in _compare("", en, uk, _text_paths(en)[0], texts):
+        pass
+    return [(path, english, translated) for path, english, translated, _ in texts]
+
+
+def _check_record(en: dict, uk: dict, rules: Rules) -> Iterator[str]:
+    yield from _mechanics_in_text(en)
+    prose, names = _text_paths(en)
     texts: list[tuple[str, object, object, bool]] = []
     yield from _compare("", en, uk, prose, texts)
     yield from _feature_order(en["draft"], uk.get("draft"))

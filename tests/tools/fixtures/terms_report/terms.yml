@@ -1,0 +1,37 @@
+# A tiny term table for tests/tools/test_terms_report.py, shaped like translation/terms-homebrew.yml.
+terms:
+- id: creature_types.monstrosity
+  group: creature_types
+  en: monstrosity
+  uk: чудовисько
+  variants:
+  - потвора
+  note: a variant written in several forms, in two batches
+- id: skills.insight
+  group: skills
+  en: Insight
+  uk: Проникливість
+  variants:
+  - Прозріння
+  context: «Прозріння» — помилка лише як назва навички Insight. Insight в іншому значенні (закляття «Прозріння свічки»)
+    лишається.
+  note: a variant the context allows in one phrase
+- id: creature_types.ooze
+  group: creature_types
+  en: ooze
+  uk: слиз
+  variants: []
+  note: no variant at all
+spells:
+- en: Slither
+  uk: Сповзання
+  source_key: deepm_slither
+  variants:
+  - ковзання
+dnd_spells:
+- en: Arcane Lock
+  uk: Чарівний замок
+  referenced: 16
+- en: Wish
+  uk: Бажання
+  referenced: 1

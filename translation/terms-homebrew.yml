@@ -13,7 +13,8 @@
 #           текст іншого запису називає його інакше), note (однойменні закляття).
 #   dnd_spells: закляття dnd-sheet (translation/names/spells.json), які згадують тексти пакетів, — uk з dnd-sheet,
 #           referenced (скільки разів), variants.
-# Скільки разів і де трапляється кожен варіант — content/open5e/terms-report.md.
+# Скільки разів і де трапляється кожен варіант — content/open5e/terms-report.md: його пише
+# `uv run python -m tools.open5e.terms_report`, а з `--referenced` той самий інструмент оновлює dnd_spells.referenced.
 terms:
 - id: creature_types.aberration
   group: creature_types

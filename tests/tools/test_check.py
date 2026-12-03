@@ -1437,6 +1437,7 @@ def test_source_names_the_commit_and_every_pinned_file():
         "BRIEF-wave3.md",
         "BRIEF-effects.md",
         "terms-homebrew.yml",
+        "terms-report-notes.md",
     }
     assert sorted(files) == [path for path in pinned if path not in ours]
     assert {"translation-rules.md", "glossary.uk.yml", "names/spells.json"} <= set(files)
