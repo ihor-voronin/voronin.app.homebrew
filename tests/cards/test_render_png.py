@@ -314,6 +314,54 @@ def test_a_table_is_one_line_per_row_with_a_bold_header() -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    ("first", "expected"),
+    [
+        ("# a | b", (("a | b", True),)),
+        ("- a | b", (("• a | b", False),)),
+        ("1. a | b", (("1. a | b", False),)),
+        ("> a | b", (("a | b", False),)),
+    ],
+)
+def test_a_heading_item_or_quote_over_a_separator_is_that_block_not_a_table_header(
+    first: str, expected: tuple[tuple[str, bool], ...]
+) -> None:
+    """As on the card page (`markdown.ts`): the separator line is then a plain line of text."""
+    assert runs(f"{first}\n|---|---|") == [expected, (("|---|---|", False),)]
+
+
+def test_a_real_table_stays_a_table_and_a_quoted_one_too() -> None:
+    assert runs("a | b\n|---|---|\n1 | 2") == [(("a · b", True),), (("1 · 2", False),)]
+    assert runs("> a | b\n> |---|---|\n> 1 | 2") == [(("a · b", True),), (("1 · 2", False),)]
+    assert runs("Рівень жерця | Закляття |\n|---|---|\n| 1 | світло |") == [
+        (("Рівень жерця · Закляття", True),),
+        (("1 · світло", False),),
+    ]
+
+
+def test_a_later_separator_looking_line_in_a_table_is_a_row_as_on_the_page() -> None:
+    assert runs("a | b\n|---|---|\n|---|---|\n1 | 2") == [
+        (("a · b", True),),
+        (("--- · ---", False),),
+        (("1 · 2", False),),
+    ]
+
+
+def test_a_quote_ends_a_table_and_a_glued_header_is_split_within_one_stretch_only() -> None:
+    assert runs("a | b\n|---|---|\n> 1 | 2") == [(("a · b", True),), (("1 | 2", False),)]
+    assert runs("> text | a | b\n|---|---|\n| 1 | 2 |") == [
+        (("text | a | b", False),),
+        (("|---|---|", False),),
+        (("| 1 | 2 |", False),),
+    ]
+
+
+def test_a_quoted_header_over_an_unquoted_separator_is_no_table() -> None:
+    """The quote ends before the separator, as on the page."""
+    assert runs("> a | b\n|---|---|") == [(("a | b", False),), (("|---|---|", False),)]
+    assert runs("a | b\n> |---|---|") == [(("a | b", False),), (("|---|---|", False),)]
+
+
 def test_bold_goes_on_over_a_line_break_of_a_paragraph_as_on_the_page() -> None:
     assert runs("**перший\nдругий** і далі\nтретій") == [
         (("перший", True),),

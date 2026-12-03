@@ -1,0 +1,567 @@
+"""`uv run python -m tools.open5e.terms_report [--referenced]`: where the batches still differ from the term table.
+
+Writes `content/open5e/terms-report.md` from `translation/terms-homebrew.yml` and the translated batches
+(`content/open5e/*/*.uk.json` with their `*.en.json`); the same files always give the same bytes. Per term (`terms`,
+`spells`, `dnd_spells`): how many records count, how often the canon (`uk`) already stands in them, how often each
+variant still does, in which word forms and in which batches; then the terms without a difference, then the
+hand-written notes (`translation/terms-report-notes.md`, appended verbatim).
+
+- A record counts for a term only if its English text (the fields the checker reads as text, `check.record_texts`)
+  has the term: `en` split at `;` and ` / `, a parenthesis dropped (one holding `;` is more alternatives), whole
+  words, an English plural or possessive allowed; a capitalised word only capitalised (`Small` the size, `Insight`
+  the skill), except in `ANY_CASE_GROUPS` and the spells (the texts write them in lower case).
+- A form of a Ukrainian lemma: `check.name_pattern` word by word, each word its stem (the lemma without its
+  nominative ending, `LEMMA_ENDINGS`) and a Ukrainian inflection ending (`ENDINGS`), whole words, any case; a noun
+  in `-ість` only its own forms (`NOUN_ITY`), a doubled consonant before `-я` also the genitive plural (`заклять`).
+  Where a canon form and a variant (or two variants) match the same text, the longer match wins, and of the same
+  span the lemma closer to what is written.
+- `context` is honoured the way the checker honours dnd-sheet's names: a variant inside a phrase the context quotes
+  as right («Прозріння свічки») is left, in any case form, and counted apart (`лишено за context`). A quoted phrase
+  that is only the variant, or one followed by `→` (a wrong example and its fix), allows nothing.
+
+`--referenced` refreshes `dnd_spells[*].referenced` in the table by editing those lines only (the rest of the file
+stays byte for byte) and prints what changed and the dnd spells the batches mention that the table lacks. A mention
+is the spell's English name (or its SRD name, `common.SRD_SPELL_NAMES`) in an English text: anywhere for a name of
+two words or more; for a one-word name (`Light`, `Wish`) only as a spell — in italics, as a link, before
+«spell»/«cantrip» or «(N charges)» (`frostbite* (5 charges)` too), after «cast».
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+from tools.open5e.check import TRANSLATION, english_path, name_pattern, record_texts
+from tools.open5e.common import OUT_DIR, SRD_SPELL_NAMES
+
+TERMS = TRANSLATION / "terms-homebrew.yml"
+NOTES = TRANSLATION / "terms-report-notes.md"
+REPORT = OUT_DIR / "terms-report.md"
+DND_SPELLS = TRANSLATION / "names" / "spells.json"
+SECTIONS = ("terms", "spells", "dnd_spells")
+
+#: Ukrainian inflection endings: a lemma (a nominative, singular or plural) loses one of `LEMMA_ENDINGS`, longest
+#: first, and any of `ENDINGS` (nouns, adjectives, the verb forms the variants use) may follow its stem in a text. A
+#: lemma's oblique form (`закляттів`, `ваших`) is no nominative: it keeps its letters and takes an ending after them.
+LEMMA_ENDINGS = ("ий", "ій", "а", "я", "о", "е", "є", "і", "ї", "и", "й", "ь")
+ENDINGS = tuple(
+    sorted(
+        set(LEMMA_ENDINGS)
+        | {
+            "ього",
+            "ому",
+            "ьому",
+            "ого",
+            "ими",
+            "іми",
+            "ами",
+            "ями",
+            "ові",
+            "еві",
+            "єві",
+            "ої",
+            "ьої",
+            "ею",
+            "єю",
+            "ою",
+        }
+        | {"ом", "ем", "єм", "ів", "їв", "ей", "ам", "ям", "ах", "ях", "им", "ім", "их", "іх", "у", "ю"}
+        | {"ють", "єте", "ємо", "єш", "ти", "ть", "в", "ла", "ли", "ло"},
+        key=lambda ending: (-len(ending), ending),
+    )
+)
+#: A noun in `-ість` (`невразливість`, `Непомітність`) only in its own forms: «невразливості», never the adjective
+#: «невразлива» or the adverb «непомітно».
+NOUN_ITY = ("ість", "ості", "істю", "остей", "остям", "остями", "остях")
+#: A stem is at least this long (`рій` keeps its ending: «р» is no stem).
+MIN_STEM = 3
+DOUBLED = re.compile(r"([бвгґджзклмнпрстфхцчшщ])\1$", re.IGNORECASE)
+ENDING_PATTERN = "(?:" + "|".join(ENDINGS) + ")?"
+APOSTROPHES = "['’]"
+#: Groups of `terms` whose English the texts write in lower case too (`quarterstaff`, `thieves' tools`); a spell's
+#: name likewise.
+ANY_CASE_GROUPS = frozenset({"weapons_armor", "srd_items"})
+QUOTE = re.compile(r"«([^«»]+)»(\s*→)?")
+
+
+def _inflected(word: str) -> str:
+    """One Ukrainian word in any inflection: its stem and an ending of `ENDINGS` (a word of two letters as it is)."""
+    if len(word) <= 2:
+        return re.escape(word)
+    lower = word.lower()
+    if lower.endswith("ість") and len(word) - 4 >= MIN_STEM:
+        return re.escape(word[:-4]) + "(?:" + "|".join(NOUN_ITY) + ")"
+    stem = word
+    for ending in sorted(LEMMA_ENDINGS, key=len, reverse=True):
+        if lower.endswith(ending) and len(word) - len(ending) >= MIN_STEM:
+            stem = word[: -len(ending)]
+            break
+    pattern = re.escape(stem) + ENDING_PATTERN
+    if lower[-1:] in "яє" and DOUBLED.search(stem):
+        pattern = f"(?:{pattern}|{re.escape(stem[:-1])}ь)"
+    return pattern
+
+
+def _clean(lemma: str) -> str:
+    """A lemma as matched: without «quotes», `…` and `<placeholders>`."""
+    return re.sub(r"<[^>]*>|[«»…]", " ", lemma).strip()
+
+
+def term_pattern(lemma: str) -> re.Pattern[str]:
+    """A Ukrainian lemma (one or more words) in any case form."""
+    return name_pattern(_clean(lemma), word=_inflected)
+
+
+def _split(text: str) -> list[str]:
+    """`text` split at `;` and ` / ` outside parentheses."""
+    parts, depth, start = [], 0, 0
+    for index, char in enumerate(text):
+        depth += {"(": 1, ")": -1}.get(char, 0)
+        if depth == 0 and (char == ";" or text.startswith(" / ", index)):
+            parts.append(text[start:index])
+            start = index + (1 if char == ";" else 3)
+    return [*parts, text[start:]]
+
+
+def _english_word(word: str) -> str:
+    """An English word as matched: any apostrophe for `'` or `’`."""
+    return "".join(APOSTROPHES if char in "'’" else re.escape(char) for char in word)
+
+
+def _alternatives(text: str) -> list[str]:
+    """`en` or `uk` split into the forms it lists: at `;` and ` / `; a parenthesis dropped, except one holding `;`
+    (more alternatives: «Plane of Shadow (Shadow Realm; …)») or a whole form («(Lawful)»), a plural or singular
+    note kept as a form («(мн. очки кі)»); a dash note («— in Ideal tables») dropped."""
+    found: list[str] = []
+    for raw in _split(re.sub(r"\s—\s.*$", "", text)):
+        part = raw.strip()
+        whole = re.fullmatch(r"\((.*)\)", part)
+        if whole:
+            part = whole.group(1)
+        for inner in re.findall(r"\(([^()]*)\)", part):
+            note = re.match(r"(?:мн\.|одн\.)\s*(.+)", inner)
+            if note:
+                found.append(note.group(1).strip(" «»"))
+        nested = re.search(r"\(([^()]*;[^()]*)\)", part)
+        form = re.sub(r"\s+", " ", re.sub(r"\([^()]*\)", " ", part)).strip(" .,")
+        if form:
+            found.append(form)
+        if nested:
+            found += [one.strip() for one in nested.group(1).split(";") if one.strip()]
+    return found
+
+
+def english_pattern(en: str, any_case: bool = False) -> re.Pattern[str]:
+    """The English term (any of its alternatives) as whole words, an English plural or possessive allowed. A
+    capitalised word only capitalised (`Small`, `Insight`: the size and the skill, not small and insight), unless
+    `any_case` (equipment and spell names, which the texts write in lower case); any other word in any case."""
+
+    def word_pattern(word: str) -> str:
+        pattern = _english_word(word)
+        if word.endswith("y"):
+            pattern = pattern[:-1] + "(?:y|ie)"  # monstrosity, monstrosities
+        return pattern if word[:1].isupper() and not any_case else f"(?i:{pattern})"
+
+    alternatives = [r"[\s-]+".join(word_pattern(word) for word in words) for words in _english_words(en)]
+    body = "|".join(alternatives) or r"(?!)"
+    return re.compile(rf"(?<!\w)(?:{body})(?:e?s|{APOSTROPHES}s|s{APOSTROPHES})?(?!\w)")
+
+
+def _english_words(en: str) -> list[list[str]]:
+    """The words of each English alternative, as `english_pattern` matches them (`<placeholders>` and `…` out)."""
+    found = []
+    for one in _alternatives(en):
+        words = re.findall(r"\w+(?:['’]\w+)*", re.sub(r"<[^>]*>|…", " ", one))
+        if words:
+            found.append(words)
+    return found
+
+
+def english_prefilter(en: str) -> list[str]:
+    """Lowercase text one of which any English text `english_pattern(en)` matches holds: each alternative's first
+    word up to its first apostrophe, a final `y` dropped (`monstrosit` is in «monstrosities»). Cheaper than the
+    pattern, never stricter."""
+    found = []
+    for words in _english_words(en):
+        first = re.split(r"['’]", words[0].lower())[0]
+        found.append(first[:-1] if first.endswith("y") else first)
+    return found
+
+
+# --- the table and the batches ------------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Term:
+    #: What the report names it by (`creature_types.fiend`, `spells: deepm_slither`, `dnd_spells: Grease`).
+    key: str
+    #: The heading (`fiend`, `Slither (закляття)`).
+    title: str
+    en: str
+    uk: str
+    variants: tuple[str, ...]
+    context: str
+    section: str
+    group: str = ""
+
+
+def load_terms(path: Path = TERMS, section: str | None = None) -> list[Term]:
+    """The table's entries in its order (`terms`, `spells`, `dnd_spells`), or one section's."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    terms = []
+    for name in SECTIONS if section is None else (section,):
+        for entry in data.get(name) or []:
+            if name == "terms":
+                key, title = entry["id"], entry["en"]
+            elif name == "spells":
+                key, title = f"spells: {entry['source_key']}", f"{entry['en']} (закляття)"
+            else:
+                key, title = f"dnd_spells: {entry['en']}", f"{entry['en']} (закляття)"
+            variants = tuple(str(variant) for variant in entry.get("variants") or [])
+            context, group = entry.get("context") or "", entry.get("group") or ""
+            terms.append(Term(key, title, str(entry["en"]), str(entry["uk"]), variants, context, name, group))
+    return terms
+
+
+@dataclass(frozen=True)
+class Record:
+    source_key: str
+    english: tuple[str, ...]
+    ukrainian: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Batch:
+    #: `spell/deepm-001`.
+    label: str
+    records: tuple[Record, ...]
+
+
+def read_batches(content: Path = OUT_DIR) -> list[Batch]:
+    """Every translated batch `<kind>/<document>-NNN.uk.json` with its English, record by record (`source_key`),
+    each record's texts as the checker reads them."""
+    batches = []
+    for path in sorted(content.glob("*/*.uk.json"), key=lambda one: one.relative_to(content).as_posix()):
+        en_path = english_path(path)
+        if en_path is None or not en_path.exists():
+            continue
+        english = {
+            record["source_key"]: record for record in json.loads(en_path.read_text(encoding="utf-8"))["records"]
+        }
+        records = []
+        for uk in json.loads(path.read_text(encoding="utf-8"))["records"]:
+            en = english.get(uk.get("source_key"))
+            if en is None:
+                continue
+            texts = record_texts(en, uk)
+            records.append(
+                Record(
+                    en["source_key"],
+                    tuple(text for _, text, _ in texts if isinstance(text, str)),
+                    tuple(text for _, _, text in texts if isinstance(text, str)),
+                )
+            )
+        label = f"{path.parent.name}/{path.name[: -len('.uk.json')]}"
+        batches.append(Batch(label, tuple(records)))
+    return batches
+
+
+# --- counting -------------------------------------------------------------------------------------------------------
+
+
+@dataclass
+class VariantCount:
+    lemma: str
+    forms: Counter[str] = field(default_factory=Counter)
+    batches: Counter[str] = field(default_factory=Counter)
+
+    @property
+    def total(self) -> int:
+        return sum(self.forms.values())
+
+
+@dataclass
+class TermCount:
+    term: Term
+    records: int = 0
+    canon: int = 0
+    #: Variant matches inside a phrase the context allows.
+    left: int = 0
+    variants: list[VariantCount] = field(default_factory=list)
+
+    @property
+    def replace(self) -> int:
+        return sum(variant.total for variant in self.variants)
+
+
+def _closeness(written: str, lemma: str) -> int:
+    """How far the written words agree with the lemma's, letter by letter from the start."""
+    score = 0
+    for one, other in zip(
+        re.findall(r"\w+", written.lower()), re.findall(r"\w+", _clean(lemma).lower()), strict=False
+    ):
+        for left, right in zip(one, other, strict=False):
+            if left != right:
+                break
+            score += 1
+    return score
+
+
+def _allowed_phrases(term: Term, variants: list[re.Pattern[str]]) -> list[re.Pattern[str]]:
+    """The phrases the term's context quotes as right: a quote holding a variant, more than the variant alone, not
+    followed by `→`."""
+    allowed = []
+    for quote, arrow in QUOTE.findall(term.context):
+        if arrow:
+            continue
+        for pattern in variants:
+            found = pattern.search(quote)
+            if found and found.group(0).strip() != quote.strip():
+                allowed.append(term_pattern(quote))
+                break
+    return allowed
+
+
+class _Matcher:
+    def __init__(self, term: Term) -> None:
+        self.term = term
+        self.english = english_pattern(term.en, any_case=term.section != "terms" or term.group in ANY_CASE_GROUPS)
+        self.english_words = english_prefilter(term.en)
+        #: (lemma, its pattern, index: -1 the canon, else the variant's).
+        self.lemmas = [(lemma, term_pattern(lemma), -1) for lemma in _alternatives(term.uk) if _clean(lemma)]
+        self.lemmas += [(variant, term_pattern(variant), index) for index, variant in enumerate(term.variants)]
+        self.allowed = _allowed_phrases(term, [pattern for _, pattern, index in self.lemmas if index >= 0])
+
+    def counts_for(self, record: Record) -> bool:
+        english = "\n".join(record.english)
+        lower = english.lower()
+        return any(word in lower for word in self.english_words) and bool(self.english.search(english))
+
+    def hits(self, text: str) -> list[tuple[int, int, int]]:
+        """`(start, end, index)` of every canon (-1) and variant match, overlaps settled."""
+        best: dict[tuple[int, int], tuple[tuple[int, int], int]] = {}
+        for order, (lemma, pattern, index) in enumerate(self.lemmas):
+            for found in pattern.finditer(text):
+                rank = (_closeness(found.group(0), lemma), -order)
+                if found.span() not in best or rank > best[found.span()][0]:
+                    best[found.span()] = (rank, index)
+        taken: list[tuple[int, int, int]] = []
+        for (start, end), (_, index) in sorted(best.items(), key=lambda item: (item[0][0] - item[0][1], item[0][0])):
+            if all(end <= other_start or other_end <= start for other_start, other_end, _ in taken):
+                taken.append((start, end, index))
+        return sorted(taken)
+
+    def allowed_at(self, text: str, start: int, end: int) -> bool:
+        return any(
+            phrase.start() <= start and end <= phrase.end()
+            for pattern in self.allowed
+            for phrase in pattern.finditer(text)
+        )
+
+
+def count_terms(terms: list[Term], batches: list[Batch]) -> list[TermCount]:
+    """Every term's counts over the batches, in the table's order."""
+    found = []
+    for term in terms:
+        matcher = _Matcher(term)
+        counted = TermCount(term, variants=[VariantCount(variant) for variant in term.variants])
+        for batch in batches:
+            for record in batch.records:
+                if not matcher.counts_for(record):
+                    continue
+                counted.records += 1
+                for text in record.ukrainian:
+                    for start, end, index in matcher.hits(text):
+                        if index < 0:
+                            counted.canon += 1
+                        elif matcher.allowed_at(text, start, end):
+                            counted.left += 1
+                        else:
+                            written = re.sub(r"\s+", " ", text[start:end]).lower()
+                            counted.variants[index].forms[written] += 1
+                            counted.variants[index].batches[batch.label] += 1
+        found.append(counted)
+    return found
+
+
+# --- the report -----------------------------------------------------------------------------------------------------
+
+HEADER = """# Терміни: де пакети розходяться з translation/terms-homebrew.yml
+
+Згенеровано `uv run python -m tools.open5e.terms_report` з пакетів `content/open5e/*/*.uk.json` і їхніх `*.en.json`.
+Для кожного терміна — написання, які треба замінити, скільки разів вони трапляються і в яких пакетах. Рахуються лише
+записи, чий англійський текст містить термін; форма — як у тексті (будь-який відмінок). «Канон» — скільки разів у тих
+самих записах уже стоїть канонічне написання. Варіант усередині фрази, яку `context` терміна називає правильною,
+не рахується до заміни («лишено за context»). Розділи після «Без розбіжностей» написано вручну
+(`translation/terms-report-notes.md`) і описують стан на час написання; лічильники вище — поточні."""
+
+
+def _sorted(counts: list[TermCount]) -> list[TermCount]:
+    order = {id(counted): position for position, counted in enumerate(counts)}
+    return sorted((one for one in counts if one.replace), key=lambda one: (-one.replace, order[id(one)]))
+
+
+def _forms(variant: VariantCount) -> str:
+    return ", ".join(
+        f"«{form}» {n}" for form, n in sorted(variant.forms.items(), key=lambda item: (-item[1], item[0]))
+    )
+
+
+def render(counts: list[TermCount], notes: str) -> str:
+    """The report: header, the top table, a section per term with a difference, the terms without one, the notes."""
+    differing = _sorted(counts)
+    lines = [
+        HEADER,
+        "",
+        "## Найбільші розбіжності",
+        "",
+        "| # | Термін | Канон | Замінити (разів) |",
+        "|---:|---|---|---|",
+    ]
+    for number, counted in enumerate(differing, 1):
+        variants = ", ".join(f"«{one.lemma}» {one.total}" for one in counted.variants if one.total)
+        lines.append(f"| {number} | {counted.term.title} | «{counted.term.uk}» | {variants} |")
+    lines += ["", "## За термінами", ""]
+    for counted in differing:
+        term = counted.term
+        left = f"; лишено за context: {counted.left}×" if counted.left else ""
+        lines += [
+            f"### {term.title} → «{term.uk}» (`{term.key}`)",
+            "",
+            f"Записів із терміном: {counted.records}; канон уже стоїть: {counted.canon}×; "
+            f"замінити: {counted.replace}×{left}.",
+            "",
+        ]
+        for variant in counted.variants:
+            if variant.total:
+                batches = ", ".join(f"`{label}` {n}" for label, n in sorted(variant.batches.items()))
+                lines += [f"- «{variant.lemma}» — {variant.total}× ({_forms(variant)})", f"  - {batches}"]
+        lines.append("")
+    same = [one for one in counts if one.term.section == "terms" and not one.replace]
+    lines += [
+        "## Без розбіжностей",
+        "",
+        "Терміни таблиці, що в пакетах уже пишуться канонічно (або не трапляються):",
+        "",
+        ", ".join(f"{one.term.en} — «{one.term.uk}»" for one in same) + ".",
+        "",
+    ]
+    for section, what in (("spells", "Закляття пакетів"), ("dnd_spells", "Закляття dnd-sheet")):
+        of = [one for one in counts if one.term.section == section]
+        if of:
+            clean = sum(1 for one in of if not one.replace)
+            lines += [f"{what} (`{section}`) без розбіжностей: {clean} із {len(of)}.", ""]
+    return "\n".join(lines) + "\n" + notes
+
+
+# --- referenced -----------------------------------------------------------------------------------------------------
+
+SRD_NAME = {dnd: srd for srd, dnd in SRD_SPELL_NAMES.items()}
+
+
+def _mention_pattern(name: str) -> re.Pattern[str]:
+    names = [name] + ([SRD_NAME[name.replace("’", "'")]] if name.replace("’", "'") in SRD_NAME else [])
+    alternatives = "|".join(r"\s+".join(_english_word(word) for word in one.split()) for one in names)
+    spell = rf"(?:{alternatives})"
+    if len(re.findall(r"\w+", name)) > 1:
+        return re.compile(rf"(?<!\w){spell}(?!\w)", re.IGNORECASE)
+    return re.compile(
+        rf"[*_]{spell}[*_]"
+        rf"|\[{spell}\]\("
+        rf"|(?<!\w){spell}\*?(?=\s+(?:spells?|cantrips?)\b|\s+\(\d)"
+        rf"|(?<=\bcast\s){spell}(?!\w)|(?<=\bcasts\s){spell}(?!\w)|(?<=\bcasting\s){spell}(?!\w)"
+        rf"|(?<=\bcast\sthe\s){spell}(?!\w)|(?<=\bcasts\sthe\s){spell}(?!\w)",
+        re.IGNORECASE,
+    )
+
+
+def referenced_counts(spells: list[Term] | list[str], batches: list[Batch]) -> dict[str, int]:
+    """How many times the English texts mention each dnd spell (by its English name)."""
+    names = [one.en if isinstance(one, Term) else one for one in spells]
+    texts = ["\n".join(record.english) for batch in batches for record in batch.records]
+    found = {}
+    for name in names:
+        pattern = _mention_pattern(name)
+        found[name] = sum(len(pattern.findall(text)) for text in texts)
+    return found
+
+
+def refresh_referenced(text: str, counts: dict[str, int]) -> str:
+    """The table with each `dnd_spells` entry's `referenced:` line set to its count, every other byte kept. An
+    entry without that line is an error (it is not added: the line's place in the entry would be a guess)."""
+    entries = yaml.safe_load(text).get("dnd_spells") or []
+    lines = text.splitlines(keepends=True)
+    start = next(index for index, line in enumerate(lines) if line.rstrip("\r\n") == "dnd_spells:")
+    entry, seen = -1, set()
+    for index in range(start + 1, len(lines)):
+        line = lines[index]
+        if line.startswith("- "):
+            entry += 1
+        elif re.match(r"[^\s#]", line):
+            break
+        found = re.match(r"(\s+referenced: )(\d+)(\s*)$", line) if not line.startswith("- ") else None
+        if found and entry >= 0:
+            seen.add(entry)
+            name = entries[entry]["en"]
+            if name in counts:
+                lines[index] = f"{found.group(1)}{counts[name]}{found.group(3)}"
+    if entry + 1 != len(entries):
+        raise ValueError(f"dnd_spells: read {entry + 1} entries by line, YAML has {len(entries)}")
+    without = [str(one["en"]) for index, one in enumerate(entries) if index not in seen]
+    if without:
+        raise ValueError(f"dnd_spells: no «referenced:» line in {', '.join(without)}")
+    return "".join(lines)
+
+
+def _dnd_spell_names(path: Path) -> list[str]:
+    if not path.exists():
+        return []
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    return [row["en"] for row in (rows["items"] if isinstance(rows, dict) else rows)]
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m tools.open5e.terms_report", description=__doc__.split("\n")[0])
+    parser.add_argument("--terms", type=Path, default=TERMS, help="the term table (translation/terms-homebrew.yml)")
+    parser.add_argument("--notes", type=Path, default=NOTES, help="the hand-written notes appended to the report")
+    parser.add_argument("--content", type=Path, default=OUT_DIR, help="the batches (content/open5e)")
+    parser.add_argument("--out", type=Path, default=REPORT, help="the report (content/open5e/terms-report.md)")
+    parser.add_argument("--dnd-spells", type=Path, default=DND_SPELLS, help="dnd-sheet's spell names")
+    parser.add_argument(
+        "--referenced", action="store_true", help="refresh dnd_spells[*].referenced in the table instead"
+    )
+    args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    batches = read_batches(args.content)
+    if args.referenced:
+        spells = load_terms(args.terms, section="dnd_spells")
+        counts = referenced_counts(spells, batches)
+        text = args.terms.read_bytes().decode("utf-8")
+        old = {entry["en"]: entry.get("referenced") for entry in yaml.safe_load(text).get("dnd_spells") or []}
+        refreshed = refresh_referenced(text, counts)
+        if refreshed != text:
+            args.terms.write_bytes(refreshed.encode("utf-8"))
+        changed = [f"{name}: {old[name]} → {n}" for name, n in counts.items() if old.get(name) != n]
+        sys.stdout.write("".join(f"{line}\n" for line in changed) or "referenced: без змін\n")
+        known = {spell.en.replace("’", "'") for spell in spells}
+        missing = [name for name in _dnd_spell_names(args.dnd_spells) if name.replace("’", "'") not in known]
+        for name, n in referenced_counts(missing, batches).items():
+            if n:
+                sys.stdout.write(f"немає в dnd_spells: {name} ({n})\n")
+        return 0
+    report = render(count_terms(load_terms(args.terms), batches), args.notes.read_text(encoding="utf-8"))
+    with args.out.open("w", encoding="utf-8", newline="") as out:
+        out.write(report)
+    sys.stdout.write(f"{args.out}: термінів із розбіжностями {report.count(chr(10) + '### ')}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

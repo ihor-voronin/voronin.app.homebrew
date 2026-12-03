@@ -1,0 +1,244 @@
+"""`tools.open5e.terms_report` on a tiny fixture (`fixtures/terms_report/`): two batches, a term with a variant in
+several forms and two batches, a variant the term's `context` allows in one phrase, a record whose English lacks the
+term, a spell, and two dnd spells to refresh."""
+
+import os
+import shutil
+import stat
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from tools.open5e.common import REPO
+from tools.open5e.terms_report import (
+    Record,
+    Term,
+    _Matcher,
+    count_terms,
+    english_pattern,
+    load_terms,
+    main,
+    read_batches,
+    referenced_counts,
+    refresh_referenced,
+    render,
+    term_pattern,
+)
+
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "terms_report"
+TERMS = FIXTURE / "terms.yml"
+NOTES = FIXTURE / "notes.md"
+CONTENT = FIXTURE / "content"
+
+
+@pytest.fixture(scope="module")
+def counts():
+    return {found.term.key: found for found in count_terms(load_terms(TERMS), read_batches(CONTENT))}
+
+
+@pytest.fixture(scope="module")
+def report():
+    return render(count_terms(load_terms(TERMS), read_batches(CONTENT)), NOTES.read_text(encoding="utf-8"))
+
+
+# --- matching -------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("lemma", "written"),
+    [
+        ("велетенський", "велетенського"),
+        ("велетенський", "Велетенські"),
+        ("потвора", "потворою"),
+        ("біс", "бісів"),
+        ("невразливість", "невразливості"),
+        ("закляття", "заклять"),
+        ("слово-команда", "слово-команду"),
+        ("КС закляття", "КС заклять"),
+        ("втрачає свідомість", "втрачаєте свідомість"),
+        ("прив’язаність", "прив’язаності"),
+        ("Великий Древній", "великих древніх"),
+    ],
+)
+def test_a_lemma_matches_its_word_forms(lemma, written):
+    assert term_pattern(lemma).fullmatch(written)
+
+
+@pytest.mark.parametrize(
+    ("lemma", "written"),
+    [
+        ("чорт", "чортеня"),
+        ("чорт", "чорний"),
+        ("біс", "бісер"),
+        ("жир", "жирний"),
+        ("план", "площина"),
+        ("падає ниць", "ниць"),
+        ("Уважність", "уважно"),
+        ("невразливість", "невразлива"),
+        ("закляттів", "закляття"),
+    ],
+)
+def test_a_lemma_does_not_match_other_words(lemma, written):
+    assert not term_pattern(lemma).search(written)
+
+
+def test_english_alternatives_and_plurals():
+    assert english_pattern("immunity; immune").search("It is immune to fire")
+    assert english_pattern("giant (in beast names: giant spider, giant eagle…)").search("two Giants")
+    assert english_pattern("Plane of Shadow (Shadow Realm; Midgard's Shadowfell)").search("the Shadow Realm")
+    assert english_pattern("Hit Die / Hit Dice").search("spend Hit Dice")
+    assert not english_pattern("imp").search("impossible")
+    assert not english_pattern("plane (of existence)").search("a planet")
+    # A capitalised term only capitalised (the size, not any small thing), unless written in any case.
+    assert english_pattern("Small").search("a Small creature")
+    assert not english_pattern("Small").search("a small box")
+    assert english_pattern("monstrosity").search("Monstrosities and beasts")
+    assert english_pattern("Quarterstaff", any_case=True).search("a quarterstaff")
+
+
+def matcher(en: str, section: str = "terms") -> _Matcher:
+    return _Matcher(Term("test", en, en, "лема", (), "", section))
+
+
+@pytest.mark.parametrize(
+    ("en", "section", "english"),
+    [
+        ("monstrosity", "terms", "It works on beasts and monstrosities."),
+        ("<Name> Domain Spells; Circle Spells; Oath Spells", "terms", "**Wind Domain Spells (table)**"),
+        ("Identify", "dnd_spells", "The rod identifies the item."),
+    ],
+)
+def test_a_record_the_english_pattern_matches_counts(en, section, english):
+    """The quick text check before the pattern never drops a record the pattern itself matches."""
+    found = matcher(en, section)
+    assert found.english.search(english)
+    assert found.counts_for(Record("key", (english,), ("текст",)))
+
+
+def test_a_record_without_the_term_does_not_count():
+    assert not matcher("monstrosity").counts_for(Record("key", ("A monster.",), ("текст",)))
+
+
+# --- counts ---------------------------------------------------------------------
+
+
+def test_a_record_counts_only_when_its_english_has_the_term(counts):
+    monstrosity = counts["creature_types.monstrosity"]
+    # vom_ugly-mask has «потвори» and «потвору» in Ukrainian, but no «monstrosity» in English.
+    assert monstrosity.records == 2
+    assert monstrosity.canon == 2
+    assert monstrosity.replace == 3
+
+
+def test_variant_forms_and_batches_are_counted(counts):
+    (variant,) = counts["creature_types.monstrosity"].variants
+    assert variant.lemma == "потвора"
+    assert variant.total == 3
+    assert dict(variant.forms) == {"потвора": 1, "потвори": 1, "потворою": 1}
+    assert dict(variant.batches) == {"spell/deepm-001": 2, "item/vom-001": 1}
+
+
+def test_a_phrase_the_context_allows_is_left(counts):
+    insight = counts["skills.insight"]
+    # «Прозріння свічки» (the spell's name) is allowed by the context; «(Прозріння)» for the skill is not.
+    assert (insight.records, insight.canon, insight.replace, insight.left) == (1, 0, 1, 1)
+
+
+def test_a_spell_counts_where_the_english_names_it(counts):
+    slither = counts["spells: deepm_slither"]
+    assert (slither.records, slither.canon, slither.replace) == (2, 1, 1)
+
+
+# --- the report -----------------------------------------------------------------
+
+
+def test_report_top_table(report):
+    assert "| 1 | monstrosity | «чудовисько» | «потвора» 3 |" in report
+    assert "| 2 | Insight | «Проникливість» | «Прозріння» 1 |" in report
+    assert "| 3 | Slither (закляття) | «Сповзання» | «ковзання» 1 |" in report
+
+
+def test_report_term_section(report):
+    section = (
+        "### monstrosity → «чудовисько» (`creature_types.monstrosity`)\n"
+        "\n"
+        "Записів із терміном: 2; канон уже стоїть: 2×; замінити: 3×.\n"
+        "\n"
+        "- «потвора» — 3× («потвора» 1, «потвори» 1, «потворою» 1)\n"
+        "  - `item/vom-001` 1, `spell/deepm-001` 2\n"
+    )
+    assert section in report
+
+
+def test_report_context_line(report):
+    assert "Записів із терміном: 1; канон уже стоїть: 0×; замінити: 1×; лишено за context: 1×." in report
+    assert "### Slither (закляття) → «Сповзання» (`spells: deepm_slither`)" in report
+
+
+def test_report_terms_without_differences_and_notes(report):
+    assert "## Без розбіжностей" in report
+    assert "ooze — «слиз»" in report
+    assert report.endswith("## Нотатки вручну\n\nЦей розділ переноситься у звіт дослівно.\n")
+
+
+def test_report_bytes_do_not_depend_on_the_hash_seed(tmp_path):
+    """Two processes with different string hashing (set and dict order of strings) write the same bytes."""
+    written = []
+    for seed in ("0", "1"):
+        out = tmp_path / f"report-{seed}.md"
+        args = ["--terms", str(TERMS), "--notes", str(NOTES), "--content", str(CONTENT), "--out", str(out)]
+        env = {**os.environ, "PYTHONHASHSEED": seed}
+        subprocess.run([sys.executable, "-m", "tools.open5e.terms_report", *args], cwd=REPO, env=env, check=True)
+        written.append(out.read_bytes())
+    assert written[0] == written[1]
+
+
+# --- referenced -------------------------------------------------------------------
+
+
+def test_referenced_counts_spell_mentions():
+    found = referenced_counts(load_terms(TERMS, section="dnd_spells"), read_batches(CONTENT))
+    # Arcane Lock: both mentions; Wish: «cast wish» and «wish* (3 charges)», not «as often as you wish».
+    assert found == {"Arcane Lock": 2, "Wish": 2}
+
+
+def test_refresh_referenced_edits_only_the_counts():
+    text = TERMS.read_text(encoding="utf-8")
+    refreshed = refresh_referenced(text, {"Arcane Lock": 2, "Wish": 1})
+    assert refreshed == text.replace("  referenced: 16\n", "  referenced: 2\n")
+
+
+def test_refresh_referenced_refuses_an_entry_without_the_line():
+    text = TERMS.read_text(encoding="utf-8").replace("  referenced: 1\n", "")
+    with pytest.raises(ValueError, match="Wish"):
+        refresh_referenced(text, {"Arcane Lock": 2, "Wish": 2})
+
+
+def test_refresh_leaves_the_file_alone_when_nothing_changes(tmp_path, capsys):
+    terms = tmp_path / "terms.yml"
+    shutil.copy(TERMS, terms)
+    argv = ["--terms", str(terms), "--content", str(CONTENT), "--referenced"]
+    assert main(argv) == 0
+    capsys.readouterr()
+    terms.chmod(stat.S_IREAD)  # a write now fails
+    try:
+        assert main(argv) == 0
+    finally:
+        terms.chmod(stat.S_IREAD | stat.S_IWRITE)
+    assert "referenced: без змін" in capsys.readouterr().out
+
+
+def test_command_writes_the_report_and_refreshes(tmp_path, capsys):
+    terms = tmp_path / "terms.yml"
+    shutil.copy(TERMS, terms)
+    out = tmp_path / "terms-report.md"
+    argv = ["--terms", str(terms), "--notes", str(NOTES), "--content", str(CONTENT), "--out", str(out)]
+    assert main(argv) == 0
+    assert out.read_text(encoding="utf-8") == render(
+        count_terms(load_terms(TERMS), read_batches(CONTENT)), NOTES.read_text(encoding="utf-8")
+    )
+    assert main([*argv, "--referenced"]) == 0
+    assert "  referenced: 2\n" in terms.read_text(encoding="utf-8")
+    assert "Arcane Lock: 16 → 2" in capsys.readouterr().out

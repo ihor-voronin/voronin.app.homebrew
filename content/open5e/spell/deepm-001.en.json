@@ -560,7 +560,8 @@
           "duration": "Concentration, up to 8 hours",
           "classes": [
             "cleric",
-            "druid"
+            "druid",
+            "paladin"
           ],
           "at_higher_levels": null
         },
@@ -702,6 +703,7 @@
           "duration": "Concentration, up to 1 minute",
           "classes": [
             "cleric",
+            "paladin",
             "warlock",
             "wizard"
           ],
@@ -845,6 +847,7 @@
           "duration": "Instantaneous",
           "classes": [
             "cleric",
+            "paladin",
             "sorcerer",
             "warlock",
             "wizard"
@@ -884,6 +887,7 @@
             "bard",
             "cleric",
             "druid",
+            "paladin",
             "ranger",
             "sorcerer",
             "wizard"
@@ -1135,7 +1139,8 @@
           "components": "V, S",
           "duration": "Instantaneous",
           "classes": [
-            "cleric"
+            "cleric",
+            "paladin"
           ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, you can extend the duration by 1 round for each slot level above 3rd."
         },

@@ -246,6 +246,66 @@ def test_a_digit_of_a_feature_states_no_number_of_the_record_block():
     assert problems(overlay, record) == []
 
 
+def a_note(text: str) -> dict:
+    """A sheet note of a feature: its numbers (dice, signed numbers) are held to the English text."""
+    return {"id": "note-1", "type": "note", "place": "senses", "text": text}
+
+
+def test_dice_are_found_only_in_their_own_features_text():
+    """M3, dice too: «1d8» of Wyrmling Blessing is no die of Dragon Tongue's effect."""
+    record = copy.deepcopy(record_of("subclass", "toh_ancient-dragons"))
+    tongue, blessing = record["draft"]["features"][:2]
+    blessing["text_uk"] += " You deal an extra 1d8 damage."
+    assert "1d8" not in tongue["text_uk"]
+    overlay = proposal(record)
+    overlay["features"][0]["effects"]["grants"].append(a_note("Додатково 1d8 шкоди."))
+    assert problems(overlay, record) == ["features.0.effects.grants.1.text: 1d8 is not in the English text"]
+
+    tongue["text_uk"] += " You deal an extra 1d8 damage."
+    assert problems(overlay, record) == []
+
+
+def test_a_die_of_a_feature_states_no_die_of_the_record_block():
+    """M3, dice too: the record's own block is held to the record's text; a feature's 1d8 is no die of it."""
+    record = copy.deepcopy(record_of("species", "toh_mutated"))
+    record["draft"]["features"][0]["text_uk"] += " You deal an extra 1d8 damage."
+    assert "1d8" not in record["draft"]["text_uk"]
+    overlay = proposal(record)
+    overlay["effects"] = {"format": 1, "grants": [a_note("Додатково 1d8 шкоди.")], "coverage": "partial"}
+    assert problems(overlay, record) == ["data.effects.grants.0.text: 1d8 is not in the English text"]
+
+    record["draft"]["text_uk"] += " Your deities add 1d8 damage."
+    assert problems(overlay, record) == []
+
+
+@pytest.mark.parametrize(
+    "states",
+    ["Your speed is -2 feet lower.", "You take a penalty of 2 to attack rolls.", "Your speed is reduced by 2."],
+)
+def test_a_negative_is_stated_only_in_its_own_block(states):
+    """M3, negatives too (minus, «penalty», «reduced by»): another block's -2 gives no minus to this block."""
+    record = copy.deepcopy(record_of("subclass", "toh_ancient-dragons"))
+    tongue, blessing = record["draft"]["features"][:2]
+    blessing["text_uk"] += " " + states
+    overlay = proposal(record)
+    overlay["features"][0]["effects"]["grants"].append(a_note("Ви маєте -2 до швидкості."))
+    assert problems(overlay, record) == ["features.0.effects.grants.1.text: -2 is not in the English text"]
+
+    tongue["text_uk"] += " " + states
+    assert problems(overlay, record) == []
+
+
+def test_a_negative_of_a_feature_is_no_negative_of_the_record_block():
+    record = copy.deepcopy(record_of("species", "toh_mutated"))
+    record["draft"]["features"][0]["text_uk"] += " You take a penalty of 2 to attack rolls."
+    overlay = proposal(record)
+    overlay["effects"] = {"format": 1, "grants": [a_note("Ви маєте -2 до атак.")], "coverage": "partial"}
+    assert problems(overlay, record) == ["data.effects.grants.0.text: -2 is not in the English text"]
+
+    record["draft"]["text_uk"] += " You take a penalty of 2 to attack rolls."
+    assert problems(overlay, record) == []
+
+
 def test_dice_of_a_text_are_whole_dice():
     text = "11d6 fire, 1d6 + 1 and 1d10, then 2d4 − 1 or 1d8 + 1d4 (3d6)."
     assert dice_of(text) == ["11d6", "1d6+1", "1d10", "2d4-1", "1d8", "1d4", "3d6"]  # no 1d6, 1d1, 1d8+1

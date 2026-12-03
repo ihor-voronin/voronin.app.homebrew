@@ -127,6 +127,39 @@ describe("parseMarkdown", () => {
     expect(table).toEqual({ kind: "table", header: [["a"], ["b"]], rows: [[["1"], ["2"], ["3"]]] });
   });
 
+  it.each([
+    ["# a | b", { kind: "heading", content: ["a | b"] }],
+    ["- a | b", { kind: "list", ordered: false, start: 1, items: [["a | b"]] }],
+    ["1. a | b", { kind: "list", ordered: true, start: 1, items: [["a | b"]] }],
+    ["> a | b", { kind: "quote", blocks: [{ kind: "paragraph", content: ["a | b"] }] }],
+  ])("%s over a separator is that block, then a plain line (the PNG reads it the same)", (first, block) => {
+    expect(parseMarkdown(`${first}\n|---|---|`)).toEqual([block, { kind: "paragraph", content: ["|---|---|"] }]);
+  });
+
+  it("a separator-looking line after the header's own is a row of dashes", () => {
+    const [table] = parseMarkdown("a | b\n|---|---|\n|---|---|\n1 | 2");
+
+    expect(table).toEqual({
+      kind: "table",
+      header: [["a"], ["b"]],
+      rows: [
+        [["---"], ["---"]],
+        [["1"], ["2"]],
+      ],
+    });
+  });
+
+  it("a quote line ends a table, and a glued header is split within one quote stretch only", () => {
+    expect(parseMarkdown("a | b\n|---|---|\n> 1 | 2")).toEqual([
+      { kind: "table", header: [["a"], ["b"]], rows: [] },
+      { kind: "quote", blocks: [{ kind: "paragraph", content: ["1 | 2"] }] },
+    ]);
+    expect(parseMarkdown("> text | a | b\n|---|---|\n| 1 | 2 |")).toEqual([
+      { kind: "quote", blocks: [{ kind: "paragraph", content: ["text | a | b"] }] },
+      { kind: "paragraph", content: ["|---|---|\n| 1 | 2 |"] },
+    ]);
+  });
+
   it("a header without the outer pipes is a header", () => {
     const [table] = parseMarkdown("Рівень жерця | Закляття |\n|---|---|\n| 1 | світло |");
 

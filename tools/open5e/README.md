@@ -12,6 +12,7 @@ uv run python -m tools.open5e.fetch            # API → var/open5e/raw/ (git-ig
 uv run python -m tools.open5e.map              # raw → content/open5e/<kind>/<document>-NNN.en.json + report.md
 uv run python -m tools.open5e.dnd              # re-pin dnd-sheet's names (../dnd-sheet's contract/dnd-reference.json), then map again
 uv run python -m tools.open5e.check FILE.uk.json   # a translated batch against its English one (translation/BRIEF.md)
+uv run python -m tools.open5e.terms_report        # content/open5e/terms-report.md from translation/terms-homebrew.yml
 ```
 
 ## fetch
@@ -84,7 +85,7 @@ the spell consumes`, where the material text does not say them already), `durati
 concentration spells), `classes` (`srd_wizard` → `wizard`; other class keys dropped; where v2 lists none, Open5e
 v1's `dnd_class` of the spell with the same name, level and school in the same book (a v1 list holding under 90%
 of a v2 book's spells by name and level stops the run; a spell v1 does not match gets a remark), `Sorceror` read as sorcerer, a word naming
-no dnd-sheet class (A5E's Herald) reported, not taken; none → null), `at_higher_levels`
+no dnd-sheet class (A5E's Herald) reported, not taken; none → null; where v2 lists classes without Paladin and v1's `dnd_class` names it, Paladin is added, no other v1 class: v2's lists come from a v1 field with no paladin list), `at_higher_levels`
 (`higher_level`; when a book gives none, Open5e's per-level option texts as a list). Not copied: `target_type`,
 `target_count`, `range` (number), `shape_*`, `saving_throw_ability`, `attack_roll`, `damage_roll`, `damage_types` and
 the options' numbers — Open5e's machine-readable restatement of the description, which is kept whole.
@@ -246,3 +247,38 @@ byte); `**Choice by the book:**` written `**Вибір за книгою:**`, ne
 licenses, the brief's examples).
 
 Apply only the `*.uk.json` files: `content/open5e` as a whole also holds the English batches and `_excluded/`.
+
+## Terms report
+
+```sh
+uv run python -m tools.open5e.terms_report               # writes content/open5e/terms-report.md
+uv run python -m tools.open5e.terms_report --referenced  # refreshes dnd_spells[*].referenced in the table
+```
+
+`content/open5e/terms-report.md` says, per entry of `translation/terms-homebrew.yml` (`terms`, `spells`,
+`dnd_spells`), how many records count, how often the canon already stands in them and how often each variant still
+does, in which word forms and batches; a table of the largest differences on top, the terms without one after, and
+the hand-written notes `translation/terms-report-notes.md` appended verbatim (edit them there, never in the report).
+The same files give the same bytes; regenerate after a batch or the table changes. The rules:
+
+- A record counts for a term only if its English text (the fields `check.py` reads as text, `record_texts`) has the
+  term's `en`: split at `;` and ` / `, a parenthesis dropped (one holding `;` gives more alternatives), whole words,
+  an English plural or possessive allowed. A capitalised word only capitalised (`Small` the size, `Insight` the
+  skill), a lower-case one in any case; `weapons_armor`, `srd_items` and the spells in any case (the texts write them
+  in lower case).
+- A Ukrainian lemma (canon or variant) is matched by `check.name_pattern` word by word: the word's stem (the lemma
+  without its nominative ending, `-ий`, `-а`, `-я`, `-і`, …) and any Ukrainian inflection ending (`ENDINGS`), whole
+  words, any case. A lemma in an oblique form (`закляттів`) keeps its letters; a noun in `-ість` matches only its own
+  forms (`невразливості`, not `невразлива`); a doubled consonant before `-я` also the genitive plural (`заклять`).
+  Where two lemmas match the same text, the longer match wins, and of the same span the lemma closer to what is
+  written (`Плану Тіней` is the canon «План Тіней», `Плану Тіні` the variant).
+- `context` is honoured the way the checker honours dnd-sheet's names: a variant inside a phrase the context quotes
+  as right («Прозріння свічки»), in any case form, is not counted for replacement but as «лишено за context». A
+  quote that is only the variant, or one followed by `→` (a wrong example and its fix), allows nothing.
+
+`--referenced` rewrites only the `referenced:` lines of `dnd_spells` (every other byte of the table stays), prints
+the counts that changed and the dnd spells (`translation/names/spells.json`) the batches mention that the table does
+not list. A mention is the spell's English name, or its SRD name (`SRD_SPELL_NAMES`: «floating disk» is Tenser's), in
+an English text: anywhere for a name of two words or more, and for a one-word name (`Light`, `Wish`) only where it
+reads as the spell: in italics, as a link, before «spell», «cantrip» or «(N charges)» (`frostbite* (5 charges)` too),
+after «cast». Tests: `tests/tools/test_terms_report.py` on the fixture `tests/tools/fixtures/terms_report/`.

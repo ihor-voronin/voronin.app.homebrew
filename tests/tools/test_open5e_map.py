@@ -206,6 +206,97 @@ def test_spell_with_v2_classes_keeps_them_whatever_v1_says():
     assert map_spell(SPELLS["deepm_blood-armor"], "Druid")["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
 
 
+def test_spell_with_v2_classes_gets_paladin_from_v1_and_nothing_else():
+    record = SPELLS["deepm_blood-armor"]  # v2: sorcerer, warlock, wizard
+    assert map_spell(record, "Paladin, Sorcerer, Warlock, Wizard")["data"]["classes"] == [
+        "paladin",
+        "sorcerer",
+        "warlock",
+        "wizard",
+    ]
+    assert map_spell(record, "Paladin")["data"]["classes"] == ["paladin", "sorcerer", "warlock", "wizard"]
+    for other in ("Druid", "Herald", "Ranger, Sorcerer", ""):  # any other difference stays v2's
+        assert map_spell(record, other)["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
+    assert map_spell(record, None)["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
+
+
+def test_v2_classes_naming_no_dnd_class_count_as_none_and_v1_gives_them_in_full(tmp_path: Path):
+    blood = SPELLS["deepm_blood-armor"]
+    odd = variant(blood, "deepm_odd", "deepm", name="Odd", classes=[{"name": "Herald", "key": "a5e-ag_herald"}])
+    lost = variant(blood, "deepm_lost", "deepm", name="Lost", classes=[{"name": "Herald", "key": "a5e-ag_herald"}])
+    assert map_spell(odd, "Paladin, Ranger")["data"]["classes"] == ["paladin", "ranger"]
+    level, school = blood["level"], str(blood["school"]["key"]).capitalize()
+    fillers = [variant(blood, f"deepm_filler-{n}", "deepm", name=f"Filler {n}") for n in range(20)]
+    v1 = {
+        "deepm": [
+            v1_spell("Odd", level, "Paladin, Ranger, Herald", "dmag", school),
+            *(v1_spell(f"Filler {n}", level, "Wizard", "dmag", school) for n in range(20)),
+        ]
+    }
+    outcomes, _ = run(tmp_path, spells=[odd, lost, *fillers], v1_spells=v1)
+    by_key = {o.key: o for o in outcomes}
+    assert by_key["deepm_odd"].record["draft"]["data"]["classes"] == ["paladin", "ranger"]
+    assert by_key["deepm_odd"].classes_from == "v1"
+    assert by_key["deepm_odd"].unknown_classes == ("Herald",)
+    assert by_key["deepm_lost"].record["draft"]["data"]["classes"] is None
+    assert by_key["deepm_lost"].classes_from == ""  # as an empty list: no v1 spell, a remark
+    assert "no Open5e v1 spell" in by_key["deepm_lost"].remark
+
+
+def test_v2_listed_spell_whose_name_two_v1_spells_share_gets_no_paladin_and_no_remark(tmp_path: Path):
+    blood = SPELLS["deepm_blood-armor"]
+    level, school = blood["level"], str(blood["school"]["key"]).capitalize()
+    fillers = [variant(blood, f"deepm_filler-{n}", "deepm", name=f"Filler {n}") for n in range(20)]
+    v1 = {
+        "deepm": [
+            v1_spell("Blood Armor", level, "Paladin, Wizard", "dmag", school),
+            v1_spell("Blood  Armor", level, "Paladin", "dmag", school),
+            *(v1_spell(f"Filler {n}", level, "Wizard", "dmag", school) for n in range(20)),
+        ]
+    }
+    outcomes, _ = run(tmp_path, spells=[blood, *fillers], v1_spells=v1)
+    by_key = {o.key: o for o in outcomes}
+    assert by_key["deepm_blood-armor"].record["draft"]["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
+    assert by_key["deepm_blood-armor"].remark == ""
+    assert by_key["deepm_blood-armor"].classes_from == "v2"
+
+
+def test_run_adds_paladin_from_the_same_spell_of_the_same_book_only(tmp_path: Path):
+    blood = SPELLS["deepm_blood-armor"]  # level and school as in the recorded record; v2 has classes
+    level, school = blood["level"], str(blood["school"]["key"]).capitalize()
+    fillers = [variant(blood, f"deepm_filler-{n}", "deepm", name=f"Filler {n}") for n in range(20)]
+    other_level = variant(blood, "deepm_other-level", "deepm", name="Other Level")
+    other_school = variant(blood, "deepm_other-school", "deepm", name="Other School")
+    absent = variant(blood, "deepm_absent", "deepm", name="Absent")
+    ranger = variant(blood, "deepm_ranger-too", "deepm", name="Ranger Too")
+    v1 = {
+        "deepm": [
+            v1_spell("Blood Armor", level, "Paladin, Sorcerer, Warlock, Wizard", "dmag", school),
+            *(v1_spell(f"Filler {n}", level, "Wizard", "dmag", school) for n in range(20)),
+            v1_spell("Other Level", level + 1, "Paladin", "dmag", school),
+            v1_spell(
+                "Other School", level, "Paladin", "dmag", "Abjuration" if school != "Abjuration" else "Evocation"
+            ),
+            v1_spell("Ranger Too", level, "Paladin, Ranger, Herald, Sorcerer", "dmag", school),
+        ]
+    }
+    outcomes, out = run(tmp_path, spells=[blood, *fillers, other_level, other_school, absent, ranger], v1_spells=v1)
+    by_key = {o.key: o for o in outcomes}
+    classes = {key: o.record["draft"]["data"]["classes"] for key, o in by_key.items()}
+    assert classes["deepm_blood-armor"] == ["paladin", "sorcerer", "warlock", "wizard"]
+    assert classes["deepm_ranger-too"] == ["paladin", "sorcerer", "warlock", "wizard"]  # not ranger
+    for key in ("deepm_other-level", "deepm_other-school", "deepm_absent", "deepm_filler-0"):
+        assert classes[key] == ["sorcerer", "warlock", "wizard"]  # no match: v2's own
+    assert {o.remark for o in outcomes} == {""}  # a spell with v2 classes gets no remark, matched or not
+    assert by_key["deepm_blood-armor"].classes_from == "v2+v1 paladin"
+    assert by_key["deepm_filler-0"].classes_from == "v2"
+    assert by_key["deepm_ranger-too"].unknown_classes == ()  # v1's Herald is not looked at here
+    report = (out / "report.md").read_text(encoding="utf-8")
+    section = report.split("## Spell classes from Open5e v1", 1)[1].split("\n## ", 1)[0]
+    assert "| deepm | 25 | 23 | 2 | 0 | 0 |" in section
+    assert "Herald" not in section
+
+
 def test_run_takes_v1_classes_of_the_same_spell_of_the_same_book_only(tmp_path: Path):
     riposte = SPELLS["a5e-ag_arcane-riposte"]  # level 1, evocation
     chute = variant(riposte, "toh_ambush-chute", "toh", name="Ambush Chute")
@@ -244,9 +335,9 @@ def test_run_takes_v1_classes_of_the_same_spell_of_the_same_book_only(tmp_path: 
     assert by_key["toh_ambush-chute"].remark == ""  # no v1 list for the book at all: nothing to say
     report = (out / "report.md").read_text(encoding="utf-8")
     section = report.split("## Spell classes from Open5e v1", 1)[1].split("\n## ", 1)[0]
-    assert "| a5e-ag | 1 | 0 | 1 | 0 |" in section
-    assert "| toh | 1 | 0 | 0 | 1 |" in section
-    assert "| deepm | 23 | 0 | 20 | 3 |" in section
+    assert "| a5e-ag | 1 | 0 | 0 | 1 | 0 |" in section
+    assert "| toh | 1 | 0 | 0 | 0 | 1 |" in section
+    assert "| deepm | 23 | 0 | 0 | 20 | 3 |" in section
     assert "- Herald: `a5e-ag_arcane-riposte`" in section
     assert "## Imported with a remark (3)" in report  # the three deepm spells v1 does not match, counted
 

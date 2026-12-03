@@ -122,7 +122,7 @@ export function ClassForm(props: FormProps) {
 
       <section className="app-later" aria-label="Пізніше">
         <p className="vo-hint">
-          <Tag tone="quiet">Пізніше</Tag> Вибір із додаткових рис (як прийоми воїна чи виклики чаклуна) і списки заклять
+          <Tag tone="quiet">Пізніше</Tag> Вибір із додаткових рис (як маневри воїна чи містичні виклики чаклуна) і списки заклять
           підкласів з&apos;являться в наступних версіях редактора. Поки що опишіть їх у тексті вмінь.
         </p>
       </section>

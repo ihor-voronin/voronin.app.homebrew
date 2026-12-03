@@ -1,0 +1,24 @@
+{
+  "records": [
+    {
+      "source_key": "vom_lock-box",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lock Box",
+        "name_en": "Lock Box",
+        "text_uk": "A box for a captured monstrosity. You can cast arcane lock (2 charges) or Arcane Lock on it. The box casts the *slither* spell.",
+        "data": {"weight": "2 lb."}
+      }
+    },
+    {
+      "source_key": "vom_ugly-mask",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ugly Mask",
+        "name_en": "Ugly Mask",
+        "text_uk": "This mask makes its wearer look like a beast.",
+        "data": {"weight": "1 lb."}
+      }
+    }
+  ]
+}

@@ -25,7 +25,6 @@ from homebrew.cards.infrastructure.markdown_text import (
     Run,
     cells,
     inline_runs,
-    is_separator,
     merged,
     split_lines,
     starts_table,
@@ -351,6 +350,32 @@ def _row(line: str) -> list[Run]:
     return merged(row)
 
 
+def _quoted_lines(markdown: str) -> tuple[list[str], list[bool]]:
+    """The lines of the text without their quote markers, and whether each was quoted. A table's header and
+    separator are read within one quote or outside it, as on the page, where a quote is a block of its own (so a
+    header glued to its paragraph is split within each stretch)."""
+    lines: list[str] = []
+    quoted: list[bool] = []
+    stretch: list[str] = []
+    inside = False
+
+    def end() -> None:
+        found = unglued(stretch)
+        lines.extend(found)
+        quoted.extend([inside] * len(found))
+        stretch.clear()
+
+    for raw in _clean_lines(markdown[:MAX_TEXT_CHARS]):
+        line = _QUOTE.sub("", raw)
+        if (line != raw) != inside:
+            end()
+            inside = line != raw
+        stretch.append(line)
+    end()
+    quoted.append(False)  # the line after the last has no quote, so no table starts at the last line
+    return lines, quoted
+
+
 def _blocks(markdown: str) -> list[tuple[list[Run], bool, bool]]:
     """The author's markdown as (runs, heading, gap before) per source line; blank lines and rules become a gap.
     A table is a line per row (a header row bold), its separator row skipped. The lines of a paragraph are read
@@ -366,19 +391,29 @@ def _blocks(markdown: str) -> list[tuple[list[Run], bool, bool]]:
 
     gap = False
     table = False
-    lines = unglued([_QUOTE.sub("", raw) for raw in _clean_lines(markdown[:MAX_TEXT_CHARS])])
+    header_at = -2
+    lines, quoted = _quoted_lines(markdown)
     for index, line in enumerate(lines):
+        if index and quoted[index] != quoted[index - 1]:
+            flush()  # a quote ends or begins: a block of its own, as on the page
+            table = False
         if not line.strip() or _RULE.match(line):
             flush()
             gap, table = bool(blocks), False
             continue
-        if starts_table(lines, index):
+        # As on the page: a line that is a heading or a list item is that block, never a table's header.
+        is_start = (
+            starts_table(lines, index)
+            and quoted[index] == quoted[index + 1]
+            and not (_HEADING.match(line) or _NUMBERED.match(line) or _BULLET.match(line))
+        )
+        if is_start:
             flush()
             blocks.append((_bold(_row(line)), False, gap))
-            table = True
-        elif table and is_separator(line):
-            continue
-        elif table and "|" in line:
+            table, header_at = True, index
+        elif table and index == header_at + 1:
+            continue  # the header's own separator row; a later one is a row, as on the page
+        elif table and "|" in line and not (starts_table(lines, index) and quoted[index] == quoted[index + 1]):
             blocks.append((_row(line), False, gap))
         elif match := _HEADING.match(line):
             flush()

@@ -1,0 +1,34 @@
+{
+  "records": [
+    {
+      "source_key": "deepm_beast-shape",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Beast Shape",
+        "name_en": "Beast Shape",
+        "text_uk": "You become a monstrosity. While you are a monstrosity, you can cast wish, as often as you wish, and wish* (3 charges).",
+        "data": {"duration": "1 hour"}
+      }
+    },
+    {
+      "source_key": "deepm_candles-insight",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Candle's Insight",
+        "name_en": "Candle's Insight",
+        "text_uk": "You have advantage on Wisdom (Insight) checks.",
+        "data": {"duration": "1 minute"}
+      }
+    },
+    {
+      "source_key": "deepm_slither",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Slither",
+        "name_en": "Slither",
+        "text_uk": "You slither along the ground.",
+        "data": {"duration": "1 minute"}
+      }
+    }
+  ]
+}

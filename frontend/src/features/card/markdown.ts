@@ -69,8 +69,20 @@ function gluedHeaderAt(line: string, count: number): number {
   return -1;
 }
 
-/** The lines with every glued table header put on a line of its own. */
+/** The lines with every glued table header put on a line of its own, within each stretch of quoted or unquoted lines. */
 function unglued(lines: string[]): string[] {
+  const result: string[] = [];
+  let from = 0;
+  for (let at = 1; at <= lines.length; at++) {
+    if (at === lines.length || QUOTE.test(lines[at]) !== QUOTE.test(lines[from])) {
+      result.push(...ungluedStretch(lines.slice(from, at)));
+      from = at;
+    }
+  }
+  return result;
+}
+
+function ungluedStretch(lines: string[]): string[] {
   const result: string[] = [];
   lines.forEach((line, index) => {
     const next = lines[index + 1];
@@ -139,7 +151,7 @@ export function parseMarkdown(source: string): Block[] {
       const inner: string[] = [];
       while (index < lines.length && QUOTE.test(lines[index])) inner.push(lines[index++].replace(QUOTES, ""));
       result.push({ kind: "quote", blocks: parseMarkdown(inner.join("\n")) });
-    } else if (tableStartsAt(lines, index)) {
+    } else if (!ITEM.test(line) && tableStartsAt(lines, index)) {
       index = readTable(lines, index, result);
     } else {
       index = readList(lines, index, result);
@@ -153,7 +165,13 @@ function readTable(lines: string[], start: number, result: Block[]): number {
   const header = cells(lines[start]);
   const rows: Inline[][][] = [];
   let index = start + 2;
-  while (index < lines.length && lines[index].trim() && lines[index].includes("|") && !tableStartsAt(lines, index)) {
+  while (
+    index < lines.length &&
+    lines[index].trim() &&
+    lines[index].includes("|") &&
+    !QUOTE.test(lines[index]) &&
+    !tableStartsAt(lines, index)
+  ) {
     const row = cells(lines[index]);
     while (row.length < header.length) row.push("");
     rows.push(row.map(parseInline));
