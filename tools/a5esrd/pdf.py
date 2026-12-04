@@ -182,8 +182,10 @@ _WORDS = {
 
 
 def _cell(words: list[dict], vocabulary: frozenset[str] = frozenset()) -> str:
-    """A cell's words as one run of text; a word cut by a narrow cell (`LEVE` / `R`, `Bronz` / `e`) is joined back,
-    and a hyphenated one (`Legen-` / `dary`) when the whole word is in `vocabulary` (the chapter's words)."""
+    """A cell's words as one run of text; a word cut by a narrow cell (`LEVE` / `R`, `Bronz` / `e`, `Defendin` /
+    `g Drum`, `Adventurer’` / `s choice`) or a number (`98–10` / `0`, `52,50` / `0 gp`) is joined back, and a
+    hyphenated one (`Legen-` / `dary`, `Legend` / `-ary`) when the whole word is in `vocabulary` (the chapter's
+    words)."""
     lines: list[list[dict]] = []
     for word in sorted(words, key=lambda w: (w["top"], w["x0"])):
         if lines and abs(word["top"] - lines[-1][0]["top"]) <= SAME_LINE:
@@ -194,22 +196,52 @@ def _cell(words: list[dict], vocabulary: frozenset[str] = frozenset()) -> str:
     for found in lines:
         found.sort(key=lambda w: w["x0"])
         line = [_word(w) for w in found]
-        fragment = line[0].text
         last = joined[-1][-1] if joined else None
-        whole = last.text[:-1] + fragment if last is not None and last.text.endswith("-") else ""
-        going_on = fragment[:1].islower() or (fragment.isupper() and last is not None and last.text[:-1].isupper())
-        if last is not None and whole and going_on and "".join(_LETTERS.findall(whole)).lower() in vocabulary:
+        whole = _rejoined(last.text, line[0].text, vocabulary, alone=len(line) == 1) if last is not None else None
+        if last is not None and whole is not None:
             joined[-1][-1] = Word(whole, last.style, last.x0, line[0].x1)
             line = line[1:]
             if line:
                 joined.append(line)
             continue
-        cut = len(fragment) <= 2 and (
-            (fragment.isalpha() and fragment.lower() not in _WORDS)
-            or (fragment.isdigit() and last is not None and last.text[-1:].isdigit())  # «98–10» / «0»
-        )
-        if last is not None and len(line) == 1 and cut:
-            joined[-1][-1] = Word(last.text + line[0].text, last.style, last.x0, line[0].x1)
-            continue
         joined.append(line)
     return render_words(joined)
+
+
+_THOUSANDS_CUT = re.compile(r"\d,(\d{1,2})$")
+
+
+def _rejoined(last: str, fragment: str, vocabulary: frozenset[str], *, alone: bool) -> str | None:  # noqa: PLR0911 (one return per kind of cut)
+    """`last` (a cell line's last word) and `fragment` (the next line's first word) as the one word a narrow cell cut,
+    or None when they are two. `alone`: the fragment is its line's only word."""
+
+    def known(word: str) -> bool:
+        return "".join(_LETTERS.findall(word)).lower() in vocabulary
+
+    def same_case(head: str, tail: str) -> bool:
+        return tail[:1].islower() or (tail.isupper() and head.isupper())
+
+    if last.endswith("-") and len(last) > 1:  # «Legen-» / «dary»
+        whole = last[:-1] + fragment
+        return whole if same_case(last[:-1], fragment) and known(whole) else None
+    if fragment.startswith("-") and len(fragment) > 1 and last[-1:].isalpha():  # «Legend» / «-ary»
+        whole = last + fragment[1:]
+        return whole if same_case(last, fragment[1:]) and known(whole) else None
+    if fragment.isdigit() and last[-1:].isdigit():
+        thousands = _THOUSANDS_CUT.search(last)
+        if thousands and len(thousands[1]) + len(fragment) == 3:  # «52,50» / «0 gp»
+            return last + fragment
+        return last + fragment if alone and len(fragment) <= 2 else None  # «98–10» / «0»
+    if last.endswith(("’", "'")) and fragment == "s":  # «Adventurer’» / «s choice»
+        return last + fragment
+    cut = (
+        len(fragment) <= 2
+        and fragment.isalpha()
+        and fragment.lower() not in _WORDS
+        and last[-1:].isalpha()
+        and same_case(last, fragment)
+    )
+    # alone on its line, the whole a word of the chapter, or one lower-case letter (no word but «a»: «Defendin» / «g»)
+    if cut and (alone or known(last + fragment) or (len(fragment) == 1 and fragment.islower())):
+        return last + fragment
+    return None

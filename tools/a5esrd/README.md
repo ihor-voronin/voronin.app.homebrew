@@ -19,8 +19,9 @@ English item texts, for the same-name comparison). Output: `content/open5e/item/
 `pdf.py` reads each page as two columns (split at x 306; text from x 72 and x 324), top to bottom in bands cut by
 tables spanning both columns, and gives lines (words with their font: bold, italic, regular; the column, the indent
 from the column's edge, the size) and tables (pdfplumber's `find_tables`: the book draws every cell as a filled
-rectangle; cell words joined back where a narrow cell cut them: `LEVE` / `R`, `98–10` / `0`). The running footer is
-dropped.
+rectangle; cell words joined back where a narrow cell cut them: `LEVE` / `R`, `98–10` / `0`, `52,50` / `0 gp`,
+`Defendin` / `g Drum`, `Legend` / `-ary`; a unit after a number stays a word: `150,000` / `gp`). The running footer is
+dropped. A style that changes inside a word (`th` / `*e Veil of Fate*`) keeps the word's first one.
 
 `parse.py` (pure, tested on hand-made lines):
 

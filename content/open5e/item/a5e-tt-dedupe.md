@@ -255,7 +255,7 @@ could not be mapped: 1.
 - Oil of Slipperiness (A5E): A5E: time 2 hour; dnd-sheet: —
 - Orb of Dragonkind (A5E): A5E: DC 20, DC 25, immunity; dnd-sheet: doomed
 - Portable Hole (A5E): A5E: dice 2d4, time 1 minute; dnd-sheet: time 10 minute
-- Potion of Giant Strength (A5E): A5E: table 20, table 22, table 5250; dnd-sheet: table 21
+- Potion of Giant Strength (A5E): A5E: table 20, table 22; dnd-sheet: table 21
 - Potion of Mind Reading (A5E): detect thoughts for 1 hour, not for the spell's own duration (checked by hand)
 - Robe of Stars (A5E): A5E: uses 6/day; dnd-sheet: —
 - Robe of Useful Items (A5E): A5E: attunement, dice 1d4, range 6 ft, table 11–12, table 13–14, table 15–18 (+43 more); dnd-sheet: level 3, no attunement, range 2 ft, range 4 ft, table 16–22, table 1–8 (+11 more)

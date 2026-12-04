@@ -257,6 +257,22 @@ def test_a_line_ending_mid_sentence_goes_on_and_a_bold_word_going_on_a_sentence_
     ]
 
 
+def test_an_italic_run_going_on_on_the_next_line_of_a_bold_headed_line_is_the_same_paragraph():
+    blocks = [
+        line("Magic Items A–Z", size=20),
+        *item_lines("Sword of Three Traditions", "Weapon (longsword), artifact (requires"),
+        line("**DC 15** This is the *Sword of Three*", indent=7),
+        line("*Traditions*, which grants mastery.", indent=7),
+        line("**Plasma Blade.** *Melee Weapon*", indent=7),
+        line("*Attack:* reach 10 ft., one target.", indent=7),
+    ]
+    [item] = parse(blocks).items
+    assert item.paragraphs == [
+        "**DC 15** This is the *Sword of Three Traditions*, which grants mastery.",
+        "**Plasma Blade.** *Melee Weapon Attack:* reach 10 ft., one target.",
+    ]
+
+
 def test_a_heading_in_the_sub_heading_size_with_a_type_line_is_an_item_too():
     blocks = [
         line("Artifacts", size=20),
@@ -615,3 +631,46 @@ def test_a_table_cell_joins_back_the_words_its_narrow_column_cut():
     assert _cell(cell("98–10", "0"), vocabulary) == "98–100"
     assert _cell(cell("Bronz", "e"), vocabulary) == "Bronze"
     assert _cell(cell("is", "a"), vocabulary) == "is a"
+
+
+def test_a_table_cell_joins_back_a_cut_number_or_word_even_when_more_words_follow_it():
+    from tools.a5esrd.pdf import _cell
+
+    def cell(*lines: str) -> list[dict]:
+        found = []
+        for row, text in enumerate(lines):
+            x = 0.0
+            for word in text.split():
+                found.append(
+                    {
+                        "text": word,
+                        "x0": x,
+                        "x1": x + 5 * len(word),
+                        "top": 12.0 * row,
+                        "bottom": 12.0 * row + 9,
+                        "fontname": "ArialMT",
+                        "size": 10,
+                    }
+                )
+                x += 5 * len(word) + 3
+        return found
+
+    vocabulary = frozenset({"strength", "legendary", "salamander", "armor", "level", "fear"})  # no «defending»
+    assert _cell(cell("52,50", "0 gp"), vocabulary) == "52,500 gp"  # a thousands group the cell cut
+    assert _cell(cell("10,00", "0 gp"), vocabulary) == "10,000 gp"
+    assert _cell(cell("Defendin", "g Drum"), vocabulary) == "Defending Drum"  # «Defendin» is no word
+    assert _cell(cell("Salamande", "r cloak"), vocabulary) == "Salamander cloak"
+    assert _cell(cell("fear, phantasma", "l killer"), vocabulary) == "fear, phantasmal killer"
+    assert _cell(cell("STRENGT", "H SCORE"), vocabulary) == "STRENGTH SCORE"
+    assert _cell(cell("Legend", "-ary"), vocabulary) == "Legendary"  # the hyphen on the next line
+    assert _cell(cell("Adventurer’", "s choice"), vocabulary) == "Adventurer’s choice"
+    # a unit or a short word after a number or another word is a word of its own
+    assert _cell(cell("150,000", "gp"), vocabulary) == "150,000 gp"
+    assert _cell(cell("1,000", "gp each"), vocabulary) == "1,000 gp each"
+    assert _cell(cell("Armor", "AC 18"), vocabulary) == "Armor AC 18"
+    assert _cell(cell("Level 1", "2 charges"), vocabulary) == "Level 1 2 charges"
+
+
+def test_a_style_changing_inside_a_word_keeps_the_words_first_style_and_no_space_before_closing_marks():
+    assert render_words([words("wearing th ~*e Veil of Fate* ~.")]) == "wearing the *Veil of Fate*."
+    assert render_words([words("the *Adventurere's Guide* ).")]) == "the *Adventurere's Guide*)."

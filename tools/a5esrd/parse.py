@@ -72,13 +72,15 @@ Block = Line | Table
 # --- inline text ----------------------------------------------------------------------------------------------------
 
 _JOINING_ENDS = ("-", "—", "–")
+_CLOSING = (")", "]", ",", ".", ";", ":", "!", "?")
 _PUNCTUATION = re.compile(r"[\W_]+")
 
 
 def render_words(lines: Sequence[Sequence[Word]], *, plain: bool = False) -> str:
     """The words of consecutive lines as one run of text: a space where the PDF leaves a gap (none before a mark set
-    right after a word), none after a hyphen or dash ending a line (`four-` / `chambered`); italic and bold as
-    Markdown unless `plain`."""
+    right after a word, nor before a closing mark after an italic's slant: `*Guide* ).`), none after a hyphen or dash
+    ending a line (`four-` / `chambered`); italic and bold as Markdown unless `plain`. A style that changes inside a
+    word (the book's `th` / `*e Veil of Fate*`) keeps the word's first style."""
     segments: list[tuple[str, str, bool]] = []  # style, text, a space before it
     previous: Word | None = None
     for words in lines:
@@ -86,10 +88,13 @@ def render_words(lines: Sequence[Sequence[Word]], *, plain: bool = False) -> str
             if previous is None:
                 space = False
             elif index > 0:
-                space = word.x0 - previous.x1 > 0.8
+                space = word.x0 - previous.x1 > 0.8 and not word.text.startswith(_CLOSING)
             else:
                 space = not (len(previous.text) > 1 and previous.text.endswith(_JOINING_ENDS))
             style = "R" if plain else word.style
+            inside_word = previous is not None and previous.text[-1:].isalpha() and word.text[:1].isalpha()
+            if segments and not space and inside_word:
+                style = segments[-1][0]  # the style changed inside a word («th» / «*e Veil of Fate*»): its first one
             if segments and segments[-1][0] == style:
                 kind, text, before = segments[-1]
                 segments[-1] = (kind, text + (" " if space else "") + word.text, before)
@@ -312,9 +317,11 @@ class _Paragraph:
             return False
         if mid_sentence:
             # mid-sentence: the next line goes on, but a capitalised line at a bold-headed paragraph's own indent
-            # after an unpunctuated stat line («**Damage Immunities:** poison, psychic» / «The item requires …»)
+            # after an unpunctuated stat line («**Damage Immunities:** poison, psychic» / «The item requires …»),
+            # unless it goes on an italic run («**DC 15** This is the *Sword of Three*» / «*Traditions*, which …»)
             headed = self.lines[0].starts == "B" and len(self.lines) == 1
-            return not (headed and abs(line.indent - self.first) <= 2 and line.text[:1].isupper())
+            italic_run = bool(last.words) and last.words[-1].style == "I" and line.starts == "I"
+            return italic_run or not (headed and abs(line.indent - self.first) <= 2 and line.text[:1].isupper())
         if self.cont is not None:
             return abs(line.indent - self.cont) <= 2
         if self.bullet:
