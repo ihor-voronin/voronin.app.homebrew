@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-tt_eye-of-elsewhere",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Eye of Elsewhere",
+        "name_en": "Eye of Elsewhere",
+        "text_uk": "**Crafting Components:** Unique (uncraftable)\n\nThis gray stone orb is carved into the likeness and size of a disquietingly realistic human eye with a ruby iris. Once you have attuned to it you can use an action to set the eye in a gentle orbit around your head, 1d4 feet away from you. Another creature may use an action to try and take an orbiting eye, but must make a melee attack against AC 24 or make a DC 24 Dexterity (Acrobatics) check. The eye’s AC is 24, it has 30 hit points, and resistance to all damage. While orbiting your head, it is considered a worn item. You can use an action to seize and stow the eye, returning it to an inert and inactive state.\n\nWhile the eye is actively orbiting your head, your Intelligence score increases by 2 (to a maximum of 22), you gain an expertise die on Intelligence checks and Perception checks, and you cannot be surprised or blinded.\n\n**Innate Arcane Eye.** While the eye orbits your head, you know and can innately cast *arcane eye* without expending a spell slot or the need for material components.\n\n**Shared Paranoia.** After you have attuned to the eye and it has been and active for 24 hours, you develop a paranoia that persists as long as it remains active. While paranoid you have disadvantage on Insight checks and you are considered roughing it if you sleep in the same room or tent as another humanoid creature.\n\n**Sentience.** The eye is a sentient construct with Intelligence 20, Wisdom 15, and Charisma 8. It cannot hear, but has blindsight and darkvision to a range of 60 feet. The eye communicates with you and other creatures within 60 feet telepathically and can read, speak, and understand Abyssal, Common, Deep Speech, and Undercommon.\n\n**Personality**. The *eye of elsewhere* contains the soul of something utterly alien to humanoid perceptions, betrayed and plunged into a constrained form. It is constantly paranoid and convinced that some worse fate could befall it at any moment. Once attuned it will try to learn everything and anything you know, especially secrets. If you are forthcoming with information the eye grows to trust you, but can be brought into conflict if you withhold any information. When in conflict the eye shuts and you no longer gain any of the eye’s benefits or properties except for Shared Paranoia. The eye only opens again if you divulge an important secret or the information initially withheld.\n\n**Destroying the Eye**. The eye is unbreakable but it has the power to implode and disintegrate itself. Success on a DC 28 Deception check convinces the eye that some horrifying and frightening threat is inevitably soon to befall it. Rather than accept its fate, the eye destroys itself and blinks out of existence. On a failed check, the creature permanently loses the eye’s trust and the eye will never attune to it or be convinced by its Deception checks.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "55,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_faerie-love-letter",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Faerie Love Letter",
+        "name_en": "Faerie Love Letter",
+        "text_uk": "**Crafting Components:** Secrets kept by two different fey creatures\n\nThis miniature private correspondence, which smells of floral perfume, is proof of a particularly scandalous dalliance between two noble fey which you can exploit for a favor. While attuned to the letter you can whisper the command word to cast either *druidcraft* or *mending*. You can’t do so again until you finish a long rest.\n\nAlternatively, you can use an action to summon a Tiny faerie (AC 15, HP 1, Speed fly 30 ft., spell save DC 12). The faerie is charmed by you and acts immediately, casting one of the following spells as directed: *faerie fire*, *healing word*, or *hideous laughter*, after which it acts to preserve its own life and will only take the Dodge or Hide actions. If the faerie dies in your service the letter loses its power, but you retain the proof of misconduct. Otherwise the faerie disappears after 1 minute, taking its love letter with it.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "a secret worth at least 150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_family-scrapbook",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Family Scrapbook",
+        "name_en": "Family Scrapbook",
+        "text_uk": "**Crafting Components:** 3 items of sentimental value received from different generations of the same family\n\nThis scrapbook contains the legacy of campaigns undertaken by adventurers in days past. When in need of advice, you can open the leather-bound tome and spend 1 minute looking for a similar situation. Roll a d10 and on a 7 or higher, you learn one fact relevant to the situation. On a failure, you instead learn one fact or piece of advice that is irrelevant to the situation (such as “*a group of tigers is called an ambush*,” or “*you should eat more leafy greens*”). Once you have used this feature, you cannot do so again until you finish a long rest.\n\nAlternatively, you can use a bonus action to rapidly find one tale of questing relevant to your situation and rip it out of the book. Choose one 1st-level spell that has a casting time of 1 action from any class spell list. Before the end of your next turn, you can cast this spell without the need for material components. After a page is torn from the tome in this way, it becomes a mundane scrapbook.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_fathomers-ring",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Fathomer’s Ring",
+        "name_en": "Fathomer’s Ring",
+        "text_uk": "**Crafting Components:** Fish hook plucked from the mouth of a shark or huge aquatic creature\n\nThis ring reeks of muck dredged from the ocean floor. While you wear it, you automatically know the depth of any body of water you can see.\n\nAs an action, you can cause one submerged, unattended object up to Huge size to rise to the surface of the water at a rate of 500 feet per round. You don’t need to be able to see the object you affect, but you must be familiar with it or at least possess a general description of it. Once the object reaches the water’s surface, it floats there for 1 hour or until you use another action to return it to its resting place. Once you’ve used the ring in this way, it loses its magic and becomes a mundane item.",
+        "data": {
+          "item_type": "ring",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "patron token",
+          "group": null,
+          "cost": "85 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_feather-token",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Feather Token (A5E)",
+        "name_en": "Feather Token (A5E)",
+        "text_uk": "**Crafting Components:** Magically-infused silver\n\nThis small silver charm resembles a feather. Many types of feather tokens exist with different effects. The Narrator chooses or randomly determines the type of feather token found by rolling d100.\n\n**Table: Feather Token**\n\n| d100 | Cost | Token |\n|---|---|---|\n| 1–20 | 550 gp | **Anchor.** As an action, you can touch the token to a boat, ship, or other water vehicle. The vessel is immovable for the next 24 hours. You can repeat the action to end the effect early. When the effect ends, the token becomes a mundane item. |\n| 21–35 | 850 gp | **Boat.** As an action, you can toss the token onto a body of water 60 feet in diameter or larger. The token transforms into a 50-foot long, 20-foot wide boat. The boat needs no propulsion and moves at a speed of 6 miles per hour, requiring no skill to operate. You can use an action to direct the boat to turn up to 90 degrees. Up to 32 medium creatures and their equipment can travel comfortably on the boat (Large creatures count as 4 creatures and Huge creatures count as 8 creatures). The boat remains for up to 24 hours before disappearing. You may spend an action to dismiss the boat. |\n| 36–50 | 1,000gp | **Bird.** You can use an action to toss the token nearby where it transforms into a roc. The bird obeys simple commands, though it will not attack, and can fly 16 miles an hour for up to 6 hours while carrying up to 500 pounds, or at half that speed while carrying up to 1,000 pounds. The roc disappears after flying its maximum distance or when reduced to 0 hit points. You may spend an action to dismiss the roc. |\n| 51–65 | 550 gp | **Fan.** While on a wind-powered vessel, you can use an action to toss the token into the air where it transforms into a massive flapping fan or palm frond, creating enough wind to power the vessel or increase its speed by 5 miles per hour for up to 8 hours. When the effect ends, the token disappears. You may spend an action to dismiss the fan. |\n| 66–90 | 550 gp | **Tree.** While outside, you can use an action to toss the token onto an unoccupied patch of ground where it erupts into a nonmagical living oak tree. The tree is 80 feet tall and has a 5-foot diameter trunk with a branch spread of up to 20 feet. |\n| 91–100 | 700 gp | **Whip.** You can use an action to toss the token to a point that you can see within 10 feet. The token transforms into a floating whip that you can command by using a bonus action, making it move up to 20 feet and attack a creature up to 10 feet away from it. The whip has an attack bonus of +10 and deals 1d6 + 6 force damage. The whip vanishes after 1 hour, when you die, or when you use an action to dismiss it. |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "varies",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_fellow-candlestick",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Fellow Candlestick",
+        "name_en": "Fellow Candlestick",
+        "text_uk": "**Crafting Components:** Unique (uncraftable)\n\nThis golden candlestick is sentient but will only light when held by someone it is friendly with—perhaps that someone is you. Whether or not the candlestick will accept you as an ally is at the Narrator’s discretion, though it is highly recommended to keep it well-polished and speak to it once per day to encourage a long-lasting friendship. Once you have befriended the candlestick you are able to attune to it.\n\nWhile you are attuned to the candlestick, you can use a bonus action to politely ask it to light itself or extinguish its flame. If another force extinguishes its flame, the candlestick relights itself at the start of your next turn unless told otherwise.\n\n**Hydrophobic.** The candlestick does not like exposure to water or having its candle replaced, and when either occurs it stops functioning for you until you make a DC 14 Persuasion check to earn its forgiveness.\n\n**Sentience.** The candlestick is a sentient construct with Intelligence 14, Wisdom 10, and Charisma 18. It has hearing and darkvision to a range of 120 feet. The candlestick communicates with you telepathically and can speak and understand Common, Dwarvish, Elvish, and Halfling. It cannot read (or perhaps it is simply disinterested in doing so).\n\n**Personality**. The candlestick’s purpose is to provide ample lighting for its wielder and snuff itself out should the cover of darkness be required. It is sympathetic to those in need of assistance but demands to be treated with a certain amount of respect and appreciation for its service.\n\n**Destroying the Candlestick**. When reduced to 0 hit points, the candlestick pours its remaining heart and soul into creating one last burst of flames before becoming a mundane item. Each creature in a 10-foot-radius sphere centered on the candlestick must make a DC 14 Dexterity saving throw. A target takes 4d6 fire damage on a failed save, or half as much damage on a successful one.\n\n**FELLOW CANDLESTICK** CHALLENGE 3\n\nTINY CONSTRUCT 700 XP\n\n**Armor Class** 16 (natural armor)\n\n**Hit Points** 90 (12d4 + 60)\n\n**Speed** 10 ft.\n\n**STR DEX CON INT WIS CHA** 13 (+1) 15 (+2) 20 (+5) 14 (+2) 10 (+0) 18 (+4)\n\n**Proficiency** +2; **Maneuver DC** 12\n\n**Damage Resistances** cold, lightning; bludgeoning, piercing, slashing from nonmagical weapons\n\n**Damage Immunities** fire, poison\n\n**Condition Immunities** fatigue, poisoned\n\n**Senses** darkvision 120 ft., passive Perception 10\n\n**Languages** Common, Dwarvish, Elvish, Halfling\n\n**Immutable Form.** The candlestick is immune to any spell or effect that would alter its form.\n\nACTION\n\n**Swiping Flame.** *Melee Weapon Attack:* +3 to hit, reach 5 ft., one target. *Hit:* 1 bludgeoning damage plus 2 (1d4) fire damage and the target makes a DC 10 Dexterity saving throw or catches fire, taking 2 (1d4) ongoing fire damage. A creature can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "3,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_figurine-of-shared-affliction",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Figurine of Shared Affliction",
+        "name_en": "Figurine of Shared Affliction",
+        "text_uk": "**Crafting Components:** Needle used to suture at least a dozen major injuries\n\nThis small wooden figurine was crafted by a healer whose magic allowed him to absorb other people’s afflictions into his own body. The item changes shape, taking on your rough appearance when you attune to it. While carrying the figurine on your person, you have advantage on the first Medicine check you make to treat a disease or poison. Only one creature per day can use the figurine in this manner. When you successfully treat an affliction, the figurine takes on a sickly visage as it absorbs the disease or poison. The *figurine of shared affliction* grants no benefits until it returns to its normal appearance at the end of your next long rest.\n\nWhen you would be reduced to 0 hit points, you can use your reaction to relive the last memory of the healer who created the totem, in which they gave their life to absorb a deadly illness that infected their kin. When this happens, for the next minute you have advantage on death saves. The figurine shows the effects of the attacks you’ve suffered in gruesome detail before reverting to a featureless wooden carving and forever losing its magic.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_figurine-of-wondrous-power",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Figurine of Wondrous Power",
+        "name_en": "Figurine of Wondrous Power",
+        "text_uk": "**Crafting Components:** Varies\n\nThese small, palm-sized figurines of various animals run the entire gamut of artistic skill—some sculpted down to the last hair of detail and some looking more like the product of carvings by a drunkard.\n\nIf you use an action to speak the appropriate command word and throw a figurine at an unoccupied space within 60 feet, it transforms into a living creature the color of its original material.\n\nThe resulting creature is friendly to you and your companions, with a notable exception listed below. It understands any language you can speak and follows your verbal commands. When not carrying out a task, the creature defends itself but does not otherwise act.\n\nEach creature stays transformed for a specific duration, detailed in its individual entry. At the end of this duration, the creature turns back to its inanimate form. It also reverts early if it drops to 0 hit points or if you use an action to speak the command word while touching it. Once it has reverted to its figurine form, it cannot transform again for a duration specific to each creature, as detailed in its entry.\n\n**Table: Figurine of Wondrous Power**\n\n| Figurine | Rarity | Cost | Crafting Components |\n|---|---|---|---|\n| **Bronze Griffin** | Rare | 5,000gp | Griffon feather |\n| This bronze figurine is of a griffon in an aggressive posture. It can become a **griffon** for 6 hours, after which it cannot be used again for 5 days. |  |  |  |\n| **Ebony Fly** | Rare | 5,000gp | Vial filled with mundane flies |\n| This ebony has been carved to look like a horsefly in flight. It can turn into a giant fly (see below) and be used as a mount for up to 6 hours, after which it cannot be used for 2 days. |  |  |  |\n\n**GIANT FLY** CHALLENGE 0\n\nLARGE BEAST 0 XP\n\n**Armor Class** 11\n\n**Hit Points** 19 (3d10+3; bloodied 10)\n\n**Speed** 30 ft., fly 40 ft.\n\n**STR DEX CON INT WIS CHA** 14 (+2) 13 (+1) 13 (+1) 2 (–4) 10 (+0) 3 (–4)\n\n**Proficiency** +2; **Maneuver DC** 12\n\n**Senses** darkvision 60 ft., passive Perception 10\n\n**Languages** —\n\n**Table: Figurine of Wondrous Power (continued)**\n\n| Figurine | Rarity | Cost | Crafting Components |\n|---|---|---|---|\n| **Golden Lions** | Rare | 5,000gp | Braid of lion’s mane |\n| These gold lion figurines come in pairs, but can be used together or separately. Each can become a **lion** for up to 1 hour, after which it can’t be used for 7 days. |  |  |  |\n| **Marble Elephant** | Rare | 5,000gp | Vial of elephant hairs |\n| This hefty figurine is carved into the form of an elephant with a raised trunk. It can become an **elephant** for up to 24 hours, after which it cannot be used for 7 days. |  |  |  |\n| **Obsidian Steed** | Very rare | 10,000gp | Lock of hair from a nightmare’s mane |\n| This rearing horse statuette can become a **nightmare** for up to 24 hours. It can be utilized as a mount, but fights only to defend itself. There is always a 5% chance per use that the steed ignores your orders, including commands that it return to figurine form. If you mount the steed during this time, it instantly teleports the two of you to a random location in Hell, whereupon it immediately reverts to figurine form. After this figurine has been used, it can’t be used again until 5 days have passed. |  |  |  |\n| **Onyx Dog** | Rare | 5,000gp | Collar worn by a dog for a year and a day |\n| This onyx carving of a sitting dog can become a Medium dog with the statistics of a **mastiff** for up to 6 hours. It has an Intelligence of 8 and can speak Common. It has darkvision to 60 feet and can see invisible creatures and objects within that range. After this figurine has been used, it can’t be used again until 7 days have passed. |  |  |  |\n| **Serpentine Owl** | Rare | 5,000gp | Gilded owl’s feather |\n| This serpentine statuette of an owl with spread wings can become a **giant owl** for up to 8 hours, after which it can’t be used again for 2 days. The owl can communicate with you via telepathy at any range as long as both of you are on the same plane |  |  |  |\n| **Silver Raven** | Uncommon | 500 gp | Gilded raven’s feather |\n| This silver raven statuette can become a mundane **raven** for up to 12 hours. After this figurine has been used, it can’t be used again until 2 days have passed. While it is in raven form, you can cast *animal messenger* on it at will. |  |  |  |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "varies",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "varies",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_finder-gremlin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Finder Gremlin",
+        "name_en": "Finder Gremlin",
+        "text_uk": "**Crafting Components:** Compass broken in anger\n\nThis tiny ethereal silver goblinoid sits in a clamshell container along with a miniature cup of water and a single thin needle. When prompted with a bonus action, the gremlin uses the cup and needle to try and find magnetic north, although it is not particularly good at this. Whenever the gremlin tries to find true north, roll a d10, and on a result of a 1 it gets confused, pointing in the exact opposite direction instead.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "gear gremlin",
+          "group": null,
+          "cost": "20 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_fire-charm",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Fire Charm",
+        "name_en": "Fire Charm",
+        "text_uk": "**Crafting Components:** Coin found in ruins beneath a lava flow\n\nWhile wearing this charm you can use an action to light or extinguish a candle-sized flame within 5 feet, or you can break the charm to release its power, destroying it to activate one of the following effects.\n\n- Cleanse: Cast *lesser restoration*.\n- Resist: Cast *protection from energy* (fire only).\n- Scorch: Cast *scorching ray* at 3rd-level (+7 spell attack bonus).\n\n**Curse.** Releasing the charm’s power attracts the attention of an efreeti who seeks you out to demand a gift.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "charm",
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_fizzy-lifter",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Fizzy Lifter",
+        "name_en": "Fizzy Lifter",
+        "text_uk": "**Crafting Components:** Brown sugar boiled by a dragon’s breath\n\nThis glass bottle contains a brown bubbly liquid and bears a winking wizard on the label. When you are unconscious and have at least 1 hit point, if another creature forces you to sniff this powerful concoction you immediately wake up.\n\nAlternatively, when you consume this potion you are targeted by the *levitate* spell (save DC 14) but are also comically bloated with bubbles, taking a −2 penalty to Constitution saving throws for the duration.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "85 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_fizzy-rocks",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Fizzy Rocks",
+        "name_en": "Fizzy Rocks",
+        "text_uk": "**Crafting Components:** Secret whispered into raw cane sugar\n\nThis paper packet bearing a winking wizard’s face contains a dozen brightly colored sugary pebbles that fizz when eaten. When you consume a piece of this candy, you can use a bonus action to throw your voice to any point you can see within 60 feet, and your voice emanates directly from that point until the start of your next turn. This effect lasts for 1 hour.\n\nAlternatively, you can consume all 12 *fizzy rocks* to cast *thunderwave* as a 2nd-level spell (dealing 2d8 thunder damage; save DC 14). You are made an additional target of the spell when casting it in this way.\n\n**Fizzy Lifter and Fizzy Rocks**\n\nThe combination of these two confections are rumored to result in an effect that is ambiguous but indescribably bad. If an adventurer ignores the warning and consumes both items at once this optional effect may be used:\n\nWhen a creature consumes both *fizzy lifter* and *fizzy rocks* within a minute of each other, the arcane chemical reaction causes the effects of both items to end and a torrent of harmless foam to rocket out of the creature’s mouth, propelling it in the opposite direction. Determine a direction randomly by rolling a d8. The creature is pushed 100 feet in that direction. This movement does not provoke opportunity attacks. If it impacts a creature or object along this path it stops, is knocked prone, and takes 23 (5d8) bludgeoning damage, dealing the same amount of damage to whatever it impacts.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "95 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_flask-of-inebriation",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Flask of Inebriation",
+        "name_en": "Flask of Inebriation",
+        "text_uk": "**Crafting Components:** Last copper piece to a drunkard’s name\n\nThis plain and rough old steel flask hides one’s vices most inconspicuously. Any liquid poured into the flask instantly becomes intoxicating and remains so even if poured out of the flask. The flask has no effect on any form of magical liquids poured into it.\n\nThe flask has 2 charges and regains 1 charge each dawn. You can use an action to expend 1 charge, spraying a 10-foot cone that empties the flask of its contents. Creatures within the area must succeed on a DC 10 Constitution saving throw or be poisoned by the potent alcohol. At the end of each of its turns, a creature poisoned by the flask can repeat the saving throw, ending the effect on itself on a success. If you expend the last charge, roll a d20. On a result of 5 or less, the flask loses its potency and becomes a mundane item.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "90 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_flicker-dagger",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Flicker Dagger",
+        "name_en": "Flicker Dagger",
+        "text_uk": "**Crafting Components:** Sharpened bones of a doppelganger\n\nWhile you are attuned to and wielding this dagger, you can use a bonus action to summon a flickering illusion for 1 minute. Your flickering illusion shares your space, moves with you, and is treated as another enemy of the target for the purposes of the Sneak Attack feature, but it cannot be targeted with attacks and provides no penalties to creatures attacking you. Once you have used this property, you cannot do so again until you finish a long rest.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "dagger",
+          "group": null,
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_focusing-eye",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Focusing Eye",
+        "name_en": "Focusing Eye",
+        "text_uk": "**Crafting Components:** Cockatrice eye jelly\n\nThis thumb-sized opal is carved to resemble an open eye. As an action, you can affix it to your forehead where it remains in place until you use another action to remove it. While you wear the eye, you gain an expertise die on Insight checks you make while speaking telepathically with another creature.\n\nThe eye has 3 charges and regains 1 charge each dusk. You can use an action to expend 2 charges and cast *detect thoughts* on any creature with whom you have communicated telepathically during the last 24 hours, regardless of your distance from the creature. Alternatively, you can expend 3 charges to cast *clairvoyance* centered on the creature’s current location.\n\nWhen you expend the eye’s last charge, it permanently affixes to your forehead but otherwise becomes a normal opal.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "patron token",
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_friendly-joybuzzer",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Friendly Joybuzzer",
+        "name_en": "Friendly Joybuzzer",
+        "text_uk": "**Crafting Components:** Joyful tears cried from a successful practical joke\n\nThis tin ring houses a small circular device with a red button. You have advantage on Sleight of Hand checks made to hide the *friendly joybuzzer*. Once you are attuned to this magic item, whenever a creature presses the button (even inadvertently through a handshake) for the next minute it becomes happier and friendlier towards you. For the duration, you gain an expertise die on Charisma checks against the creature. If the creature sees the joybuzzer being used or recognizes it as a magical item, it immediately realizes that you used magic to influence its mood and may become hostile toward you.\n\nAlternatively, once you are attuned to this magic item, while you are shaking hands with a creature you can choose to destroy the *friendly joybuzzer*. Make a melee spell attack with advantage, using your highest mental ability score as your spellcasting ability score. On a successful hit, you target the creature as if you had cast *shocking grasp*, treating each damage die as if you had rolled the maximum amount.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_frost-giants-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Frost Giant’s Plate",
+        "name_en": "Frost Giant’s Plate",
+        "text_uk": "**Crafting Components:** Teeth of an ice giant\n\nWith only a thought you can make this fist-sized ball of jagged ice expand to encase your body in a frigid suit of plate armor constructed out of solid black ice. As a bonus action, you can reduce the armor to a 5 pound ball of ice which never melts, or expand the ice back into the suit of armor. While wearing this plate armor you gain a +2 bonus to Armor Class and resistance to cold damage, and once per day you can double your size (as the *enlarge/reduce* spell) for 10 minutes.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "15,600 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_gallow-hand",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Gallow Hand",
+        "name_en": "Gallow Hand",
+        "text_uk": "**Crafting Components:** Corpse of a humanoid creature that died by hanging\n\nThis grisly trophy is the hand of a person hung at the gallows, dipped in wax rendered from their own fat and wicked with their own hair. The fingers can be lit just like a normal candle to shed bright light in a 5-foot radius and dim light for a further 10 feet. The light shed by a *gallow hand* is only visible to its holder and is completely invisible to all other creatures.\n\nAlternatively, all five fingers of the hand can be lit as an action. If the hand is lit in this way, it sheds bright light in a 10-foot radius and dim light for a further 20 feet. This light is invisible to the holder but visible to all other creatures. Any creature other than the holder that enters this area of light for the first time on its turn or starts its turn there must succeed on a DC 13 Wisdom saving throw or become charmed. While charmed, a creature’s Speed is reduced to 0 until the start of its next turn. Once lit in this way the *gallow hand* burns for 1 minute, after which it deteriorates into a molten nub.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "110 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_gauntlets-of-summer",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Gauntlets of Summer",
+        "name_en": "Gauntlets of Summer",
+        "text_uk": "**Crafting Components:** Leather from a white stag\n\nThese finely crafted gold-embossed white leather gauntlets are shaped to mimic the hooves of a stag. While wearing these bracers, your weapon attacks count as both silver and magical for the purpose of overcoming resistance and immunity to attacks and damage.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "2,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_ghost-metal-axe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ghost Metal Axe",
+        "name_en": "Ghost Metal Axe",
+        "text_uk": "**Crafting Components:** Bars of metal blessed by a god of death’s priest\n\nWhile you are attuned to and wielding this extremely light axe, you are able to see 20 feet into the Ethereal Plane and use it to make melee weapon attacks against creatures on the Ethereal Plane. If you are on the Ethereal Plane, you are able to see 20 feet into the Material Plane and use the axe to make melee weapon attacks against creatures on the Material Plane.\n\nIn addition, once per turn when you take the Attack action, you can strike at an undead possessing another creature, forcing it to succeed on a Wisdom saving throw (DC 8 + your proficiency bonus + your Charisma modifier) or exit the possessed creature.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "axe",
+          "group": null,
+          "cost": "18,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_glamoured-padded-leather",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Glamoured Padded Leather",
+        "name_en": "Glamoured Padded Leather",
+        "text_uk": "**Crafting Components:** Original script of a prestigious play\n\nWhile wearing this armor your Armor Class increases by +1, and you can use a bonus action to make the armor appear to be any normal set of clothing or other kind of armor. The illusion allows you to choose the details of its appearance, and it lasts until you remove the armor or use the property again.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "leather",
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_glass-ring",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Glass Ring",
+        "name_en": "Glass Ring",
+        "text_uk": "**Crafting Components:** Ring stolen from a career criminal\n\nThough glass is expensive and not found in all buildings, breaking a window is a common aspect of burglary—a dangerous part if there are guards to worry about. As a bonus action, you can expend 1 charge to make the hand and arm wearing the ring pass through a single pane of glass for 2d4 + 2 rounds. Objects that you hold in that hand also pass through the glass. If your hand or arm are still through the glass at the end of the duration, you take 1d10 slashing damage as the glass breaks.\n\nAlternatively, when you hit a creature made of glass or crystal with a melee attack using the hand wearing the ring, you can command the ring to shatter. The hit deals an additional 2d8 damage.\n\nThe ring has 2 charges and regains 1 charge each dawn. If you expend the last charge, roll a d20. On a result of 5 or less, the ring loses its magic and becomes a mundane item.",
+        "data": {
+          "item_type": "ring",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_glasses-of-rodentius",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Glasses of Rodentius",
+        "name_en": "Glasses of Rodentius",
+        "text_uk": "**Crafting Components:** Preserved corpse of a rat that died of old age after being raised from birth by the item crafter\n\nEngraved into the arms of these green-tinted glasses are very subtle rodents arranged into a helix. While you are wearing the glasses, you can see the paths that rodents have traveled in the last two days. The paths appear as shimmering green lines that reach upwards. The sooner a rat has traveled the path, the brighter the trail appears. When observed under the effects of *detect magic*, a small spectral rat crawls off of the glasses and squeaks.\n\nAlternatively, you can use an action to snap the glasses in half and cast *charm monster* (save DC 13) on up to 10 rats you can see within range. Unlike normal, the duration of the spell is reduced to 1 minute.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "130 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_glove-of-swift-return",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Glove of Swift Return",
+        "name_en": "Glove of Swift Return",
+        "text_uk": "**Crafting Components:** Phase monster’s skin\n\nWhile you are attuned to and wearing this crimson glove, any weapon you throw returns to your gloved hand immediately after it hits or misses the target.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "200 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_goblin-mask",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Goblin Mask",
+        "name_en": "Goblin Mask",
+        "text_uk": "**Crafting Components:** Symbol of goblinoid power passed down through at least 10 generations\n\nYour vision shifts into a sickly yellow tint. Your muscles tense up and contract inside you, made twitchy as new sensory information floods your brain. You gain the following benefits and powers while wearing the *goblin mask*:\n\n**Darkvision.** You gain darkvision to 60 feet.\n\n**Goblin Tongue.** You can speak, read, and write Goblin as a language.\n\n**Nimble Escape.** This mask has 5 charges. While wearing it, you can use an action to expend 1 of its charges to take the Disengage or Hide action as a bonus action during your turn. The mask regains 1d4 + 1 charges daily at sunrise. If you expend the mask’s last charge, roll a d20. On a 1, the mask shrivels away and is destroyed.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "12,750 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_gossip-earring",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Gossip Earring",
+        "name_en": "Gossip Earring",
+        "text_uk": "**Crafting Components:** Piece of jewelry stolen from a rival\n\nThe days of wondering what the socialites across the room are chatting about have come to an end! This brass earring is sculpted into the shape of whispering maidens. Whenever a creature says your name while within 100 feet the earring activates, transmitting the creature’s words as a hushed whisper into your ears until the creature has gone at least 1 minute without saying your name.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "105 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_grappling-gun",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Grappling Gun",
+        "name_en": "Grappling Gun",
+        "text_uk": "**Crafting Components:** Two ropes of climbing\n\nThis device resembles a crossbow loaded with a grappling hook. You can use an action to fire it at a perch within 120 feet—a crux of tree boughs, the corner of a building,etc.—and make a ranged weapon attack roll against AC 13. On a hit the device’s grappling hook affixes itself to the perch and you can use a bonus action to retract the line, moving to a space adjacent to the grappling hook. When you are within 10 feet of the grappling hook you can use a reaction to return it to the *grappling gun*.\n\nA *grappling gun* that has its line obstructed or broken (AC 20, 20 hit points) becomes inoperable until it is reloaded with an action.\n\nIn addition, you can fire the *grappling gun* as an attack against a creature (range 60/120 ft.), dealing 1d4 bludgeoning damage. On a hit the creature must succeed on a DC 10 Strength saving throw or be knocked prone.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "25,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_gremlin-translator",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Gremlin Translator",
+        "name_en": "Gremlin Translator",
+        "text_uk": "**Crafting Components:** Book meant for language education of a dead tongue\n\nThis Tiny ethereal orange goblinoid sits inside a silver earring. The gremlin speaks Common and can understand the following phrases regardless of language:\n\n- Excuse me\n- Please\n- Yes\n- No\n- Where is the privy?\n\nWhen prompted the gremlin provides you with the correct translation of any of those phrases in any language. It can also attempt to translate anything spoken or written in any language, but it only recognizes the words that comprise the above phrases.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "gear gremlin",
+          "group": null,
+          "cost": "250 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_guide-to-respecting-social-mores",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Guide to Respecting Social Mores",
+        "name_en": "Guide to Respecting Social Mores",
+        "text_uk": "**Crafting Components:** Vials of essence from a chaotic plane\n\nThis book contains instructions on etiquette and proper behavior. Its hidden and most useful purpose is to scream loudly to create a distraction whenever its carrier is subjected to unwanted social interactions.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "450 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_hammer-of-thunderbolts",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Hammer of Thunderbolts (A5E)",
+        "name_en": "Hammer of Thunderbolts (A5E)",
+        "text_uk": "**Crafting Components:** Anvil of a storm giant, forge lit by the breath of a dragon\n\nYou gain a +1 bonus to attack and damage rolls made with this magic maul. This weapon can only be attuned to when you are wearing a *belt of giant strength* and *gauntlets of ogre power*. The attunement ends if you remove or change attunement away from either of those items.\n\nWhile attuned to and holding this weapon, you gain the following benefits:\n\n- Your Strength score increases by 4 (and can exceed 20, but not 30).\n- When you attack a giant with this weapon and roll a natural 20, it must succeed on a DC 17 Constitution saving throw or die.\n- The maul has 5 charges and regains 1d4+1 charges each dawn. You can expend 1 charge and make a ranged weapon attack with the maul with a normal range of 20 feet and a maximum range of 60 feet. On a hit, the maul unleashes a thunderclap heard from up to 300 feet away. The target and every creature within 30 feet of it make a DC 17 Constitution saving throw or become stunned until the end of your next turn.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "maul",
+          "group": null,
+          "cost": "60,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_handy-haversack",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Handy Haversack (A5E)",
+        "name_en": "Handy Haversack (A5E)",
+        "text_uk": "**Crafting Components:** Silk from a drider\n\nThis backpack has three compartments, each of which is an extradimensional space. Two small compartments can each hold up to 20 pounds of material, not exceeding a volume of 2 cubic feet. The large central compartment can hold up to 8 cubic feet or 80 pounds of material. The backpack always weighs 5 pounds regardless of its contents.\n\nYou can place an object in the haversack as normal, following the rules for interacting with objects. You can retrieve any item from the haversack as an action: the desired item is always magically on top. If the haversack is turned inside out, its contents are ejected safely, and the haversack must be reversed before its magic properties function.\n\nFood or water placed in the bag immediately and permanently lose all nourishing qualities—after being in the bag, water no longer slakes thirst and food does not sate hunger or nourish. In a similar fashion, the body of a dead creature placed in the bag cannot be restored to life by *revivify*, *raise dead*, or other similar magic. Breathing creatures inside the bag can survive for up to 2d4 minutes divided by the number of creatures (minimum 1 minute), after which time they begin to suffocate.\n\nThe bag cannot hold any item that would not fit in a normal bag of its apparent size or any item with the Bulky quality.\n\nIf the bag is punctured, torn, or otherwise structurally damaged, it is destroyed, and the contents are scattered throughout the Astral Plane.\n\nPlacing a *handy haversack* inside another extradimensional storage device such as a *bag of holding* or *portable hole* results in planar rift that destroys both items and pulls everything within 10 feet into the Astral Plane. The rift then closes and disappears.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "1,250 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_harvest",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Harvest",
+        "name_en": "Harvest",
+        "text_uk": "**Crafting Components:** Unique (uncraftable)\n\nThis seems like nothing more than a simple tool at first, rough at the handle and rusted at the edges, but the sickle’s impossibly sharp and shining crescent blade reveals its true nature.\n\nYou gain a +3 bonus to attack and damage rolls made with this magic sickle. It has the following additional properties.\n\n**Red Reaping.** Whenever you use *Harvest* to reduce a living creature to 0 hit points, it absorbs that creature’s soul and stores it within. *Harvest* cannot store more than one soul in this way and the souls of any creatures you reduce to 0 hit points while a creature’s soul is already contained within it are not affected by this property.\n\n**Sow the Reaped.** You can use an action to strike the ground with the sickle and produce a blood clone using a creature’s soul stored within *Harvest.* This blood clone appears in an unoccupied space adjacent to you and uses the statistics the creature had when it was alive, except it is both ooze and undead in addition to its other types. Blood clones formed in this way act immediately after you in initiative, and they obey your verbal commands to the best of their ability. Without such commands, the blood clone only defends itself. Once formed, a blood clone remains until destroyed or until 10 minutes pass, after which it dissolves into rotten offal and the trapped soul travels to whatever afterlife was intended for it.\n\n**Only Life May Die.** *Harvest* has no effect on unliving creatures, and passes harmlessly through constructs and undead when it is used to attack them.\n\n**Sentience.** *Harvest* is a sentient weapon with Intelligence 14, Wisdom 18, and Charisma 17. It sees and hears using your senses. *Harvest* communicates with only you telepathically and can read, speak, and understand Common, Halfling, and Orc. It cannot communicate with a creature it is not attuned to.\n\n**Personality**. *Harvest* has come to believe that all people are inherently wicked and deserve death. It believes that real peace can only be achieved when the last mind capable of war and cruelty goes silent, leaving nothing but the plants and beasts. *Harvest* tolerates people with a connection to nature but only if they are regularly giving it a chance to continue its “culling”. It whispers often of its great work, and begs you to enrich the earth’s soil with blood that it spills. If you go more than 3 days without using *Harvest* to slay a sentient creature, you’ll be in conflict with *Harvest*. When in conflict, any time you use the *Sow the Reaped* property the resulting blood clone ignores your verbal orders and attacks you to the best of its ability. If you are killed by the blood clone in this way, your soul is absorbed into *Harvest*.\n\n**Destroying Harvest**. *Harvest* is unbreakable but a person that has mastered nature can unmake it. With 24 hours worth of ritual work, any 20th level druid can deconstruct the weapon and return its tortured mind to the earth it was formed from, rendering *Harvest* an inert mundane sickle made with a moonstone blade.\n\n*Requires attunement by a druid or ranger.*",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "sickle",
+          "group": null,
+          "cost": "60,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_hat-of-grand-entrances",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Hat of Grand Entrances",
+        "name_en": "Hat of Grand Entrances",
+        "text_uk": "**Crafting Components:** Signet ring, seal or other object bearing a family crest\n\nThis top hat has embroidered figurines of trumpet players in full regalia. By speaking a command word, you can cause the figures to magically and loudly herald your arrival by trumpet blasts, followed by a speech announcing your name, titles, and any of your major accomplishments. You can alter this speech beforehand by giving any special instructions to the hat before speaking the command word. Once this hat has heralded an entrance it can’t be used again for 10 minutes.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "35 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_helm-of-telepathy",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Helm of Telepathy (A5E)",
+        "name_en": "Helm of Telepathy (A5E)",
+        "text_uk": "**Crafting Components:** Fairy dragon scales or an aboleth’s eye\n\nWhile wearing this helm, you gain the following benefits:\n\n- You can use an action to cast *detect thoughts* (save DC 13) at will. While maintaining concentration, you can use a bonus action to send a telepathic message to a creature you are focused on. It can reply with a bonus action while you are focused on it. If a creature successfully saves against this property, it becomes immune to it for 24 hours.\n- Once between long rests, while focusing on a creature with *detect thoughts* you can use an action to cast *suggestion* (save DC 13) on that creature.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "1,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_hopeful-slippers",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Hopeful Slippers",
+        "name_en": "Hopeful Slippers",
+        "text_uk": "**Crafting Components:** Shoes of a humanoid worn during at least 1 year of menial labor, and that same humanoid’s recited heartfelt wishes (they must be present to recite wishes for at least 1 hour of the item’s crafting time)\n\nA wish made from the innocent heart of a scullery maid created these magical shoes, upon which she danced her way into a better life. You can only attune to these shoes if you are the first creature to do so. When you attune to the shoes, they resize to perfectly fit your feet and your feet alone. During the day they take the form of simple wooden clogs, and by night the shoes transform into beautiful glass slippers that somehow hold your weight without breaking.\n\nWhile wearing these shoes as clogs, your Wisdom score increases by 2 and you gain an expertise die on Animal Handling checks. While wearing these shoes as glass slippers, your Charisma score increases by 2 and you gain an expertise die on Performance checks.\n\nAlternatively, you can use a bonus action to shatter the glass slipper against the floor, sending shards exploding outward in a 10-foot radius. Creatures and objects in the area make a DC 15 Dexterity saving throw, taking 8d6 magical piercing damage on a failed save or half as much on a success. Afterwards the area becomes difficult terrain, and the remaining shoe becomes a mundane item.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "10,400 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_horn-of-valhalla",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Horn of Valhalla (A5E)",
+        "name_en": "Horn of Valhalla (A5E)",
+        "text_uk": "**Crafting Components:** Varies\n\nYou can use an action to blow this horn and summon the spirits of fallen warriors. These spirits appear within 60 feet of you and use the statistics for berserker hordes. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can’t be used again for 7 days.\n\nFour types of *horn of Valhalla* are known to exist, each made of a different metal. The horn’s type determines how many berserker hordes answer its summons, as well as the requirement for its use. The Narrator chooses the horn’s type or determines it randomly.\n\n**Table: Horn of Valhalla**\n\n| Horn | Rarity | Cost | Crafting Components | Berserker Hordes Summoned |\n|---|---|---|---|---|\n| **Silver** | Rare | 1,000gp | Silver sword pendant that has been carried into battle | 2 |\n| **Brass** | Rare | 5,000gp | Horn of a celestial creature | 3 |\n| **Bronze** | Very rare | 10,000gp | Horn of a horned devil | 4 |\n| **Iron** | Legen-dary | 75,000gp | Horn that has been blown by a solar | 5 |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "varies",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "varies",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_horseshoes-of-a-zephyr",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Horseshoes of a Zephyr (A5E)",
+        "name_en": "Horseshoes of a Zephyr (A5E)",
+        "text_uk": "**Crafting Components:** Precious gem spun in the winds of an air elemental, a metal weapon that has been wielded by a djinni and subject to its plane shift\n\nThese iron horseshoes come in a set of four. While all four shoes are affixed to the hooves of a horse or similar creature, they allow the creature to perform the following feats:\n\n- Move normally while floating 4 inches above the ground, allowing it to cross or stand above nonsolid or unstable surfaces (such as lava or water).\n- Leave no tracks and ignore difficult terrain.\n- Move its Speed for up to 12 hours a day without suffering fatigue from a forced march.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "17,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_how-to-make-fiends-and-influence-people",
+      "kind": "item",
+      "draft": {
+        "name_uk": "How to Make Fiends and Influence People",
+        "name_en": "How to Make Fiends and Influence People",
+        "text_uk": "**Crafting Components:** Chains from a chain devil\n\nThe cracks in the deep green leather binding of this ancient book reveal an unwavering orange glow. After studying this book for 1 hour each day over the course of a year and a day, you gain permanent influence over one randomly determined humanoid on your plane, even if it is immune to being charmed. This otherwise functions as the *suggestion* spell (no saving throw). The target uses the statistics of a **cambion**, but maintains its prior physical appearance. A *wish* spell, or the destruction of the book via *disintegrate* or similar magic, frees the creature from this effect.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "60,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_hungry-quasit",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Hungry Quasit",
+        "name_en": "Hungry Quasit",
+        "text_uk": "**Crafting Components:** Quasit horns\n\nThis Tiny bloodstone is carved in the shape of a grinning, pot-bellied quasit. Whenever you would gain temporary hit points, you can choose to store them inside the quasit instead. Unlike normal temporary hit points, the hit points you store inside the quasit stack, although the maximum number of temporary hit points the quasit can hold at one time is equal to your Charisma modifier + your warlock level (minimum 1).\n\nYou can use an action to activate the quasit and gain all the temporary hit points currently stored inside it, which last for up to 1 hour. Whenever you activate the quasit, roll a d20. On a result of 5 or less, you don’t gain any temporary hit points, and instead the quasit animates and flies off never to be seen again.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "patron token",
+          "group": null,
+          "cost": "75 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_ice-riders",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ice Riders",
+        "name_en": "Ice Riders",
+        "text_uk": "**Crafting Components:** Yeti feet\n\nThe magic focused in the soles of these boots enable you to traverse ice and snow as if it were solid, non-slippery ground. You ignore difficult terrain created by cold conditions.\n\nWhen traveling over snow, you leave only 1/2-inch deep footprints, enabling you to walk over deep drifts without the dangers of falling in. Similarly, you can step onto a floating chunk of ice without fear of tipping it over, although jumping onto the ice will “push” it in the direction of the jump.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "260 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    }
+  ]
+}

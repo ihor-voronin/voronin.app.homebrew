@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-tt_schooled-weapon",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Schooled Weapon",
+        "name_en": "Schooled Weapon",
+        "text_uk": "**Crafting Component:** Mithral plate etched with martial philosophy\n\nEach of these weapons comes in a different form depending on the combat tradition it is associated with. You are proficient with this magic weapon as long as you are attuned to it, and you gain a +1 bonus on attack and damage rolls with it.\n\nYou can’t attune to this weapon if you don’t know at least one combat maneuver from the tradition it is associated with. When you attune to the weapon, choose a combat maneuver from its associated tradition. You must meet the prerequisites for the maneuver you choose. While you remain attuned to the weapon, you have access to that combat maneuver.\n\nIn addition, you gain a +1 bonus to attack and damage rolls with any attack you make with the weapon as part of a combat maneuver from the associated tradition.\n\n**Table: Schooled Weapons**\n\n| Magic Weapon | Weapon |\n|---|---|\n| *Mattock of the Adamant Mountain* | Maul |\n| *Bow of the Biting Zephyr* | Longbow |\n| *Reflection of Mirror’s Glint* | Dueling Dagger |\n| *Rapier of Mist and Shade* | Rapier |\n| *Rapid Current’s Flow* | Scimitar |\n| *Razor’s Edge* | Bastard Sword |\n| *Blade of the Sanguine Knot* | Longsword |\n| *Spirited Steed’s Striker* | Lance |\n| *Bite of Tempered Iron* | Flail |\n| *Paw of Tooth and Claw* | Punching Dagger |\n| *Wave of the Unending Wheel* | Glaive |",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "2,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_scrap-of-forbidden-text",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Scrap of Forbidden Text",
+        "name_en": "Scrap of Forbidden Text",
+        "text_uk": "**Crafting Components:** Diary of a mentally unhinged adventurer\n\nYou can use an action to study this scrap of text to gain an expertise die on an Arcana or History check on the next Arcana or History check you make in the next minute. You can’t do so again until you finish a long rest.\n\nWhen you make an Arcana or History check, you can use an action to eat the scrap of text. If you do, you automatically succeed on the check. You can wait until after making the check before deciding to eat the *scrap of forbidden text*, but you must decide before the Narrator says whether the roll succeeds or fails.\n\n**Curse.** Eating the *scrap of forbidden text* draws the attention of an aberrant creature that seeks you out to involve you in its schemes.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "20 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_sea-witchs-amulet",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Sea Witch’s Amulet",
+        "name_en": "Sea Witch’s Amulet",
+        "text_uk": "**Crafting Components:** An item of sentimental value that belonged to a drowned humanoid\n\nThis amulet has 3 charges. While wearing the amulet, you can use an action to expend 1 charge and choose one creature within 30 feet that is laughing, singing, or speaking. The target must succeed on a DC 15 Wisdom saving throw or you steal its voice, transferring it into the amulet. While its voice is in the amulet, the target can’t speak, and you can speak in the target’s voice, provided you are wearing the amulet.You can use a bonus action to release a voice stored in the amulet.\n\nAt the end of every 24 hours, the amulet expends 1 charge per voice stored inside it. When the amulet has no more charges to expend, the stolen voices are released and returned to their owners. If the amulet has no voices stored in it and is soaked in sea water for 24 hours, it regains 1 charge.\n\nDestroying the amulet releases any voices stored inside and creates a brief, piercing shriek in a 100-foot radius. Each creature in the area must succeed on a DC 10 Constitution saving throw or be stunned until the start of its next turn.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "3,150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_seafarers-quill",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Seafarer’s Quill",
+        "name_en": "Seafarer’s Quill",
+        "text_uk": "**Crafting Components:** Gilded feather from a swan in the Dreaming\n\nThis elegant swan feather quill allows you to write in perfect cursive, granting you an expertise die on any forgery kit check you make as long as the handwriting you’re copying is also in cursive.\n\nAs a bonus action, you can break the quill, magically transforming everything it has written in the last minute to almost perfectly match the original handwriting of whoever you were copying last. Creatures have disadvantage on checks made to realize it is a forgery.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_second-light-lantern",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Second-Light Lantern",
+        "name_en": "Second-Light Lantern",
+        "text_uk": "**Crafting Components:** Eyes of a giant bat\n\nThis lantern (which can be a hooded lantern or a bullseye lantern) has 4 charges and regains 1 expended charge at dusk. When you light the lantern, you can expend 1 charge to shed second-light. Second-light is visible only to creatures with darkvision, and they see the full range of colors in an area illuminated by second-light.\n\nAlternatively, you can expend 1d4 charges to shed a still more specialized light, visible only to those who are touching the lantern’s handle. This light lasts for a number of minutes equal to the charges expended.\n\nIf you expend the lantern’s last charge, roll a d20. On a result of 5 or less, the lantern loses its magic and becomes a mundane object.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "125 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_security-gremlin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Security Gremlin",
+        "name_en": "Security Gremlin",
+        "text_uk": "**Crafting Components:** Armor sized for a Tiny creature\n\nThis tin contains a Tiny, ethereal gremlin. While the tin is open, you can instruct the gremlin to patrol an area (such as the perimeter of a room, campsite, or structure) while keeping watch for a creature type of your choice. The gremlin ignores creatures that aren’t of the chosen type. If it spots a creature of the chosen type, it immediately begins shouting loud enough to be heard by all creatures within 30 feet, then returns to the tin.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "gear gremlin",
+          "group": null,
+          "cost": "100 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_seeds-of-necessity",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Seeds of Necessity",
+        "name_en": "Seeds of Necessity",
+        "text_uk": "**Crafting Components:** Handful of mixed seeds grown from a druid’s garden\n\nA pouch of *seeds of necessity* contains 1d10 coin-sized seeds. When you plant one of these seeds in soil and water it while you picture in your mind an object which you desire, over the course of 1 minute the seed grows into a simple wooden object no larger than a 10-foot-cube that closely matches the picture in your mind (common uses include a ladder, a sturdy table, a throne, a barrel, a cart wheel, or a rowboat). The seed is consumed as it grows into the object.\n\nThe seed can’t grow into an object with moving parts, but several seeds could be grown to construct a more complicated shape, such as a cart made from a tray with four wheels, or a rowboat and two oars.\n\nWhen you plant and water a *seed of necessity*, roll a d100. On a result of 100, instead of the object you requested, a friendly **awakened shrub** grows in its place. On a result of 13 or less, the seed was a bad seed and instead grows into a hostile **awakened tree**.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_serveros-war-engine",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Serveros War Engine",
+        "name_en": "Serveros War Engine",
+        "text_uk": "**Crafting Components:** Unique (uncraftable)\n\nIn size and shape this massive construct is not unlike a squat hill giant—if hill giants were made of metal, leather, wood, and glass. With all manner of wheels, gears, cables, and hinges, when worn its movements are surprisingly fluid, if somewhat loud and heavy.\n\nThe last of its kind, the *Serveros War Engine* was used by a forgotten empire’s soldiers in wars that spread far beyond their kingdom. It’s hard to imagine there may once have been entire armies outfitted with these magical constructs and engaged in battle against one another, and impossible to conceive of the untold destruction they wrought.\n\nMounting the war engine is a fairly straightforward matter. As you enter the construct, you can don a helm and belt, both connected to the war engine, which allow you to attune to and control the construct. The construct is not sentient and moves only when controlled in this way.\n\nWhen controlling the construct, you form a psychic bond with it, seeing through its eyes, moving with its limbs, and experiencing pain through its body.\n\n### Legends and Lore\n\nSuccess on an Arcana or History check reveals the following:\n\n**DC 15** This is the *Serveros War Engine*, the last war machine of a forgotten empire.\n\n**DC 18** The engine is piloted from inside, and only those with mental and physical fortitude can endure it. In addition to offering great might, it can manifest arcane blades, cannons, and other effects.\n\n**DC 21** Destroying the engine requires destroying the helm, which is heavily enchanted with fortifications against harm.\n\n### Artifact Properties\n\nThe *Serveros War Engine* has one lesser artifact benefit. Piloting the war engine can be quite taxing, both mentally and physically. You gain no benefits from a long or short rest while mounted in the war engine, and when you expend its last available charge you suffer both a level of fatigue and strife.\n\nWhile you are attuned to, mounted inside, and controlling the *Serveros War Engine*, you gain the following benefits:\n\n- Your AC becomes 18.\n- Your Strength score becomes 21.\n- You are Huge-sized.\n- Your Speed becomes 40 feet.\n- You have advantage on saving throws made to avoid being grappled or knocked prone.\n- You sustain only 1 hit point of damage for every 5 hit points of nonmagical bludgeoning, piercing, and slashing damage dealt to you.\n- Your unarmed strikes deal 4d8 bludgeoning damage.\n- Your weapon attacks count as magical for the purposes of overcoming resistance and immunity to nonmagical attacks.\n- You have disadvantage on Dexterity (Stealth) checks.\n- You are vulnerable to psychic damage.\n\n### Charged Properties\n\nThe war engine has several built-in features, some of which are powered by stored electrical charges or life energy.\n\n- A sword hilt is secured to the construct’s hip by an incredible magnetic force. As a bonus action you can either expend 1 charge or take 5 (2d4) force damage to draw the hilt and engage its plasma blade.\n\n**Plasma Blade.** *Melee Weapon*\n\n*Attack:* reach 10 ft., one target.\n\n*Hit:* 18 (3d8+5) radiant damage, or 21 (3d10+5) radiant damage if wielded in two hands.\n\n- An arcane cannon is housed in the construct’s left forearm. You can use an action or bonus action to either expend 1 charge or take 5 (2d4) force damage to fire the arcane cannon.\n\n**Arcane Cannon.** *Ranged*\n\n*Weapon Attack:* range 120/300 ft., one target. *Hit:* 7 (2d6) radiant damage.\n\n- You can use an action and either expend 1 charge or take 5 (2d4) force damage to fire the construct’s right gauntlet as a projectile.\n\n**Gauntlet Grapple.** *Ranged*\n\n*Weapon Attack:* range 60/120 ft., one target. *Hit:* 23 (4d8+5) bludgeoning damage, or 8 (1d6 + 5) bludgeoning damage and if the target is a Large or smaller creature it is grappled. As a bonus action you can retract the hand up to 120 feet and reconnect it to the construct. A grappled target moves with the hand.\n\nThe *Serveros War Engine* begins with 1d20 charges. By making a DC 18 Intelligence (Engineering) check, 2d10 charges can be restored during a long rest.\n\n### Variations\n\nThe Narrator may apply one or more of the following variant options if desired.\n\n**Airborne.** You can expend 1 charge or take 5 (2d4) force damage to unfold magical wings and gain a flying speed of 15 feet for 1 minute.\n\n**Disrepair.** When first discovered, the *Serveros War Engine* may be completely depleted of stored charges and heavily damaged, or perhaps almost completely dismantled. With maintenance, care, and careful reconstruction using Engineering (or a *wish* spell), it can be restored to its full, terrible power.\n\n**Glass Jaw.** When the *Serveros War Engine* takes a critical hit from an attack that deals bludgeoning damage, roll a d20. On a 1, the war engine’s head is knocked off, disabling the artifact until it is repaired with a DC 23 Intelligence (Engineering) check and 8 hours of work.\n\n**Mortal Echoes.** The *Serveros War Engine’s* last pilot died while mounted within the war engine, and echoes of their psyche still linger within the construct. When first attempting to attune to the artifact, you relive the final moments of the dead pilot and make a DC 18 Charisma saving throw. On a failure, you take 5 (1d10) psychic damage and gain a short-term mental stress effect.\n\n**Nautical.** You gain a swim speed of 40 feet. In addition, you can use an action to either expend 1 charge or take 5 (2d4) force damage to seal the cockpit and fill it with breathable air which lasts for 1 hour.\n\n**Recon.** You gain darkvision to a range of 60 feet and can either expend 1 charge or take 5 (2d4) force damage to activate magical floating discs on the soles of the construct’s feet. The discs last for 1 hour during which time the construct does not cause you to have disadvantage on Dexterity (Stealth) checks and you leave no tracks on the ground.\n\n**Serveros Slayer.** In lieu of the arcane cannon and detachable fist, the construct is equipped with a psyblade in each hand. You can use a bonus action and either expend 1 charge or take 5 (2d4) force damage to deploy one or both psyblades.\n\n**Psyblade.** *Melee Weapon Attack:* reach 10 ft., one target. *Hit:* 15 (3d6+5) psychic damage.\n\n**Specialized Weaponry.** Instead of a giant plasma sword, the *Serveros War Engine* has one of the following weapons. You can use a bonus action and either expend 1 charge or take 5 (2d4) force damage to equip and activate the weapon.\n\n**Discus Throwing Shield.** *Melee or Ranged Weapon Attack:* reach 5 ft. or range 40/80 ft., one target, or if thrown two targets within 10 feet of each other. *Hit:* 15 (3d6+5) bludgeoning damage.\n\nIn addition, while the shield is donned your AC increases by 2.\n\n**Extendable Metal Staff.** *Melee Weapon Attack:* reach 15 ft., one target. *Hit:* 15 (3d6+5) bludgeoning, or 18 (3d8+5) bludgeoning damage when wielded with two hands, and a Large or smaller target makes a DC 18 Strength saving throw or is knocked prone.\n\n**Shocking Net.** *Ranged Weapon Attack:* range 30/60 ft., all targets in a 15-foot square area. *Hit:* 9 (2d8) lightning damage and the target is grappled. At the start of your turn, conscious creatures grappled by the net take 9 (2d8) lightning damage. This weapon cannot damage a creature with 0 hit points.\n\n**Sonic War Hammer.** *Melee Weapon Attack:* reach 10 ft., one target. *Hit:* 18 (3d8+5) thunder damage, or 21 (3d10+5) thunder damage when wielded with two hands.\n\n### Destroying the War Engine\n\nOf all its various parts and components the key to disabling and ultimately destroying the war engine is the helm. The rest of the massive construct might feasibly be replaced or reengineered by an ingenious mind. However with its complex structure, both magical and mechanical, replicating the controller headpiece requires arcane knowledge and technical documentation that disappeared with the war engine’s creators long ago.\n\nThe helm is heavily enchanted with fortifications against harm. Bypassing its magical protections requires two steps: first, a *dispel magic* cast at 5th-level or higher is needed to make the invisible barrier around the war engine’s helm vulnerable for 6 seconds, followed by a *disintegrate* spell cast at 7th-level or higher to completely dissolve the barrier. Once the barrier is dissolved, for the next 24 hours the helm can be destroyed like any other item (AC 22, 100 hit points) before its magical protections regenerate and fully repair it.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_seven-sided-coin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Seven-Sided Coin",
+        "name_en": "Seven-Sided Coin",
+        "text_uk": "**Crafting Components:** Two-faced coin used to swindle money from at least seven people\n\nThis coin has only two sides, but flipping it yields one of seven different results. You can flip the coin as an action. The effects of the flip last for 10 minutes or until you flip the coin again. Roll a d8 to determine the result:\n\n| d8 | Effect |\n|---|---|\n| 1 | *Black Sun:* Choose one warlock cantrip you don’t already know. You know that cantrip for the duration. |\n| 2 | *Broken Temple:* You gain an expertise die on Wisdom saving throws. |\n| 3 | *Guiding Star:* When you make an Arcana, History, Nature, or Religion check, you can treat a d20 roll of 9 or lower as a 10. |\n| 4 | *Lidless Eye:* You see invisible creatures and objects as if they were visible, and you can see into the Ethereal Plane. |\n| 5 | *New Moon:* You have an expertise die on Stealth checks. |\n| 6 | *Pact Blade:* You gain a +2 bonus to melee attack rolls. |\n| 7 | *Twisted Rod:* When you cast a spell that deals damage, you can choose to reroll one of the damage dice. You must use the second result. |\n| 8 | The coin folds in on itself and disappears forever. |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "patron token",
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_shoulder-dragon-brooch",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Shoulder Dragon Brooch",
+        "name_en": "Shoulder Dragon Brooch",
+        "text_uk": "**Crafting Components:** Pseudodragon’s scale\n\nWhile you wear this brooch, you can imagine one dragon of your choice, and a Tiny illusion of it appears on your shoulder. The dragon looks lifelike, and it occasionally flies, snaps at insects, and generally behaves in a dragon-like way. This illusion doesn’t hold up to physical scrutiny, and any creature that physically interacts with the dragon sees through the illusion with a successful DC 12 Investigation check. You can use a bonus action to dismiss the illusion.\n\nAs a bonus action, you can command the dragon to attack a creature within 5 feet of you. That creature makes a DC 12 Dexterity saving throw, taking 1d4 acid, cold, fire, or lightning damage (your choice) on a failure or half damage on a success. Once you’ve used this property, it can’t be used again for 24 hours.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "90 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_sinners-ashes",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Sinner’s Ashes",
+        "name_en": "Sinner’s Ashes",
+        "text_uk": "**Crafting Components:** Corpse of a humanoid creature that had the Evil trait\n\nAs an action, you can throw this urn up to 30 feet, where it shatters and produces a 20-foot-radius cloud of ash. The area is heavily obscured, and any creature that ends its turn within the area must succeed on a DC 13 Constitution saving throw or take 2d4 necrotic damage. The cloud remains for 1 minute or until dispersed. A moderate wind (at least 10 miles per hour) disperses the cloud in 4 rounds, and a strong wind (at least 20 miles per hour) disperses it in 1 round.\n\nAlternatively, the ashes can be used as an ingestible poison. The urn contains enough ashes for a single dose. A celestial that consumes the ashes makes a DC 16 Constitution saving throw, taking 5d8 necrotic damage on a failure or half damage on a success.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "35 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_skeleton-key",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Skeleton Key",
+        "name_en": "Skeleton Key",
+        "text_uk": "**Crafting Components:** Spine of a humanoid that committed at least one major robbery\n\nThis key is shaped like a miniature skeleton holding a knife. As an action, you can use the knife to deal yourself 2d4 damage, which can’t be reduced or ignored in any way. If you do, the skeleton animates and walks towards the nearest locked door or object within 10 feet, then plunges itself into the lock and makes a thieves’ tools check with a +10 bonus to pick the lock. Whether the skeleton succeeds or fails, it then walks back to you and returns to its inanimate form.\n\nAlternatively, you can use an action to cover the skeleton in blood. When you do so, the skeleton walks to the nearest lock within 10 feet and unlocks it (as per the *knock* spell). The skeleton then dissolves into red mist.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "145 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_skrivena-moc-whispering-blade",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Skrivena Moc, Whispering Blade",
+        "name_en": "Skrivena Moc, Whispering Blade",
+        "text_uk": "**Crafting Components:** Unique (uncraftable)\n\nA huge red ruby is set into the pommel of this intricately filigreed golden longsword. The jewel shimmers and shines as the blade speaks in a voice that resonates with a deep and distant baritone. Without this illusion, a twisted demonic form is revealed: the blade is composed of a single sharpened tooth, what appears to be the hilt is instead a grotesque sucker-like mouth, and the ruby pommel is a figment covering a single great crimson eye that stares with fiendish intelligence.\n\nYou have a +3 bonus to attack and damage rolls made with this magic longsword. An intense burning heat radiates from the blade and it deals an extra 3d6 fire damage on a successful hit.\n\n**Attached Properties.** While attached to *Skrivena Moc*, you gain resistance to fire, proficiency with longswords, and after taking the Attack action on your turn you can use your reaction to make a melee weapon attack using it. However, the weapon forms a permanent bond with its wielder and cannot be put down or removed once wielded.\n\n**Corruption.** At the end of each week that *Skrivena Moc* is attached to you, your Charisma score is decreased by 1d4. When you have lost 6 or more Charisma in this way, raised black veins radiate out from the point of *Skrivena Moc*’s attachment. This Charisma loss cannot be healed until *Skrivena Moc* is no longer attached to you, at which point you recover 1 Charisma at the end of each long rest.\n\n**Fiend Transformed.** This elegantly crafted longsword of filigreed gold whispers promises of greater treasures to come—yet those who wield it are doomed. In truth it is an imprisoned balor reduced in power by potent enchantments, the elegant blade only an illusion. Any that dare grasp the infernal hilt know not their peril, unaware they are actually plunging their hand into a fiendish maw.\n\n**Sentience.** *Skrivena Moc* is a sentient construct with Intelligence 20, Wisdom 16, and Charisma 22. It has hearing and truesight to a range of 120 feet. The longsword communicates with you telepathically and can speak and understand Abyssal, Common, and up to 3 other languages of the Narrator’s choice.\n\n**Personality.** *Skrivena Moc* needs a wielder to accomplish much of anything and it is a peerless manipulator. Wrathful and vindictive, the fiend blade sees those who carry it as insignificant and a means to an end. However it has been stuck in this form for centuries and has learned to maintain a helpful and subservient façade to better facilitate the careful orchestration of events whenever possible, only revealing its true intentions as a last resort. Once wielded, the fiend blade grabs hold and cannot be dropped. The demon makes hasty apologies for its “curse”, manipulating its wielder into serving its will—it acts as a powerful weapon but slowly drains away their vital essences until they die, all the while using them to track down potential cures for its transformation.\n\n**SKRIVENA MOC,** CHALLENGE 4+\n\n**WHISPERING BLADE**\n\nSMALL FIEND 1,100 XP+\n\n**Armor Class** 19 (natural armor)\n\n**Hit Points** 180 (19d6+114)\n\n**Speed** 0 ft.\n\n**STR DEX CON INT WIS CHA** 26 (+8) 15 (+2) 22 (+6) 20 (+5) 16 (+3) 22 (+6)\n\n**Proficiency** +3; **Maneuver DC** 19\n\n**Saving Throws** Con +8, Wis +5, Cha +8\n\n**Skills** Arcana +9, Deception +10, History +9, Insight +7, Intimidation +10, Investigation +9, Perception +7, Persuasion +10\n\n**Damage Resistances** cold, lightning; bludgeoning, piercing, and slashing from nonmagical weapons\n\n**Damage Immunities** fire, poison\n\n**Condition Immunities** poisoned\n\n**Senses** truesight 120 ft., passive Perception 17\n\n**Languages** Abyssal, Common, telepathy 120 ft.\n\n**Death Throes.** When Skrivena Moc dies it explodes and each creature within 30 feet of it make a DC 21 Dexterity saving throw, taking 70 (20d6) fire damage on a failed save, or half damage on a success. The explosion ignites unattended flammable objects in the area. Any creature currently attached to Skrivena Moc has disadvantage on this save.\n\n**Demonic Blade.** While Skrivena Moc is attached to a creature, the creature gains the attached template.\n\n**Immobile.** Skrivena Moc has been magically forced into the form of a blade and is unable to move on its own. It is considered restrained and automatically fails Strength and Dexterity checks and saving throws.\n\n**Magic Resistance.** Skrivena Moc has advantage on saving throws against spells and other magical effects.\n\n**Prized Glamer.** Skrivena Moc has an illusion around it that makes it look and feel like a golden longsword. Creatures who physically interact with the figment can determine that the sword is glamered with a DC 22 Arcana or Investigation check. Skrivena Moc can use a bonus action to activate or dismiss this illusion.\n\n**Variable Challenge Rating.** Skrivena Moc’s CR is equal to its wielder’s level or CR (min. CR 4).\n\nACTIONS\n\n**Corrupting Siphon (Recharge 5–6).** The creature attached to Skrivena Moc makes a DC 19 Constitution saving throw or reduces its Charisma by 2 (1d4). Skrivena Moc regains 1d8 hit points for each point of Charisma lost in this way. This Charisma loss cannot be healed until Skrivena Moc is no longer attached to the creature, at which point it recovers 1 Charisma at the end of each long rest.\n\n**Demonic Leeching (3/Day).** Skrivena Moc uses its natural resistances to filter out its wielder’s ailments, ending either the poisoned condition or one nonmagical disease afflicting the attached creature.\n\n**Grip of Control.** The creature attached to Skrivena Moc must succeed on a DC 19 Wisdom saving throw or temporarily lose control to the fiend blade until the end of Skrivena Moc’s next turn (as *dominate person*).\n\n**Trusty Blade.** The creature attached to Skrivena Moc makes a DC 19 Charisma saving throw. On a failure, it is charmed for the next hour. If the attached creature’s saving throw is successful, the creature is immune to this effect for the next 24 hours.\n\nREACTIONS\n\n**Fiendish Attachment.** When a creature grasps Skrivena Moc’s hilt, it can use reaction to attach to the creature. Once attached, the creature cannot let go and is forced to wield Skrivena Moc with whatever limb it used to grab the hilt. Skrivena Moc can use an action to detach from a creature and otherwise detaches when it dies, the attached limb is severed, or if it is dealt 35 or more radiant damage in a single round.\n\n**Justified Paranoia.** Whenever Skrivena Moc hears its name mentioned or is otherwise suspicious of a creature, it can use its reaction to telepathically delve into the creature’s mind (as *detect thoughts*; save DC 19).",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": "longsword",
+          "group": null,
+          "cost": "80,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_skull-liqueur",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Skull Liqueur",
+        "name_en": "Skull Liqueur",
+        "text_uk": "**Crafting Components:** Broth from zombie bones\n\nPouring the contents of this phial into the mouth of a dead creature animates the corpse as if it were the target of a *speak with dead* spell.",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "370 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_slippers-of-spider-climbing",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Slippers of Spider Climbing (A5E)",
+        "name_en": "Slippers of Spider Climbing (A5E)",
+        "text_uk": "**Crafting Components:** Giant spider silk\n\nWhile wearing these shoes, you can move on walls and upside down on ceilings without the use of your hands, gaining a climb speed equal to your Speed. The shoes can’t be used on slippery surfaces.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_snake-eye-bones",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Snake-Eye Bones",
+        "name_en": "Snake-Eye Bones",
+        "text_uk": "**Crafting Components:** Skeleton of a venomous snake\n\nNo matter how many times this pair of six-sided dice is thrown, the dice never nick or scuff, nor do their markings fade.\n\nThe dice have 2 charges and regain 1 charge each dawn. When you speak the command word as a bonus action as the dice are rolled, their results come up as double ones. If you expend the last charge, roll a d20. On a 5 or less, the dice roll double ones but both dice then crack in half, rendering both dice useless.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "55 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_sonic-staff",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Sonic Staff",
+        "name_en": "Sonic Staff",
+        "text_uk": "**Crafting Components:** Tuning fork that has been struck by natural lightning\n\nYou have a +1 bonus to attack and damage rolls made with this magic quarterstaff. Attacks made with the staff deal double damage to doors and other objects. The staff constantly emits a high-pitched whine that is uncomfortable to animals. Animals won’t willingly approach within 10 feet of the staff without a successful DC 22 Animal Handling check.\n\nOnce per day, you can use an action to slam the staff against the ground and generate a wave of thunder and force in either a 10-foot radius or a 30-foot cone. Creatures in the area take 3d6 thunder damage and are pushed 15 feet away. This effect can’t penetrate a *silence* spell or similar effects.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "quarterstaff",
+          "group": null,
+          "cost": "9,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_spellcasting-symphony",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Spellcasting Symphony",
+        "name_en": "Spellcasting Symphony",
+        "text_uk": "**Crafting Components:** Wood salvaged from a burned-down theater in the Dreaming\n\nWhen you use one of these instruments to make a Performance check, you gain an expertise die (1d8). In addition to creating music of rare quality, the instruments allow you to cast spells as they are played and offer additional benefits as per the Spellcasting Symphony table.\n\nYou can use an action to cast one of the spells an instrument knows by playing it. Once you’ve done so, the instrument can’t be used to cast that spell again until the next dawn.\n\nIf you aren’t a bard, when you attempt to play one of these instruments, you must succeed on a DC 14 Charisma saving throw or take 3d6 psychic damage.\n\n**Table: Spellcasting Symphony**\n\n| Instru-ment | Cost | Rarity | Spells | Other Benefits |\n|---|---|---|---|---|\n| *Harp of Harmony* | 500gp | Uncom-mon | *calm emotions, charm person, charm monster* | Bonus action to gain advantage on a Persuasion check once each dawn. |\n| *Defendin g Drum* | 1,500gp | Rare | *alter self, feather fall, misty step* | +2 bonus to AC. |\n| *Triangle of Terror* | 4,500gp | Rare | *fear, phantasma l killer* | Advantage on Intimidation checks. |\n| *Flute of the Wind* | 10,00 0 gp | Very Rare | *fly, sleet storm, stone shape, wind wall* | Bonus action to gain advantage on a Survival check once each dawn. |\n| *Lute of Legends* | 95,00 0 gp | Legend -ary | *conjure celestial, contact other plane, delayed blast fireball, greater invisibility* | Single casting of *wish*. |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "varies",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "varies",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_spindle-of-spinning",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Spindle of Spinning",
+        "name_en": "Spindle of Spinning",
+        "text_uk": "**Crafting Components:** An item that caused a humanoid’s accidental death\n\nYou can use an action to stab with this spindle, treating it as a magical improvised weapon and making a melee weapon attack against a creature within reach. On a hit, you deal 1 piercing damage and the creature must succeed on a DC 15 Strength saving throw or fall into a magical slumber (as the *sleep* spell) for 2d4 hours. A sleeping creature awakens when it takes damage or if it hears a loud noise within 50 feet of it.\n\nThis enchanted slumber is infectious through touch. When a creature uses an action to try and shake or slap the sleeper awake, that creature must succeed on a DC 15 Strength saving throw or fall asleep for 1d4 hours.\n\nThe needle breaks when you roll a 1 on a weapon attack roll using it, dispersing its sleep magic in a 30-foot radius. Each creature in the area must succeed on a DC 15 Strength saving throw or fall asleep.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "300 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_spirit-lantern",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Spirit Lantern",
+        "name_en": "Spirit Lantern",
+        "text_uk": "**Crafting Components:** Essence of an incorporeal creature\n\nWhen you use a bonus action to speak this lantern’s command word, the lantern creates a magical bluish flame that emits bright light in a 20-foot radius and dim light for an additional 20 feet. This light outlines ethereal creatures within 40 feet and invisible creatures within 10 feet.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "1,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_staff-of-gravity-bending",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Staff of Gravity Bending",
+        "name_en": "Staff of Gravity Bending",
+        "text_uk": "**Crafting Components:** A nonmagical staff planted at the planet’s magnetic pole for 24 hours\n\nYou gain a +2 bonus to attack and damage rolls with this magic quarterstaff. In addition, while holding it you gain a +2 bonus to spell attack rolls.\n\nWhile holding the staff, you can use an action to sense the direction of magnetic north (nothing happens if the staff is used in a location that has no magnetic north.) The staff has 10 charges and regains 1d6 + 4 expended charges at dawn. You can use an action to expend charges to cast one of the following spells (spell save DC 15): *feather fall* (1 charge), *jump* (1 charge), *levitate* (2 charges), *telekinesis* (5 charges), *reverse gravity* (7 charges).\n\nWhen you expend the staff’s last charge, roll a d20. On a 1, the staff loses its magical properties.",
+        "data": {
+          "item_type": "staff",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_staff-of-swarming-insects",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Staff of Swarming Insects (A5E)",
+        "name_en": "Staff of Swarming Insects (A5E)",
+        "text_uk": "**Crafting Components:** Honey stolen from a cloud giant’s beehive\n\nThis staff has 10 charges and regains 1d6 + 4 expended charges at dawn. While holding the staff, you can use an action to expend charges to conjure an insect cloud or cast one of the following spells, using your spell save DC: *giant insect* (4 charges), *insect plague* (5 charges)\n\n**Insect Cloud (1 Charge).** A swarm of harmless flying insects spreads out from you in a 30-foot radius, heavily obscuring the area for creatures other than you. The cloud moves when you do, with you at its center. The radius of the cloud decreases by 10 feet each time you are included within an area of effect that deals damage. The cloud remains for 10 minutes, until the cloud’s radius is less than 10 feet, or until the cloud is dispersed by strong wind.\n\nWhen you expend the staff’s last charge, roll a d20. On a 1, the staff transforms into a swarm of insects that immediately disperse.\n\n*Requires attunement by a bard, cleric, druid, sorcerer, warlock, or wizard.*",
+        "data": {
+          "item_type": "staff",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_staff-of-the-magi",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Staff of the Magi (A5E)",
+        "name_en": "Staff of the Magi (A5E)",
+        "text_uk": "**Crafting Components:** Archmage’s journal found on the Ethereal Plane, blood of an ancient dragon, ivory staff that has visited both the Lower Planes and Upper Planes\n\nYou have a +2 bonus to attack and damage rolls made with this magic quarterstaff. Additionally, while holding it you gain a +2 bonus to spell attack rolls and have advantage on saving throws against spells. The staff has 50 charges and regains 4d6 + 2 expended charges at dawn.\n\n**Spell Absorption.** When another creature casts a spell that targets only you, you can use your reaction to cause the staff to absorb the magic of the spell, canceling its effect and gaining charges equal to the spell’s level. If this brings the staff’s total charges above 50, the staff explodes as if you had activated its Retributive Strike.\n\n**Spells.** While holding the staff, you can use an action to expend charges to cast one of the following spells, using your spell save DC and spell attack bonus: *flaming sphere* (2 charges), *invisibility* (2 charges), *knock* (2 charges), *web* (2 charges), *dispel magic* (3 charges), *ice storm* (4 charges), *wall of fire* (4 charges), *passwall* (5 charges), *telekinesis* (5 charges), *conjure elemental* (7 charges), *fireball* (7th-level version, 7 charges), *lightning bolt* (7th-level version, 7 charges), *plane shift* (7 charges).\n\nYou can also use an action to cast the following spells from the staff without expending any charges: *arcane lock, detect magic, enlarge/reduce, light, mage hand, protection from evil and good*.\n\nWhen you expend the staff’s last charge, roll a d20. On a 20, the staff immediately regains 1d12 + 1 charges.\n\n**Retributive Strike.** You can use an action to destroy the staff, releasing its magic in a 30-foot-radius explosion. Roll a d6. On an even result, you teleport to a random plane of existence and avoid the explosion. On an odd result, you take damage equal to 16 × the number of charges in the staff. Every other creature in the area makes a DC 17 Dexterity saving throw. On a failed save, a creature takes damage based on how far away it is from the point of origin, as per the Retributive Strike table. On a success, a creature takes half as much damage.\n\n*Requires attunement by a sorcerer, warlock, or wizard.*",
+        "data": {
+          "item_type": "staff",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "250,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_staff-of-the-web-tender",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Staff of the Web-Tender",
+        "name_en": "Staff of the Web-Tender",
+        "text_uk": "**Crafting Components:** A branch from a tree grown on the Ethereal Plane\n\nYou gain a +2 bonus to attack and damage rolls with this magic quarterstaff. Additionally, while holding it you gain a +2 bonus to spell attack rolls.\n\nWhile holding the staff, natural and magical spider webs don’t impede your movement. The staff has 8 charges and regains 1d6 + 2 expended charges at dawn. You can use an action to expend 1 charge to cast *animal friendship* (spiders only), using your spell save DC. For 1 charge, you cast the 1st-level version of the spell. You can affect one additional spider for each additional charge expended.\n\nYou can use an action to expend 5 charges to summon a **phase spider**, which appears in an unoccupied space you can see within 60 feet of you. The spider is friendly to you and your companions, and it takes its turn immediately after yours. It obeys your verbal commands. Without such commands, the spider only defends itself. The spider disappears when reduced to 0 hit points or 1 hour after you summoned it.\n\nWhen you expend the staff’s last charge, roll a d20. On a 1, the staff transforms into hundreds of harmless Tiny spiders that wander away.\n\n*Requires attunement by a druid, warlock, or wizard.*",
+        "data": {
+          "item_type": "staff",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_star-heart",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Star Heart",
+        "name_en": "Star Heart",
+        "text_uk": "**Crafting Components:** Corpse of a darkmantle and metal that has fallen from space\n\nOnce you are attuned to the *star heart*, it attaches to your skin over your heart. As long as you have at least 1 hit point, you regain 1d6 hit points every 10 minutes. If you lose a body part, over the next 1d6 + 1 days the part completely regrows and regains full functionality, provided you have at least 1 hit point throughout that time.\n\nIn addition, after 1d4 + 3 days, any body part you lose grows into an entirely new version of yourself, complete with your personality, memory, and abilities. This clone is independent and sentient, although it is incapable of further duplication. Each time a clone is created, one of the *star heart’s* five legs withers and dies, although the *star heart* regrows that leg if the associated clone dies.\n\nIf all five of the *star heart’s* legs grow into clones, the *star heart* is destroyed.\n\n**Curse.** Every time the *star heart* creates a clone, roll a d20 and consult the Star Heart Clone table. On a result of 12 or higher, roll again and apply all effects.\n\n**Table: Star Heart Clone**\n\n| d20 | Effect |\n|---|---|\n| 1 | The clone is an exact copy of you (unless affected by previous rolls) but is lifeless. |\n| 2–11 | Nothing. The clone is an exact copy of you, although the clone lacks any scars or imperfections you have that regeneration didn’t remove. |\n| 12–13 | The clone is an exact copy of you, but its mind has been permanently warped by the regeneration process. It rolls once on the Long-Term Mental Stress Effects table. |\n| 14–15 | The clone is an exact copy of you, but something has changed in its personality. The clone might choose to pursue a different class or profession than you. The first time each day the clone sees you, it must succeed on a DC 12 Wisdom check or suffer a short-term mental stress effect. |\n| 16–17 | Something is off. The clone might have different colored eyes or hair, new birthmarks or blemishes, or other minor differences (such as a different score in one or two abilities). Such differences are easy to hide and can be difficult to spot. These differences prey on the clone’s mind when it is near you. The first time each day the clone sees you, it must succeed on a DC 12 Wisdom check or suffer a short-term mental stress effect. |\n| 18 | The clone is obviously imperfect. At the Narrator’s discretion, the clone might be noticeably shorter, taller, heavier, or lighter than you. The clone has disadvantage on attempts to disguise itself as you. The first time each day the clone sees you, it must succeed on a DC 14 Wisdom check or suffer a long-term mental stress effect. |\n| 19 | The clone is effectively a reincarnation of you. Roll on the Reincarnation table for the *reincarnation* spell to determine the clone’s heritage. The first time each day the clone sees you, it must succeed on a DC 14 Wisdom check or suffer a long-term mental stress effect. |\n| 20 | There is a darkness within the clone that makes it want to replace you. No matter how perfect the copy, the clone always attacks you on sight with the intent to kill (at the Narrator’s discretion, the clone might delay such an act if it would be immediately beneficial to the clone—once the benefit is gone, the bloodlust returns). The clone plots against you when not in your presence, hiring assassins or otherwise attempting to vex or destroy you. Note that particular mental stress effects don’t stack. For example, if the clone has both a personality change and develops a phobia, it only needs to make a single DC 14 Wisdom check when it sees you. |",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "76,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_steelsilk-mantle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Steelsilk Mantle",
+        "name_en": "Steelsilk Mantle",
+        "text_uk": "**Crafting Components:** Silk of a giant spider\n\nWhile wearing this cloak, you can use a bonus action to reshape part of the cloak into a mundane steel object that can be held in one hand, such as a sword, a key, or a cage. The object detaches from the cloak, but you can reattach it on your turn (no action required). Only one object can be detached from the cloak at a time.\n\nThe cloak has 3 charges and regains 3 expended charges at dawn. When a creature you can see targets you with an attack, you can use your reaction to expend 1 charge to spin the cloak into the path of the attack. The cloak hardens like a shield, increasing your AC by 4 against that attack.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_stick-awl",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Stick Awl",
+        "name_en": "Stick Awl",
+        "text_uk": "**Crafting Components:** An early creation of a master craftsman\n\nWhen used as a weapon, this awl is treated as a magical dagger that deals 1 piercing damage. When you hit an object with a melee attack using the awl, you can speak the awl’s command word to puncture the object, leaving behind a hole that is 3-inches deep and 1/8th-inch wide. The awl can puncture any substance. Once you use this property, the awl is destroyed.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_subtle-mage-gloves",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Subtle Mage Gloves",
+        "name_en": "Subtle Mage Gloves",
+        "text_uk": "**Crafting Components:** Gloves that have visited at least six different planes of existence\n\nWhile wearing these gloves, you gain a +1 bonus to AC. The gloves have 4 charges and regain 1d3 charges each dawn. When you cast a spell, you can use your reaction to expend a number of charges equal to the spell’s level. If you do, you can cast the spell without any seen or vocalized components.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_survivors-cloak",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Survivor’s Cloak",
+        "name_en": "Survivor’s Cloak",
+        "text_uk": "**Crafting Component:** Troll claw\n\nYou can’t attune to this cloak if you’re not proficient in Survival. While wearing the cloak, you can travel at a fast pace while remaining stealthy. In addition, you can treat a long rest as if you were in a haven. Once you use this property, it can’t be used again for 7 days.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "3,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_sword-of-life-stealing",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Sword of Life Stealing (A5E)",
+        "name_en": "Sword of Life Stealing (A5E)",
+        "text_uk": "**Crafting Components:** Vampire dust\n\nWhen you use this weapon to make an attack against a creature that isn’t a construct or undead and roll a natural 20 on the attack roll, the creature takes an extra 3d6 necrotic damage and you gain a number of temporary hit points equal to the necrotic damage dealt.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "any sword",
+          "group": null,
+          "cost": "2,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_sword-of-sharpness",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Sword of Sharpness (A5E)",
+        "name_en": "Sword of Sharpness (A5E)",
+        "text_uk": "**Crafting Components:** Sharp tooth from a living adult or older dragon\n\nThis weapon deals maximum damage to objects.\n\nWhen you use the sword to make an attack against a creature and roll a natural 20 on the attack roll, the target takes an extra 4d6 slashing damage. After dealing damage, roll an additional d20. On a natural 20 you chop off one of the target’s limbs (or a portion of its body if it has no limbs). The Narrator determines the effect (if any) of the missing limb.\n\nIn addition, you can speak the sword’s command word to make the blade shed bright light in a 10-foot radius and dim light an additional 10 feet. Repeating the command word or sheathing the sword extinguishes the blade’s light.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "any sword that deals slashing damage",
+          "group": null,
+          "cost": "7,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_sword-of-three-traditions",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Sword of Three Traditions",
+        "name_en": "Sword of Three Traditions",
+        "text_uk": "**Crafting Components:** Unique (uncraftable)\n\nThe *Sword of Three Traditions* is a jewel-pommeled blade with the power to transform into other weapons—each specially suited for one of the eleven martial traditions. Originally called the *Sword of All Traditions*, over time the gems in the pommel were lost and now only three remain. Should its lost gemstones be returned, the blade might be restored to its full spectrum of glory and power.\n\n### Legends and Lore\n\nSuccess on an Arcana or History check reveals the following:\n\n**DC 15** This is the *Sword of Three*\n\n*Traditions*, which grants mastery of the techniques of combat. Each of the three gemstones in its hilt represents a tradition of combat.\n\n**DC 18** The sword can transform into other weapons based on the gemstones in its hilt.\n\n**DC 21** Only a dragon of the same color can destroy the sword’s gemstones.\n\n### Artifact Properties\n\nThe *Sword of Three Traditions* has two lesser artifact benefits, one greater artifact benefit, and one greater artifact detriment. For each of the first five magical gemstones restored to the sword, it gains 1 lesser artifact benefit. For each of the last three magical gemstones restored to it, the sword gains 1 greater artifact detriment and 1 greater artifact benefit.\n\nThe *Sword of Three Traditions* is a *+1 longsword*. Once you are attuned, you can use an action to turn the sword into a different *+1 weapon*. In addition, when you use a combat maneuver, the sword automatically changes into the weapon associated with that tradition. To change into a given weapon, the gem associated with that tradition must be attached.\n\nWhile holding the sword, when you use a combat maneuver of a tradition associated with an attached gem, its exertion cost is reduced by 1 (minimum 1 exertion).\n\n**Table: Sword of Three Traditions**\n\n| 1d12 | Tradition | Weapon | Gem |\n|---|---|---|---|\n| 1 | Razor’s Edge | Longsword | Diamond |\n| 2 | Adamant Mountain | Greatsword | Peridot |\n| 3 | Rapid Current | Two shortswords | Sapphire |\n| 4 | Biting Zephyr | Longbow and quiver with 10 arrows | Pearl |\n| 5 | Mirror’s Glint | Saber and light shield | Opal |\n| 6 | Mist and Shade | Dagger | Aquamarine |\n| 7 | Sanguine Knot | Bastard sword | Garnet |\n| 8 | Spirited Steed | Lance | Topaz |\n| 9 | Tempered Iron | Morningstar | Amethyst |\n| 10 | Tooth and Claw | Battleaxe | Ruby |\n| 11 | Unending Wheel | Rapier | Emerald |\n| 12 | Adventurer’ s choice | — | — |\n\n### Magical Gemstones\n\nEach of the lost magical gemstones of the *Sword of Three Traditions* is a wondrous item and artifact that requires attunement. Once attuned to a magical gemstone, it bestows a minor artifact benefit. You can only attune to the magical gemstone if you know a combat maneuver from the tradition associated with it.\n\nYou can use an action to attach a magical gemstone to the sword. No matter how many magical gemstones are attached to the sword, it counts as a single magic item for the purposes of attunement.\n\nThe sword normally comes affixed with its diamond, peridot, and sapphire (for the Adamant Mountain, Rapid Current, and Razor’s Edge traditions), but the Narrator may choose to have different magical gemstones attached to it or determine them randomly.\n\nWhen the sword turns into more than one item, the +1 bonus to attack and damage rolls only apply to any weapons created (there are no bonuses bestowed to the ammunition or shield). The additional objects materialize either in the attuned creature’s off-hand or strapped to their back. Any such item created by the sword disappears after 1 minute if it is no longer on your person, or when the sword changes shape again.\n\nThe sword’s power increases when 7 gems are in its pommel (turning it into a *+2 weapon* that reduces exertion costs by 2) or when fully restored with all 11 magical gemstones (turning it into a *+3 weapon* that reduces exertion costs by 3).\n\n### Seekers of the Sword\n\nThe *Sword of Three Traditions* is sought after by power hungry and righteous warriors alike, and any search for the fabled blade is certain to cause conflict with some of the following foes.\n\n**Table: Seekers of the Sword**\n\n| 1d6 | Adversary |\n|---|---|\n| 1 | Warrior on training pilgrimage |\n| 2 | Despot with a band of raiders |\n| 3 | Master martial artist who tests the worthy |\n| 4 | Spellsword in search of secrets |\n| 5 | Greedy assassin or thief |\n| 6 | Servant of the god of war |\n\n### Destroying the Sword\n\nThe power which binds the *Sword of Three Traditions* is located in its magical gemstones. Each gemstone can be destroyed forever if it is removed from the pommel and fed to an adult or older true dragon of similar hue. Once each magical gemstone is destroyed, the blade crumbles into dust.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_tailored-suit-of-armor",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Tailored Suit of Armor",
+        "name_en": "Tailored Suit of Armor",
+        "text_uk": "**Crafting Components:** Underclothes worn during both a battle and a dance\n\nThis suit of padded leather armor is glamored with an illusion that makes it look like a finely tailored suit or dress. The illusion doesn’t hold up to physical scrutiny. A creature that physically interacts with the armor sees through the illusion with a successful DC 10 Investigation check.",
+        "data": {
+          "item_type": "armor",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": "padded leather",
+          "group": null,
+          "cost": "80 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_that-which-spies-from-infinitys-true-name",
+      "kind": "item",
+      "draft": {
+        "name_uk": "That Which Spies From Infinity’s True Name",
+        "name_en": "That Which Spies From Infinity’s True Name",
+        "text_uk": "**Crafting Components:** Parchment that has never been exposed to sunlight\n\nWhile holding this slip of parchment, you can use a bonus action to invoke the name Holtrathamogg to summon a vision of a dark and tentacled elder evil beside you. The vision remains for 1 minute. Once you summon the vision, it can’t be summoned again for 24 hours.\n\nYou can use an action to verbally direct the vision to do any of the following:\n\n- Instantly snuff out a bonfire, candle, or similar light source within 15 feet.\n- Translate up to 25 words of spoken or written Deep Speech into Common.\n- Whisper madness into the ears of a creature within 5 feet. The target must succeed on a DC 13 Wisdom saving throw or be frightened until the end of its next turn.\n\nAlternatively, as an action while the vision is summoned you can agree to revoke your claim on That Which Spies From Infinity in exchange for its direct assistance. When you do so the parchment melts away into nothing and for the next minute the vision transforms into an eldritch, ethereal tentacle that appears in an unoccupied space within 30 feet. On each of your turns, you can use a bonus action to verbally instruct the tentacle to make a melee spell attack (+6 bonus to hit) against a target within 10 feet of it. On a hit, the target takes 1d8 cold damage, and its Speed is reduced by 10 feet until the start of your next turn. Once you have revoked your claim in this way, you can never invoke That Which Spies From Infinity’s true name again.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_the-song-of-creation",
+      "kind": "item",
+      "draft": {
+        "name_uk": "The Song of Creation",
+        "name_en": "The Song of Creation",
+        "text_uk": "**Crafting Components:** Unique (uncraftable)\n\nThis golden tome is a written record of the divine dance which brought the world into being.\n\n### Legends and Lore\n\nSuccess on an Arcana or History check reveals the following:\n\n**DC 15** This is the *Song of Creation*, a prayer book filled with the eternal melody which brought the world into being.\n\n**DC 18** The tome can break the minds of those who read it, but it can also grant access to powerful miracles.\n\n**DC 21** The tome is completely indestructible.\n\n### Artifact Properties\n\nThe *Song of Creation* has two lesser artifact benefits, one lesser artifact detriment, and one greater artifact detriment.\n\n### Mystical Tome\n\nThis tome is written in a script that even the angels cannot decipher. While attuned to it, you can read it as though you are reading your first language. Reading the *Song of Creation* reveals beautiful poetry about nature, light, and life, but structurally they do not make sense when read start-to-end. The poems cannot be perfectly translated, as each individual interprets the same poem differently. The pages cannot be counted, and various purported complete counts invariably disagree.\n\nWhen you first attune to this tome and when you read it, you must make a DC 18 Wisdom saving throw or else become stunned for 1 hour. If you succeed on this saving throw, you are not subject to it again for 1 week. If you consult this tome during a Wisdom or Intelligence check to recall lore, you gain a +5 bonus to the roll, and any natural d20 results of 2 through 9 count as a 10.\n\n### Magic\n\nWhile you use this prayer book as a spell focus, you gain a +3 bonus to spell attack rolls and your spell save DC, and you cast the spell without the need for any other material components that cost 1,000 gold or less. In addition, you know the following spells: *astral projection, demiplane, gate, maze, true resurrection*.\n\n### Destroying the Song\n\nThe *Song of Creation* is made from a material that defies categorization, and it may well be indestructible. The best hope at banishing its power from the world is to return the tome directly into the hands of a god.\n\n*Requires attunement by a divine spellcaster.*",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": "prayer book",
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_the-traveling-chest",
+      "kind": "item",
+      "draft": {
+        "name_uk": "The Traveling Chest",
+        "name_en": "The Traveling Chest",
+        "text_uk": "**Crafting Components:** Unique (uncraftable)\n\nThis large chest has an interior space 5 feet wide, 3 feet deep, and 3 feet tall, and appears mundane save that the wood used in its construction is normally reserved for making magic wands. Its magical properties become apparent however when it moves, as it stands on hundreds of tiny humanoid legs and opens to reveal a long red tongue and a rim dotted with sharp teeth. It functions like a typical chest with the following additional properties.\n\n**Mimic-Like.** *The Traveling Chest* can use an action to appear to be a mundane chest, and you can verbally command it to do so. While mimicking a normal chest in this way it is indistinguishable from its mundane counterpart.\n\n**Multiple Interiors.** *The Traveling Chest* has 1,000 different interior spaces, each 5 feet wide, 3 feet deep, and 3 feet tall. You can verbally request any particular space (such as the last one, or the one with my laundry in it) and when opened the chest reveals that interior. Otherwise the chest opens to reveal a random interior space. While the chest is closed, all of its interior spaces are located within separate pocket dimensions. These pocket dimensions have no air, and any Supply stored within them instantly deteriorates and rots as if decades have passed as soon as the chest is closed. Only you can summon up the other interiors in this way, and any other creature that opens the chest only finds the “first interior”.\n\n**Relentless.** Once you attune to *The Traveling Chest*, it relentlessly follows you until it sits no more than 15 feet away from you. The chest is magically aware of your location at all times, even if you are on a separate plane. If separated from you the chest travels towards you as fast as it can to the best of its ability and it attacks any creature that attempts to hinder its progress. If you are functionally unreachable, such as being on a different plane or across an ocean, the chest still progresses using even esoteric or hidden methods of reaching you such as magic portals or stowing away on ships headed in your direction.\n\n**Imprinted.** *The Traveling Chest* does not relinquish attunement once attuned, and you cannot voluntarily remove this attunement. If you attune to additional magic items beyond your limit, *The Traveling Chest* always remains as one of your attuned items.\n\n**Pack Lightly.** *The Traveling Chest* does not like being weighed down too much, and can carry a maximum of 10 bulky items. Any additional bulky items you attempt to store within it are spit out.\n\n**Sentience.** *The Traveling Chest* is a sentient construct with Intelligence 3, Wisdom 14, and Charisma 12. It has blindsight to a range of 60 feet. *The Traveling Chest* cannot speak or read, but it understands Common and Elvish. *The Traveling Chest* lacks proper communication, but can animalistically communicate simple emotions (most often boredom or rage).\n\n**Personality**. *The Traveling Chest* has the intellect and temperament of a poorly trained dog. Loyalty has been branded magically into its psyche but its actual obedience is looser. The chest is playful and quick to anger, yet is utterly committed to following whomever is attuned to it. It also isn’t a fighter and ignores outright commands to attack, though it defends itself in combat when it is attacked. It likes to be used for its intended purpose, happiest when numerous items are stored within it and regularly retrieved. If left idle or unused for more than a day it will come into conflict. While in conflict the chest intentionally opens to the wrong interior spaces, or remains indignantly locked, and it generally acts snippy and uncooperative. An apology and DC 14 Animal Handling or Persuasion check calms the chest down and ends the conflict, or if it feels genuinely mistreated, it can be offered a full wardrobe’s worth of new clothing to store as a peace offering.\n\n**THE TRAVELING CHEST** CHALLENGE 7\n\nMEDIUM CONSTRUCT 2,900 XP\n\n**Armor Class** 18 (natural armor)\n\n**Hit Points** 119 (14d6+70)\n\n**Speed** 50 ft.\n\n**STR DEX CON INT WIS CHA** 18 (+4) 14 (+2) 20 (+5) 3 (–4) 14 (+2) 12 (+1)\n\n**Proficiency** +3; **Maneuver DC** 15\n\n**Damage Resistances** cold, fire; bludgeoning, piercing, slashing from nonmagical weapons\n\n**Damage Immunities** necrotic, poison, thunder\n\n**Condition Immunities** fatigue, poisoned\n\n**Senses** blindsight 60 ft., passive Perception 12\n\n**Languages** understands but can not speak Common, Elvish\n\n**False Appearance.** While *The Traveling Chest* remains motionless, it is indistinguishable from an ordinary chest.\n\n**Immutable Form.** The chest is immune to any spell or effect that would alter its form.\n\nACTION\n\n**Bite.** *Melee Weapon Attack:* +7 to hit, reach 5 ft., one target. *Hit:* 18 (3d8+4) piercing damage. If the target is a creature, it is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the chest can’t bite another target.\n\n**Swallow.** The chest makes one bite attack against a Medium or smaller creature it is grappling. If the attack hits, that creature takes the bite’s damage and is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the chest, and it begins suffocating at the start of each of the chest’s turns. If the chest takes 30 damage or more on a single turn from a creature inside it, the chest regurgitates all swallowed creatures along with up to 1d10 other random items that were stored within it, all of which falls prone in a space within 10 feet of the chest. If the chest dies, all swallowed creatures are no longer restrained by it, and they and any items reappear randomly in unoccupied spaces within 10 feet of the destroyed chest.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "52,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_timekeeper-gremlin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Timekeeper Gremlin",
+        "name_en": "Timekeeper Gremlin",
+        "text_uk": "**Crafting Components:** Inaccurate or broken stone sundial\n\nInside this iron locket is a Tiny, ethereal gremlin endlessly counting to itself. The gremlin accurately counts aloud the seconds, minutes, and hours as they pass, immediately losing count when interrupted.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "gear gremlin",
+          "group": null,
+          "cost": "50 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_tome-of-the-endless-tale",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Tome of the Endless Tale",
+        "name_en": "Tome of the Endless Tale",
+        "text_uk": "**Crafting Components:** Writing quill used at least once by a published fiction author\n\nThis tome’s pages fill with serialized stories that engage and distract the reader. Each tome focuses on a given genre (often romance or adventure), but the stories crafted within the pages are unique to each reader, tailored by the magic from their own imagination.\n\nEach tome has 3 charges and regains 1d3 charges at dawn. When you use an action to speak the tome’s command word and expend 1 charge, the tome’s pages fill with a serial story tailored to the next creature that touches the tome. This story typically takes 1 hour to read.\n\nAlternatively, you can use an action to speak another command word and expend 3 charges. If you do, the story created is particularly engrossing. The next creature to open the tome must make a DC 10 Wisdom saving throw. Creatures that can’t read automatically succeed on the save. On a failure, the creature is enthralled by the tome for 1 hour. While enthralled, the creature fails to notice anything that isn’t directly harmful to it.\n\nIf you expend the tome’s last charge, roll a d20. On a 5 or less, the tome loses its magic and becomes a mundane object.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_tome-of-triumphant-tavern-keeping",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Tome of Triumphant Tavern Keeping",
+        "name_en": "Tome of Triumphant Tavern Keeping",
+        "text_uk": "**Crafting Components:** Beautiful leather-bound tome, notes on tavern keeping from a dozen retired workers\n\nThis collection of journals contains numerous stories about revelry written by the people that enabled them. After you spend 12 hours reading through the book’s tales, whenever you are in a pub, inn, or tavern you gain advantage on Wisdom and Charisma checks made to influence the workers there. The tome then becomes a mundane object for 28 days before it regains its magic.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "135 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_tools-of-the-hidden-hand",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Tools of the Hidden Hand",
+        "name_en": "Tools of the Hidden Hand",
+        "text_uk": "**Crafting Components:** Thieves’ tools owned and used by at least three different thieves\n\nAs an action, you can alter the shape of these thieves’ tools to resemble any one set of artisan’s tools. If used for a task related to their new appearance, the illusion fades. A creature that uses an action to inspect the tools sees through the illusion on a DC 13 Investigation check.\n\nWhile the illusion lasts, you can touch the tools and command them to truly become whatever type of artisan’s tools they appear to be. You add your proficiency bonus to the first ability check you make with that set of artisan’s tools. Afterwards, the artisan’s tools remain in their new form as all magic fades from them and they become a mundane object.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "30 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    }
+  ]
+}
