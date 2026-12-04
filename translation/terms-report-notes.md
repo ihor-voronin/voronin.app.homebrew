@@ -95,7 +95,19 @@ weapon` лишається «Військова зброя» (тексти кл�
 - humanoid «людиноподібний» — humanoid-shaped: «людиноподібну масу рідкої плоті» (`spell/a5e-ag-001`
   `a5e-ag_lemure-transformation`).
 - Small «невеликий» — звичайне small: «невеликий срібний ріг» (`spell/spells-that-dont-suck-001`
-  `spells-that-dont-suck_conjure-herald`), «невеликого скупчення» (`item/vom-015` `vom_lifeblood-gear`).
+  `spells-that-dont-suck_conjure-herald`), «невеликого скупчення» (`item/vom-015` `vom_lifeblood-gear`), «невеликими
+  гронами» (small clusters, `species/toh-001` `toh_erina`).
+- Arcana «аркана» — таємне знання, не навичка: «хист до аркани» (the arcane, `background/tdcs-001`
+  `tdcs_lyceum-student`), «таємниць арканів» і вміння «Бенкет арканів» (arcana, Feast of Arcana, `subclass/toh-003`
+  `toh_hungering`).
+- belt pouch «мішечок» — мішечок з речами, не гаманець з монетами (small pouch): «невеликий мішечок із пером»
+  (`background/tdcs-001` `tdcs_lyceum-student`), «Мішечок землі» (`background/a5e-gpg-001` `a5e-gpg_haunted`),
+  «маленький сірий мішечок» (`item/vom-015` `vom_lodestone-caltrops`, 3×).
+- lifestyle «спосіб життя» — way of life: «ваш спосіб життя — обманювати» (`background/tdcs-001`
+  `tdcs_crime-syndicate-member`).
+- vehicles «наземний / водний транспорт» — опис самого транспорту (ground, waterborne vehicle), не володіння
+  (`spell/toh-001` `toh_instant-armored-vehicle`; володіння там же в прозі — «не володіє наземним, водним чи
+  повітряним транспортом», канон «транспорт (наземний)» — для переліків володінь).
 - Insight «прозріння» — не навичка: «Прозріння свічки» (`spell/deepm-003` `deepm_candles-insight`, назва й 3× у
   тексті), «Закладка містичного прозріння» (`item/vom-005`), «прозріння» (`item/vom-022` `vom_sheeshah-of-revelations`,
   `spell/deepm-008` `deepm_insightful-maneuver`, `spell/toh-001` `toh_battle-mind`).
@@ -115,7 +127,9 @@ weapon` лишається «Військова зброя» (тексти кл�
 - resistance «стійкість» — «легендарну стійкість» (`spell/deepm-008` `deepm_legend-killer`, новий термін), «Внутрішня
   стійкість» (resilience, `feat/toh-001`), «Гнила стійкість», «Стійкість нежиті» (Undead Fortitude,
   `spell/spells-that-dont-suck-001` `spells-that-dont-suck_corpse-puppets`, `spell/spells-that-dont-suck-004`
-  `spells-that-dont-suck_reanimation`, `spells-that-dont-suck_reanimation-greater`).
+  `spells-that-dont-suck_reanimation`, `spells-that-dont-suck_reanimation-greater`), «знизити стійкість істоти»
+  (fortitude, `subclass/tdcs-001` `tdcs_way-of-the-cerulean-spirit`), «не порушуючи їхньої стійкості» (without
+  destabilizing it, `spell/spells-that-dont-suck-002` `spells-that-dont-suck_form-of-stone`).
 - immunity «невразливий» — invulnerable: `spell/deepm-004` `deepm_daggerhawk`, `spell/spells-that-dont-suck-004`
   `spells-that-dont-suck_spectral-champion`.
 - giant / Gargantuan «велетенський» — описи: «велетенської бойової сокири» (oversized, `item/vom-006`
