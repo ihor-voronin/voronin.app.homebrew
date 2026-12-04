@@ -192,6 +192,10 @@ DOCUMENT_SHORT: dict[str, str] = {
     "a5e-gpg": "A5E · Gate Pass Gazette",
     "spells-that-dont-suck": "Spells That Don't Suck",
     "open5e": "Open5e",
+    "deepmx": "Deep Magic Extended",
+    "wz": "Warlock",
+    "kp": "Kobold Press",
+    "a5e-tt": "A5E · Trials & Treasures",
 }
 
 
