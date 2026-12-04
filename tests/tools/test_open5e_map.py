@@ -15,6 +15,7 @@ from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, 
 from homebrew.imports.open5e import parse_record
 from tools.open5e.backgrounds import BACKGROUND_FIXES, Choice, read_benefits
 from tools.open5e.common import (
+    AUTHORS,
     DND_NAMES,
     HELD_OUT,
     INCLUDED,
@@ -721,6 +722,50 @@ def test_the_committed_report_holds_out_every_held_out_record():
     assert sorted(re.findall(r"^- `([^`]+)`", held, flags=re.M)) == sorted(HELD_OUT)
 
 
+def spells_named(numbers) -> list[dict]:
+    return [
+        variant(SPELLS["deepm_abhorrent-apparition"], f"deepm_spell-{n:02d}", "deepm", name=f"Spell {n:02d}")
+        for n in numbers
+    ]
+
+
+def test_a_record_already_in_a_batch_stays_there_and_a_new_one_goes_to_a_new_batch(tmp_path: Path):
+    """A batch may be translated (`.uk.json` beside it): a re-map never moves its records to another file. A new
+    record goes to a new file after the document's last one, even where it sorts before them or a batch has room;
+    a record no longer mapped leaves its batch, and a batch left empty is removed."""
+    _, out = run(tmp_path, spells=spells_named([2, 4, 6]))
+    assert [r["source_key"] for r in batch(out, "spell/deepm-001.en.json")] == [
+        "deepm_spell-02",
+        "deepm_spell-04",
+        "deepm_spell-06",
+    ]
+    _, out = run(tmp_path / "2", spells=spells_named([1, 2, 6]))  # fresh: the plain sorted split
+    assert batch(out, "spell/deepm-001.en.json")[0]["source_key"] == "deepm_spell-01"
+    out = tmp_path / "out"
+    run_map(raw_dir(tmp_path / "3", spells=spells_named([1, 2, 6])), out, FIXTURES / "dnd_names.json")
+    assert [r["source_key"] for r in batch(out, "spell/deepm-001.en.json")] == ["deepm_spell-02", "deepm_spell-06"]
+    assert [r["source_key"] for r in batch(out, "spell/deepm-002.en.json")] == ["deepm_spell-01"]
+    before = {path: path.read_bytes() for path in out.rglob("*.en.json")}
+    run_map(tmp_path / "3" / "raw", out, FIXTURES / "dnd_names.json")
+    assert {path: path.read_bytes() for path in out.rglob("*.en.json")} == before
+    run_map(raw_dir(tmp_path / "4", spells=spells_named([1])), out, FIXTURES / "dnd_names.json")
+    assert not (out / "spell" / "deepm-001.en.json").exists()
+    assert [r["source_key"] for r in batch(out, "spell/deepm-002.en.json")] == ["deepm_spell-01"]
+
+
+def test_new_records_after_a_document_s_last_batch_take_the_batch_size(tmp_path: Path):
+    out = tmp_path / "out"
+    run_map(raw_dir(tmp_path / "1", spells=spells_named(range(40, 81))), out, FIXTURES / "dnd_names.json")
+    assert [path.name for path in sorted((out / "spell").glob("*.en.json"))] == [
+        "deepm-001.en.json",
+        "deepm-002.en.json",
+    ]
+    run_map(raw_dir(tmp_path / "2", spells=spells_named(range(81))), out, FIXTURES / "dnd_names.json")
+    assert [r["source_key"] for r in batch(out, "spell/deepm-002.en.json")] == ["deepm_spell-80"]
+    assert len(batch(out, "spell/deepm-003.en.json")) == 40
+    assert batch(out, "spell/deepm-003.en.json")[0]["source_key"] == "deepm_spell-00"
+
+
 def test_stale_english_batches_are_removed_translations_kept(tmp_path: Path):
     out = tmp_path / "out"
     stale, translated = out / "spell" / "gone-001.en.json", out / "spell" / "gone-001.uk.json"
@@ -840,7 +885,18 @@ def test_report_lists_the_cards_authors_and_source_quirks(tmp_path: Path):
     report = (out / "report.md").read_text(encoding="utf-8")
     assert "## Authors and source text" in report
     assert "- toh: Kelly Pawlik, Ben McFarland, and Brian Suskind (`AUTHORS`)" in report
-    assert "- kp: Various" in report
+    # Open5e's placeholders for kp («Various») and deepmx («Not sure.») show no author on the card (2026-12-04)
+    assert "- kp: (none) (`AUTHORS`)" in report
+
+
+def test_the_authors_cards_show_for_the_books_taken_on_2026_12_04():
+    """Open5e names no authors for deepmx and kp (placeholders) and misspells wz's: the card shows none for the
+    first two (`SourceBlock` leaves an empty one out) and the name spelt right for wz."""
+    assert {key: AUTHORS[key] for key in ("deepmx", "wz", "kp")} == {
+        "deepmx": "",
+        "wz": "Wolfgang Baur and others",
+        "kp": "",
+    }
 
 
 # --- wave 2: species ----------------------------------------------------------

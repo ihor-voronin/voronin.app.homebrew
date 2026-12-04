@@ -1584,7 +1584,9 @@ def test_every_batch_record_matches_its_documents_license_file():
             assert source["document_key"] in INCLUDED, record["source_key"]
             notice = read(LICENSES / f"{source['document_key']}.md")
             assert HEADINGS[source["license"]] in notice, record["source_key"]
-            assert f"- Автори: {source['authors']}\n" in notice, record["source_key"]
+            # no authors on the card where Open5e names none (deepmx, kp): the file says so (2026-12-04)
+            authors = f"{source['authors']}\n" if source["authors"] else "Open5e не називає авторів"
+            assert f"- Автори: {authors}" in notice, record["source_key"]
 
 
 def test_an_untranslated_text_names_a_few_latin_words_only():

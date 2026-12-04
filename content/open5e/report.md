@@ -29,7 +29,7 @@ Do not edit: run the mapper again.
 | toh | species | 40 | 32 | 7 | 0 | 1 | 0 |
 | open5e | species | 1 | 0 | 1 | 0 | 0 | 0 |
 | a5e-ag | class | 1 | 0 | 0 | 0 | 1 | 0 |
-| toh | subclass | 76 | 70 | 0 | 0 | 3 | 3 |
+| toh | subclass | 76 | 73 | 0 | 0 | 3 | 0 |
 | tdcs | subclass | 4 | 4 | 0 | 0 | 0 | 0 |
 | a5e-ag | subclass | 3 | 0 | 0 | 0 | 3 | 0 |
 | open5e | subclass | 17 | 0 | 17 | 0 | 0 | 0 |
@@ -39,9 +39,9 @@ Do not edit: run the mapper again.
 | **all** | **background** | **53** | **51** | **0** | **1** | **1** | **0** |
 | **all** | **species** | **41** | **32** | **8** | **0** | **1** | **0** |
 | **all** | **class** | **1** | **0** | **0** | **0** | **1** | **0** |
-| **all** | **subclass** | **100** | **74** | **17** | **0** | **6** | **3** |
+| **all** | **subclass** | **100** | **77** | **17** | **0** | **6** | **0** |
 
-## Batches (76 files)
+## Batches (77 files)
 
 - `content/open5e/spell/`: 28
 - `content/open5e/item/`: 27
@@ -49,7 +49,7 @@ Do not edit: run the mapper again.
 - `content/open5e/background/`: 7
 - `content/open5e/species/`: 2
 - `content/open5e/class/`: 0
-- `content/open5e/subclass/`: 8
+- `content/open5e/subclass/`: 9
 
 ## Skipped: dnd-sheet already has it (347)
 
@@ -438,13 +438,9 @@ Do not edit: run the mapper again.
 - `toh_hunt-domain` Hunt Domain: spells neither dnd-sheet nor wave 1 has: bloodbound
 - `toh_path-of-hellfire` Path of Hellfire: no features in Open5e's data
 
-## Held out until the owner decides (3)
+## Held out until the owner decides (0)
 
-### subclass (3)
-
-- `toh_circle-of-bees` Circle of Bees: maps now that `wz_bombardment-of-stings` is taken, but would move the translated records of `subclass/toh-001`…`toh-007` (`.uk.json`) between batches: the owner decides
-- `toh_mercy-domain` Mercy Domain: maps now that `wz_bardo` is taken, but would move the translated records of `subclass/toh-001`…`toh-007` (`.uk.json`) between batches: the owner decides
-- `toh_portal-domain` Portal Domain: maps now that `wz_pierce-the-veil` is taken, but would move the translated records of `subclass/toh-001`…`toh-007` (`.uk.json`) between batches: the owner decides
+None.
 
 ## Imported although the name is shared (each keeps its own name) (23)
 
@@ -521,9 +517,9 @@ Authors as the cards show them: Open5e's, or `AUTHORS` (`common.py`) where the d
 - a5e-gpg: EN Publishing
 - spells-that-dont-suck: Omega Ankh and somanyrobots, with spells by KibblesTasty (`AUTHORS`)
 - open5e: Ean Moody and Open Source Contributors from github.com/open5e-api (`AUTHORS`)
-- deepmx: Not sure.
-- wz: Woflgang Baur, others.
-- kp: Various
+- deepmx: (none) (`AUTHORS`)
+- wz: Wolfgang Baur and others (`AUTHORS`)
+- kp: (none) (`AUTHORS`)
 
 Source text is kept verbatim, its typos and stray characters included (e.g. «modifications:g» in
 `spells-that-dont-suck_reanimation`): the translation leaves such slips out rather than translating them.

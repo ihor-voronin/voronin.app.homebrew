@@ -2,7 +2,8 @@
 
 - Документ Open5e: `kp`
 - Видавець: Kobold Press (Open Design LLC)
-- Автори: Various
+- Автори: Open5e не називає авторів (його поле `author` — «Various»); на картці рядка авторів немає (рішення
+  власника від 2026-12-04)
 - Ліцензія: OGL-1.0a (повний текст — `OGL-1.0a.md`)
 - Оригінал: https://koboldpress.com/
 - Звідки повідомлення: https://github.com/open5e/open5e-api/blob/7d21c969d9290259a04ab678addc6c758f4ffa03/data/v1/kp/Document.json (поле `copyright` документа `kp`, чий `v2_related_key` —

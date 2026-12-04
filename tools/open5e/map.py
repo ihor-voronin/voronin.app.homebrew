@@ -1805,24 +1805,67 @@ def load_dnd_names(path: Path) -> tuple[dict[str, dict[str, str]], str]:
 
 
 def write_batches(out_dir: Path, outcomes: Iterable[Outcome]) -> list[Path]:
-    """The mapped records as batch files; English batches no longer written are removed. The files written."""
-    by_file: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    """The mapped records as batch files; English batches no longer written are removed. The files written.
+
+    A batch's records stay in it (a batch may be translated, its `.uk.json` matched to it by `source_key`): a record
+    already in a `<document>-NNN.en.json` of its kind is written to that file again, one no longer mapped leaves it,
+    and a file left empty is removed. A record in none of them (a new one) goes to new files after the document's
+    last one, at most `BATCH_SIZE` (`BATCH_SIZES`) a file, even where it sorts before them or a batch has room. With
+    no batches yet this is the plain split: sorted by `source_key`, so the same input gives the same bytes; a re-run
+    over its own output too. Within a file the records are sorted by `source_key`."""
+    by_kind: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for outcome in outcomes:
         if outcome.status == "mapped" and outcome.record is not None:
-            by_file[outcome.category, outcome.document].append(outcome.record)
-    written: list[Path] = []
-    for (category, document), records in sorted(by_file.items()):
+            by_kind[outcome.category, outcome.document].append(outcome.record)
+    placed, last = _batch_membership(out_dir)
+    files: dict[Path, list[dict]] = defaultdict(list)
+    for (category, document), records in sorted(by_kind.items()):
         records.sort(key=lambda r: r["source_key"])
+        new = []
+        for record in records:
+            path = placed.get((category, document, record["source_key"]))
+            if path is None:
+                new.append(record)
+            else:
+                files[path].append(record)
         size = BATCH_SIZES.get(category, BATCH_SIZE)
-        for start in range(0, len(records), size):
-            path = out_dir / category / f"{document}-{start // size + 1:03d}.en.json"
-            write_json(path, {"records": records[start : start + size]})
-            written.append(path)
+        after = last.get((category, document), 0)
+        for start in range(0, len(new), size):
+            path = out_dir / category / f"{document}-{after + start // size + 1:03d}.en.json"
+            files[path] = new[start : start + size]
+    written: list[Path] = []
+    for path in sorted(files):
+        write_json(path, {"records": files[path]})
+        written.append(path)
     for category in CATEGORIES:
         for stale in sorted((out_dir / category).glob("*.en.json")):
-            if stale not in written:
+            if stale not in files:
                 stale.unlink()
     return written
+
+
+_BATCH_NAME = re.compile(r"(?P<document>.+)-(?P<number>\d{3})\.en\.json")
+
+
+def _batch_membership(out_dir: Path) -> tuple[dict[tuple[str, str, str], Path], dict[tuple[str, str], int]]:
+    """What the English batches under `out_dir` hold: the file of each (kind, document, source key), and each (kind,
+    document)'s last batch number (an emptied file's too, so a new file never takes the name of a removed one whose
+    translation may still lie beside it)."""
+    placed: dict[tuple[str, str, str], Path] = {}
+    last: dict[tuple[str, str], int] = {}
+    for category in CATEGORIES:
+        for path in sorted((out_dir / category).glob("*.en.json")):
+            match = _BATCH_NAME.fullmatch(path.name)
+            if match is None:
+                continue
+            document = match["document"]
+            last[category, document] = max(last.get((category, document), 0), int(match["number"]))
+            content = read_json(path)
+            records = content.get("records", []) if isinstance(content, dict) else []
+            for record in records:
+                if isinstance(record, dict) and isinstance(record.get("source_key"), str):
+                    placed.setdefault((category, document, record["source_key"]), path)
+    return placed, last
 
 
 def report(

@@ -140,6 +140,11 @@ AUTHORS = {
     "spells-that-dont-suck": "Omega Ankh and somanyrobots, with spells by KibblesTasty",
     # Open5e v1's document (`o5e`); v2 says «Ean Moody, Various».
     "open5e": "Ean Moody and Open Source Contributors from github.com/open5e-api",
+    # Owner's decision 2026-12-04: Open5e's «Woflgang Baur, others.» spelt right; its placeholders «Not sure.»
+    # (deepmx) and «Various» (kp) name nobody, so the card shows no authors (the license file says so).
+    "wz": "Wolfgang Baur and others",
+    "deepmx": "",
+    "kp": "",
 }
 
 
@@ -191,18 +196,11 @@ SAME_NAME_AS_DND = {
 }
 
 #: Records the mapper can map that are held out of the batches until the owner decides (status `held`; the report
-#: lists them with this reason). Since `deepmx`, `wz` and `kp` were taken (2026-12-04): a record of theirs with the
-#: same name as another taken record but other content, and a record of a book taken before them that only their
-#: spells make mappable, where taking it would move the translated records of its batches (a re-map moves records
-#: between batches by `source_key`).
-HELD_OUT = {
-    "toh_circle-of-bees": "maps now that `wz_bombardment-of-stings` is taken, but would move the translated"
-    " records of `subclass/toh-001`…`toh-007` (`.uk.json`) between batches: the owner decides",
-    "toh_mercy-domain": "maps now that `wz_bardo` is taken, but would move the translated records of"
-    " `subclass/toh-001`…`toh-007` (`.uk.json`) between batches: the owner decides",
-    "toh_portal-domain": "maps now that `wz_pierce-the-veil` is taken, but would move the translated records of"
-    " `subclass/toh-001`…`toh-007` (`.uk.json`) between batches: the owner decides",
-}
+#: lists them with this reason): e.g. a record with the same name as another taken record but other content. None
+#: now: Tome of Heroes' Circle of Bees, Mercy Domain and Portal Domain, held for a day after `wz` (whose spells they
+#: name) was taken, are taken by the owner's decision of 2026-12-04 into a new batch (`map.write_batches` keeps the
+#: translated batches as they are).
+HELD_OUT: dict[str, str] = {}
 
 #: Records dnd-sheet already has under another name: skipped (the report says why).
 DND_HAS = {
