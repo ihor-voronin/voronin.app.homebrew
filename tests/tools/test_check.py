@@ -1677,7 +1677,11 @@ def test_every_committed_translation_passes_the_check():
             source = record.get("source") or {}
             key = source.get("document_key")
             heading = HEADINGS.get(source.get("license"))
-            if key not in INCLUDED or heading is None or heading not in read(LICENSES / f"{key}.md"):
+            if (
+                key not in (*INCLUDED, *PARSED_DOCUMENTS)
+                or heading is None
+                or heading not in read(LICENSES / f"{key}.md")
+            ):
                 failures.append(f"{path.relative_to(REPO)}: {record.get('source_key')}: no license text for {key}")
     assert failures == []
     assert [waiver for waiver in waivers if waiver not in used] == [], "waivers no batch needs any more"
