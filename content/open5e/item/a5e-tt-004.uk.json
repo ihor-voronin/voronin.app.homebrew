@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-tt_iron-flask",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Залізна фляга (A5E)",
+        "name_en": "Iron Flask (A5E)",
+        "text_uk": "Ця пляшка з темного заліза важко лежить у руці. На ній вигравіювано могутні руни скування, і вона здатна ув’язнювати потойбічних істот. Ви можете дією вимовити командне слово й вийняти з фляги срібний корок, обравши ціллю істоту в межах 60 футів, яка не походить із плану існування, на якому зараз перебуває фляга.\n\nЯкщо *залізна фляга* порожня й ви бачите істоту, вона мусить досягти успіху в рятівному кидку Мудрості з КС 17, інакше опиняється ув’язненою у флязі. Істота, яку вже колись ув’язнювали в цій флязі, має перевагу на цей рятівний кидок. Ув’язнена істота перебуває в стазисі: вона не дихає, не їсть, не п’є й не старіє.\n\nДією ви можете випустити ув’язнену всередині істоту. Випущена істота лишається дружньою до вас і ваших союзників 1 годину, протягом якої слухається ваших усних наказів, а після цього поводиться як звичайно. Якщо наказів немає або наказ, найімовірніше, призведе до її смерті, істота захищається, але більше нічого не робить.\n\nЗакляття *розпізнавання*, зачароване на цю флягу, також показує, чи ув’язнено в ній істоту, але не розкриває її типу. Єдиний спосіб дізнатися вміст *залізної фляги* — відкрити флягу й випустити її мешканця.\n\nУ щойно здобутих *залізних флягах* уже може бути ув’язнена істота, яку обирає Оповідач або визначають випадково.\n\n**Таблиця: Залізна фляга**\n\n| d100 | Вміст |\n|---|---|\n| 01–50 | Порожньо |\n| 51–55 | Джин |\n| 56–60 | Іфрит |\n| 61–65 | Марід |\n| 66–70 | Диві |\n| 71–80 | Ангел (будь-який) |\n| 81–90 | Елементаль (будь-який) |\n| 91 | Ліч з іншого плану |\n| 92 | Хроматичний дракон (будь-який) |\n| 93 | Металевий дракон (будь-який) |\n| 94 | Самоцвітний дракон (будь-який) |\n| 95 | Дракон-дух (будь-який) |\n| 96 | Куатль |\n| 97 | Сукуб/інкуб |\n| 98 | Привид з іншого плану |\n| 99 | Драконова черепаха |\n| 100 | Ксорн |\n\n**Компоненти для виготовлення:** Холодне залізо, очищене в ніч молодика",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_ironweed-rope",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Мотузка з залізної трави",
+        "name_en": "Ironweed Rope",
+        "text_uk": "Коли цю міцну волокнисту рослину старанно сплітають у мотузку, вона має КЗ 17, 10 хітів і опір дробильному, колотому й рубаному урону від немагічних атак.\n\n**Компоненти для виготовлення:** Лози з купини-блукачки",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "200 зм за 50 футів",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_ivory-knights",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Лицарі зі слонової кістки",
+        "name_en": "Ivory Knights",
+        "text_uk": "Ці дві фігурки зі слонової кістки мають такий вигляд, наче вони з шахового набору. Якщо ви й ще одна людина тримаєте по одному лицарю, ви можете дією прошепотіти у вухо фігурці, щоб поспілкуватися з істотою, яка тримає іншу (як заговір *повідомлення*).\n\nЯкщо ви й людина з другою фігуркою притиснете свої фігурки до серця, перебуваючи в межах 120 футів одне від одного, ви поділяєте спогад про двох лицарів, що, поступаючись ворогам силою, кидаються в бій. Протягом наступної хвилини кожен із вас може один раз дією телепортуватися в будь-яку точку між вашими поточними місцями. Кожен із вас може телепортуватися один раз, після чого фігурки втрачають силу.\n\n**Компоненти для виготовлення:** Лицарі з шахового набору, яким найкращі друзі зіграли щонайменше дюжину партій у шахи",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "150 зм за кожного",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_jade-tiger",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Нефритовий тигр",
+        "name_en": "Jade Tiger",
+        "text_uk": "Ця нефритова фігурка зберігає спогади тигра-перевертня, що роками вистежував і полював свою здобич під світлом місяця над джунглями. Коли ви настроюєтеся на предмет і тримаєте його при собі, ви отримуєте кість експертизи на перевірки Виживання, щоб знайти слід і йти ним, щонайбільше 1 годину на день.\n\nКоли ви вимовляєте командне слово *нефритового тигра*, ви яскраво пригадуєте одне з найважчих полювань тигра-перевертня. Протягом наступної хвилини ви можете бонусною дією зробити перевірку Скритності, щоб сховатися відразу перед тим або після того, як виконуєте дію Атака. Використана так, магія *нефритового тигра* назавжди згасає.\n\n**Компоненти для виготовлення:** Кров тигра-перевертня",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "150 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_jarred-brain",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Мозок у банці",
+        "name_en": "Jarred Brain",
+        "text_uk": "У цій банці зі скла й заліза плаває у формальдегіді мозок гуманоїда, а електроди, що стирчать із кришки, часом іскрять, коли маса тканини всередині сіпається. Ви можете дією отримати осяяння, вдаривши власний розум електродами банки й отримавши 1d6 урону блискавкою. Ви отримуєте 5 кісток експертизи, які можете використати на перевірки Інтелекту протягом наступної хвилини, по одній або щонайбільше по 3 за раз. Використана так банка припиняє іскрити, і її не можна використати так знову протягом наступних 24 годин.\n\nКрім того, мозок можна під’єднати безпосередньо до розуму іншої істоти. Цей процес триває 1 хвилину й дає істоті змогу порадитися з мозком у банці про певний план дій (як закляття *ворожба*), після чого той виходить з ладу й розбивається.\n\n**Компоненти для виготовлення:** Мозок гуманоїда-науковця",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "75 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_legerdemain-gloves",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Рукавички фокусника",
+        "name_en": "Legerdemain Gloves",
+        "text_uk": "Поки ви носите обидві ці рукавички, раз на хвилину ви можете телепортувати предмет, не більший за кинджал, з однієї руки в іншу.\n\nРукавички можуть телепортувати предмет і далі, але при цьому їхня магія назавжди вичерпується. Коли ви носите одну рукавичку, а інша істота в межах 120 футів носить другу, ви можете телепортувати предмет, не більший за кинджал, у руку істоти, що носить другу рукавичку. Якщо ви це робите, рукавички висихають і тріскаються, втрачаючи магію й стаючи звичайними предметами.\n\n**Компоненти для виготовлення:** Рукавички, які сценічний фокусник носив щонайменше на одній виставі",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "95 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_library-scarf",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Бібліотечний шарф",
+        "name_en": "Library Scarf",
+        "text_uk": "Бібліотечний шарф має вигляд простого вовняного шарфа будь-якого кольору чи візерунка, які обрав його творець. Коли ви бонусною дією вимовляєте його командне слово й витрачаєте 1 заряд, шарф магічно зігріває вас 2 години, даючи затишок і захист від холоду аж до морозу (за суворішого холоду кожен заряд утеплює вас на 1 годину.)\n\nУ скрутних обставинах шарф може дати вагоміший захист. Коли ви отримуєте урон холодом, ви можете реакцією витратити 3 заряди й отримати опір холоду до кінця раунду.\n\nШарф має 3 заряди й відновлює 1d3 заряди щодня на світанку. Якщо ви витрачаєте останній заряд, киньте d20. Якщо випаде 5 або менше, шарф втрачає магію й стає звичайним предметом.\n\n**Компоненти для виготовлення:** Шарф, сплетений і подарований коханою людиною",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_liquid-luck",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Рідка удача",
+        "name_en": "Liquid Luck",
+        "text_uk": "У цьому оздобленому флаконі — рідина, що мерехтить перламутровими відтінками. Випивши це зілля, протягом наступних 24 годин ви маєте перевагу щоразу, коли кидаєте d20.\n\n**Компоненти для виготовлення:** Подрібнений місячний камінь, останній подих шукача пригод, що помер від старості",
+        "data": {
+          "item_type": "potion",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "55 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_listening-quills",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Пера-слухачі",
+        "name_en": "Listening Quills",
+        "text_uk": "Коли ви бонусною дією вимовляєте командне слово й витрачаєте 1 заряд, це перо оживає й записує все, що каже ціль, яку ви чуєте в межах 60 футів. Перо припиняє записувати через 1 годину, коли ціль віддаляється від нього більш ніж на 60 футів, мовчить понад 10 хвилин або коли закінчується поверхня для письма.\n\nКоли ви вимовляєте інше командне слово й витрачаєте всі 3 заряди, ви дією жбурляєте його в ціль, яку бачите в межах 10 футів. Протягом 1 хвилини перо атакує раз за раунд наприкінці вашого ходу. Воно має бонус +2 до атаки й у разі влучання завдає 1d4 колотого урону. Коли на кидку атаки пером у вас випадає 1, воно втрачає магію й стає звичайним предметом. Інакше воно падає на землю, коли його ціль відійшла більш ніж на 15 футів або стала недієздатною.\n\nПеро має 3 заряди й відновлює 1d3 заряди щодня на світанку.\n\n**Компоненти для виготовлення:** Позолочене воронове перо, яким ретельно записали щонайменше 20 годин академічних декламацій",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "150 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_lockpicks-of-memory",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Відмички пам’яті",
+        "name_en": "Lockpicks of Memory",
+        "text_uk": "Ці відмички сіпаються у ваших руках, коли опиняються в межах 5 футів від замка, який ними відмикали протягом останнього року. Ви можете використати ці відмички й дію, щоб відімкнути будь-який замок, який відмички вже колись відмикали.\n\nКрім того, ви можете повністю вичерпати магію відмичок, щоб позичити навичку чи спогад у попереднього власника. Ви можете або переглянути 10 хвилин спогадів попереднього власника (з того проміжку часу, коли відмички були в нього), або на 10 хвилин отримати одне володіння навичкою, інструментом чи мовою попереднього власника. Коли цей час минає, відмички розсипаються іржею на ніщо.\n\n**Компоненти для виготовлення:** Злодійські інструменти, використані щонайменше в одній крадіжці зі зламом",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_long-fang-of-the-moon",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Довге ікло місяця",
+        "name_en": "Long Fang of the Moon",
+        "text_uk": "Ви отримуєте бонус +3 до кидків атаки й урону, зроблених цим посрібленим довгим мечем.\n\nАтаки зброєю завдають істотам додаткових 2d6 променистого урону. Коли ви влучаєте цією зброєю в перевертня, він робить рятівний кидок Статури з КС 30. У разі провалу він повертається до своєї первісної форми, і ви можете не дати перевертню перетворюватися до 10 хвилин.\n\n**Компоненти для виготовлення:** Камінь із місяця",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Довгий меч",
+          "group": null,
+          "cost": "55 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_lucky-halfling-foot",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Щаслива ступня напіврослика",
+        "name_en": "Lucky Halfling Foot",
+        "text_uk": "Цю волохату ступню гуманоїда хімічно законсервовано й почеплено як підвіску на простий ланцюжок-намисто. Щоразу, коли на кидку атаки, перевірці характеристики чи рятівному кидку у вас випадає 1, поки ви носите це намисто, ви можете перекинути й мусите використати новий результат. Перекинувши так, ви не можете зробити це знову протягом 24 годин. Крім того, напіврослики моторошно відчувають цей жахливий трофей, навіть коли його сховано. Поки ви носите це намисто, ви маєте заваду на перевірки Харизми (Переконання), щоб вплинути на напівросликів.\n\nКрім того, ці смертні рештки можна належно поховати чи спалити за похоронним обрядом напівросликів, що триває 1 годину. До 8 присутніх істот отримують натхнення.\n\n**Компоненти для виготовлення:** Ступня напіврослика, що помер від старості",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "115 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_luminescent-gum",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Люмінесцентна жуйка",
+        "name_en": "Luminescent Gum",
+        "text_uk": "Цю солону жувальну гумку роблять із соку глибоководної рослини й зазвичай зберігають у мушлі. Щоб задіяти її, ви мусите дією жувати гумку. Посередині вашого чола з’являється невелика ґуля й починає світитися. Будь-яка темрява в межах 120 футів стає тьмяним світлом, а будь-яке тьмяне світло в тих самих межах — яскравим світлом. Ефект триває 1 годину, після чого гумка втрачає свої магічні властивості. Смак самої гумки на любителя, і коли ви вперше її жуєте, ви мусите зробити перевірку Статури з КС 10, інакше на раунд стаєте приголомшеним, бо вас нудить. Виблювану гумку можна підібрати й використати знову, але щоразу, як її використовують повторно, тривалість, що лишилася, зменшується вдвічі.\n\nЛюмінесцентну жуйку зазвичай знаходять в’язками по 6 чи 12 мушель.\n\n**Компоненти для виготовлення:** Губки, зібрані на абісальних рівнинах на дні океану",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "200 зм за жуйку",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mace-of-smiting",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Булава кари (A5E)",
+        "name_en": "Mace of Smiting (A5E)",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цією магічною зброєю. Бонус зростає до +3, якщо ви атакуєте цією зброєю конструкта.\n\nКоли ви атакуєте цією зброєю й на кидку випадає 20, ви завдаєте цілі додаткових 2d6 дробильного урону або додаткових 4d6 дробильного урону, якщо ціль — конструкт. Якщо цей урон знижує хіти конструкта до 25 або менше, ціль знищено.\n\n**Компоненти для виготовлення:** Гілка трента",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "Булава",
+          "group": null,
+          "cost": "5 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_madam-yolandas-prison",
+      "kind": "item",
+      "draft": {
+        "name_uk": "В’язниця мадам Йоланди",
+        "name_en": "Madam Yolanda’s Prison",
+        "text_uk": "У цьому червоному рубіні — дух ельфійської архімагині на ім’я мадам Йоланда. Розпізнавання рубіна змушує мадам Йоланду з’явитися. Мадам Йоланда використовує статистику архімага, що вільно володіє спільною й ельфійською мовами. Оповідач випадково визначає її ставлення до істоти, що її знайшла, кинувши кістку за таблицею «В’язниця мадам Йоланди».\n\n**Таблиця: В’язниця мадам Йоланди**\n\n| d100 | Ефект |\n|---|---|\n| 1–10 | Мадам Йоланду тяжко ображає те, що її знайшли, і вона атакує. Якщо її перемогти, рубін стає бездіяльним, і його можна продати щонайбільше за 1 500 зм. |\n| 11–90 | Мадам Йоланда 1 годину допомагає істоті, а тоді повертається в самоцвіт (вона повертається, щоб допомогти знову, лише якщо під час наступних використань цього предмета випаде результат 1–5). |\n| 91–100 | Мадам Йоланда дає істоті, що тримає її самоцвіт, два незвичайні магічні предмети. Після цього рубін стає бездіяльним, і його можна продати щонайбільше за 1 500 зм. |\n\n**Компоненти для виготовлення:** Великий рубін",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "5 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_magic-mirror",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Магічне дзеркало",
+        "name_en": "Magic Mirror",
+        "text_uk": "*Незвичайний (потребує настроювання; ціна 300 зм), рідкісний (потребує настроювання; ціна 3 000 зм) або дуже рідкісний (ціна 10 000 зм)*\n\nМагічні дзеркала бувають трьох розмірів.\n\n**Кишенькове (незвичайне).** Ви можете використовувати дзеркало як осередок чарування. Дією ви можете зазирнути в дзеркало й зачарувати *ворожбу*. Коли ви це робите, ваше відображення шепоче відповіді на ваші запитання. Використавши цю властивість двічі, її не можна використати знову до наступного світанку, коли вона відновлює всі витрачені використання.\n\n**Ручне (рідкісне)**. Ви можете використовувати дзеркало як осередок чарування. Дією ви можете зазирнути в дзеркало й зачарувати *ворожбу* або *ворожіння*. Коли ви це робите, ваше відображення шепоче відповіді на ваші запитання. Щойно ви зачарували дзеркалом *ворожбу* чи *ворожіння*, дзеркалом не можна зачарувати це закляття знову до наступного світанку.\n\n**Настінне (дуже рідкісне).** Поки це громіздке дзеркало надійно закріплене на стіні, ви можете дією зазирнути в дзеркало й зачарувати *спілкування*, *контакт з іншим планом,* або *ворожіння*. Коли ви це робите, ваше відображення відповідає на ваші запитання. Використавши цю властивість двічі, її не можна використати знову до наступного світанку, коли вона відновлює всі витрачені використання.\n\nКрім того, ви можете дією пов’язати настінне дзеркало з іншим *магічним дзеркалом*, вимовивши ім’я власника іншого дзеркала. Коли ви це робите, ви починаєте розмову віч-на-віч, що може тривати до 10 хвилин. І ви, і власник іншого дзеркала чітко бачите обличчя одне одного, але жоден із вас не відчуває нічого з оточення іншого. Ви або власник іншого дзеркала можете бонусною дією завершити розмову раніше. Використавши цю властивість, її не можна використати знову до наступного світанку.\n\n**Компоненти для виготовлення:** Кістки давно померлого провидця, стерті на порох (незвичайне), срібло з лігва сфінкса (рідкісне), очищене скло з Астрального плану (дуже рідкісне)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "varies",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_manual-of-guardians",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Посібник вартових",
+        "name_en": "Manual of Guardians",
+        "text_uk": "Цей том сповнений арканних креслень і містичних настанов для створення певного виду вартового, якого обирає Оповідач або визначають випадково.\n\nКористуватися посібником важко, і будь-яка істота, що не має щонайменше двох комірок заклять 5-го рівня, отримує 6d6 психічного урону, коли намагається читати посібник.\n\nЩоб створити вартового, ви мусите без перерви працювати над вартовим потрібну кількість днів (як указано в таблиці «Посібник вартових»). У цей час посібник мусить бути у вас під рукою, і ви не можете відпочивати понад 8 годин на день. Крім того, ви мусите сплатити потрібну ціну матеріалів.\n\nКоли ви завершуєте створення голема, книжку поглинає містичне полум’я. Коли ви посипаєте його попелом із книжки, вартовий оживає під вашим контролем і слухається ваших усних наказів.\n\n**Таблиця: Посібник вартових**\n\n| d20 | Вартовий | Час | Ціна |\n|---|---|---|---|\n| 1–5 | Глиняний | 30 днів | 65 000 зм |\n| 6–17 | М’ясний | 60 днів | 50 000 зм |\n| 18 | Залізний | 120 днів | 100 000 зм |\n| 19–20 | Кам’яний | 90 днів | 80 000 зм |\n\n**Компоненти для виготовлення:** Вишуканий том у шкіряній палітурці, чорнило гігантського кальмара",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "16 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_marble-of-direction",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кулька напрямку",
+        "name_en": "Marble of Direction",
+        "text_uk": "Коли ви кладете цю кульку на рівну горизонтальну поверхню, як-от підлогу кімнати, кулька котиться в напрямку повітряних потоків навколо неї.\n\nДією ви можете вимовити командне слово кульки, кладучи її на рівну горизонтальну поверхню. Тоді кулька котиться до найближчого виходу з кімнати, де її покладено (незалежно від повітряних потоків), і зрештою зупиняється біля виходу. Після цього кулька стає звичайним предметом.\n\n**Компоненти для виготовлення:** Кулька, яку загубила дитина",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mask-of-the-white-stag",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Маска білого оленя",
+        "name_en": "Mask of the White Stag",
+        "text_uk": "Поки ви носите цю маску, ви отримуєте темний зір у межах 90 футів. Якщо ви вже маєте темний зір, його дистанція збільшується на 60 футів.\n\nМаска дає вам додаткові сили, поки ви на полюванні. Ви отримуєте кість експертизи на перевірки Поводження з тваринами, Природи й Виживання, які робите, поки активно вистежуєте чи полюєте.\n\n**Компоненти для виготовлення:** Серце білого оленя",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "4 950 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_maternal-cameo",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Материнська камея",
+        "name_en": "Maternal Cameo",
+        "text_uk": "Поки ви носите цю камею, ви отримуєте кість експертизи на рятівні кидки проти страху.\n\nКоли ви проносите камею 24 години, обличчя, вирізьблене на ній рельєфом, магічно змінюється й стає схожим на обличчя вашої рідної матері. Коли камею знищують, з’являється дух людини, вирізьбленої на камеї, якщо ця людина мертва (якщо вона ще жива, знищення камеї не має ефекту.) Дух лишається до 10 хвилин. У цей час дух може говорити, але інакше не здатен впливати на Матеріальний план.\n\n**Компоненти для виготовлення:** Родинна реліквія",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "90 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_memory-leaf",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Листок пам’яті",
+        "name_en": "Memory Leaf",
+        "text_uk": "Неоціненно цінний, цей срібний листок упав із Дерева пам’яті й містить психічний відбиток живої істоти, з якою колись був пов’язаний. На нього можна настроїтися, лише притиснувши до чола, і його часто вплітають у тканий обруч.\n\n### Легенди й перекази\n\nУспішна перевірка Магії чи Історії розкриває таке:\n\n**КС 15** Це *Листок пам’яті*, що впав із Дерева пам’яті в давноминулі віки.\n\n**КС 18** Іноді ті, хто носить листок, відчувають тих, хто носив його раніше.\n\n**КС 21** Листок може давати знання про стародавній світ.\n\n### Властивості артефакту\n\n*Листок пам’яті* має одну малу вигоду артефакту. Коли ви настроюєтеся на листок, є 50% шанс, що ви виявите малу ваду артефакту.\n\nІноді вигода й вада відображають колишню особистість, і ви можете перейняти ці риси, поки настроєні на листок.\n\n### Магія\n\nПоки цей листок притиснутий до вашого чола, ви можете зачарувати *знання легенд*, щоб поставити психічному відбитку в листку одне запитання про стародавній світ. Використавши цю властивість 3 рази, її не можна використати знову до наступного світанку.\n\n**Компоненти для виготовлення:** Унікальний (не виготовляється)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_message-stones",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Камені послань",
+        "name_en": "Message Stones",
+        "text_uk": "*Камені послань* — пара невеликих гладеньких каменів, вирізаних із двох половин однієї скелі. Торкаючись одного з каменів, ви можете дією зачарувати *послання*, обравши ціллю істоту, що має при собі другий камінь. Закляття чарується, лише якщо істота тримає парний камінь або камінь інакше торкається її шкіри.\n\nЩойно ви використали один із каменів, камені не можна використати знову до наступного світанку. Якщо один із парних каменів знищено, другий втрачає свої магічні властивості.\n\n**Компоненти для виготовлення:** Річковий камінь, обкатаний природою",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "450 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_message-whistle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Свисток повідомлень",
+        "name_en": "Message Whistle",
+        "text_uk": "Якщо дмухнути в цей свисток, він не видає чутного звуку. Дією ви можете легенько дмухнути у свисток, щоб зачарувати заговір *повідомлення* без жодних інших компонентів закляття. Використавши свисток, його не можна використати знову 7 днів.\n\nКрім того, ви можете дією щосили дмухнути у свисток, щоб зачарувати *послання* без жодних інших компонентів закляття. Коли ви чаруєте *послання* так, ваше повідомлення може містити лише 10 слів, і є 10-відсотковий шанс, що повідомлення не дійде (навіть якщо ви на одному плані існування з одержувачем). Після цього свисток руйнується у спалаху іскор.\n\n**Компоненти для виготовлення:** Позолочене перо літнього яструба-посланця",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "95 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_meteorological-map",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Метеорологічна мапа",
+        "name_en": "Meteorological Map",
+        "text_uk": "На обкладинці цієї книжки — проста контурна мапа світу. Якщо написати на одній із її чистих сторінок назву певного місця (не більшого за невелике містечко), книжка магічно виписує опис поточної погоди там у 50 слів. Опис цілком заповнює цю сторінку книжки.\n\nКнижка має 25 чистих сторінок. Сторінки не можна стерти чи інакше відв’язати від їхнього місця, щойно назву місця записано.\n\n**Компоненти для виготовлення:** Повітря з Плану Повітря, гарний том у шкіряній палітурці, жарина з Плану Вогню",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_midnight-pearls",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Опівнічні перли",
+        "name_en": "Midnight Pearls",
+        "text_uk": "Ці сережки завжди здаються вологими й наповнюють повітря поруч ледь відчутним присмаком морської води. Щоб носити сережки, не потрібно проколювати вуха: якщо прикласти їх до мочок, вони самі пристають до шкіри.\n\nВи можете дією розтрощити одну із сережок, щоб створити хмару магічної темряви радіусом 5 футів. Протягом наступних 1d4 раундів радіус хмари щораунду збільшується на 10 футів. Тоді хмара зникає.\n\n**Компоненти для виготовлення:** Подрібнений перламутр, занурений в океан глибше, ніж сягає сонячне світло",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "95 зм за кожну",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mindrazor",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Бритва розуму",
+        "name_en": "Mindrazor",
+        "text_uk": "Ви отримуєте бонус +3 до кидків атаки й урону, зроблених цією магічною зброєю.\n\nКоли ви влучаєте в істоту атакою зброєю *Бритвою розуму*, ви завдаєте цілі додаткових 2d6 психічного урону. Коли на кидку атаки цією зброєю у вас випадає 20, ціль також стає спантеличеною на 1 хвилину. Наприкінці кожного свого ходу ціль може зробити рятівний кидок Інтелекту з КС 15 і в разі успіху припиняє ефект.\n\nВи можете дією попрацювати *Бритвою розуму* над спогадами стриманої чи недієздатної істоти в межах 5 футів (як закляття *зміна пам’яті*, зачароване на 9-му рівні). Використавши цю властивість, її не можна використати знову до наступного світанку.\n\n**Компоненти для виготовлення:** Склоподібний мозок",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Кинджал",
+          "group": null,
+          "cost": "100 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mirror-shield",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Дзеркальний щит",
+        "name_en": "Mirror Shield",
+        "text_uk": "Поки ви тримаєте цей щит, ви маєте опір променистому урону. Щит має 3 заряди й відновлює 1d3 витрачені заряди на світанку. Коли істота, яку ви бачите в межах 60 футів, чарує закляття, і ви — єдина ціль закляття, ви можете реакцією витратити 1 заряд, щоб зачарувати *контрзакляття* на рівні, що дорівнює вашому бонусу майстерності (мінімум 3-й рівень). Якщо ви успішно протидієте закляттю, то замість того, щоб закляття не вдалося, ви можете спрямувати закляття назад у того, хто його чарує, з початковим рівнем закляття й тим самим бонусом атаки закляттям чи КС рятівного кидка від закляття.\n\n**Компоненти для виготовлення:** Дзеркало із сирого стихійного срібла з Плану Землі, викуване на Плані Вогню й відполіроване в сяйві Верхніх планів",
+        "data": {
+          "item_type": "shield",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "50 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mourning-medallion",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Жалобний медальйон",
+        "name_en": "Mourning Medallion",
+        "text_uk": "Цей медальйон висить на шнурку, сплетеному з волосся. Коли ваші хіти падають до 0, поки ви носите медальйон, перш ніж знепритомніти, ви можете реакцією поставити медальйону одне запитання, на яке він відповідає «так», «ні» або «невідомо». Медальйон відповідає правдиво, спираючись на спільне знання кожної істоти, яка будь-коли помирала. Коли ви використовуєте цю властивість, киньте d20. Якщо випаде 6 або більше, медальйон не можна використати так знову до наступного світанку. Якщо випаде 5 або менше, медальйон стає звичайною прикрасою.\n\nКрім того, коли ваші хіти падають до 0, але вас не вбито відразу, ви можете реакцією зірвати медальйон із його шнурка. Якщо ви це робите, натомість ваші хіти падають до 1, а медальйон стає звичайною прикрасою.\n\n**Компоненти для виготовлення:** Волосся, зрізане з мертвого гуманоїда, коли той був живий",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "135 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mug-of-warming",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Зігрівальний кухоль",
+        "name_en": "Mug of Warming",
+        "text_uk": "Будь-яка рідина, налита в цей кухоль, миттєво нагрівається до обпалювальної температури й лишається гарячою, навіть якщо її вилити. Кухоль не діє на жодні магічні рідини, налиті в нього.\n\nКухоль має 3 заряди й відновлює 1 витрачений заряд на світанку. Ви можете дією витратити 1 заряд і хлюпнути вміст кухля на квадрат 5 футів, перетворивши рідину на вогняну пожежу. Істоти й предмети в цій області роблять рятівний кидок Спритності з КС 10 і в разі провалу отримують 1d4 вогняного урону. Якщо ви витрачаєте останній заряд кухля, киньте d20. Якщо випаде 5 або менше, кухоль стає звичайним предметом.\n\n**Компоненти для виготовлення:** Кухоль, з якого щодня пили щонайменше одну зиму",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_necklace-of-hunger",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Намисто голоду",
+        "name_en": "Necklace of Hunger",
+        "text_uk": "Поки ви носите це намисто, ніщо, що ви їсте чи п’єте, не може вас заразити хворобою чи отруїти. Крім того, ви отримуєте атаку укусом. Коли ви здійснюєте беззбройний удар укусом, ви можете завдати 1d6 магічного колотого урону замість звичайного урону беззбройного удару.\n\nНарешті, ви можете без труднощів (і не зважаючи на смак) їсти будь-що органічне, що може помірно вміститися у ваш рот, і отримувати з цього поживу, наче з’їли звичайну страву.\n\n**Прокляття.** Ваша зовнішність і аура мають відтінок злоби й відчаю. Ви маєте заваду на перевірки Харизми, а звірі завжди ворожі до вас.\n\n**Компоненти для виготовлення:** Скам’янілі очі й зуби гуля",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "5 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_obsidian-butterfly-knife",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Обсидіановий ніж-метелик",
+        "name_en": "Obsidian Butterfly Knife",
+        "text_uk": "Ви отримуєте бонус +1 до кидків атаки й урону, зроблених цим кинджалом.\n\nВи можете дією змусити внутрішнє світло кинджала розгорітися. Це сяйво триває 1 хвилину або доки ви не завдасте кинджалом урону істоті. Коли ви влучаєте кинджалом в істоту, поки він сяє, ціль робить рятівний кидок Статури з КС 12. У разі провалу ціль отримує додаткові 3d6 некротичного урону й не може відновлювати хіти 1 хвилину. Якщо цей урон знижує хіти цілі до 0, ціль відразу помирає, а через 1d4 раунди її тіло вибухає роєм обсидіанових метеликів, які вщент розтерзують труп, лишаючи тільки серце. Кинджал не можна використати так знову, доки на нього не впаде світло нового сходу сонця.\n\n**Компоненти для виготовлення:** Серце фейської особи королівського роду",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Кинджал",
+          "group": null,
+          "cost": "11 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_oil-of-cosmetic-enhancement",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Олія косметичного покращення",
+        "name_en": "Oil of Cosmetic Enhancement",
+        "text_uk": "Якщо 10 хвилин втирати цю олію в предмет, менший за куб 5 футів, ви можете назавжди змінити зовнішній вигляд предмета. Ця зміна може змінити кольори предмета, додати хитромудрі візерунки або зробити так, щоб він зливався з оточенням. Олія не завдає жодних пошкоджень і не лишає слідів. Олія діє лише на немагічні предмети з природних матеріалів.\n\n**Компоненти для виготовлення:** Флакон есенції мімика",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_oil-of-slipperiness",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Олія ковзання (A5E)",
+        "name_en": "Oil of Slipperiness (A5E)",
+        "text_uk": "Ви можете 10 хвилин наносити цю олію на Середню або меншу істоту разом із її спорядженням. За кожну категорію розміру понад Середній потрібен один додатковий флакон. Істота, вкрита олією, отримує ефект закляття *свобода руху* на 2 години. Або ж ви можете дією вилити олію на землю поруч із собою, зробивши слизькою область квадратом 10 футів (як закляття *мастило*) на 8 годин.\n\n**Компоненти для виготовлення:** Слиз із гоблінського лігва",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "500 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_opera-goers-guise",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Личина оперомана",
+        "name_en": "Opera-Goer’s Guise",
+        "text_uk": "Поки ви носите цю маску, ви магічно розумієте будь-яку мову, якщо нею співають. Маска не діє на написані чи сказані слова.\n\n**Компоненти для виготовлення:** Програмки щонайменше трьох опер, написаних різними мовами",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "95 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_orb-of-chaotic-assault",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Сфера хаотичного нападу",
+        "name_en": "Orb of Chaotic Assault",
+        "text_uk": "Коли цю сферу використовують як імпровізовану зброю, вона розбивається від удару. Якщо сфера розбивається об істоту, один з опорів чи імунітетів істоти до урону (визначений випадково) слабшає на 1d6 + 1 раунд, після чого захист істоти повертається до звичайного. Імунітет істоти до типу урону змінюється на опір цьому типу урону, або ж істота втрачає свій опір. Успішна перевірка Інтелекту (Магія) з КС 15 після використання сфери розкриває, на який опір вона подіяла.\n\n**Компоненти для виготовлення:** Драконяча луска",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "3 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_orb-of-dragonkind",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Сфера драконів (A5E)",
+        "name_en": "Orb of Dragonkind (A5E)",
+        "text_uk": "Колись давно душі п’ятьох злих драконів вирвали з їхніх тілесних оболонок і ув’язнили за допомогою магії маги, що прагнули покласти край тиранії лихих крилатих зміїв. Кожну з них ув’язнено в кришталевій кулі 10 дюймів у поперечнику, вкритій хитромудрими написами, хоча коли закликають магію всередині, сфера роздувається вдвічі й світиться слабким світлом, що виказує колір луски, яка колись належала тому, що лишилося від істоти, яка тепер живе в ній.\n\nПоки ви настроєні на *Сферу драконів* і тримаєте її, ви можете дією вимовити командне слово й спробувати взяти під контроль драконячу душу всередині, зробивши перевірку Харизми з КС 15. У разі успіху ви контролюєте *Сферу драконів*, а в разі провалу стаєте нею зачарованим. Обидва ефекти тривають, доки ви не перестанете бути настроєним на сферу.\n\nПоки сфера вас зачаровує, ви не можете за власним бажанням припинити настроювання на неї. Крім того, сфера може вроджено будь-коли чарувати на вас *навіювання* (КС рятівного кидка 18), щоб змусити вас коїти лихі вчинки на її користь: мститися, здобути їй свободу, сіяти страждання й руїну, заохочувати поклоніння мерзенним драконячим божествам, збирати інші *сфери драконів* або що завгодно інше, що Оповідач вважатиме за доречне.\n\n### Легенди й перекази\n\nУспішна перевірка Магії чи Історії розкриває таке:\n\n**КС 15** Це *Сфера драконів*, артефакт, що має силу керувати драконами.\n\n**КС 20** Створили п’ять сфер, і кожна містить душу злого дракона.\n\n**КС 25** Сфера може скликати злих драконів, але насправді не керує ними.\n\n### Властивості артефакту\n\n*Сфера драконів* має дві малі вигоди артефакту, одну малу ваду артефакту й одну велику ваду артефакту.\n\n### Магія\n\nПоки ви контролюєте *Сферу драконів*, ви можете дією будь-коли чарувати *виявлення магії*. Ви також можете витратити 1 або більше зарядів, щоб зачарувати *виявлення магії* (без заряду), *денне світло* (1 заряд), *оберіг від смерті* (2 заряди), *лікування ран* (версію 5-го рівня, 3 заряди) або *спостереження* (КС рятівного кидка 18; 3 заряди).\n\nСфера має 7 зарядів і відновлює 1d4 + 3 витрачені заряди щодня на світанку.\n\n### Поклик драконів\n\nПоки ви контролюєте *Сферу драконів*, ви можете дією надіслати телепатичне повідомлення в радіусі 40 миль. Злі дракони, які смертні й перебувають у цій області, змушені вирушити до сфери найшвидшим і найпрямішим шляхом, хоча вони можуть бути недружніми чи невдоволеними тим, що їх змусили відгукнутися на поклик. Використавши цю властивість, ви не можете використати її знову 1 годину.\n\n### Знищення сфери\n\nПопри скляний вигляд, *Сфера драконів* має імунітет до більшості типів урону (зокрема до драконячої зброї подиху й природних атак), але її можна знищити закляттям *розпад* або одним ударом зброї з магічним бонусом +3 до кидків атаки й урону.\n\n**Компоненти для виготовлення:** Унікальний (не виготовляється)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_orb-of-elsewhere",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Сфера деінде",
+        "name_en": "Orb of Elsewhere",
+        "text_uk": "Тримаючи сферу на Матеріальному плані, ви можете дією вимовити командне слово сфери, щоб відчинити портал у випадкове місце на плані, визначеному кидком за таблицею «Сфера деінде». Портал лишається відчиненим до наступного світанку або доки ви дією не вимовите командне слово сфери, щоб зачинити портал.\n\nЩойно портал зачинено, сфера лишається в точці входу на план призначення 24 години. До того часу ви можете дією знову відчинити портал до свого початкового місця на Матеріальному плані. Якщо наприкінці цього часу сферою не створили портал для повернення, вона телепортується у випадкове місце на своєму рідному плані (лишаючи всіх істот, що пройшли крізь портал, у пастці).\n\nПризначення сфери змінюється щодня на світанку, і портал, який вона створює, ніколи не веде в те саме місце двічі поспіль.\n\n**Таблиця: Сфера деінде**\n\n| d12 | План |\n|---|---|\n| 1 | План Повітря |\n| 2 | План Землі |\n| 3 | План Води |\n| 4 | План Вогню |\n| 5 | План Смерті |\n| 6 | План Життя |\n| 7 | План Простору |\n| 8 | План Часу |\n| 9 | Ефірний план |\n| 10 | Астральний план |\n| 11 | Сновидіння |\n| 12 | Похмурі Ворота |\n\n**Компоненти для виготовлення:** Кришталева куля, що побувала щонайменше на одному плані кожного типу",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "55 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_orb-of-the-dragon-breaker",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Сфера драконоборця",
+        "name_en": "Orb of the Dragon Breaker",
+        "text_uk": "Коли сферу використовують як імпровізовану зброю, вона розбивається від удару. Якщо сфера розбивається об істоту, імунітет чи опір цієї істоти до типу урону, пов’язаного з драконячою лускою, використаною для створення сфери (вогонь для луски червоного дракона, кислота для луски зеленого дракона й так далі), або слабшає від імунітету до типу урону до опору тому самому типу урону, або істота втрачає свій опір. Ефекти сфери тривають 1d6 + 1 раунд, після чого захист істоти повертається до звичайного.\n\n**Компоненти для виготовлення:** Драконяча луска",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "3 000 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_organizer-gremlin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ґремлін-секретар",
+        "name_en": "Organizer Gremlin",
+        "text_uk": "До цього записника додається крихітний ефірний ґремлін, який тримає дешеве перо й нетерпляче чекає ваших вказівок. Приблизно половина 120-сторінкової книжечки — чистий папір для чернеток, а друга половина — календар поточного року. Ґремлін записує все, що ви попросите, і навіть пише під диктовку, якщо попросити. Він також робить нагадування в календарі й обводить дати. Попри любов до письма, почерк у нього вельми поганий, він не розуміє нічого з того, що пише, і завжди робить помилки в будь-якому слові з трьох або більше складів. Щоб правильно зрозуміти будь-що, написане ґремліном, потрібна успішна перевірка Інтелекту з КС 10.\n\n**Компоненти для виготовлення:** Перо, що належало невдасі-писарю",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Ґремлін спорядження",
+          "group": null,
+          "cost": "90 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_osseous-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Кістяна броня",
+        "name_en": "Osseous Plate",
+        "text_uk": "Поки ви носите цю броню, ви отримуєте опір некротичному й отруйному урону, але отримуєте вразливість до дробильного урону. Бонусною дією ви можете змусити броню торохтіти, щоб отримати перевагу на наступну перевірку Залякування, яку робите проти гуманоїда до кінця свого ходу. В усьому іншому броня подібна до кольчуги, але ви не маєте завади на перевірки Скритності, поки її носите.\n\n**Компоненти для виготовлення:** Труп гуманоїда-коваля",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "Кольчужна сорочка",
+          "group": null,
+          "cost": "3 750 зм",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    }
+  ]
+}
