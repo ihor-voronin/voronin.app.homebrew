@@ -139,51 +139,13 @@
   text-align: left;
 }
 
-/* A result: the name links to the card over the whole row; the author's name is a link above it */
-.app-result {
-  position: relative;
-}
-
-.app-result:hover {
-  background: var(--surface-raised);
-}
-
-.app-result-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.app-result-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.app-result-link:focus-visible {
-  outline: none;
-}
-
-/* The ring on the overlay, so it rings the whole row without `:has()` */
-.app-result-link:focus-visible::after {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-}
-
-/* A taller tap target for the author's name: an inline box's padding does not move the line, and a long name still
-   wraps */
-.app-result-author {
-  position: relative;
-  z-index: 1;
-  padding-block: 6px;
-}
-
 @media (max-width: 520px) {
   .app-filter-grid {
     grid-template-columns: 1fr;
   }
 }
 
-/* «+ До бібліотеки»: the control and its error above the stretched card link, like the author's name, with the brand's
+/* «+ До бібліотеки»: the control and its error above the brand's stretched card link (`vo-row-link`), with the brand's
    focus ring; on a phone the row's end is a line of its own and the control keeps to its right */
 .app-result-save-wrap {
   position: relative;

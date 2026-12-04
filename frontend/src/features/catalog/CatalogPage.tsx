@@ -76,7 +76,7 @@ const authorHref = (handle: string): string => `/catalog${catalogQuery({ q: "", 
 function rowText(item: CatalogItem): ReactNode {
   const added = item.added != null && item.added >= ADDED_SHOWN_FROM ? `додали ${item.added}` : null;
   const author = item.author && item.author_handle ? (
-    <Link className="vo-link app-result-author" to={authorHref(item.author_handle)}>
+    <Link className="vo-link" to={authorHref(item.author_handle)}>
       {item.author}
     </Link>
   ) : (
@@ -160,9 +160,9 @@ function ResultRow({ item, labels, library }: { item: CatalogItem; labels: Previ
   const save =
     state !== "created" ? <LibraryButton id={item.id} describedBy={titleId} state={state} here={library.here} /> : null;
   return (
-    <li className="vo-row app-result">
+    <li className="vo-row vo-row-link">
       <span className="vo-row-main">
-        <a id={titleId} className="vo-row-title app-result-link" href={`/e/${encodeURIComponent(item.id)}`}>
+        <a id={titleId} className="vo-row-title" href={`/e/${encodeURIComponent(item.id)}`}>
           {item.name_uk}
         </a>
         <span className="vo-row-text">{rowText(item)}</span>
