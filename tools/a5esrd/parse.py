@@ -558,11 +558,15 @@ class _Parser:
         rows = [list(row) for row in table.rows if any(cell.strip() for cell in row)]
         if not rows:
             return
+        if table.header:  # the book repeats the header row inside a long table (Ioun Stones)
+            rows = [rows[0], *[row for row in rows[1:] if row != rows[0]]]
         previous = self.item.blocks[-1] if self.item.blocks else None
         continued = not table.header or rows[0] == (previous.rows[0] if isinstance(previous, _TableBlock) else None)
         if self.last_was_table and not caption and isinstance(previous, _TableBlock) and continued:
             if table.header:
                 rows = rows[1:]  # the header repeated after a column or page break
+            if previous.header:  # … or further down the next column (Ioun Stones)
+                rows = [row for row in rows if row != previous.rows[0]]
             if rows and not rows[0][0].strip() and previous.rows:
                 last = previous.rows[-1]
                 for index, cell in enumerate(rows[0]):

@@ -340,6 +340,28 @@ def test_tables_with_their_title_and_a_table_continued_in_the_next_column_is_one
     ]
 
 
+def test_a_header_row_the_book_repeats_inside_a_table_is_dropped():
+    blocks = [
+        line("Magic Items A–Z", size=20),
+        line("Ioun Stones", size=16),
+        line("*Wondrous item, rarity varies (requires attunement)*", indent=7),
+        table(
+            [
+                ["**TYPE**", "**COST**"],
+                ["**Absorption**", "10,000 gp"],
+                ["**TYPE**", "**COST**"],
+                ["**Strength**", "15,000 gp"],
+            ]
+        ),
+        table([["**Sustenance**", "525 gp"], ["**TYPE**", "**COST**"], ["**Wisdom**", "15,000 gp"]], header=False),
+    ]
+    [item] = parse(blocks).items
+    assert item.paragraphs == [
+        "| Type | Cost |\n|---|---|\n| **Absorption** | 10,000 gp |\n| **Strength** | 15,000 gp |"
+        "\n| **Sustenance** | 525 gp |\n| **Wisdom** | 15,000 gp |"
+    ]
+
+
 def test_a_table_pushed_past_the_next_items_heading_goes_back_to_the_item_its_caption_names():
     blocks = [
         line("Magic Items A–Z", size=20),
