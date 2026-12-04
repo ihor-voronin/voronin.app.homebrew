@@ -482,6 +482,12 @@
   padding-bottom: var(--space-2);
 }
 
+/* The brand's `.vo-table-wrap` has `contain: inline-size` (v0.18): the wrap takes the column's width itself, so a
+   flex parent can never shrink it to nothing; the table scrolls inside it */
+.app-level-table {
+  width: 100%;
+}
+
 .app-level-table td:nth-child(2) {
   min-width: 140px;
 }

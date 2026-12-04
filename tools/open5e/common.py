@@ -52,13 +52,16 @@ V1_SPELLS = "v1/spells"
 
 #: Open-licensed documents left out because their license notice could not be verified (Task 4, 2026-11-30): Open5e
 #: gives no Section 15 for them beyond «© Open Design LLC» (no title, no year), or a license the publisher does not
-#: state. Their English batches are kept in `content/open5e/_excluded/`, not imported.
+#: state; or, with the license verified, because nothing of them fits dnd-sheet (`bfrd`). Their English batches, if
+#: any, are kept in `content/open5e/_excluded/`, not imported.
 NO_NOTICE = {
     "deepmx": "Open5e's only notice is «© Open Design LLC»: no title or year; the spells' source books are not named",
     "wz": "Open5e's only notice is «© Open Design LLC»: no title or year; the Warlock issues are not named",
     "kp": "Open5e's only notice is «© Open Design LLC»: no title or year; the compiled books are not named",
     "open5e-2024": "no copyright notice of its own in Open5e's data (v1 has one for `open5e` only)",
-    "bfrd": "Open5e says CC-BY-4.0, Kobold Press's page says the ORC license; no wave-1 records either way",
+    "bfrd": "ORC for v0.2 (Open5e v1 `blackflag` Document.json; Kobold Press added CC-BY-4.0 only for later editions"
+    " in 2025, so v2's CC-BY label is unbacked); v2 lists no spells, items or feats for it, and its lineages and"
+    " classes are Black Flag's own system, not dnd-sheet's 5e-2014 (checked 2026-12-04)",
 }
 #: Not taken: the SRDs (dnd-sheet has them), creature-only books, Open5e's rules glossary and the icon set.
 EXCLUDED = (

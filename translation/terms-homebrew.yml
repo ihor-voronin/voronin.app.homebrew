@@ -166,7 +166,7 @@ terms:
   - маленький
   - невеликий
   context: Лише розмір істоти (Small creature, Small or smaller, розміру Малого — «малого розміру»). Звичайне small («невеликий
-    срібний ріг», «невелике скупчення») лишається «невеликий/маленький».
+    срібний ріг», «невелике скупчення», small clusters — «невеликими гронами» toh_erina) лишається «невеликий/маленький».
   note: dnd frontend/src/labels.ts SIZE_LABELS; про розмір істоти «Small or smaller» — «малий»; у звичайному значенні small
     — як у тексті
 - id: sizes.medium
@@ -575,6 +575,8 @@ terms:
   variants:
   - скутий
   - знерухомлений
+  context: Лише стан restrained. Опис «скута шарами льоду» (locked down by sheets of ice, spells-that-dont-suck_mass-freeze;
+    стан «стриманою» стоїть поруч) лишається.
   note: translation/glossary.uk.yml (dnd content/glossary.uk.yml)
 - id: conditions.stunned
   group: conditions
@@ -1095,6 +1097,8 @@ terms:
   uk: план (існування)
   variants:
   - площина
+  context: Лише план існування. Геометрична plane лишається «площиною» («сяючу площину сили у формі меча», plane of force,
+    spells-that-dont-suck_arcanists-sword).
   note: dnd content/translations/classes/texts-05.json («плані існування» 31×); «площина» лише в геометричному значенні
 - id: rules.demiplane
   group: rules
@@ -1308,7 +1312,8 @@ terms:
   variants:
   - стійкість
   context: «стійкість» — помилка там, де resistance означає опір урону. Legendary Resistance — «легендарна стійкість» (`rules.legendary-resistance`);
-    Undead Fortitude — «Стійкість нежиті»; resilience — «стійкість».
+    Undead Fortitude — «Стійкість нежиті»; resilience — «стійкість»; fortitude — «тимчасово змінити й знизити
+    стійкість істоти» (tdcs_way-of-the-cerulean-spirit); stability — «не порушуючи їхньої стійкості» (spells-that-dont-suck_form-of-stone).
   note: dnd content/translations/classes/texts-*.json («опір до» 78×); glossary combat.resistance
 - id: rules.magic-resistance
   group: rules
@@ -2495,7 +2500,7 @@ terms:
   variants:
   - спосіб життя
   context: «Спосіб життя» правильне там, де англійською way of life, а не рівень витрат (tdcs «your lifestyle of
-    deceiving-to-survive», toh_parfumier «changes to one's lifestyle»).
+    deceiving-to-survive» — «ваш спосіб життя — обманювати», toh_parfumier «changes to one's lifestyle» — «зміни у способі життя»).
   note: dnd content/translations/backgrounds/features-01, descriptions-01, 07 («скромному рівні життя», «комфортного рівня
     життя», «заможний рівень життя», «бідний рівень життя»); moderate, rich (A5E) — majority
 - id: backgrounds.supply
@@ -2557,6 +2562,8 @@ terms:
   variants:
   - наземний транспорт
   - водний транспорт
+  context: Лише володіння (land, water vehicles). Опис самого транспорту лишається (ground, waterborne vehicle) — «це
+    наземний транспорт», «це водний транспорт» (toh_instant-armored-vehicle).
   note: dnd labels.tools («транспорт (наземний)», «транспорт (водний)»), descriptions-06
 - id: srd_items.forgery-kit
   group: srd_items
@@ -2576,7 +2583,11 @@ terms:
   uk: поясний гаманець; гаманець
   variants:
   - мішечок
-  context: «Мішечок» правильне для мішечка з речами (письмове приладдя tdcs_lyceum-student, земля з могили a5e-gpg_haunted).
+  context: «Мішечок» правильне для мішечка з речами, не з монетами (small pouch), і для предмета Pouch (dnd-sheet
+    basic-rules-2014/item/pouch — «Мішечок») — письмове приладдя — «невеликий мішечок із пером» (tdcs_lyceum-student),
+    «Мішечок землі» з могили (a5e-gpg_haunted), «маленький сірий мішечок», «всередину мішечка», «перевернути мішечок»,
+    «вміст мішечка», «мішечок не можна використати» (vom_lodestone-caltrops), «маленькі мішечки й циліндри»
+    (vom_kobold-firework), «до паска чи мішечка» (a belt or pouch, vom_lucky-charm-of-the-monkey-king).
   note: dnd content/translations/backgrounds/equipment.json («поясний гаманець із 15 зм», «гаманець із 25 зм»)
 - id: srd_items.explorers-pack
   group: srd_items
@@ -4749,7 +4760,8 @@ spells:
   source_key: spells-that-dont-suck_spell-glyph
   variants:
   - чарівне накреслення
-  context: Лише назва закляття Spell Glyph. Загальне «a spell glyph» («чарівне накреслення» серед пасток) лишається.
+  context: Лише назва закляття Spell Glyph. Загальне «a spell glyph» серед пасток лишається («закляттям тривога, чарівне
+    накреслення», spells-that-dont-suck_detect-hazards).
 - en: Spiked Barricade
   uk: Барикада з шипів
   source_key: toh_spiked-barricade

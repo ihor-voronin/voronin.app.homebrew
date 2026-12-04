@@ -19,6 +19,7 @@ from tools.open5e.terms_report import (
     Batch,
     Record,
     Term,
+    TermCount,
     _Matcher,
     count_terms,
     english_pattern,
@@ -66,6 +67,16 @@ def report():
         ("втрачає свідомість", "втрачаєте свідомість"),
         ("прив’язаність", "прив’язаності"),
         ("Великий Древній", "великих древніх"),
+        # A masculine noun's і in its closed last syllable alternates with о or е.
+        ("простір", "простору"),
+        ("незайнятий простір", "незайняті простори"),
+        ("вільний простір", "вільному просторі"),
+        ("попіл", "попелу"),
+        ("камінь", "каменя"),
+        # A fleeting о or е drops out.
+        ("мішечок", "мішечка"),
+        ("мішечок", "мішечком"),
+        ("гаманець", "гаманця"),
     ],
 )
 def test_a_lemma_matches_its_word_forms(lemma, written):
@@ -84,6 +95,11 @@ def test_a_lemma_matches_its_word_forms(lemma, written):
         ("Уважність", "уважно"),
         ("невразливість", "невразлива"),
         ("закляттів", "закляття"),
+        ("простір", "прострілу"),
+        # A short stem keeps its vowel: «біс» is never «босий».
+        ("біс", "босий"),
+        ("мішечок", "мішка"),
+        ("інструмент", "інструмнта"),
     ],
 )
 def test_a_lemma_does_not_match_other_words(lemma, written):
@@ -437,3 +453,17 @@ def test_the_committed_report_is_current():
     assert rendered.encode("utf-8") == terms_report.REPORT.read_bytes(), (
         "content/open5e/terms-report.md is stale: run `uv run python -m tools.open5e.terms_report`"
     )
+
+
+def test_a_report_with_no_differences_says_so_instead_of_an_empty_table():
+    text = terms_report.render([], "")
+    assert "Розбіжностей немає: кожен термін стоїть у каноні." in text
+    assert "| # | Термін |" not in text
+
+
+def test_a_report_with_no_differences_has_no_empty_term_section_and_shows_what_was_kept():
+    small = Term("sizes.small", "Small", "Small", "малий", ("невеликий",), "«невеликими гронами»", "terms", "sizes")
+    plane = Term("rules.plane", "plane", "plane", "план", ("площина",), "", "terms", "rules")
+    text = terms_report.render([TermCount(small, records=3, canon=4, left=2), TermCount(plane, records=1)], "")
+    assert "## За термінами" not in text
+    assert "Варіант лишено за context (слово в іншому значенні): Small — 2×." in text
