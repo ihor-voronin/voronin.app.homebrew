@@ -263,6 +263,7 @@
           "duration": "Instantaneous",
           "classes": [
             "cleric",
+            "paladin",
             "wizard"
           ],
           "at_higher_levels": "The spell restores 2d8 + 10 hit points at 4th level, 3d8 + 15 at 6th level, and 4d8 + 20 at 8th level."
@@ -507,7 +508,8 @@
           "duration": "1 hour",
           "classes": [
             "bard",
-            "cleric"
+            "cleric",
+            "paladin"
           ],
           "at_higher_levels": null
         },
@@ -752,6 +754,7 @@
           "classes": [
             "bard",
             "cleric",
+            "paladin",
             "wizard"
           ],
           "at_higher_levels": null

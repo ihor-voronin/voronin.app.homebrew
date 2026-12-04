@@ -1567,7 +1567,8 @@ def test_ogl_section_15_quotes_every_ogl_documents_notice():
     ogl = read(LICENSES / "OGL-1.0a.md")
     section_15 = ogl[ogl.index("15. COPYRIGHT NOTICE") : ogl.index("END OF LICENSE")]
     ogl_documents = [key for key in INCLUDED if HEADINGS["OGL-1.0a"] in read(LICENSES / f"{key}.md")]
-    assert sorted(ogl_documents) == ["deepm", "open5e", "tdcs", "toh", "vom"]
+    # deepmx, wz and kp since the owner's decision of 2026-12-04: their notice «© Open Design LLC», as Open5e gives it
+    assert sorted(ogl_documents) == ["deepm", "deepmx", "kp", "open5e", "tdcs", "toh", "vom", "wz"]
     for key in ogl_documents:
         notice = read(LICENSES / f"{key}.md").split(HEADINGS["OGL-1.0a"] + "\n\n", 1)[1].split("\n", 1)[0]
         assert notice.strip(), key

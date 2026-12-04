@@ -16,7 +16,9 @@
           "range": "30 feet",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "ranger"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -26,7 +28,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_abrupt-hug"
@@ -48,7 +50,9 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -58,7 +62,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_avert-evil-eye"
@@ -80,7 +84,12 @@
           "range": "30 feet",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -90,7 +99,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_bardo"
@@ -112,7 +121,9 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "5 minutes",
-          "classes": null,
+          "classes": [
+            "warlock"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, you can extend the range by 10 feet for each slot level above 2nd."
         },
         "mechanics": null,
@@ -122,7 +133,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_battle-chant"
@@ -144,7 +155,12 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage increases by 1d6 for each slot level above 2nd."
         },
         "mechanics": null,
@@ -154,7 +170,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_bombardment-of-stings"
@@ -176,7 +192,9 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "1 day",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, you can target one additional group of plants or animals for each slot level above 4th."
         },
         "mechanics": null,
@@ -186,7 +204,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_charming-aesthetics"
@@ -208,7 +226,11 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -218,7 +240,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_child-of-light-and-darkness"
@@ -240,7 +262,9 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "24 hours",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -250,7 +274,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_commanders-pavilion"
@@ -272,7 +296,10 @@
           "range": "300 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -282,7 +309,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_devouring-darkness"
@@ -304,7 +331,12 @@
           "range": "10 feet",
           "components": "V, S, M",
           "duration": "6 hours",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": "If you cast this spell using a 9thlevel slot, the duration increases to 12 hours."
         },
         "mechanics": null,
@@ -314,7 +346,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_door-of-the-far-traveler"
@@ -336,7 +368,10 @@
           "range": "60 feet",
           "components": "V",
           "duration": "Special",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -346,7 +381,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_eternal-echo"
@@ -368,7 +403,11 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 6th level or higher, the staircase extends an additional 20 feet for each slot level above 5th."
         },
         "mechanics": null,
@@ -378,7 +417,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_ethereal-stairs"
@@ -400,7 +439,11 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -410,7 +453,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_exchanged-knowledge"
@@ -432,7 +475,9 @@
           "range": "Touch",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "warlock"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -442,7 +487,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_hedgehog-dozen"
@@ -464,7 +509,12 @@
           "range": "90 feet",
           "components": "S, M",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, you can target one additional creature for each slot level above 4th. The creatures must be within 30 feet of each other when you target them."
         },
         "mechanics": null,
@@ -474,7 +524,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_hypnagogia"
@@ -496,7 +546,10 @@
           "range": "60 feet",
           "components": "S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "wizard"
+          ],
           "at_higher_levels": "The spell's damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6)."
         },
         "mechanics": null,
@@ -506,7 +559,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_hypnic-jerk"
@@ -528,7 +581,10 @@
           "range": "100 feet",
           "components": "V, S, M",
           "duration": "Until dispelled",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -538,7 +594,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_inconspicuous-facade"
@@ -560,7 +616,9 @@
           "range": "50 feet",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "warlock"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, you animate or reassert control over two additional construct creatures for each slot level above 3rd (two creatures/level at 4th, three creatures/level at 5th). Each of the creatures must come from a different corpse."
         },
         "mechanics": null,
@@ -570,7 +628,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_march-of-the-dead"
@@ -592,7 +650,11 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "Up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -602,7 +664,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_mind-maze"
@@ -624,7 +686,11 @@
           "range": "90 feet",
           "components": "S, M",
           "duration": "24 hours",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -634,7 +700,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_mirror-realm"
@@ -656,7 +722,10 @@
           "range": "10 feet",
           "components": "S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "warlock"
+          ],
           "at_higher_levels": "You can affect two objects when you reach 5th level, three objects at 11th level, and four objects at 17th level."
         },
         "mechanics": null,
@@ -666,7 +735,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_obfuscate-object"
@@ -688,7 +757,9 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "1 hour/caster level",
-          "classes": null,
+          "classes": [
+            "warlock"
+          ],
           "at_higher_levels": "When you cast the spell using a slot of 4th level or higher, you can target one additional weapon or bundle of ammunition for each slot level above fourth."
         },
         "mechanics": null,
@@ -698,7 +769,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_order-of-revenge"
@@ -720,7 +791,12 @@
           "range": "30 feet",
           "components": "V, S, M",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -730,7 +806,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_pierce-the-veil"
@@ -752,7 +828,12 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -762,7 +843,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_pratfall"
@@ -784,7 +865,10 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -794,7 +878,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_putrescent-faerie-circle"
@@ -816,7 +900,10 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -826,7 +913,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_reassemble"
@@ -848,7 +935,10 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -858,7 +948,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_reciprocating-portal"
@@ -880,7 +970,9 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "8 hours",
-          "classes": null,
+          "classes": [
+            "warlock"
+          ],
           "at_higher_levels": "If you cast this spell using a spell slot of 6th level or higher, the duration is 24 hours. If you use a spell slot of 8th level or higher, a creature with immunity to lightning damage no longer has advantage on its saving throw. If you use a spell slot of 9th level or higher, the spell lasts until it is dispelled."
         },
         "mechanics": null,
@@ -890,7 +982,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_remove-insulation"
@@ -912,7 +1004,9 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "warlock"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, you can target +1 creature for each slot level above second."
         },
         "mechanics": null,
@@ -922,7 +1016,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_revenges-eye"
@@ -944,7 +1038,9 @@
           "range": "180 feet",
           "components": "V, S, M",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": "When you cast this spell using a 9th-level slot, an additional tree becomes a treant, the undergrowth deals an additional 1d6 bludgeoning damage, and the trees inflict an additional 2d6 bludgeoning damage."
         },
         "mechanics": null,
@@ -954,7 +1050,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_rise-of-the-green"
@@ -976,7 +1072,12 @@
           "range": "60 feet",
           "components": "S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "druid",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -986,7 +1087,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_rive"
@@ -1008,7 +1109,11 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "8 hours",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1018,7 +1123,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_shadow-adaptation"
@@ -1040,7 +1145,10 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1050,7 +1158,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_skull-road"
@@ -1072,7 +1180,9 @@
           "range": "25 feet",
           "components": "V, S, M",
           "duration": "Concentration + 1 round",
-          "classes": null,
+          "classes": [
+            "warlock"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1082,7 +1192,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_storm-of-axes"
@@ -1104,7 +1214,12 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1114,7 +1229,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_subliminal-aversion"
@@ -1136,7 +1251,9 @@
           "range": "10 feet",
           "components": "V, S, M",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "warlock"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1146,7 +1263,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_summon-clockwork-beast"
@@ -1168,7 +1285,12 @@
           "range": "30 feet",
           "components": "V, S, M",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st. The creatures must be within 30 feet of each other when you target them."
         },
         "mechanics": null,
@@ -1178,7 +1300,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_suppress-regeneration"
@@ -1200,7 +1322,11 @@
           "range": "Self",
           "components": "V",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1210,7 +1336,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_threshold-slip"
@@ -1232,7 +1358,9 @@
           "range": "30 feet",
           "components": "V, S, M",
           "duration": "1 year",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -1242,7 +1370,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_toxic-pollen"
@@ -1264,7 +1392,9 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "warlock"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of third level or higher, you can target +1 creature for each slot level above second."
         },
         "mechanics": null,
@@ -1274,7 +1404,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_vagrants-nondescript-cloak"

@@ -16,7 +16,12 @@
           "range": "Self",
           "components": "S, M",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, you can affect one additional creature for each slot level above 1st. The spell ends if you or any target of this spell attacks or casts a spell."
         },
         "mechanics": null,
@@ -112,7 +117,10 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "Permanent",
-          "classes": null,
+          "classes": [
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -208,7 +216,10 @@
           "range": "120 feet",
           "components": "V, S, M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, increase the depth of the pit by 10 feet for each slot level above 3rd."
         },
         "mechanics": null,
@@ -272,7 +283,9 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 9th level or higher, its duration is concentration, up to 1 hour."
         },
         "mechanics": null,
@@ -304,7 +317,10 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, one additional creature can be targeted for each slot level above 4th."
         },
         "mechanics": null,
@@ -368,7 +384,9 @@
           "range": "100 feet",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -400,7 +418,9 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 7th level or higher, its duration is concentration, up to 1 hour."
         },
         "mechanics": null,
@@ -432,7 +452,9 @@
           "range": "Self",
           "components": "V, S",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -464,7 +486,9 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -528,7 +552,9 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -560,7 +586,9 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -592,7 +620,11 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, increase the distance affected creatures are thrown into the air by 10 feet for each slot above 3rd."
         },
         "mechanics": null,
@@ -624,7 +656,9 @@
           "range": "10 feet",
           "components": "V, S, M",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 6th level or higher, you can specify a destination up to 100 years in the past for each slot level beyond 5th."
         },
         "mechanics": null,
@@ -656,7 +690,10 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "If the spell is cast with a 4th-level spell slot, it creates a +2 spear. A 6th-level spell slot creates a +3 spear."
         },
         "mechanics": null,
@@ -720,7 +757,9 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "Until dispelled",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -752,7 +791,10 @@
           "range": "Self",
           "components": "V, S, M (a pint of blood and a black sapphire worth at least 2,500 gp, which the spell consumes)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -784,7 +826,11 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -816,7 +862,12 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -848,7 +899,14 @@
           "range": "Touch",
           "components": "S",
           "duration": "Until dispelled",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -880,7 +938,10 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "3 rounds",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage you take at the start of each of your turns and the bonus damage you do both increase by 1 for each slot level above 2nd, and the duration increases by 1 round for each slot level above 2nd."
         },
         "mechanics": null,
@@ -912,7 +973,10 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,

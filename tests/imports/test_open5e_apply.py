@@ -368,7 +368,7 @@ def test_a_directory_skips_everything_under_excluded(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("source", "reason"),
     [
-        ({**SOURCE, "document_key": "kp"}, "немає тексту ліцензії OGL-1.0a документа kp"),  # excluded: no Section 15
+        ({**SOURCE, "document_key": "bfrd"}, "немає тексту ліцензії OGL-1.0a документа bfrd"),  # excluded: not taken
         ({**SOURCE, "license": "CC-BY-4.0"}, "немає тексту ліцензії CC-BY-4.0 документа deepm"),  # no such heading
         ({**SOURCE, "license": "ORC"}, "немає тексту ліцензії ORC документа deepm"),
     ],
@@ -376,12 +376,12 @@ def test_a_directory_skips_everything_under_excluded(tmp_path: Path) -> None:
 def test_a_record_whose_document_has_no_license_text_is_rejected(
     w: World, tmp_path: Path, source: dict, reason: str
 ) -> None:
-    code, out, _ = w.run(write(tmp_path / "a.uk.json", [record("x/kp/a", source=source), record("spells/deepm/b")]))
+    code, out, _ = w.run(write(tmp_path / "a.uk.json", [record("x/bfrd/a", source=source), record("spells/deepm/b")]))
 
     assert code == EXIT_REJECTED
-    assert f"  rejected x/kp/a: {reason}" in out
+    assert f"  rejected x/bfrd/a: {reason}" in out
     assert "created 1" in out
-    assert w.authoring.record(source_entry_id("x/kp/a")) is None
+    assert w.authoring.record(source_entry_id("x/bfrd/a")) is None
 
 
 def test_an_ogl_record_needs_the_ogl_text_too(w: World, tmp_path: Path) -> None:

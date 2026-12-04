@@ -13,6 +13,7 @@ to translate; a record whose parent is another Open5e record of the run has its 
   exception: it is another background, mapped as «<Name> (A5E)» (`A5E_RENAMED_SUFFIX`) with a note.
 - `skipped-dup`: another taken document has the same name; the one listed first in `INCLUDED` keeps it.
 - `unmappable`: the mapper cannot say it in homebrew's format (an unknown school, no level, …): listed with the reason.
+- `held`: it maps, but `HELD_OUT` keeps it out of the batches until the owner decides: listed with the reason.
 
 What the draft has no field for stays in the text (a reaction's trigger, an attunement's condition, per-level options
 when the book gives no higher-levels text); nothing is dropped without saying so in `tools/open5e/README.md`.
@@ -51,6 +52,7 @@ from tools.open5e.common import (
     DND_HAS,
     DND_NAMES,
     DND_PEOPLE,
+    HELD_OUT,
     INCLUDED,
     KINDS,
     OUT_DIR,
@@ -76,7 +78,7 @@ BATCH_SIZES = {"background": 20, "species": 20, "subclass": 10, CLASS: 1}
 #: An English draft may take half of the import's size limit: Ukrainian letters take two bytes in UTF-8.
 MAX_ENGLISH_BYTES = MAX_DRAFT_BYTES // 2
 
-STATUSES = ("mapped", "skipped-dnd", "skipped-dup", "unmappable")
+STATUSES = ("mapped", "skipped-dnd", "skipped-dup", "unmappable", "held")
 
 #: Two same-name records of different documents are one reprint (the later one skipped) when their texts are at
 #: least this alike (`difflib` ratio) and their key facts (level and school, type and rarity, prerequisite) agree;
@@ -1444,6 +1446,7 @@ def map_records(
     book: SpellBook | None = None
     for kind in KINDS:
         if kind.category not in PINNED_NAME_KINDS and book is None:
+            _hold(outcomes)
             _skip_duplicates(outcomes)
             book = SpellBook(wave1_spells(outcomes))
         records = [
@@ -1463,9 +1466,19 @@ def map_records(
                 )
             by_key.setdefault(outcome.key, outcome)
             outcomes.append(outcome)
+    _hold(outcomes)
     _skip_duplicates(outcomes)
     _drop_orphans(outcomes, by_key)
     return outcomes
+
+
+def _hold(outcomes: list[Outcome]) -> None:
+    """A mapped record `HELD_OUT` names is held out of the batches (before the reprint check, so it keeps no other
+    record out, and before wave 1's spells are listed, so no subclass names a held spell); one that does not map
+    keeps its own outcome."""
+    for outcome in outcomes:
+        if outcome.status == "mapped" and outcome.key in HELD_OUT:
+            outcome.status, outcome.reason, outcome.record, outcome.note = "held", HELD_OUT[outcome.key], None, ""
 
 
 def _drop_orphans(outcomes: list[Outcome], by_key: dict[str, Outcome]) -> None:
@@ -1821,7 +1834,7 @@ def report(
     counts: dict[tuple[str, str], Counter] = defaultdict(Counter)
     for outcome in outcomes:
         counts[outcome.document, outcome.category][outcome.status] += 1
-    head = "| Document | Kind | Fetched | Mapped | Skipped (dnd-sheet) | Skipped (duplicate) | Unmappable |"
+    head = "| Document | Kind | Fetched | Mapped | Skipped (dnd-sheet) | Skipped (duplicate) | Unmappable | Held out |"
     lines = [
         "# Open5e import: mapping report",
         "",
@@ -1832,7 +1845,7 @@ def report(
         "## Counts",
         "",
         head,
-        "|---|---|---:|---:|---:|---:|---:|",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for category in CATEGORIES:
         for document in INCLUDED:
@@ -1849,6 +1862,7 @@ def report(
         ("skipped-dnd", "Skipped: dnd-sheet already has it"),
         ("skipped-dup", "Skipped: the same name in another taken document"),
         ("unmappable", "Unmappable"),
+        ("held", "Held out until the owner decides"),
     )
     for status, title in sections:
         found = [outcome for outcome in outcomes if outcome.status == status]

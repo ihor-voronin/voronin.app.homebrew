@@ -156,7 +156,8 @@ def test_charges_and_the_spells_they_cast(parsed):
         ({"name_en": "Prismatic Spray"}, {"charges": 7}, "own"),
     ]
     assert [grant["id"] for grant in effects["grants"]] == [f"spell-{n}" for n in range(1, 7)]
-    # Jeweled Fissure is in a document not taken (`_excluded`): neither dnd's nor a wave-1 spell, so a note.
+    # Jeweled Fissure is kp's (taken 2026-12-04), not yet translated: a wave-1 spell with no Ukrainian record is no
+    # ref the import could resolve (`spell_index`), so a note until kp is translated.
     assert any("(«jeweled fissure* (3 charges)»)" in note for note in staff["notes"])
     # «If you expend the last charge, roll a d20 …» stays for the agents (the sheet's text is Ukrainian).
     assert staff["coverage"] == "partial"

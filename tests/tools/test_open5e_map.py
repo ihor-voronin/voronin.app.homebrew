@@ -14,7 +14,17 @@ from homebrew.authoring.domain.entry import source_entry_id
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import parse_record
 from tools.open5e.backgrounds import BACKGROUND_FIXES, Choice, read_benefits
-from tools.open5e.common import DND_NAMES, INCLUDED, KIND_BY_ENDPOINT, V1_SPELLS, write_json
+from tools.open5e.common import (
+    DND_NAMES,
+    HELD_OUT,
+    INCLUDED,
+    KIND_BY_ENDPOINT,
+    NO_NOTICE,
+    OUT_DIR,
+    V1_DOCUMENTS,
+    V1_SPELLS,
+    write_json,
+)
 from tools.open5e.map import (
     A5E_RENAMED_SUFFIX,
     OWN_LANGUAGE_WORDS,
@@ -49,13 +59,6 @@ def recorded(endpoint: str) -> dict[str, dict]:
 
 
 SPELLS, ITEMS, FEATS = recorded("spells"), recorded("magicitems"), recorded("feats")
-
-
-@pytest.fixture(autouse=True)
-def _kp_taken(monkeypatch):
-    """The recorded fixtures use `kp` (left out since Task 4: no verifiable Section 15) as the compilation listed
-    last; the preference logic is the same for any document, so the tests take it back in."""
-    monkeypatch.setattr("tools.open5e.map.INCLUDED", (*INCLUDED, "kp"))
 
 
 def spell(key: str, **changes) -> dict:
@@ -678,6 +681,46 @@ def test_batches_hold_40_records_sorted_by_key_and_runs_are_stable(tmp_path: Pat
     assert {path: path.read_bytes() for path in out.rglob("*") if path.is_file()} == before
 
 
+def test_the_books_taken_on_2026_12_04_come_after_the_others_the_compilation_last():
+    """deepmx, wz and kp (owner's decision 2026-12-04): a name they share with a book taken before them stays that
+    book's (`INCLUDED` order), kp (a compilation) last; their spells' classes from Open5e v1 where v2 has none."""
+    assert INCLUDED[-3:] == ("deepmx", "wz", "kp")
+    assert INCLUDED.index("open5e") < INCLUDED.index("deepmx")
+    assert not {"deepmx", "wz", "kp"} & set(NO_NOTICE)
+    assert {key: V1_DOCUMENTS[key] for key in ("deepmx", "wz", "kp")} == {
+        "deepmx": "dmag-e",
+        "wz": "warlock",
+        "kp": "kp",
+    }
+
+
+def test_a_held_out_record_is_mapped_but_kept_out_of_the_batches(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr("tools.open5e.map.HELD_OUT", {"kp_ambush": "same name as `x`, other content"})
+    outcomes, out = run(tmp_path, spells=[SPELLS["kp_ambush"], SPELLS["deepm_benediction"]])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert (by_key["kp_ambush"].status, by_key["kp_ambush"].reason) == ("held", "same name as `x`, other content")
+    assert by_key["kp_ambush"].record is None
+    assert by_key["deepm_benediction"].status == "mapped"
+    assert not (out / "spell" / "kp-001.en.json").exists()
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "| kp | spell | 1 | 0 | 0 | 0 | 0 | 1 |" in report
+    assert "## Held out until the owner decides (1)" in report
+    assert "- `kp_ambush` Ambush: same name as `x`, other content" in report
+
+
+def test_a_record_held_out_that_would_not_map_keeps_its_own_outcome(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr("tools.open5e.map.HELD_OUT", {"a5e-ag_fireball": "held"})
+    outcomes, _ = run(tmp_path, spells=[SPELLS["a5e-ag_fireball"]])
+    assert outcomes[0].status == "skipped-dnd"
+
+
+def test_the_committed_report_holds_out_every_held_out_record():
+    """`HELD_OUT` names no record the last run did not hold out (a stale entry shows here)."""
+    report = (OUT_DIR / "report.md").read_text(encoding="utf-8")
+    held = report.split("## Held out until the owner decides", 1)[1].split("\n## ", 1)[0]
+    assert sorted(re.findall(r"^- `([^`]+)`", held, flags=re.M)) == sorted(HELD_OUT)
+
+
 def test_stale_english_batches_are_removed_translations_kept(tmp_path: Path):
     out = tmp_path / "out"
     stale, translated = out / "spell" / "gone-001.en.json", out / "spell" / "gone-001.uk.json"
@@ -694,10 +737,11 @@ def test_report_counts_per_document_and_kind(tmp_path: Path):
         feats=[FEATS["a5e-ag_ace-driver"]],
     )
     report = (out / "report.md").read_text(encoding="utf-8")
-    # document | kind | fetched | mapped | skipped (dnd-sheet) | skipped (duplicate) | unmappable
-    assert "| a5e-ag | spell | 3 | 1 | 1 | 0 | 1 |" in report
-    assert "| a5e-ag | feat | 1 | 1 | 0 | 0 | 0 |" in report
-    assert "| **all** | **spell** | **3** | **1** | **1** | **0** | **1** |" in report
+    # document | kind | fetched | mapped | skipped (dnd-sheet) | skipped (duplicate) | unmappable | held out
+    # (the last column since 2026-12-04, `HELD_OUT`)
+    assert "| a5e-ag | spell | 3 | 1 | 1 | 0 | 1 | 0 |" in report
+    assert "| a5e-ag | feat | 1 | 1 | 0 | 0 | 0 | 0 |" in report
+    assert "| **all** | **spell** | **3** | **1** | **1** | **0** | **1** | **0** |" in report
     assert "dnd-sheet `fixture`" in report
 
 
@@ -1067,7 +1111,7 @@ def test_species_and_subspecies_go_to_one_batch_with_the_parent_key(tmp_path: Pa
     assert malkin["source"]["url"] == "https://open5e.com/species/toh_malkin"
     assert "parent_key" not in records[0]
     report = (out / "report.md").read_text(encoding="utf-8")
-    assert "| toh | species | 6 | 5 | 0 | 0 | 1 |" in report
+    assert "| toh | species | 6 | 5 | 0 | 0 | 1 | 0 |" in report  # held out: the last column (2026-12-04)
 
 
 def test_species_batches_hold_20_records(tmp_path: Path):
@@ -1265,6 +1309,20 @@ def test_subclass_spells_find_this_runs_wave_1_spells(tmp_path: Path):
     outcomes, _ = run2(tmp_path, spells=spells, classes=[CLASSES["toh_hunt-domain"]])
     hunt = next(outcome for outcome in outcomes if outcome.key == "toh_hunt-domain")
     assert "spells neither" not in hunt.reason
+
+
+def test_a_held_out_spell_is_no_wave_1_spell_and_a_held_out_subclass_is_held(tmp_path: Path, monkeypatch):
+    spells = [wave1_spell(name.title(), key) for name, key in HUNT_SPELLS.items()]
+    monkeypatch.setattr("tools.open5e.map.HELD_OUT", {"deepm_bloodbound": "held"})
+    outcomes, _ = run2(tmp_path, spells=spells, classes=[CLASSES["toh_hunt-domain"]])
+    hunt = next(outcome for outcome in outcomes if outcome.key == "toh_hunt-domain")
+    assert hunt.status == "unmappable"
+    assert "bloodbound" in hunt.reason
+    monkeypatch.setattr("tools.open5e.map.HELD_OUT", {"toh_hunt-domain": "its batches are translated"})
+    outcomes, out = run2(tmp_path / "2", spells=spells, classes=[CLASSES["toh_hunt-domain"]])
+    hunt = next(outcome for outcome in outcomes if outcome.key == "toh_hunt-domain")
+    assert (hunt.status, hunt.reason) == ("held", "its batches are translated")
+    assert not (out / "subclass").exists() or not list((out / "subclass").glob("*.en.json"))
 
 
 def test_every_wave_2_batch_record_builds_once_its_refs_are_resolved(tmp_path: Path):

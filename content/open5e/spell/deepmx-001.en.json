@@ -616,6 +616,7 @@
             "bard",
             "cleric",
             "druid",
+            "paladin",
             "ranger",
             "warlock",
             "wizard"
@@ -1366,6 +1367,7 @@
           "duration": "1 minute",
           "classes": [
             "cleric",
+            "paladin",
             "warlock",
             "wizard"
           ],
@@ -1401,6 +1403,7 @@
           "components": "V, S",
           "duration": "1 round",
           "classes": [
+            "paladin",
             "wizard"
           ],
           "at_higher_levels": null

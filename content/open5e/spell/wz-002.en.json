@@ -16,7 +16,11 @@
           "range": "Self",
           "components": "V, S",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": "When casting this spell using a spell slot of 6th level, the damage from all effects of the spell increase by 1d6 for each slot level above 6th."
         },
         "mechanics": null,
@@ -26,7 +30,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_vengeful-panopy-of-the-ley-line-ignited"
@@ -48,7 +52,9 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -58,7 +64,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_who-goes-there"
@@ -80,7 +86,9 @@
           "range": "Self",
           "components": "V, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -90,7 +98,7 @@
         "document_key": "wz",
         "document_title": "Warlock Zine",
         "publisher": "Kobold Press",
-        "authors": "Wolfgang Baur and others",
+        "authors": "Woflgang Baur, others.",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/wz_zymurgic-aura"

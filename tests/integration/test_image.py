@@ -246,15 +246,15 @@ def test_import_command_in_a_one_off_container(stack: Stack, tmp_path: Path) -> 
 
     # A record of a document left out (no license text in the image): rejected by a dry run, before any write.
     left_out = import_batch()["records"][:1]
-    left_out[0].update(source_key="spells/kp/record-0")
-    left_out[0]["source"].update(document_key="kp", license="OGL-1.0a")
-    (tmp_path / "kp" / "spell").mkdir(parents=True)
-    (tmp_path / "kp" / "spell" / "kp-001.uk.json").write_text(json.dumps({"records": left_out}), encoding="utf-8")
-    checked = run_image(stack, "--rm", "--no-healthcheck", "-v", f"{tmp_path / 'kp'}:/import:ro", IMAGE,
+    left_out[0].update(source_key="spells/bfrd/record-0")
+    left_out[0]["source"].update(document_key="bfrd", license="OGL-1.0a")
+    (tmp_path / "bfrd" / "spell").mkdir(parents=True)
+    (tmp_path / "bfrd" / "spell" / "bfrd-001.uk.json").write_text(json.dumps({"records": left_out}), encoding="utf-8")
+    checked = run_image(stack, "--rm", "--no-healthcheck", "-v", f"{tmp_path / 'bfrd'}:/import:ro", IMAGE,
                         "python", "-m", "homebrew.imports.open5e", "apply", "--dry-run", "/import",
                         env=env)  # fmt: skip
     assert checked.returncode == 1, checked.stdout + checked.stderr
-    assert "rejected spells/kp/record-0: немає тексту ліцензії OGL-1.0a документа kp" in checked.stdout
+    assert "rejected spells/bfrd/record-0: немає тексту ліцензії OGL-1.0a документа bfrd" in checked.stdout
 
     # A takedown in the same container form: the entry leaves the catalog, its cards go.
     withdrawn = run_image(stack, "--rm", "--no-healthcheck", IMAGE, "python", "-m", "homebrew.imports.open5e",

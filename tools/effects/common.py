@@ -147,8 +147,9 @@ def number(word: str) -> int | None:
 @dataclass(frozen=True)
 class SpellIndex:
     """The spells an effect may name, by normalised English name: dnd's (`{"name_en": …}`, its own spelling) and the
-    wave-1 homebrew spells (`{"open5e": <source_key>}`, which the import resolves to the entry's id). dnd's spell
-    wins when both have the name; the SRD's names of dnd's spells (`Acid Arrow`) are dnd's too."""
+    wave-1 homebrew spells with a Ukrainian record (`{"open5e": <source_key>}`, which the import resolves to the
+    entry's id; an English-only spell is never imported, so `check` refuses a ref to it). dnd's spell wins when both
+    have the name; the SRD's names of dnd's spells (`Acid Arrow`) are dnd's too."""
 
     dnd: dict[str, str] = field(default_factory=dict)
     open5e: dict[str, str] = field(default_factory=dict)
@@ -181,9 +182,11 @@ def spell_index(spell_dir: Path = SPELL_DIR) -> SpellIndex:
         if normalise_name(name_en) in dnd:
             dnd.setdefault(normalise_name(srd), dnd[normalise_name(name_en)])
     open5e: dict[str, str] = {}
+    translated = translated_spell_keys(spell_dir)
     for path in sorted(spell_dir.glob(f"*{EN_SUFFIX}")):
         for record in read_json(path)["records"]:
-            open5e.setdefault(normalise_name(record["draft"]["name_en"]), record["source_key"])
+            if record["source_key"] in translated:  # not yet translated (deepmx, wz, kp in 2026-12): no ref, a note
+                open5e.setdefault(normalise_name(record["draft"]["name_en"]), record["source_key"])
     return SpellIndex(dnd, open5e)
 
 
