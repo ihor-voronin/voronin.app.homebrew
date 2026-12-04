@@ -1091,6 +1091,15 @@ terms:
     «Тіньовий план» — варіант у будь-якому відмінку.
   note: dnd має лише Shadowfell — «Царство тіней» (content/translations/spells/texts-10.json); план — «план» (як Матеріальний
     план); пакети 3:3 «Тіні»/«Тіней»
+- id: rules.ley-line
+  group: rules
+  en: ley line
+  uk: лей-лінія
+  variants:
+  - лінія сили
+  context: Префікс «лей-» пишеться через дефіс і в похідних словах і назвах («лей-енергія», «лей-сила», «Вищий
+    лей-імпульс», «Лей-збурення»); ley line magic — «магія лей-ліній».
+  note: хвиля Kobold Press (deepmx, kp, wz, 2026-12-04) одностайно; deepm_torrent-of-fire («в лей-лініях»)
 - id: rules.plane
   group: rules
   en: plane (of existence)
@@ -2364,6 +2373,8 @@ terms:
   uk: механічний
   variants:
   - заводний
+  context: «заводний» — помилка там, де clockwork означає «механічний». Winding Key — «Заводний ключ»
+    (deepmx_winding-key) — winding, ключ, що заводить механізм, а не clockwork.
   note: dnd content/translations/subclasses (Clockwork Soul — «Механічна душа»); пакети 21:18
 - id: monsters.werewolf
   group: monsters
@@ -2612,6 +2623,12 @@ spells:
 - en: Abhorrent Apparition
   uk: Огидне видіння
   source_key: deepm_abhorrent-apparition
+- en: Abrupt Hug
+  uk: Раптові обійми
+  source_key: wz_abrupt-hug
+- en: Absolute Command
+  uk: Абсолютне керування
+  source_key: deepmx_absolute-command
 - en: Accelerando
   uk: Акселерандо
   source_key: a5e-ag_accelerando
@@ -2664,12 +2681,18 @@ spells:
 - en: Althea’s Travel Tent
   uk: Мандрівний намет Алтеї
   source_key: deepm_altheas-travel-tent
+- en: Ambush
+  uk: Засідка
+  source_key: kp_ambush
 - en: Ambush Chute
   uk: Засадний жолоб
   source_key: toh_ambush-chute
 - en: Amplify Gravity
   uk: Посилення гравітації
   source_key: deepm_amplify-gravity
+- en: Amplify Ley Field
+  uk: Посилення лей-поля
+  source_key: deepmx_amplify-ley-field
 - en: Analyze Device
   uk: Аналіз пристрою
   source_key: deepm_analyze-device
@@ -2697,6 +2720,9 @@ spells:
 - en: Animal Transformation
   uk: Тваринне перетворення
   source_key: spells-that-dont-suck_animal-transformation
+- en: Animate Construct
+  uk: Оживлення конструкта
+  source_key: deepmx_animate-construct
 - en: Animate Ghoul
   uk: Оживлення гуля
   source_key: deepm_animate-ghoul
@@ -2706,6 +2732,9 @@ spells:
 - en: Animated Scroll
   uk: Оживлений сувій
   source_key: deepm_animated-scroll
+- en: Anomalous Object
+  uk: Аномальний предмет
+  source_key: deepmx_anomalous-object
 - en: Anticipate Arcana
   uk: Передбачення чар
   source_key: deepm_anticipate-arcana
@@ -2739,6 +2768,12 @@ spells:
 - en: Armored Formation
   uk: Броньований стрій
   source_key: toh_armored-formation
+- en: Armored Heart
+  uk: Броньоване серце
+  source_key: deepmx_armored-heart
+- en: Armored Shell
+  uk: Броньований панцир
+  source_key: deepmx_armored-shell
 - en: As You Were
   uk: Як було
   source_key: deepm_as-you-were
@@ -2769,6 +2804,9 @@ spells:
 - en: Auspicious Warning
   uk: Щасливе застереження
   source_key: deepm_auspicious-warning
+- en: Avert Evil Eye
+  uk: Відвернення пристріту
+  source_key: wz_avert-evil-eye
 - en: Avoid Grievous Injury
   uk: Уникнення тяжкого поранення
   source_key: deepm_avoid-grievous-injury
@@ -2784,9 +2822,18 @@ spells:
 - en: Bad Timing
   uk: Невчасність
   source_key: deepm_bad-timing
+- en: Banshee Wail
+  uk: Зойк банші
+  source_key: deepmx_banshee-wail
+- en: Bardo
+  uk: Бардо
+  source_key: wz_bardo
 - en: Batsense
   uk: Чуття кажана
   source_key: deepm_batsense
+- en: Battle Chant
+  uk: Бойовий спів
+  source_key: wz_battle-chant
 - en: Battle Mind
   uk: Бойовий розум
   source_key: toh_battle-mind
@@ -2813,6 +2860,9 @@ spells:
 - en: Beguiling Bet
   uk: Спокусливе парі
   source_key: deepm_beguiling-bet
+- en: Beguiling Gift
+  uk: Спокусливий дарунок
+  source_key: deepmx_beguiling-gift
 - en: Benediction
   uk: Бенедикція
   source_key: deepm_benediction
@@ -2913,6 +2963,9 @@ spells:
 - en: Blood Spoor
   uk: Кривавий слід
   source_key: deepm_blood-spoor
+- en: Blood Strike
+  uk: Кровний удар
+  source_key: kp_blood-strike
 - en: Blood Tide
   uk: Кривавий приплив
   source_key: deepm_blood-tide
@@ -2957,12 +3010,18 @@ spells:
 - en: Bolster Undead
   uk: Зміцнення нежиті
   source_key: deepm_bolster-undead
+- en: Bombardment of Stings
+  uk: Обстріл жалами
+  source_key: wz_bombardment-of-stings
 - en: Booster Shot
   uk: Підсилений постріл
   source_key: deepm_booster-shot
 - en: Boreas’s Breath
   uk: Подих Борея
   source_key: deepm_boreass-breath
+- en: Borrowing
+  uk: Позичання
+  source_key: deepmx_borrowing
 - en: Bottled Arcana
   uk: Магія в пляшці
   source_key: deepm_bottled-arcana
@@ -3017,6 +3076,9 @@ spells:
 - en: Call Shadow Mastiff
   uk: Виклик тіньового мастифа
   source_key: deepm_call-shadow-mastiff
+- en: Call the Hunter
+  uk: Поклик мисливця
+  source_key: deepmx_call-the-hunter
 - en: Calm Beasts
   uk: Заспокоєння звірів
   source_key: toh_calm-beasts
@@ -3068,12 +3130,21 @@ spells:
 - en: Chaotic World
   uk: Хаотичний світ
   source_key: deepm_chaotic-world
+- en: Charming Aesthetics
+  uk: Чарівна естетика
+  source_key: wz_charming-aesthetics
+- en: Child of Light and Darkness
+  uk: Дитя світла й темряви
+  source_key: wz_child-of-light-and-darkness
 - en: Chilling Words
   uk: Холодні слова
   source_key: deepm_chilling-words
 - en: Chronal Lance
   uk: Спис часу
   source_key: deepm_chronal-lance
+- en: Circle of Devestation
+  uk: Коло руйнування
+  source_key: deepmx_circle-of-devestation
 - en: Circle of Protection
   uk: Коло захисту
   source_key: spells-that-dont-suck_circle-of-protection
@@ -3109,6 +3180,9 @@ spells:
 - en: Closing In
   uk: Стискання
   source_key: deepm_closing-in
+- en: Cloying Darkness
+  uk: Липка темрява
+  source_key: deepmx_cloying-darkness
 - en: Cobra Fangs
   uk: Ікла кобри
   source_key: deepm_cobra-fangs
@@ -3124,6 +3198,9 @@ spells:
 - en: Command Objects
   uk: Наказ предметам
   source_key: spells-that-dont-suck_command-objects
+- en: Commander's Pavilion
+  uk: Шатро командувача
+  source_key: wz_commanders-pavilion
 - en: Compelled Movement
   uk: Примусовий рух
   source_key: deepm_compelled-movement
@@ -3166,6 +3243,9 @@ spells:
 - en: Conjure Herald
   uk: Виклик вісника
   source_key: spells-that-dont-suck_conjure-herald
+- en: Conjure Manabane Swarm
+  uk: Виклик манозгубного рою
+  source_key: kp_conjure-manabane-swarm
 - en: Conjure Minor Fiends
   uk: Виклик дрібних дияволів
   source_key: spells-that-dont-suck_conjure-minor-fiends
@@ -3210,6 +3290,9 @@ spells:
 - en: Corrosive Burst
   uk: Їдкий вибух
   source_key: spells-that-dont-suck_corrosive-burst
+- en: Cosmic Alignment
+  uk: Узгодження світил
+  source_key: deepmx_cosmic-alignment
 - en: Costly Victory
   uk: Дорога перемога
   source_key: deepm_costly-victory
@@ -3225,6 +3308,9 @@ spells:
 - en: Crown of Thorns
   uk: Терновий вінець
   source_key: toh_crown-of-thorns
+- en: Cruor of Visions
+  uk: Кров видінь
+  source_key: deepmx_cruor-of-visions
 - en: Crushing Curse
   uk: Нищівне прокляття
   source_key: deepm_crushing-curse
@@ -3243,6 +3329,9 @@ spells:
 - en: Curse of Dust
   uk: Прокляття пилу
   source_key: deepm_curse-of-dust
+- en: Curse of Formlessness
+  uk: Прокляття безформності
+  source_key: kp_curse-of-formlessness
 - en: Curse of Incompetence
   uk: Прокляття нездарності
   source_key: deepm_curse-of-incompetence
@@ -3328,6 +3417,9 @@ spells:
 - en: Deflect
   uk: Відхилення
   source_key: spells-that-dont-suck_deflect
+- en: Delay Passing
+  uk: Відстрочення відходу
+  source_key: kp_delay-passing
 - en: Delay Potion
   uk: Відстрочення зілля
   source_key: deepm_delay-potion
@@ -3361,6 +3453,9 @@ spells:
 - en: Devil Binding
   uk: Зв’язування диявола
   source_key: spells-that-dont-suck_devil-binding
+- en: Devouring Darkness
+  uk: Пожерлива темрява
+  source_key: wz_devouring-darkness
 - en: Dimensional Shove
   uk: Вимірний поштовх
   source_key: deepm_dimensional-shove
@@ -3385,6 +3480,9 @@ spells:
 - en: Divine Temple
   uk: Божественний храм
   source_key: spells-that-dont-suck_divine-temple
+- en: Doom of Ancient Decrepitude
+  uk: Рок прадавньої немочі
+  source_key: kp_doom-of-ancient-decrepitude
 - en: Doom of Blue Crystal
   uk: Рок блакитного кристала
   source_key: deepm_doom-of-blue-crystal
@@ -3409,6 +3507,12 @@ spells:
 - en: Doom of the Slippery Rogue
   uk: Рок слизького плута
   source_key: deepm_doom-of-the-slippery-rogue
+- en: Doom of Voracity
+  uk: Рок ненажерливості
+  source_key: kp_doom-of-voracity
+- en: Door of the Far Traveler
+  uk: Двері далекого мандрівника
+  source_key: wz_door-of-the-far-traveler
 - en: Douse Light
   uk: Гасіння світла
   source_key: deepm_douse-light
@@ -3550,12 +3654,21 @@ spells:
 - en: Essence Instability
   uk: Нестабільність сутності
   source_key: deepm_essence-instability
+- en: Eternal Echo
+  uk: Вічне відлуння
+  source_key: wz_eternal-echo
 - en: Ethereal Slip
   uk: Ефірний зсув
   source_key: spells-that-dont-suck_ethereal-slip
+- en: Ethereal Stairs
+  uk: Ефірні сходи
+  source_key: wz_ethereal-stairs
 - en: Evercold
   uk: Вічний холод
   source_key: deepm_evercold
+- en: Exchanged Knowledge
+  uk: Обмін знаннями
+  source_key: wz_exchanged-knowledge
 - en: Expose Weakness
   uk: Викриття слабкості
   source_key: spells-that-dont-suck_expose-weakness
@@ -3568,6 +3681,9 @@ spells:
 - en: Exsanguinating Cloud
   uk: Знекровлювальна хмара
   source_key: deepm_exsanguinating-cloud
+- en: Extract Foyson
+  uk: Видобуття поживної суті
+  source_key: deepmx_extract-foyson
 - en: Extract Knowledge
   uk: Вилучення знань
   source_key: deepm_extract-knowledge
@@ -3592,6 +3708,9 @@ spells:
 - en: Feather Travel
   uk: Пір’їнна подорож
   source_key: deepm_feather-travel
+- en: Feed the Worms
+  uk: Нагодувати хробаків
+  source_key: kp_feed-the-worms
 - en: Feint
   uk: Фінт
   source_key: toh_feint
@@ -3616,6 +3735,9 @@ spells:
 - en: Find Kin
   uk: Пошук рідні
   source_key: deepm_find-kin
+- en: Find the Flaw
+  uk: Пошук вади
+  source_key: deepmx_find-the-flaw
 - en: Fire Darts
   uk: Вогняні дротики
   source_key: deepm_fire-darts
@@ -3746,6 +3868,9 @@ spells:
 - en: Gear Barrage
   uk: Шестерінний обстріл
   source_key: deepm_gear-barrage
+- en: Gear Shield
+  uk: Шестерінний щит
+  source_key: deepmx_gear-shield
 - en: Ghost Lights
   uk: Примарні вогні
   source_key: spells-that-dont-suck_ghost-lights
@@ -3755,6 +3880,9 @@ spells:
 - en: Ghoul King’s Cloak
   uk: Плащ короля гулів
   source_key: deepm_ghoul-kings-cloak
+- en: Gift of Azathoth
+  uk: Дар Азатота
+  source_key: deepmx_gift-of-azathoth
 - en: Gird the Spirit
   uk: Зміцнення духу
   source_key: deepm_gird-the-spirit
@@ -3809,6 +3937,12 @@ spells:
 - en: Great Wave
   uk: Велика хвиля
   source_key: spells-that-dont-suck_great-wave
+- en: Greater Ley Protection
+  uk: Вищий лей-захист
+  source_key: kp_greater-ley-protection
+- en: Greater Ley Pulse
+  uk: Вищий лей-імпульс
+  source_key: deepmx_greater-ley-pulse
 - en: Greater Maze
   uk: Вищий лабіринт
   source_key: deepm_greater-maze
@@ -3820,6 +3954,12 @@ spells:
   source_key: deepm_green-decay
   variants:
   - зелений розпад
+- en: Gremlins
+  uk: Ґремліни
+  source_key: deepmx_gremlins
+- en: Grinding Gears
+  uk: Скрегіт шестерень
+  source_key: deepmx_grinding-gears
 - en: Grudge Match
   uk: Поєдинок ворогів
   source_key: deepm_grudge-match
@@ -3865,6 +4005,9 @@ spells:
 - en: Heartache
   uk: Серцевий біль
   source_key: deepm_heartache
+- en: Hearth Charm
+  uk: Оберіг вогнища
+  source_key: deepmx_hearth-charm
 - en: Heartstop
   uk: Зупинка серця
   source_key: deepm_heartstop
@@ -3874,9 +4017,15 @@ spells:
 - en: Heavenly Crown
   uk: Небесна корона
   source_key: deepm_heavenly-crown
+- en: Hedgehog Dozen
+  uk: Їжакова дюжина
+  source_key: wz_hedgehog-dozen
 - en: Hedren’s Birds of Clay
   uk: Глиняні птахи Гедрена
   source_key: deepm_hedrens-birds-of-clay
+- en: Hellforging
+  uk: Пекельне кування
+  source_key: deepmx_hellforging
 - en: Hematomancy
   uk: Гематомантія
   source_key: deepm_hematomancy
@@ -3889,6 +4038,9 @@ spells:
 - en: High Ground
   uk: Висота
   source_key: toh_high-ground
+- en: Hirvsth's Call
+  uk: Поклик Гірвста
+  source_key: kp_hirvsths-call
 - en: Hoarfrost
   uk: Паморозь
   source_key: deepm_hoarfrost
@@ -3900,6 +4052,9 @@ spells:
   source_key: deepm_hobble-mount
   variants:
   - сковування скакуна
+- en: Hod's Gift
+  uk: Дар Гьода
+  source_key: deepmx_hods-gift
 - en: Holy Fire
   uk: Святий вогонь
   source_key: spells-that-dont-suck_holy-fire
@@ -3918,6 +4073,12 @@ spells:
 - en: Hunting Stand
   uk: Мисливська засідка
   source_key: deepm_hunting-stand
+- en: Hypnagogia
+  uk: Гіпнагогія
+  source_key: wz_hypnagogia
+- en: Hypnic Jerk
+  uk: Гіпнічне здригання
+  source_key: wz_hypnic-jerk
 - en: Ice Fortress
   uk: Крижана фортеця
   source_key: deepm_ice-fortress
@@ -3945,6 +4106,9 @@ spells:
 - en: Imbue Element
   uk: Наділення стихією
   source_key: spells-that-dont-suck_imbue-element
+- en: Imbue Spell
+  uk: Вкладення закляття
+  source_key: deepmx_imbue-spell
 - en: Immolating Gibbet
   uk: Полум’яна шибениця
   source_key: toh_immolating-gibbet
@@ -3954,9 +4118,15 @@ spells:
 - en: Impending Ally
   uk: Прийдешній союзник
   source_key: deepm_impending-ally
+- en: Incantation of Lies Made Truth
+  uk: Заклинання брехні, що стає правдою
+  source_key: kp_incantation-of-lies-made-truth
 - en: Incinerate
   uk: Спопеляння
   source_key: spells-that-dont-suck_incinerate
+- en: Inconspicuous Facade
+  uk: Непримітний фасад
+  source_key: wz_inconspicuous-facade
 - en: Inescapable Malady
   uk: Невідворотна недуга
   source_key: a5e-ag_inescapable-malady
@@ -4019,6 +4189,12 @@ spells:
 - en: Jarring Growl
   uk: Різке гарчання
   source_key: toh_jarring-growl
+- en: Jeweled Fissure
+  uk: Самоцвітна розколина
+  source_key: kp_jeweled-fissure
+- en: Jotun's Jest
+  uk: Жарт йотуна
+  source_key: deepmx_jotuns-jest
 - en: Kareef’s Entreaty
   uk: Благання Каріфа
   source_key: deepm_kareefs-entreaty
@@ -4049,6 +4225,9 @@ spells:
 - en: Lance
   uk: Спис
   source_key: toh_lance
+- en: Land Bond
+  uk: Зв’язок із землею
+  source_key: deepmx_land-bond
 - en: Lashing Vine
   uk: Батогоподібна лоза
   source_key: spells-that-dont-suck_lashing-vine
@@ -4076,9 +4255,39 @@ spells:
 - en: Less Fool, I
   uk: Менший дурень, я
   source_key: toh_less-fool-i
+- en: Lesser Ley Protection
+  uk: Нижчий лей-захист
+  source_key: kp_lesser-ley-protection
+- en: Lesser Ley Pulse
+  uk: Нижчий лей-імпульс
+  source_key: deepmx_lesser-ley-pulse
 - en: Lesser Maze
   uk: Нижчий лабіринт
   source_key: deepm_lesser-maze
+- en: Ley Disruption
+  uk: Лей-збурення
+  source_key: deepmx_ley-disruption
+- en: Ley Disturbance
+  uk: Відчуття лей-збурень
+  source_key: kp_ley-disturbance
+- en: Ley Energy Bolt
+  uk: Розряд лей-енергії
+  source_key: deepmx_ley-energy-bolt
+- en: Ley Leech
+  uk: Лей-п’явка
+  source_key: deepmx_ley-leech
+- en: Ley Sense
+  uk: Лей-чуття
+  source_key: deepmx_ley-sense
+- en: Ley Storm
+  uk: Лей-буря
+  source_key: deepmx_ley-storm
+- en: Ley Surge
+  uk: Лей-сплеск
+  source_key: deepmx_ley-surge
+- en: Ley Whip
+  uk: Лей-батіг
+  source_key: deepmx_ley-whip
 - en: Life Burst
   uk: Сплеск життя
   source_key: toh_life-burst
@@ -4122,11 +4331,17 @@ spells:
 - en: Living Shadows
   uk: Живі тіні
   source_key: deepm_living-shadows
+- en: Locate Red Portal
+  uk: Пошук Червоного порталу
+  source_key: kp_locate-red-portal
 - en: Lock Armor
   uk: Блокування обладунку
   source_key: deepm_lock-armor
   variants:
   - замикання броні
+- en: Loki's Gift
+  uk: Дар Локі
+  source_key: deepmx_lokis-gift
 - en: Long Game
   uk: Довга гра
   source_key: toh_long-game
@@ -4142,6 +4357,15 @@ spells:
 - en: Lunar Beam
   uk: Місячний промінь
   source_key: spells-that-dont-suck_lunar-beam
+- en: Machine Sacrifice
+  uk: Машинна жертва
+  source_key: deepmx_machine-sacrifice
+- en: Machine Speech
+  uk: Мова машин
+  source_key: deepmx_machine-speech
+- en: Machine's Load
+  uk: Ноша машини
+  source_key: deepmx_machines-load
 - en: Maddening Whispers
   uk: Шепіт божевілля
   source_key: deepm_maddening-whispers
@@ -4180,6 +4404,9 @@ spells:
 - en: Mantle of the Brave
   uk: Мантія хоробрих
   source_key: toh_mantle-of-the-brave
+- en: March of the Dead
+  uk: Марш мертвих
+  source_key: wz_march-of-the-dead
 - en: Mark Prey
   uk: Позначити здобич
   source_key: deepm_mark-prey
@@ -4189,6 +4416,9 @@ spells:
 - en: Martyr's Rally
   uk: Згуртування мученика
   source_key: toh_martyrs-rally
+- en: Mass Blade Ward
+  uk: Масовий захист від клинка
+  source_key: deepmx_mass-blade-ward
 - en: Mass Faerie Fire
   uk: Масовий вогонь фей
   source_key: toh_mass-faerie-fire
@@ -4200,12 +4430,18 @@ spells:
   source_key: deepm_mass-hobble-mount
   variants:
   - масове сковування скакунів
+- en: Mass Repair Metal
+  uk: Масове лагодження металу
+  source_key: deepmx_mass-repair-metal
 - en: Mass Surge Dampener
   uk: Масовий гаситель сплесків
   source_key: deepm_mass-surge-dampener
 - en: Maw of Needles
   uk: Паща з голок
   source_key: deepm_maw-of-needles
+- en: Mechanical Union
+  uk: Механічне єднання
+  source_key: deepmx_mechanical-union
 - en: Memento Mori
   uk: Пам’ятай про смерть
   source_key: deepm_memento-mori
@@ -4221,6 +4457,9 @@ spells:
 - en: Mind Link
   uk: Розумовий зв’язок
   source_key: spells-that-dont-suck_mind-link
+- en: Mind Maze
+  uk: Лабіринт розуму
+  source_key: wz_mind-maze
 - en: Mindshield
   uk: Щит розуму
   source_key: a5e-ag_mindshield
@@ -4230,6 +4469,9 @@ spells:
 - en: Mire
   uk: Драговина
   source_key: deepm_mire
+- en: Mirror Realm
+  uk: Дзеркальне царство
+  source_key: wz_mirror-realm
 - en: Misdirection
   uk: Відведення очей
   source_key: spells-that-dont-suck_misdirection
@@ -4247,6 +4489,9 @@ spells:
 - en: Mist of Wonders
   uk: Туман див
   source_key: deepm_mist-of-wonders
+- en: Molech's Blessing
+  uk: Благословення Молоха
+  source_key: deepmx_molechs-blessing
 - en: Monstrous Empathy
   uk: Емпатія з чудовиськами
   source_key: deepm_monstrous-empathy
@@ -4255,12 +4500,21 @@ spells:
 - en: Moon Trap
   uk: Місячна пастка
   source_key: deepm_moon-trap
+- en: Moon's Respite
+  uk: Місячний перепочинок
+  source_key: kp_moons-respite
 - en: Morph Earth
   uk: Перетворення землі
   source_key: spells-that-dont-suck_morph-earth
+- en: Morphic Flux
+  uk: Морфічна плинність
+  source_key: kp_morphic-flux
 - en: Mosquito Bane
   uk: Погибель комарів
   source_key: deepm_mosquito-bane
+- en: Move the Cosmic Wheel
+  uk: Поворот космічного колеса
+  source_key: deepmx_move-the-cosmic-wheel
 - en: Mud
   uk: Багнюка
   source_key: toh_mud
@@ -4320,15 +4574,27 @@ spells:
 - en: Oathbound Implement
   uk: Знаряддя присяги
   source_key: toh_oathbound-implement
+- en: Obfuscate Object
+  uk: Приховування предмета
+  source_key: wz_obfuscate-object
+- en: Open Red Portal
+  uk: Відкриття Червоного порталу
+  source_key: kp_open-red-portal
 - en: Orb of Light
   uk: Куля світла
   source_key: deepm_orb-of-light
+- en: Order of Revenge
+  uk: Наказ помсти
+  source_key: wz_order-of-revenge
 - en: Outflanking Boon
   uk: Дар обхідного маневру
   source_key: deepm_outflanking-boon
 - en: Outmaneuver
   uk: Маневр випередження
   source_key: toh_outmaneuver
+- en: Overclock
+  uk: Розгін
+  source_key: deepmx_overclock
 - en: Oversized Paws
   uk: Велетенські лапи
   source_key: toh_oversized-paws
@@ -4338,6 +4604,9 @@ spells:
 - en: Pendulum
   uk: Маятник
   source_key: deepm_pendulum
+- en: Perun's Doom
+  uk: Рок Перуна
+  source_key: kp_peruns-doom
 - en: Pestilence
   uk: Мор
   source_key: a5e-ag_pestilence
@@ -4359,6 +4628,9 @@ spells:
 - en: Phantom Dragon
   uk: Примарний дракон
   source_key: deepm_phantom-dragon
+- en: Pierce the Veil
+  uk: Пронизати завісу
+  source_key: wz_pierce-the-veil
 - en: Pincer
   uk: Кліщі
   source_key: toh_pincer
@@ -4398,6 +4670,12 @@ spells:
 - en: Power Word Rend
   uk: 'Слово сили: розрив'
   source_key: toh_power-word-rend
+- en: Power Word Restore
+  uk: 'Слово сили: відновлення'
+  source_key: deepmx_power-word-restore
+- en: Pratfall
+  uk: Конфуз
+  source_key: wz_pratfall
 - en: Primal Infusion
   uk: Первісне вливання
   source_key: deepm_primal-infusion
@@ -4427,6 +4705,9 @@ spells:
   source_key: deepm_pummelstone
   variants:
   - камінний кулак
+- en: Putrescent Faerie Circle
+  uk: Гнилісне коло фей
+  source_key: wz_putrescent-faerie-circle
 - en: Pyroclasm
   uk: Піроклазм
   source_key: deepm_pyroclasm
@@ -4465,6 +4746,9 @@ spells:
 - en: Ray of Life Suppression
   uk: Промінь пригнічення життя
   source_key: deepm_ray-of-life-suppression
+- en: Read Memory
+  uk: Читання пам’яті
+  source_key: deepmx_read-memory
 - en: Reanimation
   uk: Реанімація
   source_key: spells-that-dont-suck_reanimation
@@ -4474,15 +4758,27 @@ spells:
 - en: Reaper's Knell
   uk: Дзвін жнеця
   source_key: toh_reapers-knell
+- en: Reassemble
+  uk: Перескладання
+  source_key: wz_reassemble
 - en: Reaver Spirit
   uk: Дух грабіжника
   source_key: deepm_reaver-spirit
 - en: Rebounding Bolt
   uk: Рикошетний розряд
   source_key: toh_rebounding-bolt
+- en: Reciprocating Portal
+  uk: Зворотний портал
+  source_key: wz_reciprocating-portal
 - en: Rejuvenation
   uk: Омолодження
   source_key: spells-that-dont-suck_rejuvenation
+- en: Remove Insulation
+  uk: Зняття ізоляції
+  source_key: wz_remove-insulation
+- en: Repair Metal
+  uk: Лагодження металу
+  source_key: deepmx_repair-metal
 - en: Reposition
   uk: Перестановка
   source_key: deepm_reposition
@@ -4492,9 +4788,15 @@ spells:
 - en: Reset
   uk: Скидання
   source_key: deepm_reset
+- en: Reset Red Portal
+  uk: Перенаправлення Червоного порталу
+  source_key: kp_reset-red-portal
 - en: Retribution
   uk: Відплата
   source_key: toh_retribution
+- en: Revenge's Eye
+  uk: Око помсти
+  source_key: wz_revenges-eye
 - en: Reverberate
   uk: Відлуння
   source_key: deepm_reverberate
@@ -4518,6 +4820,18 @@ spells:
   uk: Підводна течія
   source_key: spells-that-dont-suck_riptide
   note: 'однойменне закляття з іншої книжки: deepm_riptide — своя назва'
+- en: Rise of the Green
+  uk: Повстання зелені
+  source_key: wz_rise-of-the-green
+- en: Risen Road
+  uk: Піднесена дорога
+  source_key: deepmx_risen-road
+- en: Rive
+  uk: Розшматування
+  source_key: wz_rive
+- en: Robe of Shards
+  uk: Мантія уламків
+  source_key: deepmx_robe-of-shards
 - en: Rockfall Ward
   uk: Захист від обвалу
   source_key: toh_rockfall-ward
@@ -4560,9 +4874,15 @@ spells:
 - en: Sanguine Horror
   uk: Кривавий жах
   source_key: deepm_sanguine-horror
+- en: Sanguine Spear
+  uk: Сангвінічний спис
+  source_key: kp_sanguine-spear
 - en: Scale Rot
   uk: Гниль лусок
   source_key: deepm_scale-rot
+- en: Scattered Images
+  uk: Розсіяні відображення
+  source_key: kp_scattered-images
 - en: Scentless
   uk: Без запаху
   source_key: deepm_scentless
@@ -4587,6 +4907,9 @@ spells:
 - en: Seal of Sanctuary
   uk: Печатка святилища
   source_key: deepm_seal-of-sanctuary
+- en: Seal Red Portal
+  uk: Запечатування Червоного порталу
+  source_key: kp_seal-red-portal
 - en: Searing Equation
   uk: Пекуче рівняння
   source_key: a5e-ag_searing-equation
@@ -4614,12 +4937,18 @@ spells:
 - en: Seer’s Reaction
   uk: Реакція провидця
   source_key: deepm_seers-reaction
+- en: Selfish Wish
+  uk: Егоїстичне бажання
+  source_key: kp_selfish-wish
 - en: Semblance of Dread
   uk: Подоба жаху
   source_key: deepm_semblance-of-dread
 - en: Shade
   uk: Тінь
   source_key: deepm_shade
+- en: Shadow Adaptation
+  uk: Пристосування до тіней
+  source_key: wz_shadow-adaptation
 - en: Shadow Armor
   uk: Тіньова броня
   source_key: deepm_shadow-armor
@@ -4638,9 +4967,21 @@ spells:
 - en: Shadow Puppets
   uk: Тіньові ляльки
   source_key: deepm_shadow-puppets
+- en: Shadow Realm Gateway
+  uk: Брама на План Тіней
+  source_key: deepmx_shadow-realm-gateway
+- en: Shadow Spawn
+  uk: Породження тіні
+  source_key: kp_shadow-spawn
+- en: Shadow Tree
+  uk: Тіньове дерево
+  source_key: kp_shadow-tree
 - en: Shadow Trove
   uk: Тіньова скарбниця
   source_key: deepm_shadow-trove
+- en: Shadow's Brand
+  uk: Тавро тіні
+  source_key: kp_shadows-brand
 - en: Shadows Brought to Light
   uk: Тіні викривають
   source_key: deepm_shadows-brought-to-light
@@ -4665,6 +5006,9 @@ spells:
 - en: Sheen of Ice
   uk: Блиск криги
   source_key: deepm_sheen-of-ice
+- en: Shield of Star and Shadow
+  uk: Щит зірок і тіні
+  source_key: deepmx_shield-of-star-and-shadow
 - en: Shifting the Odds
   uk: Зміна шансів
   source_key: deepm_shifting-the-odds
@@ -4698,6 +5042,9 @@ spells:
 - en: Sir Mittinz’s Move Curse
   uk: Прокляття переміщення сера Міттінза
   source_key: deepm_sir-mittinzs-move-curse
+- en: Skull Road
+  uk: Дорога черепів
+  source_key: wz_skull-road
 - en: Sky Omen
   uk: Небесна ознака
   source_key: spells-that-dont-suck_sky-omen
@@ -4728,6 +5075,9 @@ spells:
 - en: Snow Fort
   uk: Сніговий форт
   source_key: deepm_snow-fort
+- en: Snowblind Stare
+  uk: Погляд снігової сліпоти
+  source_key: deepmx_snowblind-stare
 - en: Snowy Coat
   uk: Сніжне вбрання
   source_key: deepm_snowy-coat
@@ -4737,6 +5087,12 @@ spells:
 - en: Sonic Rift
   uk: Звуковий розлом
   source_key: spells-that-dont-suck_sonic-rift
+- en: Soothsayer's Shield
+  uk: Щит віщуна
+  source_key: deepmx_soothsayers-shield
+- en: Soul of the Machine
+  uk: Душа машини
+  source_key: deepmx_soul-of-the-machine
 - en: Soul Transfer
   uk: Перенесення душі
   source_key: spells-that-dont-suck_soul-transfer
@@ -4762,6 +5118,9 @@ spells:
   - чарівне накреслення
   context: Лише назва закляття Spell Glyph. Загальне «a spell glyph» серед пасток лишається («закляттям тривога, чарівне
     накреслення», spells-that-dont-suck_detect-hazards).
+- en: Sphere of Order
+  uk: Сфера порядку
+  source_key: deepmx_sphere-of-order
 - en: Spiked Barricade
   uk: Барикада з шипів
   source_key: toh_spiked-barricade
@@ -4771,6 +5130,9 @@ spells:
 - en: Spinning Axes
   uk: Крутні сокири
   source_key: deepm_spinning-axes
+- en: Spire of Stone
+  uk: Кам’яний шпиль
+  source_key: deepmx_spire-of-stone
 - en: Spirit Remnant
   uk: Залишок духу
   source_key: spells-that-dont-suck_spirit-remnant
@@ -4822,6 +5184,9 @@ spells:
 - en: Stench of Rot
   uk: Сморід гнилі
   source_key: deepm_stench-of-rot
+- en: Stigmata of the Red Goddess
+  uk: Стигмати Червоної богині
+  source_key: kp_stigmata-of-the-red-goddess
 - en: Stinging Insects
   uk: Жальні комахи
   source_key: spells-that-dont-suck_stinging-insects
@@ -4837,6 +5202,9 @@ spells:
 - en: Storm Kick
   uk: Грозовий удар ногою
   source_key: a5e-ag_storm-kick
+- en: Storm of Axes
+  uk: Буря сокир
+  source_key: wz_storm-of-axes
 - en: Storm of Wings
   uk: Буря крил
   source_key: deepm_storm-of-wings
@@ -4846,6 +5214,12 @@ spells:
 - en: Stream of Flame
   uk: Потік полум’я
   source_key: spells-that-dont-suck_stream-of-flame
+- en: Strength of the Underworld
+  uk: Сила потойбіччя
+  source_key: deepmx_strength-of-the-underworld
+- en: Subliminal Aversion
+  uk: Підсвідома відраза
+  source_key: wz_subliminal-aversion
 - en: Sudden Dawn
   uk: Раптовий світанок
   source_key: deepm_sudden-dawn
@@ -4858,6 +5232,9 @@ spells:
 - en: Summon Animal Spirit
   uk: Виклик духа звіра
   source_key: spells-that-dont-suck_summon-animal-spirit
+- en: Summon Clockwork Beast
+  uk: Виклик механічного звіра
+  source_key: wz_summon-clockwork-beast
 - en: Summon Eldritch Servitor
   uk: Виклик містичного слуги
   source_key: deepm_summon-eldritch-servitor
@@ -4867,9 +5244,15 @@ spells:
 - en: Summon Grave Spirit
   uk: Виклик духа могили
   source_key: spells-that-dont-suck_summon-grave-spirit
+- en: Summon Old One's Avatar
+  uk: Виклик аватара Стародавнього
+  source_key: deepmx_summon-old-ones-avatar
 - en: Summon Star
   uk: Виклик зорі
   source_key: deepm_summon-star
+- en: Suppress Regeneration
+  uk: Придушення регенерації
+  source_key: wz_suppress-regeneration
 - en: Surge Dampener
   uk: Гаситель сплесків
   source_key: deepm_surge-dampener
@@ -4901,6 +5284,9 @@ spells:
   uk: Буря
   source_key: spells-that-dont-suck_tempest
   note: не плутати з toh_gale («Буревій»); «Шквал» — Gust у dnd
+- en: The Black God's Blessing
+  uk: Благословення Чорного Бога
+  source_key: kp_the-black-gods-blessing
 - en: Thin the Ice
   uk: Витончення криги
   source_key: deepm_thin-the-ice
@@ -4910,6 +5296,9 @@ spells:
 - en: Thousand Darts
   uk: Тисяча дротиків
   source_key: deepm_thousand-darts
+- en: Threshold Slip
+  uk: Прослизання крізь поріг
+  source_key: wz_threshold-slip
 - en: Throes of Ecstasy
   uk: Корчі екстазу
   source_key: deepm_throes-of-ecstasy
@@ -4931,6 +5320,9 @@ spells:
 - en: Thunderstorm
   uk: Гроза
   source_key: deepm_thunderstorm
+- en: Tick Stop
+  uk: Зупинка цокоту
+  source_key: deepmx_tick-stop
 - en: Tidal Barrier
   uk: Припливний бар’єр
   source_key: deepm_tidal-barrier
@@ -4952,6 +5344,9 @@ spells:
 - en: Time Vortex
   uk: Часовий вир
   source_key: deepm_time-vortex
+- en: Timeless Engine
+  uk: Позачасовий механізм
+  source_key: deepmx_timeless-engine
 - en: Timely Distraction
   uk: Вчасне відволікання
   source_key: deepm_timely-distraction
@@ -4979,6 +5374,9 @@ spells:
 - en: Touch of the Unliving
   uk: Дотик неживого
   source_key: deepm_touch-of-the-unliving
+- en: Toxic Pollen
+  uk: Отруйний пилок
+  source_key: wz_toxic-pollen
 - en: Tracer
   uk: Маячок
   source_key: deepm_tracer
@@ -5048,6 +5446,12 @@ spells:
 - en: Unseen Strangler
   uk: Невидимий душитель
   source_key: deepm_unseen-strangler
+- en: Vagrant's Nondescript Cloak
+  uk: Непоказний плащ волоцюги
+  source_key: wz_vagrants-nondescript-cloak
+- en: Vengeful Panopy of the Ley Line Ignited
+  uk: Мстиві обладунки розпаленої лей-лінії
+  source_key: wz_vengeful-panopy-of-the-ley-line-ignited
 - en: Venomous Succor
   uk: Отруйне полегшення
   source_key: a5e-ag_venomous-succor
@@ -5144,6 +5548,12 @@ spells:
 - en: Whirlwind Kick
   uk: Удар ногою-вихор
   source_key: a5e-ag_whirlwind-kick
+- en: Who Goes There?
+  uk: Хто йде?
+  source_key: wz_who-goes-there
+- en: Wield Soul
+  uk: Орудування душею
+  source_key: kp_wield-soul
 - en: Wild Hunt
   uk: Дике полювання
   source_key: toh_wild-hunt
@@ -5162,6 +5572,12 @@ spells:
 - en: Wind Up
   uk: Накрутка
   source_key: a5e-ag_wind-up
+- en: Winding Key
+  uk: Заводний ключ
+  source_key: deepmx_winding-key
+- en: Winged Spies
+  uk: Крилаті шпигуни
+  source_key: kp_winged-spies
 - en: Winter's Radiance
   uk: Сяйво зими
   source_key: deepm_winters-radiance
@@ -5186,6 +5602,9 @@ spells:
 - en: Wormway
   uk: Шлях хробака
   source_key: a5e-ag_wormway
+- en: Wotan's Rede
+  uk: Порада Вотана
+  source_key: deepmx_wotans-rede
 - en: Wound
   uk: Рана
   source_key: spells-that-dont-suck_wound
@@ -5194,6 +5613,9 @@ spells:
   source_key: deepm_wresting-wind
   variants:
   - виривання вітром
+- en: Write Memory
+  uk: Запис пам’яті
+  source_key: deepmx_write-memory
 - en: Writhing Arms
   uk: Звивисті руки
   source_key: deepm_writhing-arms
@@ -5203,6 +5625,9 @@ spells:
 - en: Yellow Sign
   uk: Жовтий знак
   source_key: deepm_yellow-sign
+- en: Zymurgic Aura
+  uk: Аура бродіння
+  source_key: wz_zymurgic-aura
 dnd_spells:
 - en: Acid Splash
   uk: Кислотний сплеск
