@@ -1,13 +1,16 @@
 # A5E magic items (Trials & Treasures, chapter 18 «Enchanted Gear») — design
 
-Owner decisions, 2026-12-04: «Yes, start it» (next wave after Kobold), and for items whose English name dnd-sheet
-already has: «Take them as «(A5E)»».
+Owner decisions, 2026-12-04: «Yes, start it» (next wave after Kobold); for items whose English name dnd-sheet
+already has: «Take them as «(A5E)»», then refined: «дуплікати з незначними правками — не додаємо» — a same-name
+item that only reworks the price or wording is NOT imported; only one whose rules really differ comes in as «(A5E)».
 
 ## What and why
 Level Up: Advanced 5th Edition's magic items, from the A5E System Reference Document (A5ESRD) by EN Publishing.
 Open5e has none of them (its A5E documents carry 0 magic items). About 430 items; about 208 share an English name
-with items dnd-sheet has (SRD/DMG items EN Publishing reworked: costs, details) — those come in as their own records
-named «<Name> (A5E)» / «<Назва> (A5E)», like the 13 A5E backgrounds. No creatures, nothing 5.5e.
+with items dnd-sheet has (SRD/DMG items EN Publishing reworked: costs, details). Each is compared with dnd's English
+text of that item: same mechanics (same numbers — bonuses, dice, charges, DCs, ranges, durations, uses — and the same
+effects; price, rarity wording and flavour don't count) → skipped as a near-duplicate; mechanics that differ → its own
+record «<Name> (A5E)» / «<Назва> (A5E)», like the 13 A5E backgrounds. Every decision is listed in the wave report. No creatures, nothing 5.5e.
 
 ## Source and license
 - Source: `https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf` (166 pages, cached in `var/a5esrd/raw/`, git-ignored),
@@ -25,8 +28,8 @@ named «<Name> (A5E)» / «<Назва> (A5E)», like the 13 A5E backgrounds. No
 1. A parser (`tools/a5esrd/`): PDF → items (layout-aware two-column extraction; an item = name, type line «Wondrous
    item, rare (requires attunement; cost 1,000 gp)», text, tables), mapped into the same draft shape as Open5e items
    (`item_type`, `rarity`, `attunement`, `cost`, `magical`, `base_item`…), deterministic, with a report of anything it
-   could not read. Names that equal a dnd-sheet item (contract/dnd-reference.json names.item) or an existing open
-   item get « (A5E)». Duplicates inside A5E (variants like «+1, +2, or +3») follow the existing item rules.
+   could not read. A name that equals a dnd-sheet item (contract/dnd-reference.json names.item) or an existing open
+   item is compared as above: near-duplicate → not taken (listed); really different → « (A5E)». Duplicates inside A5E (variants like «+1, +2, or +3») follow the existing item rules.
 2. Translation into Ukrainian by translators in parallel (translation/BRIEF.md), names of the «(A5E)» twins = dnd's
    Ukrainian name + « (A5E)».
 3. Effects overlays as in the wave-1 items (translation/BRIEF-effects.md), checker clean.
