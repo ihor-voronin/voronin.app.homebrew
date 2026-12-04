@@ -1,0 +1,424 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-tt_wand-of-erudition",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Wand of Erudition",
+        "name_en": "Wand of Erudition",
+        "text_uk": "This wand has 5 charges and regains 1d4 + 1 expended charges at dawn. While holding the wand, you can use an action to expend 1 charge and target one willing humanoid you can see within 30 feet. For the next hour, the target gains one of the following benefits:\n\n- The ability to read, speak, and understand one language you know\n- Proficiency with one skill or tool with which you’re proficient\n- Knowledge of some piece of information you know that you could communicate in less than 1 minute, such as the contents of a book you’ve read or directions to a location familiar to you. The target gains this knowledge even if you don’t share a language. When the effect ends, the target forgets the information you imparted.\n\nWhen the last charge is expended, roll a d20. On a 1, the wand fades from existence, and you forget you ever owned it.\n\n**Crafting Components:** Strand of hair plucked from the head of a scholar at least a century old",
+        "data": {
+          "item_type": "wand",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_wand-of-magic-detection",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Wand of Magic Detection (A5E)",
+        "name_en": "Wand of Magic Detection (A5E)",
+        "text_uk": "This wand has 7 charges and regains 1d6 + 1 expended charges at dawn. While holding the wand, you can use an action to expend 1 charge to cast *detect magic*.\n\nWhen the last charge is expended, roll a d20. On a 1, the wand violently shakes and sparks with magic, then disappears.\n\n**Crafting Components:** Crystal mined by an aboleth’s servants",
+        "data": {
+          "item_type": "wand",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "250 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_wand-of-the-scribe",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Wand of the Scribe",
+        "name_en": "Wand of the Scribe",
+        "text_uk": "You can use this wand to write on parchment and similar surfaces that would hold ink, as though using an ordinary quill. The wand never runs out of ink when used this way.\n\nThe wand has 1d6 charges and regains 3 charges at dawn. While holding the wand, you can expend 1 charge to cast *illusory script*. You can also expend 1 charge to create a copy of any mundane document without requiring a forgery kit, substituting an Arcana check for any ability check you would normally make to create the forgery. Finally, you can expend 2 charges to transcribe 1 minute of conversation that you can hear. You don’t need to understand the language being spoken, and can choose to write it in any language you know.\n\nIf you expend the wand’s last charge, roll a d20. On a 5 or less, the wand bursts, causing ink to stain your hand and the front of any clothing you’re wearing.\n\n*Requires attunement by a bard or wizard.*\n\n**Crafting Components:** Personal diary or journal regularly kept for at least a year",
+        "data": {
+          "item_type": "wand",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "75 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_warpblade",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Warpblade",
+        "name_en": "Warpblade",
+        "text_uk": "You gain a +3 bonus to attack and damage rolls made with this magic dagger. When you hit with a weapon attack using the dagger, the target takes an extra 2d6 force damage.\n\nWhen you take the Attack action, you can choose an object or surface within 60 feet, making one of your attacks against it (AC 10). On a hit, *Warpblade* embeds into the target. While *Warpblade* is embedded, you can use a reaction to instantly teleport yourself to an unoccupied space adjacent to it and remove it from the target. Alternatively, on your turn you can instantly return *Warpblade* to your hand (no action required).\n\n*Warpblade* has 5 charges and regains 1d4 + 1 charges at dawn. You can use an action to expend 1 or more charges to cast the following spells: *misty step* (1 charge), *dimension door* (2 charges), *teleport* (3 charges).\n\n**Crafting Components:** Iron from another multiverse",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "dagger",
+          "group": "simple weapon",
+          "cost": "150,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_water-charm",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Water Charm",
+        "name_en": "Water Charm",
+        "text_uk": "While wearing this charm, you gain a swim speed equal to your Speed. Alternatively, you can use an action to break the charm to to activate one of the following effects:\n\n- **Breathe:** You cast *water breathing*.\n- **Cure:** You cast *cure wounds* at 3rd level (+3 spellcasting ability modifier).\n- **Numb:** You cast *sleet storm* (spell save DC 15).\n\n**Curse.** Releasing the charm’s power attracts the attention of a marid or water elemental who seeks you out to recruit you for a task.\n\n**Crafting Components:** Shell that’s been home to three different sea creatures",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "charm",
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_waystone",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Waystone",
+        "name_en": "Waystone",
+        "text_uk": "When one or more *waystones* are kept in contact with each other for at least an hour, they become linked and magnetically attracted to each other for 7 days per hour the stones remained in contact. While holding a *waystone*, you can use an action to speak the stone’s command word, causing it to be drawn toward the nearest *waystone* within 5 miles. If the *waystone* is linked, it is instead drawn to the nearest *waystone* linked to it, regardless of distance. Linked *waystones* are only able to sense each other. Once activated, the *waystone’s* attraction lasts until the next dawn.\n\nA *waystone* has 3 charges and regains 1 expended charge at dawn. You can expend 1 charge to speak the stone’s command word to increase an unlinked *waystone*’s range to 25 miles. If you expend the last charge, the *waystone* becomes a mundane object.\n\n**Crafting Components:** Stone kept in a traveler’s pocket throughout a journey of at least 100 miles",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 gp each",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_whispering-stones",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Whispering Stones",
+        "name_en": "Whispering Stones",
+        "text_uk": "Just as a fortune teller’s scrying ball is crystal clear, *Whispering Stones* are orbs of inky blackness.They allow communication across long distances. However, these potent artifacts are imbued with material from the netherworld and only five are known to have been created.\n\nConnected via the realm of the dead, with proper use a person can communicate simultaneously with any number of other *Whispering Stones* and *message stones*, or even stream thoughts from places and beings beyond death.\n\n### Legends and Lore\n\nSuccess on an Arcana or History check reveals the following:\n\n**DC 15** This is a *Whispering Stone*, which allows communication across long distances. Only five of these stones were ever created.\n\n**DC 18** The stones can speak to each other.\n\n**DC 21** The stones can also speak to the dead, or ask questions of powerful extraplanar beings.\n\n### Artifact Properties\n\nEach time you use a *Whispering Stone* to cast a spell, roll a d20. On a 1, the casting connects your mind with that of an extradimensional entity chosen by the Narrator. You begin to hear this entity’s thoughts in your head (and vice versa), and if you were not already attuned to the *Whispering Stone*, you immediately attune to it. In addition, you gain one short-term mental stress effect that lasts for 1d6 days. The voice in your head remains for as long as the mental stress effect.\n\nIf you simultaneously connect to two or more extradimensional entities, you make a DC 15 Wisdom saving throw or gain a long-term mental stress effect.\n\n**Table: Whispering Stones Recipients**\n\n| d100 | Recipient |\n|---|---|\n| 1 | Balor |\n| 02–26 | Bearer of the nearest *message stone* |\n| 27–36 | Bearer of the nearest *Whispering Stone* |\n| 37–46 | Spirit from the nearest graveyard |\n| 47–51 | Deceased ancestor |\n| 52–56 | Djinni from the Elemental Plane of Air |\n| 57–61 | Efreeti from the Elemental Plane of Fire |\n| 62–66 | Fortune teller with a *crystal ball* |\n| 67–71 | Night hag with a *magic mirror* |\n| 72–76 | Imp |\n| 77–81 | Deva |\n| 82–86 | Dryad or sprite |\n| 87–91 | Vampire |\n| 92–96 | Lich |\n| 97 | Archfey |\n| 98 | Sleeping dragon |\n| 99 | Forgotten god |\n| 100 | Legendary queen of an ancient civilization |\n\n### Magic\n\nWhile touching a *Whispering Stone* you can use an action to cast *sending*. The target is a creature that carries a *message stone* or *Whispering Stone* you have seen before. If no creature currently bears that stone, or if you have never seen a *message stone* or *Whispering Stone* before, your message is conveyed to another recipient. The Narrator may select a specific creature to receive the message or consult the Whispering Stones Listener table. This recipient of your message learns your name, current location, and that you bear a *Whispering Stone*.\n\nA *Whispering Stone* begins with 6 charges and regains 1d4 + 1 charges each dusk. While attuned to the stone, you can use an action to cast *speak with dead* (1 charge) and *spirit guardians* (1 charge). If also connected to an extra dimensional entity, you can cast *divination* (once between long rests) to ask the entity a question.\n\n**Crafting Components:** Unique (uncraftable)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_wig-of-styling",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Wig of Styling",
+        "name_en": "Wig of Styling",
+        "text_uk": "This wig has 2 charges and regains 1 charge each dawn. While wearing the wig, you can use an action to expend 1 charge to change the length, style, and color of the wig. If you expend the wig’s last charge, roll a d20. On a 1, the wig is fixed in its current length, style, and color, becoming a mundane object.\n\n**Crafting Components:** Full head of hair shaved from an elf",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "15 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_winged-boots",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Winged Boots (A5E)",
+        "name_en": "Winged Boots (A5E)",
+        "text_uk": "While wearing these boots, you gain a fly speed equal to your Speed, and you can hover. You can use the boots to fly for up to 2 hours, expending at least 10 minutes’ worth of time with each use. If you’re flying when the time runs out, you fall at a rate of 30 feet per round and take no damage upon landing.\n\nThe boots regain 1 hour of flying time for every 12 hours they’re not in use.\n\n**Crafting Components:** Couatl feather",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "1,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_wings-of-flying",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Wings of Flying (A5E)",
+        "name_en": "Wings of Flying (A5E)",
+        "text_uk": "While wearing this cloak, you can use an action to speak its command word and transform the cloak into a pair of wings. The wings last for 1 hour or until you use an action to speak the command word to dismiss them. While the wings are activated, you gain a fly speed of 60 feet. After being used in this way, the wings disappear and can’t be used again for 2d6 hours.\n\n**Crafting Components:** Nalfeshnee feather or planetar feather",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "3,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_wood-woad-amulet",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Wood Woad Amulet",
+        "name_en": "Wood Woad Amulet",
+        "text_uk": "When you hold this amulet to your ear, you hear faint whispers. As an action, you can hold the amulet to your ear and let its whispers guide you. You gain an expertise die to one ability check you make in the next minute. You can roll the expertise die before or after making the ability check, after which the effect ends. Once you use this property, it can’t be used again until the next dusk.\n\nAlternatively, when you make an attack roll, ability check, or saving throw, you can use a reaction to crush the amulet to gain the “woad’s blessing.” If you do, roll an additional d20 and use either result. You can roll the additional die after making the roll, but you must choose to do so before the outcome is determined. Once you’ve used this property, the amulet’s magic dissipates.\n\n**Crafting Components:** Wooden road sign stolen from a crossroads",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "90 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_zlicks-message-cushion",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Zlick’s Message Cushion",
+        "name_en": "Zlick’s Message Cushion",
+        "text_uk": "While holding this small pink air bladder, you can use a bonus action to whisper a phrase up to 10 words long into the cushion, which will inflate it. While inflated, any creature that accidentally sits on or applies pressure to the cushion deflates it. A creature can also use a bonus action to intentionally deflate the cushion. When the cushion deflates, it loudly repeats the phrase spoken into it along with somewhat humorous flatulence noise. This sound is audible to a range of 50 feet.\n\nAlternatively, you can cast a cantrip or 1st-level spell into the *Zlick’s message cushion*, provided the word “laughter,” “mockery,” or “whisper” is in the spell’s name. When deflated, the cushion casts the spell, targeting the creature that deflated it. Once the spell is cast, the cushion becomes a mundane object.\n\n**Crafting Components:** Written joke responsible for at least 1 minute of genuine laughter",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "45 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    }
+  ]
+}

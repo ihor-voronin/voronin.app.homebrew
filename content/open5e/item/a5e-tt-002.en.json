@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-tt_carpet-of-flying",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Carpet of Flying (A5E)",
+        "name_en": "Carpet of Flying (A5E)",
+        "text_uk": "You can use an action to speak this carpet’s command word, making it hover and fly. It moves according to your verbal commands as long as you are within 30 feet of it.\n\nThese carpets come in four sizes. The Narrator can choose or randomly determine which size a given carpet is.\n\nIf the carpet is carrying half its capacity or less, its Speed is doubled.\n\n**Table: Carpet of Flying**\n\n| d20 | Size | Capacity | Flying Speed | Cost |\n|---|---|---|---|---|\n| 1–4 | 3 ft. x 5 ft. | 250 lb. | 30 ft. | 15,000 gp |\n| 5–11 | 4 ft. x 6 ft. | 500 lb. | 25 ft. | 20,000 gp |\n| 12–16 | 5 ft. x 7 ft. | 800 lb. | 20 ft. | 25,000 gp |\n| 17–20 | 6 ft. x 9 ft. | 1,000 lb. | 15 ft. | 30,000 gp |\n\n**Crafting Component:** Thread spun on the top of a mountain",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "varies; see table",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_celestial-aegis",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Celestial Aegis",
+        "name_en": "Celestial Aegis",
+        "text_uk": "You cannot attune to this full plate armor if you have the Evil alignment trait. While attuned to and wearing this armor, you gain the following benefits:\n\n- Your AC increases by 2.\n- You count as one size category larger when determining your carrying capacity.\n- Your Strength score increases to 20. This property has no effect if your Strength is equal to or greater than 20.\n- You have advantage on Strength checks and saving throws.\n- You gain an expertise die on Intimidation checks.\n- You can use a bonus action to regain 2d6 hit points. Once you have used this property a number of times equal to your proficiency bonus, you cannot do so again until you finish a long rest.\n- Your unarmed strikes and weapon attacks deal an extra 1d6 radiant damage.\n- Aberrations, fiends, undead, and creatures with the Evil alignment trait have disadvantage on attack rolls made against you.\n\n**Crafting Components:** Blessed text, plate armor",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "full plate",
+          "group": "heavy armor",
+          "cost": "17,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_charcoal-stick-of-aversion",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Charcoal Stick of Aversion",
+        "name_en": "Charcoal Stick of Aversion",
+        "text_uk": "As an action, you can expend 1 charge from this charcoal stick to draw an X on one object up to the size of a normal door. This has no effect on creatures, or objects worn by creatures. Creatures other than you that see the marked object roll a DC 10 Intelligence saving throw. On a failed save, they do not notice the marked object as anything out of the ordinary from its surroundings. On a success, they can interact with the object normally. A creature that remains in the area and is consciously searching for the kind of object that you have marked receives a new saving throw at the end of each minute. A creature interacting with a marked object automatically reveals it to all creatures who observe the interaction. A charcoal mark lasts for 24 hours or until it is wiped away as an action.\n\nAlternatively, you can expend 2 charges to increase the DC to notice the object to 15.\n\nThe charcoal has 2 charges and regains 1 charge each dusk. If you expend the last charge, the charcoal is consumed.\n\n**Crafting Components:** Forged document that passed bureaucratic scrutiny",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_cloak-of-the-shadowcaster",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Cloak of the Shadowcaster",
+        "name_en": "Cloak of the Shadowcaster",
+        "text_uk": "Shadows writhe underneath this dark cloak. While attuned to and wearing this cloak, you have advantage on Dexterity (Stealth) checks made to hide in dim light or darkness.\n\nIn addition, you can use an action to animate your shadow for up to 1 hour. While it is animated, you can see and hear through your shadow’s senses and control it telepathically. If your shadow is slain while animated, your shadow disappears until the new moon, during which time the cloak becomes nonmagical. Once you have used this property, you cannot do so again until the next dawn.\n\n**Crafting Components:** Thread from the Plane of Shadow",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_clockwork-calendar",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Clockwork Calendar",
+        "name_en": "Clockwork Calendar",
+        "text_uk": "A circular disk of dozens of interlocking gears almost a foot in diameter, upon first examination this device is unfathomably complex. The gears are covered with runes that appear to be a much older form of Dwarvish script. Rotating some of the raised gears causes this apparatus to slowly tick through a series of symbols that seem to correspond to astrological signs.\n\nTo understand how to operate the *clockwork calendar*, you must carefully study the device and turn the gears through their myriad configurations. After 1 hour you can make a DC 16 Investigation or Arcana check. On a failure, you cannot reach a conclusion regarding how to interpret the intended function of the calendar. On a success, you understand how to utilize the device as indicated below. Casting *identify* on the calendar reveals a moderate aura of divination magic but provides no information on how to use this complex object.\n\nOnce you know how the *clockwork calendar* functions, you can adjust the dials to display the current day of the year for the geographical region of the world you are located in (this property does not function outside of the Material Plane). The exposed faces of the gears composing the calendar display the position of the stars in the sky and the dials can be adjusted throughout the day or night to continue to track their position. The calendar can also be adjusted to any past or future dates and times to ascertain the position of any of the celestial objects visible in the night sky.\n\nAdditionally, you can use a bonus action to smash the *clockwork calendar* and destroy it, gaining the benefits of the *haste* spell until the end of your next turn.\n\n**Crafting Components:** 4 bronze clockwork gears, each one forged during a different season",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_compendium-of-many-colors",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Compendium of Many Colors",
+        "name_en": "Compendium of Many Colors",
+        "text_uk": "This spellbook made from high quality blank parchment is covered in tiny runes. When one of these small inscriptions is pressed the parchment changes color.\n\n**Crafting Components:** Vial of nectar from the Dreaming, high quality parchment",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "60 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_confidantes-journal",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Confidante’s Journal",
+        "name_en": "Confidante’s Journal",
+        "text_uk": "Living vines hold shut this journal’s cover and part only for you. Your patron can read anything you write in the journal and can cause brief messages to appear on its pages.\n\nIf you spend a short or long rest writing your most secret thoughts in the journal, you can choose to gain Inspiration instead of regaining expended Pact Magic spell slots. The seventh time you gain Inspiration in this way, you fill the journal’s pages and can’t write in it again.\n\n**Crafting Components:** Papyrus made from albino reeds",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "patron token",
+          "group": null,
+          "cost": "145 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_contract-of-indentured-service",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Contract of Indentured Service",
+        "name_en": "Contract of Indentured Service",
+        "text_uk": "Necromancers occasionally act as apparent benefactors, offering loans to victims now in exchange for service after death. This contract details an account of a spirit that has become indentured to the contract’s holder. While holding the contract, you can speak the command word as an action to summon the invisible undead spirit, which functions as the spell *unseen servant*. You can’t do so again until you finish a long rest.\n\nAlternatively, you can use an action to tear up the contract and release the undead spirit. The spirit appears as a friendly specter you can telepathically command (as a bonus action) for as long as you maintain concentration. The specter acts immediately after your turn. If your concentration is broken, the specter attacks you and your companions. Otherwise the specter disappears 10 minutes after it is summoned, vanishing to whichever afterlife awaits it.\n\n**Crafting Components:** Binding contracts of service signed in good faith",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "purchase of the debt for 150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_cord-of-spirit-stealing",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Cord of Spirit Stealing",
+        "name_en": "Cord of Spirit Stealing",
+        "text_uk": "This leather cord is the color of stained blood and feels slightly moist. When wrapped around the handle of a melee weapon, the cord captures some of the energy of any sapient creature the weapon is used to kill. When you reduce a hostile sapient creature to 0 hit points, the cord gains 1 charge (to a maximum of 5). You can use a bonus action to spend 1 charge from the cord to cast *false life*, or expend more additional charges to increase the spell’s level to the number of charges expended.\n\n**Crafting Components:** An item that has been used to kill a sapient creature",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "1,250 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_crafters-codex",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Crafter’s Codex",
+        "name_en": "Crafter’s Codex",
+        "text_uk": "Centuries ago, a famed artificer published her masterwork treatise on crafting magic items—humbly titled *Wands, Rings, and Wondrous Things*—and the work was so revolutionary that every serious library simply had to have a copy. The work still influences the art of crafting magic items to this day.\n\nA regular copy of *Wands, Rings, and Wondrous Things* is a masterwork book about crafting magic items. Yet a fabled version of this tome is said to meander through literary circles—a copy annotated by a mad genius. Known as the *Crafter’s Codex*, this copy of the book is dog-eared throughout and stuffed to the brim with exceedingly peculiar, illegible marginalia. To the person approaching the book through the right means (such as refracting the text through a beer glass, reading at strange angles, or using one’s own personal genius) these notes reveal step-by-step instructions which streamline and improve the enchantments described within. Alas, no owner seems to hold on to the *Crafter’s Codex* for long. The book itself appears to hyperfixate on a given reader and then simply disappear, presumably in search of someone more suited to its talents and disposition.\n\n### Legends and Lore\n\nSuccess on an Arcana or History check reveals the following:\n\n**DC 15** This is the *Crafter’s Codex*, a legendary book containing secrets of crafting magical items that can unsettle even the strongest minds.\n\n**DC 18** This book is a unique annotated version of the more common Wands, Rings, and Wondrous Things.\n\n**DC 21** The *Crafter’s Codex* can only be destroyed by destroying every copy of *Wands, Rings, and Wondrous Things* that exists in the multiverse.\n\n### Artifact Properties\n\nThe *Crafter’s Codex* has one lesser artifact benefit, one greater artifact benefit, and one greater artifact detriment. While attuned to this book, you gain an expertise die on any checks related to crafting a magic item, and you do not need to meet any of the usual requirements related to crafting a magic item aside from its cost.\n\nIn addition, you gain one random long-term mental stress effect oriented around inventing, the *Crafter’s Codex*, or keeping the book safely in your possession.\n\nOnce between long rests, while crafting a magic item or performing an attendant activity towards crafting a magic item, you can consult the *Crafter’s Codex* and make a DC 20 Intelligence check. On a success, choose one of the following:\n\n- Reduce research time by 75%.\n- Reduce component cost by 75%.\n- Reduce crafting time by 75%.\n- Reduce a harvesting DC by 6.\n- Reduce a crafting DC by 6.\n\nAfter three failures on the Intelligence check, the *Crafter’s Codex* moves on. You retain a copy of *Wands, Rings, and Wondrous Things* but the magic and marginalia of the *Crafter’s Codex* magically transmits to a different copy somewhere else in the world, and you lose your attunement to it. Any bonuses accrued remain for the duration of the current crafting project or after a year and one day (whichever comes first).\n\n### Seekers of the Codex\n\nThe *Crafter’s Codex* is coveted by collectors and ambitious artificers alike, and any search for the *Crafter’s Codex* surely means encountering some of the following foes.\n\n**Table: Seekers of the Codex**\n\n| 1d6 | Adversary |\n|---|---|\n| 1 | Noble with entourage of bodyguards—previous owner or antimagic zealot |\n| 2 | Assassin, stealthy mage, or thief |\n| 3 | Rival artificer (friendly or hostile) |\n| 4 | Mischievous book-obsessed fey |\n| 5 | Celestial or fiendish curator of an interplanar library |\n| 6 | Rival artificer from an entirely different Material Plane |\n\n### Destruction\n\nWhen the artifact faces a serious physical threat it simply moves on. The only way to rid the world of the *Crafter’s Codex* is to eliminate every last copy of *Wands, Rings, and Wondrous Things* that exists in the multiverse—if even one copy remains, even on another plane of existence, the *Crafter’s Codex* persists.\n\n**Crafting Components:** Unique (uncraftable)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_crystal-ball",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Crystal Ball (A5E)",
+        "name_en": "Crystal Ball (A5E)",
+        "text_uk": "*Very rare or legendary*\n\nA typical enchanted *crystal ball* can be used to cast the *scrying* spell (save DC 17) once between short rests while touching it.\n\nThree legendary variations exist. In all cases, the legendary variants have an alignment (Chaotic, Evil, Good, or Lawful). If you do not have an alignment trait that matches the *crystal ball*’s, after using it you take 6d6 psychic damage and gain a level of strife.\n\n**Crystal Ball of Mind Reading.** You can use an action to cast *detect thoughts* (save DC 17) on a creature within 30 feet of the spell’s sensor. This effect does not require concentration, but it ends when the *scrying* does.\n\n**Crystal Ball of Telepathy.** While the *scrying* is active, you can communicate telepathically with creatures within 30 feet of the spell’s sensor, and you can use an action to cast *suggestion* (save DC 17) through the sensor on one of them. This effect does not require concentration, but it ends when the *scrying* does.\n\n**Crystal Ball of True Seeing.** In addition to the normal benefits of scrying, you gain truesight through the spell’s sensor out to a range of 120 feet.\n\n**Crafting Component:** Solid, silver-laced crystal ball (rare) or stone from an aligned plane (legendary)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "varies",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "50,000 gp or 150,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_cubic-gate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Cubic Gate (A5E)",
+        "name_en": "Cubic Gate (A5E)",
+        "text_uk": "This 3-inch cube has 3 charges and regains 1d3 charges each dawn. Each side of the cube is keyed to a different plane, one of which is the Material Plane. The other five sides are determined by the Narrator.\n\nAs an action, you may press one side of the cube and spend a charge to cast the *gate* spell, opening a portal to the associated plane. You may instead press a side twice, expending 2 charges and casting *plane shift* (save DC 17) which sends the targets to the associated plane.\n\n**Crafting Component:** Metal from each of the six planes on the cube",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "250,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_culdarath-the-ninth-rings-true-name",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Culdarath the Ninth Ring’s True Name",
+        "name_en": "Culdarath the Ninth Ring’s True Name",
+        "text_uk": "This charred parchment slip contains the magically bound name “Ozzacath’ta Culd.” While you are attuned to it, you can use a bonus action to invoke this name to summon a vision of a powerful efreet beside you for 1 minute. Ozzacath is haughty and impatient but seems to relish the chance to burn anything. Once a vision is summoned in this way, it cannot be summoned again for the next 24 hours.\n\nYou can use an action to verbally direct the vision to do any of the following:\n\n- Light a bonfire, candle, or similar flammable object within 15 feet.\n- Burn brightly (or cease burning brightly) for the next minute, providing bright light in a 30-foot radius and dim light for a further 15 feet.\n- Translate up to 25 words of spoken or written Ignan into Common.\n\nAlternatively, as an action while the vision is summoned you can agree to revoke your claim on Culdarath in exchange for his direct assistance. When you do so the parchment burns to cinders and for the next minute the vision roars into a ball of fire within 5 feet of you (as *flaming sphere*, save DC 13). On each of your turns, you can use a bonus action to verbally indicate where the ball of fire moves. Once you have revoked your claim in this way, you can never invoke Culdarath’s true name again.\n\n**Crafting Components:** Parchment charred on the Plane of Fire",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "70 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_cunning-tools",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Cunning Tools",
+        "name_en": "Cunning Tools",
+        "text_uk": "While using these thieves’ tools you are proficient with them, and you gain an expertise die on checks made to pick locks or disable devices such as traps.\n\nIn addition, these thieves’ tools fold down into a single smooth rosewood handle that appears to be a finely polished piece of wood, and you gain an expertise die on checks made to conceal them.\n\n**Crafting Components:** Silver worked only by the light of the full moon",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "250 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_deaths-essence-pendant",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Death’s Essence Pendant",
+        "name_en": "Death’s Essence Pendant",
+        "text_uk": "This small black pendant has 5 charges and regains 1d4 charges each day at dawn. You can use an action and expend a charge to make undead of CR 1 or lower indifferent to you and creatures you choose within 30 feet of you. Undead remain indifferent until you for up to 1 hour, or until you threaten or harm them. Three times each day you can use a bonus action and expend a charge to summon a **skeleton** (page 334 or **zombie** (page 335). Your summoned creature follows you and is hostile to creatures that are hostile to you. You may decide the action the undead takes and where it moves during its next turn, or you can issue a general command, such as guarding an area. If not given a command, the undead only defends itself. The undead continues to follow a command until its task is complete. Undead created by the pendant turn into dust at dawn.\n\n**Crafting Components:** Humanoid remains, pearl",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_deck-of-many-things",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Deck of Many Things (A5E)",
+        "name_en": "Deck of Many Things (A5E)",
+        "text_uk": "Most *Decks of Many Things* have only 13 cards, but some have 22. The Narrator may decide, or roll 1d4 to determine randomly (a partial deck on a 1–3, or a full deck on a 4).\n\nBefore drawing, you must declare the number of cards that you intend to draw. A modified poker deck can be used to create your own physical deck using the substitutions below. A card’s magic takes effect as soon as it is drawn. Once you begin drawing, each subsequent card must be drawn within an hour of the card that came before it. Failure to do so causes all of your remaining draws to take effect immediately. Once a card is drawn, if it is not a joker it is reshuffled into the deck, making it possible to draw the same card twice.\n\nOnce you have drawn the number of cards that you’ve declared, the deck resets and you may never draw from that deck again. Once all individuals present when the deck is discovered have drawn their cards, roll 1d4. On a 1–3 the deck vanishes, or on a 4 it returns to its coffer, allowing you to transport it should you so choose.\n\nThe Balance, Comet, Donjon, Fates, Fool, Gem, Idiot, Talons, and Vizier cards only appear in the 22 card deck.\n\n**♣ Ace of Clubs: Talons.** Every magical item that you own is immediately destroyed. Artifacts are not destroyed and are instead cast into the multiverse.\n\n**♣ King of Clubs: Void.** Your soul is trapped in an object in a location of the Narrator’s choosing where it is guarded by powerful beings. While your soul is trapped, your body is incapacitated. A wish cannot restore your soul, but it can reveal its location. Any remaining draws from the deck are lost.\n\n**♣ Queen of Clubs: Flames.** You gain the enmity of a powerful devil. It seeks to destroy you along with all that you love or have built, inflicting as much misery upon you and your loved ones as possible before finally slaying you. This antagonism lasts until either you or the devil perish.\n\n**♣ Jack of Clubs: Skull.** A harbinger of death appears and attempts to slay you. The harbinger appears in an unoccupied space within 10 feet and immediately attacks. A sense of mortal dread fills any allies present, warning them to stay away. The harbinger fights until you die or it is reduced to 0 hit points. It cannot be harmed by anyone other than you, and if anyone other than you attempts to harm it, another harbinger of death is summoned for them. Creatures slain by a harbinger cannot be restored to life by any means.\n\n**♣ Two of Clubs: Idiot.** Your Intelligence score is permanently reduced by 1d4 + 1, to a minimum of 1. You may draw one additional card beyond what you declared.\n\n**♦ Ace of Diamonds: Vizier.** At any point within a year of drawing this card, you may ask a question and immediately receive a truthful answer that helps you to solve a problem or dilemma as well as the wisdom and the knowledge to apply it.\n\n**♦ King of Diamonds: Sun.** You gain 50,000 XP, and a randomly determined wondrous item appears in your hands.\n\n**♦ Queen of Diamonds: Moon.** You are granted 1d3 wishes (as the *wish* spell).\n\n**♦ Jack of Diamonds: Star.** Increase an ability score of your choice by 2. The score cannot exceed 24.\n\n**♦ Two of Diamonds: Comet.** Defeating the next hostile monster or group alone will grant you enough experience points to advance to the next level.\n\n**♥ Ace of Hearts: Fates.** You are granted the ability to circumvent or erase a single event as though it had never happened. You may use this ability immediately upon drawing the card or at any point prior to your death.\n\n**♥ King of Hearts: Throne.** You are granted proficiency in the Persuasion skill and gain a 1d6 expertise die on all Charisma (Persuasion) checks. You are also granted legal domain over a small keep or fortress on the plane that your character inhabits. Your new domain is overrun by monsters and must be liberated before it can be inhabited.\n\n**♥ Queen of Hearts: Key.** A magic weapon of at least rare rarity that you are proficient with appears in your hand. The weapon is chosen by the Narrator.\n\n**♥ Jack of Hearts: Knight.** A veteran appears and offers you their loyal service until death, believing it to be destiny. You control this character.\n\n**♥ Two of Hearts: Gem.** You are showered in wealth. A total of 25 trinkets, easily portable pieces of art, or jewelry worth 2,000 gold each, or 50 gems worth 1,000 gold each appear directly in front of you.\n\n**♠ Ace of Spades: Donjon.** You vanish and are trapped in an extradimensional space. You are either unconscious in a sphere (50%) or trapped in a nightmare realm drawn from your own experiences and fears (50%). You remain in your prison until you are freed. While divination magics cannot locate you, a *wish* spell reveals the location of your prison. You cannot draw any more cards.\n\n**♠ King of Spades: Ruin.** All nonmagical wealth that you own is lost. Material items vanish. Property and other holdings are lost along with any documentation. You are destitute.\n\n**♠ Queen of Spades: Euryale.** You are cursed by the card. You suffer a permanent –2 penalty to all saving throws. Only a god or the Fates Card can end this curse.\n\n**♠ Jack of Spades: Rogue.** A trusted ally, friend, or other NPC (chosen by the Narrator) becomes a bitter enemy, although their identity is not revealed. They will act against you based upon their abilities and resources, and will try to utterly destroy you. Only a *wish* spell or divine intervention can end the NPC’s hostility.\n\n**♠ Two of Spades: Balance.** Your history rewrites itself. You gain a randomly determined background, replacing your background feature with the new background feature. You do not change the skill proficiencies or ability score increases from your previous background, or gain new skill proficiencies or ability score increases.\n\n**Joker with Trademark: Fool.** You lose 10,000 xp and must immediately draw again. If the experience lost in this manner would cause you to lose a level, you are instead reduced to the beginning of your current level.\n\n**Joker without Trademark: Jester.** Fortune smiles on the foolish. Either gain 10,000 XP or draw twice more from the deck beyond what you declared.\n\n**HARBINGER OF DEATH** CHALLENGE —\n\nMEDIUM UNDEAD 0 XP\n\n**Armor Class** 20\n\n**Hit Points** half the hit point maximum of its summoner\n\n**Speed** 60 ft., fly 60 ft. (hover)\n\n**STR DEX CON INT WIS CHA** 16 (+3) 16 (+3) 16 (+3) 16 (+3) 16 (+3) 16 (+3)\n\n**Proficiency** +3; **Maneuver DC** 14\n\n**Damage Immunities** necrotic, poison\n\n**Condition Immunities** charmed, frightened, paralyzed, petrified, poisoned, unconscious\n\n**Senses** darkvision 60 ft., truesight 60 ft., passive Perception 13\n\n**Languages** all languages known to its summoner\n\n**Incorporeal Movement.** The harbinger can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object.\n\n**Turning Immunity.** The harbinger is immune to features that turn undead.\n\nACTIONS\n\n**Reaping Scythe.** The harbinger sweeps its spectral scythe through a creature within 5 feet of it, dealing 7 (1d8+3) slashing damage plus 4 (1d8) necrotic damage. The sixth time and each subsequent time that a creature is damaged by this attack, it must succeed on a DC 14 Charisma saving throw or become doomed.\n\n**Crafting Components:** Deck of cards touched by a god or goddess of luck and essence from a chaotic plane",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "100,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_describing-gremlins",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Describing Gremlins",
+        "name_en": "Describing Gremlins",
+        "text_uk": "This little porcelain chair has a Tiny ethereal purple goblinoid sitting on it, and in the creature’s hands sits another even smaller purple goblinoid, and in their hands sits an even smaller goblinoid, and so on.\n\nThis item includes 10 gremlins of decreasing scale from the largest at 4 inches tall, to the smallest that’s roughly the size of an amoeba.\n\nIf you place a single drop of a substance in front of the series of gremlins, the largest of them leans towards it and allows the smaller gremlins a minute to observe the drop’s contents at a cellular level. The smallest gremlin explains to the next size up, and so on, with the largest gremlin communicating back to you the description of the contents at a cellular level.\n\nThe gremlins are not particularly intelligent so most of their descriptions are similar to “*some sorta green globs*” or “*a buncha squidgy spiny things what tried to eat me*”.\n\nAlthough this information is not scientifically or medically helpful, it can easily be used to identify if a substance is the same as another previously observed substance as the gremlins are consistent in their descriptions.\n\n**Crafting Components:** Scroll of enlarge/reduce",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "gear gremlins",
+          "group": null,
+          "cost": "225 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_devils-eye-ring",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Devil’s Eye Ring",
+        "name_en": "Devil’s Eye Ring",
+        "text_uk": "This silver ring contains the sentient eye of a devil. While you are wearing the ring and it is uncovered, you have disadvantage on Persuasion checks but gain an expertise die on Intimidation checks.\n\nIn addition, you gain darkvision to a range of 120 feet, and are able to see through both magical and nonmagical darkness.\n\n**Crafting Components:** Eye of a devil received through bargaining",
+        "data": {
+          "item_type": "ring",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "1,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_dimensional-shackles",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dimensional Shackles (A5E)",
+        "name_en": "Dimensional Shackles (A5E)",
+        "text_uk": "You can use an action to shackle an incapacited Small- to Large-sized creature using these manacles. Once shackled, the creature is incapable of using or being affected by any sort of extradimensional travel or effect (including teleportation or plane shift spells and effects, but not portals).\n\nAs an action, you can remove the shackles, as can any creature you designate when you use them. After every 2 weeks that passes, a shackled creature can make a DC 30 Strength (Athletics) check to break free and destroy the shackles.\n\n**Crafting Components:** Adamantine ore, chain devil link",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "2,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_draconic-diorama",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Draconic Diorama",
+        "name_en": "Draconic Diorama",
+        "text_uk": "This Tiny diorama is contained within a cube-shaped box 5 inches on each side. The bottom is lead and the rest made of transparent crystal. Inside the box there are several trees made of paper and wire, a treasure chest made of clay, and a 1 1/2-inch dragon skeleton. The skeleton stands in a different position each time the box is examined but it does not move while being observed.\n\nWhile you carry the diorama, you have advantage on saving throws against Frightful Presence.\n\nA successful DC 13 Arcana or Nature check reveals the skeleton is an actual dragon skeleton that has been shrunk to fit inside the box.\n\n**Curse.** While carrying the cursed diorama you are compelled to amass more wealth. As long as you are compelled, you must succeed on a DC 13 Charisma saving throw to willingly part with the diorama, even temporarily.\n\n**Crafting Components:** Skeleton of a dragon wyrmling",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "45 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_dragon-slayer",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dragon Slayer (A5E)",
+        "name_en": "Dragon Slayer (A5E)",
+        "text_uk": "You gain a +3 bonus to attack and damage rolls made with this magic sword, and it deals an extra 3d6 damage against dragons (including any creature with the dragon type, such as dragon turtles and wyverns).\n\n**Crafting Components:** Two different colors of dragon scales",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "any sword",
+          "group": null,
+          "cost": "10,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_dragonslaying-lance",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dragonslaying Lance",
+        "name_en": "Dragonslaying Lance",
+        "text_uk": "You gain a +3 bonus to attack and damage rolls made with this weapon.\n\nObjects hit with this lance take the maximum damage the weapon’s damage dice can deal. Dragons hit by this weapon take an extra 3d6 piercing damage. For the purpose of this weapon, “dragon” refers to any creature with the dragon type, including dragon turtles and wyverns.\n\n**Crafting Components:** Bones of an ancient dragon",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "lance",
+          "group": "martial weapon",
+          "cost": "85,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_dread-caduceus",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dread Caduceus",
+        "name_en": "Dread Caduceus",
+        "text_uk": "This heavy silver scepter has two heads, both cast in metal and staring out of glassy onyx eyes. One head is a skull, its jaw thrown open and its teeth unnaturally elongated. At the other end of the scepter is a cherubic human face that is turned upwards as though determined not to look at its sibling.\n\nWhile you are attuned to the *Dread Caduceus* you may use either end of the scepter to activate its powers.\n\n### Legends and Lore\n\nSuccess on an Arcana or History check reveals the following:\n\n**DC 15** This is the *Dread Caduceus*, a holy scepter with the power to raise the dead.\n\n**DC 18** The cherub and skull heads cause healing and necromantic effects, respectively.\n\n**DC 21** Those who use the scepter risk having their very flesh corrupted and their souls devoured.\n\n### Artifact Properties\n\nThe *Dread Caduceus* has one lesser artifact benefit, one greater artifact benefit, one lesser artifact detriment, and one greater artifact detriment.\n\nThe *Dread Caduceus* warps your life energy, twisting your flesh as it corrupts that of others. While you are attuned to the scepter, your organs shift and twist, sticking to one another within you. Take 1d6 necrotic damage each dawn from this effect. This damage can only be healed by a long or short rest. You also have disadvantage on initiative rolls as you are distracted by this tangible shifting within.\n\nThe *Dread Caduceus* has 2d10 charges and regains 1d10 charges each dawn. When you reduce the *Dread Caduceus* to 0 charges, you take 10d10 necrotic damage. If this damage reduces you to 0 hit points, you instantly die and cannot be resurrected (even by a *wish* spell).\n\n### Cherub\n\nYou can use an action and expend charges from the *Dread Caduceus* to cause one of the following effects to extend from the cherub head of the scepter, targeting yourself or a creature within 30 feet:\n\n**Heal.** The creature regains 1d8+1 hit points for each expended charge.\n\n**Healing Nimbus (3 Charges).** A nimbus of healing appears around the creature for 1d6 rounds. For the duration, whenever the creature takes damage from an attack it regains 1 hit point, and when an attack misses the creature it regains 1d4 hit points.\n\n**Invulnerability (3 Charges).** The creature becomes immune to damage from nonmagical attacks for 1d4 rounds.\n\n**Exhaustless (5 Charges).** The creature becomes immune to fatigue for 1d6 days.\n\n**Resistance (5 Charges).** The creature becomes resistant to one type of damage of your choice for 1d6 rounds. This property has no effect if the creature already has resistance to that damage type.\n\n**Cure (10 Charges).** The creature is healed of any curses, diseases, poisons, or other negative effects, even if a wish spell has previously been unsuccessful.\n\n**Invigorate (10 Charges).** The creature permanently increases its maximum hit points by 1d8+1. A creature can only benefit from this property once.\n\n### Skull\n\nYou can use an action and expend charges from the *Dread Caduceus* to cause one of the following effects to extend from the skull head of the scepter, targeting yourself or a creature within 100 feet:\n\n**Animate Skeleton (1 Charge).** You return a dead creature to a semblance of life, animating the skeleton of its body to serve at your whim. The creature gains the skeleton template and remains under your control until you die or are no longer attuned to the Dread Caduceus.\n\n**Animate Zombie (2 Charges).** You return a dead creature to a semblance of life, animating it as a zombie to serve at your whim. The creature gains the zombie template and remains under your control until you die or are no longer attuned to the *Dread Caduceus*.\n\n**Empower Undead (2 Charges).** Choose 1d6 undead that you can see within range. Whenever one of the chosen undead makes a weapon attack it deals an extra 1d4 necrotic damage. Even on a miss, the undead deals 1d4 necrotic damage.\n\n**Animate Legion (6 Charges).** You return 3d10 dead humanoids to a semblance of life, transforming their corpses into zombies.\n\nYou can use a bonus action to mentally command the undead you create using the *Dread Caduceus*. When you command multiple undead, you must give them all the same command. You may decide the action the undead takes and where it moves during its next turn, or you can issue a general command, such as guarding an area. If not given a command, the undead only defends itself. The undead continues to follow a command until its task is complete.\n\nIn addition, any creature you animate in this fashion retains injuries or disfigurements that were upon its corpse, and it continues to decompose.\n\n### Skeleton Template\n\nA skeleton creature retains all its statistics except as noted below.\n\n**Type.** The skeleton’s type is undead. It does not require air, sleep, or sustenance.\n\n**Ability Scores.** The skeleton’s Intelligence becomes 6 (–2), its Wisdom becomes 8 (–1), and its Charisma becomes 5 (–3).\n\n**Skills.** The skeleton loses all skill proficiencies.\n\n**Vulnerability.** The skeleton gains vulnerability to bludgeoning damage.\n\n**Immunities.** The skeleton gains immunity to poison damage and to the fatigue and poisoned conditions.\n\n**Senses.** The skeleton gains darkvision out to a range of 60 feet.\n\n**Languages.** The skeleton understands the languages it knew in life but can’t speak. It can’t take any action that requires speech or vocalization.\n\n**Magical Abilities.** The skeleton loses all spellcasting ability and any actions which have magical effects.\n\n**Traits.** The skeleton loses all traits.\n\n### Zombie Template\n\nA zombie creature retains all its statistics except as noted below.\n\n**Type.** The zombie’s type is undead. It does not require air, sustenance, or sleep.\n\n**Ability Scores.** The zombie’s Intelligence becomes 3 (–4), its Wisdom becomes 8 (–1), and its Charisma becomes 5 (–3).\n\n**Saving Throws.** The zombie loses all saving throw proficiencies.\n\n**Speed.** Any speed the creature has is reduced by 10 feet, or to 30 feet (whichever is lower).\n\n**Skills.** The zombie loses all skill proficiencies.\n\n**Immunities.** The zombie gains immunity to poison damage and to the fatigue and poisoned conditions.\n\n**Senses.** The zombie gains darkvision out to a range of 60 feet.\n\n**Languages.** The zombie understands the languages it knew in life but can’t speak. It can’t take any action that requires speech or vocalization.\n\n**Magical Abilities.** The zombie loses all spellcasting abilities or actions with magical effects.\n\n**Traits.** The zombie loses all traits, but gains Undead Fortitude.\n\n**Undead Fortitude (1/Day).** If the zombie is reduced to 0 hit points by damage that isn’t radiant or from a critical hit, it is instead reduced to 1 hit point, falls prone, and is stunned until the end of its next turn, appearing to be dead.\n\n**Actions.** The zombie gains a Bite and Grab attack, both of which use Strength for attack and damage rolls. The escape DC for the zombie’s Grab is equal to its maneuver DC. It loses any ranged attacks that require the use of a weapon more complex than a rock.\n\n**Bite.** *Melee Weapon Attack:* reach 5 ft., one target grappled by a zombie. *Hit:* 2d4 piercing damage, and the zombie regains the same number of hit points.\n\n**Grab.** *Melee Weapon Attack:* reach 5 ft., one target. *Hit:* 1d6 bludgeoning damage and the target is grappled if it’s Medium or smaller, and until the grapple ends the zombie can’t grab another target.\n\n**Crafting Components:** Unique (uncraftable)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_dreamscrying-bowl",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dreamscrying Bowl",
+        "name_en": "Dreamscrying Bowl",
+        "text_uk": "This terra cotta pottery bowl is sized to be used as a nightstand washbowl. When you are attuned to the bowl and fill it with holy water, the reflection on its surface portrays your most recent dream, or the dream of a sleeping creature within your reach. If the water is disturbed the shown dream disappears and will not return.\n\nAlternatively, you can shatter the bowl and choose one sleeping creature you can see within 30 feet. Until the sleeping creature awakens naturally, its dream and sleep cannot be interrupted or effected by any other magic.\n\n**Crafting Components:** Bowl used to collect alms or tithes for a religious organization",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "100 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_dwarven-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Dwarven Plate (A5E)",
+        "name_en": "Dwarven Plate (A5E)",
+        "text_uk": "While wearing this armor, your Armor Class increases by +1. When an effect forces you to move along the ground, you can use your reaction to reduce the forced movement by up to 10 feet.\n\n**Crafting Components:** Iron of elemental earth that has not seen the light of the sun or moon",
+        "data": {
+          "item_type": "armor",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "full plate",
+          "group": "heavy armor",
+          "cost": "20,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_earth-charm",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Earth Charm",
+        "name_en": "Earth Charm",
+        "text_uk": "While wearing this charm you gain an expertise die on checks and saving throws to avoid falling prone, or you can break the charm to release its power, destroying it to activate one of the following effects.\n\n- **Abase:** As an action, choose a creature you can see within 200 feet. It must succeed on a DC 15 Strength saving throw or its flying speed (if any) is reduced to 0 feet for 1 minute, or until you lose concentration (as if concentrating on a spell). An affected airborne creature falls, taking damage when it lands (maximum 8d6 bludgeoning damage).\n- **Reshape:** Cast *stone shape*.\n- **Withdraw:** Cast *meld into stone*.\n\n**Curse.** Releasing the charm’s power attracts the attention of a divi who seeks you out to demand your service.\n\n**Crafting Components:** Pebble from the land’s deepest chasm",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "charm",
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_echo-force",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Echo Force",
+        "name_en": "Echo Force",
+        "text_uk": "While you are attuned to and wielding this shortsword and at your hit point maximum, instead of making a melee weapon attack you can strike at the air to create a blade of magical force. Your blades of magical force are ranged spell attacks that use Strength or Dexterity (your choice), have a range of 30/60 ft., and deal 1d6 force damage. When you are not at your hit point maximum, this shortsword becomes a mundane item.\n\n**Crafting Components:** Shards from a shattered magic mirror",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "shortsword",
+          "group": "martial weapon",
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_elemental-quiver",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Elemental Quiver",
+        "name_en": "Elemental Quiver",
+        "text_uk": "When you place one or more pieces of nonmagical ammunition into this bejeweled leather quiver, after 1 hour each is imbued with elemental power determined by the gem used in its construction. An elementally-imbued piece of ammunition deals an extra 1d4 elemental damage (see Table: Elemental Quiver). The enchantment begins to fade after the ammunition is removed from the quiver and vanishes entirely after 1 minute. Each piece of ammunition imbued with elemental power expends 1 charge from the quiver. The quiver has 20 charges and regains 1d4+2 charges each dawn.\n\n**Table: Elemental Quiver**\n\n| Gem | Elemental Damage |\n|---|---|\n| Diamond | Lightning |\n| Emerald | Acid |\n| Ruby | Fire |\n| Sapphire | Cold |\n\n**Crafting Components:** Jewel of the specified type",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "1,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_emperors-blade",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Emperor’s Blade",
+        "name_en": "Emperor’s Blade",
+        "text_uk": "Spiked metal barbs line this *+1 longsword*, resembling the many rows of a shark’s teeth. You can use a bonus action to speak a command word that activates or deactivates the barbs. While activated, the barbs rapidly saw back and forth to tear into your foes, making your weapon attacks with the sword deal an extra 1d8 slashing damage.\n\nWhen you score a critical hit while the barbs are active, the sawing barbs leave a terrible wound that deals 1d8 ongoing damage. At the start of each of its turns, a wounded creature makes a Constitution saving throw (DC 8 + your proficiency bonus + your Strength modifier) to end the ongoing damage.\n\n**Crafting Components:** Chain devil’s chains",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "9,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_enchanted-music-sheet",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Enchanted Music Sheet",
+        "name_en": "Enchanted Music Sheet",
+        "text_uk": "This music sheet of fine parchment documents musical notation of a fey performance. Humming, whistling, or using an instrument to play the opening three notes causes the sheet music to issue the sounds of a hauntingly beautiful musical performance for 10 minutes. Up to 6 creatures of your choice that are within 30 feet of the sheet and able to hear the entire performance gain 2 temporary hit points. A creature can’t gain temporary hit points from the music sheet again until it completes a long rest, and after using this feature you cannot do so again until you finish a short or long rest.\n\nDuring a short rest, you can spend an hour to amend the music sheet with pen and ink to alter its melody and mood. Regardless of the changes you make to the sheet, the notation remains legible and the music is always lovely.\n\nIf you accompany the music, using an instrument or singing with a DC 12 Performance check, you can empower its magic. Up to 6 creatures of your choice that are within 30 feet of you and able to hear the entire performance regain 3 hit points and gain 6 temporary hit points. At the end of the performance, the music sheet transforms into a flutter of petals and butterflies, and its magic is lost.\n\n**Curse.** The music sheet is cursed and a creature with temporary hit points gained by its music has disadvantage on saving throws to resist being charmed and frightened by celestials, fiends, and fey. Empowering the magic with your own performance draws the attention of a fey who seeks you out to perform at an event of their choosing.\n\n**Crafting Components:** Noted praises to a composer (the composer must be present for at least 1 hour of the item’s creation time)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "55 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_essay-on-efficient-armor-management",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Essay on Efficient Armor Management",
+        "name_en": "Essay on Efficient Armor Management",
+        "text_uk": "This treatise details techniques for how to quickly handle armor. Spending 1 hour over 3 days memorizing the essay’s techniques teaches you how to use an action to doff light and medium armors. The parchment then becomes a mundane item for a year and a day before it regains its magic.\n\n**Crafting Components:** Notes on the use of armor from a dozen retired adventurers",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "80 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_ever-shifting-map",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ever-Shifting Map",
+        "name_en": "Ever-Shifting Map",
+        "text_uk": "Created by a dwarven prospector who made it his life’s goal to map out as many of the deepest dungeons and tunnels as he possibly could, this tattered piece of parchment has a display of words and diagrams on it that is in constant flux. When you attune to the map, the words change to the language of your choosing. Whenever you examine the map, you can immediately find north no matter where you are, so long as you are on a plane of existence that has traditional cardinal directions.\n\nWhen you speak a command word etched on the back corner of the map while you are underground, you recall the memory of the dwarven prospector embarking on what he feared to be his last expedition, delving so deep that he thought he might never return. When this happens, the map shows you the direction to the largest cache of treasure (measured in number of coins and jewels) within 1 mile. The map shows you passageways relevant to your destination and gives you advantage on ability checks to find secret doors, but does not note the location of monsters or traps. The information on the map disappears after your next long rest, at which point all writing vanishes from the parchment and it becomes a mundane item.\n\n**Crafting Components:** Nugget of precious metal or stone mined during a prospector’s final expedition",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "100 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_excalibur",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Excalibur",
+        "name_en": "Excalibur",
+        "text_uk": "This legendary weapon is said to grant powerful magic to its wielder and that only the rightful ruler of the land is suitable to carry it into battle. While you are attuned to it, Excalibur grants you the following benefits:\n\n- If you are the rightful wielder of *Excalibur*, it instantly attunes to you and does not take up an attunement slot.\n- You gain a +4 bonus to attack and damage rolls made with this weapon.\n- When you attack an object with this magic sword and hit, maximize your weapon damage dice against the target.\n- When you attack a creature with this weapon and roll a 20 on the attack roll, that target takes an extra 4d6 slashing damage. Then roll another d20. If you roll a 20, you lop off one of the target’s limbs, with the effect of such loss determined by the Narrator. If the creature has no limb to sever, you lop off a portion of its body instead.\n- You can speak the sword’s command word to cause the blade to shed bright light in a 10-foot radius and dim light for an additional 10 feet. Speaking the command word again or sheathing the sword puts out the light.\n- When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can’t use this property again until you finish a long rest.\n- You have advantage on Insight and Persuasion checks made against anyone but creatures you consider to be your close allies and companions.\n\n**Crafting Components:** Metal blessed by spirits of nature representing each element",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "longsword",
+          "group": "martial weapon",
+          "cost": "150,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_excaliburs-scabbard",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Excalibur’s Scabbard",
+        "name_en": "Excalibur’s Scabbard",
+        "text_uk": "While wearing this longsword scabbard, you have resistance to piercing and slashing damage from nonmagical weapons.\n\n**Crafting Components:** Leather blessed by spirits of nature representing each element",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "55,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_explorers-chalk",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Explorer’s Chalk",
+        "name_en": "Explorer’s Chalk",
+        "text_uk": "This unassuming piece of white chalk appears well-used but does not wear down no matter how many times it marks a surface. The *explorer’s chalk* has 6 charges and regains 1d6 expended charges each dawn. When you touch it to a surface, you can expend 1 of its charges to create a mark that cannot be wiped away or obscured for 24 hours. While holding the chalk, you can use an action to become aware of the direction of the closest mark made with it as long as that mark is within 1 mile.\n\nIf you expend the *explorer’s chalk’s* last charge, roll a d20. On a result of 5 or less, the chalk crumbles to dust. On a 20, the chalk regains its expended charges and its number of charges increases by 1.\n\n**Crafting Components:** 2 fossilized bones excavated from digs at least 1,000 miles apart",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "95 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_eye-of-elsewhere",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Eye of Elsewhere",
+        "name_en": "Eye of Elsewhere",
+        "text_uk": "This gray stone orb is carved into the likeness and size of a disquietingly realistic human eye with a ruby iris. Once you have attuned to it you can use an action to set the eye in a gentle orbit around your head, 1d4 feet away from you. Another creature may use an action to try and take an orbiting eye, but must make a melee attack against AC 24 or make a DC 24 Dexterity (Acrobatics) check. The eye’s AC is 24, it has 30 hit points, and resistance to all damage. While orbiting your head, it is considered a worn item. You can use an action to seize and stow the eye, returning it to an inert and inactive state.\n\nWhile the eye is actively orbiting your head, your Intelligence score increases by 2 (to a maximum of 22), you gain an expertise die on Intelligence checks and Perception checks, and you cannot be surprised or blinded.\n\n**Innate Arcane Eye.** While the eye orbits your head, you know and can innately cast *arcane eye* without expending a spell slot or the need for material components.\n\n**Shared Paranoia.** After you have attuned to the eye and it has been and active for 24 hours, you develop a paranoia that persists as long as it remains active. While paranoid you have disadvantage on Insight checks and you are considered roughing it if you sleep in the same room or tent as another humanoid creature.\n\n**Sentience.** The eye is a sentient construct with Intelligence 20, Wisdom 15, and Charisma 8. It cannot hear, but has blindsight and darkvision to a range of 60 feet. The eye communicates with you and other creatures within 60 feet telepathically and can read, speak, and understand Abyssal, Common, Deep Speech, and Undercommon.\n\n**Personality**. The *eye of elsewhere* contains the soul of something utterly alien to humanoid perceptions, betrayed and plunged into a constrained form. It is constantly paranoid and convinced that some worse fate could befall it at any moment. Once attuned it will try to learn everything and anything you know, especially secrets. If you are forthcoming with information the eye grows to trust you, but can be brought into conflict if you withhold any information. When in conflict the eye shuts and you no longer gain any of the eye’s benefits or properties except for Shared Paranoia. The eye only opens again if you divulge an important secret or the information initially withheld.\n\n**Destroying the Eye**. The eye is unbreakable but it has the power to implode and disintegrate itself. Success on a DC 28 Deception check convinces the eye that some horrifying and frightening threat is inevitably soon to befall it. Rather than accept its fate, the eye destroys itself and blinks out of existence. On a failed check, the creature permanently loses the eye’s trust and the eye will never attune to it or be convinced by its Deception checks.\n\n**Crafting Components:** Unique (uncraftable)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "55,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_faerie-love-letter",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Faerie Love Letter",
+        "name_en": "Faerie Love Letter",
+        "text_uk": "This miniature private correspondence, which smells of floral perfume, is proof of a particularly scandalous dalliance between two noble fey which you can exploit for a favor. While attuned to the letter you can whisper the command word to cast either *druidcraft* or *mending*. You can’t do so again until you finish a long rest.\n\nAlternatively, you can use an action to summon a Tiny faerie (AC 15, HP 1, Speed fly 30 ft., spell save DC 12). The faerie is charmed by you and acts immediately, casting one of the following spells as directed: *faerie fire*, *healing word*, or *hideous laughter*, after which it acts to preserve its own life and will only take the Dodge or Hide actions. If the faerie dies in your service the letter loses its power, but you retain the proof of misconduct. Otherwise the faerie disappears after 1 minute, taking its love letter with it.\n\n**Crafting Components:** Secrets kept by two different fey creatures",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "a secret worth at least 150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_family-scrapbook",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Family Scrapbook",
+        "name_en": "Family Scrapbook",
+        "text_uk": "This scrapbook contains the legacy of campaigns undertaken by adventurers in days past. When in need of advice, you can open the leather-bound tome and spend 1 minute looking for a similar situation. Roll a d10 and on a 7 or higher, you learn one fact relevant to the situation. On a failure, you instead learn one fact or piece of advice that is irrelevant to the situation (such as “*a group of tigers is called an ambush*,” or “*you should eat more leafy greens*”). Once you have used this feature, you cannot do so again until you finish a long rest.\n\nAlternatively, you can use a bonus action to rapidly find one tale of questing relevant to your situation and rip it out of the book. Choose one 1st-level spell that has a casting time of 1 action from any class spell list. Before the end of your next turn, you can cast this spell without the need for material components. After a page is torn from the tome in this way, it becomes a mundane scrapbook.\n\n**Crafting Components:** 3 items of sentimental value received from different generations of the same family",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_fathomers-ring",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Fathomer’s Ring",
+        "name_en": "Fathomer’s Ring",
+        "text_uk": "This ring reeks of muck dredged from the ocean floor. While you wear it, you automatically know the depth of any body of water you can see.\n\nAs an action, you can cause one submerged, unattended object up to Huge size to rise to the surface of the water at a rate of 500 feet per round. You don’t need to be able to see the object you affect, but you must be familiar with it or at least possess a general description of it. Once the object reaches the water’s surface, it floats there for 1 hour or until you use another action to return it to its resting place. Once you’ve used the ring in this way, it loses its magic and becomes a mundane item.\n\n**Crafting Components:** Fish hook plucked from the mouth of a shark or huge aquatic creature",
+        "data": {
+          "item_type": "ring",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": "patron token",
+          "group": null,
+          "cost": "85 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_feather-token",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Feather Token (A5E)",
+        "name_en": "Feather Token (A5E)",
+        "text_uk": "This small silver charm resembles a feather. Many types of feather tokens exist with different effects. The Narrator chooses or randomly determines the type of feather token found by rolling d100.\n\n**Table: Feather Token**\n\n| d100 | Cost | Token |\n|---|---|---|\n| 1–20 | 550 gp | **Anchor.** As an action, you can touch the token to a boat, ship, or other water vehicle. The vessel is immovable for the next 24 hours. You can repeat the action to end the effect early. When the effect ends, the token becomes a mundane item. |\n| 21–35 | 850 gp | **Boat.** As an action, you can toss the token onto a body of water 60 feet in diameter or larger. The token transforms into a 50-foot long, 20-foot wide boat. The boat needs no propulsion and moves at a speed of 6 miles per hour, requiring no skill to operate. You can use an action to direct the boat to turn up to 90 degrees. Up to 32 medium creatures and their equipment can travel comfortably on the boat (Large creatures count as 4 creatures and Huge creatures count as 8 creatures). The boat remains for up to 24 hours before disappearing. You may spend an action to dismiss the boat. |\n| 36–50 | 1,000 gp | **Bird.** You can use an action to toss the token nearby where it transforms into a roc. The bird obeys simple commands, though it will not attack, and can fly 16 miles an hour for up to 6 hours while carrying up to 500 pounds, or at half that speed while carrying up to 1,000 pounds. The roc disappears after flying its maximum distance or when reduced to 0 hit points. You may spend an action to dismiss the roc. |\n| 51–65 | 550 gp | **Fan.** While on a wind-powered vessel, you can use an action to toss the token into the air where it transforms into a massive flapping fan or palm frond, creating enough wind to power the vessel or increase its speed by 5 miles per hour for up to 8 hours. When the effect ends, the token disappears. You may spend an action to dismiss the fan. |\n| 66–90 | 550 gp | **Tree.** While outside, you can use an action to toss the token onto an unoccupied patch of ground where it erupts into a nonmagical living oak tree. The tree is 80 feet tall and has a 5-foot diameter trunk with a branch spread of up to 20 feet. |\n| 91–100 | 700 gp | **Whip.** You can use an action to toss the token to a point that you can see within 10 feet. The token transforms into a floating whip that you can command by using a bonus action, making it move up to 20 feet and attack a creature up to 10 feet away from it. The whip has an attack bonus of +10 and deals 1d6 + 6 force damage. The whip vanishes after 1 hour, when you die, or when you use an action to dismiss it. |\n\n**Crafting Components:** Magically-infused silver",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "varies",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    }
+  ]
+}

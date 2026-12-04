@@ -50,6 +50,11 @@ def test_source_json_key_order() -> None:
         ("a5e-gpg", "A5E · Gate Pass Gazette"),
         ("spells-that-dont-suck", "Spells That Don't Suck"),
         ("open5e", "Open5e"),
+        # the Kobold wave's books and A5E's magic items (2026-12-04)
+        ("deepmx", "Deep Magic Extended"),
+        ("wz", "Warlock"),
+        ("kp", "Kobold Press"),
+        ("a5e-tt", "A5E · Trials & Treasures"),
     ],
 )
 def test_the_known_labels(key: str, label: str) -> None:

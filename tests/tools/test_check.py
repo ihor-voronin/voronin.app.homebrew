@@ -23,7 +23,7 @@ from tools.open5e.check import (
     read_waivers,
     split_waived,
 )
-from tools.open5e.common import A5E_RENAMED_SUFFIX, INCLUDED, NO_NOTICE, REPO
+from tools.open5e.common import A5E_RENAMED_SUFFIX, INCLUDED, NO_NOTICE, PARSED_DOCUMENTS, REPO
 from tools.open5e.map import map_background, renamed
 
 RULES = load_rules()
@@ -1558,8 +1558,11 @@ HEADINGS = {"OGL-1.0a": "## OGL Section 15", "CC-BY-4.0": "## Атрибуція
 
 
 def test_every_document_taken_has_its_license_file_and_none_left_out_has():
-    assert sorted(path.stem for path in LICENSES.glob("*.md")) == sorted([*INCLUDED, "OGL-1.0a"])
-    assert not set(NO_NOTICE) & set(INCLUDED)
+    # PARSED_DOCUMENTS: documents taken from elsewhere than Open5e (a5e-tt, A5E's magic items, since 2026-12-04)
+    taken = [*INCLUDED, *PARSED_DOCUMENTS]
+    assert sorted(path.stem for path in LICENSES.glob("*.md")) == sorted([*taken, "OGL-1.0a"])
+    assert not set(NO_NOTICE) & set(taken)
+    assert not set(INCLUDED) & set(PARSED_DOCUMENTS)
     assert "END OF LICENSE" in read(LICENSES / "OGL-1.0a.md")
 
 
@@ -1581,7 +1584,7 @@ def test_every_batch_record_matches_its_documents_license_file():
             continue
         for record in json.loads(read(path))["records"]:
             source = record["source"]
-            assert source["document_key"] in INCLUDED, record["source_key"]
+            assert source["document_key"] in (*INCLUDED, *PARSED_DOCUMENTS), record["source_key"]
             notice = read(LICENSES / f"{source['document_key']}.md")
             assert HEADINGS[source["license"]] in notice, record["source_key"]
             # no authors on the card where Open5e names none (deepmx, kp): the file says so (2026-12-04)
@@ -1674,7 +1677,11 @@ def test_every_committed_translation_passes_the_check():
             source = record.get("source") or {}
             key = source.get("document_key")
             heading = HEADINGS.get(source.get("license"))
-            if key not in INCLUDED or heading is None or heading not in read(LICENSES / f"{key}.md"):
+            if (
+                key not in (*INCLUDED, *PARSED_DOCUMENTS)
+                or heading is None
+                or heading not in read(LICENSES / f"{key}.md")
+            ):
                 failures.append(f"{path.relative_to(REPO)}: {record.get('source_key')}: no license text for {key}")
     assert failures == []
     assert [waiver for waiver in waivers if waiver not in used] == [], "waivers no batch needs any more"

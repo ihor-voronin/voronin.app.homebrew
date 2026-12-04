@@ -1,0 +1,1356 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-tt_skeleton-key",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Ніж скелета",
+            "activation": "action",
+            "range": "10 футів",
+            "text": "Дією ви можете завдати собі цим ножем 2d4 урону, який не можна ні зменшити, ні проігнорувати жодним способом. Якщо ви так робите, скелет оживає й іде до найближчих замкнених дверей чи предмета в межах 10 футів, потім встромляє себе в замок і робить перевірку злодійських інструментів із бонусом +10, щоб відімкнути замок. Хоч скелет досягає успіху, хоч ні, потім він повертається до вас і знову стає неживим."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Скелет у крові",
+            "activation": "action",
+            "range": "10 футів",
+            "text": "Ви можете дією облити скелет кров’ю. Коли ви так робите, скелет іде до найближчого замка в межах 10 футів і відмикає його (як закляття відмикання). Потім скелет розчиняється в червоному тумані."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "covering the skeleton in blood unlocks a lock as per knock and destroys the key: a one-time destroy-to-cast property, action text only"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_skrivena-moc-whispering-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 3,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Від клинка пашить сильний пекучий жар, і в разі влучання він завдає додаткових 3d6 вогняного урону."
+          },
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "fire"
+            ]
+          },
+          {
+            "id": "proficiency-1",
+            "type": "proficiency",
+            "category": "weapon",
+            "keys": [
+              "longsword"
+            ]
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Атака реакцією",
+            "activation": "reaction",
+            "text": "Після дії Атака у свій хід ви можете реакцією здійснити нею атаку зброєю ближнього бою."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "«While attached» is read as the item's state: the blade attaches once wielded and cannot be put down, so the fire resistance and longsword proficiency are effects",
+        "Corruption (Charisma decreased by 1d4 each week while attached) has no form: text",
+        "the blade's sentience, truesight, stat block and its actions against the wielder are the creature's own: text"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_snake-eye-bones",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 2,
+          "recharge": {
+            "on": "dawn",
+            "amount": 1
+          },
+          "on_empty": "Киньте d20. Якщо випадає 5 або менше, на костях випадають дві одиниці, але потім обидві кості тріскаються навпіл і стають непридатними."
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Дві одиниці",
+            "activation": "bonus",
+            "text": "Коли ви бонусною дією промовляєте командне слово під час кидка костей, на них випадають дві одиниці."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text does not say the command word spends a charge, so the action has no cost.charges"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_sonic-staff",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Атаки посохом завдають подвійного урону дверям та іншим предметам."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "skills",
+            "text": "Тварини не підходять добровільно ближче ніж на 10 футів до посоха, якщо не досягнуто успіху в перевірці Поводження з тваринами КС 22."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Хвиля грому",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "damage": {
+              "dice": "3d6",
+              "type": "thunder"
+            },
+            "range": "радіус 10 футів або конус 30 футів",
+            "text": "Раз на день ви можете дією вдарити посохом об землю й породити хвилю грому й сили в радіусі 10 футів або в конусі 30 футів. Істоти в області отримують 3d6 громового урону, і їх відштовхує на 15 футів. Цей ефект не може проникнути крізь закляття тиша чи подібні ефекти."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_spellcasting-symphony",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Коли ви використовуєте один із цих інструментів, щоб зробити перевірку Виступу, ви отримуєте кість експертизи (1d8)."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Якщо ви не бард, коли ви намагаєтеся зіграти на одному з цих інструментів, ви мусите досягти успіху в рятівному кидку Харизми КС 14, інакше отримуєте 3d6 психічного урону."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes several instruments (Harp, Drum, Triangle, Flute, Lute): their spells and other benefits differ by version and stay text; the parser's armor-class-1 (+2 AC) is the Defending Drum's alone and was removed",
+        "expertise die (A5E) has no sheet key: a note"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_spindle-of-spinning",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Укол веретеном",
+            "activation": "action",
+            "save": {
+              "ability": "str",
+              "dc": 15
+            },
+            "text": "Дією ви можете вколоти цим веретеном, вважаючи його магічною імпровізованою зброєю й здійснюючи атаку зброєю ближнього бою проти істоти в межах досяжності. У разі влучання ви завдаєте 1 колотого урону, а істота мусить досягти успіху в рятівному кидку Сили КС 15, інакше поринає в магічний сон (як від закляття сон) на 2d4 години. Приспана істота прокидається, коли отримує урон або чує гучний шум у межах 50 футів від себе.\n\nЦей зачарований сон заразний через дотик. Коли істота дією намагається розбудити приспаного, трусячи його чи даючи ляпаса, ця істота мусить досягти успіху в рятівному кидку Сили КС 15, інакше засинає на 1d4 години.\n\nГолка ламається, коли на кидку атаки зброєю з нею випадає 1, і розсіює свою магію сну в радіусі 30 футів. Кожна істота в області мусить досягти успіху в рятівному кидку Сили КС 15, інакше засинає."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_staff-of-gravity-bending",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випадає 1, посох утрачає магічні властивості."
+        },
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "attack:spell",
+            "value": 2
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Feather Fall"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Jump"
+            },
+            "cost": {
+              "charges": 1
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Levitate"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Telekinesis"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": 15
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Reverse Gravity"
+            },
+            "cost": {
+              "charges": 7
+            },
+            "dc": 15
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Магнітна північ",
+            "activation": "action",
+            "text": "Тримаючи посох, ви можете дією відчути напрямок на магнітну північ (нічого не відбувається, якщо посох використано в місці, де немає магнітної півночі.)"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_staff-of-swarming-insects",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випадає 1, посох перетворюється на рій комах, який одразу розлітається."
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Giant Insect"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Insect Plague"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Хмара комах",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "радіус 30 футів",
+            "text": "Рій нешкідливих летючих комах розходиться від вас у радіусі 30 футів, роблячи область сильно затемненою для всіх істот, крім вас. Хмара рухається разом із вами, і ви лишаєтеся в її центрі. Радіус хмари зменшується на 10 футів щоразу, коли ви потрапляєте в область ефекту, що завдає урону. Хмара тримається 10 хвилин, доки її радіус не стане меншим за 10 футів або доки її не розвіє сильний вітер."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_staff-of-the-magi",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 50,
+          "recharge": {
+            "on": "dawn",
+            "amount": "4d6+2"
+          },
+          "on_empty": "Киньте d20. Якщо випадає 20, посох одразу відновлює 1d12 + 1 заряд."
+        },
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "attack:spell",
+            "value": 2
+          },
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "saving_throws",
+            "against": "проти заклять"
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Flaming Sphere"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Invisibility"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Knock"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Web"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "Dispel Magic"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-6",
+            "type": "spell",
+            "spell": {
+              "name_en": "Ice Storm"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "name_en": "Wall of Fire"
+            },
+            "cost": {
+              "charges": 4
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-8",
+            "type": "spell",
+            "spell": {
+              "name_en": "Passwall"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-9",
+            "type": "spell",
+            "spell": {
+              "name_en": "Telekinesis"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-10",
+            "type": "spell",
+            "spell": {
+              "name_en": "Conjure Elemental"
+            },
+            "cost": {
+              "charges": 7
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-11",
+            "type": "spell",
+            "spell": {
+              "name_en": "Plane Shift"
+            },
+            "cost": {
+              "charges": 7
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-12",
+            "type": "spell",
+            "spell": {
+              "name_en": "Fireball"
+            },
+            "cast_level": 7,
+            "cost": {
+              "charges": 7
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-13",
+            "type": "spell",
+            "spell": {
+              "name_en": "Lightning Bolt"
+            },
+            "cast_level": 7,
+            "cost": {
+              "charges": 7
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-14",
+            "type": "spell",
+            "spell": {
+              "name_en": "Arcane Lock"
+            }
+          },
+          {
+            "id": "spell-15",
+            "type": "spell",
+            "spell": {
+              "name_en": "Detect Magic"
+            }
+          },
+          {
+            "id": "spell-16",
+            "type": "spell",
+            "spell": {
+              "name_en": "Enlarge/Reduce"
+            }
+          },
+          {
+            "id": "spell-17",
+            "type": "spell",
+            "spell": {
+              "name_en": "Light"
+            }
+          },
+          {
+            "id": "spell-18",
+            "type": "spell",
+            "spell": {
+              "name_en": "Mage Hand"
+            }
+          },
+          {
+            "id": "spell-19",
+            "type": "spell",
+            "spell": {
+              "name_en": "Protection from Evil and Good"
+            }
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Поглинання заклять",
+            "activation": "reaction",
+            "text": "Коли інша істота чарує закляття, ціллю якого є лише ви, ви можете реакцією змусити посох поглинути магію закляття, скасовуючи його ефект і отримуючи кількість зарядів, що дорівнює рівню закляття. Якщо через це загальна кількість зарядів посоха перевищує 50, посох вибухає, наче ви активували його Відплатний удар."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Відплатний удар",
+            "activation": "action",
+            "save": {
+              "ability": "dex",
+              "dc": 17
+            },
+            "range": "радіус 30 футів",
+            "text": "Дією ви можете знищити посох, вивільняючи його магію вибухом радіусом 30 футів. Киньте d6. Якщо випадає парне число, ви телепортуєтеся на випадковий план існування й уникаєте вибуху. Якщо випадає непарне число, ви отримуєте урон, що дорівнює 16 × кількість зарядів у посоху. Кожна інша істота в області робить рятівний кидок Спритності КС 17. У разі провалу істота отримує урон залежно від того, наскільки далеко вона від точки вибуху, як показано в таблиці «Відплатний удар». У разі успіху істота отримує половину цього урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_staff-of-the-web-tender",
+      "item_base": {
+        "kind": "weapon",
+        "key": "quarterstaff"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 8,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+2"
+          },
+          "on_empty": "Киньте d20. Якщо випадає 1, посох перетворюється на сотні нешкідливих Крихітних павуків, які розповзаються."
+        },
+        "grants": [
+          {
+            "id": "bonus-1",
+            "type": "bonus",
+            "target": "attack:spell",
+            "value": 2
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Animal Friendship"
+            },
+            "cast_level": 1,
+            "cost": {
+              "charges": 1
+            },
+            "dc": "own"
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "speed",
+            "text": "Доки ви тримаєте посох, природне й магічне павутиння не заважає вам рухатися."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Фазовий павук",
+            "activation": "action",
+            "cost": {
+              "charges": 5
+            },
+            "range": "60 футів",
+            "text": "Дією ви можете витратити 5 зарядів, щоб викликати фазового павука, який з’являється у вільному просторі в межах 60 футів від вас, який ви бачите. Павук дружній до вас і ваших супутників і виконує свій хід одразу після вашого. Він виконує ваші усні накази. Без таких наказів павук лише захищається. Павук зникає, коли його хіти опускаються до 0, або через 1 годину після того, як ви його викликали."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "Animal Friendship works on spiders only, and each additional charge expended affects one more spider: a variable cost, the sheet deducts only the first charge"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_star-heart",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Регенерація",
+            "text": "Щойно ви настроюєтеся на зоряне серце, воно прикріплюється до вашої шкіри над серцем. Доки ви маєте принаймні 1 хіт, ви відновлюєте 1d6 хітів кожні 10 хвилин. Якщо ви втрачаєте частину тіла, упродовж наступних 1d6 + 1 днів вона повністю відростає й відновлює всі функції, за умови що впродовж усього цього часу ви маєте принаймні 1 хіт."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_steelsilk-mantle",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": 3
+          }
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Сталевий щит",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Коли істота, яку ви бачите, обирає вас ціллю атаки, ви можете реакцією витратити 1 заряд, щоб крутнути плащ на шляху атаки. Плащ твердне, як щит, збільшуючи ваш КЗ на 4 проти цієї атаки."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Сталевий предмет",
+            "activation": "bonus",
+            "text": "Носячи цей плащ, ви можете бонусною дією перетворити частину плаща на звичайний сталевий предмет, який можна тримати однією рукою, як-от меч, ключ чи клітку. Предмет від’єднується від плаща, але у свій хід ви можете знову приєднати його (дія не потрібна). Водночас від плаща може бути від’єднаний лише один предмет."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_stick-awl",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Якщо це шило використовують як зброю, воно вважається магічним кинджалом, що завдає 1 колотого урону. Коли ви влучаєте по предмету атакою ближнього бою шилом, ви можете промовити командне слово шила, щоб проколоти предмет, лишаючи отвір завглибшки 3 дюйми й завширшки 1/8 дюйма. Шило може проколоти будь-яку речовину. Щойно ви використовуєте цю властивість, шило знищується."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "used as a weapon it is a magical dagger dealing 1 piercing damage: no dnd base fits (a dagger base would deal 1d4), a note"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_subtle-mage-gloves",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 4,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          }
+        },
+        "grants": [
+          {
+            "id": "armor-class-1",
+            "type": "armor_class",
+            "mode": "bonus",
+            "value": 1
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Непомітне чарування",
+            "activation": "reaction",
+            "text": "Коли ви чаруєте закляття, ви можете реакцією витратити кількість зарядів, що дорівнює рівню закляття. Якщо ви так робите, ви можете зачарувати закляття без жодних видимих чи вимовлених компонентів."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the reaction spends charges equal to the spell's level: a variable cost, no cost.charges"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_survivors-cloak",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Носячи плащ, ви можете подорожувати швидким темпом і водночас лишатися непомітними."
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Прихисток",
+            "text": "Ви можете вважати тривалий відпочинок таким, наче ви були в прихистку. Після того як ви використали цю властивість, її не можна використати знову 7 днів."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the haven long rest can't be used again for 7 days: a limit longer than a day has no form, text"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_sword-of-life-stealing",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви здійснюєте цією зброєю атаку проти істоти, яка не є конструктом чи нежиттю, і на кидку атаки випадає натуральна 20, істота отримує додаткові 3d6 некротичного урону, а ви отримуєте кількість тимчасових хітів, що дорівнює завданому некротичному урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_sword-of-sharpness",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Ця зброя завдає предметам максимального урону."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви здійснюєте мечем атаку проти істоти й на кидку атаки випадає натуральна 20, ціль отримує додаткові 4d6 рубаного урону. Завдавши урону, киньте ще один d20. Якщо випадає натуральна 20, ви відрубуєте одну з кінцівок цілі (або частину її тіла, якщо вона не має кінцівок). Оповідач визначає наслідки (якщо вони є) втрати кінцівки."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Світло леза",
+            "activation": "special",
+            "text": "Ви можете промовити командне слово меча, щоб лезо давало яскраве світло в радіусі 10 футів і тьмяне світло ще на 10 футів. Якщо повторити командне слово чи вкласти меч у піхви, світло леза гасне."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_sword-of-three-traditions",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 1,
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви, тримаючи меч, використовуєте бойовий маневр традиції, пов’язаної з прикріпленим самоцвітом, його вартість напруження зменшується на 1 (мінімум 1 напруження)."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зміна зброї",
+            "activation": "action",
+            "text": "Щойно ви настроїлися на нього, ви можете дією перетворити меч на іншу зброю +1. Крім того, коли ви використовуєте бойовий маневр, меч автоматично перетворюється на зброю, пов’язану з цією традицією. Щоб перетворитися на певну зброю, до нього має бути прикріплено самоцвіт, пов’язаний із цією традицією."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "item_base is the longsword the sword is («is a +1 longsword»; «the +1 bonus to attack and damage rolls» holds in every form); its other forms (table by gem: greatsword, two shortswords, longbow, saber and shield…) stay text",
+        "with 7 or all 11 gems it becomes a +2 / +3 weapon reducing exertion by 2 / 3: the item changes itself, text",
+        "artifact benefits and detriments are unspecified (the Narrator's): text"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_that-which-spies-from-infinitys-true-name",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Видіння прадавнього зла",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "save": {
+              "ability": "wis",
+              "dc": 13
+            },
+            "text": "Тримаючи цей клапоть пергаменту, ви можете бонусною дією промовити ім’я Голтратамоґґ, щоб викликати поруч із собою видіння темного щупальчастого прадавнього зла. Видіння лишається 1 хвилину. Після того як ви викликали видіння, його не можна викликати знову 24 години.\n\nДією ви можете усно наказати видінню зробити одне з такого:\n\n- Миттєво загасити багаття, свічку чи подібне джерело світла в межах 15 футів.\n- Перекласти до 25 слів сказаного чи написаного глибокою мовою на спільну мову.\n- Нашептати божевілля у вуха істоти в межах 5 футів. Ціль мусить досягти успіху в рятівному кидку Мудрості КС 13, інакше стає переляканою до кінця свого наступного ходу."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Ефірне щупальце",
+            "activation": "bonus",
+            "attack": {
+              "bonus": 6
+            },
+            "damage": {
+              "dice": "1d8",
+              "type": "cold"
+            },
+            "range": "10 футів",
+            "text": "Доки видіння викликане, ви можете дією погодитися відмовитися від своїх прав на Того, Що Стежить із Нескінченності, в обмін на його пряму допомогу. Коли ви так робите, пергамент тане в ніщо, а видіння на наступну хвилину перетворюється на містичне ефірне щупальце, що з’являється у вільному просторі в межах 30 футів. У кожен свій хід ви можете бонусною дією усно наказати щупальцю здійснити атаку закляттям ближнього бою (бонус +6 до влучання) проти цілі в межах 10 футів від нього. У разі влучання ціль отримує 1d8 урону холодом, а її Швидкість зменшується на 10 футів до початку вашого наступного ходу. Після того як ви так відмовилися від своїх прав, ви вже ніколи не зможете знову промовити справжнє ім’я Того, Що Стежить із Нескінченності."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_the-song-of-creation",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "skills",
+            "text": "Якщо ви звертаєтеся до цього фоліанта під час перевірки Мудрості чи Інтелекту, щоб пригадати знання, ви отримуєте бонус +5 до кидка, а будь-який натуральний результат d20 від 2 до 9 вважається 10."
+          },
+          {
+            "id": "note-2",
+            "type": "note",
+            "place": "spells",
+            "text": "Доки ви використовуєте цей молитовник як осередок чарування, ви отримуєте бонус +3 до кидків атаки закляттями й до свого КС рятівного кидка від закляття, а також чаруєте закляття без потреби в будь-яких інших матеріальних компонентах вартістю 1 000 золотих або менше."
+          },
+          {
+            "id": "note-3",
+            "type": "note",
+            "place": "saving_throws",
+            "text": "Коли ви вперше настроюєтеся на цей фоліант і коли читаєте його, ви мусите зробити рятівний кидок Мудрості КС 18, інакше стаєте приголомшеним на 1 годину. Якщо ви досягаєте успіху в цьому рятівному кидку, він не загрожує вам знову 1 тиждень."
+          },
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Astral Projection"
+            },
+            "consumes_slot": true
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Demiplane"
+            },
+            "consumes_slot": true
+          },
+          {
+            "id": "spell-3",
+            "type": "spell",
+            "spell": {
+              "name_en": "Gate"
+            },
+            "consumes_slot": true
+          },
+          {
+            "id": "spell-4",
+            "type": "spell",
+            "spell": {
+              "name_en": "Maze"
+            },
+            "consumes_slot": true
+          },
+          {
+            "id": "spell-5",
+            "type": "spell",
+            "spell": {
+              "name_en": "True Resurrection"
+            },
+            "consumes_slot": true
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_tome-of-the-endless-tale",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 3,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d3"
+          },
+          "on_empty": "Киньте d20. Якщо випадає 5 або менше, том утрачає магію й стає звичайним предметом."
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Оповідання з продовженням",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Коли ви дією промовляєте командне слово тому й витрачаєте 1 заряд, сторінки тому заповнюються оповіданням з продовженням, створеним для наступної істоти, яка торкнеться тому. Таке оповідання зазвичай читають 1 годину."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Захоплива історія",
+            "activation": "action",
+            "cost": {
+              "charges": 3
+            },
+            "save": {
+              "ability": "wis",
+              "dc": 10
+            },
+            "text": "Ви можете дією промовити інше командне слово й витратити 3 заряди. Якщо ви так робите, створена історія особливо захоплива. Наступна істота, яка відкриє том, мусить зробити рятівний кидок Мудрості КС 10. Істоти, які не вміють читати, автоматично досягають успіху в цьому рятівному кидку. У разі провалу істота поринає в том на 1 годину. Доки вона поглинена читанням, істота не помічає нічого, що не шкодить їй безпосередньо."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_tome-of-triumphant-tavern-keeping",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "ability_checks:wis",
+            "against": "коли ви в пабі, заїзді чи корчмі, щоб вплинути на тамтешніх працівників (після 12 годин читання оповідей книжки)"
+          },
+          {
+            "id": "advantage-2",
+            "type": "advantage",
+            "on": "ability_checks:cha",
+            "against": "коли ви в пабі, заїзді чи корчмі, щоб вплинути на тамтешніх працівників (після 12 годин читання оповідей книжки)"
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_transforming-cloak",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Стихійна форма",
+            "activation": "action",
+            "uses": 1,
+            "per": "dawn",
+            "text": "Ви можете дією активувати стихійну форму, яка триває 1 годину, доки ви не втратите свідомість або доки ви бонусною дією не повернетеся до звичайної форми. Після того як ви використали плащ, щоб набути стихійної форми, плащ не можна використати так знову 24 години."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the text describes four cloaks (gnome, salamander, sylph, undine): the resistance (acid, fire, lightning, cold) and the elemental form's benefits differ by version and stay text",
+        "the parser's sense-1 (tremorsense 30) is the gnome cloak's earth form only, temporary (1 hour): removed"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_tyrants-teeth",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "advantage-1",
+            "type": "advantage",
+            "on": "skill:stealth",
+            "disadvantage": true
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви отримуєте урон, відмінний від дробильного, колотого чи рубаного, ваші атаки завдають додаткових 1d6 урону того самого типу до кінця вашого наступного ходу. Якщо за той самий хід вам завдано урону кількома типами енергії, додатковий урон має останній тип."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Спектральний тиранозавр",
+            "activation": "bonus",
+            "uses": 1,
+            "per": "dawn",
+            "damage": {
+              "dice": "4d6",
+              "type": "force"
+            },
+            "text": "Раз на день, коли ви влучаєте по цілі атакою ближнього бою, ви можете бонусною дією створити спектрального тиранозавра, який кусає ціль, завдаючи додаткових 4d6 силового урону."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_unliving-rune",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Негативна енергія",
+            "activation": "reaction",
+            "uses": 1,
+            "per": "short",
+            "damage": {
+              "dice": "1d4",
+              "type": "necrotic"
+            },
+            "text": "Коли ви влучаєте по цілі атакою зброєю ближнього бою, ви можете реакцією активувати руну, завдаючи додаткових 1d4 некротичного урону й не даючи цілі відновлювати хіти до початку вашого наступного ходу. Ви не можете зробити так знову, доки не завершите відпочинок."
+          },
+          {
+            "id": "action-2",
+            "type": "action",
+            "name": "Руна на трупі",
+            "activation": "action",
+            "text": "Дією ви можете покласти руну на труп гуманоїда, який помер за останні 8 годин. Руна знищується, а її магію вбирає труп, який потім оживає як зомбі. Кладучи руну, ви можете віддати їй частину своєї життєвої сили, витрачаючи хіти. Зомбі виконує ваші усні накази й дружній до вас і ваших супутників 1 раунд за кожен хіт, який ви витратили, кладучи руну. Наприкінці цього терміну зомбі стає ворожим до всіх живих істот."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the rune consumes one of your Hit Dice each dawn while attached: no form, text",
+        "the curse (detected as undead, reanimated as a zombie 1d4 rounds after death) and peeling the rune off (1d6 necrotic) stay text"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_veil-of-fate",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Augury"
+            }
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "armor_class",
+            "text": "Коли ви носите серпанок і настроєні на нього, істоти мають заваду на атаки нагоди проти вас."
+          },
+          {
+            "id": "feature-1",
+            "type": "feature",
+            "name": "Проблиски майбутнього",
+            "text": "Ви завжди останні в порядку ініціативи, бо вас переповнюють прозріння подій, що от-от розгорнуться, хоча ви можете використати свій кидок провіщення (див. «Керування долею» нижче) для всіх своїх перевірок ініціативи цього дня."
+          },
+          {
+            "id": "feature-2",
+            "type": "feature",
+            "name": "Керування долею",
+            "uses": 1,
+            "per": "long",
+            "text": "Коли ви завершуєте тривалий відпочинок, вас підбадьорює дивне відчуття того, як найкраще використати свої взаємодії й починання, і ви здобуваєте натхнення.\n\nКрім того, завершивши тривалий відпочинок, ви кидаєте d20. Це ваш кидок провіщення. Коли ви чи істота в межах 30 футів, яку ви бачите, робить перевірку характеристики, кидок атаки чи рятівний кидок, ви можете замінити кидок d20 своїм кидком провіщення. Ви можете вирішити використати цю властивість, побачивши початковий кидок, але до того, як настануть будь-які його наслідки. Після того як ви використали цю властивість, ви не можете зробити так знову, доки не завершите тривалий відпочинок."
+          },
+          {
+            "id": "feature-3",
+            "type": "feature",
+            "name": "Магія серпанку",
+            "uses": 2,
+            "per": "long",
+            "text": "Двічі за тривалий відпочинок ви можете зачарувати одне з таких заклять, не витрачаючи матеріальних компонентів і комірки закляття: таємне око, ясновидіння, спілкування, ворожіння."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "arcane eye, clairvoyance, commune, divination share two casts per long rest: a spell grant each would give eight, so a feature with uses 2 carries the pool and the four spells are not spell grants",
+        "always last in initiative has no form (a feature); the foresight roll after each long rest is a spell buff (decision 2); the 8-hour meditations (an ally's benefit and fatigue, a new Destiny) are A5E text"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_vekeshi-blade",
+      "item_base": {
+        "kind": "weapon",
+        "key": "longsword"
+      },
+      "magic_bonus": 2,
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "defense-1",
+            "type": "defense",
+            "mode": "resistance",
+            "damage": [
+              "fire"
+            ]
+          },
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли ви влучаєте цією зброєю атакою ближнього бою по небожителю, елементалю, феї чи дияволу, ціль отримує додаткові 2d6 урону того типу, що й зброя."
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Зміна форми",
+            "activation": "action",
+            "text": "Ви можете дією змінити форму цієї зброї на будь-яку іншу зброю ближнього бою, яка не має властивості «важка»."
+          }
+        ],
+        "coverage": "partial"
+      },
+      "coverage": "partial",
+      "notes": [
+        "the blade can be reshaped into any melee weapon without the heavy property: item_base is the longsword it is, other forms stay text"
+      ]
+    },
+    {
+      "source_key": "a5e-tt_vicious-weapon",
+      "effects": {
+        "format": 1,
+        "grants": [
+          {
+            "id": "note-1",
+            "type": "note",
+            "place": "attacks",
+            "text": "Коли на кидку атаки цією зброєю у вас випадає натуральна 20, ціль отримує додаткові 2d6 урону того типу, що й зброя (цей додатковий урон не подвоюється)."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_wand-of-binding",
+      "effects": {
+        "format": 1,
+        "active": "attuned",
+        "charges": {
+          "max": 7,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d6+1"
+          },
+          "on_empty": "Киньте d20. Якщо випадає 1, паличка згортається сама в себе, доки не зникне."
+        },
+        "grants": [
+          {
+            "id": "spell-1",
+            "type": "spell",
+            "spell": {
+              "name_en": "Hold Person"
+            },
+            "cost": {
+              "charges": 2
+            },
+            "dc": "own"
+          },
+          {
+            "id": "spell-2",
+            "type": "spell",
+            "spell": {
+              "name_en": "Hold Monster"
+            },
+            "cost": {
+              "charges": 5
+            },
+            "dc": "own"
+          },
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Вирватися з пут",
+            "activation": "reaction",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Коли ви робите рятівний кидок, щоб не стати паралізованим чи стриманим, або коли намагаєтеся вирватися із захоплення, ви можете реакцією витратити 1 заряд і отримати перевагу на цей рятівний кидок чи спробу вирватися."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_wand-of-cobwebs",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 10,
+          "recharge": {
+            "on": "dusk",
+            "amount": "1d6+4"
+          },
+          "on_empty": "Киньте d20. Якщо випадає 5 або менше, паличка розпадається на жмут павутиння."
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Старе павутиння",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "range": "30 футів",
+            "text": "Тримаючи паличку, ви можете дією витратити 1 заряд, щоб створити тонке павутиння в кубі 1 фут у межах 30 футів, який ви бачите. Павутиння мусить бути закріплене між двома твердими поверхнями або лежати шаром на підлозі, стіні чи стелі. Земля під павутинням вкривається шаром пилу, ніби ним не користувалися щонайменше рік. Павутиння й пил лишаються, доки їх не приберуть."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    },
+    {
+      "source_key": "a5e-tt_wand-of-elocution",
+      "effects": {
+        "format": 1,
+        "charges": {
+          "max": 5,
+          "recharge": {
+            "on": "dawn",
+            "amount": "1d4+1"
+          },
+          "on_empty": "Киньте d20. Якщо випадає 1, паличка 1 хвилину видає какофонію голосів і звуків тварин, чутну в межах 100 футів, а потім утрачає магічні властивості."
+        },
+        "grants": [
+          {
+            "id": "action-1",
+            "type": "action",
+            "name": "Красномовство",
+            "activation": "action",
+            "cost": {
+              "charges": 1
+            },
+            "text": "Тримаючи паличку, ви можете дією витратити 1 заряд і торкнутися нею одного згодного звіра чи гуманоїда. Якщо ціль — гуманоїд, на наступну годину він отримує кість експертизи на перевірки Обману, Залякування й Переконання, а також на перевірки Виступу, зроблені, щоб грати роль, проголошувати промови чи інакше говорити перед натовпом. Якщо ціль — звір, вона на наступну годину отримує здатність говорити однією мовою, яку знаєте ви."
+          }
+        ],
+        "coverage": "full"
+      },
+      "coverage": "full",
+      "notes": []
+    }
+  ]
+}

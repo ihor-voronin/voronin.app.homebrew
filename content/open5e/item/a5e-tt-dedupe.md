@@ -1,0 +1,496 @@
+# A5E magic items (Trials & Treasures): same-name decisions
+
+Written by `uv run python -m tools.a5esrd.map` from the A5E SRD's chapter «Enchanted Gear»
+(https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf).
+Do not edit: run it again. The owner's rule (2026-12-04): an item whose English name dnd-sheet or an open
+item already has is compared with that item's English text by its mechanics (bonuses, dice, charges, DCs,
+AC, distances, durations, uses, table values, damage types, conditions, effects; not price or wording):
+the same → not taken (a near-duplicate); different → taken as «<Name> (A5E)». A difference only in
+attunement (required or not, by whom) or in A5E's names for exhaustion (fatigue, strife) is a minor edit:
+a near-duplicate too (owner's «дуплікати з незначними правками — не додаємо»), its reason naming it.
+Reasons list the mechanics only in A5E's text and only in the other one (`tools/a5esrd/dedupe.py`);
+«checked by hand» marks a decision made reading both texts where those tokens mislead (`REVIEWED`).
+
+Items read: 444; taken as new: 209; taken as «(A5E)»: 43; skipped: 191;
+could not be mapped: 1.
+
+## Taken as new (209)
+
+- Absurdist Web
+- Aegis of the Eternal Moon
+- Aerodite the Autumn Queen’s True Name
+- Air Charm
+- Alliance Rings
+- Amber Wings
+- Amulet of the Pleasing Bouquet
+- Ancient Broom
+- Angel Eyes
+- Anthology of Enhanced Radiance
+- Archaic Creed
+- Assassin’s Ring
+- Assembling Armor
+- Atlas to Libation
+- Badge of Seasons
+- Bag of Cheese
+- Barbed Devil’s Bracelet
+- Barrow Bread
+- Bead of Tracking
+- Birdsong Whistle
+- Blackbird Pie
+- Book of Storing
+- Borrower’s Bookmark
+- Bottle of Fizz
+- Box of Bees
+- Box of Party Tricks
+- Bubble Wand
+- Cage of Folly
+- Candle of the Surreptitious Scholar
+- Cane of Chaos
+- Cantrip Wand
+- Celestial Aegis
+- Charcoal Stick of Aversion
+- Cloak of the Shadowcaster
+- Clockwork Calendar
+- Compendium of Many Colors
+- Confidante’s Journal
+- Contract of Indentured Service
+- Cord of Spirit Stealing
+- Crafter’s Codex
+- Culdarath the Ninth Ring’s True Name
+- Cunning Tools
+- Death’s Essence Pendant
+- Describing Gremlins
+- Devil’s Eye Ring
+- Draconic Diorama
+- Dragonslaying Lance
+- Dread Caduceus
+- Dreamscrying Bowl
+- Earth Charm
+- Echo Force
+- Elemental Quiver
+- Emperor’s Blade
+- Enchanted Music Sheet
+- Essay on Efficient Armor Management
+- Ever-Shifting Map
+- Excalibur
+- Excalibur’s Scabbard
+- Explorer’s Chalk
+- Eye of Elsewhere
+- Faerie Love Letter
+- Family Scrapbook
+- Fathomer’s Ring
+- Fellow Candlestick
+- Figurine of Shared Affliction
+- Figurine of Wondrous Power
+- Finder Gremlin
+- Fire Charm
+- Fizzy Lifter
+- Fizzy Rocks
+- Flask of Inebriation
+- Flicker Dagger
+- Focusing Eye
+- Friendly Joybuzzer
+- Frost Giant’s Plate
+- Gallow Hand
+- Gauntlets of Summer
+- Ghost Metal Axe
+- Glamoured Padded Leather
+- Glass Ring
+- Glasses of Rodentius
+- Glove of Swift Return
+- Goblin Mask
+- Gossip Earring
+- Grappling Gun
+- Gremlin Translator
+- Guide to Respecting Social Mores
+- Harvest
+- Hat of Grand Entrances
+- Hopeful Slippers
+- How to Make Fiends and Influence People
+- Hungry Quasit
+- Ice Riders
+- Impossible Cube
+- Infernal Carapace
+- Inkpot of the Thrifty Apprentice
+- Inspiring Pahu
+- Instrument of Irresistible Symphonies
+- Ironweed Rope
+- Ivory Knights
+- Jade Tiger
+- Jarred Brain
+- Legerdemain Gloves
+- Library Scarf
+- Liquid Luck
+- Listening Quills
+- Lockpicks of Memory
+- Long Fang of the Moon
+- Lucky Halfling Foot
+- Luminescent Gum
+- Madam Yolanda’s Prison
+- Magic Mirror
+- Manual of Guardians
+- Marble of Direction
+- Mask of the White Stag
+- Maternal Cameo
+- Memory Leaf
+- Message Stones
+- Message Whistle
+- Meteorological Map
+- Midnight Pearls
+- Mindrazor
+- Mirror Shield
+- Mourning Medallion
+- Mug of Warming
+- Necklace of Hunger
+- Obsidian Butterfly Knife
+- Oil of Cosmetic Enhancement
+- Opera-Goer’s Guise
+- Orb of Chaotic Assault
+- Orb of Elsewhere
+- Orb of the Dragon Breaker
+- Organizer Gremlin
+- Osseous Plate
+- Osseous Warhammer
+- Paramour’s Daisy
+- Perdita Ravenwing’s True Name
+- Perfect Disguise
+- Perfume Vile
+- Plague Doctor’s Mask
+- Poisoner’s Almanac
+- Portraiture Gremlin
+- Pouch of Emergency Healing
+- Preserved Imp’s Head
+- Prismatic Gown
+- Protean Needlepoint
+- Pumpkin Bomb
+- Quick Canoe Paddle
+- Quiver of the Hunt
+- Raiment of the Devouring King
+- Red Cloak of Riding
+- Restorative Ointment
+- Rose of the Enchantress
+- Sack of Sacks
+- Satyr Boots
+- Schooled Weapon
+- Scrap of Forbidden Text
+- Sea Witch’s Amulet
+- Seafarer’s Quill
+- Second-Light Lantern
+- Security Gremlin
+- Seeds of Necessity
+- Serveros War Engine
+- Seven-Sided Coin
+- Shoulder Dragon Brooch
+- Sinner’s Ashes
+- Skeleton Key
+- Skrivena Moc, Whispering Blade
+- Skull Liqueur
+- Snake-Eye Bones
+- Sonic Staff
+- Spellcasting Symphony
+- Spindle of Spinning
+- Spirit Lantern
+- Staff of Gravity Bending
+- Staff of the Web-Tender
+- Star Heart
+- Steelsilk Mantle
+- Stick Awl
+- Subtle Mage Gloves
+- Survivor’s Cloak
+- Sword of Three Traditions
+- Tailored Suit of Armor
+- That Which Spies From Infinity’s True Name
+- The Song of Creation
+- The Traveling Chest
+- Timekeeper Gremlin
+- Tome of the Endless Tale
+- Tome of Triumphant Tavern Keeping
+- Tools of the Hidden Hand
+- Transforming Cloak
+- True-Weight Gloves
+- Tyrant’s Teeth
+- Unliving Rune
+- Veil of Fate
+- Vekeshi Blade
+- Vial of Beauty
+- Walking Chicken Hut
+- Wand of Cobwebs
+- Wand of Elocution
+- Wand of Erudition
+- Wand of the Scribe
+- Warpblade
+- Water Charm
+- Waystone
+- Whispering Stones
+- Wig of Styling
+- Wood Woad Amulet
+- Zlick’s Message Cushion
+
+## Taken as «(A5E)» (43)
+
+- Bag of Beans (A5E): A5E: DC 10, dice 1d10+1, dice 1d4, dice 1d4+1, dice 1d6, frightened (+4 more); dnd-sheet: dice 1d10+20, dice 1d12, dice 1d8, range 60 ft, score 1, table 0 (+1 more)
+- Bag of Holding (A5E): A5E: dice 1d4, dice 2d4; dnd-sheet: —
+- Bag of Tricks (A5E): after the first use each day a creature is hostile on a 50% chance; 3 uses a day (checked by hand)
+- Belt of Giant Strength (A5E): A5E: table 20; dnd-sheet: table 21
+- Boots of Levitation (A5E): A5E: uses 3/day; dnd-sheet: —
+- Boots of Speed (A5E): A5E: time 1 minute; dnd-sheet: —
+- Boots of Striding and Springing (A5E): A5E: range 15 ft; dnd-sheet: —
+- Broom of Flying (A5E): A5E: attunement, range 20 ft, range 40 ft; dnd-sheet: fly speed, no attunement, range 30 ft, range 50 ft
+- Candle of Invocation (A5E): tied to a deity, not to an alignment table; heralds added, no alignment rolls (checked by hand)
+- Carpet of Flying (A5E): A5E: dice 1d20, range 15 ft, range 20 ft, range 25 ft, table 12–16, table 17–20 (+2 more); dnd-sheet: dice 1d100, range 40 ft, range 60 ft, range 80 ft, table 1–20, table 21–55 (+2 more)
+- Crystal Ball (A5E): A5E: concentration, dice 6d6, psychic, strife, uses 1/short rest; dnd-sheet: uses 1/day
+- Cubic Gate (A5E): A5E: charges 2; dnd-sheet: —
+- Deck of Many Things (A5E): A5E: 50%, DC 14, charmed, darkvision, dice 1d4, dice 1d6 (+1 more); dnd-sheet: 75%, level 4, range 30 ft, score 1, score 2
+- Dimensional Shackles (A5E): A5E: time 2 week; dnd-sheet: incapacitated, time 30 day
+- Dragon Slayer (A5E): A5E: bonus +3; dnd-sheet: bonus +1
+- Dwarven Plate (A5E): A5E: bonus +1; dnd-sheet: bonus +2
+- Feather Token (A5E): A5E: bonus +10, dice 1d6+6, range 80 ft, time 6 hour; dnd-sheet: bonus +9, dice 1d6+5, incapacitated, range 144 mi, time 1 day, time 3 hour
+- Handy Haversack (A5E): A5E: dice 2d4, time 1 minute; dnd-sheet: time 10 minute
+- Helm of Telepathy (A5E): A5E: immunity, time 24 hour; dnd-sheet: —
+- Horn of Valhalla (A5E): summons berserker hordes, 2 to 5 by horn, not 2d4 + 2 to 5d4 + 5 berserkers (checked by hand)
+- Instant Fortress (A5E): A5E: AC 20; dnd-sheet: —
+- Ioun Stones (A5E): A5E: dice 1d20, dice 1d4, score 50; dnd-sheet: dice 1d3, score 2
+- Iron Flask (A5E): A5E: table 100, table 51–55, table 56–60, table 61–65, table 66–70, table 71–80 (+7 more); dnd-sheet: table 0, table 51, table 52, table 53–54, table 55–57, table 58–60 (+20 more)
+- Mace of Smiting (A5E): an extra 2d6 (4d6 against constructs) on a natural 20, not fixed extra damage (checked by hand)
+- Oil of Slipperiness (A5E): A5E: time 2 hour; dnd-sheet: —
+- Orb of Dragonkind (A5E): A5E: DC 20, DC 25, immunity; dnd-sheet: doomed
+- Portable Hole (A5E): A5E: dice 2d4, time 1 minute; dnd-sheet: time 10 minute
+- Potion of Giant Strength (A5E): A5E: table 20, table 22; dnd-sheet: table 21
+- Potion of Mind Reading (A5E): detect thoughts for 1 hour, not for the spell's own duration (checked by hand)
+- Robe of Stars (A5E): A5E: uses 6/day; dnd-sheet: —
+- Robe of Useful Items (A5E): A5E: attunement, dice 1d4, range 6 ft, table 11–12, table 13–14, table 15–18 (+43 more); dnd-sheet: level 3, no attunement, range 2 ft, range 4 ft, table 16–22, table 1–8 (+11 more)
+- Rod of Lordly Might (A5E): its terrify power and spear differ (one target, no 30-foot area) (checked by hand)
+- Rod of Rulership (A5E): no once-a-day limit on commanding obedience (checked by hand)
+- Rod of Security (A5E): A5E: dice 1d6, dice 2d100, hp 10, range 5 ft, table 1, table 2 (+5 more); dnd-sheet: time 200 day
+- Staff of Swarming Insects (A5E): the cloud shrinks by 10 feet whenever you are in a damaging area (checked by hand)
+- Staff of the Magi (A5E): A5E: dice 1d6, teleport; dnd-sheet: 50%, force, range 10 ft, range 20 ft
+- Sword of Life Stealing (A5E): A5E: dice 3d6, temporary hit points; dnd-sheet: hp 10
+- Sword of Sharpness (A5E): an extra 4d6 slashing on a natural 20, not a fixed extra (checked by hand)
+- Vicious Weapon (A5E): an extra 2d6 on a natural 20, not a fixed extra 7 (checked by hand)
+- Wand of Binding (A5E): its spells use your spell save DC, not DC 17 (checked by hand)
+- Wand of Magic Detection (A5E): A5E: charges 7, dice 1d20, dice 1d6+1; dnd-sheet: charges 3, dice 1d3
+- Winged Boots (A5E): A5E: time 1 hour, time 10 minute; dnd-sheet: time 1 minute, time 4 hour
+- Wings of Flying (A5E): A5E: dice 2d6; dnd-sheet: dice 1d12
+
+## Skipped as near-duplicates (191)
+
+- Ammunition +1, +2, or +3: same mechanics as dnd-sheet's (bonus +1, bonus +2, bonus +3)
+- Amulet of Health: same mechanics as dnd-sheet's (score 19)
+- Amulet of Proof against Detection and Location: same mechanics as dnd-sheet's (no numbers or effects)
+- Amulet of the Planes: same mechanics as dnd-sheet's (DC 15, dice 1d100, range 15 ft)
+- Animated Shield: same mechanics as dnd-sheet's (incapacitated, time 1 minute)
+- Apparatus of the Crab: same mechanics as dnd-sheet's (DC 15, DC 20, bludgeoning, bonus +8, dice 2d6, grappled and 18 more); only a minor edit differs (A5E: attunement; dnd-sheet: no attunement)
+- Armor +1, +2, or +3: same mechanics as dnd-sheet's (bonus +1, bonus +2, bonus +3)
+- Armor of Invulnerability: same mechanics as dnd-sheet's (immunity, resistance, time 10 minute, uses 1/day)
+- Armor of Resistance: dnd-sheet's d10 table only picks the damage type; only attunement differs (minor) (checked by hand)
+- Armor of Vulnerability: same mechanics as dnd-sheet's (resistance, vulnerability)
+- Arrow of Slaying: same mechanics as dnd-sheet's (DC 17, dice 6d10, piercing)
+- Arrow-Catching Shield: same mechanics as dnd-sheet's (bonus +2, range 5 ft)
+- Bag of Devouring: same mechanics as dnd-sheet's (50%, DC 15, DC 20, uses 1/day)
+- Bead of Force: only attunement differs (a minor edit); dnd-sheet's 1d4 + 4 beads is a treasure note (checked by hand)
+- Belt of Dwarvenkind: same mechanics as dnd-sheet's (50%, advantage, darkvision, poison, range 60 ft, resistance and 2 more)
+- Berserker Axe: same mechanics as dnd-sheet's (DC 15, bonus +1, disadvantage, range 60 ft)
+- Boots of Elvenkind: same mechanics as dnd-sheet's (advantage)
+- Boots of the Winterlands: same mechanics as dnd-sheet's (cold, resistance)
+- Bowl of Commanding Water Elementals: same mechanics as dnd-sheet's (uses 1/day)
+- Bracers of Archery: same mechanics as dnd-sheet's (bonus +2)
+- Bracers of Defense: same mechanics as dnd-sheet's (bonus +2)
+- Brazier of Commanding Fire Elementals: same mechanics as dnd-sheet's (uses 1/day)
+- Brooch of Shielding: same mechanics as dnd-sheet's (force, immunity, resistance)
+- Cape of the Mountebank: same mechanics as dnd-sheet's (uses 1/day); only a minor edit differs (A5E: attunement; dnd-sheet: no attunement)
+- Censer of Controlling Air Elementals: same mechanics as dnd-sheet's (uses 1/day); only a minor edit differs (A5E: attunement; dnd-sheet: no attunement)
+- Chime of Opening: same mechanics as dnd-sheet's (range 120 ft)
+- Circlet of Blasting: same mechanics as dnd-sheet's (bonus +5, uses 1/day)
+- Cloak of Arachnida: same mechanics as dnd-sheet's (DC 13, climb speed, poison, resistance, uses 1/day)
+- Cloak of Displacement: same mechanics as dnd-sheet's (disadvantage, incapacitated, restrained)
+- Cloak of Elvenkind: same mechanics as dnd-sheet's (advantage, disadvantage)
+- Cloak of Protection: same mechanics as dnd-sheet's (bonus +1)
+- Cloak of the Bat: same mechanics as dnd-sheet's (advantage, fly speed, range 40 ft, uses 1/day)
+- Cloak of the Manta Ray: same mechanics as dnd-sheet's (range 60 ft, swim speed)
+- Cube of Force: dnd-sheet only calls the barrier invisible (description); same charges, faces, recharge (checked by hand)
+- Dagger of Venom: same mechanics as dnd-sheet's (DC 15, bonus +1, dice 2d10, poison, poisoned, time 1 minute and 1 more)
+- Dancing Sword: same mechanics as dnd-sheet's (range 30 ft, range 5 ft)
+- Decanter of Endless Water: same mechanics as dnd-sheet's (DC 13, bludgeoning, dice 1d4, prone, range 15 ft, range 30 ft)
+- Deck of Illusions: the cards missing from a found deck are a treasure note; same draws and illusions (checked by hand)
+- Defender: dnd-sheet's +1/+2 is an example of moving the +3 to AC; the same rule (checked by hand)
+- Demon Armor: same mechanics as dnd-sheet's (bonus +1, dice 1d8, disadvantage, slashing)
+- Dragon Scale Mail: same mechanics as dnd-sheet's (advantage, bonus +1, range 30 mi, resistance, uses 1/day)
+- Dust of Disappearance: same mechanics as dnd-sheet's (dice 2d4, invisible, range 10 ft)
+- Dust of Dryness: same mechanics as dnd-sheet's (DC 13, dice 10d6, dice 1d6+4, necrotic, range 15 ft)
+- Dust of Sneezing and Choking: same mechanics as dnd-sheet's (DC 15, incapacitated, range 30 ft)
+- Dwarven Thrower: same mechanics as dnd-sheet's (bonus +3, dice 1d8, dice 2d8, range 20 ft, range 60 ft)
+- Efficient Quiver: same mechanics as dnd-sheet's (no numbers or effects)
+- Efreeti Bottle: same mechanics as dnd-sheet's (dice 1d100, range 30 ft, table 11–90, table 1–10, table 91–100, time 1 hour and 2 more)
+- Elemental Gem: same mechanics as dnd-sheet's (no numbers or effects)
+- Elven Chain: same mechanics as dnd-sheet's (bonus +1)
+- Eversmoking Bottle: dnd-sheet only gives the winds' speeds in miles per hour; same cloud, radii, times (checked by hand)
+- Eyes of Charming: dnd-sheet repeats charm person's own 30-foot range; same charges and DC (checked by hand)
+- Eyes of Minute Seeing: same mechanics as dnd-sheet's (advantage, range 1 ft)
+- Eyes of the Eagle: same mechanics as dnd-sheet's (advantage, range 2 ft)
+- Flame Tongue: same mechanics as dnd-sheet's (dice 2d6, fire, range 40 ft)
+- Folding Boat: same mechanics as dnd-sheet's (range 10 ft, range 2 ft, range 24 ft, range 4 ft, range 6 ft, range 8 ft)
+- Frost Brand: same mechanics as dnd-sheet's (cold, dice 1d6, fire, range 10 ft, range 30 ft, resistance)
+- Gauntlets of Ogre Power: same mechanics as dnd-sheet's (score 19)
+- Gem of Brightness: same mechanics as dnd-sheet's (DC 15, blinded, charges 1, charges 5, charges 50, range 30 ft and 2 more)
+- Gem of Seeing: same mechanics as dnd-sheet's (charges 1, charges 3, dice 1d3, range 120 ft, time 10 minute, truesight)
+- Giant Slayer: same mechanics as dnd-sheet's (DC 15, bonus +1, dice 2d6, prone)
+- Gloves of Missile Snaring: same mechanics as dnd-sheet's (dice 1d10)
+- Gloves of Swimming and Climbing: same mechanics as dnd-sheet's (bonus +5)
+- Goggles of Night: same mechanics as dnd-sheet's (darkvision, range 60 ft)
+- Hammer of Thunderbolts: same mechanics as dnd-sheet's (DC 17, bonus +1, charges 1, charges 5, dice 1d4+1, range 20 ft and 5 more); only a minor edit differs (A5E: attunement; dnd-sheet: no attunement)
+- Hat of Disguise: same mechanics as dnd-sheet's (no numbers or effects)
+- Headband of Intellect: same mechanics as dnd-sheet's (score 19)
+- Helm of Brilliance: same mechanics as dnd-sheet's (DC 17, DC 18, dice 1d10, dice 1d20, dice 1d6, dice 2d10 and 8 more)
+- Helm of Comprehending Languages: same mechanics as dnd-sheet's (no numbers or effects)
+- Helm of Teleportation: A5E does not repeat that a cast takes 1 charge; same 3 charges, 1d3 at dawn (checked by hand)
+- Holy Avenger: same mechanics as dnd-sheet's (advantage, bonus +3, dice 2d10, radiant, range 10 ft, range 30 ft)
+- Horn of Blasting: same mechanics as dnd-sheet's (20%, DC 15, deafened, dice 10d6, dice 5d6, disadvantage and 5 more)
+- Horseshoes of a Zephyr: same mechanics as dnd-sheet's (exhaustion, time 1 day, time 12 hour); only a minor edit differs (A5E: fatigue; dnd-sheet: exhaustion)
+- Horseshoes of Speed: same mechanics as dnd-sheet's (range 30 ft)
+- Immovable Rod: same mechanics as dnd-sheet's (DC 30, range 10 ft)
+- Iron Bands of Binding: same mechanics as dnd-sheet's (DC 20, range 60 ft, restrained, time 24 hour, uses 1/day)
+- Javelin of Lightning: same mechanics as dnd-sheet's (DC 13, dice 4d6, lightning, range 120 ft, range 5 ft, uses 1/day)
+- Lantern of Revealing: same mechanics as dnd-sheet's (invisible, range 30 ft, range 5 ft, time 6 hour)
+- Luck Blade: same mechanics as dnd-sheet's (bonus +1, charges 1, dice 1d4-1, uses 1/day)
+- Mace of Disruption: same mechanics as dnd-sheet's (DC 15, dice 2d6, frightened, hp 25, radiant, range 20 ft)
+- Mace of Terror: same mechanics as dnd-sheet's (DC 15, charges 1, charges 3, dice 1d3, frightened, range 30 ft and 1 more)
+- Mantle of Spell Resistance: same mechanics as dnd-sheet's (advantage)
+- Manual of Bodily Health: same mechanics as dnd-sheet's (score 2, time 100 year, time 48 hour, time 6 day)
+- Manual of Gainful Exercise: same mechanics as dnd-sheet's (score 2, time 100 year, time 48 hour, time 6 day)
+- Manual of Quickness of Action: same mechanics as dnd-sheet's (score 2, time 100 year, time 48 hour, time 6 day)
+- Marvelous Pigments: same painting rules and limits; A5E's «concentration» and «radiant light» are words (checked by hand)
+- Medallion of Thoughts: same mechanics as dnd-sheet's (DC 13, charges 1, charges 3, dice 1d3); only a minor edit differs (A5E: no attunement; dnd-sheet: attunement)
+- Mirror of Life Trapping: the mirror's size and the cells' fog are description; same DC, range, 12 cells (checked by hand)
+- Necklace of Adaptation: same mechanics as dnd-sheet's (advantage)
+- Necklace of Fireballs: same mechanics as dnd-sheet's (DC 15, dice 1d6+3, level 3, range 60 ft)
+- Necklace of Prayer Beads: same mechanics as dnd-sheet's (dice 1d20, dice 1d4+2, level 2, table 13–16, table 17–18, table 19 and 4 more)
+- Nine Lives Stealer: dnd-sheet words the construct and undead exception as an immunity; same bonus, charges, DC (checked by hand)
+- Oathbow: same mechanics as dnd-sheet's (advantage, dice 3d6, disadvantage, piercing, time 7 day)
+- Oil of Etherealness: same mechanics as dnd-sheet's (time 1 hour, time 10 minute)
+- Oil of Sharpness: same mechanics as dnd-sheet's (bonus +3, piercing, slashing, time 1 hour, time 1 minute)
+- Pearl of Power: both restore a slot of up to 3rd level (a higher one comes back as 3rd); only attunement (checked by hand)
+- Periapt of Health: A5E's no-disease wording is dnd-sheet's immunity to disease; same effect (checked by hand)
+- Periapt of Proof Against Poison: same mechanics as dnd-sheet's (immunity, poison, poisoned)
+- Periapt of Wound Closure: same mechanics as dnd-sheet's (no numbers or effects)
+- Philter of Love: same mechanics as dnd-sheet's (charmed, time 1 hour, time 10 minute)
+- Pipes of Haunting: same mechanics as dnd-sheet's (DC 15, charges 1, charges 3, dice 1d3, frightened, immunity and 3 more)
+- Pipes of the Sewers: A5E's 24-hour immunity to the pipes is dnd-sheet's 24 hours unswayed; same rules (checked by hand)
+- Plate Armor of Etherealness: once per 24 hours against once per dawn: a use a day either way; same effect (checked by hand)
+- Potion of Animal Friendship: same mechanics as dnd-sheet's (DC 13, time 1 hour)
+- Potion of Clairvoyance: same mechanics as dnd-sheet's (no numbers or effects)
+- Potion of Climbing: same mechanics as dnd-sheet's (advantage, climb speed, time 1 hour)
+- Potion of Diminution: same mechanics as dnd-sheet's (concentration, dice 1d4)
+- Potion of Flying: same mechanics as dnd-sheet's (fly speed, time 1 hour)
+- Potion of Gaseous Form: same mechanics as dnd-sheet's (concentration, time 1 hour)
+- Potion of Growth: same mechanics as dnd-sheet's (concentration, dice 1d4)
+- Potion of Healing: A5E's table adds only a crafting column (carats); same healing dice (checked by hand)
+- Potion of Heroism: same mechanics as dnd-sheet's (concentration, hp 10, time 1 hour)
+- Potion of Invisibility: same mechanics as dnd-sheet's (invisible, time 1 hour)
+- Potion of Poison: same mechanics as dnd-sheet's (DC 13, dice 1d6, dice 3d6, poison, poisoned)
+- Potion of Resistance: same mechanics as dnd-sheet's (dice 1d10, resistance, table 1, table 10, table 2, table 3 and 7 more)
+- Potion of Speed: same mechanics as dnd-sheet's (concentration, time 1 minute)
+- Potion of Water Breathing: same mechanics as dnd-sheet's (time 1 hour)
+- Ring of Animal Influence: same mechanics as dnd-sheet's (DC 13, charges 1, charges 3, dice 1d3)
+- Ring of Djinni Summoning: same mechanics as dnd-sheet's (range 120 ft, time 1 hour, time 24 hour)
+- Ring of Elemental Command: A5E only states the save DC of the ring's dominate monster; same powers, charges (checked by hand)
+- Ring of Evasion: same mechanics as dnd-sheet's (charges 1, charges 3, dice 1d3)
+- Ring of Feather Falling: same mechanics as dnd-sheet's (range 60 ft)
+- Ring of Free Action: same mechanics as dnd-sheet's (paralyzed, restrained)
+- Ring of Invisibility: same mechanics as dnd-sheet's (invisible); only a minor edit differs (A5E: no attunement; dnd-sheet: attunement)
+- Ring of Jumping: same mechanics as dnd-sheet's (no numbers or effects)
+- Ring of Mind Shielding: the same protection from thought-reading magic, worded without «immune» (checked by hand)
+- Ring of Protection: same mechanics as dnd-sheet's (bonus +1)
+- Ring of Regeneration: same mechanics as dnd-sheet's (dice 1d6, dice 1d6+1, hp 1, time 10 minute)
+- Ring of Resistance: same mechanics as dnd-sheet's (dice 1d10, resistance, table 1, table 10, table 2, table 3 and 6 more)
+- Ring of Shooting Stars: same mechanics as dnd-sheet's (DC 15, charges 1, charges 2, charges 3, charges 6, dice 1d6 and 17 more)
+- Ring of Spell Storing: same mechanics as dnd-sheet's (dice 1d6-1, level 5)
+- Ring of Spell Turning: same mechanics as dnd-sheet's (advantage, level 7)
+- Ring of Swimming: same mechanics as dnd-sheet's (range 40 ft, swim speed)
+- Ring of Telekinesis: same mechanics as dnd-sheet's (no numbers or effects)
+- Ring of the Ram: same mechanics as dnd-sheet's (bonus +5, bonus +7, charges 1, charges 3, dice 1d3, dice 2d10 and 3 more)
+- Ring of Three Wishes: same mechanics as dnd-sheet's (charges 1, charges 3)
+- Ring of Warmth: same mechanics as dnd-sheet's (cold, resistance)
+- Ring of Water Walking: same mechanics as dnd-sheet's (no numbers or effects)
+- Ring of X-Ray Vision: same mechanics as dnd-sheet's (DC 15, exhaustion, range 1 ft, range 3 ft, range 30 ft, time 1 minute); only a minor edit differs (A5E: fatigue, strife; dnd-sheet: exhaustion)
+- Robe of Eyes: same mechanics as dnd-sheet's (DC 11, DC 15, advantage, blinded, darkvision, invisible and 3 more)
+- Robe of Scintillating Colors: same mechanics as dnd-sheet's (DC 15, charges 1, charges 3, dice 1d3, disadvantage, range 30 ft and 1 more)
+- Robe of the Archmagi: same mechanics as dnd-sheet's (advantage)
+- Rod of Absorption: same mechanics as dnd-sheet's (dice 1d10, level 3, level 5)
+- Rod of Alertness: same mechanics as dnd-sheet's (advantage, bonus +1, invisible, range 60 ft, time 10 minute, uses 1/day)
+- Rope of Climbing: same mechanics as dnd-sheet's (AC 20, advantage, hp 1, hp 20, range 1 ft, range 10 ft and 3 more)
+- Rope of Entanglement: same mechanics as dnd-sheet's (AC 20, DC 15, hp 1, hp 20, range 20 ft, range 30 ft and 2 more)
+- Scarab of Protection: same mechanics as dnd-sheet's (advantage, charges 1, charges 12, time 1 round)
+- Scimitar of Speed: same mechanics as dnd-sheet's (bonus +2)
+- Shield +1, +2, or +3: same mechanics as dnd-sheet's (bonus +1, bonus +2, bonus +3)
+- Shield of Missile Attraction: same mechanics as dnd-sheet's (range 10 ft, resistance)
+- Slippers of Spider Climbing: same mechanics as dnd-sheet's (climb speed); only a minor edit differs (A5E: no attunement; dnd-sheet: attunement)
+- Sovereign Glue: same mechanics as dnd-sheet's (dice 1d6+1, range 1 ft, time 1 minute)
+- Spell Scroll: same save DCs and attack bonuses (A5E's unsigned) and the same DC 10 + level check (checked by hand)
+- Spellguard Shield: same mechanics as dnd-sheet's (advantage, disadvantage)
+- Sphere of Annihilation: the same d100 outcomes for a portal or extradimensional space, in prose in A5E (checked by hand)
+- Staff of Charming: once per 24 hours against once per dawn: a use a day either way; same charges, spells (checked by hand)
+- Staff of Fire: same mechanics as dnd-sheet's (charges 1, charges 10, charges 3, charges 4, dice 1d20, dice 1d6+4 and 2 more)
+- Staff of Frost: same mechanics as dnd-sheet's (charges 1, charges 10, charges 4, charges 5, cold, dice 1d20 and 2 more)
+- Staff of Healing: same mechanics as dnd-sheet's (charges 1, charges 10, charges 2, charges 5, dice 1d20, dice 1d6+4 and 1 more)
+- Staff of Power: an even result is dnd-sheet's 50 percent chance; same staff and retributive strike (checked by hand)
+- Staff of Striking: same mechanics as dnd-sheet's (bonus +3, charges 10, charges 3, dice 1d20, dice 1d6, dice 1d6+4 and 1 more)
+- Staff of the Python: A5E only spells out that a snake with hit points left regains them; same snake (checked by hand)
+- Staff of the Woodlands: same mechanics as dnd-sheet's (bonus +2, charges 1, charges 10, charges 2, charges 3, charges 5 and 6 more)
+- Staff of Thunder and Lightning: same mechanics as dnd-sheet's (DC 17, bonus +2, deafened, dice 2d6, dice 9d6, lightning and 9 more)
+- Staff of Withering: same mechanics as dnd-sheet's (DC 15, charges 1, charges 3, dice 1d3, dice 2d10, disadvantage and 2 more)
+- Stone of Controlling Earth Elementals: same mechanics as dnd-sheet's (uses 1/day)
+- Stone of Good Luck (Luckstone): same mechanics as dnd-sheet's (bonus +1)
+- Sun Blade: same mechanics as dnd-sheet's (bonus +2, dice 1d8, radiant, range 10 ft, range 15 ft, range 30 ft and 2 more)
+- Sword of Wounding: same mechanics as dnd-sheet's (DC 15, dice 1d4, necrotic, range 5 ft)
+- Talisman of Pure Good: same mechanics as dnd-sheet's (DC 20, bonus +2, charges 1, charges 7, dice 6d6, dice 8d6 and 2 more)
+- Talisman of the Sphere: same mechanics as dnd-sheet's (range 10 ft)
+- Talisman of Ultimate Evil: same mechanics as dnd-sheet's (DC 20, bonus +2, charges 1, charges 6, dice 6d6, dice 8d6 and 2 more)
+- Tome of Clear Thought: same mechanics as dnd-sheet's (score 2, time 100 year, time 48 hour, time 6 day)
+- Tome of Leadership and Influence: same mechanics as dnd-sheet's (score 2, time 100 year, time 48 hour, time 6 day)
+- Tome of Understanding: same mechanics as dnd-sheet's (score 2, time 100 year, time 48 hour, time 6 day)
+- Trident of Fish Command: same mechanics as dnd-sheet's (DC 15, charges 1, charges 3, dice 1d3, swim speed)
+- Universal Solvent: same mechanics as dnd-sheet's (no numbers or effects)
+- Vorpal Sword: same mechanics as dnd-sheet's (bonus +3, dice 6d8, immunity, resistance, slashing)
+- Wand of Enemy Detection: same mechanics as dnd-sheet's (charges 1, charges 7, dice 1d20, dice 1d6+1, invisible, range 60 ft and 1 more)
+- Wand of Fear: same mechanics as dnd-sheet's (DC 15, charges 1, charges 2, charges 7, dice 1d20, dice 1d6+1 and 4 more)
+- Wand of Fireballs: same mechanics as dnd-sheet's (DC 15, charges 1, charges 7, dice 1d20, dice 1d6+1, level 3)
+- Wand of Lightning Bolts: same mechanics as dnd-sheet's (DC 15, charges 1, charges 7, dice 1d20, dice 1d6+1, level 3)
+- Wand of Magic Missiles: same mechanics as dnd-sheet's (charges 1, charges 7, dice 1d20, dice 1d6+1, level 1)
+- Wand of Paralysis: same mechanics as dnd-sheet's (DC 15, charges 1, charges 7, dice 1d20, dice 1d6+1, paralyzed and 2 more)
+- Wand of Polymorph: same mechanics as dnd-sheet's (DC 15, charges 1, charges 7, dice 1d20, dice 1d6+1)
+- Wand of Secrets: same mechanics as dnd-sheet's (charges 1, charges 3, dice 1d3, range 30 ft)
+- Wand of the War Mage, +1, +2, or +3: same mechanics as dnd-sheet's (bonus +1, bonus +2, bonus +3)
+- Wand of Web: same mechanics as dnd-sheet's (DC 15, charges 1, charges 7, dice 1d20, dice 1d6+1)
+- Wand of Wonder: same mechanics as dnd-sheet's (DC 15, blinded, bludgeoning, charges 1, charges 7, dice 1d10 and 39 more)
+- Weapon, +1, +2, +3: same mechanics as dnd-sheet's (bonus +1, bonus +2, bonus +3)
+- Well of Many Worlds: same mechanics as dnd-sheet's (dice 1d8, range 6 ft)
+- Wind Fan: the same cumulative 20 percent chance for each use before the next dawn (checked by hand)
+
+## Not taken: could not be mapped (1)
+
+- Humour Realignment Transfiguration (p. 55): unknown item type «Varies» in «Varies, common (cost 30 gp)»
+
+## Read with a remark (2)
+
+- Elemental Gem (p. 37): a table without a header row (first row used)
+- Bag of Beans (p. 13): its table «Bag of Beans» moved back from «Bag of Devouring»
+
+## Chapter sections that are no items (17)
+
+- Magic Items: Category
+- Magic Items: Rarity
+- Magic Items: Cost
+- Magic Items: Attunement
+- Magic Items: Identifying Magic Items
+- Magic Items: Wearing and Wielding Magic Items
+- Magic Items: Activating Magic Items
+- Magic Items: Enchanted Trinkets
+- Sentient Magic Items: Ability Scores
+- Sentient Magic Items: Durability and Hit Points
+- Sentient Magic Items: Senses and Communication
+- Sentient Magic Items: Personality and Conflict
+- Sentient Magic Items: Creating Sentient Magic Items
+- Artifacts: Recognizing Artifacts
+- Artifacts: Artifact Properties
+- Artifacts: Destroying an Artifact
+- Crafting Magic Items: Creating New Magic Items

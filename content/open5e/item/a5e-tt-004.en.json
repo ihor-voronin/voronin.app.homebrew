@@ -1,0 +1,1404 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-tt_iron-flask",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Iron Flask (A5E)",
+        "name_en": "Iron Flask (A5E)",
+        "text_uk": "This dark iron bottle feels heavy in your hand. Engraved with powerful runes of binding, it is capable of trapping otherworldly creatures. You can use an action to speak the command word and remove the silver stopper from the flask, targeting a creature within 60 feet that is not native to the plane of existence the flask is currently on.\n\nIf the *iron flask* is empty and you can see the creature, it must succeed on a DC 17 Wisdom saving throw or become trapped in the flask. A creature that has previously been trapped in this flask has advantage on this save. The trapped creature is held in stasis—it doesn’t breathe, eat, drink, or age.\n\nAs an action, you can release the creature trapped within. A released creature remains friendly to you and your allies for 1 hour, during which it obeys your verbal commands, and afterward it acts normally. Without any commands or when given a command likely to result in its death, the creature defends itself but otherwise takes no actions.\n\nCasting *identify* on this flask also reveals if a creature is trapped within, but will not reveal the type. The only way to determine an *iron flask*’s contents is to open the flask and release its inhabitant.\n\nNewly acquired *iron flasks* may already have a trapped creature, either chosen by the Narrator or determined randomly.\n\n**Table: Iron Flask**\n\n| d100 | Contents |\n|---|---|\n| 01–50 | Empty |\n| 51–55 | Djinni |\n| 56–60 | Efreeti |\n| 61–65 | Marid |\n| 66–70 | Divi |\n| 71–80 | Angel (any) |\n| 81–90 | Elemental (any) |\n| 91 | Lich from another plane |\n| 92 | Chromatic dragon (any) |\n| 93 | Metallic dragon (any) |\n| 94 | Gem dragon (any) |\n| 95 | Spirit dragon (any) |\n| 96 | Couatl |\n| 97 | Succubus/Incubus |\n| 98 | Ghost from another plane |\n| 99 | Dragon turtle |\n| 100 | Xorn |\n\n**Crafting Components:** Cold iron refined on the night of a new moon",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_ironweed-rope",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ironweed Rope",
+        "name_en": "Ironweed Rope",
+        "text_uk": "When this tough, fibrous plant is carefully woven into rope it has AC 17, 10 hit points, and resistance to bludgeoning, piercing, and slashing damage from nonmagical attacks.\n\n**Crafting Components:** Vines from a shambling mound",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "200 gp per 50 feet",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_ivory-knights",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ivory Knights",
+        "name_en": "Ivory Knights",
+        "text_uk": "These two ivory figurines look as though they belong with a chess set. If you and one other person hold one of the knights, you can use an action to whisper in the ear of the game piece to communicate with the creature holding the other (as the *message* cantrip).\n\nIf you and the person carrying the other figurine hold your game pieces to your hearts while within 120 feet of each other, you share a remembrance of two outmatched knights rushing into battle. Within the next minute, each of you can use an action once to teleport to any point between your current positions. You each can teleport once, after which the figurines lose their power.\n\n**Crafting Components:** Knights from a chess set used by best friends to play at least a dozen games of chess",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp each",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_jade-tiger",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Jade Tiger",
+        "name_en": "Jade Tiger",
+        "text_uk": "This jade figurine carries the memories of a weretiger that spent years tracking and hunting its prey under the light of the jungle moon. When you attune to the item and keep it on your person, you gain an expertise die on Survival checks made to find and follow tracks for up to 1 hour per day.\n\nWhen you speak the *jade tiger*’s command word, you vividly recall one of the weretiger’s most challenging hunts. For the next minute, you can use a bonus action to make a Stealth check to hide immediately before or after you take the Attack action. The *jade tiger*’s magic forever fades away after being used in this way.\n\n**Crafting Components:** Blood of a weretiger",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_jarred-brain",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Jarred Brain",
+        "name_en": "Jarred Brain",
+        "text_uk": "A humanoid brain floats in formaldehyde within this glass and iron jar, the electrodes protruding from its lid sparking on occasion as the mass of tissue within twitches. You can use an action to gain a flash of insight by shocking your own mind with the jar’s electrodes, taking 1d6 lightning damage. You gain 5 expertise dice to use on Intelligence checks made in the next minute, either individually or up to as many as 3 at a time. Once the jar is used in this way the sparks recede and it cannot be used in this way again for the next 24 hours.\n\nAlternatively, the brain can be wired up directly to the mind of another creature. This process takes 1 minute and allows a creature to consult the jarred brain about a specific course of action (as the spell *augury*), after which it malfunctions and shatters.\n\n**Crafting Components:** Brain of a humanoid academic",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "75 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_legerdemain-gloves",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Legerdemain Gloves",
+        "name_en": "Legerdemain Gloves",
+        "text_uk": "While wearing both of these gloves, once per minute you can teleport an item, up to the size of a dagger, from one hand to the other.\n\nThe gloves can teleport an item a longer distance, but their magic is forever exhausted in the process. When you wear one glove and another creature within 120 feet wears the other, you can teleport an item up to the size of a dagger into the hand of the creature wearing the other glove. If you do, the gloves dry and crack, losing their magic and becoming mundane items.\n\n**Crafting Components:** Gloves worn by a stage magician for at least one performance",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "95 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_library-scarf",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Library Scarf",
+        "name_en": "Library Scarf",
+        "text_uk": "A library scarf appears as a simple woolen scarf of whatever color or pattern its creator chooses. When you use a bonus action to speak its command word and expend 1 charge, the scarf magically warms you for 2 hours, providing comfort and protection from cold temperatures down to freezing (under more frigid conditions, each charge insulates you for 1 hour.)\n\nIn dire circumstances, the scarf can offer more significant protection. When you take cold damage, you can use your reaction and expend 3 charges to gain cold resistance until the end of the round.\n\nThe scarf has 3 charges and regains 1d3 charges each dawn. If you expend the last charge, roll a d20. On a result of 5 or less, the scarf loses its magic and becomes a mundane item.\n\n**Crafting Components:** Scarf knitted and gifted by a loved one",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_liquid-luck",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Liquid Luck",
+        "name_en": "Liquid Luck",
+        "text_uk": "This ornate vial contains a liquid that shimmers with opalescent hues. After drinking this potion, for the next 24 hours you have advantage whenever you roll a d20.\n\n**Crafting Components:** Crushed moonstone, last breath of an adventurer who died of old age",
+        "data": {
+          "item_type": "potion",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "55,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_listening-quills",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Listening Quills",
+        "name_en": "Listening Quills",
+        "text_uk": "When you spend a bonus action to speak the command word and expend 1 charge, this quill leaps to life and copies everything said by a target that you can hear within 60 feet. The quill ceases to copy after 1 hour, when the target moves more than 60 feet away from it, stops speaking for more than 10 minutes, or when it runs out of writing surface.\n\nWhen you speak another command word and expend all 3 charges, as an action you hurl it at a target you can see within 10 feet. For 1 minute, the quill attacks once per round at the end of your turn. It has a +2 bonus to attack and deals 1d4 piercing damage on a successful hit. When you roll a natural 1 to attack with the quill, it loses its magic and becomes a mundane item. Otherwise, it falls to the ground when its target has moved more than 15 feet away or become incapacitated.\n\nThe quill has 3 charges and regains 1d3 charges each dawn.\n\n**Crafting Components:** Gilded raven quill meticulously used to record at least 20 hours of academic recitation",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_lockpicks-of-memory",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lockpicks of Memory",
+        "name_en": "Lockpicks of Memory",
+        "text_uk": "These lockpicks twitch in your hands when they come within 5 feet of a lock they have been used to open within the last year. You can use these lockpicks and an action to unlock any lock that the lockpicks have previously opened.\n\nAlternatively, you can exhaust the lockpicks’ magic completely to borrow a skill or memory from a previous user. You can choose to either watch 10 minutes of a previous user’s memory (taken from the span of time they had the lockpicks in their possession) or for 10 minutes you can gain one skill, tool, or language proficiency of the previous user. At the end of the duration, the lockpicks rust away to nothing.\n\n**Crafting Components:** Thieves’ tools used in at least one burglary",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_long-fang-of-the-moon",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Long Fang of the Moon",
+        "name_en": "Long Fang of the Moon",
+        "text_uk": "You gain a +3 bonus to attack and damage rolls made with this silvered longsword.\n\nWeapon attacks deal an extra 2d6 radiant damage against creatures. When you hit a shapeshifter with this weapon, it makes a DC 30 Constitution saving throw. On a failure, it reverts to its original form and you may choose to prevent the shapeshifter from transforming for up to 10 minutes.\n\n**Crafting Components:** Stone from the moon",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "longsword",
+          "group": "martial weapon",
+          "cost": "55,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_lucky-halfling-foot",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Lucky Halfling Foot",
+        "name_en": "Lucky Halfling Foot",
+        "text_uk": "This hairy humanoid foot has been chemically preserved and attached to a simple chain necklace as a pendant. Whenever you roll a natural 1 for an attack roll, ability check, or saving throw while wearing this necklace, you may choose to reroll and must use the new result. Once you make a reroll in this way, you cannot do so again for 24 hours. In addition, halflings get an unnerving sense of this macabre trophy even when it is hidden. While wearing this necklace you have disadvantage on Charisma (Persuasion) checks to influence halflings.\n\nAlternatively, these mortal remains can be buried or burned properly through halfling funerary rites taking 1 hour. Up to 8 creatures in attendance gain inspiration.\n\n**Crafting Components:** Foot of a halfling that died of old age",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "115 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_luminescent-gum",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Luminescent Gum",
+        "name_en": "Luminescent Gum",
+        "text_uk": "This salty chewing gum is made from the sap of a deep sea plant and is normally stored inside of a clamshell. In order to activate it, you must chew the gum as an action. The center of your forehead forms a slight bump and begins to glow. Any darkness within a range of 120 feet becomes dim light, and any dim light within the same range becomes bright light. The effect lasts for 1 hour, after which the gum loses its magical properties. The gum itself is a bit of an acquired taste and when you chew it for the first time you must make a DC 10 Constitution check or gain the stunned condition for a round as you vomit. Vomited gum can be retrieved and used again, but its remaining duration is halved every time it is reused.\n\nLuminescent gum is generally found in bunches of 6 or 12 clamshells.\n\n**Crafting Components:** Sponges harvested from the abyssal plains at the bottom of the ocean",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "200 gp per gum",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mace-of-smiting",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mace of Smiting (A5E)",
+        "name_en": "Mace of Smiting (A5E)",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this magic weapon. This bonus increases to +3 if you use the weapon to attack a construct.\n\nWhen you use this weapon to make an attack and roll a natural 20, you deal the target an extra 2d6 bludgeoning damage, or an extra 4d6 bludgeoning damage if the target is a construct. If this damage reduces a construct to 25 hit points or fewer, the target is destroyed.\n\n**Crafting Components:** Treant branch",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": "mace",
+          "group": "simple weapon",
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_madam-yolandas-prison",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Madam Yolanda’s Prison",
+        "name_en": "Madam Yolanda’s Prison",
+        "text_uk": "This red ruby contains the spirit of an elven archmage named Madam Yolanda. Identifying the ruby causes Madam Yolanda to appear. Madame Yolanda uses the statistics of an archmage fluent in Common and Elvish. The Narrator randomly determines her attitude towards the creature who finds her by rolling on the Madam Yolanda’s Prison table.\n\n**Table: Madam Yolanda’s Prison**\n\n| d100 | Effect |\n|---|---|\n| 1–10 | Madam Yolanda is gravely offended by her discovery and attacks. If she is defeated, the ruby becomes inert and can be sold for up to 1,500 gp. |\n| 11–90 | Madam Yolanda assists the creature for 1 hour before returning to the gem (she only returns to assist again if a result of 1–5 is rolled on subsequent uses of this item). |\n| 91–100 | Madam Yolanda gives the creature holding her gem two uncommon magic items. Afterwards, the ruby becomes inert and can be sold for up to 1,500 gp. |\n\n**Crafting Components:** Large ruby",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_magic-mirror",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Magic Mirror",
+        "name_en": "Magic Mirror",
+        "text_uk": "*Uncommon (requires attunement; cost 300 gp), rare (requires attunement; cost 3,000 gp), or very rare (cost 10,000 gp)*\n\nMagic mirrors are found in three sizes.\n\n**Pocket (Uncommon).** You can use the mirror as a spellcasting focus. As an action, you can look into the mirror and cast *augury*. When you do, your reflection whispers the answers to your questions. Once you’ve used this property twice, it can’t be used again until the next dawn, at which time it regains all expended uses.\n\n**Handheld (Rare)**. You can use the mirror as a spellcasting focus. As an action, you can look into the mirror and cast *augury* or *divination*. When you do, your reflection whispers the answers to your questions. Once you’ve used the mirror to cast *augury* or *divination*, the mirror can’t be used to cast that spell again until the next dawn.\n\n**Wall (Very Rare).** While this bulky mirror is securely fastened to a wall, you can use an action to look into the mirror and cast *commune*, *contact other plane,* or *divination*. When you do so, your reflection answers your questions. Once you’ve used this property twice, it can’t be used again until the next dawn, at which time it regains all expended uses.\n\nAdditionally, you can use an action to link the wall mirror to another *magic mirror* by speaking the name of the other mirror’s owner. When you do, you initiate a face-to-face conversation that can last up to 10 minutes. Both you and the other mirror’s owner can clearly see each other’s faces, but neither one of you gets any sense of the other’s surroundings. Either you or the other mirror’s owner can use a bonus action to end the conversation early. Once you’ve used this property, it can’t be used again until the next dawn.\n\n**Crafting Components:** Bones of a long-dead seer, ground to dust (uncommon), silver from a sphinx’s lair (rare), refined glass from the Astral Plane (very rare)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "varies",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_manual-of-guardians",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Manual of Guardians",
+        "name_en": "Manual of Guardians",
+        "text_uk": "This tome is packed with arcane schematics and mystic instructions for creating a specific kind of guardian either chosen by the Narrator or randomly determined.\n\nUsing the manual is difficult, and any creature that doesn’t have at least two 5th-level spell slots takes 6d6 psychic damage when it attempts to read the manual.\n\nTo create a guardian, you must spend the requisite number of days working without interruption on the guardian (as shown on the Manual of Guardians table). During this time, you must have the manual at hand, and you can’t rest more than 8 hours per day. In addition, you must pay the requisite cost in materials.\n\nWhen you finish creating the golem, the book is consumed in eldritch flames. After sprinkling the book’s ashes on it, the guardian animates under your control and obeys your verbal commands.\n\n**Table: Manual of Guardians**\n\n| d20 | Guardian | Time | Cost |\n|---|---|---|---|\n| 1–5 | Clay | 30 days | 65,000 gp |\n| 6–17 | Flesh | 60 days | 50,000 gp |\n| 18 | Iron | 120 days | 100,000 gp |\n| 19–20 | Stone | 90 days | 80,000 gp |\n\n**Crafting Components:** Exquisite leather-bound tome, giant squid ink",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "16,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_marble-of-direction",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Marble of Direction",
+        "name_en": "Marble of Direction",
+        "text_uk": "When you place this marble on a flat, horizontal surface such as the floor of a room, the marble rolls in the direction of the air currents around it.\n\nAsan action, you can speak the marble’s command word while placing the marble on a flat, horizontal surface. The marble then rolls towards the nearest exit of the room it’s placed in (regardless of air currents), ultimately coming to rest against the exit. The marble then becomes a mundane object.\n\n**Crafting Components:** Marble lost by a child",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mask-of-the-white-stag",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mask of the White Stag",
+        "name_en": "Mask of the White Stag",
+        "text_uk": "While wearing this mask, you gain darkvision to a range of 90 feet. If you already have darkvision, the range of your darkvision increases by 60 feet.\n\nThe mask grants you additional powers while you are on the hunt. You gain an expertise die on Animal Handling, Nature, and Survival checks made while you are actively tracking or hunting.\n\n**Crafting Components:** Heart of a white stag",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "4,950 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_maternal-cameo",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Maternal Cameo",
+        "name_en": "Maternal Cameo",
+        "text_uk": "While wearing this cameo, you gain an expertise die on saving throws against fear.\n\nOnce you’ve worn the cameo for 24 hours, the face carved in relief on the cameo magically transforms to resemble the face of your biological mother. When the cameo is destroyed, the spirit of the person carved in the cameo is summoned, provided that person is dead (if the person is still alive, destroying the cameo has no effect.) The spirit remains for up to 10 minutes. During that time, the spirit can speak but is otherwise unable to affect the Material Plane.\n\n**Crafting Components:** Family heirloom",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "90 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_memory-leaf",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Memory Leaf",
+        "name_en": "Memory Leaf",
+        "text_uk": "Precious beyond reckoning, this silver leaf has fallen from a Memory Tree and contains a psychic imprint of the living creature it was once connected to. It can only be attuned when pressed against the forehead and is often set into a woven headband.\n\n### Legends and Lore\n\nSuccess on an Arcana or History check reveals the following:\n\n**DC 15** This is the *Memory Leaf*, which fell from a Memory Tree in ages past.\n\n**DC 18** Sometimes those who wear the leaf sense those who have worn it before.\n\n**DC 21** The leaf can grant knowledge about the ancient world.\n\n### Artifact Properties\n\nThe *Memory Leaf* has one lesser artifact benefit. There is a 50% chance when you attune to the leaf that you discover a lesser artifact detriment.\n\nIn some cases the benefit and detriment are reflections of the former personality, and you may acquire those traits while attuned to it.\n\n### Magic\n\nWhile this leaf is pressed against your forehead, you can cast *legend lore* to ask the psychic imprint within the leaf one question about the ancient world. Once you have used this property 3 times, it cannot be used again until next dawn.\n\n**Crafting Components:** Unique (uncraftable)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_message-stones",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Message Stones",
+        "name_en": "Message Stones",
+        "text_uk": "*Message stones* are a pair of small, smooth stones carved from two halves of a single rock. While touching one of the stones, you can use an action to cast *sending*, targeting the creature that carries the other stone. The spell is cast only if a creature is holding the paired stone or if the stone is otherwise touching the creature’s skin.\n\nOnce you’ve used one of the stones, the stones can’t be used again until the next dawn. If one of the paired stones is destroyed, the other loses its magical properties.\n\n**Crafting Components:** Naturally tumbled river stone",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "450 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_message-whistle",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Message Whistle",
+        "name_en": "Message Whistle",
+        "text_uk": "Blowing through this whistle doesn’t produce an audible sound. As an action, you can blow lightly through the whistle to cast the *message* cantrip without any other spell components. Once you’ve used the whistle, it can’t be used again for 7 days.\n\nAlternatively, you can use an action to blow extremely hard through the whistle to cast *sending* without any other spell components. When you cast *sending* in this way, your message can contain only 10 words, and there’s a 10 percent chance the message doesn’t arrive (even if you’re on the same plane of existence as the recipient). The whistle is then destroyed in a burst of sparkles.\n\n**Crafting Components:** Gilded feather of an elderly messenger hawk",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "95 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_meteorological-map",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Meteorological Map",
+        "name_en": "Meteorological Map",
+        "text_uk": "This book has a simple, line-drawn map of the world on its cover. Writing the name of a specific place (no larger than a small town) on one of its blank pages causes the book to magically write out a 50-word description of the current weather conditions there. The description completely fills that page of the book.\n\nThe book contains 25 blank pages. Pages can’t be erased or otherwise divorced from their target location once the location’s name has been written.\n\n**Crafting Components:** Air from the Plane of Air, beautiful leather-bound tome, ember from the Plane of Fire",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "150 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_midnight-pearls",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Midnight Pearls",
+        "name_en": "Midnight Pearls",
+        "text_uk": "These earrings always appear wet and tinge the air nearby with the slightest taste of saltwater. You don’t need pierced ears to wear the earrings; when placed against your ear lobes, they naturally stick to your skin.\n\nYou can use an action to smash one of the earrings to create, a cloud of magical darkness in a 5-foot radius. For the next 1d4 rounds, the radius of the cloud increases by 10 feet each round. The cloud then disappears.\n\n**Crafting Components:** Crushed mother of pearl that has been sunk in the ocean beyond the reach of sunlight",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "95 gp each",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mindrazor",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mindrazor",
+        "name_en": "Mindrazor",
+        "text_uk": "You gain a +3 bonus to attack and damage rolls made with this magic weapon.\n\nWhen you hit a creature with a weapon attack using *Mindrazor*, you deal the target an extra 2d6 psychic damage. When you roll a natural 20 on an attack roll made with the weapon, the target also becomes confused for 1 minute. At the end of each of its turns, the target can make a DC 15 Intelligence saving throw, ending the effect on a success.\n\nYou can use an action to work *Mindrazor* upon the memories of a restrained or incapacitated creature within 5 feet (as a *modify memory* spell cast at 9th level). Once you’ve used this property, it can’t be used again until the next dawn.\n\n**Crafting Components:** Vitrified brain",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": true,
+          "base_item": "dagger",
+          "group": "simple weapon",
+          "cost": "100,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mirror-shield",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mirror Shield",
+        "name_en": "Mirror Shield",
+        "text_uk": "While holding this shield, you have resistance to radiant damage. The shield has 3 charges and regains 1d3 expended charges at dawn. When a creature you can see within 60 feet casts a spell and you are the spell’s only target, you can use your reaction to expend 1 charge to cast *counterspell* at a level equal to your proficiency bonus (minimum 3rd level). If you successfully counter the spell, instead of causing the spell to fail, you can redirect the spell back at the caster, using the spell’s original level and the same spell attack bonus or spell save DC.\n\n**Crafting Components:** Mirror made from raw elemental silver from the Plane of Earth, forged on the Plane of Fire, polished in the radiance of the Upper Planes",
+        "data": {
+          "item_type": "shield",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "50,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mourning-medallion",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mourning Medallion",
+        "name_en": "Mourning Medallion",
+        "text_uk": "This medallion hangs from a rope of braided hair. When you are reduced to 0 hit points while wearing the medallion, before falling unconscious you can use your reaction to ask the medallion a single question, which it answers with “yes,” “no,” or “unknown.” The medallion answers truthfully, drawing on the combined knowledge of every creature that has ever died. When you use this property, roll a d20. On a 6 or higher, the medallion can’t be used this way again until the next dawn. On a 5 or less, the medallion becomes a mundane piece of jewelry.\n\nAlternatively, when you are reduced to 0 hit points but not killed outright, you can use your reaction to rip the medallion from its braid. If you do, you drop to 1 hit point instead, and the medallion becomes a mundane piece of jewelry.\n\n**Crafting Components:** Hair cut from a dead humanoid while they were living",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "135 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_mug-of-warming",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mug of Warming",
+        "name_en": "Mug of Warming",
+        "text_uk": "Any liquid poured into this mug is instantly warmed to a piping hot temperature, remaining hot even when poured out. The mug has no effect on any form of magical liquids poured into it.\n\nThe mug has 3 charges and regains 1 expended charge at dawn. You can use an action to expend 1 charge and splash the contents of the mug into a 5-foot square, transforming the liquid into a conflagration of flame. Creatures and objects in the area make a DC 10 Dexterity saving throw, taking 1d4 fire damage on a failure. If you expend the mug’s last charge, roll a d20. On a 5 or less, the mug becomes a mundane object.\n\n**Crafting Components:** Mug drunk from daily through at least one winter season",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_necklace-of-hunger",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Necklace of Hunger",
+        "name_en": "Necklace of Hunger",
+        "text_uk": "While wearing this necklace, you can’t become diseased or poisoned by anything you eat or drink. In addition, you gain a bite attack. When you make an unarmed strike using your bite, you can choose to deal 1d6 magical piercing damage, instead of the normal damage of your unarmed strike.\n\nFinally, you can eat anything organic that can reasonably fit in your mouth without difficulty (or regard for taste) and gain sustenance from doing so, as if you had consumed a normal meal.\n\n**Curse.** Your appearance and aura carries a hint of malice and despair. You have disadvantage on Charisma checks, and beasts are always hostile towards you.\n\n**Crafting Components:** Calcified eyes and teeth of a ghoul",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "5,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_obsidian-butterfly-knife",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Obsidian Butterfly Knife",
+        "name_en": "Obsidian Butterfly Knife",
+        "text_uk": "You gain a +1 bonus to attack and damage rolls made with this dagger.\n\nYou can use an action to cause the dagger’s inner light to brighten. This glow lasts for 1 minute or until you use the dagger to deal damage to a creature. When you hit a creature with the dagger while the dagger is glowing, the target makes a DC 12 Constitution saving throw. On a failed save, the target takes an extra 3d6 necrotic damage and can’t regain hit points for 1 minute. If this damage reduces the target to 0 hit points, the target immediately dies, and 1d4 rounds later its body explodes into a swarm of obsidian butterflies that completely eviscerate the corpse, leaving only the heart behind. The dagger can’t be used this way again until it is exposed to a new sunrise.\n\n**Crafting Components:** Heart of fey royal",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "dagger",
+          "group": "simple weapon",
+          "cost": "11,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_oil-of-cosmetic-enhancement",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oil of Cosmetic Enhancement",
+        "name_en": "Oil of Cosmetic Enhancement",
+        "text_uk": "By spending 10 minutes massaging this oil into an object smaller than a 5-foot cube, you can permanently change the object’s cosmetic appearance. This change might alter the object’s colors, add intricate designs, or make it blend into its environment. The oil causes no damage and leaves no residue. The oil only works on nonmagical objects made out of natural materials.\n\n**Crafting Components:** Vial of mimic essence",
+        "data": {
+          "item_type": "potion",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_oil-of-slipperiness",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Oil of Slipperiness (A5E)",
+        "name_en": "Oil of Slipperiness (A5E)",
+        "text_uk": "You can spend 10 minutes applying this oil to a Medium or smaller creature, as well as its gear. One additional vial is required for each size category above Medium. A creature covered in the oil gains the effect of a *freedom of movement* spell for 2 hours. Alternatively, you can use an action to pour the oil on the ground next to you, making a 10-foot-square area slippery (as the *grease* spell) for 8 hours.\n\n**Crafting Components:** Slime from a goblin warren",
+        "data": {
+          "item_type": "potion",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_opera-goers-guise",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Opera-Goer’s Guise",
+        "name_en": "Opera-Goer’s Guise",
+        "text_uk": "While wearing this mask, you can magically understand any language, provided as it is sung. The mask has no effect on written or spoken words.\n\n**Crafting Components:** Playbills from at least three operas written in different languages",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "95 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_orb-of-chaotic-assault",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Orb of Chaotic Assault",
+        "name_en": "Orb of Chaotic Assault",
+        "text_uk": "When used as an improvised weapon, this orb shatters upon impact. If the orb shatters against a creature, one of the creature’s damage resistances or immunities (determined randomly) is reduced for 1d6 + 1 rounds, after which time the creature’s defenses return to normal. A creature’s immunity to a damage type changes to resistance to that damage type, or the creature loses its resistance. Success on a DC 15 Intelligence (Arcana) check reveals what resistance has been affected after the orb is used.\n\n**Crafting Components:** Dragon scale",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "3,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_orb-of-dragonkind",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Orb of Dragonkind (A5E)",
+        "name_en": "Orb of Dragonkind (A5E)",
+        "text_uk": "Long ago the souls of five evil dragons were ripped from their corporeal bodies and captured with arcana by mages that sought to end the tyranny of wicked winged serpents. Each is contained within an intricately inscribed crystal globe 10 inches across—though when the magic within is called upon, an orb swells to double its size and glows with a faint light revealing the color of the scales that once belonged to what little remains of the creature that now resides in it.\n\nWhile you are attuned to and holding an *Orb of Dragonkind*, you can use an action and speak a command word to attempt to control the draconic soul within by making a DC 15 Charisma check. On a success, you can control the *Orb of Dragonkind*, or on a failure you are charmed by it. Both effects last until you are no longer attuned to the orb.\n\nWhile you are charmed by the orb, you cannot choose to end your attunement to it. In addition, the orb can innately cast *suggestion* on you at will (save DC 18) to compel you to commit evil acts that serve its purposes—exacting revenge, attaining its freedom, spread suffering and ruin, encourage the worship of foul draconic deities, collect the other *orbs of dragonkind*, or whatever else the Narrator deems fit.\n\n### Legends and Lore\n\nSuccess on an Arcana or History check reveals the following:\n\n**DC 15** This is an *Orb of Dragonkind*, an artifact with the power to control dragons.\n\n**DC 20** Five orbs were made, each containing the soul of an evil dragon.\n\n**DC 25** The orb can summon evil dragons, but does not actually control them.\n\n### Artifact Properties\n\nAn *Orb of Dragonkind* has two lesser artifact benefits, one lesser artifact detriment, and one greater artifact detriment.\n\n### Magic\n\nWhile you are controlling an *Orb of Dragonkind*, you can use an action to cast *detect magic* at will. You can also expend 1 or more charges to cast *detect magic* (no charge), *daylight* (1 charge), *death ward* (2 charges), *cure wounds* (5th-level version, 3 charges), or *scrying* (save DC 18; 3 charges).\n\nThe orb has 7 charges and regains 1d4 + 3 expended charges each dawn.\n\n### Call Dragons\n\nWhile you are controlling an *Orb of Dragonkind*, you can use an action to send a telepathic message in a 40-mile radius. Evil dragons that are mortal and in the area are compelled to take the quickest and most direct route to the orb, though they may not be friendly or pleased with being forced to answer the call. Once this property has been used, you cannot use it again for 1 hour.\n\n### Destroying an Orb\n\nDespite its glass appearance, an *Orb of Dragonkind* is immune to most types of damage (including draconic breath weapons and natural attacks), but they can be destroyed by the *disintegrate* spell or a single strike from a weapon with a +3 magical bonus to attack and damage rolls.\n\n**Crafting Components:** Unique (uncraftable)",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_orb-of-elsewhere",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Orb of Elsewhere",
+        "name_en": "Orb of Elsewhere",
+        "text_uk": "While holding the orb on the Material Plane, you can use an action to speak the orb’s command word to open a portal to a random location on a plane determined by rolling on the Orb of Elsewhere table. The portal remains open until the next dawn, or until you use an action to speak the orb’s command word to close the portal.\n\nOnce the portal is closed, the orb remains at the entry point to the destination plane for 24 hours. Before that time, you can use an action to reopen the portal to your original location on the Material Plane. If at the end of the duration the orb hasn’t been used to create a portal of return, it teleports to a random location on its plane of origin (leaving any creatures that traveled through the portal stranded).\n\nThe orb’s destination changes each dawn, and the portal it creates never goes to the same location twice in a row.\n\n**Table: Orb of Elsewhere**\n\n| d12 | Plane |\n|---|---|\n| 1 | Plane of Air |\n| 2 | Plane of Earth |\n| 3 | Plane of Water |\n| 4 | Plane of Fire |\n| 5 | Plane of Death |\n| 6 | Plane of Life |\n| 7 | Plane of Space |\n| 8 | Plane of Time |\n| 9 | Ethereal Plane |\n| 10 | Astral Plane |\n| 11 | Dreaming |\n| 12 | Bleak Gate |\n\n**Crafting Components:** Crystal ball that has traveled to at least one plane of every type",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "legendary",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "55,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_orb-of-the-dragon-breaker",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Orb of the Dragon Breaker",
+        "name_en": "Orb of the Dragon Breaker",
+        "text_uk": "When used as an improvised weapon, the orb shatters upon impact. If the orb shatters against a creature, that creature’s immunity or resistance to a damage type associated with the dragon scale used in the orb’s creation (fire for a red dragon scale, acid for a green dragon scale, and so on) is either reduced from immunity to a damage type to resistance to the same damage type, or the creature loses its resistance. The orb’s effects last for 1d6 + 1 rounds, after which time the creature’s defenses return to normal.\n\n**Crafting Components:** Dragon scale",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "3,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_organizer-gremlin",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Organizer Gremlin",
+        "name_en": "Organizer Gremlin",
+        "text_uk": "This pocketbook comes with a tiny, ethereal gremlin that holds a cheap pen and eagerly awaits your instructions. Roughly half of the 120-page book is blank scratch paper, and the other half is a calendar of the current year. The gremlin writes down anything you ask it to and even takes down dictation if requested. It also marks reminders in the calendar and circles dates. Despite its love for writing, its penmanship is quite poor, it doesn’t understand anything it writes, and it always misspells any word with three or more syllables. Accurately understanding anything the gremlin writes requires a successful DC 10 Intelligence check.\n\n**Crafting Components:** Pen owned by a failed scribe",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": true,
+          "base_item": "gear gremlin",
+          "group": null,
+          "cost": "90 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-tt_osseous-plate",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Osseous Plate",
+        "name_en": "Osseous Plate",
+        "text_uk": "While wearing this armor, you gain resistance to necrotic and poison damage, but you gain vulnerability to bludgeoning damage. As a bonus action, you can make the armor rattle to gain advantage on the next Intimidation check you make against a humanoid before the end of your turn. The armor is in all other ways similar to chain mail, except that you don’t have disadvantage on Stealth checks while wearing it.\n\n**Crafting Components:** Corpse of a humanoid blacksmith",
+        "data": {
+          "item_type": "armor",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "chain shirt",
+          "group": "medium armor",
+          "cost": "3,750 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-tt",
+        "document_title": "Trials & Treasures",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf"
+      }
+    }
+  ]
+}
