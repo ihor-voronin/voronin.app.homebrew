@@ -558,3 +558,34 @@ def test_the_license_file_has_the_a5e_srd_attribution_verbatim_and_the_modificat
     ) in notice
     assert "перекладено" in notice and "адаптовано" in notice
     assert PDF in notice
+
+
+def test_a_table_cell_joins_back_the_words_its_narrow_column_cut():
+    from tools.a5esrd.pdf import _cell  # the PDF layer's cell text, on words as pdfplumber gives them
+
+    def cell(*lines: str) -> list[dict]:
+        found = []
+        for row, text in enumerate(lines):
+            x = 0.0
+            for word in text.split():
+                found.append(
+                    {
+                        "text": word,
+                        "x0": x,
+                        "x1": x + 5 * len(word),
+                        "top": 12.0 * row,
+                        "bottom": 12.0 * row + 9,
+                        "fontname": "ArialMT",
+                        "size": 10,
+                    }
+                )
+                x += 5 * len(word) + 3
+        return found
+
+    vocabulary = frozenset({"legendary", "rare"})
+    assert _cell(cell("Legen-", "dary"), vocabulary) == "Legendary"
+    assert _cell(cell("RA-", "RE"), vocabulary) == "RARE"  # a header in capitals
+    assert _cell(cell("well-", "known item"), vocabulary) == "well-known item"  # no such word: the hyphen stays
+    assert _cell(cell("98–10", "0"), vocabulary) == "98–100"
+    assert _cell(cell("Bronz", "e"), vocabulary) == "Bronze"
+    assert _cell(cell("is", "a"), vocabulary) == "is a"

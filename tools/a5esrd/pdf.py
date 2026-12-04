@@ -6,9 +6,11 @@ A page is read top to bottom in bands cut by the tables that span both columns: 
 the right one, then the spanning table. Tables are pdfplumber's (`find_tables`: the book draws every cell as a filled
 rectangle); a word whose middle lies in a table is that table's, in the cell holding it. Lines are words of one
 column within 3 points of the same top, with their font: bold (`Bold` in the font's name), italic (`Italic`) or
-regular. The running footer («A5E System Reference Document», 9 points, below y 720) is dropped.
+regular. The running footer («A5E System Reference Document», 9 points, below y 720) is dropped. A word a narrow
+table cell hyphenated («Legen-» / «dary») is joined back when the whole word is one the chapter uses elsewhere.
 """
 
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -25,21 +27,37 @@ SAME_LINE = 3.0
 def read_blocks(path: Path) -> list[Block]:
     blocks: list[Block] = []
     with pdfplumber.open(path) as pdf:
-        for number, page in enumerate(pdf.pages, 1):
-            blocks += page_blocks(number, page)
+        pages = [(number, page, page_words(page)) for number, page in enumerate(pdf.pages, 1)]
+        vocabulary = {
+            found.lower() for _, _, words in pages for word in words for found in _LETTERS.findall(word["text"])
+        }
+        for number, page, words in pages:
+            blocks += page_blocks(number, page, words, frozenset(vocabulary))
     return blocks
+
+
+_LETTERS = re.compile(r"[A-Za-z]+")
+
+
+def page_words(page) -> list[dict]:
+    """The page's words with their font and size, the running footer left out."""
+    return [
+        word
+        for word in page.extract_words(extra_attrs=["fontname", "size"], x_tolerance=1.5, keep_blank_chars=False)
+        if not (word["top"] > FOOTER_TOP and word["size"] < 9.5)
+    ]
 
 
 def _style(fontname: str) -> str:
     return "B" if "Bold" in fontname else "I" if "Italic" in fontname else "R"
 
 
-def page_blocks(number: int, page) -> list[Block]:
-    words = [
-        word
-        for word in page.extract_words(extra_attrs=["fontname", "size"], x_tolerance=1.5, keep_blank_chars=False)
-        if not (word["top"] > FOOTER_TOP and word["size"] < 9.5)
-    ]
+def page_blocks(
+    number: int, page, words: list[dict] | None = None, vocabulary: frozenset[str] = frozenset()
+) -> list[Block]:
+    """The page's lines and tables in reading order. `vocabulary`: the chapter's words in lower case (`read_blocks`),
+    for the hyphenated words of table cells."""
+    words = page_words(page) if words is None else words
     found = page.find_tables()
     in_table: dict[int, list[dict]] = defaultdict(list)
     free = []
@@ -50,7 +68,7 @@ def page_blocks(number: int, page) -> list[Block]:
             free.append(word)
         else:
             in_table[owner].append(word)
-    tables = [_table(number, table, in_table[i]) for i, table in enumerate(found)]
+    tables = [_table(number, table, in_table[i], vocabulary) for i, table in enumerate(found)]
     spanning = sorted(
         (
             t
@@ -116,7 +134,7 @@ def _word(word: dict) -> Word:
     return Word(word["text"], _style(word["fontname"]), word["x0"], word["x1"])
 
 
-def _table(number: int, table, words: list[dict]) -> Table:
+def _table(number: int, table, words: list[dict], vocabulary: frozenset[str] = frozenset()) -> Table:
     """The table's rows of cells as inline Markdown; a cell pdfplumber merged into its neighbour (`None`) is empty."""
     rows = []
     bold_first = False
@@ -131,7 +149,7 @@ def _table(number: int, table, words: list[dict]) -> Table:
             inside = [w for w in words if _inside(((w["x0"] + w["x1"]) / 2, (w["top"] + w["bottom"]) / 2), bbox)]
             any_word = any_word or bool(inside)
             all_bold = all_bold and all(_style(w["fontname"]) == "B" for w in inside)
-            cells.append(_cell(inside))
+            cells.append(_cell(inside, vocabulary))
         if index == 0:
             bold_first = any_word and all_bold
         rows.append(tuple(cells))
@@ -163,8 +181,9 @@ _WORDS = {
 }
 
 
-def _cell(words: list[dict]) -> str:
-    """A cell's words as one run of text; a word cut by a narrow cell (`LEVE` / `R`, `Bronz` / `e`) is joined back."""
+def _cell(words: list[dict], vocabulary: frozenset[str] = frozenset()) -> str:
+    """A cell's words as one run of text; a word cut by a narrow cell (`LEVE` / `R`, `Bronz` / `e`) is joined back,
+    and a hyphenated one (`Legen-` / `dary`) when the whole word is in `vocabulary` (the chapter's words)."""
     lines: list[list[dict]] = []
     for word in sorted(words, key=lambda w: (w["top"], w["x0"])):
         if lines and abs(word["top"] - lines[-1][0]["top"]) <= SAME_LINE:
@@ -177,6 +196,14 @@ def _cell(words: list[dict]) -> str:
         line = [_word(w) for w in found]
         fragment = line[0].text
         last = joined[-1][-1] if joined else None
+        whole = last.text[:-1] + fragment if last is not None and last.text.endswith("-") else ""
+        going_on = fragment[:1].islower() or (fragment.isupper() and last is not None and last.text[:-1].isupper())
+        if last is not None and whole and going_on and "".join(_LETTERS.findall(whole)).lower() in vocabulary:
+            joined[-1][-1] = Word(whole, last.style, last.x0, line[0].x1)
+            line = line[1:]
+            if line:
+                joined.append(line)
+            continue
         cut = len(fragment) <= 2 and (
             (fragment.isalpha() and fragment.lower() not in _WORDS)
             or (fragment.isdigit() and last is not None and last.text[-1:].isdigit())  # «98–10» / «0»
