@@ -274,7 +274,8 @@ terms:
   - Сприйняття
   - Уважність
   context: «Сприйняття» — помилка лише як назва навички Perception. Perception в іншому значенні (закляття «Звірине сприйняття»,
-    «питання сприйняття») лишається.
+    «питання сприйняття») лишається; так само назва ефекту довготривалого психічного стресу A5E Distorted Perceptions —
+    «Викривлене сприйняття» (a5e-tt_impossible-cube).
   note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
 - id: skills.performance
   group: skills
@@ -1167,7 +1168,7 @@ terms:
   - абісальний
   - безодній
   context: Прикметник abyssal — постпозиційний родовий «безодні» («енергія безодні», «жовч безодні»). Мова Abyssal — «мова
-    безодні» (`languages.abyssal`).
+    безодні» (`languages.abyssal`). Океанські abyssal plains — «абісальні рівнини» (a5e-tt_luminescent-gum), не Безодня.
   note: dnd frontend/src/labels.ts LANGUAGE_LABELS («безодні»); content/translations/backgrounds/descriptions-05.json («Безодня»)
 - id: rules.heavily-obscured
   group: rules
@@ -1311,7 +1312,8 @@ terms:
   variants:
   - невразливість
   context: «невразливий до X» → «має імунітет до X» («стає невразливим» → «отримує імунітет», «невразливі до страху» → «мають
-    імунітет до стану «переляканий»»). Invulnerable — «невразливий» (лишається).
+    імунітет до стану «переляканий»»). Invulnerable — «невразливий» (лишається), так само властивість Invulnerability —
+    «Невразливість (3 заряди)» (a5e-tt_dread-caduceus).
   note: dnd content/translations/classes/texts-*.json (імунітет 118×); «невразливість» лише як назва (закляття «Невразливість»);
     прикметник immune — «має імунітет до X», не «невразливий до X»
 - id: rules.resistance
@@ -1322,7 +1324,8 @@ terms:
   - стійкість
   context: «стійкість» — помилка там, де resistance означає опір урону. Legendary Resistance — «легендарна стійкість» (`rules.legendary-resistance`);
     Undead Fortitude — «Стійкість нежиті»; resilience — «стійкість»; fortitude — «тимчасово змінити й знизити
-    стійкість істоти» (tdcs_way-of-the-cerulean-spirit); stability — «не порушуючи їхньої стійкості» (spells-that-dont-suck_form-of-stone).
+    стійкість істоти» (tdcs_way-of-the-cerulean-spirit), «психічну й фізичну стійкість» (a5e-tt_serveros-war-engine);
+    stability — «не порушуючи їхньої стійкості» (spells-that-dont-suck_form-of-stone).
   note: dnd content/translations/classes/texts-*.json («опір до» 78×); glossary combat.resistance
 - id: rules.magic-resistance
   group: rules
@@ -2619,6 +2622,157 @@ terms:
   uk: «Книга гравця»
   variants: []
   note: dnd content/translations/backgrounds/descriptions-06, features-01 («Книги гравця»); tdcs однаковий
+- id: rules.strife
+  group: conditions
+  en: strife (A5E)
+  uk: розлад («рівень розладу»)
+  variants: []
+  context: A5E-стан, пара до fatigue («стомлення»); exhaustion — «виснаження». «level of strife» — «рівень розладу».
+  note: a5e-tt (002 crystal-ball, 005 serveros-war-engine); координатор, 2026-12-04
+- id: rules.maneuver-dc
+  group: rules
+  en: maneuver DC (A5E)
+  uk: КС маневрів
+  variants: []
+  note: 'a5e-tt (блоки характеристик «**Бонус майстерності** +N; **КС маневрів** N», текст «проти КС маневрів істоти»);
+    блок характеристик A5E: «**<НАЗВА>** ПН N», «<РОЗМІР> <ТИП> (N досвіду)», «СИЛ СПР СТА ІНТ МУД ХАР» (як dnd),
+    «Опір урону», «Імунітет до урону», «Імунітет до станів», «ДІЇ» / «РЕАКЦІЇ»'
+- id: rules.bloodied
+  group: rules
+  en: bloodied (A5E)
+  uk: закривавлений
+  variants:
+  - скривавлений
+  note: a5e-tt_figurine-of-wondrous-power («Хіти 19 (3d10+3; закривавлений 10)»); координатор
+- id: rules.mental-stress
+  group: rules
+  en: mental stress effect (A5E; short-term, long-term)
+  uk: ефект психічного стресу (короткочасний, довготривалий)
+  variants:
+  - ментальний стрес
+  note: 'majority: a5e-tt-003…007 (12×), a5e-tt-001/002 «ментального» (2×) виправлено'
+- id: rules.alignment-trait
+  group: rules
+  en: alignment trait (A5E; the Evil alignment trait)
+  uk: особливість світогляду («особливість світогляду «Злий»»)
+  variants:
+  - риса світогляду
+  context: Trait — «особливість», feat — «риса» (BRIEF, «Часті пастки»); значення світогляду в лапках.
+  note: 'majority: a5e-tt-001, 002 (5×)'
+- id: rules.the-dreaming
+  group: rules
+  en: the Dreaming (A5E plane)
+  uk: Сновидіння
+  variants: []
+  context: План — з великої, без курсиву («зі Сновидіння», «у Сновидінні»). Закляття dnd Dream теж «Сновидіння» (у тексті з малої
+    й курсивом — *сновидіння*); тексти a5e-tt закляття dream не згадують, тож збігу в текстах немає.
+  note: a5e-tt (15×); координатор, 2026-12-04
+- id: rules.bleak-gate
+  group: rules
+  en: the Bleak Gate (A5E plane)
+  uk: Похмура брама
+  variants:
+  - Похмурі Ворота
+  note: 'majority: a5e-tt-005 (2×); a5e-tt-004 «Похмурі Ворота» виправлено'
+- id: rules.elemental-plane
+  group: rules
+  en: Elemental Plane of Air / Fire … (A5E; also «Plane of Fire» — «План Вогню»)
+  uk: Стихійний план Повітря / Вогню …
+  variants:
+  - Елементальний план
+  context: dnd пише і «Стихійного плану», і «Елементального плану»; хвиля a5e-tt — «Стихійний план» (як «стихійний урон»,
+    «Стихійний сагайдак»).
+  note: a5e-tt-005 raiment, a5e-tt-007 whispering-stones
+- id: rules.crafting-components
+  group: rules
+  en: 'Crafting Components: / Crafting Component: (A5E); Unique (uncraftable)'
+  uk: 'Компоненти для виготовлення: / Компонент для виготовлення:; Унікальний (не можна виготовити)'
+  variants:
+  - не виготовляється
+  note: координатор, 2026-12-04 (однина лише де англійською «Crafting Component:»)
+- id: rules.patron-token
+  group: rules
+  en: patron token (A5E warlock item; base_item)
+  uk: знак покровителя (`base_item` «Знак покровителя»)
+  variants:
+  - жетон покровителя
+  note: координатор, 2026-12-04
+- id: rules.herald
+  group: class_features
+  en: herald (A5E class)
+  uk: герольд
+  variants: []
+  note: a5e-tt_alliance-rings, a5e-tt_candle-of-invocation
+- id: rules.combat-maneuver
+  group: rules
+  en: combat maneuver; combat tradition; exertion (A5E)
+  uk: бойовий маневр; бойова традиція; напруження
+  variants: []
+  note: a5e-tt_schooled-weapon, a5e-tt_sword-of-three-traditions (як риси a5e-ag)
+- id: rules.dusk
+  group: rules
+  en: dusk
+  uk: сутінки («щодня в сутінки», «до наступних сутінків»)
+  variants:
+  - смеркання
+  note: як rules.dawn («щодня на світанку»); a5e-tt (6×) зведено, координатор
+- id: monsters.efreeti
+  group: monsters
+  en: efreeti; efreet
+  uk: іфрит
+  variants:
+  - ефріт
+  - ефрит
+  note: dnd content/translations/items/names-05.json, text-11.json, species («іфритів»)
+- id: monsters.marid
+  group: monsters
+  en: marid
+  uk: марід
+  variants:
+  - марид
+  note: dnd content/translations (марід 6×)
+- id: monsters.dragon-turtle
+  group: monsters
+  en: dragon turtle
+  uk: драконова черепаха
+  variants:
+  - драконяча черепаха
+  note: dnd content/translations («драконовими черепахами»)
+- id: monsters.shambling-mound
+  group: monsters
+  en: shambling mound
+  uk: ходяча купа
+  variants:
+  - купина-блукачка
+  note: у dnd немає; a5e-tt-001, 004 зведено
+- id: monsters.archfey
+  group: monsters
+  en: archfey
+  uk: архіфея
+  variants:
+  - архифея
+  note: dnd content/translations («архіфей»)
+- id: monsters.mimic
+  group: monsters
+  en: mimic
+  uk: мімік
+  variants:
+  - мімик
+  note: 'majority: a5e-tt-005, 006 (3×)'
+- id: monsters.goblinoid
+  group: creature_types
+  en: goblinoid
+  uk: гобліноїд
+  variants:
+  - гоблінід
+  note: 'majority: a5e-tt (3×)'
+- id: weapons_armor.a5e-weapons
+  group: weapons_armor
+  en: 'A5E weapons: bastard sword; saber; dueling dagger; punching dagger'
+  uk: півторучний меч; кавалерійська шабля; дуельний кинджал; кинджал-тичок
+  variants: []
+  context: Scimitar — «Шабля» (dnd), тому A5E saber — «кавалерійська шабля».
+  note: a5e-tt_schooled-weapon, a5e-tt_sword-of-three-traditions
 spells:
 - en: Abhorrent Apparition
   uk: Огидне видіння
@@ -5632,6 +5786,9 @@ dnd_spells:
 - en: Acid Splash
   uk: Кислотний сплеск
   referenced: 9
+- en: Aid
+  uk: Допомога
+  referenced: 1
 - en: Alarm
   uk: Тривога
   referenced: 3
@@ -5640,28 +5797,34 @@ dnd_spells:
   referenced: 5
 - en: Animal Friendship
   uk: Дружба з тваринами
-  referenced: 1
+  referenced: 2
 - en: Animal Messenger
   uk: Тварина-посланець
-  referenced: 1
+  referenced: 2
 - en: Animate Dead
   uk: Оживлення мертвих
   referenced: 2
 - en: Animate Objects
   uk: Оживлення предметів
   referenced: 4
+- en: Antilife Shell
+  uk: Антижиттєвий бар’єр
+  referenced: 1
 - en: Antimagic Field
   uk: Поле антимагії
   referenced: 0
+- en: Arcane Eye
+  uk: Таємне око
+  referenced: 1
 - en: Arcane Lock
   uk: Чарівний замок
-  referenced: 16
+  referenced: 17
 - en: Astral Projection
   uk: Астральна проекція
   referenced: 1
 - en: Augury
   uk: Ворожба
-  referenced: 8
+  referenced: 13
 - en: Bane
   uk: Лихо
   referenced: 7
@@ -5676,7 +5839,7 @@ dnd_spells:
   referenced: 3
 - en: Bestow Curse
   uk: Накласти прокляття
-  referenced: 7
+  referenced: 8
 - en: Bigby’s Hand
   uk: Рука Біґбі
   referenced: 1
@@ -5691,10 +5854,10 @@ dnd_spells:
   referenced: 1
 - en: Blink
   uk: Миготіння
-  referenced: 1
+  referenced: 2
 - en: Blur
   uk: Розмиття
-  referenced: 4
+  referenced: 5
 - en: Branding Smite
   uk: Таврувальна кара
   referenced: 1
@@ -5707,6 +5870,9 @@ dnd_spells:
 - en: Calm Emotions
   uk: Заспокоєння емоцій
   referenced: 4
+- en: Charm Monster
+  uk: Зачарування чудовиська
+  referenced: 1
 - en: Charm Person
   uk: Зачарування особи
   referenced: 8
@@ -5718,7 +5884,7 @@ dnd_spells:
   referenced: 2
 - en: Clairvoyance
   uk: Ясновидіння
-  referenced: 1
+  referenced: 3
 - en: Cloudkill
   uk: Смертельна хмара
   referenced: 6
@@ -5730,10 +5896,10 @@ dnd_spells:
   referenced: 3
 - en: Commune
   uk: Спілкування
-  referenced: 2
+  referenced: 4
 - en: Comprehend Languages
   uk: Розуміння мов
-  referenced: 4
+  referenced: 5
 - en: Compulsion
   uk: Примус
   referenced: 1
@@ -5748,7 +5914,7 @@ dnd_spells:
   referenced: 8
 - en: Conjure Elemental
   uk: Виклик елементаля
-  referenced: 5
+  referenced: 6
 - en: Conjure Fey
   uk: Виклик феї
   referenced: 0
@@ -5772,10 +5938,10 @@ dnd_spells:
   referenced: 3
 - en: Control Weather
   uk: Керування погодою
-  referenced: 3
+  referenced: 4
 - en: Counterspell
   uk: Контрзакляття
-  referenced: 1
+  referenced: 2
 - en: Create Food and Water
   uk: Створення їжі та води
   referenced: 1
@@ -5790,55 +5956,58 @@ dnd_spells:
   referenced: 1
 - en: Cure Wounds
   uk: Лікування ран
-  referenced: 11
+  referenced: 13
 - en: Dancing Lights
   uk: Танцівні вогники
-  referenced: 2
+  referenced: 4
 - en: Darkness
   uk: Темрява
   referenced: 13
 - en: Darkvision
   uk: Темний зір
-  referenced: 3
+  referenced: 4
 - en: Daylight
   uk: Денне світло
-  referenced: 3
+  referenced: 4
 - en: Death Ward
   uk: Оберіг від смерті
-  referenced: 2
+  referenced: 4
+- en: Demiplane
+  uk: Напівплан
+  referenced: 1
 - en: Detect Evil and Good
   uk: Виявлення зла та добра
   referenced: 3
 - en: Detect Magic
   uk: Виявлення магії
-  referenced: 10
+  referenced: 15
 - en: Detect Poison and Disease
   uk: Виявлення отрут та хвороб
   referenced: 7
 - en: Detect Thoughts
   uk: Виявлення думок
-  referenced: 3
+  referenced: 10
 - en: Dimension Door
   uk: Двері вимірів
-  referenced: 9
+  referenced: 12
 - en: Disguise Self
   uk: Маскування
-  referenced: 4
+  referenced: 5
 - en: Disintegrate
   uk: Розпад
-  referenced: 6
+  referenced: 9
 - en: Dispel Evil and Good
   uk: Розвіювання зла та добра
   referenced: 3
 - en: Dispel Magic
   uk: Розвіювання магії
-  referenced: 24
+  referenced: 28
 - en: Divination
   uk: Ворожіння
-  referenced: 8
+  referenced: 15
 - en: Divine Favor
   uk: Божественна прихильність
-  referenced: 1
+  referenced: 2
 - en: Divine Word
   uk: Божественне слово
   referenced: 1
@@ -5847,10 +6016,10 @@ dnd_spells:
   referenced: 3
 - en: Dominate Monster
   uk: Панування над чудовиськом
-  referenced: 1
+  referenced: 2
 - en: Dominate Person
   uk: Панування над особою
-  referenced: 7
+  referenced: 8
 - en: Dragon’s Breath
   uk: Подих дракона
   referenced: 0
@@ -5859,7 +6028,7 @@ dnd_spells:
   referenced: 2
 - en: Druidcraft
   uk: Мистецтво друїдів
-  referenced: 2
+  referenced: 4
 - en: Earthquake
   uk: Землетрус
   referenced: 4
@@ -5868,7 +6037,7 @@ dnd_spells:
   referenced: 1
 - en: Enlarge/Reduce
   uk: Збільшення/зменшення
-  referenced: 5
+  referenced: 8
 - en: Entangle
   uk: Сплутування
   referenced: 6
@@ -5877,25 +6046,28 @@ dnd_spells:
   referenced: 3
 - en: Evard’s Black Tentacles
   uk: Чорні щупальця Еварда
-  referenced: 4
+  referenced: 5
+- en: Expeditious Retreat
+  uk: Швидкий відступ
+  referenced: 1
 - en: Fabricate
   uk: Виготовлення
   referenced: 1
 - en: Faerie Fire
   uk: Вогонь фей
-  referenced: 5
+  referenced: 6
 - en: False Life
   uk: Хибне життя
-  referenced: 5
+  referenced: 6
 - en: Fear
   uk: Страх
   referenced: 5
 - en: Feather Fall
   uk: Легкість пір’їнки
-  referenced: 3
+  referenced: 5
 - en: Find Familiar
   uk: Знайти фамільяра
-  referenced: 7
+  referenced: 8
 - en: Find the Path
   uk: Знайти дорогу
   referenced: 2
@@ -5904,7 +6076,7 @@ dnd_spells:
   referenced: 1
 - en: Fireball
   uk: Вогняна куля
-  referenced: 2
+  referenced: 3
 - en: Flame Blade
   uk: Полум’яний клинок
   referenced: 1
@@ -5913,7 +6085,7 @@ dnd_spells:
   referenced: 4
 - en: Flaming Sphere
   uk: Вогняна сфера
-  referenced: 3
+  referenced: 5
   variants:
   - палаюча сфера
 - en: Flesh to Stone
@@ -5921,16 +6093,16 @@ dnd_spells:
   referenced: 1
 - en: Fly
   uk: Політ
-  referenced: 4
+  referenced: 6
 - en: Fog Cloud
   uk: Туманна хмара
   referenced: 14
 - en: Foresight
   uk: Передбачення
-  referenced: 1
+  referenced: 2
 - en: Freedom of Movement
   uk: Свобода руху
-  referenced: 6
+  referenced: 7
 - en: Frostbite
   uk: Обмороження
   referenced: 1
@@ -5939,16 +6111,16 @@ dnd_spells:
   referenced: 2
 - en: Gate
   uk: Брама
-  referenced: 1
+  referenced: 4
 - en: Geas
   uk: Ґеас
-  referenced: 2
+  referenced: 4
 - en: Gentle Repose
   uk: Тихий спочинок
-  referenced: 9
+  referenced: 10
 - en: Giant Insect
   uk: Гігантська комаха
-  referenced: 3
+  referenced: 5
 - en: Glyph of Warding
   uk: Гліф захисту
   referenced: 3
@@ -5957,7 +6129,7 @@ dnd_spells:
   referenced: 7
 - en: Grease
   uk: Мастило
-  referenced: 2
+  referenced: 3
   variants:
   - жир
   context: Лише назва закляття («закляття жир» → «Мастило»). Прикметник «жирний» (greasy) лишається.
@@ -5966,7 +6138,7 @@ dnd_spells:
   referenced: 2
 - en: Greater Restoration
   uk: Вище відновлення
-  referenced: 29
+  referenced: 30
 - en: Guardian of Faith
   uk: Охоронець віри
   referenced: 2
@@ -5987,16 +6159,16 @@ dnd_spells:
   referenced: 2
 - en: Harm
   uk: Шкода
-  referenced: 1
+  referenced: 2
 - en: Haste
   uk: Прискорення
-  referenced: 6
+  referenced: 8
 - en: Heal
   uk: Зцілення
   referenced: 3
 - en: Healing Word
   uk: Цілюще слово
-  referenced: 1
+  referenced: 4
 - en: Heat Metal
   uk: Розжарити метал
   referenced: 1
@@ -6010,82 +6182,88 @@ dnd_spells:
   referenced: 1
 - en: Hold Monster
   uk: Утримання чудовиська
-  referenced: 6
+  referenced: 7
 - en: Hold Person
   uk: Утримання особи
-  referenced: 5
+  referenced: 6
 - en: Hypnotic Pattern
   uk: Гіпнотичний візерунок
-  referenced: 4
+  referenced: 5
 - en: Ice Storm
   uk: Крижана буря
-  referenced: 4
+  referenced: 5
 - en: Identify
   uk: Розпізнавання
-  referenced: 7
+  referenced: 9
 - en: Illusory Dragon
   uk: Ілюзорний дракон
   referenced: 0
+- en: Illusory Script
+  uk: Ілюзорний текст
+  referenced: 1
 - en: Inflict Wounds
   uk: Завдати ран
   referenced: 3
 - en: Insect Plague
   uk: Комашина чума
-  referenced: 2
+  referenced: 4
 - en: Invisibility
   uk: Невидимість
-  referenced: 7
+  referenced: 8
+- en: Invulnerability
+  uk: Невразливість
+  referenced: 1
 - en: Jump
   uk: Стрибок
-  referenced: 2
+  referenced: 4
 - en: Knock
   uk: Відмикання
-  referenced: 16
+  referenced: 19
 - en: Legend Lore
   uk: Знання легенд
-  referenced: 1
+  referenced: 2
 - en: Leomund’s Tiny Hut
   uk: Крихітний намет Леомунда
   referenced: 1
 - en: Lesser Restoration
   uk: Менше відновлення
-  referenced: 10
+  referenced: 12
 - en: Levitate
   uk: Левітація
-  referenced: 2
+  referenced: 5
 - en: Life Transference
   uk: Передача життя
   referenced: 0
 - en: Light
   uk: Світло
-  referenced: 4
+  referenced: 6
 - en: Lightning Bolt
   uk: Удар блискавки
-  referenced: 4
+  referenced: 5
 - en: Locate Animals or Plants
   uk: Пошук тварин або рослин
   referenced: 1
 - en: Locate Creature
   uk: Пошук істоти
-  referenced: 5
+  referenced: 6
 - en: Locate Object
   uk: Пошук предмета
   referenced: 2
 - en: Longstrider
   uk: Довгий крок
-  referenced: 2
+  referenced: 3
 - en: Mage Armor
   uk: Чарівна броня
   referenced: 3
 - en: Mage Hand
   uk: Магічна рука
-  referenced: 3
+  referenced: 4
 - en: Magic Jar
   uk: Чарівна посудина
   referenced: 1
 - en: Magic Missile
   uk: Магічна стріла
-  referenced: 6
+  referenced: 7
 - en: Magic Mouth
   uk: Магічний рот
   referenced: 3
@@ -6096,7 +6274,7 @@ dnd_spells:
   referenced: 0
 - en: Magic Weapon
   uk: Магічна зброя
-  referenced: 0
+  referenced: 1
 - en: Major Image
   uk: Досконала ілюзія
   referenced: 2
@@ -6105,19 +6283,19 @@ dnd_spells:
   referenced: 1
 - en: Maze
   uk: Лабіринт
-  referenced: 3
+  referenced: 4
 - en: Meld into Stone
   uk: Злиття з каменем
-  referenced: 3
+  referenced: 4
 - en: Melf’s Acid Arrow
   uk: Кислотна стріла Мелфа
   referenced: 1
 - en: Mending
   uk: Лагодження
-  referenced: 1
+  referenced: 2
 - en: Message
   uk: Повідомлення
-  referenced: 3
+  referenced: 5
 - en: Meteor Swarm
   uk: Метеоритний дощ
   referenced: 1
@@ -6126,25 +6304,28 @@ dnd_spells:
   referenced: 3
 - en: Mirror Image
   uk: Дзеркальне відображення
-  referenced: 2
+  referenced: 3
 - en: Mislead
   uk: Обман
   referenced: 2
 - en: Misty Step
   uk: Туманний крок
-  referenced: 7
+  referenced: 10
 - en: Modify Memory
   uk: Зміна пам’яті
-  referenced: 2
+  referenced: 3
 - en: Mold Earth
   uk: Формування землі
   referenced: 0
+- en: Moonbeam
+  uk: Місячний промінь
+  referenced: 1
 - en: Mordenkainen’s Faithful Hound
   uk: Вірний пес Морденкайнена
   referenced: 1
 - en: Nondetection
   uk: Невиявлення
-  referenced: 3
+  referenced: 4
 - en: Otiluke’s Freezing Sphere
   uk: Крижана сфера Отілука
   referenced: 2
@@ -6153,10 +6334,10 @@ dnd_spells:
   referenced: 1
 - en: Pass without Trace
   uk: Пройти без сліду
-  referenced: 4
+  referenced: 5
 - en: Passwall
   uk: Прохід у стіні
-  referenced: 2
+  referenced: 3
 - en: Phantom Steed
   uk: Примарний кінь
   referenced: 1
@@ -6165,7 +6346,7 @@ dnd_spells:
   referenced: 1
 - en: Plane Shift
   uk: Переміщення між планами
-  referenced: 2
+  referenced: 6
 - en: Plant Growth
   uk: Ріст рослин
   referenced: 1
@@ -6174,7 +6355,7 @@ dnd_spells:
   referenced: 2
 - en: Polymorph
   uk: Перевтілення
-  referenced: 26
+  referenced: 27
 - en: Prestidigitation
   uk: Дрібні чари
   referenced: 2
@@ -6183,22 +6364,25 @@ dnd_spells:
   referenced: 1
 - en: Produce Flame
   uk: Створення вогню
-  referenced: 1
+  referenced: 2
 - en: Protection from Energy
   uk: Захист від енергії
-  referenced: 3
+  referenced: 5
 - en: Protection from Evil and Good
   uk: Захист від зла та добра
-  referenced: 17
+  referenced: 18
 - en: Protection from Poison
   uk: Захист від отрути
   referenced: 10
 - en: Raise Dead
   uk: Воскресіння мертвих
-  referenced: 5
+  referenced: 7
+- en: Rary’s Telepathic Bond
+  uk: Телепатичний зв’язок Рарі
+  referenced: 2
 - en: Ray of Enfeeblement
   uk: Промінь слабкості
-  referenced: 2
+  referenced: 3
 - en: Ray of Frost
   uk: Морозний промінь
   referenced: 5
@@ -6210,19 +6394,22 @@ dnd_spells:
   referenced: 1
 - en: Reincarnate
   uk: Реінкарнація
-  referenced: 1
+  referenced: 2
 - en: Remove Curse
   uk: Зняття прокляття
-  referenced: 26
+  referenced: 28
 - en: Resistance
   uk: Опір
-  referenced: 2
+  referenced: 3
 - en: Resurrection
   uk: Воскресіння
   referenced: 2
+- en: Reverse Gravity
+  uk: Зворотна гравітація
+  referenced: 1
 - en: Revivify
   uk: Повернення до життя
-  referenced: 3
+  referenced: 5
 - en: Rope Trick
   uk: Мотузковий трюк
   referenced: 3
@@ -6234,16 +6421,19 @@ dnd_spells:
   referenced: 3
 - en: Scorching Ray
   uk: Пекучий промінь
-  referenced: 3
+  referenced: 4
 - en: Scrying
   uk: Спостереження
-  referenced: 3
+  referenced: 8
 - en: See Invisibility
   uk: Бачення невидимого
   referenced: 2
 - en: Seeming
   uk: Удавана зовнішність
   referenced: 1
+- en: Sending
+  uk: Послання
+  referenced: 4
 - en: Shape Water
   uk: Форма води
   referenced: 0
@@ -6252,25 +6442,31 @@ dnd_spells:
   referenced: 4
 - en: Shield
   uk: Щит
-  referenced: 1
+  referenced: 2
 - en: Shield of Faith
   uk: Щит віри
   referenced: 3
 - en: Shillelagh
   uk: Дубинка
   referenced: 8
+- en: Shocking Grasp
+  uk: Електричний дотик
+  referenced: 1
 - en: Silence
   uk: Тиша
-  referenced: 4
+  referenced: 5
 - en: Silent Image
   uk: Безмовний образ
   referenced: 1
+- en: Simulacrum
+  uk: Симулякр
+  referenced: 1
 - en: Sleep
   uk: Сон
-  referenced: 3
+  referenced: 5
 - en: Sleet Storm
   uk: Буря з мокрим снігом
-  referenced: 3
+  referenced: 4
 - en: Slow
   uk: Сповільнення
   referenced: 5
@@ -6284,7 +6480,7 @@ dnd_spells:
   referenced: 6
 - en: Speak with Dead
   uk: Розмова з мертвими
-  referenced: 9
+  referenced: 11
 - en: Speak with Plants
   uk: Розмова з рослинами
   referenced: 8
@@ -6296,22 +6492,22 @@ dnd_spells:
   referenced: 5
 - en: Spirit Guardians
   uk: Духовні охоронці
-  referenced: 2
+  referenced: 3
 - en: Spiritual Weapon
   uk: Духовна зброя
   referenced: 1
 - en: Stinking Cloud
   uk: Смердюча хмара
-  referenced: 2
+  referenced: 3
 - en: Stone Shape
   uk: Формування каменю
-  referenced: 3
+  referenced: 4
 - en: Stoneskin
   uk: Кам’яна шкіра
-  referenced: 3
+  referenced: 4
 - en: Suggestion
   uk: Навіювання
-  referenced: 4
+  referenced: 9
 - en: Sunbeam
   uk: Сонячний промінь
   referenced: 1
@@ -6323,10 +6519,16 @@ dnd_spells:
   referenced: 1
 - en: Tasha’s Hideous Laughter
   uk: Жахливий сміх Таші
+  referenced: 4
+- en: Telekinesis
+  uk: Телекінез
   referenced: 3
 - en: Teleport
   uk: Телепортація
-  referenced: 3
+  referenced: 6
+- en: Teleportation Circle
+  uk: Коло телепортації
+  referenced: 1
 - en: Tenser’s Floating Disk
   uk: Завислий диск Тензера
   referenced: 2
@@ -6335,10 +6537,10 @@ dnd_spells:
   note: referenced пораховано вручну (item/vom-022, item/vom-023; англійською там «floating disk»).
 - en: Thaumaturgy
   uk: Чудотворство
-  referenced: 2
+  referenced: 3
 - en: Thunderwave
   uk: Громова хвиля
-  referenced: 4
+  referenced: 5
 - en: Time Stop
   uk: Зупинка часу
   referenced: 2
@@ -6352,16 +6554,16 @@ dnd_spells:
   - хода деревами
 - en: True Resurrection
   uk: Істинне воскресіння
-  referenced: 8
+  referenced: 10
 - en: True Seeing
   uk: Істинне бачення
-  referenced: 4
+  referenced: 5
 - en: True Strike
   uk: Точний удар
-  referenced: 3
+  referenced: 4
 - en: Unseen Servant
   uk: Невидимий слуга
-  referenced: 0
+  referenced: 1
 - en: Vampiric Touch
   uk: Вампірський дотик
   referenced: 1
@@ -6370,7 +6572,7 @@ dnd_spells:
   referenced: 5
 - en: Wall of Fire
   uk: Стіна вогню
-  referenced: 3
+  referenced: 4
 - en: Wall of Force
   uk: Стіна сили
   referenced: 4
@@ -6391,13 +6593,13 @@ dnd_spells:
   referenced: 0
 - en: Water Breathing
   uk: Дихання під водою
-  referenced: 2
+  referenced: 3
 - en: Water Walk
   uk: Ходіння по воді
   referenced: 2
 - en: Web
   uk: Павутиння
-  referenced: 2
+  referenced: 3
 - en: Wind Walk
   uk: Ходіння по вітру
   referenced: 2
@@ -6406,7 +6608,7 @@ dnd_spells:
   referenced: 2
 - en: Wish
   uk: Бажання
-  referenced: 18
+  referenced: 30
 - en: Word of Recall
   uk: Слово повернення
   referenced: 1
