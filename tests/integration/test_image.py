@@ -165,7 +165,9 @@ def test_image_migrates_as_owner_and_runs_as_the_app_role(stack: Stack) -> None:
         "page_type": "text/html; charset=utf-8",
         "landing": 200,
         "spa": True,
-        "licenses": 12,  # the image carries translation/licenses (the files but OGL-1.0a.md), and the OGL's text
+        # the image carries translation/licenses (the files but OGL-1.0a.md: 13 since a5e-tt, 2026-12-04), and the
+        # OGL's text
+        "licenses": 13,
         "ogl": True,
     }
 

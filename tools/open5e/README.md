@@ -84,7 +84,8 @@ a record already in a `<document>-NNN.en.json` is written to that file again, on
 left empty is deleted), and a new record goes to new files after the document's last one (Tome of Heroes' three
 subclasses taken on 2026-12-04 are `subclass/toh-008`, though they sort between `toh-001`'s records). So a fresh run
 (no batches yet) gives the plain sorted split, and a re-run over its own output the same bytes. It deletes `*.en.json`
-files it no longer writes and never touches `*.uk.json`.
+files it no longer writes and never touches `*.uk.json`, nor the batches of `PARSED_DOCUMENTS` (`common.py`: documents
+another tool writes, `a5e-tt` by `tools/a5esrd`, A5E's magic items from the SRD's PDF; `write_batches`' `documents`).
 
 ### Fields
 

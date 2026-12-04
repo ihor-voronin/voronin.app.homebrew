@@ -29,7 +29,7 @@ import logging
 import re
 import sys
 from collections import Counter, defaultdict
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Collection, Iterable, Sequence
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
@@ -56,6 +56,7 @@ from tools.open5e.common import (
     INCLUDED,
     KINDS,
     OUT_DIR,
+    PARSED_DOCUMENTS,
     PINNED_NAME_KINDS,
     RAW_DIR,
     SAME_NAME_AS_DND,
@@ -1804,8 +1805,11 @@ def load_dnd_names(path: Path) -> tuple[dict[str, dict[str, str]], str]:
     return names, str(content.get("dnd_sheet_commit", "?"))
 
 
-def write_batches(out_dir: Path, outcomes: Iterable[Outcome]) -> list[Path]:
+def write_batches(out_dir: Path, outcomes: Iterable[Outcome], documents: Collection[str] | None = None) -> list[Path]:
     """The mapped records as batch files; English batches no longer written are removed. The files written.
+
+    `documents`: the documents whose batches this run writes, so whose stale batches it removes; by default every
+    document but `PARSED_DOCUMENTS`, whose batches another tool writes (`tools.a5esrd` passes its own).
 
     A batch's records stay in it (a batch may be translated, its `.uk.json` matched to it by `source_key`): a record
     already in a `<document>-NNN.en.json` of its kind is written to that file again, one no longer mapped leaves it,
@@ -1839,7 +1843,10 @@ def write_batches(out_dir: Path, outcomes: Iterable[Outcome]) -> list[Path]:
         written.append(path)
     for category in CATEGORIES:
         for stale in sorted((out_dir / category).glob("*.en.json")):
-            if stale not in files:
+            match = _BATCH_NAME.fullmatch(stale.name)
+            document = match["document"] if match else None
+            owned = document not in PARSED_DOCUMENTS if documents is None else document in documents
+            if stale not in files and owned:
                 stale.unlink()
     return written
 

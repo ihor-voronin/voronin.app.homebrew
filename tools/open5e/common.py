@@ -45,6 +45,11 @@ INCLUDED = (
     "wz",
     "kp",
 )
+#: Documents taken from elsewhere than Open5e, whose batches (`content/open5e/<kind>/<document>-NNN.en.json`) another
+#: tool writes: the Open5e mapper never removes them as stale (`map.write_batches`). Each has its license notice in
+#: `translation/licenses/<document>.md` like the `INCLUDED` ones. `a5e-tt`: A5E's magic items («Trials & Treasures»,
+#: the A5E SRD's chapter «Enchanted Gear»; Open5e has none of them), `tools.a5esrd` (owner's decision 2026-12-04).
+PARSED_DOCUMENTS = ("a5e-tt",)
 #: Open5e v1's document (`/v1/documents/` `slug`) for a taken v2 document whose spells v2 lists without classes:
 #: `map.py` takes a spell's classes from v1's `dnd_class` of the same spell (same name and level) of this document,
 #: where v2's `classes` is empty, and (only Paladin) where v2 lists classes without it.
