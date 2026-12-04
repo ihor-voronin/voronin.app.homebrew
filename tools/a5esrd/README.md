@@ -51,7 +51,8 @@ listed in the report.
 
 ## Mapping and same-name items (`map.py`, `dedupe.py`)
 
-Drafts have the Open5e item shape (`tools/open5e/map.py` `map_item`); the text is the type line's note (several
+Drafts have the Open5e item shape (`tools/open5e/map.py` `map_item`; a weapon's or armor's `group` from its base
+item, «simple weapon» … «heavy armor», as Open5e's items have it, none for «any sword» or «axe»); the text is the type line's note (several
 rarities), the rules text, the attunement note, then the «Crafting Components» line (crafting meta after the rules,
 though the PDF prints it first; nothing checks the order). Records: `source_key` `a5e-tt_<slug>`, `kind`
 `item`, `source` document `a5e-tt` «Trials & Treasures», EN Publishing, authors EN Publishing, `game_system` `a5e`,

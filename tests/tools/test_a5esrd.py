@@ -13,6 +13,7 @@ from tools.a5esrd.dedupe import REVIEWED, Compared, Decision, decide, mechanics
 from tools.a5esrd.map import (
     DOCUMENT,
     PDF,
+    base_item_group,
     batch_record,
     dedupe_report,
     item_draft,
@@ -420,6 +421,23 @@ def test_an_item_maps_to_the_open5e_item_draft_with_its_source():
         "url": PDF,
     }
     assert check_record(record, CONTRACT) == []
+
+
+def test_a_weapon_or_armor_base_item_gives_its_group_as_open5e_items_have_it():
+    assert base_item_group("weapon", "warhammer") == "martial weapon"
+    assert base_item_group("weapon", "Dagger") == "simple weapon"
+    assert base_item_group("weapon", "quarterstaff") == "simple weapon"
+    assert base_item_group("armor", "full plate") == "heavy armor"
+    assert base_item_group("armor", "chain shirt") == "medium armor"
+    assert base_item_group("armor", "padded leather") == "light armor"
+    # no group: a base item of several kinds, a wondrous sub-category, a shield
+    assert base_item_group("weapon", "any sword") is None
+    assert base_item_group("weapon", "axe") is None
+    assert base_item_group("wondrous item", "patron token") is None
+    assert base_item_group("shield", None) is None
+    lines = item_lines("Ghost Hammer", "Weapon (warhammer), rare (requires")
+    draft = item_draft(parse([line("Magic Items A–Z", size=20), *lines, line("A hammer.")]).items[0])
+    assert draft["data"]["group"] == "martial weapon"
 
 
 def test_an_attunement_condition_and_a_note_stay_in_the_text_and_a_renamed_item_keeps_its_slug():

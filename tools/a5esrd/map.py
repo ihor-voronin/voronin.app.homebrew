@@ -71,6 +71,46 @@ def name_keys(name: str) -> set[str]:
     return {normal, normal.replace(" ", ""), singular, " ".join(w for w in singular.split() if w != "or")}
 
 
+#: The SRD's weapons and armor by Open5e's `group` (`tools.open5e.map`: «simple weapon», «light armor» …); A5E's
+#: «padded leather» is padded armor, its «full plate» plate.
+GROUPS = {
+    "simple weapon": (
+        "club dagger greatclub handaxe javelin light hammer mace quarterstaff sickle spear light crossbow dart "
+        "shortbow sling"
+    ),
+    "martial weapon": (
+        "battleaxe flail glaive greataxe greatsword halberd lance longsword maul morningstar pike rapier scimitar "
+        "shortsword trident war pick warhammer whip blowgun hand crossbow heavy crossbow longbow net"
+    ),
+    "light armor": "padded padded leather leather studded leather",
+    "medium armor": "hide chain shirt scale mail breastplate half plate",
+    "heavy armor": "ring mail chain mail splint plate full plate",
+}
+_TWO_WORDS = {"light hammer", "light crossbow", "war pick", "hand crossbow", "heavy crossbow", "padded leather"}
+_TWO_WORDS |= {"studded leather", "chain shirt", "scale mail", "half plate", "ring mail", "chain mail", "full plate"}
+
+
+def _group_names(words: str) -> list[str]:
+    tokens, names = words.split(), []
+    while tokens:
+        pair = " ".join(tokens[:2])
+        names.append(pair if pair in _TWO_WORDS else tokens[0])
+        tokens = tokens[2:] if pair in _TWO_WORDS else tokens[1:]
+    return names
+
+
+_GROUP_OF = {name: group for group, words in GROUPS.items() for name in _group_names(words)}
+
+
+def base_item_group(item_type: str, base_item: str | None) -> str | None:
+    """A weapon's or armor's `group` from its base item, as Open5e's items have it; None for a base item of several
+    kinds («any sword», «axe») or none."""
+    if item_type not in ("weapon", "armor") or not base_item:
+        return None
+    group = _GROUP_OF.get(base_item.casefold().strip())
+    return group if group and group.endswith(item_type) else None
+
+
 def item_draft(item: RawItem, *, renamed: bool = False) -> dict:
     """The item's editor draft in English (`name_uk`, `text_uk` hold the English), or `TypeLineError`."""
     kind = parse_type_line(item.type_line)
@@ -89,7 +129,7 @@ def item_draft(item: RawItem, *, renamed: bool = False) -> dict:
         "magical": True,
         "attunement": kind.attunement,
         "base_item": kind.base_item,
-        "group": None,
+        "group": base_item_group(kind.item_type, kind.base_item),
         "cost": kind.cost,
         "weight": None,
         "armor_class": None,
