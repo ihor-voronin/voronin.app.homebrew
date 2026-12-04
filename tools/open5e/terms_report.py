@@ -427,9 +427,11 @@ def render(counts: list[TermCount], notes: str) -> str:
         "",
         "## Найбільші розбіжності",
         "",
-        "| # | Термін | Канон | Замінити (разів) |",
-        "|---:|---|---|---|",
     ]
+    if differing:
+        lines += ["| # | Термін | Канон | Замінити (разів) |", "|---:|---|---|---|"]
+    else:
+        lines.append("Розбіжностей немає: кожен термін стоїть у каноні.")
     for number, counted in enumerate(differing, 1):
         variants = ", ".join(f"«{one.lemma}» {one.total}" for one in counted.variants if one.total)
         lines.append(f"| {number} | {counted.term.title} | «{counted.term.uk}» | {variants} |")

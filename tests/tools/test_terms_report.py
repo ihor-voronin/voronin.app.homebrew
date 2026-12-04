@@ -437,3 +437,9 @@ def test_the_committed_report_is_current():
     assert rendered.encode("utf-8") == terms_report.REPORT.read_bytes(), (
         "content/open5e/terms-report.md is stale: run `uv run python -m tools.open5e.terms_report`"
     )
+
+
+def test_a_report_with_no_differences_says_so_instead_of_an_empty_table():
+    text = terms_report.render([], "")
+    assert "Розбіжностей немає: кожен термін стоїть у каноні." in text
+    assert "| # | Термін |" not in text
