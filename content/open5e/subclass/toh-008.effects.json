@@ -1,0 +1,442 @@
+{
+  "records": [
+    {
+      "source_key": "toh_circle-of-bees",
+      "features": [
+        {
+          "name": "Bee Bond",
+          "level": 2,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "choose": {
+                  "count": 1,
+                  "from": [
+                    "acrobatics",
+                    "stealth"
+                  ]
+                }
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "language",
+                "keys": [
+                  {
+                    "custom": {
+                      "name_en": "Bee Dance",
+                      "name_uk": "бджолиний танець"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "armor_class",
+                "text": "Бджолиний зв’язок: бджоли відмовляються атакувати вас, навіть під магічним примусом. Коли звір, що не є бджолою, атакує вас зброєю, яка завдає отруйного урону, як-от укус гігантського павука чи жало скорпіона, він мусить успішно пройти рятівний кидок Харизми проти вашого КС рятівного кидка від закляття, інакше має заваду на кидки атаки по вас до початку свого наступного ходу."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Bee Stinger",
+          "level": 2,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Бджолине жало",
+                "activation": "action",
+                "attack": {
+                  "ability": "wis"
+                },
+                "text": "Ви можете дією витратити одне використання Дикої форми, щоб виростити бджолине жало (зазвичай воно росте із зап’ястка), яким можна завдавати беззбройних ударів. Коли ви влучаєте беззбройним ударом, поки це жало активне, ви використовуєте для атаки Мудрість замість Сили, а ваш беззбройний удар завдає колотого урону, що дорівнює 1d4 + ваш модифікатор Мудрості, і отруйного урону, що дорівнює половині вашого бонусу майстерності, замість звичайного для беззбройного удару дробильного урону. Жало тримається кількість годин, що дорівнює половині вашого рівня друїда (з округленням униз), або доки ви знову не використаєте Дику форму. Коли ви досягаєте 6-го рівня в цьому класі, ваші беззбройні удари вважаються магічними для подолання опору й імунітету до немагічних атак і урону, а отруйний урон вашого жала дорівнює вашому бонусу майстерності. Крім того, урон беззбройного удару, який ви завдаєте, поки жало активне, зростає до 1d6 на 6-му рівні, 1d8 на 10-му рівні та 1d10 на 14-му рівні."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Circle Spells",
+          "level": 2,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "True Strike"
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Mantle of Bees",
+          "level": 14,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "name": "Бджолина мантія",
+                "activation": "action",
+                "save": {
+                  "ability": "con",
+                  "dc": "own"
+                },
+                "text": "Ви можете дією вкрити себе бджолами на 1 годину або доки ви їх не відпустите (дії не потрібно). Поки вас вкриває бджолина мантія, ви отримуєте бонус +2 до КЗ і маєте перевагу на перевірки Харизми (Залякування). Крім того, коли істота в межах 5 футів від вас влучає по вас зброєю ближнього бою, вона мусить зробити рятівний кидок Статури проти вашого КС рятівного кидка від закляття. У разі провалу нападник отримує 1d8 колотого урону й 1d8 отруйного урону та стає отруєним до кінця свого наступного ходу. У разі успіху нападник отримує половину урону й не стає отруєним."
+              },
+              {
+                "id": "action-3",
+                "type": "action",
+                "name": "Рій бджіл",
+                "activation": "action",
+                "range": "60 футів",
+                "save": {
+                  "ability": "con",
+                  "dc": "own"
+                },
+                "text": "Поки мантія активна, ви можете дією спрямувати бджіл, щоб вони роєм заповнили сферу радіусом 10 футів у межах 60 футів від вас. Кожна істота в цій області мусить зробити рятівний кидок Статури проти вашого КС рятівного кидка від закляття. У разі провалу істота отримує 4d6 колотого урону й 4d6 отруйного урону та стає отруєною на 1 хвилину. У разі успіху істота отримує половину урону й не стає отруєною. Після цього бджоли розлітаються, і ваша мантія закінчується."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Bumblebee Rush (6): bonus-action Dash, attackers' disadvantage until your next turn is temporary; uses are on the feature card, nothing to roll: text",
+        "Hive Mind (10): benefits of creatures linked by telepathic bond while the spell lasts (a spell buff): text",
+        "Bee Stinger (2): the stinger's damage (1d4 + Wis piercing plus poison equal to half the proficiency bonus, 1d6/1d8/1d10 at 6th/10th/14th) has two types and grows with no level_max in the text: in the action's text, no damage roll",
+        "Mantle of Bees (14): +2 AC and advantage on Intimidation last 1 hour (temporary): the action's text; piercing plus poison damage on each save: no damage roll"
+      ]
+    },
+    {
+      "source_key": "toh_mercy-domain",
+      "features": [
+        {
+          "name": "Bonus Proficiencies",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "medicine"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "tool",
+                "keys": [
+                  "poisoner's kit"
+                ]
+              },
+              {
+                "id": "proficiency-3",
+                "type": "proficiency",
+                "category": "armor",
+                "keys": [
+                  "heavy"
+                ]
+              },
+              {
+                "id": "proficiency-4",
+                "type": "proficiency",
+                "category": "weapon",
+                "keys": [
+                  "martial"
+                ]
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Threshold Guardian",
+          "level": 1,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Вартовий порогу: коли ви влучаєте атакою зброєю ближнього бою по істоті, яка не має всіх своїх хітів, зброя завдає додаткового променистого або некротичного урону (на ваш вибір), що дорівнює половині вашого бонусу майстерності."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Channel Divinity: Involuntary Aid",
+          "level": 2,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Мимовільна допомога",
+                "activation": "action",
+                "range": "30 футів",
+                "save": {
+                  "ability": "wis",
+                  "dc": "own"
+                },
+                "text": "Ви можете використати свій канал божественності, щоб вирвати життєву силу з пораненої істоти й зцілити нею союзників. Дією ви показуєте свій священний символ одній істоті, яку бачите в межах 30 футів від вас і яка не має всіх своїх хітів. Ціль мусить зробити рятівний кидок Мудрості, отримуючи променистий або некротичний урон (на ваш вибір), що дорівнює вашому рівню жерця, помноженому на три, у разі провалу або половину цього урону в разі успіху. Потім одна дружня істота, яку ви бачите в межах 30 футів від вас, відновлює кількість хітів, що дорівнює урону, завданому цілі."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Divine Strike of Mercy",
+          "level": 8,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "text": "Божественний удар милосердя: раз на кожному вашому ході, коли ви влучаєте по істоті атакою зброєю, ви можете змусити атаку завдати цілі додатково 1d6 променистого або некротичного урону (на ваш вибір). Якщо ціль помирає від цієї атаки, дружня істота, яку ви бачите в межах 5 футів від вас, відновлює хіти в кількості, що дорівнює половині завданого урону. Якщо в межах 5 футів від вас немає дружньої істоти, хіти натомість відновлюєте ви."
+              },
+              {
+                "id": "note-3",
+                "type": "note",
+                "place": "attacks",
+                "level": 14,
+                "text": "Божественний удар милосердя: коли ви досягаєте 14-го рівня, додатковий урон зростає до 2d6."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Hand of Grace and Execution",
+          "level": 17,
+          "index": 6,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-4",
+                "type": "note",
+                "place": "spells",
+                "text": "Рука благодаті й страти: раз на кожному вашому ході, якщо ви чаруєте закляття, яке відновлює хіти одній істоті або завдає урону одній істоті, ви можете додати свій бонус майстерності до кількості відновлених хітів або завданого урону."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Mercy Domain Spells (1): already in data.subclass_spells",
+        "Bolster the Living (6): a reaction that gives an ally a bonus until the end of its next turn (temporary): text"
+      ]
+    },
+    {
+      "source_key": "toh_portal-domain",
+      "features": [
+        {
+          "name": "Bonus Proficiencies",
+          "level": 1,
+          "index": 0,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "proficiency-1",
+                "type": "proficiency",
+                "category": "skill",
+                "keys": [
+                  "arcana"
+                ]
+              },
+              {
+                "id": "proficiency-2",
+                "type": "proficiency",
+                "category": "armor",
+                "keys": [
+                  "heavy"
+                ]
+              },
+              {
+                "id": "proficiency-3",
+                "type": "proficiency",
+                "category": "tool",
+                "choose": {
+                  "count": 1,
+                  "from": [
+                    "cartographer's tools",
+                    "navigator's tools"
+                  ]
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Portal Bond",
+          "level": 1,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-1",
+                "type": "action",
+                "name": "Портальний зв’язок",
+                "activation": "action",
+                "uses": 1,
+                "per": "long",
+                "text": "Ви вчитеся створювати зв’язок між собою та іншою істотою. Наприкінці короткого чи тривалого відпочинку ви можете торкнутися однієї згодної істоти, встановлюючи між вами магічний зв’язок. Поки ви пов’язані з істотою, ви знаєте напрямок до неї, хоч і не її точне розташування, якщо ви обоє перебуваєте на одному плані існування. Дією ви можете телепортувати пов’язану істоту у вільний простір у межах 5 футів від вас або в найближчий вільний простір, якщо пов’язана істота згодна й перебуває від вас не далі за кількість миль, що дорівнює вашому бонусу майстерності. Натомість ви можете телепортувати себе у вільний простір у межах 5 футів від пов’язаної істоти. Щойно ви телепортуєте істоту в такий спосіб, ви не зможете використати це вміння знову, доки не завершите тривалий відпочинок. Водночас ви можете мати лише одну пов’язану істоту. Якщо ви пов’язуєте себе з новою істотою, зв’язок із попередньою закінчується. В іншому разі зв’язок триває, доки ви не помрете або не розірвете його дією."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Portal Magic",
+          "level": 1,
+          "index": 3,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-list-1",
+                "type": "spell_list",
+                "class": "cleric",
+                "by_level": {
+                  "1": [
+                    {
+                      "open5e": "wz_bardo"
+                    },
+                    {
+                      "open5e": "wz_devouring-darkness"
+                    },
+                    {
+                      "open5e": "wz_door-of-the-far-traveler"
+                    },
+                    {
+                      "open5e": "wz_ethereal-stairs"
+                    },
+                    {
+                      "open5e": "wz_hypnagogia"
+                    },
+                    {
+                      "open5e": "wz_hypnic-jerk"
+                    },
+                    {
+                      "open5e": "wz_mind-maze"
+                    },
+                    {
+                      "open5e": "wz_mirror-realm"
+                    },
+                    {
+                      "open5e": "wz_pierce-the-veil"
+                    },
+                    {
+                      "open5e": "wz_reciprocating-portal"
+                    },
+                    {
+                      "open5e": "wz_rive"
+                    },
+                    {
+                      "open5e": "wz_subliminal-aversion"
+                    },
+                    {
+                      "open5e": "wz_threshold-slip"
+                    }
+                  ]
+                }
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Channel Divinity: Dimensional Shift",
+          "level": 2,
+          "index": 4,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "level": 10,
+                "name": "Вимірний зсув",
+                "activation": "action",
+                "range": "30 футів",
+                "save": {
+                  "ability": "wis",
+                  "dc": "own"
+                },
+                "text": "Ви можете використати свій канал божественності, щоб приборкати магію порталів і телепортації. Дією ви телепортуєте згодну ціль, яку бачите, крім себе, у вільний простір у межах 30 футів від вас, який ви бачите. Коли ви досягаєте 10-го рівня в цьому класі, ви можете телепортувати незгодну ціль. Незгодна ціль, яка успішно проходить рятівний кидок Мудрості, не зазнає впливу."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Transpositional Divine Strike",
+          "level": 8,
+          "index": 6,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Транспозиційний божественний удар: раз на кожному вашому ході, коли ви влучаєте по істоті атакою зброєю, ви завдаєте цілі урону як зазвичай і відкриваєте короткочасний портал поруч зі своєю ціллю або іншою істотою, яку бачите в межах 30 футів від вас. Ця істота отримує 1d8 урону типу вашої зброї, коли двійник вашої зброї б’є її з порталу."
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "attacks",
+                "level": 14,
+                "text": "Транспозиційний божественний удар: коли ви досягаєте 14-го рівня, ви можете обрати дві істоти, створюючи портал поруч із кожною й завдаючи кожній 1d8 урону типу вашої зброї. Натомість ви можете обрати одну істоту й завдати їй 2d8 урону."
+              }
+            ],
+            "coverage": "full"
+          }
+        }
+      ],
+      "coverage": "partial",
+      "notes": [
+        "Domain Spells (1): already in data.subclass_spells",
+        "Portal Touch (6), Portal Mastery (17): bonus-action portal for touch spells and a reaction to reroute a teleport; uses are on the feature cards, nothing to roll: text",
+        "Channel Divinity: Dimensional Shift (2): the willing-target teleport (2nd-9th) has nothing to roll: the card's text; the action with the Wisdom save starts at 10th, when an unwilling target may be chosen"
+      ]
+    }
+  ]
+}
