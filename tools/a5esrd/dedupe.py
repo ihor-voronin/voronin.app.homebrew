@@ -240,8 +240,8 @@ SHOWN = 6
 @dataclass(frozen=True)
 class Compared:
     """An item's English text, whether it requires attunement (None: not known) and by whom («by a spellcaster»;
-    None: by anyone, or not known). Requiring attunement or not, and by whom, is mechanics too (A5E's Armor of
-    Resistance needs none)."""
+    None: by anyone, or not known). Attunement is shown in a decision's reason but decides nothing (`MINOR_RENAMES`,
+    `_core`: a minor edit)."""
 
     text: str
     attunement: bool | None = None
@@ -284,26 +284,41 @@ def decide(
 ) -> Decision:
     """`text` (the A5E item's) against the texts of the same-name items `others` (`against` names whose they are):
     the same mechanics as any of them → a near-duplicate, not taken; else taken as «(A5E)», the reason naming what
-    differs from the closest one (tokens only in A5E's, tokens only in the other's). Requiring attunement counts
-    where both sides say."""
+    differs from the closest one (tokens only in A5E's, tokens only in the other's). A difference only in attunement
+    or in A5E's names for exhaustion is a minor edit (`_core`): a near-duplicate, the reason naming it."""
     if not others:
         return Decision(name, "new", True, f"no {against} item of the name")
     best: tuple[int, set[str], set[str]] | None = None
     for other in others:
         ours = _signature(text, other)
         theirs = _signature(other, text)
-        if theirs == ours:
-            listed = sorted(token for token in ours if "attunement" not in token)  # the type line's, not the text's
+        if _core(ours) == _core(theirs):
+            listed = sorted(_core(ours))
             shown = ", ".join(listed[:SHOWN]) or "no numbers or effects"
             more = f" and {len(listed) - SHOWN} more" if len(listed) > SHOWN else ""
-            return Decision(name, "near-duplicate", False, f"same mechanics as {against}'s ({shown}{more})")
+            reason = f"same mechanics as {against}'s ({shown}{more})"
+            if ours != theirs:
+                minor = f"A5E: {_listed(ours - theirs)}; {against}: {_listed(theirs - ours)}"
+                reason += f"; only a minor edit differs ({minor})"
+            return Decision(name, "near-duplicate", False, reason)
         only_ours, only_theirs = ours - theirs, theirs - ours
-        size = len(only_ours) + len(only_theirs)
+        size = len(_core(ours) ^ _core(theirs))
         if best is None or size < best[0]:
             best = (size, only_ours, only_theirs)
     assert best is not None
     _, only_ours, only_theirs = best
     return Decision(name, "a5e", True, f"A5E: {_listed(only_ours)}; {against}: {_listed(only_theirs)}")
+
+
+#: Minor edits (the owner's «дуплікати з незначними правками — не додаємо»; coordinator's ruling 2026-12-04): a
+#: difference only in these does not make another item. Requiring attunement or not, and by whom, is left out of the
+#: comparison (`_core`); A5E's own names for exhaustion (fatigue, and strife for the mind) count as exhaustion.
+MINOR_RENAMES = {"fatigue": "exhaustion", "strife": "exhaustion"}
+
+
+def _core(tokens: set[str]) -> set[str]:
+    """The mechanics that decide: the tokens without attunement, A5E's condition renames folded."""
+    return {MINOR_RENAMES.get(token, token) for token in tokens if "attunement" not in token}
 
 
 def _listed(tokens: set[str]) -> str:
@@ -361,7 +376,12 @@ REVIEWED: dict[str, tuple[str, str]] = {
     "Staff of Power": (NEAR, "an even result is dnd-sheet's 50 percent chance; same staff and retributive strike"),
     "Staff of the Python": (NEAR, "A5E only spells out that a snake with hit points left regains them; same snake"),
     "Wind Fan": (NEAR, "the same cumulative 20 percent chance for each use before the next dawn"),
-    "Bead of Force": ("a5e", "A5E's requires attunement, dnd-sheet's does not (its 1d4 + 4 beads is a treasure note)"),
+    "Bead of Force": (NEAR, "only attunement differs (a minor edit); dnd-sheet's 1d4 + 4 beads is a treasure note"),
+    "Armor of Resistance": (NEAR, "dnd-sheet's d10 table only picks the damage type; only attunement differs (minor)"),
+    "Pearl of Power": (
+        NEAR,
+        "both restore a slot of up to 3rd level (a higher one comes back as 3rd); only attunement",
+    ),
     "Bag of Tricks": ("a5e", "after the first use each day a creature is hostile on a 50% chance; 3 uses a day"),
     "Candle of Invocation": ("a5e", "tied to a deity, not to an alignment table; heralds added, no alignment rolls"),
     "Horn of Valhalla": ("a5e", "summons berserker hordes, 2 to 5 by horn, not 2d4 + 2 to 5d4 + 5 berserkers"),

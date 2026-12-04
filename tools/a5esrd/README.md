@@ -50,7 +50,9 @@ listed in the report.
 
 ## Mapping and same-name items (`map.py`, `dedupe.py`)
 
-Drafts have the Open5e item shape (`tools/open5e/map.py` `map_item`); records: `source_key` `a5e-tt_<slug>`, `kind`
+Drafts have the Open5e item shape (`tools/open5e/map.py` `map_item`); the text is the type line's note (several
+rarities), the rules text, the attunement note, then the «Crafting Components» line (crafting meta after the rules,
+though the PDF prints it first; nothing checks the order). Records: `source_key` `a5e-tt_<slug>`, `kind`
 `item`, `source` document `a5e-tt` «Trials & Treasures», EN Publishing, authors EN Publishing, `game_system` `a5e`,
 `CC-BY-4.0`, url the PDF's (`translation/licenses/a5e-tt.md`). Each record is checked by the Open5e mapper's
 `check_record` (the import's parser, the builder, dnd-sheet's contract). Batches of 40 by `source_key`, written by
@@ -68,11 +70,13 @@ with that item's English text — dnd-sheet's compendium texts, read in memory o
   and the effects named: damage types (in a sentence about damage, resistance, a weapon or ammunition), conditions
   (5e's and A5E's own; not «slowed by difficult terrain», not the creature «invisible stalker»), advantage,
   resistance, immunity, temporary hit points, expertise die, senses, speeds and a few more. Prices and any other
-  wording do not count. Requiring attunement, and by whom (A5E's herald is the paladin), counts.
+  wording do not count. Attunement (required or not, by whom; A5E's herald is the paladin) and A5E's names for
+  exhaustion (fatigue, strife) are minor edits (coordinator's ruling 2026-12-04 on the owner's rule): they do not
+  make another item (`MINOR_RENAMES`, `_core`); a near-duplicate's reason names them.
 - The same set as any same-name text → **near-duplicate**, not taken. Else → taken as **«<Name> (A5E)»** (`name_en`,
   `name_uk`; `source_key` the plain slug), the reason listing the tokens only in A5E's text and only in the other's.
   No same-name item → taken as **new**.
-- `REVIEWED`: 33 decisions checked by hand, reading both texts, where the tokens mislead (an example, a treasure
+- `REVIEWED`: 35 decisions checked by hand, reading both texts, where the tokens mislead (an example, a treasure
   note, a range the spell already has, once per 24 hours against once per dawn …), each with its one-line reason.
 
 ## Tests

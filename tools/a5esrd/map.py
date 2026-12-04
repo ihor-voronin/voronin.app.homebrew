@@ -5,8 +5,9 @@ missing), parses it (`tools.a5esrd.pdf`, `tools.a5esrd.parse`) and maps every it
 (`tools.open5e.map.map_item`'s shape): `item_type`, `rarity`, `magical`, `attunement`, `base_item` (the type line's
 parenthesis), `cost` (the book's words), the rest null. An attunement condition is appended to the text as the Open5e
 mapper appends it; a type line naming several rarities keeps its words as the text's first (italic) line; the
-«Crafting Component(s)» line opens the text. The source is document `a5e-tt` «Trials & Treasures» (EN Publishing,
-system `a5e`, CC-BY-4.0, `translation/licenses/a5e-tt.md`), its url the PDF's.
+«Crafting Component(s)» line closes the text (crafting meta after the rules; the PDF has it first). The source is
+document `a5e-tt` «Trials & Treasures» (EN Publishing, system `a5e`, CC-BY-4.0, `translation/licenses/a5e-tt.md`),
+its url the PDF's.
 
 Same-name items (the owner's rule, `tools.a5esrd.dedupe`): an item whose name (`name_keys`) is a dnd-sheet item's
 (the pinned `tools/open5e/dnd_names/names.json`) or an open item's already in the batches is compared with that
@@ -76,11 +77,11 @@ def item_draft(item: RawItem, *, renamed: bool = False) -> dict:
     paragraphs = []
     if kind.note:
         paragraphs.append(f"*{kind.note}*")
-    if item.crafting:
-        paragraphs.append(item.crafting)
     paragraphs += item.paragraphs
     if kind.attunement_detail:
         paragraphs.append(f"*Requires attunement {kind.attunement_detail.rstrip('.')}.*")
+    if item.crafting:  # crafting meta after the rules: the player reads the rule first (coordinator, 2026-12-04)
+        paragraphs.append(item.crafting)
     name = item.name + (A5E_RENAMED_SUFFIX if renamed else "")
     data = {
         "item_type": kind.item_type,
@@ -248,8 +249,10 @@ def dedupe_report(
         f"({PDF}).",
         "Do not edit: run it again. The owner's rule (2026-12-04): an item whose English name dnd-sheet or an open",
         "item already has is compared with that item's English text by its mechanics (bonuses, dice, charges, DCs,",
-        "AC, distances, durations, uses, table values, damage types, conditions, effects, attunement and by",
-        "whom; not price or wording): the same → not taken (a near-duplicate); different → taken as «<Name> (A5E)».",
+        "AC, distances, durations, uses, table values, damage types, conditions, effects; not price or wording):",
+        "the same → not taken (a near-duplicate); different → taken as «<Name> (A5E)». A difference only in",
+        "attunement (required or not, by whom) or in A5E's names for exhaustion (fatigue, strife) is a minor edit:",
+        "a near-duplicate too (owner's «дуплікати з незначними правками — не додаємо»), its reason naming it.",
         "Reasons list the mechanics only in A5E's text and only in the other one (`tools/a5esrd/dedupe.py`);",
         "«checked by hand» marks a decision made reading both texts where those tokens mislead (`REVIEWED`).",
         "",

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
-from tools.a5esrd.dedupe import REVIEWED, Decision, decide, mechanics
+from tools.a5esrd.dedupe import REVIEWED, Compared, Decision, decide, mechanics
 from tools.a5esrd.map import (
     DOCUMENT,
     PDF,
@@ -375,8 +375,9 @@ def test_an_item_maps_to_the_open5e_item_draft_with_its_source():
     assert record["kind"] == "item"
     draft = record["draft"]
     assert draft["name_en"] == draft["name_uk"] == "Arrow-Catching Shield"
+    # the rules first, the crafting components (crafting meta) after them (coordinator, 2026-12-04)
     assert (
-        draft["text_uk"] == "**Crafting Components:** Wood from the winning target\n\nThis shield grants you +2 to AC."
+        draft["text_uk"] == "This shield grants you +2 to AC.\n\n**Crafting Components:** Wood from the winning target"
     )
     assert draft["data"] == {
         "item_type": "shield",
@@ -411,6 +412,7 @@ def test_an_attunement_condition_and_a_note_stay_in_the_text_and_a_renamed_item_
         line("Wand of Sparks", size=16),
         line("*Wand, uncommon (cost 400 gp), rare (cost 2,000 gp), or very*", indent=7),
         line("*rare (requires attunement by a spellcaster; cost 8,000 gp)*", indent=14),
+        line("**Crafting Components:** Sparks", indent=7),
         line("This wand has 7 charges."),
     ]
     item = parse(blocks).items[0]
@@ -419,7 +421,8 @@ def test_an_attunement_condition_and_a_note_stay_in_the_text_and_a_renamed_item_
     assert record["draft"]["name_en"] == record["draft"]["name_uk"] == "Wand of Sparks (A5E)"
     assert record["draft"]["text_uk"] == (
         "*Uncommon (cost 400 gp), rare (cost 2,000 gp), or very rare (requires attunement by a spellcaster; cost "
-        "8,000 gp)*\n\nThis wand has 7 charges.\n\n*Requires attunement by a spellcaster.*"
+        "8,000 gp)*\n\nThis wand has 7 charges.\n\n*Requires attunement by a spellcaster.*\n\n"
+        "**Crafting Components:** Sparks"
     )
     assert record["draft"]["data"]["rarity"] == "varies"
     assert record["draft"]["data"]["attunement"] is True
@@ -495,6 +498,29 @@ def test_same_mechanics_is_a_near_duplicate_and_another_bonus_or_dice_is_a5e():
     assert other.taken is True and "bonus +2" in other.reason and "bonus +1" in other.reason
     dice = decide("The wand deals 3d6 fire damage.", ["The wand deals 2d6 fire damage."])
     assert dice.taken is True and "dice 3d6" in dice.reason
+
+
+def test_requiring_attunement_or_not_is_a_minor_edit_not_another_item():
+    """Owner's rule «дуплікати з незначними правками — не додаємо» (coordinator, 2026-12-04): an item whose only
+    difference is attunement (required or not, by whom) is a near-duplicate, the reason saying so."""
+    dnd = Compared("You can cast *dimension door* once per dawn.", attunement=False)
+    found = decide(Compared("You can cast *dimension door* once between long rests.", attunement=True), [dnd])
+    assert found.taken is False and found.kind == "near-duplicate"
+    assert "minor edit" in found.reason and "attunement" in found.reason
+    by_whom = decide(
+        Compared("A +2 staff.", attunement=True, attunement_by="by a druid"),
+        [Compared("A +2 staff.", attunement=True, attunement_by="by a druid, sorcerer, or wizard")],
+    )
+    assert by_whom.taken is False and "attunement" in by_whom.reason
+    other = decide(Compared("A +3 sword.", attunement=True), [Compared("A +1 sword.", attunement=False)])
+    assert other.taken is True and "bonus +3" in other.reason
+
+
+def test_a5e_conditions_renamed_from_exhaustion_are_a_minor_edit():
+    dnd = "On a failure you gain one level of exhaustion."
+    found = decide("On a failure you gain one level of fatigue and one level of strife.", [dnd])
+    assert found.taken is False and "fatigue" in found.reason and "minor edit" in found.reason
+    assert decide("On a failure you are rattled.", [dnd]).taken is True  # another condition is another rule
 
 
 def test_a_new_effect_is_a_difference_and_any_of_several_same_name_texts_may_match():
