@@ -12,7 +12,8 @@ hand-written notes (`translation/terms-report-notes.md`, appended verbatim).
   the skill), except in `ANY_CASE_GROUPS` and the spells (the texts write them in lower case).
 - A form of a Ukrainian lemma: `check.name_pattern` word by word, each word its stem (the lemma without its
   nominative ending, `LEMMA_ENDINGS`) and a Ukrainian inflection ending (`ENDINGS`), whole words, any case; a noun
-  in `-ість` only its own forms (`NOUN_ITY`), a doubled consonant before `-я` also the genitive plural (`заклять`).
+  in `-ість` only its own forms (`NOUN_ITY`), a doubled consonant before `-я` also the genitive plural (`заклять`),
+  a masculine noun's last-syllable і also as о or е and its fleeting о or е also dropped (`простору`, `мішечка`).
   Where a canon form and a variant (or two variants) match the same text, the longer match wins, and of the same
   span the lemma closer to what is written.
 - `context` is honoured the way the checker honours dnd-sheet's names: a variant inside a phrase the context quotes
@@ -89,11 +90,27 @@ NOUN_ITY = ("ість", "ості", "істю", "остей", "остям", "о�
 MIN_STEM = 3
 DOUBLED = re.compile(r"([бвгґджзклмнпрстфхцчшщ])\1$", re.IGNORECASE)
 ENDING_PATTERN = "(?:" + "|".join(ENDINGS) + ")?"
+#: The last syllable of a masculine noun's stem: a vowel that may alternate or drop out, then one consonant.
+LAST_SYLLABLE = re.compile(r"(?<![аеєиіїоуюя])([іое])([бвгґджзклмнпрстфхцчшщ])$", re.IGNORECASE)
 APOSTROPHES = "['’]"
 #: Groups of `terms` whose English the texts write in lower case too (`quarterstaff`, `thieves' tools`); a spell's
 #: name likewise.
 ANY_CASE_GROUPS = frozenset({"weapons_armor", "srd_items"})
 QUOTE = re.compile(r"«([^«»]+)»(\s*→)?")
+
+
+def _alternating(stem: str) -> str:
+    """A masculine noun's stem (its nominative ends in one consonant, or `-ь`) with the vowel of its closed last
+    syllable as the other forms write it: і alternates with о and е («простір» — «простору», «попіл» — «попелу»,
+    «камінь» — «каменя»), a fleeting о or е drops out («мішечок» — «мішечка», «гаманець» — «гаманця»). A stem
+    shorter than `MIN_STEM` before that vowel keeps it («біс», never «босий»)."""
+    found = LAST_SYLLABLE.search(stem)
+    if found is None or found.start() < MIN_STEM:
+        return re.escape(stem)
+    head, vowel, consonant = re.escape(stem[: found.start()]), found.group(1), re.escape(found.group(2))
+    if vowel.lower() == "і":
+        return f"{head}[{vowel}ОоЕе]{consonant}"
+    return f"{head}{re.escape(vowel)}?{consonant}"
 
 
 def _inflected(word: str) -> str:
@@ -103,12 +120,13 @@ def _inflected(word: str) -> str:
     lower = word.lower()
     if lower.endswith("ість") and len(word) - 4 >= MIN_STEM:
         return re.escape(word[:-4]) + "(?:" + "|".join(NOUN_ITY) + ")"
-    stem = word
+    stem, stripped = word, ""
     for ending in sorted(LEMMA_ENDINGS, key=len, reverse=True):
         if lower.endswith(ending) and len(word) - len(ending) >= MIN_STEM:
-            stem = word[: -len(ending)]
+            stem, stripped = word[: -len(ending)], ending
             break
-    pattern = re.escape(stem) + ENDING_PATTERN
+    pattern = _alternating(stem) if stripped in ("", "ь") else re.escape(stem)
+    pattern += ENDING_PATTERN
     if lower[-1:] in "яє" and DOUBLED.search(stem):
         pattern = f"(?:{pattern}|{re.escape(stem[:-1])}ь)"
     return pattern
@@ -435,7 +453,9 @@ def render(counts: list[TermCount], notes: str) -> str:
     for number, counted in enumerate(differing, 1):
         variants = ", ".join(f"«{one.lemma}» {one.total}" for one in counted.variants if one.total)
         lines.append(f"| {number} | {counted.term.title} | «{counted.term.uk}» | {variants} |")
-    lines += ["", "## За термінами", ""]
+    lines.append("")
+    if differing:
+        lines += ["## За термінами", ""]
     for counted in differing:
         term = counted.term
         left = f"; лишено за context: {counted.left}×" if counted.left else ""
@@ -460,6 +480,14 @@ def render(counts: list[TermCount], notes: str) -> str:
         ", ".join(f"{one.term.en} — «{one.term.uk}»" for one in same) + ".",
         "",
     ]
+    kept = [one for one in counts if one.left and not one.replace]
+    if kept:
+        lines += [
+            "Варіант лишено за context (слово в іншому значенні): "
+            + ", ".join(f"{one.term.title} — {one.left}×" for one in kept)
+            + ".",
+            "",
+        ]
     for section, what in (("spells", "Закляття пакетів"), ("dnd_spells", "Закляття dnd-sheet")):
         of = [one for one in counts if one.term.section == section]
         if of:

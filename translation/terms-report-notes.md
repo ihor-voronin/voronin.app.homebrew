@@ -97,14 +97,14 @@ weapon` лишається «Військова зброя» (тексти кл�
 - Small «невеликий» — звичайне small: «невеликий срібний ріг» (`spell/spells-that-dont-suck-001`
   `spells-that-dont-suck_conjure-herald`), «невеликого скупчення» (`item/vom-015` `vom_lifeblood-gear`), «невеликими
   гронами» (small clusters, `species/toh-001` `toh_erina`).
-- Arcana «аркана» — таємне знання, не навичка: «хист до аркани» (the arcane, `background/tdcs-001`
-  `tdcs_lyceum-student`), «таємниць арканів» і вміння «Бенкет арканів» (arcana, Feast of Arcana, `subclass/toh-003`
-  `toh_hungering`).
-- belt pouch «мішечок» — мішечок з речами, не гаманець з монетами (small pouch): «невеликий мішечок із пером»
-  (`background/tdcs-001` `tdcs_lyceum-student`), «Мішечок землі» (`background/a5e-gpg-001` `a5e-gpg_haunted`),
-  «маленький сірий мішечок» (`item/vom-015` `vom_lodestone-caltrops`, 3×).
+- belt pouch «мішечок» — мішечок з речами, не гаманець з монетами (small pouch), і предмет Pouch (у dnd-sheet
+  «Мішечок»): «невеликий мішечок із пером» (`background/tdcs-001` `tdcs_lyceum-student`), «Мішечок землі»
+  (`background/a5e-gpg-001` `a5e-gpg_haunted`), «маленький сірий мішечок», «всередину мішечка», «перевернути
+  мішечок», «вміст мішечка», «мішечок не можна використати» (`item/vom-015` `vom_lodestone-caltrops`, предмет —
+  мішечок із кульками), «маленькі мішечки й циліндри» (`item/vom-014` `vom_kobold-firework`), «до паска чи мішечка»
+  (a belt or pouch, `item/vom-015` `vom_lucky-charm-of-the-monkey-king`).
 - lifestyle «спосіб життя» — way of life: «ваш спосіб життя — обманювати» (`background/tdcs-001`
-  `tdcs_crime-syndicate-member`).
+  `tdcs_crime-syndicate-member`), «зміни у способі життя» (`background/toh-001` `toh_parfumier`).
 - vehicles «наземний / водний транспорт» — опис самого транспорту (ground, waterborne vehicle), не володіння
   (`spell/toh-001` `toh_instant-armored-vehicle`; володіння там же в прозі — «не володіє наземним, водним чи
   повітряним транспортом», канон «транспорт (наземний)» — для переліків володінь).
@@ -127,8 +127,8 @@ weapon` лишається «Військова зброя» (тексти кл�
 - resistance «стійкість» — «легендарну стійкість» (`spell/deepm-008` `deepm_legend-killer`, новий термін), «Внутрішня
   стійкість» (resilience, `feat/toh-001`), «Гнила стійкість», «Стійкість нежиті» (Undead Fortitude,
   `spell/spells-that-dont-suck-001` `spells-that-dont-suck_corpse-puppets`, `spell/spells-that-dont-suck-004`
-  `spells-that-dont-suck_reanimation`, `spells-that-dont-suck_reanimation-greater`), «знизити стійкість істоти»
-  (fortitude, `subclass/tdcs-001` `tdcs_way-of-the-cerulean-spirit`), «не порушуючи їхньої стійкості» (without
+  `spells-that-dont-suck_reanimation`, `spells-that-dont-suck_reanimation-greater`), «тимчасово змінити й знизити
+  стійкість істоти» (fortitude, `subclass/tdcs-001` `tdcs_way-of-the-cerulean-spirit`), «не порушуючи їхньої стійкості» (without
   destabilizing it, `spell/spells-that-dont-suck-002` `spells-that-dont-suck_form-of-stone`).
 - immunity «невразливий» — invulnerable: `spell/deepm-004` `deepm_daggerhawk`, `spell/spells-that-dont-suck-004`
   `spells-that-dont-suck_spectral-champion`.

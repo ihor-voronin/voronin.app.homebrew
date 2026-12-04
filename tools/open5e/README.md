@@ -32,7 +32,8 @@ A listing whose records do not add up to the API's `count` is an error.
 
 `common.py`: `INCLUDED` lists the documents in order of preference (it decides which copy of a name is kept),
 `EXCLUDED` the ones left out (the SRDs, creature-only books, `core`, the icons) and `NO_NOTICE` the open documents
-left out because their license notice could not be verified (Task 4: `deepmx`, `wz`, `kp` — Open5e's only notice is
+left out because their license notice could not be verified or, with it verified, nothing of them fits dnd-sheet
+(Task 4: `deepmx`, `wz`, `kp` — Open5e's only notice is
 «© Open Design LLC», and the books their records come from are not named; `open5e-2024` — none; `bfrd` — its
 license is ORC (v0.2), but Open5e has no spells, items or feats of it and its lineages and classes are Black Flag's
 own system; checked again 2026-12-04). Their English

@@ -214,8 +214,6 @@ terms:
   uk: Магія
   variants:
   - Аркана
-  context: Лише навичка Arcana. Arcana й the arcane як таємне знання, а не навичка, лишаються «арканами» («хист до аркани»
-    tdcs_lyceum-student, «таємниць арканів» і вміння «Бенкет арканів» toh_hungering).
   note: 'dnd frontend/src/labels.ts SKILL_LABELS; у дужках після характеристики — називний: «Мудрість (Спостережливість)»'
 - id: skills.athletics
   group: skills
@@ -1314,8 +1312,8 @@ terms:
   variants:
   - стійкість
   context: «стійкість» — помилка там, де resistance означає опір урону. Legendary Resistance — «легендарна стійкість» (`rules.legendary-resistance`);
-    Undead Fortitude — «Стійкість нежиті»; resilience — «стійкість»; fortitude — «знизити стійкість істоти»
-    (tdcs_way-of-the-cerulean-spirit); stability — «не порушуючи їхньої стійкості» (spells-that-dont-suck_form-of-stone).
+    Undead Fortitude — «Стійкість нежиті»; resilience — «стійкість»; fortitude — «тимчасово змінити й знизити
+    стійкість істоти» (tdcs_way-of-the-cerulean-spirit); stability — «не порушуючи їхньої стійкості» (spells-that-dont-suck_form-of-stone).
   note: dnd content/translations/classes/texts-*.json («опір до» 78×); glossary combat.resistance
 - id: rules.magic-resistance
   group: rules
@@ -2502,7 +2500,7 @@ terms:
   variants:
   - спосіб життя
   context: «Спосіб життя» правильне там, де англійською way of life, а не рівень витрат (tdcs «your lifestyle of
-    deceiving-to-survive» — «ваш спосіб життя — обманювати», toh_parfumier «changes to one's lifestyle»).
+    deceiving-to-survive» — «ваш спосіб життя — обманювати», toh_parfumier «changes to one's lifestyle» — «зміни у способі життя»).
   note: dnd content/translations/backgrounds/features-01, descriptions-01, 07 («скромному рівні життя», «комфортного рівня
     життя», «заможний рівень життя», «бідний рівень життя»); moderate, rich (A5E) — majority
 - id: backgrounds.supply
@@ -2585,9 +2583,11 @@ terms:
   uk: поясний гаманець; гаманець
   variants:
   - мішечок
-  context: «Мішечок» правильне для мішечка з речами, не з монетами (small pouch) — письмове приладдя — «невеликий мішечок із
-    пером» (tdcs_lyceum-student), «Мішечок землі» з могили (a5e-gpg_haunted), «маленький сірий мішечок», «перевернути
-    мішечок», «мішечок не можна використати» (vom_lodestone-caltrops).
+  context: «Мішечок» правильне для мішечка з речами, не з монетами (small pouch), і для предмета Pouch (dnd-sheet
+    basic-rules-2014/item/pouch — «Мішечок») — письмове приладдя — «невеликий мішечок із пером» (tdcs_lyceum-student),
+    «Мішечок землі» з могили (a5e-gpg_haunted), «маленький сірий мішечок», «всередину мішечка», «перевернути мішечок»,
+    «вміст мішечка», «мішечок не можна використати» (vom_lodestone-caltrops), «маленькі мішечки й циліндри»
+    (vom_kobold-firework), «до паска чи мішечка» (a belt or pouch, vom_lucky-charm-of-the-monkey-king).
   note: dnd content/translations/backgrounds/equipment.json («поясний гаманець із 15 зм», «гаманець із 25 зм»)
 - id: srd_items.explorers-pack
   group: srd_items
