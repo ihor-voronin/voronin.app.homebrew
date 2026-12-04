@@ -1,0 +1,848 @@
+{
+  "records": [
+    {
+      "source_key": "deepmx_mass-repair-metal",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Масове лагодження металу",
+        "name_en": "Mass Repair Metal",
+        "text_uk": "«Глибока магія»: механічна магія. Як лагодження металу, але ви можете впливати на весь метал у межах дистанції. Ви усуваєте 1d8 + 5 урону металевого предмета чи конструкта, заварюючи розриви й вигинаючи метал назад на місце.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо чарувати масове лагодження металу як закляття 6-го рівня, воно усуває 2d8 + 10 урону."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_mass-repair-metal"
+      }
+    },
+    {
+      "source_key": "deepmx_mechanical-union",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Механічне єднання",
+        "name_en": "Mechanical Union",
+        "text_uk": "«Глибока магія»: механічна магія. Ви можете взяти під контроль конструкт голосовими чи подумки відданими командами. Конструкт робить рятівний кидок Мудрості, щоб опиратися закляттю, і має перевагу на цей рятівний кидок, якщо його ПН дорівнює вашому рівню в класі, через який ви чаруєте це закляття, або перевищує його. Щойно команду віддано, конструкт робить усе можливе, щоб її виконати. Щоб віддати нову команду, потрібна дія. За вашим наказом конструкти ризикуватимуть собою й навіть підуть у бій, але не самознищаться; якщо віддати такий наказ, закляття закінчується.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М",
+          "duration": "1 година",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_mechanical-union"
+      }
+    },
+    {
+      "source_key": "deepmx_molechs-blessing",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Благословення Молоха",
+        "name_en": "Molech's Blessing",
+        "text_uk": "«Глибока магія»: механічна магія, ритуал. Ви закликаєте темні благословення Молоха, бога горнила. Під час годинного ритуалу, розпочатого опівночі, ви присвячуєте Молохові живу істоту, випалюючи символ божества на чолі жертви. Якщо ритуал завершено й жертва не робить успішного рятівного кидка Мудрості (або вирішує його не робити), істота перетворюється на аватара Молоха під вашим контролем. Аватар має 8 футів заввишки й здається зробленим із чорного заліза, оповитого полум’ям. Його очі, рот і частину тулуба вирізано, і крізь них видно вогонь, що вирує всередині й потріскує під лемент голосів. Аватар має всі характеристики й здібності земляного елементаля з такими відмінностями: світогляд — нейтральний злий; швидкість — 50 футів, і він не може рити чи використовувати Земляне ковзання; він отримує здібність «Вогняна форма» вогняного елементаля, але не може протискатися крізь вузькі місця; його Удар завдає додатково 1d10 вогняного урону. Це перетворення триває 24 години. Наприкінці цього часу істота повертається до звичайного стану й отримує 77 (14d10) вогняного урону, або половину цього урону в разі успішного рятівного кидка Статури з КС 15.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 година",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "Миттєва",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_molechs-blessing"
+      }
+    },
+    {
+      "source_key": "deepmx_move-the-cosmic-wheel",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Поворот космічного колеса",
+        "name_en": "Move the Cosmic Wheel",
+        "text_uk": "«Глибока магія»: механічна магія. Ви заводите свою музичну скриньку й викликаєте частину іншого плану існування, знайомого вам з особистого досвіду чи ретельного вивчення. Магія створює бульбашку простору радіусом 30 футів у межах дистанції, у визначеному вами місці. Частина вашого плану всередині бульбашки міняється місцями з відповідною частиною плану, на який настроєна ваша музична скринька. Є 10-відсотковий шанс, що викликана вами частина плану прибуде разом із місцевими істотами. Неживі предмети й нерухоме життя (як-от дерева) обриваються на межі бульбашки, а живих істот, які не вміщуються в бульбашку, виштовхує за її межі до того, як відбудеться обмін. В іншому разі істоти з обох планів, які опинилися всередині бульбашки, вирушають разом зі своїм шматком реальності на інший план на час дії закляття, якщо не зроблять успішного рятівного кидка Харизми, коли закляття чарують; у разі успіху істота може вибрати, чи переміститися між планами разом із бульбашкою, чи вистрибнути з неї за мить до переміщення. Будь-яка природна взаємодія між двома планами відбувається як зазвичай (вогонь поширюється, вода тече тощо), тоді як енергія (наприклад, некротична) повільно просочується крізь межу сфери (не більше ніж на фут-два за годину). В іншому разі істоти й ефекти можуть вільно перетинати межу сфери; на час дії закляття вона стає частиною свого нового місця настільки повно, наскільки це можливо з огляду на природу двох планів. Дві переміщені бульбашки автоматично повертаються на свої початкові місця через 24 години. Зверніть увагу, що обсяг потрібної підготовки (придбати й настроїти музичну скриньку) не дає зачарувати це закляття експромтом. Через його непередбачуваний і потенційно масштабний ефект також варто обговорити ваш інтерес до цього закляття з майстром, перш ніж додавати його до репертуару вашого персонажа.",
+        "data": {
+          "level": 8,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М",
+          "duration": "24 години",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_move-the-cosmic-wheel"
+      }
+    },
+    {
+      "source_key": "deepmx_overclock",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Розгін",
+        "name_en": "Overclock",
+        "text_uk": "«Глибока магія»: механічна магія. Ви змушуєте обраний механізм на час дії закляття прискоритися понад межу контролю. Цільовий механізм не може чарувати закляття з вербальними компонентами чи навіть повноцінно спілкуватися (усі його звуки нагадують скрегіт шестерень). На початку кожного свого ходу ціль мусить зробити рятівний кидок Мудрості. У разі провалу механізм рухається з утричі більшою за звичайну швидкістю у випадковому напрямку, і його хід закінчується; він не може виконувати жодних інших дій. У разі успіху до кінця свого ходу механізм має подвоєну швидкість і отримує додаткову дію, якою має бути Атака (лише одна атака зброєю), Ривок, Відхід, Сховатися або Використати предмет. Коли закляття закінчується, механізм отримує 2d8 силового урону. Його також треба знову завести чи заправити, і йому треба негайно провести щоденне обслуговування, якщо він залежить від чогось із цього.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_overclock"
+      }
+    },
+    {
+      "source_key": "deepmx_power-word-restore",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Слово сили: відновлення",
+        "name_en": "Power Word Restore",
+        "text_uk": "«Глибока магія»: механічна магія. Ви промовляєте слово сили, і енергія омиває один конструкт, якого ви торкаєтеся. Конструкт відновлює всі втрачені хіти, усі негативні стани на конструкті закінчуються, і він може реакцією підвестися, якщо був збитий з ніг.",
+        "data": {
+          "level": 8,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_power-word-restore"
+      }
+    },
+    {
+      "source_key": "deepmx_read-memory",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Читання пам’яті",
+        "name_en": "Read Memory",
+        "text_uk": "«Глибока магія»: механічна магія. Ви копіюєте спогади з однієї шестерні пам’яті у власний розум. Ви пригадуєте ці спогади так, ніби пережили їх самі, але без жодного емоційного зв’язку чи контексту.",
+        "data": {
+          "level": 4,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "10 хвилин",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_read-memory"
+      }
+    },
+    {
+      "source_key": "deepmx_repair-metal",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лагодження металу",
+        "name_en": "Repair Metal",
+        "text_uk": "«Глибока магія»: механічна магія. Пошкоджений конструкт або металевий предмет відновлює 1d8 + 5 хітів, коли на нього чарують це закляття.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "cleric",
+            "paladin",
+            "wizard"
+          ],
+          "at_higher_levels": "На 4-му рівні закляття відновлює 2d8 + 10 хітів, на 6-му рівні — 3d8 + 15, а на 8-му рівні — 4d8 + 20."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_repair-metal"
+      }
+    },
+    {
+      "source_key": "deepmx_risen-road",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Піднесена дорога",
+        "name_en": "Risen Road",
+        "text_uk": "Коли ви чаруєте це закляття, ви відчиняєте сяйливий портал на План Тіней. Портал лишається відчиненим 1 хвилину, доки крізь нього не пройдуть 10 істот або доки ви його не закриєте (дія не потрібна). Пройшовши крізь портал, ви опиняєтеся на тіньовій дорозі, що веде до місця призначення в межах 50 миль або в указаному вами напрямку. Дорога в ідеальному стані. Ви й ваші супутники можете безпечно мандрувати нею у звичайному темпі, але не можете на ній відпочивати; якщо ви зупинитеся більш ніж на 10 хвилин, закляття спливає й викидає вас назад у справжній світ у випадковому місці в межах 10 миль від вашої початкової точки. Закляття спливає через 2d6 годин після того, як його зачарували. Коли це стається, мандрівників на дорозі безпечно висаджує біля вказаного місця призначення або за 50 миль від їхньої початкової точки в напрямку, указаному під час чарування закляття. Мандрівники ніколи не отримують виснаження, хоч скільки годин вони йшли чи їхали тіньовою дорогою. Тимчасова тіньова дорога перестає існувати; усе, що на ній лишилося, губиться на Плані Тіней. Кожне чарування піднесеної дороги створює нову тіньову дорогу. Є невеликий шанс, що тимчасова тіньова дорога перетнеться з наявною тіньовою дорогою, і тоді можна зустріти інших мандрівників чи чудовиськ або обрати інше місце призначення посеред подорожі. Імовірність цього цілком визначає майстер.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "30 футів",
+          "components": "В, С, М",
+          "duration": "2-12 годин",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_risen-road"
+      }
+    },
+    {
+      "source_key": "deepmx_robe-of-shards",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Мантія уламків",
+        "name_en": "Robe of Shards",
+        "text_uk": "«Глибока магія»: механічна магія. Ви створюєте мантію з металевих уламків, шестерень і зубчастих коліс, яка дає базовий КЗ 14 + ваш модифікатор Спритності. Поки вас захищає мантія уламків, ви можете бонусною дією наказати шматкам металу з поваленого ворога вбратися у вашу мантію; кожне таке вливання металу збільшує ваш КЗ на 1, до максимуму 18 + модифікатор Спритності. Ви також можете бонусною дією розвіяти мантію, і вона вибухає зливою металевих уламків, що завдає 8d6 рубаного урону, +1d6 за кожне очко базового КЗ (без Спритності) понад 14, усім істотам у межах 30 футів від вас.",
+        "data": {
+          "level": 6,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_robe-of-shards"
+      }
+    },
+    {
+      "source_key": "deepmx_shadow-realm-gateway",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Брама на План Тіней",
+        "name_en": "Shadow Realm Gateway",
+        "text_uk": "Накресливши чорною крейдою коло діаметром до 15 футів і співаючи протягом однієї хвилини, ви відчиняєте портал просто на План Тіней. Портал заповнює крейдяне коло й має вигляд вихору чорнильної темряви; крізь нього нічого не видно. Будь-який предмет чи істота, що проходить крізь портал, миттєво й безпечно прибуває на План Тіней. Портал лишається відчиненим одну хвилину або доки ви не втратите концентрацію на ньому, і доки діє закляття, ним можна скільки завгодно разів подорожувати між Планом Тіней і крейдяним колом в обох напрямках. Це закляття можна чарувати лише як ритуал.",
+        "data": {
+          "level": 5,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "30 футів",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_shadow-realm-gateway"
+      }
+    },
+    {
+      "source_key": "deepmx_shield-of-star-and-shadow",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Щит зірок і тіні",
+        "name_en": "Shield of Star and Shadow",
+        "text_uk": "Ви огортаєте себе захисним покровом нічного неба з вихорів тіней, поцяткованих мерехтливими цятками світла. Покров дає вам опір або променистому, або некротичному урону (оберіть, коли чаруєте закляття). Ви також випромінюєте тьмяне світло радіусом 10 футів. Ви можете завершити закляття достроково, дією відпустивши його.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "10 хвилин",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_shield-of-star-and-shadow"
+      }
+    },
+    {
+      "source_key": "deepmx_snowblind-stare",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Погляд снігової сліпоти",
+        "name_en": "Snowblind Stare",
+        "text_uk": "Ваші очі палають яскравим холодним світлом, яке насилає снігову сліпоту на обрану вами істоту в межах 30 футів від вас. Якщо ціль провалює рятівний кидок Статури, вона страждає від першої стадії снігової сліпоти (див. [Стани](https://api.open5e.com/sections/conditions)) або від другої стадії снігової сліпоти, якщо вже має першу. Ціль одужує, як описано в розділі [Стани](https://api.open5e.com/sections/conditions).",
+        "data": {
+          "level": 2,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "2 раунди",
+          "classes": [
+            "cleric",
+            "druid",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_snowblind-stare"
+      }
+    },
+    {
+      "source_key": "deepmx_soothsayers-shield",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Щит віщуна",
+        "name_en": "Soothsayer's Shield",
+        "text_uk": "Це закляття можна зачарувати, коли атака ворога влучає у вас. До початку вашого наступного ходу ви маєте бонус +4 до КЗ, зокрема проти атаки, що спричинила закляття.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 реакція, коли атака влучає у вас",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "ranger"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_soothsayers-shield"
+      }
+    },
+    {
+      "source_key": "deepmx_soul-of-the-machine",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Душа машини",
+        "name_en": "Soul of the Machine",
+        "text_uk": "«Глибока магія»: механічна магія. Одна охоча істота, якої ви торкаєтеся, на час дії закляття отримує імунітет до ефектів, що змінюють свідомість, і до психічного урону.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "1 година",
+          "classes": [
+            "bard",
+            "cleric",
+            "paladin"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_soul-of-the-machine"
+      }
+    },
+    {
+      "source_key": "deepmx_sphere-of-order",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сфера порядку",
+        "name_en": "Sphere of Order",
+        "text_uk": "«Глибока магія»: механічна магія. Ви оточуєте себе досконалим порядком механізму. Хаотичні істоти, які починають свій хід в області або входять у неї у свій хід, отримують 5d8 психічного урону. Для хаотичних аберацій, небожителів, елементалів і дияволів урон становить 8d8. Успішний рятівний кидок Мудрості зменшує урон удвічі, але хаотичні істоти (єдині, на кого діє закляття) роблять цей рятівний кидок із завадою.",
+        "data": {
+          "level": 6,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "1 раунд",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_sphere-of-order"
+      }
+    },
+    {
+      "source_key": "deepmx_spire-of-stone",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Кам’яний шпиль",
+        "name_en": "Spire of Stone",
+        "text_uk": "Ви змушуєте кам’яний шпиль вирватися з землі, підлоги чи іншої поверхні під вашими ногами. Шпиль завширшки з ваш простір і, піднімаючи вас, може здійнятися на висоту до 20 футів. Коли шпиль з’являється, істота в межах 5 футів від вас мусить досягти успіху в рятівному кидку Спритності, інакше падає й стає збитою з ніг. Бонусною дією у свій хід ви можете змусити шпиль піднятися чи опуститися на відстань до 20 футів, до максимальної висоти 40 футів. Якщо ви сходите зі шпиля, він негайно провалюється назад у землю. Коли шпиль зникає, поверхня, з якої він виріс, лишається неушкодженою. Доки діє закляття, ви можете бонусною дією створити новий шпиль.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "10 хвилин",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_spire-of-stone"
+      }
+    },
+    {
+      "source_key": "deepmx_strength-of-the-underworld",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сила потойбіччя",
+        "name_en": "Strength of the Underworld",
+        "text_uk": "Ви закликаєте силу темних богів потойбіччя, щоб зміцнити енергію нежиті в цілі. Доки діє закляття, ціль має перевагу на рятівні кидки проти Вигнання нежиті. Якщо це закляття чарують на труп істоти, що померла від даракхульської лихоманки, труп отримує бонус +5 до кидка, який визначає, чи підніметься він даракхулом.",
+        "data": {
+          "level": 3,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_strength-of-the-underworld"
+      }
+    },
+    {
+      "source_key": "deepmx_summon-old-ones-avatar",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Виклик аватара Стародавнього",
+        "name_en": "Summon Old One's Avatar",
+        "text_uk": "«Глибока магія»: магія порожнечі. Ви викликаєте земне втілення Великого Стародавнього, яке з’являється у вільному просторі, який ви бачите в межах дистанції. Цей аватар постає як глашатай Порожнечі (неігровий персонаж із «Кодексу істот»), посилений дарами Порожнечі. Оберіть один із наведених варіантів типу аватара, що з’являється (майстер може дозволити й інші варіанти): Аватар Ктулху. Глашатай Порожнечі — козлолюд, здатний за бажанням чарувати благословення Чорного Козла й невидимого душителя. Аватар Йоґ-Сотота. Глашатай Порожнечі — людина з 1d4 + 1 спотвореннями плоті, здатна за бажанням чарувати дар Азатота й громову хвилю. Коли аватар з’являється, ви мусите зробити рятівний кидок Харизми. У разі успіху аватар дружній до вас і ваших союзників. У разі провалу аватар ні до кого не дружній і атакує найближчу до нього істоту, переслідуючи її й б’ючись якомога довше. Киньте ініціативу за аватара, який виконує власний хід. Якщо аватар дружній до вас, він виконує ваші усні команди (від вас дія не потрібна). Якщо аватар не має команди, він атакує найближчу істоту. Щораунду, доки ви підтримуєте концентрацію на заклятті, ви мусите зробити успішний рятівний кидок Мудрості з КС 15, інакше отримаєте 1d6 психічного урону. Якщо сума цього урону перевищує ваше значення Мудрості, ви отримуєте один пункт скверни Порожнечі й вас уражає короткочасне божевілля. Той самий штраф повторюється, коли урон перевищує подвійне, потрійне значення вашої Мудрості тощо. Аватар зникає, коли опускається до 0 хітів або коли закляття закінчується. Якщо ви припиняєте концентрацію на заклятті до того, як мине година, аватар стає некерованим і ворожим і зникає лише через 1d6 раундів або коли його вб’ють.",
+        "data": {
+          "level": 9,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "10 хвилин",
+          "range": "60 футів",
+          "components": "В, С, М",
+          "duration": "1 година",
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_summon-old-ones-avatar"
+      }
+    },
+    {
+      "source_key": "deepmx_tick-stop",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зупинка цокоту",
+        "name_en": "Tick Stop",
+        "text_uk": "«Глибока магія»: механічна магія. Ви промовляєте слово, і цільовий конструкт у свій наступний хід може виконати або дію, або бонусну дію, але не обидві. Конструкт має імунітет до подальших зупинок цокоту від того самого заклинача протягом 24 годин.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В",
+          "duration": "1 раунд",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_tick-stop"
+      }
+    },
+    {
+      "source_key": "deepmx_timeless-engine",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Позачасовий механізм",
+        "name_en": "Timeless Engine",
+        "text_uk": "«Глибока магія»: механічна магія. Ви зупиняєте звичайні процеси деградації й зношування в немагічному механічному пристрої, роблячи звичайне обслуговування непотрібним і сповільнюючи споживання пального до 1/10 від звичайного. Для магічних пристроїв і конструктів закляття значно зменшує зношування. Магічний механічний пристрій, машина чи істота, якій зазвичай потрібне щоденне обслуговування, потребує догляду лише раз на рік; якщо раніше їй було потрібне щомісячне обслуговування, тепер вона потребує уваги лише раз на десятиліття.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Доки не розвіють",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_timeless-engine"
+      }
+    },
+    {
+      "source_key": "deepmx_winding-key",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Заводний ключ",
+        "name_en": "Winding Key",
+        "text_uk": "«Глибока магія»: механічна магія. Ви обираєте ціллю конструкт, даючи йому додаткову дію або переміщення в кожен його хід.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "bard",
+            "cleric",
+            "paladin",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_winding-key"
+      }
+    },
+    {
+      "source_key": "deepmx_wotans-rede",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Порада Вотана",
+        "name_en": "Wotan's Rede",
+        "text_uk": "Ви декламуєте вірш північною мовою, який вклав у ваші вуста сам Вотан, щоб отримати надприродне прозріння чи пораду. Ваша наступна перевірка Інтелекту чи Харизми протягом 1 хвилини має перевагу, і ви можете додати до неї подвоєний бонус майстерності. На розсуд майстра це закляття натомість може дати загальну пораду, рівноцінну закляттю контакт з іншим планом.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "cleric",
+            "warlock"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_wotans-rede"
+      }
+    },
+    {
+      "source_key": "deepmx_write-memory",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Запис пам’яті",
+        "name_en": "Write Memory",
+        "text_uk": "«Глибока магія»: механічна магія. Ви копіюєте свої спогади або спогади, здобуті закляттям читання пам’яті, на порожню шестерню пам’яті.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 година",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_write-memory"
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "records": [
+    {
+      "source_key": "wz_vengeful-panopy-of-the-ley-line-ignited",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Мстиві обладунки розпаленої лей-лінії",
+        "name_en": "Vengeful Panopy of the Ley Line Ignited",
+        "text_uk": "«Глибока магія»: магія лей-ліній. Поки ви прив’язані до лей-лінії, ви черпаєте безпосередньо з її сили й огортаєтеся магічним геліотроповим вогнем, що випромінює тьмяне світло в радіусі 10 футів. Крім того, щораунду, включно з раундом, у якому закляття зачаровано, ви можете дією здійснити дальню атаку закляттям. У разі влучання ціль отримує 6d6 силового урону. Кожні 3 хвилини, поки діє ефект, ваш зв’язок із лей-лінією слабшає на один ступінь; зв’язок із Титанічною лей-лінією фактично стає Сильним, потім Слабким, а через 10 хвилин зв’язок розривається. Сила зв’язку відновлюється лише після тривалого відпочинку; якщо зв’язок розірвано, протягом тижня його можна відновити лише на наступному, слабшому рівні. Зв’язок, розірваний зі Слабкою лей-лінією, не можна відновити протягом двох тижнів. Дехто вважає, що це закляття пошкоджує лей-лінії, і є певні докази на користь цього твердження. Крім того, щоразу, коли істота в межах 5 футів влучає у вас атакою ближнього бою, плащ вибухає геліотроповим спалахом. Атакувальник отримує 3d6 силового урону.",
+        "data": {
+          "level": 6,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "10 хвилин",
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 6-го рівня, урон від усіх ефектів закляття зростає на 1d6 за кожен рівень комірки вище 6-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "wz",
+        "document_title": "Warlock Zine",
+        "publisher": "Kobold Press",
+        "authors": "Wolfgang Baur and others",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/wz_vengeful-panopy-of-the-ley-line-ignited"
+      }
+    },
+    {
+      "source_key": "wz_who-goes-there",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Хто йде?",
+        "name_en": "Who Goes There?",
+        "text_uk": "Ви просіюєте навколишнє повітря, шукаючи залишки звукових хвиль нещодавніх розмов, щоб дізнатися паролі чи інші важливі відомості, почерпнуті з розмови, як-от розмови вартових на лінії пікетів. Закляття створює в розумі заклинача хмару слів, визначаючи їхню значущість. Вибрати правильне слово чи фразу — не безпомилкова справа, але ви можете зробити обґрунтовану здогадку. Ви робите перевірку Мудрості (Спостережливість) проти значення Мудрості цільової особи (КС 10, якщо не вказано), щоб успішно вибрати ключове слово чи фразу.",
+        "data": {
+          "level": 5,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "10 хвилин",
+          "range": "60 футів",
+          "components": "В, С, М",
+          "duration": "10 хвилин",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "wz",
+        "document_title": "Warlock Zine",
+        "publisher": "Kobold Press",
+        "authors": "Wolfgang Baur and others",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/wz_who-goes-there"
+      }
+    },
+    {
+      "source_key": "wz_zymurgic-aura",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Аура бродіння",
+        "name_en": "Zymurgic Aura",
+        "text_uk": "Від вас здіймається хвиля гниття, що вражає істот на ваш вибір у радіусі 30 футів навколо вас і пришвидшує розкладання тих, кого торкається. Ціль мусить зробити рятівний кидок Статури. У разі провалу вона отримує 10d6 некротичного урону, а в разі успіху — половину цього урону. Її максимум хітів зменшується на величину, що дорівнює отриманому урону. Це зменшення триває, доки істота не завершить тривалий відпочинок.",
+        "data": {
+          "level": 7,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, М",
+          "duration": "Миттєва",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "wz",
+        "document_title": "Warlock Zine",
+        "publisher": "Kobold Press",
+        "authors": "Wolfgang Baur and others",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/wz_zymurgic-aura"
+      }
+    }
+  ]
+}

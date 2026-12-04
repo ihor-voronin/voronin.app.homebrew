@@ -152,12 +152,14 @@ def test_charges_and_the_spells_they_cast(parsed):
         ({"open5e": "deepm_confound-senses"}, {"charges": 3}, "own"),
         ({"name_en": "Confusion"}, {"charges": 4}, "own"),
         ({"name_en": "Hypnotic Pattern"}, {"charges": 3}, "own"),
+        ({"open5e": "kp_jeweled-fissure"}, {"charges": 3}, "own"),
         ({"open5e": "deepm_prismatic-ray"}, {"charges": 5}, "own"),
         ({"name_en": "Prismatic Spray"}, {"charges": 7}, "own"),
     ]
-    assert [grant["id"] for grant in effects["grants"]] == [f"spell-{n}" for n in range(1, 7)]
-    # Jeweled Fissure is in a document not taken (`_excluded`): neither dnd's nor a wave-1 spell, so a note.
-    assert any("(«jeweled fissure* (3 charges)»)" in note for note in staff["notes"])
+    assert [grant["id"] for grant in effects["grants"]] == [f"spell-{n}" for n in range(1, 8)]
+    # Jeweled Fissure is kp's (taken 2026-12-04, translated in `spell/kp-001.uk.json`): a wave-1 spell with a
+    # Ukrainian record, so a ref the import resolves (`spell_index`), no longer a note.
+    assert not any("jeweled fissure" in note for note in staff["notes"])
     # «If you expend the last charge, roll a d20 …» stays for the agents (the sheet's text is Ukrainian).
     assert staff["coverage"] == "partial"
     assert any("last charge" in note for note in staff["notes"])

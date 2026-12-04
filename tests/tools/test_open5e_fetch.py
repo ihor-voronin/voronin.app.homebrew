@@ -166,7 +166,15 @@ def v1_spell(slug: str, document: str, dnd_class: str = "Wizard") -> dict:
 
 def test_v1_documents_are_the_taken_books():
     # Open5e v1's document for each taken v2 document whose spells v2 lists without classes.
-    assert V1_DOCUMENTS == {"deepm": "dmag", "toh": "toh", "a5e-ag": "a5e"}
+    # deepmx, wz and kp since the owner's decision of 2026-12-04
+    assert V1_DOCUMENTS == {
+        "deepm": "dmag",
+        "toh": "toh",
+        "a5e-ag": "a5e",
+        "deepmx": "dmag-e",
+        "wz": "warlock",
+        "kp": "kp",
+    }
 
 
 def test_the_client_takes_v1_urls_too():

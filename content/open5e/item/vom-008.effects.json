@@ -502,6 +502,17 @@
             "dc": "own"
           },
           {
+            "id": "spell-7",
+            "type": "spell",
+            "spell": {
+              "open5e": "kp_jeweled-fissure"
+            },
+            "cost": {
+              "charges": 3
+            },
+            "dc": "own"
+          },
+          {
             "id": "spell-5",
             "type": "spell",
             "spell": {
@@ -524,12 +535,10 @@
             "dc": "own"
           }
         ],
-        "coverage": "partial"
+        "coverage": "full"
       },
-      "coverage": "partial",
-      "notes": [
-        "jeweled fissure* (3 charges): spell neither in dnd nor in wave 1, left as text"
-      ]
+      "coverage": "full",
+      "notes": []
     },
     {
       "source_key": "vom_dagger-of-the-barbed-devil",

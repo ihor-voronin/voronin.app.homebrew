@@ -1,0 +1,1425 @@
+{
+  "records": [
+    {
+      "source_key": "deepmx_absolute-command",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Абсолютне керування",
+        "name_en": "Absolute Command",
+        "text_uk": "«Глибока магія»: механічна магія. Ви можете керувати створеним вами конструктом із показником небезпеки 6 або нижче. Ви можете маніпулювати предметами за допомогою конструкта настільки точно, наскільки дозволяє його будова, і сприймаєте його оточення через його органи чуття, ніби перебуваєте в його тілі. Конструкт використовує бонус майстерності заклинача (з поправкою на значення Сили й Спритності конструкта). Ви можете використовувати маніпулятори конструкта, щоб виконувати будь-яку кількість завдань, пов’язаних із навичками, використовуючи модифікатори Сили й Спритності конструкта для навичок, що ґрунтуються на цих характеристиках. Ваше тіло лишається нерухомим, ніби паралізоване, доки діє закляття. Конструкт мусить лишатися в межах 100 футів від вас. Якщо він виходить за цю відстань, закляття негайно закінчується, а розум заклинача повертається до його чи її тіла.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "10 хвилин",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірки закляття вищого рівня, ви можете керувати конструктом із показником небезпеки на 2 вищим за кожен рівень комірки вище 4-го. Дистанція конструкта також зростає на 10 футів за кожен рівень комірки."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_absolute-command"
+      }
+    },
+    {
+      "source_key": "deepmx_amplify-ley-field",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Посилення лей-поля",
+        "name_en": "Amplify Ley Field",
+        "text_uk": "Ви створюєте навколо себе ледь мерехтливе поле зарядженої енергії. У цій області інтенсивність лей-ліній, з яких ви можете черпати силу, зростає зі слабкої до сильної або із сильної до титанічної. Якщо поблизу немає лей-ліній, з яких ви могли б черпати силу, ви можете вважати саму область закляття відкритою слабкою лей-лінією.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "10 хвилин",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_amplify-ley-field"
+      }
+    },
+    {
+      "source_key": "deepmx_animate-construct",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Оживлення конструкта",
+        "name_en": "Animate Construct",
+        "text_uk": "«Глибока магія»: механічна магія. Це закляття оживлює ретельно підготовленого конструкта крихітного розміру. Предмет діє негайно, у ваш хід, і може атакувати ваших супротивників, як уміє. Ви можете наказати йому не атакувати, атакувати певних ворогів або виконувати інші дії. Ви обираєте предмет для оживлення й можете змінювати цей вибір щоразу, коли чаруєте закляття. Вартість тіла, яке оживлюють, становить 10 зм × його хіти. Тіло можна використовувати повторно скільки завгодно разів, якщо воно не зазнало серйозних пошкоджень і не знищене. Якщо підготовленого тіла конструкта немає, ви можете натомість оживити купу незв’язаного металу чи каміння. Перед чаруванням незв’язані предмети треба скласти в придатну форму (це займає до хвилини), а хіти конструкта зменшуються вдвічі. Оживлений конструкт має Статуру 10, Інтелект і Мудрість 3 і Харизму 1. Інші характеристики визначає розмір конструкта, як показано нижче. Розмір Хіти КЗ Атака СИЛ СПР Комірка закляття Крихітний 15 12 +3, 1d4+4 4 16 1-й Малий 25 13 +4, 1d8+2 6 14 2-й Середній 40 14 +5, 2d6+1 10 12 3-й Великий 50 15 +6, 2d10+2 14 10 4-й Величезний 80 16 +8, 2d12+4 18 8 5-й Гігантський 100 17 +10, 4d8+6 20 6 6-й",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М",
+          "duration": "10 хвилин",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірки закляття вищого рівня, ви можете збільшити розмір оживленого конструкта, як показано в таблиці."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_animate-construct"
+      }
+    },
+    {
+      "source_key": "deepmx_anomalous-object",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Аномальний предмет",
+        "name_en": "Anomalous Object",
+        "text_uk": "«Глибока магія»: часова магія. Торкаючись предмета, ви отримуєте іншу версію цього предмета з іншого моменту часу. Якщо предмет хтось тримає чи носить, ви мусите досягти успіху в кидку атаки закляттям ближнього бою проти істоти, яка тримає предмет або контролює його. Будь-який ефект, що впливає на оригінальний предмет, впливає й на дублікат (витрачені заряди, отриманий урон тощо), а будь-який ефект, що впливає на дублікат, впливає й на оригінальний предмет. Якщо один із предметів знищено, знищуються обидва. Це закляття не діє на розумні предмети чи унікальні артефакти.",
+        "data": {
+          "level": 7,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_anomalous-object"
+      }
+    },
+    {
+      "source_key": "deepmx_armored-heart",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Броньоване серце",
+        "name_en": "Armored Heart",
+        "text_uk": "«Глибока магія»: механічна магія. Ціль закляття отримує опір дробильному, рубаному й колотому урону. Цей опір можна подолати адамантиновою або магічною зброєю.",
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "1 раунд",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_armored-heart"
+      }
+    },
+    {
+      "source_key": "deepmx_armored-shell",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Броньований панцир",
+        "name_en": "Armored Shell",
+        "text_uk": "«Глибока магія»: механічна магія. Це закляття створює магічну шкіряну броню з заклепками (КЗ 12). Воно не дає вам володіння нею. Заклиначі, які не володіють відповідною бронею, мають заваду на будь-яку перевірку характеристики, рятівний кидок чи кидок атаки, пов’язані із Силою чи Спритністю, і не можуть чарувати закляття.",
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "1 година",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте броньований панцир, використовуючи комірку закляття вищого рівня, закляття створює міцнішу броню: кольчужну сорочку (КЗ 13) на 2-му рівні, лускату броню (КЗ 14) на 3-му рівні, кольчугу (КЗ 16) на 4-му рівні й латну броню (КЗ 18) на 5-му рівні."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_armored-shell"
+      }
+    },
+    {
+      "source_key": "deepmx_banshee-wail",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зойк банші",
+        "name_en": "Banshee Wail",
+        "text_uk": "Ви видаєте зойк, що розбиває душу. Кожна істота в конусі 30 футів, яка чує зойк, мусить зробити рятівний кидок Мудрості. Ті, хто його провалив, отримують 6d10 психічного урону й стають переляканими вами; перелякана істота повторює рятівний кидок наприкінці свого ходу й у разі успіху припиняє дію ефекту на себе. Ті, хто досяг успіху, отримують 3d10 психічного урону й не стають переляканими. Це закляття не діє на конструктів і нежить.",
+        "data": {
+          "level": 6,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "Миттєва",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_banshee-wail"
+      }
+    },
+    {
+      "source_key": "deepmx_beguiling-gift",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Спокусливий дарунок",
+        "name_en": "Beguiling Gift",
+        "text_uk": "«Глибока магія»: ієрогліфічна магія. Ви вкладаєте потужне навіювання в предмет, коли передаєте його комусь. Якщо особа, якій ви його передаєте, охоче його приймає, вона мусить зробити успішний рятівний кидок Мудрості, інакше за першої нагоди використає предмет за призначенням: писатиме пером, з’їсть їжу чи вип’є напій, вдягне одяг, вихопить зброю тощо. Після першого використання вона не відчуває жодного примусу далі користуватися предметом чи навіть лишати його собі.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "С",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_beguiling-gift"
+      }
+    },
+    {
+      "source_key": "deepmx_borrowing",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Позичання",
+        "name_en": "Borrowing",
+        "text_uk": "Торкаючись цілі, ви отримуєте на час дії закляття одне її чуття, тип пересування й швидкість, рису, мову, імунітет або надзвичайну здібність. Ціль також зберігає змогу користуватися позиченою здібністю. Неохоча ціль запобігає ефекту успішним рятівним кидком Статури. Ціллю може бути жива істота або та, що мертва не довше 1 хвилини; труп не робить рятівного кидка. Водночас ви можете мати лише одну позичену силу.",
+        "data": {
+          "level": 3,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": null,
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня, його тривалість зростає до 1 години. Крім того, ціль втрачає викрадену силу на час дії закляття."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_borrowing"
+      }
+    },
+    {
+      "source_key": "deepmx_call-the-hunter",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Поклик мисливця",
+        "name_en": "Call the Hunter",
+        "text_uk": "«Глибока магія»: механічна магія. Ви відокремлюєте частку своєї душі, щоб вона стала втіленням правосуддя у формі механічного позапланового створіння, відомого як зелехут, яке виконуватиме ваші накази, доки діє закляття, якщо ці накази узгоджуються з його прагненням карати лиходіїв. Ви можете віддавати створінню накази бонусною дією; воно діє одразу перед вами або одразу після вас.",
+        "data": {
+          "level": 8,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "90 футів",
+          "components": "В, С",
+          "duration": "10 хвилин",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_call-the-hunter"
+      }
+    },
+    {
+      "source_key": "deepmx_circle-of-devestation",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Коло руйнування",
+        "name_en": "Circle of Devestation",
+        "text_uk": "Ви створюєте кільце руйнівної енергії заввишки 10 футів і радіусом 20 футів навколо точки, яку ви бачите в межах дистанції. Область усередині кільця є складною місцевістю. Коли ви чаруєте закляття, а також бонусною дією в кожен свій хід ви можете обрати один із таких типів урону: холодом, вогняний, блискавкою, некротичний або променистий. Істоти й предмети, які торкаються кільця, перебувають усередині нього, коли воно з’являється, або завершують свій хід усередині кільця, отримують 6d6 урону обраного типу або половину цього урону в разі успішного рятівного кидка Статури. Істота чи предмет, хіти яких закляття зменшує до 0, обертаються на дрібний попіл. На початку кожного з ваших наступних ходів радіус кільця збільшується на 20 футів. Будь-які істоти чи предмети, яких торкається кільце, що розширюється, негайно зазнають його ефектів.",
+        "data": {
+          "level": 9,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "1 миля",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_circle-of-devestation"
+      }
+    },
+    {
+      "source_key": "deepmx_cloying-darkness",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Липка темрява",
+        "name_en": "Cloying Darkness",
+        "text_uk": "Ви простягаєте руку, утворену з тіней тліну. Зробіть дальню атаку закляттям. У разі влучання ціль отримує 2d8 некротичного урону й мусить зробити рятівний кидок Статури. Якщо вона його провалює, її органи зору огортає тінь до початку вашого наступного ходу, через що вона сприймає будь-яке освітлення так, ніби воно на один ступінь слабше (яскраве світло для неї — тьмяне, тьмяне світло — темрява, а темрява — магічна темрява).",
+        "data": {
+          "level": 1,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "1 раунд",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, урон зростає на 1d8 за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_cloying-darkness"
+      }
+    },
+    {
+      "source_key": "deepmx_cosmic-alignment",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Узгодження світил",
+        "name_en": "Cosmic Alignment",
+        "text_uk": "«Глибока магія»: магія осяяння. Ви впорядковуєте сили космосу собі на користь. Оберіть космічну подію з уміння «Осягнення зоряного неба», яка впливає на чарування (з’єднання, затемнення чи спалах нової; їх перелічено після закляття). Ви чаруєте закляття так, ніби перебуваєте під впливом цієї космічної події, до наступного світанку або доки не мине 24 години. Коли вміння вимагає від вас витратити ваше прозріння, ви натомість витрачаєте свій ритуальний фокус. Це закляття треба чарувати просто неба, і його чарування помітне кожному в межах 100 миль від місця чарування, бо, доки ви чаруєте закляття, у небі над вами з’являється відповідний символ, наприклад вогняна комета. З’єднання: з’єднання планет розхитують розум і почуття. Ви можете дати одній істоті, яку ви бачите, заваду на рятівний кидок проти одного закляття зачарування чи ілюзії, яке ви чаруєте. Затемнення: затемнення занурюють світ у темряву й зміцнюють зв’язки з Планом Тіней. Коли ви чаруєте закляття 5-го рівня або нижче, яке завдає некротичного урону, ви можете перекинути кількість кісток урону, що не перевищує ваш модифікатор Інтелекту (щонайменше одну). Ви мусите використати нові результати. Спалах нової: спалах нової зорі — потужна підмога для заклять віщування. Ви можете вважати одне закляття віщування, яке ви чаруєте, таким, ніби ви використали комірку закляття на один рівень вищу, ніж насправді.",
+        "data": {
+          "level": 9,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 година",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "24 години",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_cosmic-alignment"
+      }
+    },
+    {
+      "source_key": "deepmx_cruor-of-visions",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Кров видінь",
+        "name_en": "Cruor of Visions",
+        "text_uk": "Чаруючи це закляття, ви колете палець кістяною голкою й отримуєте 1 некротичного урону. Цю краплю крові треба зловити в посудину, наприклад тацю чи чашу, де вона розростається в калюжу діаметром 1 фут. Ця калюжа діє як кришталева куля для спостереження. Якщо ви помістите в кров видінь краплю (чи засохлі пластівці) крові іншої істоти, ця істота має заваду на будь-який рятівний кидок Мудрості проти спостереження. Крім того, ви можете вважати калюжу крові кришталевою кулею телепатії (див. опис кришталевої кулі в правилах п’ятої редакції). Якщо ви чаруєте це закляття, використовуючи комірку закляття 7-го рівня або вище, калюжа крові діє або як кришталева куля читання думок, або як кришталева куля істинного зору (на ваш вибір під час чарування закляття).",
+        "data": {
+          "level": 5,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "На себе",
+          "components": "В, С, М",
+          "duration": "5 хвилин",
+          "classes": [
+            "cleric",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_cruor-of-visions"
+      }
+    },
+    {
+      "source_key": "deepmx_extract-foyson",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Видобуття поживної суті",
+        "name_en": "Extract Foyson",
+        "text_uk": "Ви видобуваєте з їжі її поживну суть, витягаючи всю поживність із триденного запасу їжі й зосереджуючи її приблизно в столовій ложці прісного порошку, схожого на борошно. Це борошно можна змішати з рідиною й випити або спекти з нього ельфійський хліб. Поживна суть, використана таким чином, усе одно дає всю поживність початкової їжі відповідно до з’їденої кількості. Початкова їжа здається незмінною, і хоч вона досі насичує, поживності в ній немає. Той, хто їсть лише їжу без поживної суті, зрештою помре з голоду.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "30 футів",
+          "components": "В, С, М",
+          "duration": "Постійна",
+          "classes": [
+            "bard",
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 2-го рівня або вище, можна видобути поживну суть ще з трьох порцій їжі за кожен рівень комірки вище 1-го. Ритуальний фокус. Якщо ви витрачаєте свій ритуальний фокус, ви можете зробити так, щоб кожна денна порція поживної суті набувала вигляду скибки смачного ельфійського хліба."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_extract-foyson"
+      }
+    },
+    {
+      "source_key": "deepmx_find-the-flaw",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пошук вади",
+        "name_en": "Find the Flaw",
+        "text_uk": "«Глибока магія»: механічна магія. Ви торкаєтеся однієї істоти. Наступний кидок атаки, який ця істота здійснить проти механічного чи металевого конструкта або будь-якої машини, є критичним ударом.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_find-the-flaw"
+      }
+    },
+    {
+      "source_key": "deepmx_gear-shield",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Шестерінний щит",
+        "name_en": "Gear Shield",
+        "text_uk": "«Глибока магія»: механічна магія. Ви змушуєте жменю шестерень обертатися навколо тіла цілі. Вони захищають ціль закляття від атак, даючи бонус +2 до КЗ і до рятівних кидків Спритності й Статури, доки діє закляття, і не заважають рухам цілі, її зору чи її власним атакам.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М",
+          "duration": "10 хвилин",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_gear-shield"
+      }
+    },
+    {
+      "source_key": "deepmx_gift-of-azathoth",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Дар Азатота",
+        "name_en": "Gift of Azathoth",
+        "text_uk": "«Глибока магія»: магія порожнечі. Охоча істота, якої ви торкаєтеся, сповнюється незламністю вищого Хаосу. Доки закляття не закінчиться, ціль має перевагу на перші три рятівні кидки від смерті, які вона робить.",
+        "data": {
+          "level": 2,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "24 години або доки ціль не зробить третій рятівний кидок від смерті",
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "ranger",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го, 6-го чи 7-го рівня, тривалість зростає до 48 годин. Якщо ви чаруєте це закляття, використовуючи комірку закляття 8-го чи 9-го рівня, тривалість зростає до 72 годин."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_gift-of-azathoth"
+      }
+    },
+    {
+      "source_key": "deepmx_greater-ley-pulse",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вищий лей-імпульс",
+        "name_en": "Greater Ley Pulse",
+        "text_uk": "Ви збуджуєте коливання лей-енергії в кубі з ребром 20 футів у межах дистанції й називаєте один тип урону. Кожна істота в цій області мусить досягти успіху в рятівному кидку Мудрості, інакше втрачає імунітет до обраного типу урону, доки діє закляття.",
+        "data": {
+          "level": 7,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 9-го рівня, оберіть два типи урону замість одного."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_greater-ley-pulse"
+      }
+    },
+    {
+      "source_key": "deepmx_gremlins",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Ґремліни",
+        "name_en": "Gremlins",
+        "text_uk": "«Глибока магія»: механічна магія. Ви обираєте ціллю конструкта й викликаєте навалу невидимих духів, які його допікають. Ціль чинить опір закляттю й скасовує його ефект успішним рятівним кидком Мудрості. Доки закляття діє, конструкт має заваду на кидки атаки, перевірки характеристик і рятівні кидки, а на початку кожного свого ходу отримує 3d8 силового урону, бо духи магічно розбирають його на частини.",
+        "data": {
+          "level": 4,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 5-го рівня або вище, урон зростає на 1d8 за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_gremlins"
+      }
+    },
+    {
+      "source_key": "deepmx_grinding-gears",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Скрегіт шестерень",
+        "name_en": "Grinding Gears",
+        "text_uk": "«Глибока магія»: механічна магія. Ви позначаєте місце в межах дистанції, і в цьому місці із землі виринають масивні шестерні, створюючи складну місцевість у радіусі 20 футів. Істоти, які рухаються в цій області, мусять робити успішні рятівні кидки Спритності після кожних 10 футів руху або коли встають. У разі провалу істота падає й стає збитою з ніг, а також отримує 1d8 дробильного урону.",
+        "data": {
+          "level": 4,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_grinding-gears"
+      }
+    },
+    {
+      "source_key": "deepmx_hearth-charm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Оберіг вогнища",
+        "name_en": "Hearth Charm",
+        "text_uk": "Це закляття змушує горючий матеріал горіти вдвічі довше, ніж зазвичай.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "25 футів",
+          "components": "В, С",
+          "duration": "24 години",
+          "classes": [
+            "druid",
+            "ranger",
+            "warlock"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_hearth-charm"
+      }
+    },
+    {
+      "source_key": "deepmx_hellforging",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пекельне кування",
+        "name_en": "Hellforging",
+        "text_uk": "«Глибока магія»: механічна магія. Ви годину закликаєте безтілесного злого духа, і наприкінці цього часу викликаний дух мусить зробити рятівний кидок Харизми. Якщо рятівний кидок успішний, ви отримуєте 2d10 психічного урону плюс 2d10 некротичного урону від хвиль некерованої енергії, що розходяться від безтілесного духа. Ви можете підтримувати закляття, змушуючи духа повторювати рятівний кидок наприкінці кожного вашого ходу, з тими самими наслідками для вас щоразу, коли дух досягає успіху. Якщо ви вирішите не підтримувати закляття або не зможете цього зробити, злий дух повертається до місця своїх мук, і його вже не можна викликати знову. Якщо рятівний кидок провалено, викликаного духа переносить у підготовлений самоцвіт душі, і він негайно оживлює сконструйоване тіло. Відтепер ціль — гелфордж; вона втрачає всі свої колишні особливості виду й отримує особливості ґірфорджа, за такими винятками: Вразливість: гелфорджі вразливі до променистого урону. Злий розум: гелфорджі мають заваду на рятівні кидки проти заклять і здібностей злих дияволів чи аберацій, які впливають на розум чи поведінку. Минуле життя: гелфордж зберігає лише невиразне уявлення про те, ким був у колишньому існуванні, але цих спогадів досить, щоб отримати володіння однією навичкою. Мови: гелфорджі розмовляють спільною мовою, машинною мовою й пекельною мовою чи мовою безодні. До чотирьох інших заклиначів щонайменше 5-го рівня можуть допомагати вам у ритуалі. Кожен помічник підвищує КС рятівного кидка Харизми на 1. Щоразу, коли дух досягає успіху в рятівному кидку, урон отримують заклинач і кожен помічник. Помічник, який вийшов із чарування, не може знову до нього долучитися.",
+        "data": {
+          "level": 7,
+          "school": "necromancy",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 година",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "Миттєва",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_hellforging"
+      }
+    },
+    {
+      "source_key": "deepmx_hods-gift",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Дар Гьода",
+        "name_en": "Hod's Gift",
+        "text_uk": "Ціль отримує сліпе чуття в радіусі 60 футів.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "1 година",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 6-го рівня або вище, тривалість зростає на 1 годину за кожен рівень комірки вище 5-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_hods-gift"
+      }
+    },
+    {
+      "source_key": "deepmx_imbue-spell",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Вкладення закляття",
+        "name_en": "Imbue Spell",
+        "text_uk": "«Глибока магія»: механічна магія. Ви вкладаєте закляття з 1-го по 3-й рівень, час чарування якого миттєвий, у шестерню вартістю 100 зм за кожен рівень закляття, яке ви вкладаєте. Наприкінці ритуалу шестерню поміщають у механічний пристрій, що має таймер або спусковий механізм. Коли таймер чи спусковий механізм спрацьовує, закляття чарується. Якщо дистанція закляття була «Дотик», воно діє лише на ціль, що торкається пристрою. Якщо дистанція закляття вимірювалася у футах, закляття чарується на найближчу придатну ціль у межах дистанції залежно від природи закляття. Закляття з дистанцією «На себе» чи «У полі зору» вкласти не можна. Якщо шестерню поміщено з таймером, вона спрацьовує, коли спливає час, незалежно від того, чи є придатна ціль.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 година",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "Миттєва",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": "Ви можете виконати цей ритуал як закляття 7-го рівня, щоб вкласти закляття 4-го чи 5-го рівня."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_imbue-spell"
+      }
+    },
+    {
+      "source_key": "deepmx_jotuns-jest",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Жарт йотуна",
+        "name_en": "Jotun's Jest",
+        "text_uk": "Велетням ніколи не набридає розважатися за допомогою цього закляття. Воно змушує зброю чи інший предмет значно збільшитися, тимчасово стаючи за розміром придатним для гігантської істоти. Предмет важить у 12 разів більше, ніж спершу, і за більшості обставин ним не можуть ефективно користуватися істоти, менші за гігантський розмір. Предмет зберігає свої звичайні якості (зокрема магічні сили й ефекти) і повертається до звичайного розміру, коли закляття закінчується.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "25 футів",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_jotuns-jest"
+      }
+    },
+    {
+      "source_key": "deepmx_land-bond",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зв’язок із землею",
+        "name_en": "Land Bond",
+        "text_uk": "Ви торкаєтеся охочої істоти й наповнюєте її лей-енергією, створюючи зв’язок між істотою та землею. Доки діє закляття, якщо ціль торкається ґрунту, вона має перевагу на рятівні кидки й перевірки характеристик, зроблені, щоб її не перемістили й не збили з ніг проти її волі. Крім того, істота ігнорує немагічну складну місцевість і має імунітет до впливу екстремальних середовищ, як-от спеки, холоду (але не до урону холодом чи вогняного урону) і висоти.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "1 година",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_land-bond"
+      }
+    },
+    {
+      "source_key": "deepmx_lesser-ley-pulse",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Нижчий лей-імпульс",
+        "name_en": "Lesser Ley Pulse",
+        "text_uk": "Ви збуджуєте коливання лей-енергії в кубі з ребром 10 футів у межах дистанції й називаєте один тип урону. Кожна істота в цій області мусить зробити успішний рятівний кидок Мудрості, інакше втрачає опір обраному типу урону на час дії закляття.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 7-го рівня, оберіть два типи урону замість одного."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_lesser-ley-pulse"
+      }
+    },
+    {
+      "source_key": "deepmx_ley-disruption",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лей-збурення",
+        "name_en": "Ley Disruption",
+        "text_uk": "Ви створюєте сферу радіусом 15 футів, наповнену руйнівною лей-енергією. Центр сфери — точка, яку ви бачите в межах дистанції. Поверхні всередині сфери хаотично зсуваються й стають складною місцевістю, доки діє закляття. Кожна істота, яка перебуває в цій області, коли сфера з’являється, починає в ній свій хід або вперше за хід входить у неї, мусить досягти успіху в рятівному кидку Спритності, інакше падає й стає збитою з ніг. Якщо ви чаруєте це закляття в області під впливом лей-лінії, істоти мають заваду на рятівні кидки проти його ефекту. Особливе. Геомант із прив’язаною лей-лінією перебуває «під впливом лей-лінії» для цілей закляття лей-збурення, доки він чи вона перебуває на тому самому плані, що й прив’язана лінія.",
+        "data": {
+          "level": 2,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "50 футів",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_ley-disruption"
+      }
+    },
+    {
+      "source_key": "deepmx_ley-energy-bolt",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Розряд лей-енергії",
+        "name_en": "Ley Energy Bolt",
+        "text_uk": "Ви перетворюєте навколишню лей-силу на тріскучий розряд енергії завдовжки 100 футів і завширшки 5 футів. Кожна істота на цій лінії отримує 5d8 силового урону або половину цього урону в разі успішного рятівного кидка Спритності. Розряд проходить крізь перший неживий предмет на своєму шляху, і істоти по той бік перешкоди не отримують бонусу до рятівного кидка від укриття. Розряд зупиняється, якщо влучає в другий предмет.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "С, М",
+          "duration": "Миттєва",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 4-го рівня або вище, урон розряду зростає на 1d8 за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_ley-energy-bolt"
+      }
+    },
+    {
+      "source_key": "deepmx_ley-leech",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лей-п’явка",
+        "name_en": "Ley Leech",
+        "text_uk": "Ви спрямовуєте руйнівну лей-енергію через свій дотик. Зробіть атаку закляттям ближнього бою по істоті в межах вашої досяжності. Ціль отримує 8d10 некротичного урону й мусить досягти успіху в рятівному кидку Статури, інакше має заваду на кидки атаки, рятівні кидки й перевірки характеристик. Уражена істота повторює рятівний кидок наприкінці свого ходу й у разі успіху припиняє дію ефекту на себе. Це закляття не діє на конструктів чи нежить.",
+        "data": {
+          "level": 5,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття 6-го рівня або вище, урон закляття зростає на 1d10 за кожен рівень комірки вище 5-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_ley-leech"
+      }
+    },
+    {
+      "source_key": "deepmx_ley-sense",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лей-чуття",
+        "name_en": "Ley Sense",
+        "text_uk": "Ви налаштовуєте свої чуття на пульс навколишньої лей-енергії, що тече крізь світ. Доки діє закляття, ви отримуєте чуття вібрацій у радіусі 20 футів і миттєво дізнаєтеся про присутність будь-якої лей-лінії в межах 5 миль. Ви знаєте відстань і напрямок до кожної лей-лінії в цих межах.",
+        "data": {
+          "level": 3,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "10 хвилин",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_ley-sense"
+      }
+    },
+    {
+      "source_key": "deepmx_ley-storm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лей-буря",
+        "name_en": "Ley Storm",
+        "text_uk": "Утворюється клубчаста грозова хмара лей-енергії з центром у точці, яку ви бачите; вона простягається горизонтально на радіус 360 футів і має товщину 30 футів. Звивистою хмарою пробігають мінливі кольори, а з неї гримить грім. Кожна істота під хмарою в мить її появи (не більше ніж 5 000 футів під нею) отримує 2d6 громового урону й зазнає дії закляття аура розладу. Раунди 5–10. Крізь хмару й з неї прориваються спалахи різнобарвного світла, через що істоти, поки перебувають під хмарою, мають заваду на перевірки Мудрості (Спостережливість), що покладаються на зір. Крім того, щораунду ви викликаєте вибух енергії, що заповнює сферу радіусом 20 футів із центром у точці під хмарою, яку ви бачите. Кожна істота у сфері отримує 4d8 силового урону (без рятівного кидка). Особливе. Геомант, який чарує це закляття, відновлює 4d10 хітів.",
+        "data": {
+          "level": 9,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Особлива",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_ley-storm"
+      }
+    },
+    {
+      "source_key": "deepmx_ley-surge",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лей-сплеск",
+        "name_en": "Ley Surge",
+        "text_uk": "Ви вивільняєте силу лей-лінії в межах 5 миль, випускаючи іскру, що спалахує сферою радіусом 30 футів із центром у точці в межах 150 футів від вас. Кожна істота у сфері отримує 14d6 силового урону й стає приголомшеною на 1 хвилину; успішний рятівний кидок Статури зменшує урон удвічі й скасовує приголомшення. Приголомшена істота повторює рятівний кидок наприкінці свого ходу й у разі успіху припиняє дію ефекту на себе. Особливе. Геомант із прив’язаною лей-лінією може чарувати це закляття, доки він чи вона перебуває на тому самому плані, що й прив’язана лінія.",
+        "data": {
+          "level": 9,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "150 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_ley-surge"
+      }
+    },
+    {
+      "source_key": "deepmx_ley-whip",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Лей-батіг",
+        "name_en": "Ley Whip",
+        "text_uk": "Ви спрямовуєте силу лей-лінії в межах 1 милі в тріскуче щупальце різнобарвної лей-енергії. Щупальце тягнеться з вашої руки, але не заважає вам тримати предмети чи маніпулювати ними. Коли ви чаруєте закляття, а також бонусною дією в наступні ходи ви можете спрямувати щупальце, щоб ударити ціль у межах 50 футів від вас. Зробіть атаку закляттям ближнього бою; у разі влучання щупальце завдає 3d8 силового урону, і ціль мусить зробити рятівний кидок Сили. Якщо рятівний кидок провалено, ви можете відштовхнути ціль від себе або притягнути її ближче, до 10 футів у будь-якому напрямку. Особливе. Геомант із прив’язаною лей-лінією може чарувати це закляття, доки він чи вона перебуває на тому самому плані, що й прив’язана лінія.",
+        "data": {
+          "level": 6,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": [
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_ley-whip"
+      }
+    },
+    {
+      "source_key": "deepmx_lokis-gift",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Дар Локі",
+        "name_en": "Loki's Gift",
+        "text_uk": "Дар Локі робить навіть найнахабнішу брехню дивно правдоподібною: ви отримуєте перевагу на перевірки Харизми (Обман) щодо всього, що ви зараз кажете. Якщо ваша перевірка Обману провалюється, істота знає, що ви намагалися маніпулювати нею за допомогою магії. Якщо ви брешете істоті, яка ставиться до вас дружньо, і вона провалює рятівний кидок Харизми, ви також можете вмовити її розкрити потенційно ганебну таємницю. Таємниця може стосуватися провини (перелюбу, шахрайства в тавлеї, таємного страху тощо), але не чогось загрозливого для життя чи настільки безчесного, щоб через це він чи вона зажили слави безчесника. Вербальний компонент цього закляття — брехня, яку ви кажете.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В",
+          "duration": "1 хвилина",
+          "classes": [
+            "bard",
+            "cleric",
+            "warlock"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_lokis-gift"
+      }
+    },
+    {
+      "source_key": "deepmx_machine-sacrifice",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Машинна жертва",
+        "name_en": "Machine Sacrifice",
+        "text_uk": "«Глибока магія»: механічна магія. Ви приносите в жертву охочого конструкта, якого бачите, щоб наділити охочу ціль особливостями конструкта. Ціль отримує опір усьому немагічному урону й імунітет до станів засліплений, зачарований, оглухлий, переляканий, скам’янілий і отруєний.",
+        "data": {
+          "level": 8,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_machine-sacrifice"
+      }
+    },
+    {
+      "source_key": "deepmx_machine-speech",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Мова машин",
+        "name_en": "Machine Speech",
+        "text_uk": "«Глибока магія»: механічна магія. Ваш голос, а меншою мірою й ваш розум, змінюється так, що ви можете спілкуватися лише дзижчливим клацанням машинної мови. До кінця вашого наступного ходу всі механічні закляття, які ви чаруєте, мають перевагу на кидки атаки, або ж їхні цілі мають заваду на рятівні кидки.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "1 раунд",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_machine-speech"
+      }
+    },
+    {
+      "source_key": "deepmx_machines-load",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Ноша машини",
+        "name_en": "Machine's Load",
+        "text_uk": "«Глибока магія»: механічна магія. Ви торкаєтеся істоти й даєте їй змогу нести, піднімати, штовхати чи тягти вагу так, ніби вона на одну категорію розміру більша. Якщо ви використовуєте правила обтяження, ціль не зазнає штрафів за вагу. Крім того, ціль може нести вантажі, які зазвичай були б надто незграбними.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М",
+          "duration": "1 хвилина",
+          "classes": [
+            "cleric",
+            "paladin",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо ви чаруєте це закляття, використовуючи комірку закляття вище 1-го рівня, ви можете торкнутися однієї додаткової істоти за кожен рівень закляття."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_machines-load"
+      }
+    },
+    {
+      "source_key": "deepmx_mass-blade-ward",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Масовий захист від клинка",
+        "name_en": "Mass Blade Ward",
+        "text_uk": "Ви робите захисний жест у бік своїх союзників. Оберіть трьох істот, яких ви бачите в межах дистанції. До кінця вашого наступного ходу цілі мають опір дробильному, колотому й рубаному урону від атак зброєю. Якщо ціль віддаляється від вас більш ніж на 30 футів, ефект для цієї істоти закінчується.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "1 раунд",
+          "classes": [
+            "paladin",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "deepmx",
+        "document_title": "Deep Magic Extended",
+        "publisher": "Kobold Press",
+        "authors": "",
+        "game_system": "5e-2014",
+        "license": "OGL-1.0a",
+        "url": "https://open5e.com/spells/deepmx_mass-blade-ward"
+      }
+    }
+  ]
+}

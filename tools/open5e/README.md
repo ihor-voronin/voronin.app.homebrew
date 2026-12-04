@@ -19,8 +19,9 @@ uv run python -m tools.open5e.terms_report        # content/open5e/terms-report.
 
 Writes `var/open5e/raw/documents.json` (each taken document's title, publisher, author, licenses, game system and
 permalink) and `var/open5e/raw/<endpoint>/<document>.json` (`spells`, `magicitems`, `feats`, `backgrounds`,
-`species`, `classes`; records sorted by key), and for `deepm`, `toh` and `a5e-ag` Open5e v1's spells of the same book
-(`V1_DOCUMENTS` in `common.py`: v1 `dmag`, `toh`, `a5e`) as `var/open5e/raw/v1/spells/<document>.json` (sorted by slug).
+`species`, `classes`; records sorted by key), and for `deepm`, `toh`, `a5e-ag`, `deepmx`, `wz` and `kp` Open5e v1's
+spells of the same book (`V1_DOCUMENTS` in `common.py`: v1 `dmag`, `toh`, `a5e`, `dmag-e`, `warlock`, `kp`) as
+`var/open5e/raw/v1/spells/<document>.json` (sorted by slug).
 One request at a time with a 0.5 s pause (`--delay`), retries with a growing wait on 429/5xx/network errors
 (honouring `Retry-After`), every page cached under `var/open5e/raw/.http/` so a re-run asks for nothing it has;
 `--refresh` starts over. Every endpoint but `/magicitems/` is asked per document (`document__key`); `/magicitems/`
@@ -33,16 +34,20 @@ A listing whose records do not add up to the API's `count` is an error.
 `common.py`: `INCLUDED` lists the documents in order of preference (it decides which copy of a name is kept),
 `EXCLUDED` the ones left out (the SRDs, creature-only books, `core`, the icons) and `NO_NOTICE` the open documents
 left out because their license notice could not be verified or, with it verified, nothing of them fits dnd-sheet
-(Task 4: `deepmx`, `wz`, `kp` — Open5e's only notice is
-«© Open Design LLC», and the books their records come from are not named; `open5e-2024` — none; `bfrd` — its
-license is ORC (v0.2), but Open5e has no spells, items or feats of it and its lineages and classes are Black Flag's
-own system; checked again 2026-12-04). Their English
-batches are in `content/open5e/_excluded/`, never applied. Every document in `INCLUDED` has its notice in
+(`open5e-2024` — none; `bfrd` — its license is ORC (v0.2), but Open5e has no spells, items or feats of it and its
+lineages and classes are Black Flag's own system; checked again 2026-12-04). Their English batches would be in
+`content/open5e/_excluded/`, never applied. `deepmx` (Deep Magic Extended), `wz` (Warlock Zine, Open5e v1's «Warlock
+Archives») and `kp` (Kobold Press Compilation), left out in Task 4 because Open5e's only notice for them is «© Open
+Design LLC» (no title or year), are taken since the owner's decision of 2026-12-04 («так, перший шлях, імпортуй»; «тільки
+глянь щоб не було дуплікатів у нас») with that notice exactly as Open5e publishes it; they are listed after every
+other taken book, `kp` (a compilation) last, so a name they share with a book taken before stays that book's. Every document in `INCLUDED` has its notice in
 `translation/licenses/<document>.md` (OGL Section 15 verbatim, or the CC-BY attribution, with the URL it came from)
 and the full OGL in `translation/licenses/OGL-1.0a.md`; a test holds the batches to them. The license on a card:
 CC-BY-4.0 when the document has it (dual-licensed included), else OGL-1.0a (else ORC). `url`: the record's page on
 open5e.com (`/spells/<key>`, `/magic-items/<key>`, `/feats/<key>`). `authors`: the document's author as Open5e gives
-it, or `AUTHORS` (`common.py`) where the document's own notice says otherwise (Open5e's typos and placeholders).
+it, or `AUTHORS` (`common.py`) where the document's own notice says otherwise (Open5e's typos and placeholders), or
+the owner decided (2026-12-04: `wz` «Wolfgang Baur and others» for Open5e's «Woflgang Baur, others.»; none for
+`deepmx`'s «Not sure.» and `kp`'s «Various»: an empty `authors`, which the card leaves out).
 
 ## map
 
@@ -64,15 +69,22 @@ Every fetched record gets exactly one outcome, counted per document and kind in 
   above), a text at least 80% alike (`REPRINT_RATIO`, `difflib`) and the same key facts (level and school, type and
   rarity, or prerequisite). The document listed first in `INCLUDED` keeps it (the original books before the reference
   documents). Same-name records that differ are all imported and listed in the report as «same name, different content».
+- **held out** — it maps, but `HELD_OUT` (`common.py`) keeps it out of the batches until the owner decides (e.g. the
+  same name as another taken record with other content). Listed with the reason; a test fails when a `HELD_OUT` key
+  is not held out. None now: Tome of Heroes' Circle of Bees, Mercy Domain and Portal Domain, which name Warlock Zine's
+  spells, were held for a day and are taken (owner's decision 2026-12-04) into `subclass/toh-008`.
 - **unmappable** — the mapper cannot say it in homebrew's format (an unknown school, item category or rarity, no
   level, an unknown casting time, HTML it cannot convert, a draft the contract refuses): listed with the reason.
 
 Batches: `content/open5e/<kind>/<document>-NNN.en.json` (`spell`, `item`, `feat`), 40 records each, sorted by
 `source_key` (the Open5e key), UTF-8 with LF endings; the same input always gives the same bytes. The draft is the
 editor's draft in English: `name_uk` and `text_uk` hold the English that the translation replaces, `name_en` stays.
-A re-run deletes `*.en.json` files it no longer writes and never touches `*.uk.json`. Re-mapping after translation
-has started can move records between batches (a new record shifts the rest of its document): compare by
-`source_key`, not by file.
+A re-run never moves a record between batches (since 2026-12-04, `write_batches`), because a batch may be translated:
+a record already in a `<document>-NNN.en.json` is written to that file again, one no longer mapped leaves it (a file
+left empty is deleted), and a new record goes to new files after the document's last one (Tome of Heroes' three
+subclasses taken on 2026-12-04 are `subclass/toh-008`, though they sort between `toh-001`'s records). So a fresh run
+(no batches yet) gives the plain sorted split, and a re-run over its own output the same bytes. It deletes `*.en.json`
+files it no longer writes and never touches `*.uk.json`.
 
 ### Fields
 

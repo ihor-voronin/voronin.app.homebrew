@@ -50,6 +50,8 @@ Tome of Heroes. Copyright 2022, Open Design; Authors Kelly Pawlik, Ben Mcfarland
 
 Vault of Magic. Copyright 2021 Open Design LLC; Authors Phillip Larwood, Jeff Lee, and Christopher Lockey.
 
+© Open Design LLC
+
 Critical Role: Tal’Dorei Campaign Setting is ©2017 Green Ronin Publishing, LLC. All rights reserved.
 
 Open5e.com Copyright 2019.
@@ -59,3 +61,5 @@ Ukrainian translation of the Open Game Content above, Copyright 2026, homebrew.v
 END OF LICENSE
 
 Джерело повідомлення SRD 5.1: https://github.com/open5e/open5e-api/blob/7d21c969d9290259a04ab678addc6c758f4ffa03/data/v1/wotc-srd/Document.json (поле `copyright`).
+
+Джерело повідомлення «© Open Design LLC» (Deep Magic Extended, Warlock Zine, Kobold Press Compilation; взято за рішенням власника від 2026-12-04): https://github.com/open5e/open5e-api/blob/7d21c969d9290259a04ab678addc6c758f4ffa03/data/v1/dmag-e/Document.json, …/data/v1/warlock/Document.json, …/data/v1/kp/Document.json (поле `copyright`; назви твору й року там немає).

@@ -13,6 +13,7 @@ to translate; a record whose parent is another Open5e record of the run has its 
   exception: it is another background, mapped as «<Name> (A5E)» (`A5E_RENAMED_SUFFIX`) with a note.
 - `skipped-dup`: another taken document has the same name; the one listed first in `INCLUDED` keeps it.
 - `unmappable`: the mapper cannot say it in homebrew's format (an unknown school, no level, …): listed with the reason.
+- `held`: it maps, but `HELD_OUT` keeps it out of the batches until the owner decides: listed with the reason.
 
 What the draft has no field for stays in the text (a reaction's trigger, an attunement's condition, per-level options
 when the book gives no higher-levels text); nothing is dropped without saying so in `tools/open5e/README.md`.
@@ -51,6 +52,7 @@ from tools.open5e.common import (
     DND_HAS,
     DND_NAMES,
     DND_PEOPLE,
+    HELD_OUT,
     INCLUDED,
     KINDS,
     OUT_DIR,
@@ -76,7 +78,7 @@ BATCH_SIZES = {"background": 20, "species": 20, "subclass": 10, CLASS: 1}
 #: An English draft may take half of the import's size limit: Ukrainian letters take two bytes in UTF-8.
 MAX_ENGLISH_BYTES = MAX_DRAFT_BYTES // 2
 
-STATUSES = ("mapped", "skipped-dnd", "skipped-dup", "unmappable")
+STATUSES = ("mapped", "skipped-dnd", "skipped-dup", "unmappable", "held")
 
 #: Two same-name records of different documents are one reprint (the later one skipped) when their texts are at
 #: least this alike (`difflib` ratio) and their key facts (level and school, type and rarity, prerequisite) agree;
@@ -1444,6 +1446,7 @@ def map_records(
     book: SpellBook | None = None
     for kind in KINDS:
         if kind.category not in PINNED_NAME_KINDS and book is None:
+            _hold(outcomes)
             _skip_duplicates(outcomes)
             book = SpellBook(wave1_spells(outcomes))
         records = [
@@ -1463,9 +1466,19 @@ def map_records(
                 )
             by_key.setdefault(outcome.key, outcome)
             outcomes.append(outcome)
+    _hold(outcomes)
     _skip_duplicates(outcomes)
     _drop_orphans(outcomes, by_key)
     return outcomes
+
+
+def _hold(outcomes: list[Outcome]) -> None:
+    """A mapped record `HELD_OUT` names is held out of the batches (before the reprint check, so it keeps no other
+    record out, and before wave 1's spells are listed, so no subclass names a held spell); one that does not map
+    keeps its own outcome."""
+    for outcome in outcomes:
+        if outcome.status == "mapped" and outcome.key in HELD_OUT:
+            outcome.status, outcome.reason, outcome.record, outcome.note = "held", HELD_OUT[outcome.key], None, ""
 
 
 def _drop_orphans(outcomes: list[Outcome], by_key: dict[str, Outcome]) -> None:
@@ -1792,24 +1805,67 @@ def load_dnd_names(path: Path) -> tuple[dict[str, dict[str, str]], str]:
 
 
 def write_batches(out_dir: Path, outcomes: Iterable[Outcome]) -> list[Path]:
-    """The mapped records as batch files; English batches no longer written are removed. The files written."""
-    by_file: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    """The mapped records as batch files; English batches no longer written are removed. The files written.
+
+    A batch's records stay in it (a batch may be translated, its `.uk.json` matched to it by `source_key`): a record
+    already in a `<document>-NNN.en.json` of its kind is written to that file again, one no longer mapped leaves it,
+    and a file left empty is removed. A record in none of them (a new one) goes to new files after the document's
+    last one, at most `BATCH_SIZE` (`BATCH_SIZES`) a file, even where it sorts before them or a batch has room. With
+    no batches yet this is the plain split: sorted by `source_key`, so the same input gives the same bytes; a re-run
+    over its own output too. Within a file the records are sorted by `source_key`."""
+    by_kind: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for outcome in outcomes:
         if outcome.status == "mapped" and outcome.record is not None:
-            by_file[outcome.category, outcome.document].append(outcome.record)
-    written: list[Path] = []
-    for (category, document), records in sorted(by_file.items()):
+            by_kind[outcome.category, outcome.document].append(outcome.record)
+    placed, last = _batch_membership(out_dir)
+    files: dict[Path, list[dict]] = defaultdict(list)
+    for (category, document), records in sorted(by_kind.items()):
         records.sort(key=lambda r: r["source_key"])
+        new = []
+        for record in records:
+            path = placed.get((category, document, record["source_key"]))
+            if path is None:
+                new.append(record)
+            else:
+                files[path].append(record)
         size = BATCH_SIZES.get(category, BATCH_SIZE)
-        for start in range(0, len(records), size):
-            path = out_dir / category / f"{document}-{start // size + 1:03d}.en.json"
-            write_json(path, {"records": records[start : start + size]})
-            written.append(path)
+        after = last.get((category, document), 0)
+        for start in range(0, len(new), size):
+            path = out_dir / category / f"{document}-{after + start // size + 1:03d}.en.json"
+            files[path] = new[start : start + size]
+    written: list[Path] = []
+    for path in sorted(files):
+        write_json(path, {"records": files[path]})
+        written.append(path)
     for category in CATEGORIES:
         for stale in sorted((out_dir / category).glob("*.en.json")):
-            if stale not in written:
+            if stale not in files:
                 stale.unlink()
     return written
+
+
+_BATCH_NAME = re.compile(r"(?P<document>.+)-(?P<number>\d{3})\.en\.json")
+
+
+def _batch_membership(out_dir: Path) -> tuple[dict[tuple[str, str, str], Path], dict[tuple[str, str], int]]:
+    """What the English batches under `out_dir` hold: the file of each (kind, document, source key), and each (kind,
+    document)'s last batch number (an emptied file's too, so a new file never takes the name of a removed one whose
+    translation may still lie beside it)."""
+    placed: dict[tuple[str, str, str], Path] = {}
+    last: dict[tuple[str, str], int] = {}
+    for category in CATEGORIES:
+        for path in sorted((out_dir / category).glob("*.en.json")):
+            match = _BATCH_NAME.fullmatch(path.name)
+            if match is None:
+                continue
+            document = match["document"]
+            last[category, document] = max(last.get((category, document), 0), int(match["number"]))
+            content = read_json(path)
+            records = content.get("records", []) if isinstance(content, dict) else []
+            for record in records:
+                if isinstance(record, dict) and isinstance(record.get("source_key"), str):
+                    placed.setdefault((category, document, record["source_key"]), path)
+    return placed, last
 
 
 def report(
@@ -1821,7 +1877,7 @@ def report(
     counts: dict[tuple[str, str], Counter] = defaultdict(Counter)
     for outcome in outcomes:
         counts[outcome.document, outcome.category][outcome.status] += 1
-    head = "| Document | Kind | Fetched | Mapped | Skipped (dnd-sheet) | Skipped (duplicate) | Unmappable |"
+    head = "| Document | Kind | Fetched | Mapped | Skipped (dnd-sheet) | Skipped (duplicate) | Unmappable | Held out |"
     lines = [
         "# Open5e import: mapping report",
         "",
@@ -1832,7 +1888,7 @@ def report(
         "## Counts",
         "",
         head,
-        "|---|---|---:|---:|---:|---:|---:|",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for category in CATEGORIES:
         for document in INCLUDED:
@@ -1849,6 +1905,7 @@ def report(
         ("skipped-dnd", "Skipped: dnd-sheet already has it"),
         ("skipped-dup", "Skipped: the same name in another taken document"),
         ("unmappable", "Unmappable"),
+        ("held", "Held out until the owner decides"),
     )
     for status, title in sections:
         found = [outcome for outcome in outcomes if outcome.status == status]

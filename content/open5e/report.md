@@ -6,47 +6,50 @@ Do not edit: run the mapper again.
 
 ## Counts
 
-| Document | Kind | Fetched | Mapped | Skipped (dnd-sheet) | Skipped (duplicate) | Unmappable |
-|---|---|---:|---:|---:|---:|---:|
-| deepm | spell | 515 | 511 | 4 | 0 | 0 |
-| toh | spell | 91 | 91 | 0 | 0 | 0 |
-| a5e-ag | spell | 371 | 55 | 316 | 0 | 0 |
-| spells-that-dont-suck | spell | 180 | 180 | 0 | 0 | 0 |
-| open5e | spell | 2 | 0 | 2 | 0 | 0 |
-| vom | item | 1063 | 1063 | 0 | 0 | 0 |
-| toh | feat | 13 | 13 | 0 | 0 | 0 |
-| tdcs | feat | 1 | 1 | 0 | 0 | 0 |
-| a5e-ag | feat | 59 | 59 | 0 | 0 | 0 |
-| toh | background | 19 | 19 | 0 | 0 | 0 |
-| tdcs | background | 5 | 4 | 0 | 0 | 1 |
-| a5e-ag | background | 21 | 21 | 0 | 0 | 0 |
-| a5e-ddg | background | 4 | 4 | 0 | 0 | 0 |
-| a5e-gpg | background | 2 | 2 | 0 | 0 | 0 |
-| open5e | background | 2 | 1 | 0 | 1 | 0 |
-| toh | species | 40 | 32 | 7 | 0 | 1 |
-| open5e | species | 1 | 0 | 1 | 0 | 0 |
-| a5e-ag | class | 1 | 0 | 0 | 0 | 1 |
-| toh | subclass | 76 | 70 | 0 | 0 | 6 |
-| tdcs | subclass | 4 | 4 | 0 | 0 | 0 |
-| a5e-ag | subclass | 3 | 0 | 0 | 0 | 3 |
-| open5e | subclass | 17 | 0 | 17 | 0 | 0 |
-| **all** | **spell** | **1159** | **837** | **322** | **0** | **0** |
-| **all** | **item** | **1063** | **1063** | **0** | **0** | **0** |
-| **all** | **feat** | **73** | **73** | **0** | **0** | **0** |
-| **all** | **background** | **53** | **51** | **0** | **1** | **1** |
-| **all** | **species** | **41** | **32** | **8** | **0** | **1** |
-| **all** | **class** | **1** | **0** | **0** | **0** | **1** |
-| **all** | **subclass** | **100** | **74** | **17** | **0** | **9** |
+| Document | Kind | Fetched | Mapped | Skipped (dnd-sheet) | Skipped (duplicate) | Unmappable | Held out |
+|---|---|---:|---:|---:|---:|---:|---:|
+| deepm | spell | 515 | 511 | 4 | 0 | 0 | 0 |
+| toh | spell | 91 | 91 | 0 | 0 | 0 | 0 |
+| a5e-ag | spell | 371 | 55 | 316 | 0 | 0 | 0 |
+| spells-that-dont-suck | spell | 180 | 180 | 0 | 0 | 0 | 0 |
+| open5e | spell | 2 | 0 | 2 | 0 | 0 | 0 |
+| deepmx | spell | 64 | 64 | 0 | 0 | 0 | 0 |
+| wz | spell | 43 | 43 | 0 | 0 | 0 | 0 |
+| kp | spell | 31 | 31 | 0 | 0 | 0 | 0 |
+| vom | item | 1063 | 1063 | 0 | 0 | 0 | 0 |
+| toh | feat | 13 | 13 | 0 | 0 | 0 | 0 |
+| tdcs | feat | 1 | 1 | 0 | 0 | 0 | 0 |
+| a5e-ag | feat | 59 | 59 | 0 | 0 | 0 | 0 |
+| toh | background | 19 | 19 | 0 | 0 | 0 | 0 |
+| tdcs | background | 5 | 4 | 0 | 0 | 1 | 0 |
+| a5e-ag | background | 21 | 21 | 0 | 0 | 0 | 0 |
+| a5e-ddg | background | 4 | 4 | 0 | 0 | 0 | 0 |
+| a5e-gpg | background | 2 | 2 | 0 | 0 | 0 | 0 |
+| open5e | background | 2 | 1 | 0 | 1 | 0 | 0 |
+| toh | species | 40 | 32 | 7 | 0 | 1 | 0 |
+| open5e | species | 1 | 0 | 1 | 0 | 0 | 0 |
+| a5e-ag | class | 1 | 0 | 0 | 0 | 1 | 0 |
+| toh | subclass | 76 | 73 | 0 | 0 | 3 | 0 |
+| tdcs | subclass | 4 | 4 | 0 | 0 | 0 | 0 |
+| a5e-ag | subclass | 3 | 0 | 0 | 0 | 3 | 0 |
+| open5e | subclass | 17 | 0 | 17 | 0 | 0 | 0 |
+| **all** | **spell** | **1297** | **975** | **322** | **0** | **0** | **0** |
+| **all** | **item** | **1063** | **1063** | **0** | **0** | **0** | **0** |
+| **all** | **feat** | **73** | **73** | **0** | **0** | **0** | **0** |
+| **all** | **background** | **53** | **51** | **0** | **1** | **1** | **0** |
+| **all** | **species** | **41** | **32** | **8** | **0** | **1** | **0** |
+| **all** | **class** | **1** | **0** | **0** | **0** | **1** | **0** |
+| **all** | **subclass** | **100** | **77** | **17** | **0** | **6** | **0** |
 
-## Batches (71 files)
+## Batches (77 files)
 
-- `content/open5e/spell/`: 23
+- `content/open5e/spell/`: 28
 - `content/open5e/item/`: 27
 - `content/open5e/feat/`: 4
 - `content/open5e/background/`: 7
 - `content/open5e/species/`: 2
 - `content/open5e/class/`: 0
-- `content/open5e/subclass/`: 8
+- `content/open5e/subclass/`: 9
 
 ## Skipped: dnd-sheet already has it (347)
 
@@ -412,7 +415,7 @@ Do not edit: run the mapper again.
 
 - `open5e_scoundrel` Scoundrel: a reprint of `toh_scoundrel` (toh), kept there: texts 85% alike, feature Urban Explorer
 
-## Unmappable (12)
+## Unmappable (9)
 
 ### background (1)
 
@@ -426,17 +429,18 @@ Do not edit: run the mapper again.
 
 - `a5e_marshal` Marshal: class mechanics not read without guessing: saving throws: Constitution, Wisdom in its data, Wisdom, Charisma in its text; multiclass requirements: not in Open5e's data; starting equipment: prose packages only
 
-### subclass (9)
+### subclass (6)
 
 - `a5e_gambling-general` Gambling General: its class `a5e_marshal` is not imported: class mechanics not read without guessing: saving throws: Constitution, Wisdom in its data, Wisdom, Charisma in its text; multiclass requirements: not in Open5e's data; starting equipment: prose packages only
 - `a5e_swift-strategist` Swift Strategist: its class `a5e_marshal` is not imported: class mechanics not read without guessing: saving throws: Constitution, Wisdom in its data, Wisdom, Charisma in its text; multiclass requirements: not in Open5e's data; starting equipment: prose packages only
 - `a5e_talented-tactician` Talented Tactician: its class `a5e_marshal` is not imported: class mechanics not read without guessing: saving throws: Constitution, Wisdom in its data, Wisdom, Charisma in its text; multiclass requirements: not in Open5e's data; starting equipment: prose packages only
 - `toh_animal-lords` Animal Lords: a spell table of 5 columns: Spell Level | Animal Lord Spells | Air Spells | Earth Spells | Water Spells
-- `toh_circle-of-bees` Circle of Bees: spells neither dnd-sheet nor wave 1 has: bombardment of stings
 - `toh_hunt-domain` Hunt Domain: spells neither dnd-sheet nor wave 1 has: bloodbound
-- `toh_mercy-domain` Mercy Domain: spells neither dnd-sheet nor wave 1 has: bardo
 - `toh_path-of-hellfire` Path of Hellfire: no features in Open5e's data
-- `toh_portal-domain` Portal Domain: spells neither dnd-sheet nor wave 1 has: pierce the veil
+
+## Held out until the owner decides (0)
+
+None.
 
 ## Imported although the name is shared (each keeps its own name) (23)
 
@@ -490,9 +494,13 @@ taken there. Nothing else gives classes: none either way, none on the card.
 | toh | 91 | 0 | 0 | 91 | 0 |
 | a5e-ag | 55 | 0 | 0 | 52 | 3 |
 | spells-that-dont-suck | 180 | 180 | 0 | 0 | 0 |
+| deepmx | 64 | 55 | 6 | 0 | 3 |
+| wz | 43 | 0 | 0 | 43 | 0 |
+| kp | 31 | 0 | 0 | 21 | 10 |
 
-### Class words v1 names that are no dnd-sheet class (not taken: 1)
+### Class words v1 names that are no dnd-sheet class (not taken: 2)
 
+- Anti-Paladin: `deepmx_borrowing`, `deepmx_risen-road`, `deepmx_strength-of-the-underworld`, `kp_delay-passing`, `kp_feed-the-worms`, `kp_wield-soul`
 - Herald: `a5e-ag_altered-strike`, `a5e-ag_arcane-muscles`, `a5e-ag_blood-writ-bargain`, `a5e-ag_calculated-retribution`, `a5e-ag_crushing-haymaker`, `a5e-ag_deadweight`, `a5e-ag_force-of-will`, `a5e-ag_mental-grip`, `a5e-ag_wind-up`
 
 ## Authors and source text
@@ -509,6 +517,9 @@ Authors as the cards show them: Open5e's, or `AUTHORS` (`common.py`) where the d
 - a5e-gpg: EN Publishing
 - spells-that-dont-suck: Omega Ankh and somanyrobots, with spells by KibblesTasty (`AUTHORS`)
 - open5e: Ean Moody and Open Source Contributors from github.com/open5e-api (`AUTHORS`)
+- deepmx: (none) (`AUTHORS`)
+- wz: Wolfgang Baur and others (`AUTHORS`)
+- kp: (none) (`AUTHORS`)
 
 Source text is kept verbatim, its typos and stray characters included (e.g. «modifications:g» in
 `spells-that-dont-suck_reanimation`): the translation leaves such slips out rather than translating them.

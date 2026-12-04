@@ -16,7 +16,12 @@
           "range": "Self",
           "components": "S, M",
           "duration": "Concentration, up to 1 hour",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, you can affect one additional creature for each slot level above 1st. The spell ends if you or any target of this spell attacks or casts a spell."
         },
         "mechanics": null,
@@ -26,7 +31,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_ambush"
@@ -58,7 +63,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_blood-strike"
@@ -90,7 +95,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_conjure-manabane-swarm"
@@ -112,7 +117,10 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "Permanent",
-          "classes": null,
+          "classes": [
+            "druid",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -122,7 +130,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_curse-of-formlessness"
@@ -154,7 +162,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_delay-passing"
@@ -186,7 +194,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_doom-of-ancient-decrepitude"
@@ -208,7 +216,10 @@
           "range": "120 feet",
           "components": "V, S, M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 4th level or higher, increase the depth of the pit by 10 feet for each slot level above 3rd."
         },
         "mechanics": null,
@@ -218,7 +229,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_doom-of-voracity"
@@ -250,7 +261,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_feed-the-worms"
@@ -272,7 +283,9 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 9th level or higher, its duration is concentration, up to 1 hour."
         },
         "mechanics": null,
@@ -282,7 +295,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_greater-ley-protection"
@@ -304,7 +317,10 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 5th level or higher, one additional creature can be targeted for each slot level above 4th."
         },
         "mechanics": null,
@@ -314,7 +330,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_hirvsths-call"
@@ -346,7 +362,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_incantation-of-lies-made-truth"
@@ -368,7 +384,9 @@
           "range": "100 feet",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -378,7 +396,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_jeweled-fissure"
@@ -400,7 +418,9 @@
           "range": "30 feet",
           "components": "V, S",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 7th level or higher, its duration is concentration, up to 1 hour."
         },
         "mechanics": null,
@@ -410,7 +430,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_lesser-ley-protection"
@@ -432,7 +452,9 @@
           "range": "Self",
           "components": "V, S",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -442,7 +464,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_ley-disturbance"
@@ -464,7 +486,9 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -474,7 +498,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_locate-red-portal"
@@ -506,7 +530,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_moons-respite"
@@ -528,7 +552,9 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -538,7 +564,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_morphic-flux"
@@ -560,7 +586,9 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -570,7 +598,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_open-red-portal"
@@ -592,7 +620,11 @@
           "range": "60 feet",
           "components": "V, S",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, increase the distance affected creatures are thrown into the air by 10 feet for each slot above 3rd."
         },
         "mechanics": null,
@@ -602,7 +634,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_peruns-doom"
@@ -624,7 +656,9 @@
           "range": "10 feet",
           "components": "V, S, M",
           "duration": "1 hour",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 6th level or higher, you can specify a destination up to 100 years in the past for each slot level beyond 5th."
         },
         "mechanics": null,
@@ -634,7 +668,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_reset-red-portal"
@@ -656,7 +690,10 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "1 minute",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "If the spell is cast with a 4th-level spell slot, it creates a +2 spear. A 6th-level spell slot creates a +3 spear."
         },
         "mechanics": null,
@@ -666,7 +703,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_sanguine-spear"
@@ -698,7 +735,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_scattered-images"
@@ -720,7 +757,9 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "Until dispelled",
-          "classes": null,
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -730,7 +769,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_seal-red-portal"
@@ -752,7 +791,10 @@
           "range": "Self",
           "components": "V, S, M (a pint of blood and a black sapphire worth at least 2,500 gp, which the spell consumes)",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -762,7 +804,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_selfish-wish"
@@ -784,7 +826,11 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -794,7 +840,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_shadow-spawn"
@@ -816,7 +862,12 @@
           "range": "60 feet",
           "components": "V, S, M",
           "duration": "10 minutes",
-          "classes": null,
+          "classes": [
+            "druid",
+            "ranger",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -826,7 +877,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_shadow-tree"
@@ -848,7 +899,14 @@
           "range": "Touch",
           "components": "S",
           "duration": "Until dispelled",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "ranger",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -858,7 +916,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_shadows-brand"
@@ -880,7 +938,10 @@
           "range": "Self",
           "components": "V, S, M",
           "duration": "3 rounds",
-          "classes": null,
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
           "at_higher_levels": "When you cast this spell using a spell slot of 3rd level or higher, the damage you take at the start of each of your turns and the bonus damage you do both increase by 1 for each slot level above 2nd, and the duration increases by 1 round for each slot level above 2nd."
         },
         "mechanics": null,
@@ -890,7 +951,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_stigmata-of-the-red-goddess"
@@ -912,7 +973,10 @@
           "range": "Touch",
           "components": "V, S, M",
           "duration": "Instantaneous",
-          "classes": null,
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -922,7 +986,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_the-black-gods-blessing"
@@ -954,7 +1018,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_wield-soul"
@@ -986,7 +1050,7 @@
         "document_key": "kp",
         "document_title": "Kobold Press Compilation",
         "publisher": "Kobold Press",
-        "authors": "Various",
+        "authors": "",
         "game_system": "5e-2014",
         "license": "OGL-1.0a",
         "url": "https://open5e.com/spells/kp_winged-spies"
