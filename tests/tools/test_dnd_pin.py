@@ -9,7 +9,7 @@ from tools import dnd_pin
 
 REPO = Path(__file__).parents[2]
 PINNED = REPO / "src" / "homebrew" / "authoring" / "domain" / "dnd_reference.json"
-DND_30FD265 = "30fd265ea6bf4767a529f1143b92b0e8a2f3a7c5"
+DND_F767EDB = "f767edbc9f2a0b71a158cdd27803521d4ef2bafd"
 REFERENCE = {
     "classes": ["cleric"],
     "labels": {"languages": {"common": "Загальна"}},
@@ -38,7 +38,7 @@ def test_the_pin_is_dnds_contract_reference_with_the_commit():
     pinned = json.loads(PINNED.read_text(encoding="utf-8"))
     contract = json.loads((repo_contract_dir() / "dnd-reference.json").read_text(encoding="utf-8"))
 
-    assert pinned.pop("dnd_sheet_commit") == DND_30FD265
+    assert pinned.pop("dnd_sheet_commit") == DND_F767EDB
     assert pinned == contract
 
 

@@ -82,6 +82,14 @@
     "feature",
     "starting_equipment"
    ],
+   "optional_background": {
+    "$comment": "Лише там, де книга їх дає. skill_choices — навички з переліку книги, як у класу: [{\"count\": 2, \"from\": [\"arcana\", …]}] (Haunted One, Investigator); skill_any їх не містить. languages_custom_any — мови на вибір із підказкою: [{\"count\": 1, \"text_uk\": \"одна екзотична мова\"}], до 60 символів; languages_any_standard їх не містить.",
+    "fields": [
+     "skill_choices",
+     "languages_custom",
+     "languages_custom_any"
+    ]
+   },
    "species_rules": {
     "$comment": "Підраса несе вже злиті числа батька (як у content/index): ability_fixed — разом із батьковими, own_ability_fixed — лише свої. Злиття — scripts/ingest/mechanics.py merge_standard: ability_fixed сумуються, списки об'єднуються, *_any додаються, darkvision — більший, ability_choice — батьків, якщо свого немає, size і speed — батькові, якщо своїх немає.",
     "subrace_of": "null | ключ виду dnd малими літерами (halfling) | homebrew/species/hb-xxxxxxxxxx"

@@ -68,14 +68,14 @@ def test_subclass_names_come_from_the_subclass_layer():
 
 
 def test_the_pin_names_its_dnd_commit():
-    assert dnd_reference._reference()["dnd_sheet_commit"] == "30fd265ea6bf4767a529f1143b92b0e8a2f3a7c5"
+    assert dnd_reference._reference()["dnd_sheet_commit"] == "f767edbc9f2a0b71a158cdd27803521d4ef2bafd"
 
 
 def test_the_mappers_names_are_pinned_at_the_same_commit():
     path = Path(__file__).parents[2] / "tools" / "open5e" / "dnd_names" / "names.json"
     names = json.loads(path.read_text(encoding="utf-8"))
 
-    assert names["dnd_sheet_commit"] == "30fd265ea6bf4767a529f1143b92b0e8a2f3a7c5"
+    assert names["dnd_sheet_commit"] == "f767edbc9f2a0b71a158cdd27803521d4ef2bafd"
 
 
 def test_background_names_come_from_the_background_layer():
