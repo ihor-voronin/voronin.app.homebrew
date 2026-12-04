@@ -120,8 +120,9 @@ def test_every_open5e_spell_has_a_cast_or_is_listed() -> None:
 
     assert other == OTHER_CAST
     counts = {cast: list(found.values()).count(cast) for cast in CASTS}
-    assert counts == {"action": 634, "bonus": 59, "reaction": 45, "longer": 95, "other": 4}
-    assert sum(counts.values()) == len(found) == 837
+    # 837 before the Kobold wave; deepmx, kp and wz (2026-12-04) add 138: 105 actions, 5 bonus, 3 reactions, 25 longer.
+    assert counts == {"action": 739, "bonus": 64, "reaction": 48, "longer": 120, "other": 4}
+    assert sum(counts.values()) == len(found) == 975
 
 
 def test_an_item_has_its_rarity_and_type_in_lower_case() -> None:
