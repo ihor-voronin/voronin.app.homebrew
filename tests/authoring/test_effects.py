@@ -222,8 +222,9 @@ BEFORE_EFFECTS = {
     "subspecies-from-editor.json": "d871e6d429ae21f18dae2d4dd1eda5ff85b5c74cd824c9888d6e84d896741a01",
     # open materials of wave 1 (spell, item, feat) and wave 2 (species, subclass); Accelerando's classes (bard) from
     # Open5e v1 since spell-classes (with none it built as 74e49e3b…), its Target line and material from the A5E SRD's
-    # spell chapter since the A5E spells wave (before it: 76c36b57…)
-    "spell/a5e-ag-001.uk.json:a5e-ag_accelerando": "5125bca60ca01eeac8d6fd4ddbc6467c2c4d3c549a1d429d85713ed15cbadabb",
+    # spell chapter since the A5E spells wave (before it: 76c36b57…), its Ukrainian text corrected by that wave's
+    # translation review (before it: 5125bca6…)
+    "spell/a5e-ag-001.uk.json:a5e-ag_accelerando": "bf16cc95c8286b92ace320c2b57740d3f4d0014c6d46e405b4a0bb2639d69261",
     "item/vom-001.uk.json:vom_aberrant-agreement": "f14a106c71df913ad17a09b79a93936ee19f8db2b268394abd116502c34caee9",
     "feat/a5e-ag-001.uk.json:a5e-ag_ace-driver": "d86b2db110fb11f283deb6af0cfb308e58872bb8bd75c1425b8bf169bd142429",
     "species/toh-001.uk.json:toh_alseid": "b21e5e541d4c486b0c348e019a0cce43e09310513e384cb145192af2b1d3ea94",
