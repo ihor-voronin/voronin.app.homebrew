@@ -472,6 +472,13 @@ def test_a_weapon_or_armor_base_item_gives_its_group_as_open5e_items_have_it():
     assert draft["data"]["group"] == "martial weapon"
 
 
+def test_a_base_item_the_type_line_names_wrong_takes_the_rules_texts():
+    # «Armor (chain shirt)», rules «similar to chain mail, except … Stealth»: chain mail, heavy (owner, 2026-12-05)
+    lines = item_lines("Osseous Plate", "Armor (chain shirt), rare (requires")
+    draft = item_draft(parse([line("Magic Items A–Z", size=20), *lines, line("Bones.")]).items[0])
+    assert (draft["data"]["base_item"], draft["data"]["group"]) == ("chain mail", "heavy armor")
+
+
 def test_an_attunement_condition_and_a_note_stay_in_the_text_and_a_renamed_item_keeps_its_slug():
     blocks = [
         line("Magic Items A–Z", size=20),

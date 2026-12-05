@@ -115,6 +115,12 @@ def base_item_group(item_type: str, base_item: str | None) -> str | None:
     return group if group and group.endswith(item_type) else None
 
 
+#: Base items the book's type line names wrong, by item name. Osseous Plate's line says «Armor (chain shirt)» but its
+#: rules «in all other ways similar to chain mail, except that you don't have disadvantage on Stealth checks»: only
+#: chain mail has that disadvantage to lift, so the rules text wins (owner, 2026-12-05).
+BASE_ITEM_FIXES = {"Osseous Plate": "chain mail"}
+
+
 def item_draft(item: RawItem, *, renamed: bool = False) -> dict:
     """The item's editor draft in English (`name_uk`, `text_uk` hold the English), or `TypeLineError`."""
     kind = parse_type_line(item.type_line)
@@ -127,13 +133,14 @@ def item_draft(item: RawItem, *, renamed: bool = False) -> dict:
     if item.crafting:  # crafting meta after the rules: the player reads the rule first (coordinator, 2026-12-04)
         paragraphs.append(item.crafting)
     name = item.name + (A5E_RENAMED_SUFFIX if renamed else "")
+    base_item = BASE_ITEM_FIXES.get(item.name, kind.base_item)
     data = {
         "item_type": kind.item_type,
         "rarity": kind.rarity,
         "magical": True,
         "attunement": kind.attunement,
-        "base_item": kind.base_item,
-        "group": base_item_group(kind.item_type, kind.base_item),
+        "base_item": base_item,
+        "group": base_item_group(kind.item_type, base_item),
         "cost": kind.cost,
         "weight": None,
         "armor_class": None,
