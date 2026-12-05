@@ -143,13 +143,14 @@ _DAMAGE_CONTEXT = re.compile(r"\bdamage\b|resistan|immun|vulnerab|\bweapons?\b|\
 
 #: What a spell's text names beyond an item's (`mechanics(text, extra=SPELL_EFFECTS)`): the saving throw's ability,
 #: a spell attack, half damage on a save, healing. Items are read without them, so their decisions stay as they were.
+#: The A5E SRD's stat line «Saving Throw: Dexterity halves» (at the head of an A5E spell's text) reads as the same.
 SPELL_EFFECTS = {
     **{
-        rf"{ability} (?:saving throws?|saves?)": f"save {ability}"
+        rf"{ability} (?:saving throws?|saves?)|saving throw:\s*{ability}": f"save {ability}"
         for ability in ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
     },
     r"(?:melee |ranged )?spell attacks?": "spell attack",
-    r"half as much damage|half (?:the )?damage": "half damage",
+    r"half as much damage|half (?:the )?damage|saving throw:\s*\w+\s+halves": "half damage",
     r"regains?": "healing",  # «regains hit points» (the number already read as `hp 5`)
 }
 

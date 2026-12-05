@@ -9,6 +9,23 @@ them. Open5e has none of A5E's magic items, so they come from the SRD's PDF. Des
 uv run python -m tools.a5esrd.map [--pdf var/a5esrd/raw/a5e_srd_18_enchanted_items.pdf] [--dnd-sheet ../dnd-sheet]
 ```
 
+It also reads the A5E SRD's spells and the Gate Pass Gazette's magic items (design:
+`docs/superpowers/specs/2026-12-05-a5e-spells-design.md`). Everything it writes, regenerated from the cached PDFs
+(`var/a5esrd/raw/`), Open5e's fetched records (`var/open5e/raw/`) and a dnd-sheet checkout (read-only), in this order;
+the same inputs give the same bytes:
+
+```sh
+uv run python -m tools.a5esrd.spell_fill                              # chapter 11 → tools/open5e/a5e_spell_fill.json, spell/a5e-ag-pdf.md
+uv run python -m tools.a5esrd.spell_dedupe --dnd-sheet ../dnd-sheet   # tools/open5e/a5e_spells.json, spell/a5e-ag-dedupe.md, spell/a5e-ddg-NNN.en.json
+uv run python -m tools.open5e.map                                     # the a5e-ag spells (completed) and every Open5e batch
+uv run python -m tools.a5esrd.map --dnd-sheet ../dnd-sheet            # item/a5e-tt-NNN, item/a5e-gpg-NNN and their dedupe reports
+```
+
+Batch ownership is per kind and document (`PARSED_BATCHES`, `tools/open5e/common.py`): this tool writes
+`item/a5e-tt-*`, `spell/a5e-ddg-*` and `item/a5e-gpg-*` and removes none but its own stale ones; the Open5e mapper
+writes everything else (the DDG's and the Gazette's backgrounds included) and never touches these
+(`write_batches(…, owned=…)`; a run refuses a record of a batch it does not own).
+
 Input: the cached PDF (`var/a5esrd/raw/`, git-ignored; download
 https://a5esrd.com/s/a5e_srd_18_enchanted_items.pdf there when it is missing) and a dnd-sheet checkout (read-only: its
 English item texts, for the same-name comparison). Output: `content/open5e/item/a5e-tt-NNN.en.json` and
@@ -69,6 +86,13 @@ Spirit-Trapping Camera, Useful Top Hat; issue 3 Cipher Sword, Circlet of the App
 Sovereign, Glory’s Glaive, Ring of Battered Courage. The chapter parses to the same items as before (checked against
 a dump of `parse(read_blocks(chapter 18))` and by `git status content/open5e/item` after a run of the mapper).
 
+`map.run_gazette` (run by `tools.a5esrd.map` after the chapter) maps them as the chapter's items, document `a5e-gpg`
+«Gate Pass Gazette» (`gazette_source`: the url is the item's issue's PDF), with the same same-name rule against
+dnd-sheet's items and the open items — A5E's magic items (`a5e-tt`) included, as they were taken first (the chapter's
+own comparison leaves both A5E documents out, so its decisions do not change). The type stays the book's (Ring of
+Battered Courage is a «Wondrous item»). Writes `content/open5e/item/a5e-gpg-NNN.en.json` and `a5e-gpg-dedupe.md`
+(decisions, then each issue's sections that are no items). 2026-12-05: all 15 new, none shares a name.
+
 ## The Dungeon Delver's Guide's spells (`spells.py`)
 
 `var/a5esrd/raw/A5E-SRD-DDG-1-Player-Options.pdf` (https://a5esrd.com/s/A5E-SRD-DDG-1-Player-Options.pdf), its part
@@ -92,6 +116,39 @@ and Conjure Aberration (6th) and Thunderbolt (4th) counting their higher levels 
 ```sh
 uv run python -m tools.a5esrd.spells [--json var/a5esrd/survey/parsed.json]  # what both parse to
 ```
+
+`RawSpell.open5e_record()` opens the text with the Target, Area and Saving Throw lines as bold run-ins
+(`tools.open5e.map.header_paragraph`, owner-side ruling 2026-12-05), as the `a5e-ag` spells get them; the parse itself
+keeps them as fields. `spell_dedupe.run_ddg` decides and writes the DDG's spells (below).
+
+## The Adventurer's Guide's spells: the A5E SRD's chapter 11 (`spells.py`, `spell_fill.py`)
+
+`var/a5esrd/raw/a5e_srd_11.pdf` (https://a5esrd.com/s/a5e_srd_11.pdf, 137 pages), its part «Spells» to the PDF's end,
+read by `spells.read_chapter_11` with the layout `CHAPTER_11` (the DDG's is `DDG`, unchanged): names 20 points (one
+26, one 16; any heading an italic level line follows; «Arcane Sword» set in the text's bold, `bold_names`), no class
+lists (each entry's «Classes:» line, A5E's Herald as the Paladin: `tools.open5e.map.CLASS_COUNTERPARTS`), first lines
+at 7 points (4 on pp. 107–122), the rest of a paragraph at the edge (a bold word there goes on), a hanging indent of
+14 for wrapped stat lines and «Rare: …» paragraphs, list items at 17. Until Components and Duration are read, a line
+that is no stat goes on the last one (a few wraps sit at the stats' indent), and a stat set in regular type is read
+(remarked). Slips read with a remark: «5h-level», «1st-level conjuration (…)» (the school out of its brackets),
+Haste's «transformation» (`SCHOOL_FIXES`), «V S», no Range line (Wish). Its tables are read (a «TABLE: …» caption
+line, or a first row, is a bold caption; a table without a header goes on the one before), and a conjured creature's
+stat block (from a line in bold capitals at the edge, `_stat_block`) reads as Conjure Aberration's does in the DDG:
+the name in bold capitals, its type in italics, bold-labelled lines, the abilities as a table, «**ACTIONS**», bold
+run-in actions. 370 spells read; Open5e's Guardian of Faith is
+not in the chapter.
+
+`spell_fill.py` (`uv run python -m tools.a5esrd.spell_fill`) matches each to Open5e's `a5e-ag` record by name and
+writes `tools/open5e/a5e_spell_fill.json` (`A5E_SPELL_FILL`: the PDF's target, area, saving throw, material text,
+cost, consumed, classes) and `content/open5e/spell/a5e-ag-pdf.md`: what was read with a remark, the names on one side
+only, and every field where the PDF says otherwise than Open5e (level, school, casting time, ritual, range,
+duration, concentration, V/S/M, the mechanics tokens of the text with its higher-levels text; the PDF's rare
+versions left out, Open5e has none). Where the two disagree on a rule the book wins (controller's ruling
+2026-12-05): its casting time, range, duration and component letters (set in the fill only where they disagree);
+its rules text where Open5e's lacks a rule (`PDF_TEXT`, each read by hand with the reason; `KEPT_TEXT`: the texts
+that only word the same rule otherwise, Open5e's kept); its tables and stat blocks Open5e's text lacks
+(`extras`). The rare versions are left out, as Open5e leaves them out (a rare version is a spell of its own, learned
+from a scroll or by research). A difference no ruling covers is listed as «not yet read by hand» (none now).
 
 ## Mapping and same-name items (`map.py`, `dedupe.py`)
 
@@ -129,8 +186,11 @@ with that item's English text — dnd-sheet's compendium texts, read in memory o
 
 `tests/tools/test_a5esrd.py`: inline text, type lines, the parser on hand-made lines and tables (the chapter's and
 the Gazette's layout), drafts and records, batches, the dedupe, the report, the license file; tests read the cached
-PDFs when they are there. `tests/tools/test_a5esrd_spells.py`: class lists, spell blocks, remarks and refusals, the
-Open5e record through `map_spell`; one test reads the cached DDG PDF.
+PDFs when they are there; the Gazette's records and report, the batch ownership per kind and document.
+`tests/tools/test_a5esrd_spells.py`: class lists, spell blocks, remarks and refusals, the Open5e record through
+`map_spell`, chapter 11's layout and slips; tests read the cached DDG and chapter 11 PDFs. `test_a5esrd_spell_fill.py`:
+the matching, the fill, the disagreements and the report on made-up records; the committed fill against the cached
+PDF. `test_a5esrd_spell_dedupe.py`: the comparison, the completed records, range minor, the DDG's decisions.
 
 ## A5E spells dnd-sheet has a name of (`spell_dedupe.py`)
 
@@ -141,19 +201,37 @@ uv run python -m tools.a5esrd.spell_dedupe --dnd-sheet ../dnd-sheet   # then: uv
 Open5e's `a5e-ag` (the Adventurer's Guide, 371 spells, `var/open5e/raw/spells/a5e-ag.json`) has 316 spells whose
 English name dnd-sheet has (as the Open5e mapper finds names: the pinned `tools/open5e/dnd_names/`, the SRD's renamed
 spells too). Each is compared with dnd-sheet's spell (`../dnd-sheet/content/compendium/*/spell.jsonl`, read-only and
-in memory only): the fields as fields (level, school, casting time, range, V/S/M, duration, concentration, ritual;
+in memory only): the fields as fields (level, school, casting time, range, V/S/M, duration, concentration, ritual,
+a material's price and consumption;
 dnd-sheet's first text line «3rd-level evocation» and its «At Higher Levels. When you cast this spell using a spell
 slot of …» are no mechanics) and the text with the higher-levels text through the items' reader (`dedupe.mechanics`
 with `extra=SPELL_EFFECTS`: saving throw abilities, spell attacks, half damage, healing; items are read without them,
-so their decisions are unchanged). Open5e's A5E records leave out the stat block's header (area, target, often the
-save) and every material's text, cost and consumption: what they do not say is no difference.
+so their decisions are unchanged; the A5E SRD's «Saving Throw: Dexterity halves» reads as a Dexterity save and half
+damage). The A5E records are first completed from the A5E SRD (`spell_fill`, as the mapper completes them), so the
+save, the area and the material count.
 
 The token comparison is triage only: all 316 were read by hand, both texts side by side (`REVIEWED`: kind and a
 one-line reason in our own words). `NEAR` — the same rules (wording, A5E's Supply bookkeeping, fatigue/strife for
 exhaustion, an expertise die for the same d4 are minor); `RANGE` — the same rules cast from another range (A5E puts
 ranges on 30/60/120-foot bands): taken unless `RANGE_IS_MINOR` (off: the brief counts range); `A5E` — other rules
-(other numbers, effects, scaling, casting time, duration, concentration, ritual, components, save). Writes
+(other numbers, effects, scaling, casting time, duration, concentration, ritual, components, save). A range-only
+difference is minor (`RANGE_IS_MINOR = True`, owner-side ruling 2026-12-05: A5E's range bands re-describe the same
+spell). A difference only in a material's price is minor too (`MATERIAL_PRICE_IS_MINOR = True`, controller's
+ruling 2026-12-05, as the items' prices do not count; a `PRICE` ruling): a material consumed or not, or one only
+one side needs, still counts. Writes
 `tools/open5e/a5e_spells.json` (Open5e key → `name`, `take`, `reason`; committed, read by the Open5e mapper) and
 `content/open5e/spell/a5e-ag-dedupe.md` (names and reasons only, counts at the top). 2026-12-05: 145 taken (122 other
-rules, 23 another range only), 171 skipped. Tests: `tests/tools/test_a5esrd_spell_dedupe.py` (made-up texts) and the
+rules, 23 another range only), 171 skipped; re-decided the same day with the completed records and range minor: 128
+taken, 188 skipped; then with the book's corrections (fields, texts, tables, stat blocks) and price minor: 125
+taken, 191 skipped (vs the first run: the 23 range-only ones and Plant Growth, range-only once its casting time is
+the book's, skipped; Hypnotic Pattern (another area), Magic Mouth and Rope Trick (a material consumed on one side
+only) taken; Prestidigitation stays taken, now as a bonus action; Magnificent Mansion, Resurrection and Scrying,
+taken in the second run on a price alone, stay skipped).
+
+The Dungeon Delver's Guide's spells are decided here too (`run_ddg`, the DDG PDF by default): each name (a rare
+spell's own spell's name too) is looked up in dnd-sheet's spells, the Adventurer's Guide's (taken or not) and the open
+batches; one that shares a name is ruled by hand (`DDG_REVIEWED`: Amber Prince’s Shocking Grasp is Shocking Grasp's
+rules, a near-duplicate, owner-side ruling), the rest are new. The taken ones (12) go to
+`content/open5e/spell/a5e-ddg-NNN.en.json` (document `a5e-ddg`, the PDF's url; classes from the book's lists), the
+decisions to the report's last section. Tests: `tests/tools/test_a5esrd_spell_dedupe.py` (made-up texts) and the
 mapper's in `tests/tools/test_open5e_map.py`.

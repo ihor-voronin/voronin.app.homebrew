@@ -1,81 +1,12 @@
 {
   "records": [
     {
-      "source_key": "a5e-ag_acid-arrow",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Acid Arrow (A5E)",
-        "name_en": "Acid Arrow (A5E)",
-        "text_uk": "A jet of acid streaks towards the target like a hissing, green arrow. Make a ranged spell attack.\n\nOn a hit the target takes 4d4 acid damage and 2d4 ongoing acid damage for 1 round. On a miss the target takes half damage.",
-        "data": {
-          "level": 2,
-          "school": "evocation",
-          "ritual": false,
-          "concentration": false,
-          "casting_time": "1 action",
-          "range": "120 feet",
-          "components": "V, S, M",
-          "duration": "Instantaneous",
-          "classes": [
-            "sorcerer",
-            "wizard"
-          ],
-          "at_higher_levels": "Increase this spell's initial and ongoing damage by 1d4 per slot level above 2nd."
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "a5e-ag",
-        "document_title": "Adventurer's Guide",
-        "publisher": "EN Publishing",
-        "authors": "EN Publishing",
-        "game_system": "a5e",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/a5e-ag_acid-arrow"
-      }
-    },
-    {
-      "source_key": "a5e-ag_aid",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Aid (A5E)",
-        "name_en": "Aid (A5E)",
-        "text_uk": "You draw upon divine power, imbuing the targets with fortitude. Until the spell ends, each target increases its hit point maximum and current hit points by 5.",
-        "data": {
-          "level": 2,
-          "school": "abjuration",
-          "ritual": false,
-          "concentration": false,
-          "casting_time": "1 action",
-          "range": "60 feet",
-          "components": "V, S, M",
-          "duration": "8 hours",
-          "classes": [
-            "cleric"
-          ],
-          "at_higher_levels": "The granted hit points increase by an additional 5 for each slot level above 2nd."
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "a5e-ag",
-        "document_title": "Adventurer's Guide",
-        "publisher": "EN Publishing",
-        "authors": "EN Publishing",
-        "game_system": "a5e",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/a5e-ag_aid"
-      }
-    },
-    {
       "source_key": "a5e-ag_alarm",
       "kind": "spell",
       "draft": {
         "name_uk": "Alarm (A5E)",
         "name_en": "Alarm (A5E)",
-        "text_uk": "You set an alarm against unwanted intrusion that alerts you whenever a creature of size Tiny or larger touches or enters the warded area. When you cast the spell, choose any number of creatures. These creatures don't set off the alarm.\n\nChoose whether the alarm is silent or audible. The silent alarm is heard in your mind if you are within 1 mile of the warded area and it awakens you if you are sleeping. An audible alarm produces a loud noise of your choosing for 10 seconds within 60 feet.",
+        "text_uk": "**Area:** Object or area up to 20-foot cube\n\nYou set an alarm against unwanted intrusion that alerts you whenever a creature of size Tiny or larger touches or enters the warded area. When you cast the spell, choose any number of creatures. These creatures don't set off the alarm.\n\nChoose whether the alarm is silent or audible. The silent alarm is heard in your mind if you are within 1 mile of the warded area and it awakens you if you are sleeping. An audible alarm produces a loud noise of your choosing for 10 seconds within 60 feet.",
         "data": {
           "level": 1,
           "school": "abjuration",
@@ -83,7 +14,7 @@
           "concentration": false,
           "casting_time": "1 minute",
           "range": "60 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (miniature trip wire)",
           "duration": "8 hours",
           "classes": [
             "artificer",
@@ -140,47 +71,12 @@
       }
     },
     {
-      "source_key": "a5e-ag_animate-dead",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Animate Dead (A5E)",
-        "name_en": "Animate Dead (A5E)",
-        "text_uk": "You animate a mortal's remains to become your undead servant.\n\nIf the spell is cast upon bones you create a skeleton, and if cast upon a corpse you choose to create a skeleton or a zombie. The Narrator has the undead's statistics.\n\nWhile it is within 60 feet you can use a bonus action to mentally command the undead. When you command multiple undead using this spell, you must give them all the same command. You may decide the action the undead takes and where it moves during its next turn, or you can issue a general command, such as guarding an area. If not given a command, the undead only defends itself. The undead continues to follow a command until its task is complete.\n\nThe undead is under your control for 24 hours, after which it stops obeying any commands. You must cast this spell on the undead before the spell ends to maintain control of it for another 24 hours.\n\nCasting the spell in this way reasserts control over up to 4 of your previously-animated undead instead of animating a new one.",
-        "data": {
-          "level": 3,
-          "school": "necromancy",
-          "ritual": false,
-          "concentration": false,
-          "casting_time": "1 minute",
-          "range": "Touch",
-          "components": "V, S, M",
-          "duration": "Instantaneous",
-          "classes": [
-            "cleric",
-            "wizard"
-          ],
-          "at_higher_levels": "You create or reassert control over 2 additional undead for each slot level above 3rd. When commanding more than 3 undead they make group attack rolls (see page 454 in Chapter 8: Combat)."
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "a5e-ag",
-        "document_title": "Adventurer's Guide",
-        "publisher": "EN Publishing",
-        "authors": "EN Publishing",
-        "game_system": "a5e",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/a5e-ag_animate-dead"
-      }
-    },
-    {
       "source_key": "a5e-ag_animate-objects",
       "kind": "spell",
       "draft": {
         "name_uk": "Animate Objects (A5E)",
         "name_en": "Animate Objects (A5E)",
-        "text_uk": "Objects come to life at your command just like you dreamt of when you were an apprentice! Choose up to 6 unattended nonmagical Small or Tiny objects. You may also choose larger objects; treat Medium objects as 2 objects, Large objects as 3 objects, and Huge objects as 6 objects. You can't animate objects larger than Huge.\n\nUntil the spell ends or a target is reduced to 0 hit points, you animate the targets and turn them into constructs under your control.\n\nEach construct has Constitution 10, Intelligence 3, Wisdom 3, and Charisma 1, as well as a flying speed of 30 feet and the ability to hover (if securely fastened to something larger, it has a Speed of 0), and blindsight to a range of 30 feet (blind beyond that distance). Otherwise a construct's statistics are determined by its size.\n\nIf you animate 4 or more Small or Tiny objects, instead of controlling each construct individually they function as a construct swarm. Add together all swarm's total hit points. Attacks against a construct swarm deal half damage. The construct swarm reverts to individual constructs when it is reduced to 15 hit points or less.\n\nYou can use a bonus action to mentally command any construct made with this spell while it is within 500 feet. When you command multiple constructs using this spell, you may simultaneously give them all the same command. You decide the action the construct takes and where it moves during its next turn, or you can issue a general command, such as guarding an area. Without commands the construct only defends itself. The construct continues to follow a command until its task is complete.\n\nWhen you command a construct to attack, it makes a single slam melee attack against a creature within 5 feet of it. On a hit the construct deals bludgeoning, piercing, or slashing damage appropriate to its shape.\n\nWhen the construct drops to 0 hit points, any excess damage carries over to its normal object form.",
+        "text_uk": "**Target:** Up to six unattended nonmagical objects\n\nObjects come to life at your command just like you dreamt of when you were an apprentice! Choose up to 6 unattended nonmagical Small or Tiny objects. You may also choose larger objects; treat Medium objects as 2 objects, Large objects as 3 objects, and Huge objects as 6 objects. You can't animate objects larger than Huge.\n\nUntil the spell ends or a target is reduced to 0 hit points, you animate the targets and turn them into constructs under your control.\n\nEach construct has Constitution 10, Intelligence 3, Wisdom 3, and Charisma 1, as well as a flying speed of 30 feet and the ability to hover (if securely fastened to something larger, it has a Speed of 0), and blindsight to a range of 30 feet (blind beyond that distance). Otherwise a construct's statistics are determined by its size.\n\nIf you animate 4 or more Small or Tiny objects, instead of controlling each construct individually they function as a construct swarm. Add together all swarm's total hit points. Attacks against a construct swarm deal half damage. The construct swarm reverts to individual constructs when it is reduced to 15 hit points or less.\n\nYou can use a bonus action to mentally command any construct made with this spell while it is within 500 feet. When you command multiple constructs using this spell, you may simultaneously give them all the same command. You decide the action the construct takes and where it moves during its next turn, or you can issue a general command, such as guarding an area. Without commands the construct only defends itself. The construct continues to follow a command until its task is complete.\n\nWhen you command a construct to attack, it makes a single slam melee attack against a creature within 5 feet of it. On a hit the construct deals bludgeoning, piercing, or slashing damage appropriate to its shape.\n\nWhen the construct drops to 0 hit points, any excess damage carries over to its normal object form.\n\n**Table: Animate Objects**\n\n| Size | HP | AC | Attack | Str | Dex |\n|---|---|---|---|---|---|\n| Tiny | 5 | 14 | +6 to hit, 1d4 – 3 damage | 4 | 18 |\n| Small | 10 | 12 | +4 to hit, 1d6 – 2 damage | 6 | 14 |\n| Swarm of Tiny and Small | varies | 13 | +5 to hit, 2d6 damage (1d6 damage if bloodied) | 5 | 16 |\n| Medium | 20 | 11 | +3 to hit, 1d8 damage | 10 | 12 |\n| Large | 40 | 10 | +4 to hit, 2d8 + 2 damage | 14 | 10 |\n| Huge | 80 | 8 | +6 to hit, 2d12 + 4 damage | 18 | 6 |",
         "data": {
           "level": 5,
           "school": "transmutation",
@@ -212,41 +108,6 @@
       }
     },
     {
-      "source_key": "a5e-ag_arcane-eye",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Arcane Eye (A5E)",
-        "name_en": "Arcane Eye (A5E)",
-        "text_uk": "Until the spell ends, you create an invisible, floating magical eye that hovers in the air and sends you visual information. The eye has normal vision, darkvision to a range of 30 feet, and it can look in every direction.\n\nYou can use an action to move the eye up to 30 feet in any direction as long as it remains on the same plane of existence. The eye can pass through openings as small as 1 inch across but otherwise its movement is blocked by solid barriers.",
-        "data": {
-          "level": 4,
-          "school": "divination",
-          "ritual": false,
-          "concentration": true,
-          "casting_time": "1 action",
-          "range": "60 feet",
-          "components": "V, S, M",
-          "duration": "Concentration, up to 1 hour",
-          "classes": [
-            "artificer",
-            "wizard"
-          ],
-          "at_higher_levels": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "a5e-ag",
-        "document_title": "Adventurer's Guide",
-        "publisher": "EN Publishing",
-        "authors": "EN Publishing",
-        "game_system": "a5e",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/a5e-ag_arcane-eye"
-      }
-    },
-    {
       "source_key": "a5e-ag_arcane-hand",
       "kind": "spell",
       "draft": {
@@ -260,7 +121,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "120 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (gauntlet inlaid with copper tracery)",
           "duration": "Concentration, up to 1 minute",
           "classes": [
             "wizard"
@@ -286,7 +147,7 @@
       "draft": {
         "name_uk": "Arcane Lock (A5E)",
         "name_en": "Arcane Lock (A5E)",
-        "text_uk": "The target is sealed to all creatures except those you designate (who can open the object normally). Alternatively, you may choose a password that suppresses this spell for 1 minute when it is spoken within 5 feet of the target. The spell can also be suppressed for 10 minutes by casting _knock_ on the target. Otherwise, the target cannot be opened normally and it is more difficult to break or force open, increasing the DC to break it or pick any locks on it by 10 (minimum DC 20).",
+        "text_uk": "**Target:** Closed entryway or container\n\nThe target is sealed to all creatures except those you designate (who can open the object normally). Alternatively, you may choose a password that suppresses this spell for 1 minute when it is spoken within 5 feet of the target. The spell can also be suppressed for 10 minutes by casting _knock_ on the target. Otherwise, the target cannot be opened normally and it is more difficult to break or force open, increasing the DC to break it or pick any locks on it by 10 (minimum DC 20).",
         "data": {
           "level": 2,
           "school": "abjuration",
@@ -294,8 +155,8 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Touch",
-          "components": "V, S, M",
-          "duration": "Permanent",
+          "components": "V, S, M (gold dust worth at least 25 gold, consumed by the spell)",
+          "duration": "Until dispelled or the target is broken",
           "classes": [
             "artificer",
             "wizard"
@@ -321,7 +182,7 @@
       "draft": {
         "name_uk": "Arcanist's Magic Aura (A5E)",
         "name_en": "Arcanist's Magic Aura (A5E)",
-        "text_uk": "You craft an illusion to deceive others about the target's true magical properties.\n\nChoose one or both of the following effects. When cast upon the same target with the same effect for 30 successive days, it lasts until it is dispelled.\n\n* **False Aura:** A magical target appears nonmagical, a nonmagical target appears magical, or you change a target's magical aura so that it appears to belong to a school of magic of your choosing. Additionally, you can choose to make the false magic apparent to any creature that handles the item.\n* **Masking Effect:** Choose a creature type. Spells and magical effects that detect creature types (such as a herald's Divine Sense or the trigger of a symbol spell) treat the target as if it were a creature of that type. Additionally, you can choose to mask the target's alignment trait (if it has one).",
+        "text_uk": "**Target:** Willing creature or an unattended object\n\nYou craft an illusion to deceive others about the target's true magical properties.\n\nChoose one or both of the following effects. When cast upon the same target with the same effect for 30 successive days, it lasts until it is dispelled.\n\n* **False Aura:** A magical target appears nonmagical, a nonmagical target appears magical, or you change a target's magical aura so that it appears to belong to a school of magic of your choosing. Additionally, you can choose to make the false magic apparent to any creature that handles the item.\n* **Masking Effect:** Choose a creature type. Spells and magical effects that detect creature types (such as a herald's Divine Sense or the trigger of a symbol spell) treat the target as if it were a creature of that type. Additionally, you can choose to mask the target's alignment trait (if it has one).",
         "data": {
           "level": 2,
           "school": "illusion",
@@ -329,9 +190,11 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Touch",
-          "components": "V, S, M",
-          "duration": "24 hours",
-          "classes": null,
+          "components": "V, S, M (small patch of silk)",
+          "duration": "24 hours (or until dispelled; see below)",
+          "classes": [
+            "wizard"
+          ],
           "at_higher_levels": "When cast using a 6th-level spell slot or higher the effects last until dispelled with a bonus action."
         },
         "mechanics": null,
@@ -348,42 +211,6 @@
       }
     },
     {
-      "source_key": "a5e-ag_astral-projection",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Astral Projection (A5E)",
-        "name_en": "Astral Projection (A5E)",
-        "text_uk": "Until the spell ends, the targets leave their material bodies (unconscious and in a state of suspended animation, not aging or requiring food or air) and project astral forms that resemble their mortal forms in nearly all ways, keeping their game statistics and possessions.\n\nWhile in this astral form you trail a tether, a silvery-white cord that sprouts from between your shoulder blades and fades into immateriality a foot behind you. As long as the tether remains intact you can find your way back to your material body. When it is cut—which requires an effect specifically stating that it cuts your tether —your soul and body are separated and you immediately die. Damage against and other effects on your astral form have no effect on your material body either during this spell or after its duration ends. Your astral form travels freely through the Astral Plane and can pass through interplanar portals on the Astral Plane leading to any other plane. When you enter a new plane or return to the plane you were on when casting this spell, your material body and possessions are transported along the tether, allowing you to return fully intact with all your gear as you enter the new plane.\n\nThe spell ends for all targets when you use an action to dismiss it, for an individual target when a successful dispel magic is cast upon its astral form or material body, or when either its material body or its astral form drops to 0 hit points. When the spell ends for a target and the tether is intact, the tether pulls the target's astral form back to its material body, ending the suspended animation.\n\nIf the spell ends for you prematurely, other targets remain in their astral forms and must find their own way back to their bodies (usually by dropping to 0 hit points).",
-        "data": {
-          "level": 9,
-          "school": "necromancy",
-          "ritual": false,
-          "concentration": false,
-          "casting_time": "1 hour",
-          "range": "Touch",
-          "components": "V, S, M",
-          "duration": "Special",
-          "classes": [
-            "cleric",
-            "warlock",
-            "wizard"
-          ],
-          "at_higher_levels": null
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "a5e-ag",
-        "document_title": "Adventurer's Guide",
-        "publisher": "EN Publishing",
-        "authors": "EN Publishing",
-        "game_system": "a5e",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/a5e-ag_astral-projection"
-      }
-    },
-    {
       "source_key": "a5e-ag_augury",
       "kind": "spell",
       "draft": {
@@ -397,7 +224,7 @@
           "concentration": false,
           "casting_time": "1 minute",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (divinatory items worth at least 25 gold)",
           "duration": "Instantaneous",
           "classes": [
             "cleric"
@@ -423,7 +250,7 @@
       "draft": {
         "name_uk": "Awaken (A5E)",
         "name_en": "Awaken (A5E)",
-        "text_uk": "You impart sentience in the target, granting it an Intelligence of 10 and proficiency in a language you know. A plant targeted by this spell gains the ability to move, as well as senses identical to those of a human. The Narrator assigns awakened plant statistics (such as an awakened shrub or awakened tree).\n\nThe target is charmed by you for 30 days or until you or your companions harm it. Depending on how you treated the target while it was charmed, when the condition ends the awakened creature may choose to remain friendly to you.",
+        "text_uk": "**Target:** Huge or smaller beast or plant with Intelligence 3 or less\n\nYou impart sentience in the target, granting it an Intelligence of 10 and proficiency in a language you know. A plant targeted by this spell gains the ability to move, as well as senses identical to those of a human. The Narrator assigns awakened plant statistics (such as an awakened shrub or awakened tree).\n\nThe target is charmed by you for 30 days or until you or your companions harm it. Depending on how you treated the target while it was charmed, when the condition ends the awakened creature may choose to remain friendly to you.",
         "data": {
           "level": 5,
           "school": "transmutation",
@@ -431,7 +258,7 @@
           "concentration": false,
           "casting_time": "8 hours",
           "range": "Touch",
-          "components": "V, S, M",
+          "components": "V, S, M (an intricately carved agate worth at least 1,000 gold, consumed by the spell)",
           "duration": "Instantaneous",
           "classes": [
             "bard",
@@ -458,7 +285,7 @@
       "draft": {
         "name_uk": "Banishment (A5E)",
         "name_en": "Banishment (A5E)",
-        "text_uk": "You employ sheer force of will to make reality question the existence of a nearby creature, causing them to warp visibly in front of you.\n\nUntil the spell ends, a target native to your current plane is banished to a harmless demiplane and incapacitated. At the end of the duration the target reappears in the space it left (or the nearest unoccupied space). A target native to a different plane is instead banished to its native plane.\n\nAt the end of each of its turns, a banished creature can repeat the saving throw with a -1 penalty for each round it has spent banished, returning on a success. If the spell ends before its maximum duration, the target reappears in the space it left (or the nearest unoccupied space) but otherwise a target native to a different plane doesn't return.",
+        "text_uk": "**Target:** One creature\n**Saving Throw:** Charisma negates\n\nYou employ sheer force of will to make reality question the existence of a nearby creature, causing them to warp visibly in front of you.\n\nUntil the spell ends, a target native to your current plane is banished to a harmless demiplane and incapacitated. At the end of the duration the target reappears in the space it left (or the nearest unoccupied space). A target native to a different plane is instead banished to its native plane.\n\nAt the end of each of its turns, a banished creature can repeat the saving throw with a -1 penalty for each round it has spent banished, returning on a success. If the spell ends before its maximum duration, the target reappears in the space it left (or the nearest unoccupied space) but otherwise a target native to a different plane doesn't return.",
         "data": {
           "level": 4,
           "school": "abjuration",
@@ -466,10 +293,11 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "60 feet",
-          "components": "V, S, M",
-          "duration": "Concentration, up to 1d4+2 rounds",
+          "components": "V, S, M (an item worth at least 2 gold the target finds distasteful, consumed by the spell)",
+          "duration": "Concentration, up to 1d4+2 rounds; the Narrator rolls in secret",
           "classes": [
             "cleric",
+            "paladin",
             "sorcerer",
             "warlock",
             "wizard"
@@ -495,7 +323,7 @@
       "draft": {
         "name_uk": "Barkskin (A5E)",
         "name_en": "Barkskin (A5E)",
-        "text_uk": "The target's skin takes on the texture and appearance of bark, increasing its AC to 16 (unless its AC is already higher).",
+        "text_uk": "**Target:** One willing creature\n\nThe target's skin takes on the texture and appearance of bark, increasing its AC to 16 (unless its AC is already higher).",
         "data": {
           "level": 2,
           "school": "transmutation",
@@ -503,7 +331,7 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Touch",
-          "components": "V, S, M",
+          "components": "V, S, M (strip of bark)",
           "duration": "1 hour",
           "classes": [
             "druid"
@@ -529,7 +357,7 @@
       "draft": {
         "name_uk": "Bestow Curse (A5E)",
         "name_en": "Bestow Curse (A5E)",
-        "text_uk": "Choose one of the following:\n\n* Select one ability score; the target has disadvantage on ability checks and saving throws using that ability score.\n* The target makes attack rolls against you with disadvantage.\n* Each turn, the target loses its action unless it succeeds a Wisdom saving throw at the start of its turn.\n* Your attacks and spells deal an additional 1d8 necrotic damage against the target.\n\nA curse lasts until the spell ends. At the Narrator's discretion you may create a different curse effect with this spell so long as it is weaker than the options above.\n\nA _remove curse_ spell ends the effect if the spell slot used to cast it is equal to or greater than the spell slot used to cast _bestow curse_.",
+        "text_uk": "**Target:** One creature\n**Saving Throw:** Wisdom negates\n\nChoose one of the following:\n\n* Select one ability score; the target has disadvantage on ability checks and saving throws using that ability score.\n* The target makes attack rolls against you with disadvantage.\n* Each turn, the target loses its action unless it succeeds a Wisdom saving throw at the start of its turn.\n* Your attacks and spells deal an additional 1d8 necrotic damage against the target.\n\nA curse lasts until the spell ends. At the Narrator's discretion you may create a different curse effect with this spell so long as it is weaker than the options above.\n\nA _remove curse_ spell ends the effect if the spell slot used to cast it is equal to or greater than the spell slot used to cast _bestow curse_.",
         "data": {
           "level": 3,
           "school": "necromancy",
@@ -565,7 +393,7 @@
       "draft": {
         "name_uk": "Black Tentacles (A5E)",
         "name_en": "Black Tentacles (A5E)",
-        "text_uk": "Writhing black tentacles fill the ground within the area turning it into difficult terrain. When a creature starts its turn in the area or enters the area for the first time on its turn, it takes 3d6 bludgeoning damage and is restrained by the tentacles unless it succeeds on a Dexterity saving throw. A creature that starts its turn restrained by the tentacles takes 3d6 bludgeoning damage.\n\nA restrained creature can use its action to make an Acrobatics or Athletics check against the spell save DC, freeing itself on a success.",
+        "text_uk": "**Area:** 20-foot square\n**Saving Throw:** Special\n\nWrithing black tentacles fill the ground within the area turning it into difficult terrain. When a creature starts its turn in the area or enters the area for the first time on its turn, it takes 3d6 bludgeoning damage and is restrained by the tentacles unless it succeeds on a Dexterity saving throw. A creature that starts its turn restrained by the tentacles takes 3d6 bludgeoning damage.\n\nA restrained creature can use its action to make an Acrobatics or Athletics check against the spell save DC, freeing itself on a success.",
         "data": {
           "level": 4,
           "school": "conjuration",
@@ -573,7 +401,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "60 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (piece of giant octopus or giant squid tentacle)",
           "duration": "Concentration, up to 1 minute",
           "classes": [
             "wizard"
@@ -599,7 +427,7 @@
       "draft": {
         "name_uk": "Blade Barrier (A5E)",
         "name_en": "Blade Barrier (A5E)",
-        "text_uk": "You create a wall of slashing blades. The wall can be up to 20 feet high and 5 feet thick, and can either be a straight wall up to 100 feet long or a ringed wall of up to 60 feet in diameter. The wall provides three-quarters cover and its area is difficult terrain.\n\nWhen a creature starts its turn within the wall's area or enters the wall's area for the first time on a turn, it makes a Dexterity saving throw, taking 6d10 slashing damage on a failed save, or half as much on a successful save.",
+        "text_uk": "**Area:** Wall, varies\n**Saving Throw:** Special\n\nYou create a wall of slashing blades. The wall can be up to 20 feet high and 5 feet thick, and can either be a straight wall up to 100 feet long or a ringed wall of up to 60 feet in diameter. The wall provides three-quarters cover and its area is difficult terrain.\n\nWhen a creature starts its turn within the wall's area or enters the wall's area for the first time on a turn, it makes a Dexterity saving throw, taking 6d10 slashing damage on a failed save, or half as much on a successful save.",
         "data": {
           "level": 6,
           "school": "evocation",
@@ -664,46 +492,12 @@
       }
     },
     {
-      "source_key": "a5e-ag_call-lightning",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Call Lightning (A5E)",
-        "name_en": "Call Lightning (A5E)",
-        "text_uk": "A 60-foot radius storm cloud that is 10 feet high appears in a space 100 feet above you. If there is not a point in the air above you that the storm cloud could appear, the spell fails (such as if you are in a small cavern or indoors).\n\nOn the round you cast it, and as an action on subsequent turns until the spell ends, you can call down a bolt of lightning to a point directly beneath the cloud. Each creature within 5 feet of the point makes a Dexterity saving throw, taking 3d10 lightning damage on a failed save or half as much on a successful one.\n\nIf you are outdoors in a storm when you cast this spell, you take control of the storm instead of creating a new cloud and the spell's damage is increased by 1d10.",
-        "data": {
-          "level": 3,
-          "school": "conjuration",
-          "ritual": false,
-          "concentration": true,
-          "casting_time": "1 action",
-          "range": "100 feet",
-          "components": "V, S",
-          "duration": "Concentration, up to 10 minutes",
-          "classes": [
-            "druid"
-          ],
-          "at_higher_levels": "The damage increases by 1d10 for each slot level above 3rd."
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "a5e-ag",
-        "document_title": "Adventurer's Guide",
-        "publisher": "EN Publishing",
-        "authors": "EN Publishing",
-        "game_system": "a5e",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/a5e-ag_call-lightning"
-      }
-    },
-    {
       "source_key": "a5e-ag_calm-emotions",
       "kind": "spell",
       "draft": {
         "name_uk": "Calm Emotions (A5E)",
         "name_en": "Calm Emotions (A5E)",
-        "text_uk": "Strong and harmful emotions are suppressed within the area. You can choose which of the following two effects to apply to each target of this spell.\n\n* Suppress the charmed or frightened conditions, though they resume when the spell ends (time spent suppressed counts against a condition's duration).\n* Suppress hostile feelings towards creatures of your choice until the spell ends. This suppression ends if a target is attacked or sees its allies being attacked. Targets act normally when the spell ends.",
+        "text_uk": "**Area:** 20-foot radius sphere\n**Saving Throw:** Charisma negates\n\nStrong and harmful emotions are suppressed within the area. You can choose which of the following two effects to apply to each target of this spell.\n\n* Suppress the charmed or frightened conditions, though they resume when the spell ends (time spent suppressed counts against a condition's duration).\n* Suppress hostile feelings towards creatures of your choice until the spell ends. This suppression ends if a target is attacked or sees its allies being attacked. Targets act normally when the spell ends.",
         "data": {
           "level": 2,
           "school": "enchantment",
@@ -738,7 +532,7 @@
       "draft": {
         "name_uk": "Ceremony (A5E)",
         "name_en": "Ceremony (A5E)",
-        "text_uk": "You perform a religious ceremony during the casting time of this spell. When you cast the spell, you choose one of the following effects, any targets of which must be within range during the entire casting.\n\n* **Funeral:** You bless one or more corpses, acknowledging their transition away from this world. For the next week, they cannot become undead by any means short of a wish spell. This benefit lasts indefinitely regarding undead of CR 1/4 or less. A corpse can only benefit from this effect once.\n* **Guide the Passing:** You bless one or more creatures within range for their passage into the next life. For the next 7 days, their souls cannot be trapped or captured by any means short of a wish spell. Once a creature benefits from this effect, it can't do so again until it has been restored to life.\n* **Offering:** The gifts of the faithful are offered to the benefit of the gods and the community. Choose one skill or tool proficiency and target a number of creatures equal to your proficiency bonus that are within range. When a target makes an ability check using the skill or tool within the next week, it can choose to use this benefit to gain an expertise die on the check. A creature can be targeted by this effect no more than once per week.\n* **Purification:** A creature you touch is washed with your spiritual energy. Choose one disease or possession effect on the target. If the save DC for that effect is equal to or lower than your spell save DC, the effect ends.\n* **Rite of Passage:** You shepherd one or more creatures into the next phase of life, such as in a child dedication, coming of age, marriage, or conversion ceremony. These creatures gain inspiration. A creature can benefit from this effect no more than once per year.",
+        "text_uk": "**Target:** One or more corpses or creatures\n\nYou perform a religious ceremony during the casting time of this spell. When you cast the spell, you choose one of the following effects, any targets of which must be within range during the entire casting.\n\n* **Funeral:** You bless one or more corpses, acknowledging their transition away from this world. For the next week, they cannot become undead by any means short of a wish spell. This benefit lasts indefinitely regarding undead of CR 1/4 or less. A corpse can only benefit from this effect once.\n* **Guide the Passing:** You bless one or more creatures within range for their passage into the next life. For the next 7 days, their souls cannot be trapped or captured by any means short of a wish spell. Once a creature benefits from this effect, it can't do so again until it has been restored to life.\n* **Offering:** The gifts of the faithful are offered to the benefit of the gods and the community. Choose one skill or tool proficiency and target a number of creatures equal to your proficiency bonus that are within range. When a target makes an ability check using the skill or tool within the next week, it can choose to use this benefit to gain an expertise die on the check. A creature can be targeted by this effect no more than once per week.\n* **Purification:** A creature you touch is washed with your spiritual energy. Choose one disease or possession effect on the target. If the save DC for that effect is equal to or lower than your spell save DC, the effect ends.\n* **Rite of Passage:** You shepherd one or more creatures into the next phase of life, such as in a child dedication, coming of age, marriage, or conversion ceremony. These creatures gain inspiration. A creature can benefit from this effect no more than once per year.",
         "data": {
           "level": 1,
           "school": "evocation",
@@ -746,10 +540,11 @@
           "concentration": false,
           "casting_time": "1 hour",
           "range": "30 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (25 gold worth of incense, consumed by the spell)",
           "duration": "Instantaneous",
           "classes": [
-            "cleric"
+            "cleric",
+            "paladin"
           ],
           "at_higher_levels": null
         },
@@ -767,85 +562,12 @@
       }
     },
     {
-      "source_key": "a5e-ag_chain-lightning",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Chain Lightning (A5E)",
-        "name_en": "Chain Lightning (A5E)",
-        "text_uk": "You fire a bolt of electricity at the primary target that deals 10d8 lightning damage. Electricity arcs to up to 3 additional targets you choose that are within 30 feet of the primary target.",
-        "data": {
-          "level": 6,
-          "school": "evocation",
-          "ritual": false,
-          "concentration": false,
-          "casting_time": "1 action",
-          "range": "120 feet",
-          "components": "V, S, M",
-          "duration": "Instantaneous",
-          "classes": [
-            "sorcerer",
-            "wizard"
-          ],
-          "at_higher_levels": "An extra arc leaps from the primary target to an additional target for each slot level above 6th."
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "a5e-ag",
-        "document_title": "Adventurer's Guide",
-        "publisher": "EN Publishing",
-        "authors": "EN Publishing",
-        "game_system": "a5e",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/a5e-ag_chain-lightning"
-      }
-    },
-    {
-      "source_key": "a5e-ag_charm-monster",
-      "kind": "spell",
-      "draft": {
-        "name_uk": "Charm Monster (A5E)",
-        "name_en": "Charm Monster (A5E)",
-        "text_uk": "You only require line of sight to the target (not line of effect) and it has advantage on its saving throw to resist the spell if you or your companions are fighting it. Until the spell ends, the target is charmed by you and friendly towards you.\n\nThe spell ends if you or your companions do anything harmful towards the target. The target knows it was charmed by you when the spell ends.",
-        "data": {
-          "level": 4,
-          "school": "enchantment",
-          "ritual": false,
-          "concentration": false,
-          "casting_time": "1 action",
-          "range": "60 feet",
-          "components": "V, S",
-          "duration": "1 hour",
-          "classes": [
-            "bard",
-            "druid",
-            "sorcerer",
-            "warlock",
-            "wizard"
-          ],
-          "at_higher_levels": "For each slot level above 4th, you affect one additional target that is within 30 feet of other targets."
-        },
-        "mechanics": null,
-        "features": []
-      },
-      "source": {
-        "document_key": "a5e-ag",
-        "document_title": "Adventurer's Guide",
-        "publisher": "EN Publishing",
-        "authors": "EN Publishing",
-        "game_system": "a5e",
-        "license": "CC-BY-4.0",
-        "url": "https://open5e.com/spells/a5e-ag_charm-monster"
-      }
-    },
-    {
       "source_key": "a5e-ag_circle-of-death",
       "kind": "spell",
       "draft": {
         "name_uk": "Circle of Death (A5E)",
         "name_en": "Circle of Death (A5E)",
-        "text_uk": "A sphere of negative energy sucks life from the area.\n\nCreatures in the area take 9d6 necrotic damage.",
+        "text_uk": "**Area:** 60-foot radius sphere\n**Saving Throw:** Constitution halves\n\nA sphere of negative energy sucks life from the area.\n\nCreatures in the area take 9d6 necrotic damage.",
         "data": {
           "level": 6,
           "school": "necromancy",
@@ -853,7 +575,7 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "120 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (shards of a black pearl worth at least 500 gold)",
           "duration": "Instantaneous",
           "classes": [
             "sorcerer",
@@ -881,7 +603,7 @@
       "draft": {
         "name_uk": "Color Spray (A5E)",
         "name_en": "Color Spray (A5E)",
-        "text_uk": "A blast of dazzling multicolored light flashes from your hand to blind your targets until the start of your next turn. Starting with the target with the lowest hit points (ignoring unconscious creatures), targets within the area are blinded, in ascending order according to their hit points.\n\nWhen a target is blinded, subtract its hit points from the total before moving on to the next target.\n\nA target's hit points must be equal to or less than the total remaining for the spell to have any affect.",
+        "text_uk": "**Area:** 15-foot cone\n\nA blast of dazzling multicolored light flashes from your hand to blind creatures in the area until the start of your next turn. Roll 6d10. The spell affects this many hit points worth of creatures. In ascending order of hit points starting with the target with the lowest hit points (ignoring unconscious and blinded creatures), targets within the area are blinded.\n\nWhen a target is blinded, subtract its hit points from the total before moving on to the next target. A target with more hit points than the remaining total is unaffected.",
         "data": {
           "level": 1,
           "school": "illusion",
@@ -889,7 +611,7 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (pinch of red, yellow, and blue colored sand or powder)",
           "duration": "1 round",
           "classes": [
             "sorcerer",
@@ -924,7 +646,7 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (ribbon with symbols of different languages written upon it)",
           "duration": "1 hour",
           "classes": [
             "artificer",
@@ -954,7 +676,7 @@
       "draft": {
         "name_uk": "Confusion (A5E)",
         "name_en": "Confusion (A5E)",
-        "text_uk": "You assault the minds of your targets, filling them with delusions and making them confused until the spell ends. On a successful saving throw, a target is rattled for 1 round. At the end of each of its turns, a confused target makes a Wisdom saving throw to end the spell's effects on it.",
+        "text_uk": "**Area:** 10-foot radius sphere\n**Saving Throw:** Wisdom negates\n\nYou assault the minds of your targets, filling them with delusions and making them confused until the spell ends. On a successful saving throw, a target is rattled for 1 round. At the end of each of its turns, a confused target makes a Wisdom saving throw to end the spell's effects on it.",
         "data": {
           "level": 4,
           "school": "enchantment",
@@ -962,7 +684,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "120 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (a tangled string)",
           "duration": "Concentration, up to 1 minute",
           "classes": [
             "bard",
@@ -1025,7 +747,7 @@
       "draft": {
         "name_uk": "Conjure Celestial (A5E)",
         "name_en": "Conjure Celestial (A5E)",
-        "text_uk": "You summon a creature from the realms celestial.\n\nThis creature uses the statistics of a celestial creature (detailed below) with certain traits determined by your choice of its type: an angel of battle, angel of protection, or angel of vengeance.\n\nThe creature is friendly to you and your companions and takes its turn immediately after yours.\n\nIt obeys your verbal commands. Without such commands, the creature only defends itself.\n\nThe creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of the celestial creature, which becomes hostile and might attack you and your companions. An uncontrolled creature disappears 1 hour after you summoned it.",
+        "text_uk": "You summon a creature from the realms celestial.\n\nThis creature uses the statistics of a celestial creature (detailed below) with certain traits determined by your choice of its type: an angel of battle, angel of protection, or angel of vengeance.\n\nThe creature is friendly to you and your companions and takes its turn immediately after yours.\n\nIt obeys your verbal commands. Without such commands, the creature only defends itself.\n\nThe creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of the celestial creature, which becomes hostile and might attack you and your companions. An uncontrolled creature disappears 1 hour after you summoned it.\n\n**CELESTIAL CREATURE**\n\n*LARGE CELESTIAL (ANGEL OF BATTLE, ANGEL OF PROTECTION, OR ANGEL OF VENGEANCE)*\n\n**Armor Class** 18 (natural armor); or 20 (angel of protection only)\n\n**Hit Points** 60\n\n**Speed** 30 ft., fly 40 ft.\n\n| STR | DEX | CON | INT | WIS | CHA |\n|---|---|---|---|---|---|\n| +4 | +2 | +3 | +0 | +2 | +4 |\n\n**Resistances** radiant, necrotic\n\n**Immunities** charmed, frightened\n\n**Senses** darkvision 60 ft., passive Perception 12\n\n**Languages** Celestial, Common\n\n**Challenge** —; **Proficiency** your proficiency bonus\n\n**ACTIONS**\n\n**Multiattack**. The celestial attacks twice with its smite.\n\n**Smite**. your spell attack bonus to hit, 24 (4d8 + 6) radiant damage.\n\n**Inescapable Strike (Angel of Vengeance Only).** Before making an attack, the celestial can teleport 30 feet as part of the same action.\n\n**Protection Strike (Angel of Protection Only).** When the celestial attacks a creature, until the start of the celestial’s next turn that creature has disadvantage on attack rolls against creatures other than the celestial.\n\n**Radiant Strike (Angel of Battle Only).** The celestial’s smite can be used as a ranged weapon attack (range 150/600 ft.) in addition to a melee weapon attack.\n\n**Lay on Hands (1/Day).** A creature the celestial touches regains 17 (2d8+8) hit points. Alternatively, it can end one disease or neutralize one poison affecting the creature.",
         "data": {
           "level": 7,
           "school": "conjuration",
@@ -1059,7 +781,7 @@
       "draft": {
         "name_uk": "Conjure Elemental (A5E)",
         "name_en": "Conjure Elemental (A5E)",
-        "text_uk": "You summon a creature from the Elemental Planes. This creature uses the statistics of a conjured elemental creature (detailed below) with certain traits determined by your choice of its type: air, earth, fire, or water.\n\nThe creature is friendly to you and your companions and takes its turn immediately after yours.\n\nIt obeys your verbal commands. Without such commands, the creature only defends itself.\n\nThe creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of the elemental creature, which becomes hostile and might attack you and your companions. An uncontrolled creature disappears 1 hour after you summoned it.",
+        "text_uk": "You summon a creature from the Elemental Planes. This creature uses the statistics of a conjured elemental creature (detailed below) with certain traits determined by your choice of its type: air, earth, fire, or water.\n\nThe creature is friendly to you and your companions and takes its turn immediately after yours.\n\nIt obeys your verbal commands. Without such commands, the creature only defends itself.\n\nThe creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of the elemental creature, which becomes hostile and might attack you and your companions. An uncontrolled creature disappears 1 hour after you summoned it.\n\n**CONJURED ELEMENTAL**\n\n*MEDIUM ELEMENTAL (AIR, EARTH, FIRE, OR WATER)*\n\n**Armor Class** 16 (natural armor)\n\n**Hit Points** 60\n\n**Speed** 30 ft.; 50 ft. (Fire only); burrow 30 ft. (Earth only); fly 60 ft. (hover; Air only); swim 60 ft. (Water only)\n\n| STR | DEX | CON | INT | WIS | CHA |\n|---|---|---|---|---|---|\n| +4 | +2 | +3 | -3 | +0 | +0 |\n\n**Resistances** cold (Water only); lightning and thunder (Air only); piercing and slashing (Earth only)\n\n**Immunities** fire (Fire only), poison, fatigue, paralyzed, petrified, poisoned, strife, unconscious\n\n**Senses** darkvision 60 ft., tremorsense 60 ft. (Earth only), passive Perception 10 + your proficiency\n\n**Languages** Primordial and one determined by type: Auran (Air), Aquan (Water), Ignan (Fire), Terran (Earth)\n\n**Challenge** —; **Proficiency** your proficiency bonus\n\n**TRAITS**\n\n**Amorphous Form (Air, Fire, and Water Only).** The elemental can move through a space as narrow as 1 inch wide without squeezing.\n\n**Insubstantial (Air and Fire Only).** The elemental cannot be grappled, knocked prone, or restrained.\n\n**ACTIONS**\n\n**Multiattack.** The elemental makes two slam attacks.\n\n**Slam.** your spell attack bonus to hit, 13 (2d8 + 4) bludgeoning damage (or fire damage for a Fire elemental) plus extra damage equal to spell slot level.",
         "data": {
           "level": 5,
           "school": "conjuration",
@@ -1067,7 +789,7 @@
           "concentration": true,
           "casting_time": "1 minute",
           "range": "60 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (a 10-foot cube of air, earth, fire, or water as appropriate)",
           "duration": "Concentration, up to 1 hour",
           "classes": [
             "druid",
@@ -1094,7 +816,7 @@
       "draft": {
         "name_uk": "Conjure Fey (A5E)",
         "name_en": "Conjure Fey (A5E)",
-        "text_uk": "You summon a creature from The Dreaming.\n\nThis creature uses the statistics of a fey creature (detailed below) with certain traits determined by your choice of its type: hag, hound, or redcap.\n\nThe creature is friendly to you and your companions and takes its turn immediately after yours.\n\nIt obeys your verbal commands. Without such commands, the creature only defends itself.\n\nThe summoned creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of the summoned creature, which becomes hostile and might attack you and your companions. An uncontrolled creature disappears at the end of the spell's maximum duration.",
+        "text_uk": "You summon a creature from The Dreaming.\n\nThis creature uses the statistics of a fey creature (detailed below) with certain traits determined by your choice of its type: hag, hound, or redcap.\n\nThe creature is friendly to you and your companions and takes its turn immediately after yours.\n\nIt obeys your verbal commands. Without such commands, the creature only defends itself.\n\nThe summoned creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of the summoned creature, which becomes hostile and might attack you and your companions. An uncontrolled creature disappears at the end of the spell's maximum duration.\n\n**FEY CREATURE**\n\n*MEDIUM FEY (HAG, HOUND, OR REDCAP)*\n\n**Armor Class** 13 (natural armor)\n\n**Hit Points** 60\n\n**Speed** 30 ft. (or 40 ft. for a hound)\n\n| STR | DEX | CON | INT | WIS | CHA |\n|---|---|---|---|---|---|\n| +2 | +3 | +2 | +0 | +1 | +3 |\n\n**Resistances** bludgeoning, piercing, or slashing damage from nonmagical attacks not made with silvered weapons\n\n**Immunities** charmed\n\n**Senses** darkvision 60 ft., passive Perception 11\n\n**Languages** Common, Sylvan\n\n**Challenge** —; **Proficiency** your proficiency bonus\n\n**ACTIONS**\n\n**Bite.** your spell attack bonus to hit, 9 (2d6 + 2) piercing damage.\n\n**Baleful Curse (Hag Only).** The hag selects one creature it can see. The creature must succeed on a successful Wisdom saving throw against your spell save DC or become cursed for 1 minute. While cursed, the creature has disadvantage on ability checks and attack rolls. At the end of each of its turns, the creature can repeat the saving throw, ending the effect on a success. A *remove curse* spell also ends the effect. Once the hag has targeted a creature with Baleful Curse, it can’t do so again for 1 minute.\n\n**Bloodletting Sickle (Redcap Only).** your spell attack bonus to hit, 7 (2d4 + 2) slashing damage. If the target is a creature other than an undead or construct, it must succeed on a Constitution saving throw against your spell save DC or take 5 (2d4) ongoing slashing damage due to a bleeding wound. Each time the redcap hits the wounded target with this attack, the ongoing damage dealt by the wound increases by 5 (2d4). Any creature can take an action to stanch the wound with a successful DC 12 Wisdom (Medicine) check. The wound also closes if the target receives magical healing.\n\n**Terrifying Howl (Hound Only).** One creature that can hear the hound must make a Wisdom saving throw against your spell save DC. On a failure, the target takes 10 (3d6) psychic damage and is frightened of the hound until the end of the hound’s next turn. On a success, the target takes half damage, isn’t frightened, and can’t be affected by Terrifying Howl again for 1 minute.",
         "data": {
           "level": 6,
           "school": "conjuration",
@@ -1129,7 +851,7 @@
       "draft": {
         "name_uk": "Conjure Minor Elementals (A5E)",
         "name_en": "Conjure Minor Elementals (A5E)",
-        "text_uk": "You summon up to 3 creatures from the Elemental Planes. These creatures use the statistics of a minor elemental (detailed below) with certain traits determined by your choice of its type: air, earth, fire, or water. If you summon only 2 creatures with this spell, increase its effective slot level by 1 when determining the minor elemental's statistics, and if you summon a single creature with this spell its effective slot level is increased by 2 instead.\n\nThe summoned creatures are friendly to you and your companions and take their turns immediately after yours. They obey your verbal commands. When you command multiple minor elementals using this spell, you must give them all the same command.\n\nWithout such commands, a minor elemental only defends itself.\n\nThe summoned creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of any summoned creatures, which become hostile and might attack you and your companions. An uncontrolled creature disappears at the end of the spell's maximum duration.",
+        "text_uk": "You summon up to 3 creatures from the Elemental Planes. These creatures use the statistics of a minor elemental (detailed below) with certain traits determined by your choice of its type: air, earth, fire, or water. If you summon only 2 creatures with this spell, increase its effective slot level by 1 when determining the minor elemental's statistics, and if you summon a single creature with this spell its effective slot level is increased by 2 instead.\n\nThe summoned creatures are friendly to you and your companions and take their turns immediately after yours. They obey your verbal commands. When you command multiple minor elementals using this spell, you must give them all the same command.\n\nWithout such commands, a minor elemental only defends itself.\n\nThe summoned creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of any summoned creatures, which become hostile and might attack you and your companions. An uncontrolled creature disappears at the end of the spell's maximum duration.\n\n**MINOR ELEMENTAL**\n\n*SMALL ELEMENTAL (AIR, EARTH, FIRE, OR WATER)*\n\n**Armor Class** 11 + spell slot level (natural armor)\n\n**Hit Points** 40 + 10 for each spell slot level above 4th\n\n**Speed** 30 ft.; burrow 30 ft. (Earth only); fly 30 ft. (hover; Air only); swim 30 ft. (Water only)\n\n| STR | DEX | CON | INT | WIS | CHA |\n|---|---|---|---|---|---|\n| +1 | +1 | +2 | +0 | +0 | +2 |\n\n**Immunities** fire (Fire only), poison, fatigue, paralyzed, petrified, poisoned, strife, unconscious\n\n**Senses** darkvision 60 ft., tremorsense 60 ft. (Earth only), passive Perception 10\n\n**Languages** Primordial and one determined by type: Auran (Air), Aquan (Water), Ignan (Fire), Terran (Earth)\n\n**Challenge** —; **Proficiency** your proficiency bonus\n\n**TRAITS**\n\n**Amorphous Form (Air, Fire, and Water Only).** The elemental can move through a space as narrow as 1 inch wide without squeezing.\n\n**Death Burst.** The minor elemental explodes when it dies. Each creature within 5 feet of it must make a Dexterity saving throw against your spell save DC, taking 7 (2d6) bludgeoning damage (or fire damage for a Fire elemental) on a failed save, or half as much damage on a successful one.\n\n**Insubstantial (Air and Fire Only).** The minor elemental cannot be grappled, knocked prone, or restrained.\n\n**ACTIONS**\n\n**Slam.** your spell attack bonus to hit, 4 (1d6 + 1) bludgeoning damage (or fire damage for a Fire elemental) plus extra damage equal to spell slot level.",
         "data": {
           "level": 4,
           "school": "conjuration",
@@ -1164,7 +886,7 @@
       "draft": {
         "name_uk": "Conjure Woodland Beings (A5E)",
         "name_en": "Conjure Woodland Beings (A5E)",
-        "text_uk": "You summon up to 3 creatures from The Dreaming. These creatures use the statistics of a woodland being (detailed below) with certain traits determined by your choice of its type: blink dog, satyr, or sprite. If you summon only 2 creatures with this spell, increase its effective slot level by 1 when determining the minor woodland being's statistics, and if you summon a single creature with this spell its effective slot level is increased by 2 instead.\n\nThe summoned creatures are friendly to you and your companions and take their turns immediately after yours. They obey your verbal commands. When you command multiple woodland beings using this spell, you must give them all the same command.\n\nWithout such commands, a summoned creature only defends itself.\n\nThe summoned creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of any summoned creatures, which become hostile and might attack you and your companions. An uncontrolled creature disappears at the end of the spell's maximum duration.",
+        "text_uk": "You summon up to 3 creatures from The Dreaming. These creatures use the statistics of a woodland being (detailed below) with certain traits determined by your choice of its type: blink dog, satyr, or sprite. If you summon only 2 creatures with this spell, increase its effective slot level by 1 when determining the minor woodland being's statistics, and if you summon a single creature with this spell its effective slot level is increased by 2 instead.\n\nThe summoned creatures are friendly to you and your companions and take their turns immediately after yours. They obey your verbal commands. When you command multiple woodland beings using this spell, you must give them all the same command.\n\nWithout such commands, a summoned creature only defends itself.\n\nThe summoned creature disappears when reduced to 0 hit points. If your concentration is broken before the spell ends, you lose control of any summoned creatures, which become hostile and might attack you and your companions. An uncontrolled creature disappears at the end of the spell's maximum duration.\n\n**WOODLAND BEING**\n\n*MEDIUM FEY (BLINK DOG, SATYR, OR SPRITE)*\n\n**Armor Class** 12 + spell slot level (natural armor)\n\n**Hit Points** 40 + 10 for each spell slot level above 4th\n\n**Speed** 40 ft. (or 10 ft., fly 40 ft. Sprite only)\n\n| STR | DEX | CON | INT | WIS | CHA |\n|---|---|---|---|---|---|\n| +1 | +2 | +1 | +0 | +0 | +2 |\n\n**Senses** darkvision 60 ft., passive Perception 10\n\n**Languages** Common, Sylvan\n\n**Challenge** —; **Proficiency** your proficiency bonus\n\n**TRAITS**\n\n**Keen Hearing and Smell (Blink Dog Only).** The blink dog has advantage on Wisdom (Perception) checks that rely on hearing or smell.\n\n**Magic Resistance (Satyr Only).** The satyr has advantage on saving throws against spells and other magical effects.\n\n**ACTIONS**\n\n**Blinking Bite (Blink Dog Only).** your spell attack bonus to hit, 4 (1d6 + 1) piercing damage plus extra damage equal to spell slot level. Before or after the attack, the blink dog can teleport up to 40 feet to an unoccupied space it can see.\n\n**Ram (Satyr Only).** your spell attack bonus to hit,6 (2d4 + 1) bludgeoning damage plus extra damage equal to spell slot level.\n\n**Shortbow (Sprite Only; Ranged, 40/160).** your spell attack bonus to hit, 3 piercing damage plus extra damage equal to spell slot level. If the target is a creature it must succeed on a Constitution saving throw against your spell save DC or become poisoned for 1 minute. On a failure by 5 or more, the poisoned target falls unconscious for the same duration, or until another creature uses an action to shake it awake.",
         "data": {
           "level": 4,
           "school": "conjuration",
@@ -1172,7 +894,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "60 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (one holly berry per creature summoned)",
           "duration": "Concentration, up to 1 hour",
           "classes": [
             "druid"
@@ -1233,7 +955,7 @@
       "draft": {
         "name_uk": "Contagion (A5E)",
         "name_en": "Contagion (A5E)",
-        "text_uk": "Your touch inflicts a hideous disease. Make a melee spell attack. On a hit, you afflict the target with a disease chosen from the list below.\n\nThe target must make a Constitution saving throw at the end of each of its turns. After three failed saves, the disease lasts for the duration and the creature stops making saves, or after three successful saves, the creature recovers and the spell ends. A greater restoration spell or similar effect also ends the disease.\n\n* **Blinding Sickness:** The target's eyes turn milky white. It is blinded and has disadvantage on Wisdom checks and saving throws.\n* **Filth Fever:** The target is wracked by fever. It has disadvantage when using Strength for an ability check, attack roll, or saving throw.\n* **Flesh Rot:** The target's flesh rots. It has disadvantage on Charisma ability checks and becomes vulnerable to all damage.\n* **Mindfire:** The target hallucinates. During combat it is confused, and it has disadvantage when using Intelligence for an ability check or saving throw.\n* **Rattling Cough:** The target becomes discombobulated as it hacks with body-wracking coughs. It is rattled and has disadvantage when using Dexterity for an ability check, attack roll, or saving throw.\n* **Slimy Doom:** The target bleeds uncontrollably. It has disadvantage when using Constitution for an ability check or saving throw. Whenever it takes damage, the target is stunned until the end of its next turn.",
+        "text_uk": "**Target:** One creature\n**Saving Throw:** Special\n\nYour touch inflicts a hideous disease. Make a melee spell attack. On a hit, you afflict the target with a disease chosen from the list below.\n\nThe target must make a Constitution saving throw at the end of each of its turns. After three failed saves, the disease lasts for the duration and the creature stops making saves, or after three successful saves, the creature recovers and the spell ends. A greater restoration spell or similar effect also ends the disease.\n\n* **Blinding Sickness:** The target's eyes turn milky white. It is blinded and has disadvantage on Wisdom checks and saving throws.\n* **Filth Fever:** The target is wracked by fever. It has disadvantage when using Strength for an ability check, attack roll, or saving throw.\n* **Flesh Rot:** The target's flesh rots. It has disadvantage on Charisma ability checks and becomes vulnerable to all damage.\n* **Mindfire:** The target hallucinates. During combat it is confused, and it has disadvantage when using Intelligence for an ability check or saving throw.\n* **Rattling Cough:** The target becomes discombobulated as it hacks with body-wracking coughs. It is rattled and has disadvantage when using Dexterity for an ability check, attack roll, or saving throw.\n* **Slimy Doom:** The target bleeds uncontrollably. It has disadvantage when using Constitution for an ability check or saving throw. Whenever it takes damage, the target is stunned until the end of its next turn.",
         "data": {
           "level": 5,
           "school": "necromancy",
@@ -1268,7 +990,7 @@
       "draft": {
         "name_uk": "Control Water (A5E)",
         "name_en": "Control Water (A5E)",
-        "text_uk": "Water inside the area is yours to command. On the round you cast it, and as an action on subsequent turns until the spell ends, you can choose one of the following effects. When you choose a different effect, the current one ends.\n\n* **Flood:** The standing water level rises by up to 20 feet. The flood water spills onto land if the area includes a shore, but when the area is in a large body of water you instead create a 20-foottall wave. The wave travels across the area and crashes down, carrying Huge or smaller vehicles to the other side, each of which has a 25% chance of capsizing. The wave repeats on the start of your next turn while this effect continues.\n* **Part Water:** You create a 20-foot wide trench spanning the area with walls of water to either side. When this effect ends, the trench slowly refills over the course of the next round.\nRedirect Flow: Flowing water in the area moves in a direction you choose, including up. Once the water moves beyond the spell's area, it resumes its regular flow based on the terrain.\n* **Whirlpool:** If the affected body of water is at least 50 feet square and 25 feet deep, a whirlpool forms within the area in a 50-foot wide cone that is 25 feet long. Creatures and objects that are in the area and within 25 feet of the whirlpool make an Athletics check against your spell save DC or are pulled 10 feet toward it. Once within the whirlpool, checks made to swim out of it have disadvantage. When a creature first enters the whirlpool on a turn or starts its turn there, it makes a Strength saving throw or takes 2d8 bludgeoning damage and is pulled into the center of the whirlpool. On a successful save, the creature takes half damage and isn't pulled.",
+        "text_uk": "**Area:** 100-foot cube\n\nWater inside the area is yours to command. On the round you cast it, and as an action on subsequent turns until the spell ends, you can choose one of the following effects. When you choose a different effect, the current one ends.\n\n* **Flood:** The standing water level rises by up to 20 feet. The flood water spills onto land if the area includes a shore, but when the area is in a large body of water you instead create a 20-foottall wave. The wave travels across the area and crashes down, carrying Huge or smaller vehicles to the other side, each of which has a 25% chance of capsizing. The wave repeats on the start of your next turn while this effect continues.\n* **Part Water:** You create a 20-foot wide trench spanning the area with walls of water to either side. When this effect ends, the trench slowly refills over the course of the next round.\nRedirect Flow: Flowing water in the area moves in a direction you choose, including up. Once the water moves beyond the spell's area, it resumes its regular flow based on the terrain.\n* **Whirlpool:** If the affected body of water is at least 50 feet square and 25 feet deep, a whirlpool forms within the area in a 50-foot wide cone that is 25 feet long. Creatures and objects that are in the area and within 25 feet of the whirlpool make an Athletics check against your spell save DC or are pulled 10 feet toward it. Once within the whirlpool, checks made to swim out of it have disadvantage. When a creature first enters the whirlpool on a turn or starts its turn there, it makes a Strength saving throw or takes 2d8 bludgeoning damage and is pulled into the center of the whirlpool. On a successful save, the creature takes half damage and isn't pulled.",
         "data": {
           "level": 4,
           "school": "transmutation",
@@ -1276,7 +998,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "120 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (drop of water)",
           "duration": "Concentration, up to 10 minutes",
           "classes": [
             "cleric",
@@ -1348,11 +1070,12 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "30 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (serving of fresh food or water)",
           "duration": "Instantaneous",
           "classes": [
             "artificer",
-            "cleric"
+            "cleric",
+            "paladin"
           ],
           "at_higher_levels": "You create an additional 2 Supply for each slot level above 3rd."
         },
@@ -1375,7 +1098,7 @@
       "draft": {
         "name_uk": "Create Undead (A5E)",
         "name_en": "Create Undead (A5E)",
-        "text_uk": "This spell cannot be cast in sunlight. You reanimate the targets as undead and transform them into ghouls under your control.\n\nWhile it is within 120 feet you can use a bonus action to mentally command the undead. When you command multiple undead using this spell, you must give them all the same command. You may decide the action the undead takes and where it moves during its next turn, or you can issue a general command, such as guarding an area. If not given a command, the undead only defends itself. The undead continues to follow a command until its task is complete.\n\nThe undead is under your control for 24 hours, after which it stops obeying any commands. You must cast this spell on the undead before the spell ends to maintain control of it for another 24 hours. Casting the spell in this way reasserts control over up to 3 undead you have animated with this spell, rather than animating a new one.",
+        "text_uk": "**Target:** Up to three corpses of Medium or Small humanoids\n\nThis spell cannot be cast in sunlight. You reanimate the targets as undead and transform them into ghouls under your control.\n\nWhile it is within 120 feet you can use a bonus action to mentally command the undead. When you command multiple undead using this spell, you must give them all the same command. You may decide the action the undead takes and where it moves during its next turn, or you can issue a general command, such as guarding an area. If not given a command, the undead only defends itself. The undead continues to follow a command until its task is complete.\n\nThe undead is under your control for 24 hours, after which it stops obeying any commands. You must cast this spell on the undead before the spell ends to maintain control of it for another 24 hours. Casting the spell in this way reasserts control over up to 3 undead you have animated with this spell, rather than animating a new one.",
         "data": {
           "level": 6,
           "school": "necromancy",
@@ -1383,7 +1106,7 @@
           "concentration": false,
           "casting_time": "1 minute",
           "range": "30 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (each corpse requires a clay pot filled with grave dirt, a clay pot filled with brackish water, and a black onyx stone worth 150 gold)",
           "duration": "Instantaneous",
           "classes": [
             "cleric",
@@ -1403,6 +1126,299 @@
         "game_system": "a5e",
         "license": "CC-BY-4.0",
         "url": "https://open5e.com/spells/a5e-ag_create-undead"
+      }
+    },
+    {
+      "source_key": "a5e-ag_darkvision",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Darkvision (A5E)",
+        "name_en": "Darkvision (A5E)",
+        "text_uk": "**Target:** One willing creature\n\nThe target gains darkvision out to a range of 60 feet.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (pinch of dried carrot or an agate)",
+          "duration": "8 hours",
+          "classes": [
+            "artificer",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "The range of the target's darkvision increases to 120 feet. In addition, for each slot level above 3rd you may choose an additional target."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_darkvision"
+      }
+    },
+    {
+      "source_key": "a5e-ag_detect-evil-and-good",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Detect Evil and Good (A5E)",
+        "name_en": "Detect Evil and Good (A5E)",
+        "text_uk": "**Target:** Self\n\nYou attempt to sense the presence of otherworldly forces. You automatically know if there is a place or object within range that has been magically consecrated or desecrated. In addition, on the round you cast it and as an action on subsequent turns until the spell ends, you may make a Wisdom (Religion) check against the passive Deception score of any aberration, celestial, elemental, fey, fiend, or undead creature within range. On a success, you sense the creature's presence, as well as where the creature is located.\n\nThe spell penetrates most barriers but is blocked by 3 feet of wood or dirt, 1 foot of stone, 1 inch of common metal, or a thin sheet of lead.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_detect-evil-and-good"
+      }
+    },
+    {
+      "source_key": "a5e-ag_detect-magic",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Detect Magic (A5E)",
+        "name_en": "Detect Magic (A5E)",
+        "text_uk": "**Target:** Self\n\nUntil the spell ends, you automatically sense the presence of magic within range, and you can use an action to study the aura of a magic effect to learn its schools of magic (if any).\n\nThe spell penetrates most barriers but is blocked by 3 feet of wood or dirt, 1 foot of stone, 1 inch of common metal, or a thin sheet of lead.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": true,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "artificer",
+            "bard",
+            "cleric",
+            "druid",
+            "paladin",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 2nd-level spell slot or higher, the spell no longer requires your concentration. When using a 3rd-level spell slot or higher, the duration increases to 1 hour. When using a 4th-level spell slot or higher, the duration increases to 8 hours."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_detect-magic"
+      }
+    },
+    {
+      "source_key": "a5e-ag_detect-poison-and-disease",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Detect Poison and Disease (A5E)",
+        "name_en": "Detect Poison and Disease (A5E)",
+        "text_uk": "**Target:** Self\n\nOn the round you cast it, and as an action on subsequent turns until the spell ends, you can attempt to sense the presence of poisons, poisonous creatures, and disease by making a Perception check. On a success you identify the type of each poison or disease within range. Typically noticing and identifying a poison or disease is a DC 10 check, but the Narrator may use DC 15 for uncommon afflictions, DC 20 for rare afflictions, or DC 25 for afflictions that are truly unique. On a failed check, this casting of the spell cannot sense that specific poison or disease.\n\nThe spell penetrates most barriers but is blocked by 3 feet of wood or dirt, 1 foot of stone, 1 inch of common metal, or a thin sheet of lead.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": true,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M (yew leaf)",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "artificer",
+            "cleric",
+            "druid",
+            "paladin"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_detect-poison-and-disease"
+      }
+    },
+    {
+      "source_key": "a5e-ag_detect-thoughts",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Detect Thoughts (A5E)",
+        "name_en": "Detect Thoughts (A5E)",
+        "text_uk": "**Target:** Self\n**Saving Throw:** Wisdom (special)\n\nOn the round you cast it, and as an action on subsequent turns until the spell ends, you can probe the mind of a creature you can see within range. The creature makes a Wisdom saving throw. Creatures with an Intelligence score of 3 or less or that don’t speak any languages are unaffected. On a failed save, you learn the creature’s surface thoughts—what is most on its mind in that moment. On a successful save, you fail to read the creature’s thoughts and can’t attempt to probe its mind for the duration. Conversation naturally shapes the course of a creature’s thoughts and what it is thinking about may change based on questions verbally directed at it.\n\nOnce you have read a creature’s surface thoughts, you can use an action to probe deeper into its mind. The creature makes a second Wisdom saving throw. On a successful save, you fail to read the creature’s deeper thoughts and the spell ends. On a failure, you gain insight into the creature’s motivations, emotional state, worries, and obsessions. The creature then becomes aware you are probing its mind and can use an action to make an Intelligence check contested by your Intelligence check, ending the spell if it succeeds.\n\nAdditionally, you can use an action to scan for creatures within range that you can’t see but that have an Intelligence of 4 or higher. Once you detect the presence of a creature, so long as it remains within range you can attempt to read its thoughts as described above (even if you can’t see it).\n\nThe spell is blocked by 3 feet of wood or dirt, 1 foot of stone, 1 inch of metal, or a thin sheet of lead.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M (copper piece)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 5th-level spell slot, increase the spell’s range to 1 mile. When using a 7th-level spell slot, increase the range to 10 miles. When using a 9th-level spell slot, increase the range to 1,000 miles."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_detect-thoughts"
+      }
+    },
+    {
+      "source_key": "a5e-ag_disguise-self",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Disguise Self (A5E)",
+        "name_en": "Disguise Self (A5E)",
+        "text_uk": "Until the spell ends or you use an action to dismiss it, you and your gear are cloaked by an illusory disguise that makes you appear like another creature of your general size and body type, including but not limited to: your heritage, 1 foot of height, weight, clothing, tattoos, piercings, facial features, hair style and length, skin and eye coloration, sex, and any other distinguishing features. You cannot disguise yourself as a creature of a different size category, and your limb structure remains the same; for example if you're bipedal, you can't use this spell to appear as a quadruped.\n\nThe disguise does not hold up to physical inspection. A creature that tries to grab an illusory hat, for example, finds its hand passes straight through the figment. To see through your disguise without such an inspection, a creature must use its action to make an Investigation check against your spell save DC.",
+        "data": {
+          "level": 1,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "1 hour",
+          "classes": [
+            "artificer",
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 3rd-level spell slot or higher, this spell functions identically to the seeming spell, except the spell's duration is 10 minutes."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_disguise-self"
+      }
+    },
+    {
+      "source_key": "a5e-ag_dispel-evil-and-good",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Dispel Evil and Good (A5E)",
+        "name_en": "Dispel Evil and Good (A5E)",
+        "text_uk": "A nimbus of power surrounds you, making you more able to resist and destroy beings from beyond the realms material.\n\nUntil the spell ends, celestials, elementals, fey, fiends, and undead have disadvantage on attack rolls against you.\n\nYou can end the spell early by using an action to do either of the following.\n\n* **Mental Resistance:** Choose up to 3 friendly creatures within 60 feet. Each of those creatures that is charmed, frightened, or possessed by a celestial, elemental, fey, fiend, or undead may make an immediate saving throw with advantage against the condition or possession, ending it on a success.\n* **Retribution:** Make a melee spell attack against a celestial, elemental, fey, fiend, or undead within reach. On a hit, the creature takes 7d8 radiant or necrotic damage (your choice) and is stunned until the beginning of your next turn.",
+        "data": {
+          "level": 5,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M (holy water or powdered silver and iron worth 25 gold)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
+          "at_higher_levels": "Mental Resistance targets one additional creature for each slot level above 5th, and Retribution's damage increases by 1d8 for each slot level above 5th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_dispel-evil-and-good"
+      }
+    },
+    {
+      "source_key": "a5e-ag_dream",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Dream (A5E)",
+        "name_en": "Dream (A5E)",
+        "text_uk": "**Target:** One creature that is known to you and on the same plane\n\nUntil the spell ends, you manipulate the dreams of another creature. You designate a messenger, which may be you or a willing creature you touch, to enter a trance. The messenger remains aware of its surroundings while in the trance but cannot take actions or move.\n\nIf the target is sleeping the messenger appears in its dreams and can converse with the target as long as it remains asleep and the spell remains active. The messenger can also manipulate the dream, creating objects, landscapes, and various other sensory sensations. The messenger can choose to end the trance at any time, ending the spell. The target remembers the dream in perfect detail when it wakes. The messenger knows if the target is awake when you cast the spell and can either end the trance (and the spell) or wait for the target to fall asleep, at which point the spell works as described.\n\nYou can choose to let the messenger terrorize the target. The messenger can deliver a message of 10 words or fewer and the target must make a Wisdom saving throw. If you have a portion of the target's body (some hair or a drop of blood) it has disadvantage on its saving throw. On a failed save, echoes of the messenger's fearful aspect create a nightmare that lasts the duration of the target's sleep and prevents it from gaining any benefit from the rest. In addition, upon waking the target suffers a level of fatigue or strife (your choice), up to a maximum of 3 in either condition.\n\nCreatures that don't sleep or don't dream (such as elves) cannot be contacted by this spell.",
+        "data": {
+          "level": 5,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "Special",
+          "components": "V, S, M (sand, ink, and a writing quill plucked from a sleeping bird)",
+          "duration": "8 hours",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_dream"
       }
     }
   ]

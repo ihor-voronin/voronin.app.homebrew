@@ -13,6 +13,9 @@ to translate; a record whose parent is another Open5e record of the run has its 
   exception: it is another background, mapped as «<Name> (A5E)» (`A5E_RENAMED_SUFFIX`) with a note. So is an A5E
   Adventurer's Guide spell whose rules differ from dnd-sheet's spell (`A5E_SPELL_DECISIONS`, written by
   `tools.a5esrd.spell_dedupe`): mapped as «<Name> (A5E)» with a note; one the list skips keeps its reason.
+  The `a5e-ag` spells are completed from the A5E SRD's spell chapter (`A5E_SPELL_FILL`, `tools.a5esrd.spell_fill`):
+  Target, Area and Saving Throw lines at the head of the text, the material's text, cost and consumption, and the
+  classes where Open5e gives none.
 - `skipped-dup`: another taken document has the same name; the one listed first in `INCLUDED` keeps it.
 - `unmappable`: the mapper cannot say it in homebrew's format (an unknown school, no level, …): listed with the reason.
 - `held`: it maps, but `HELD_OUT` keeps it out of the batches until the owner decides: listed with the reason.
@@ -49,6 +52,7 @@ from tools.open5e.backgrounds import SECRET_LANGUAGES, apply_fixes, read_benefit
 from tools.open5e.common import (
     A5E_RENAMED_SUFFIX,
     A5E_SPELL_DECISIONS,
+    A5E_SPELL_FILL,
     AUTHORS,
     CATEGORIES,
     CLASS,
@@ -59,7 +63,7 @@ from tools.open5e.common import (
     INCLUDED,
     KINDS,
     OUT_DIR,
-    PARSED_DOCUMENTS,
+    PARSED_BATCHES,
     PINNED_NAME_KINDS,
     RAW_DIR,
     SAME_NAME_AS_DND,
@@ -130,8 +134,15 @@ V1_MATCH_RATIO = 0.9
 PALADIN_FROM_V1 = "paladin"
 #: A spell's `Outcome.classes_from` where v2's classes got Paladin from v1.
 FROM_V2_AND_V1_PALADIN = "v2+v1 paladin"
+#: A spell's `Outcome.classes_from` where neither v2 nor v1 gives classes and the A5E SRD's own class line does
+#: (`A5E_SPELL_FILL`).
+FROM_A5E_SRD = "a5e srd"
 #: Open5e v1's misspelt class words (`dnd_class`, casefolded) → the word as dnd-sheet's class key spells it.
 CLASS_WORD_FIXES = {"sorceror": "sorcerer"}
+#: A5E's classes that are a 5e class's counterpart → that class's key (owner-side ruling, 2026-12-05): the Herald is
+#: A5E's paladin, so a spell on the Herald's list is on the Paladin's. A5E's Adept, Berserker and Marshal cast no
+#: spells. Used for Open5e v1's `dnd_class` (`v1_classes`) and the A5E SRD's own class lines (`tools.a5esrd.spells`).
+CLASS_COUNTERPARTS = {"herald": "paladin"}
 CASTING_TIMES = {
     "action": "1 action",
     "bonus-action": "1 bonus action",
@@ -140,6 +151,11 @@ CASTING_TIMES = {
     "round": "1 round",
 }
 TIMED_CAST = re.compile(r"(\d+)(minute|hour|day|week)s?")
+#: A casting time in the book's words (the A5E SRD's, `with_pdf_fill`), as the draft takes it: «1 action (rapid) or 8
+#: hours (enlarged)».
+BOOK_CASTING = re.compile(r"\d+ (?:bonus action|action|reaction|minutes?|hours?)\b.*")
+#: The book's casting times → Open5e's words for them (`with_pdf_fill`).
+OPEN5E_CASTING = {"1 action": "action", "1 bonus action": "bonus-action", "1 reaction": "reaction"}
 #: Ranges Open5e garbles (a missing number with the unit `any`).
 RANGE_FIXES = {"anys": "Unlimited"}
 SLOT_OPTION = re.compile(r"slot_level_(\d)")
@@ -182,6 +198,52 @@ def map_spell(record: dict, v1_dnd_class: str | None = None) -> dict:
     return _draft(name, _text(record.get("desc")), data)
 
 
+#: The A5E SRD's stat lines that Open5e's A5E spell records leave out, as they open the text (owner-side ruling,
+#: 2026-12-05): bold run-ins, one line each, in the book's order.
+HEADER_LINES = (("target", "Target"), ("area", "Area"), ("saving_throw", "Saving Throw"))
+
+
+def header_paragraph(lines: dict) -> str | None:
+    """The first paragraph of an A5E spell's text: its Target, Area and Saving Throw lines as the book has them
+    («**Target:** One creature», «**Saving Throw:** Dexterity halves»), one a line; None when it has none."""
+    found = [f"**{label}:** {' '.join(text.split())}" for key, label in HEADER_LINES if (text := lines.get(key))]
+    return "\n".join(found) or None
+
+
+def with_pdf_fill(record: dict, fill: dict) -> dict:
+    """An Open5e `a5e-ag` spell record completed and corrected from the A5E SRD (`A5E_SPELL_FILL`'s entry; the book is
+    the source of truth where the two disagree on a rule, controller's ruling 2026-12-05): the casting time, range,
+    duration and component letters the book gives otherwise (`casting_time`, `range`, `duration`, `components`: set
+    only where they disagree); the rules text the book's where Open5e's lacks a rule (`text`, `higher_level`: read by
+    hand); the book's tables and stat blocks Open5e's text lacks (`extras`) after the text; the Target, Area and
+    Saving Throw lines open the text (`header_paragraph`); where Open5e has a material component, its text, cost and
+    consumption are the book's (what `map_spell` makes the components of). The rest stays Open5e's."""
+    found = dict(record)
+    if casting := fill.get("casting_time"):
+        found["casting_time"] = OPEN5E_CASTING.get(casting, casting)
+        found["reaction_condition"] = None
+    if fill.get("range"):
+        found["range_text"] = fill["range"]
+    if fill.get("duration"):
+        found["duration"] = fill["duration"]
+    if letters := fill.get("components"):  # «VSM», «VS», …: the book's letters
+        flags = zip("VSM", ("verbal", "somatic", "material"), strict=True)
+        found.update({flag: letter in letters for letter, flag in flags})
+        if not found["material"]:  # no material in the book: none in the components either
+            found.update({"material_specified": "", "material_cost": None, "material_consumed": False})
+    if fill.get("higher_level"):
+        found["higher_level"] = fill["higher_level"]
+    desc = (fill.get("text") or record.get("desc") or "").strip()
+    parts = [header_paragraph(fill), desc, *(fill.get("extras") or [])]
+    found["desc"] = "\n\n".join(part for part in parts if part)
+    if found.get("material") and fill.get("material_text"):
+        cost = fill.get("material_cost")
+        found["material_specified"] = fill["material_text"]
+        found["material_cost"] = f"{cost:.2f}" if isinstance(cost, int) else None
+        found["material_consumed"] = bool(fill.get("material_consumed"))
+    return found
+
+
 def v2_classes(record: dict) -> list[str]:
     """The dnd-sheet classes of a v2 spell's `classes` (sorted, each once); a list naming none of them is none."""
     return sorted({CLASSES[key] for key in (_key(c) for c in record.get("classes") or []) if key in CLASSES})
@@ -189,14 +251,16 @@ def v2_classes(record: dict) -> list[str]:
 
 def v1_classes(text: str) -> tuple[list[str], list[str]]:
     """Open5e v1's `dnd_class` («Sorceror, Warlock, Wizard») → dnd-sheet's class keys (sorted, each once) and the
-    words that name no dnd-sheet class (in order, each once: reported, never a class). A word is trimmed, casefolded
-    and its known typo fixed (`CLASS_WORD_FIXES`); an empty word is no class."""
+    words that name no dnd-sheet class (in order, each once: reported, never a class). A word is trimmed, casefolded,
+    its known typo fixed (`CLASS_WORD_FIXES`) and an A5E class read as its 5e counterpart (`CLASS_COUNTERPARTS`:
+    Herald → Paladin); an empty word is no class."""
     keys: set[str] = set()
     unknown: list[str] = []
     for word in (part.strip() for part in text.split(",")):
         if not word:
             continue
         key = CLASS_WORD_FIXES.get(word.casefold(), word.casefold())
+        key = CLASS_COUNTERPARTS.get(key, key)
         if dnd_class(key):
             keys.add(key)
         elif word not in unknown:
@@ -211,6 +275,8 @@ def _casting_time(record: dict) -> str:
     elif match := TIMED_CAST.fullmatch(raw):
         count, unit = int(match[1]), match[2]
         text = f"{count} {unit}{'' if count == 1 else 's'}"
+    elif BOOK_CASTING.fullmatch(raw):  # the A5E SRD's words (`with_pdf_fill`): «1 action (rapid) or 8 hours …»
+        text = raw
     else:
         raise Unmappable(f"unknown casting time {raw!r}")
     condition = " ".join((record.get("reaction_condition") or "").split())
@@ -1448,10 +1514,12 @@ def map_records(  # noqa: PLR0913 (the run's inputs, the last two optional)
     v1_spells: dict[str, dict[str, dict | None]] | None = None,
     *,
     a5e_spells: dict[str, dict] | None = None,
+    a5e_fill: dict[str, dict] | None = None,
 ) -> list[Outcome]:
     """Every fetched record's outcome. `raw`: records by (endpoint, document); `v1_spells`: Open5e v1's spells
     (`load_v1_spells`), where a spell v2 lists without classes takes them from; `a5e_spells`: the decisions on the
-    A5E spells whose name dnd-sheet has (`load_a5e_spells`; none: all skipped). Spells, items and feats first (their
+    A5E spells whose name dnd-sheet has (`load_a5e_spells`; none: all skipped); `a5e_fill`: what the A5E SRD gives
+    the `a5e-ag` spells (`load_a5e_spell_fill`). Spells, items and feats first (their
     reprints settled), so a subclass's spells can name this run's wave-1 spells; within species and classes, the
     records with no parent first, so a subspecies or a subclass of a book class knows whether its parent is
     imported."""
@@ -1471,7 +1539,9 @@ def map_records(  # noqa: PLR0913 (the run's inputs, the last two optional)
         ]
         records.sort(key=lambda pair: _parent_of(kind, pair[1]) is not None)  # stable: parents first
         for document, record in records:
-            context = Context(dnd_names, contract, book or SpellBook({}), by_key, v1_spells or {}, a5e_spells or {})
+            context = Context(
+                dnd_names, contract, book or SpellBook({}), by_key, v1_spells or {}, a5e_spells or {}, a5e_fill or {}
+            )
             outcome = _map_one(kind, record, documents[document], context)
             if outcome.key in by_key:  # source keys must be unique across kinds: the entry id hashes it
                 outcome.status, outcome.reason, outcome.record = (
@@ -1525,7 +1595,8 @@ def wave1_spells(outcomes: Iterable[Outcome]) -> dict[str, str | None]:
 class Context:
     """What mapping one record may consult: dnd-sheet's names, the contract, the spells a subclass may name, the
     outcomes so far by source key (a parent's), Open5e v1's spells of the taken books (`load_v1_spells`) and the
-    decisions on the A5E spells whose name dnd-sheet has (`load_a5e_spells`)."""
+    decisions on the A5E spells whose name dnd-sheet has (`load_a5e_spells`) and what the A5E SRD gives the `a5e-ag`
+    spells (`load_a5e_spell_fill`)."""
 
     dnd_names: dict[str, dict[str, str]]
     contract: FormatContract
@@ -1533,6 +1604,7 @@ class Context:
     outcomes: dict[str, Outcome]
     v1_spells: dict[str, dict[str, dict | None]] = field(default_factory=dict)
     a5e_spells: dict[str, dict] = field(default_factory=dict)
+    a5e_fill: dict[str, dict] = field(default_factory=dict)
 
 
 def _category(kind: Kind, record: dict) -> str:
@@ -1567,11 +1639,17 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
         outcome.status, outcome.reason = "unmappable", reason
         return outcome
     v1_class, outcome.remark = _v1_spell(category, record, context.v1_spells.get(document.key))
+    fill = context.a5e_fill.get(record["key"]) if category == "spell" else None
     try:
-        draft, parent = _drafted(category, record, document.key, context.book, v1_class)
+        draft, parent = _drafted(
+            category, with_pdf_fill(record, fill) if fill else record, document.key, context.book, v1_class
+        )
     except Unmappable as error:
         outcome.status, outcome.reason = "unmappable", str(error)
         return outcome
+    srd_classes = bool(fill and not draft["data"]["classes"] and fill.get("classes"))
+    if srd_classes:
+        draft["data"]["classes"] = sorted(fill["classes"])  # type: ignore[index]
     if suffix:
         draft = renamed(draft, suffix)
     batch_record = {
@@ -1594,6 +1672,8 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
     outcome.text = draft["text_uk"]
     if category == "spell":
         _note_classes(outcome, draft["data"]["classes"], v1_class, v2_classes(record))
+        if srd_classes:
+            outcome.classes_from, outcome.unknown_classes = FROM_A5E_SRD, ()
     return outcome
 
 
@@ -1840,6 +1920,16 @@ def load_a5e_spells(path: Path = A5E_SPELL_DECISIONS) -> dict[str, dict]:
     return content
 
 
+def load_a5e_spell_fill(path: Path = A5E_SPELL_FILL) -> dict[str, dict]:
+    """What the A5E SRD gives the `a5e-ag` spells (`A5E_SPELL_FILL`): Open5e key → its fields. None when the file is
+    missing (the spells are then mapped as Open5e has them)."""
+    if not path.exists():
+        return {}
+    content = read_json(path)
+    assert isinstance(content, dict)
+    return content
+
+
 def load_dnd_names(path: Path) -> tuple[dict[str, dict[str, str]], str]:
     """dnd-sheet's English names per kind (by `normalise_name` and by `compact_name` → as dnd-sheet spells it; the
     first in sorted order when several spellings normalise alike) and the dnd-sheet commit they were taken at:
@@ -1857,11 +1947,14 @@ def load_dnd_names(path: Path) -> tuple[dict[str, dict[str, str]], str]:
     return names, str(content.get("dnd_sheet_commit", "?"))
 
 
-def write_batches(out_dir: Path, outcomes: Iterable[Outcome], documents: Collection[str] | None = None) -> list[Path]:
+def write_batches(
+    out_dir: Path, outcomes: Iterable[Outcome], owned: Collection[tuple[str, str]] | None = None
+) -> list[Path]:
     """The mapped records as batch files; English batches no longer written are removed. The files written.
 
-    `documents`: the documents whose batches this run writes, so whose stale batches it removes; by default every
-    document but `PARSED_DOCUMENTS`, whose batches another tool writes (`tools.a5esrd` passes its own).
+    `owned`: the (kind, document) pairs whose batches this run writes, so whose stale batches it removes; by default
+    every pair but `PARSED_BATCHES`, whose batches another tool writes (`tools.a5esrd` passes its own). A record of a
+    pair the run does not own is refused (`ValueError`): two tools never write one batch.
 
     A batch's records stay in it (a batch may be translated, its `.uk.json` matched to it by `source_key`): a record
     already in a `<document>-NNN.en.json` of its kind is written to that file again, one no longer mapped leaves it,
@@ -1869,9 +1962,16 @@ def write_batches(out_dir: Path, outcomes: Iterable[Outcome], documents: Collect
     last one, at most `BATCH_SIZE` (`BATCH_SIZES`) a file, even where it sorts before them or a batch has room. With
     no batches yet this is the plain split: sorted by `source_key`, so the same input gives the same bytes; a re-run
     over its own output too. Within a file the records are sorted by `source_key`."""
+
+    def owns(category: str, document: str | None) -> bool:
+        pair = (category, document or "")
+        return pair not in PARSED_BATCHES if owned is None else pair in owned
+
     by_kind: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for outcome in outcomes:
         if outcome.status == "mapped" and outcome.record is not None:
+            if not owns(outcome.category, outcome.document):
+                raise ValueError(f"{outcome.key}: {outcome.category} batches of {outcome.document} are another tool's")
             by_kind[outcome.category, outcome.document].append(outcome.record)
     placed, last = _batch_membership(out_dir)
     files: dict[Path, list[dict]] = defaultdict(list)
@@ -1897,8 +1997,7 @@ def write_batches(out_dir: Path, outcomes: Iterable[Outcome], documents: Collect
         for stale in sorted((out_dir / category).glob("*.en.json")):
             match = _BATCH_NAME.fullmatch(stale.name)
             document = match["document"] if match else None
-            owned = document not in PARSED_DOCUMENTS if documents is None else document in documents
-            if stale not in files and owned:
+            if stale not in files and owns(category, document):
                 stale.unlink()
     return written
 
@@ -1989,15 +2088,21 @@ def _spell_classes_section(lines: list[str], outcomes: Sequence[Outcome]) -> Non
         "(https://api.open5e.com/v1/spells/) of the same spell (the same name and level) of the same book",
         "(`V1_DOCUMENTS`, `common.py`) gives them. Where v2 lists classes but not Paladin and v1's `dnd_class` names",
         "it, Paladin is added to v2's (v2's lists come from a v1 field with no paladin list); no other v1 class is",
-        "taken there. Nothing else gives classes: none either way, none on the card.",
+        "taken there. A5E's Herald is the Paladin (`CLASS_COUNTERPARTS`). Where neither gives classes, an `a5e-ag`",
+        "spell takes them from the A5E SRD's own class line (`A5E_SPELL_FILL`). Nothing else gives classes: none",
+        "either way, none on the card.",
         "",
-        "| Document | Spells | Classes from v2 | v2 and Paladin from v1 | Classes from v1 | No classes |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Document | Spells | Classes from v2 | v2 and Paladin from v1 | Classes from v1 | Classes from the A5E SRD "
+        "| No classes |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for document in INCLUDED:
         found = Counter(o.classes_from for o in spells if o.document == document)
         if found:
-            counts = (sum(found.values()), found["v2"], found[FROM_V2_AND_V1_PALADIN], found["v1"], found[""])
+            counts = (
+                *(sum(found.values()), found["v2"], found[FROM_V2_AND_V1_PALADIN], found["v1"]),
+                *(found[FROM_A5E_SRD], found[""]),
+            )
             lines.append(f"| {document} | " + " | ".join(str(count) for count in counts) + " |")
     unknown: dict[str, list[str]] = defaultdict(list)
     for outcome in sorted(spells, key=lambda o: o.key):
@@ -2052,7 +2157,11 @@ def _count_row(document: str, kind: str, row: Counter, *, bold: bool = False) ->
 
 
 def run_map(
-    raw_dir: Path, out_dir: Path, dnd_names_path: Path = DND_NAMES, a5e_spells_path: Path = A5E_SPELL_DECISIONS
+    raw_dir: Path,
+    out_dir: Path,
+    dnd_names_path: Path = DND_NAMES,
+    a5e_spells_path: Path = A5E_SPELL_DECISIONS,
+    a5e_fill_path: Path = A5E_SPELL_FILL,
 ) -> list[Outcome]:
     """Maps everything fetched under `raw_dir`, writes the batches and `report.md` under `out_dir`."""
     contract = JsonFormatContract.load(repo_contract_dir())
@@ -2060,7 +2169,13 @@ def run_map(
     documents = load_documents(raw_dir)
     a5e_spells = load_a5e_spells(a5e_spells_path)
     outcomes = map_records(
-        load_raw(raw_dir), documents, dnd_names, contract, load_v1_spells(raw_dir), a5e_spells=a5e_spells
+        load_raw(raw_dir),
+        documents,
+        dnd_names,
+        contract,
+        load_v1_spells(raw_dir),
+        a5e_spells=a5e_spells,
+        a5e_fill=load_a5e_spell_fill(a5e_fill_path),
     )
     batches = write_batches(out_dir, outcomes)
     out_dir.mkdir(parents=True, exist_ok=True)

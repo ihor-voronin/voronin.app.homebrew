@@ -33,6 +33,7 @@ from tools.open5e.map import (
     Unmappable,
     V1BookMismatch,
     check_record,
+    header_paragraph,
     load_a5e_spells,
     load_documents,
     map_background,
@@ -48,6 +49,7 @@ from tools.open5e.map import (
     run_map,
     source_of,
     v1_classes,
+    with_pdf_fill,
 )
 from tools.open5e.map import CLASSES as V2_SPELL_CLASSES
 
@@ -117,14 +119,17 @@ def raw_dir(
     return raw
 
 
-def run(tmp_path: Path, a5e_spells: dict | None = None, **records):
-    """The mapper over the given records, with the fixture's dnd-sheet names and `a5e_spells` as the decisions on
-    the A5E spells dnd-sheet has a name of (none: every such spell skipped, as before the decisions)."""
+def run(tmp_path: Path, a5e_spells: dict | None = None, a5e_fill: dict | None = None, **records):
+    """The mapper over the given records, with the fixture's dnd-sheet names, `a5e_spells` as the decisions on
+    the A5E spells dnd-sheet has a name of (none: every such spell skipped, as before the decisions) and `a5e_fill`
+    as what the A5E SRD gives the `a5e-ag` spells (none: they map as Open5e has them)."""
     out = tmp_path / "out"
-    decisions = tmp_path / "a5e_spells.json"
+    decisions, fill = tmp_path / "a5e_spells.json", tmp_path / "a5e_spell_fill.json"
     if a5e_spells is not None:
         write_json(decisions, a5e_spells)
-    return run_map(raw_dir(tmp_path, **records), out, FIXTURES / "dnd_names.json", decisions), out
+    if a5e_fill is not None:
+        write_json(fill, a5e_fill)
+    return run_map(raw_dir(tmp_path, **records), out, FIXTURES / "dnd_names.json", decisions, fill), out
 
 
 def batch(out: Path, relative: str) -> list[dict]:
@@ -196,7 +201,9 @@ def v1_spell(name: str, level: int, dnd_class: str, document: str = "a5e", schoo
 def test_v1_classes_are_split_trimmed_their_typos_fixed_and_unknown_words_kept_apart():
     assert v1_classes("Sorceror, Warlock, Wizard") == (["sorcerer", "warlock", "wizard"], [])
     assert v1_classes(" wizard ,Artificer,  CLERIC") == (["artificer", "cleric", "wizard"], [])
-    assert v1_classes("Cleric, Herald, Herald") == (["cleric"], ["Herald"])
+    assert v1_classes("Cleric, Anti-Paladin, Anti-Paladin") == (["cleric"], ["Anti-Paladin"])
+    # A5E's Herald is the Paladin (owner-side ruling, 2026-12-05)
+    assert v1_classes("Cleric, Herald, Herald") == (["cleric", "paladin"], [])
     assert v1_classes("") == ([], [])
     assert v1_classes(", ,") == ([], [])
 
@@ -207,8 +214,8 @@ def test_v2_class_keys_name_dnd_classes_only():
 
 def test_spell_without_v2_classes_takes_v1s():
     record = SPELLS["a5e-ag_arcane-riposte"]
-    assert map_spell(record, "Bard, Sorceror, Herald")["data"]["classes"] == ["bard", "sorcerer"]
-    assert map_spell(record, "Herald")["data"]["classes"] is None  # no class dnd-sheet has: null, not []
+    assert map_spell(record, "Bard, Sorceror, Herald")["data"]["classes"] == ["bard", "paladin", "sorcerer"]
+    assert map_spell(record, "Anti-Paladin")["data"]["classes"] is None  # no class dnd-sheet has: null, not []
     assert map_spell(record, "")["data"]["classes"] is None
 
 
@@ -225,7 +232,8 @@ def test_spell_with_v2_classes_gets_paladin_from_v1_and_nothing_else():
         "wizard",
     ]
     assert map_spell(record, "Paladin")["data"]["classes"] == ["paladin", "sorcerer", "warlock", "wizard"]
-    for other in ("Druid", "Herald", "Ranger, Sorcerer", ""):  # any other difference stays v2's
+    assert map_spell(record, "Herald")["data"]["classes"] == ["paladin", "sorcerer", "warlock", "wizard"]
+    for other in ("Druid", "Anti-Paladin", "Ranger, Sorcerer", ""):  # any other difference stays v2's
         assert map_spell(record, other)["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
     assert map_spell(record, None)["data"]["classes"] == ["sorcerer", "warlock", "wizard"]
 
@@ -239,7 +247,7 @@ def test_v2_classes_naming_no_dnd_class_count_as_none_and_v1_gives_them_in_full(
     fillers = [variant(blood, f"deepm_filler-{n}", "deepm", name=f"Filler {n}") for n in range(20)]
     v1 = {
         "deepm": [
-            v1_spell("Odd", level, "Paladin, Ranger, Herald", "dmag", school),
+            v1_spell("Odd", level, "Paladin, Ranger, Anti-Paladin", "dmag", school),
             *(v1_spell(f"Filler {n}", level, "Wizard", "dmag", school) for n in range(20)),
         ]
     }
@@ -247,7 +255,7 @@ def test_v2_classes_naming_no_dnd_class_count_as_none_and_v1_gives_them_in_full(
     by_key = {o.key: o for o in outcomes}
     assert by_key["deepm_odd"].record["draft"]["data"]["classes"] == ["paladin", "ranger"]
     assert by_key["deepm_odd"].classes_from == "v1"
-    assert by_key["deepm_odd"].unknown_classes == ("Herald",)
+    assert by_key["deepm_odd"].unknown_classes == ("Anti-Paladin",)
     assert by_key["deepm_lost"].record["draft"]["data"]["classes"] is None
     assert by_key["deepm_lost"].classes_from == ""  # as an empty list: no v1 spell, a remark
     assert "no Open5e v1 spell" in by_key["deepm_lost"].remark
@@ -303,8 +311,8 @@ def test_run_adds_paladin_from_the_same_spell_of_the_same_book_only(tmp_path: Pa
     assert by_key["deepm_ranger-too"].unknown_classes == ()  # v1's Herald is not looked at here
     report = (out / "report.md").read_text(encoding="utf-8")
     section = report.split("## Spell classes from Open5e v1", 1)[1].split("\n## ", 1)[0]
-    assert "| deepm | 25 | 23 | 2 | 0 | 0 |" in section
-    assert "Herald" not in section
+    assert "| deepm | 25 | 23 | 2 | 0 | 0 | 0 |" in section
+    assert "(not taken: 0)" in section
 
 
 def test_run_takes_v1_classes_of_the_same_spell_of_the_same_book_only(tmp_path: Path):
@@ -332,7 +340,7 @@ def test_run_takes_v1_classes_of_the_same_spell_of_the_same_book_only(tmp_path: 
     assert all(outcome.status == "mapped" for outcome in outcomes)
     classes = {key: o.record["draft"]["data"]["classes"] for key, o in by_key.items() if o.record is not None}
     assert classes == {
-        "a5e-ag_arcane-riposte": ["bard", "sorcerer"],
+        "a5e-ag_arcane-riposte": ["bard", "paladin", "sorcerer"],  # v1's Herald is the Paladin
         "toh_ambush-chute": None,
         **{f"deepm_filler-{n}": ["wizard"] for n in range(20)},
         "deepm_lower-spell": None,
@@ -345,10 +353,10 @@ def test_run_takes_v1_classes_of_the_same_spell_of_the_same_book_only(tmp_path: 
     assert by_key["toh_ambush-chute"].remark == ""  # no v1 list for the book at all: nothing to say
     report = (out / "report.md").read_text(encoding="utf-8")
     section = report.split("## Spell classes from Open5e v1", 1)[1].split("\n## ", 1)[0]
-    assert "| a5e-ag | 1 | 0 | 0 | 1 | 0 |" in section
-    assert "| toh | 1 | 0 | 0 | 0 | 1 |" in section
-    assert "| deepm | 23 | 0 | 0 | 20 | 3 |" in section
-    assert "- Herald: `a5e-ag_arcane-riposte`" in section
+    assert "| a5e-ag | 1 | 0 | 0 | 1 | 0 | 0 |" in section
+    assert "| toh | 1 | 0 | 0 | 0 | 0 | 1 |" in section
+    assert "| deepm | 23 | 0 | 0 | 20 | 0 | 3 |" in section
+    assert "(not taken: 0)" in section  # Herald is the Paladin: no class word left out
     assert "## Imported with a remark (3)" in report  # the three deepm spells v1 does not match, counted
 
 
@@ -2139,3 +2147,103 @@ def test_dnds_background_names_are_pinned():
     pinned = json.loads(DND_NAMES.read_text(encoding="utf-8"))["background"]
     assert set(A5E_SAME_NAMES) <= set(pinned)
     assert "Scoundrel" not in pinned and "Con Artist" not in pinned
+
+
+# --- the A5E SRD's fill of the a5e-ag spells (owner-side ruling, 2026-12-05) -----------------------------------------
+
+FILL = {
+    "name": "Fireball",
+    "page": 59,
+    "target": None,
+    "area": "20-foot radius sphere",
+    "saving_throw": "Dexterity halves",
+    "material_text": "bat guano and a made-up ruby worth at least 50 gold, consumed by the spell",
+    "material_cost": 50,
+    "material_consumed": True,
+    "classes": ["sorcerer", "wizard"],
+}
+MATERIAL = ("material_specified", "material_cost", "material_consumed")
+
+
+def test_the_target_area_and_save_lines_open_the_text_as_bold_run_ins():
+    lines = {"target": "One creature", "area": None, "saving_throw": "Wisdom  negates"}
+    assert header_paragraph(lines) == "**Target:** One creature\n**Saving Throw:** Wisdom negates"
+    assert header_paragraph({"target": None}) is None
+
+
+def test_the_fill_completes_the_text_and_the_material_and_nothing_else():
+    record = {**MADE_UP_FIREBALL, "material": True, "material_specified": "", "material_cost": None}
+    filled = with_pdf_fill(record, FILL)
+    assert filled["desc"] == (
+        "**Area:** 20-foot radius sphere\n**Saving Throw:** Dexterity halves\n\n"
+        "A made-up burst: each creature takes 5d6 fire damage."
+    )
+    assert [filled[key] for key in MATERIAL] == [FILL["material_text"], "50.00", True]
+    unchanged = {key: value for key, value in record.items() if key not in ("desc", *MATERIAL)}
+    assert {key: value for key, value in filled.items() if key not in ("desc", *MATERIAL)} == unchanged
+    assert map_spell(filled)["data"]["components"] == f"V, S, M ({FILL['material_text']})"  # priced, consumed
+    # where Open5e has no material component, the PDF's is not added: Open5e's letters stay
+    bare = with_pdf_fill({**record, "material": False}, FILL)
+    assert [bare[key] for key in MATERIAL] == ["", None, record.get("material_consumed")]
+
+
+def test_run_completes_a5e_spells_and_takes_the_pdf_classes_only_where_open5e_has_none(tmp_path: Path):
+    decisions = {"a5e-ag_fireball": {"name": "Fireball", "take": True, "reason": "5d6 fire, not 8d6 (made up)"}}
+    riposte = SPELLS["a5e-ag_arcane-riposte"]  # no v2 classes, no v1 list in this run
+    blood = SPELLS["deepm_blood-armor"]  # another document: never filled
+    fill = {
+        "a5e-ag_fireball": FILL,
+        "a5e-ag_arcane-riposte": {**FILL, "area": None, "saving_throw": None, "classes": ["bard", "paladin"]},
+        "deepm_blood-armor": {**FILL, "classes": ["druid"]},
+    }
+    outcomes, out = run(tmp_path, a5e_spells=decisions, a5e_fill=fill, spells=[MADE_UP_FIREBALL, riposte, blood])
+    by_key = {o.key: o for o in outcomes}
+    text = by_key["a5e-ag_fireball"].record["draft"]["text_uk"]
+    assert text.startswith("**Area:** 20-foot radius sphere\n**Saving Throw:** Dexterity halves\n\n")
+    assert by_key["a5e-ag_arcane-riposte"].record["draft"]["data"]["classes"] == ["bard", "paladin"]
+    assert by_key["a5e-ag_arcane-riposte"].classes_from == "a5e srd"
+    report = (out / "report.md").read_text(encoding="utf-8")
+    section = report.split("## Spell classes from Open5e v1", 1)[1].split("\n## ", 1)[0]
+    assert "| a5e-ag | 2 | 0 | 0 | 0 | 2 | 0 |" in section
+
+
+def test_the_committed_fill_is_the_a5e_ag_spells_and_every_a5e_spell_batch_has_classes():
+    """`tools/open5e/a5e_spell_fill.json` (`tools.a5esrd.spell_fill`) names Open5e `a5e-ag` keys only; no A5E spell
+    is imported without classes (A5E's Herald is the Paladin; the PDF's classes where Open5e has none)."""
+    fill = json.loads(
+        (Path(__file__).resolve().parents[2] / "tools" / "open5e" / "a5e_spell_fill.json").read_text("utf-8")
+    )
+    assert len(fill) == 370 and all(key.startswith("a5e-ag_") for key in fill)
+    assert all(entry["classes"] for entry in fill.values())
+    for path in sorted((OUT_DIR / "spell").glob("a5e-*.en.json")):
+        for record in json.loads(path.read_text(encoding="utf-8"))["records"]:
+            assert record["draft"]["data"]["classes"], record["source_key"]
+
+
+def test_the_book_s_corrections_replace_open5e_s_fields_text_and_add_its_tables():
+    """The book is the source of truth where it and Open5e disagree on a rule (controller's ruling, 2026-12-05)."""
+    corrected = {
+        **FILL,
+        "casting_time": "1 action (rapid) or 8 hours (enlarged)",
+        "range": "Same plane",
+        "duration": "Until dispelled or the target is broken",
+        "components": "VS",
+        "text": "The book's burst: each creature takes 5d6 fire damage and is deafened.",
+        "higher_level": "The book's scaling.",
+        "extras": ["**Table: Bursts**", "| d4 | Burst |\n|---|---|\n| 1 | Small |"],
+    }
+    filled = with_pdf_fill({**MADE_UP_FIREBALL, "material": True}, corrected)
+    assert filled["desc"] == (
+        "**Area:** 20-foot radius sphere\n**Saving Throw:** Dexterity halves\n\n"
+        "The book's burst: each creature takes 5d6 fire damage and is deafened.\n\n"
+        "**Table: Bursts**\n\n| d4 | Burst |\n|---|---|\n| 1 | Small |"
+    )
+    data = map_spell(filled)["data"]
+    assert data["casting_time"] == "1 action (rapid) or 8 hours (enlarged)"  # the book's words
+    assert (data["range"], data["duration"]) == ("Same plane", "Until dispelled or the target is broken")
+    assert data["components"] == "V, S"  # the book has no material: none
+    assert data["at_higher_levels"] == "The book's scaling."
+    bonus = with_pdf_fill(MADE_UP_FIREBALL, {"casting_time": "1 bonus action"})
+    assert map_spell(bonus)["data"]["casting_time"] == "1 bonus action"
+    with pytest.raises(Unmappable, match="unknown casting time"):
+        map_spell({**MADE_UP_FIREBALL, "casting_time": "whenever"})

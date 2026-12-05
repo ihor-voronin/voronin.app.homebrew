@@ -1,4 +1,6 @@
-"""The Dungeon Delver's Guide's spells (A5E SRD «Exploring the Dungeon», chapter «Dungeon Spells») → `RawSpell`s.
+"""The A5E SRD's spells → `RawSpell`s: the Dungeon Delver's Guide's (A5E SRD «Exploring the Dungeon», chapter
+«Dungeon Spells», `DDG`) and the Adventurer's Guide's (the SRD's chapter 11 «Spellcasting», part «Spells»,
+`CHAPTER_11`).
 
 The chapter, as `tools.a5esrd.pdf` reads it (two columns, lines with their font and size), has two parts:
 
@@ -21,31 +23,53 @@ A spell's classes come from the lists (dnd-sheet's class keys: `bard` …); its 
 or school the list gives otherwise, a higher-levels text naming another level, a level line set with «:» for «;», and
 anything not read. Nothing is guessed: a spell whose name, level line or stats cannot be read is not given.
 
+Chapter 11 (`CHAPTER_11`, `read_chapter_11`) sets the same entries otherwise: spell names 20 points (one 26, one
+16: any heading an italic level line follows is a name), no class lists (a spell's classes are its own «Classes:»
+line, A5E's Herald read as the Paladin: `tools.open5e.map.CLASS_COUNTERPARTS`), the part «Spells» running to the
+PDF's end, a paragraph's first line indented 7 points, and a hanging indent (14) that goes on a stat line («Target: Up
+to two creatures within 5 feet of» / «each other») or a paragraph («Rare: …» paragraphs hang).
+
 `parse_spells` is pure (tested on hand-made lines); `read_spells` reads the PDF. `RawSpell.open5e_record` is the
-spell as an Open5e v2 spell record (`tools.open5e.map.map_spell`'s input). `uv run python -m tools.a5esrd.spells
-[--json PATH]` prints what the DDG's spells and the Gazette's items parse to (`--json`: all of it as JSON).
+spell as an Open5e v2 spell record (`tools.open5e.map.map_spell`'s input; the Target, Area and Saving Throw lines open
+its text: `header_paragraph`). `uv run python -m tools.a5esrd.spells [--json PATH]` prints what the DDG's spells,
+chapter 11's and the Gazette's items parse to (`--json`: all of it as JSON).
 """
 
 import argparse
+import itertools
 import json
 import logging
 import re
 import sys
-from collections.abc import Sequence
-from dataclasses import asdict, dataclass, field
+from collections.abc import Callable, Sequence
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
-from tools.a5esrd.parse import BULLET, Block, Line, Table, Word, parse_type_line, render_words
+from tools.a5esrd.parse import (
+    BULLET,
+    Block,
+    Line,
+    Table,
+    Word,
+    _TableBlock,
+    parse_type_line,
+    render_words,
+    title_case,
+)
 from tools.open5e.common import REPO
-from tools.open5e.map import CLASSES
+from tools.open5e.map import CLASS_COUNTERPARTS, CLASSES, SCHOOL_FIXES, header_paragraph, v1_classes
 
 DOCUMENT = "a5e-ddg"
 PDF = "https://a5esrd.com/s/A5E-SRD-DDG-1-Player-Options.pdf"
 RAW_PDF = REPO / "var" / "a5esrd" / "raw" / "A5E-SRD-DDG-1-Player-Options.pdf"
+#: The A5E SRD's chapter 11 «Spellcasting» (the Adventurer's Guide's spells, Open5e's `a5e-ag`), cached git-ignored.
+CHAPTER_11_PDF = "https://a5esrd.com/s/a5e_srd_11.pdf"
+RAW_CHAPTER_11 = REPO / "var" / "a5esrd" / "raw" / "a5e_srd_11.pdf"
 logger = logging.getLogger("tools.a5esrd.spells")
 
 CHAPTER = "Dungeon Spells"
 LISTS = "Spell Lists"
+SPELLS_PART = "Spells"
 
 #: Font sizes (points): the book's parts 26, a chapter's sections («Spell Lists») 20, spell names and class headings
 #: 16, list levels 14, text 11.
@@ -57,6 +81,39 @@ LEVEL_SIZE = 13.5
 PARAGRAPH_GAP = 19.5
 #: A first line indented this far (points) or more opens a paragraph (the book's is 36).
 FIRST_INDENT = 24.0
+
+
+@dataclass(frozen=True)
+class SpellLayout:
+    """How a book sets its spells. `section_size`: a heading this big closes a class list (None: no sections);
+    `first_indent`: a line indented this far or more opens a paragraph; `hanging_indent`: a line indented this far or
+    more (not opening in bold, a number or a bullet) goes on the stat line or paragraph before it (None: none);
+    `lists`: classes come from the book's class lists (else from each entry's «Classes:» line); `to_end`: the part
+    runs to the PDF's end (a part-size heading inside it is a spell's name); `bold_names`: a line in bold at the
+    text's size that an italic level line follows is a spell's name set too small (remarked); `tables`: a spell's
+    tables are read into its text (their «TABLE: …» captions as bold lines), else remarked; `stat_blocks`: a line in
+    bold capitals at the edge opens a creature's stat block (`_stat_block`), read to the spell's end."""
+
+    section_size: float | None
+    first_indent: float
+    hanging_indent: float | None
+    lists: bool
+    to_end: bool
+    part: str
+    bold_names: bool = False
+    tables: bool = False
+    stat_blocks: bool = False
+
+
+#: The Dungeon Delver's Guide's «Dungeon Spells» (the module's docstring).
+DDG = SpellLayout(SECTION_SIZE, FIRST_INDENT, None, lists=True, to_end=False, part=CHAPTER)
+#: Chapter 11's «Spells»: first lines at 7 points (4 on pp. 107–122, 2 to 10 on a few lines), the rest of a paragraph
+#: at the edge, hanging lines at 14 (11 in Forest Army's stat block), list items at 17 (a bold run-in opens them);
+#: «Arcane Sword»'s name is set in the text's bold; tables (Animate Objects, Control Weather, …) and the conjured
+#: creatures' stat blocks (the Conjure spells, Forest Army) are read.
+CHAPTER_11 = SpellLayout(
+    None, 2.0, 11.0, lists=False, to_end=True, part=SPELLS_PART, bold_names=True, tables=True, stat_blocks=True
+)
 
 SCHOOLS = {
     "abjuration": "abj",
@@ -71,7 +128,10 @@ SCHOOLS = {
 #: dnd-sheet's spellcasting classes (`tools.open5e.map.CLASSES`' values).
 CLASS_KEYS = frozenset(CLASSES.values())
 STATS = ("Classes", "Casting Time", "Range", "Target", "Area", "Components", "Duration", "Saving Throw")
-REQUIRED_STATS = ("Classes", "Casting Time", "Range", "Components", "Duration")
+REQUIRED_STATS = ("Classes", "Casting Time", "Components", "Duration")
+#: Until these are read, a line that is no stat goes on the last one (chapter 11 sets a few wraps at the stats'
+#: indent: «Target: Up to three corpses of Medium or» / «Small humanoids»); the rules text comes after them.
+STATS_BEFORE_TEXT = ("Components", "Duration")
 
 
 @dataclass(frozen=True)
@@ -115,7 +175,9 @@ class RawSpell:
 
     def open5e_record(self) -> dict:
         """The spell as an Open5e v2 spell record, the fields `tools.open5e.map.map_spell` reads (the range as
-        Open5e gives A5E's: «60 feet» for «Medium (60 feet)»)."""
+        Open5e gives A5E's: «60 feet» for «Medium (60 feet)»; the Target, Area and Saving Throw lines open the text,
+        `header_paragraph`, as the `a5e-ag` spells' do)."""
+        header = header_paragraph(asdict(self))
         return {
             "key": f"{DOCUMENT}_{_slug(self.name)}",
             "name": self.name,
@@ -134,7 +196,7 @@ class RawSpell:
             "material_consumed": self.material_consumed,
             "duration": self.duration,
             "concentration": self.concentration,
-            "desc": self.description,
+            "desc": "\n\n".join(part for part in (header, self.description) if part),
             "higher_level": self.higher_levels or "",
         }
 
@@ -165,19 +227,25 @@ def name_key(name: str) -> str:
 # --- stat lines -----------------------------------------------------------------------------------------------------
 
 _LEVEL_LINE = re.compile(
-    r"(?:(?P<cantrip>Cantrip)|(?P<level>\d)(?:st|nd|rd|th)-level)\s*\((?P<school>[a-z]+)\s*(?P<mark>[;:])\s*"
-    r"(?P<tags>[^)]*)\)",
+    r"(?:(?P<cantrip>Cantrip)|(?P<level>\d)(?P<ordinal>st|nd|rd|th|h)-level)\s*\((?P<school>[a-z]+)\s*"
+    r"(?P<mark>[;:])\s*(?P<tags>[^)]*)\)",
+    re.IGNORECASE,
+)
+#: Chapter 11's Unseen Servant: «1st-level conjuration (arcane, summoning, utility)», the school out of its brackets.
+_LEVEL_LINE_SCHOOL_OUTSIDE = re.compile(
+    r"(?:(?P<cantrip>Cantrip)|(?P<level>\d)(?P<ordinal>st|nd|rd|th)-level)\s+(?P<school>[a-z]+)\s*"
+    r"\((?P<tags>[^)]*)\)",
     re.IGNORECASE,
 )
 _RARE_NAME = re.compile(r"(?P<of>.+?)\s+rare spell:\s*(?P<name>.+)", re.IGNORECASE)
 _STAT = re.compile(r"(?P<label>" + "|".join(STATS) + r"):\s*(?P<value>.*)")
-_COMPONENTS = re.compile(r"(?P<letters>[VSM](?:\s*,\s*[VSM])*)\s*(?:\((?P<material>.*)\))?")
-_COST = re.compile(r"worth at least\s+(?P<cost>[\d,]+)\s*(?:gp|gold)\b", re.IGNORECASE)
+_COMPONENTS = re.compile(r"(?P<letters>[VSM](?:\s*,?\s*[VSM])*)\s*(?:\((?P<material>.*)\))?")
+_COST = re.compile(r"worth (?:at least\s+)?(?P<cost>[\d,]+)\s*(?:gp|gold)\b", re.IGNORECASE)
 _CONSUMED = re.compile(r"\bconsumed\b", re.IGNORECASE)
 _CONCENTRATION = re.compile(r"Concentration\s*\((?P<duration>.+)\)", re.IGNORECASE)
 _RITUAL = re.compile(r"\s*\(ritual\)$", re.IGNORECASE)
-_HIGHER = re.compile(r"^\*\*Cast at Higher Levels\.?\*\*\s*")
-_CANTRIP_SCALING = re.compile(r"^This spell[’']s damage increases by\b")
+_HIGHER = re.compile(r"^(?:\*\*)?Cast at Higher Levels[.:]?(?:\*\*)?\s*", re.IGNORECASE)
+_CANTRIP_SCALING = re.compile(r"^(?:This|The) spell[’']s damage increases by\b")
 _RARE_VARIANT = re.compile(r"^\*\*Rare:\s*(?P<name>.+?)\.\*\*")
 _ABOVE = re.compile(r"\babove (?P<level>\d)(?:st|nd|rd|th)\b")
 _LIST_LEVEL = re.compile(r"(?:(?P<cantrips>Cantrips)|(?P<level>\d)(?:st|nd|rd|th)-Level)", re.IGNORECASE)
@@ -204,13 +272,15 @@ def _open5e_range(text: str) -> str:
 # --- the stream -----------------------------------------------------------------------------------------------------
 
 
-def chapter_blocks(blocks: Sequence[Block], chapter: str = CHAPTER) -> list[Block]:
-    """The blocks from the chapter's heading (a part-size line) to the next part (or the end)."""
+def chapter_blocks(blocks: Sequence[Block], chapter: str = CHAPTER, *, to_end: bool = False) -> list[Block]:
+    """The blocks from the chapter's heading (a part-size line) to the next part (or the end; `to_end`: the end)."""
     start = next(
         (i for i, b in enumerate(blocks) if isinstance(b, Line) and b.size >= PART_SIZE and b.text == chapter), None
     )
     if start is None:
         return []
+    if to_end:
+        return list(blocks[start + 1 :])
     end = next(
         (i for i in range(start + 1, len(blocks)) if isinstance(blocks[i], Line) and blocks[i].size >= PART_SIZE),
         len(blocks),
@@ -226,12 +296,14 @@ class _Entry:
     page: int
     level_lines: list[Line] = field(default_factory=list)
     stats: list[list[Line]] = field(default_factory=list)
-    body: list[Line] = field(default_factory=list)
+    body: list[Line | Table] = field(default_factory=list)  # a table only with the layout's `tables`
     in_body: bool = False
+    notes: list[str] = field(default_factory=list)  # what was read with a remark (a stat set in regular type)
 
 
 class _Reader:
-    def __init__(self) -> None:
+    def __init__(self, layout: SpellLayout = DDG) -> None:
+        self.layout = layout
         self.lists: list[ListEntry] = []
         self.remarks: list[Remark] = []
         self.entries: list[_Entry] = []
@@ -243,12 +315,15 @@ class _Reader:
 
     def feed(self, block: Block) -> None:
         if isinstance(block, Table):
+            if self.layout.tables and self.entry is not None and self.entry.in_body:
+                self.entry.body.append(block)
+                return
             name = self.entry.name if self.entry else ""
             self.remarks.append(Remark(block.page, name, f"a table not read: {block.rows[:1]}"))
             return
         if not block.words:
             return
-        if block.size >= SECTION_SIZE:
+        if self.layout.section_size is not None and block.size >= self.layout.section_size:
             self._close_heading(None)
             self._close()
             self.list_class = None
@@ -280,7 +355,7 @@ class _Reader:
         first = self.heading[0]
         self.heading = []
         self._close()
-        heading = _CLASS_HEADING.fullmatch(text)
+        heading = _CLASS_HEADING.fullmatch(text) if self.layout.lists else None
         if heading and not (after is not None and after.starts == "I"):
             self.list_class = heading["class"].casefold()
             self.list_level = None
@@ -342,12 +417,17 @@ class _Reader:
             if line.starts == "I" and (not entry.level_lines or text.count("(") > text.count(")")):
                 entry.level_lines.append(line)
                 return
-        if line.starts == "B" and _STAT.match(line.text):
+        stat = _STAT.match(line.text)
+        labels = [_STAT.match(lines[0].text)["label"] for lines in entry.stats]  # type: ignore[index]
+        if stat and (line.starts == "B" or stat["label"] not in labels):
+            if line.starts != "B":
+                entry.notes.append(f"«{stat['label']}:» set in regular type, read as a stat")
             entry.stats.append([line])
             return
         if entry.stats:
             text = render_words([found.words for found in entry.stats[-1]], plain=True)
-            if text.count("(") > text.count(")") or line.text[:1].islower():
+            wraps = text.count("(") > text.count(")") or line.text[:1].islower() or _hangs(line, self.layout)
+            if wraps or not all(label in labels for label in STATS_BEFORE_TEXT):
                 entry.stats[-1].append(line)
                 return
         entry.in_body = True
@@ -357,23 +437,25 @@ class _Reader:
 # --- spells ---------------------------------------------------------------------------------------------------------
 
 
-def _spell(entry: _Entry, remarks: list[Remark]) -> RawSpell | None:
+def _hangs(line: Line, layout: SpellLayout) -> bool:
+    """A line at the layout's hanging indent that opens in no bold run-in, number or bullet: it goes on."""
+    if layout.hanging_indent is None or line.indent < layout.hanging_indent or line.starts == "B":
+        return False
+    return not (_NUMBERED.match(line.text) or line.words[0].text.startswith(BULLET))
+
+
+def _spell(entry: _Entry, remarks: list[Remark], layout: SpellLayout = DDG) -> RawSpell | None:
     def remark(what: str) -> None:
         remarks.append(Remark(entry.page, name, what))
 
     rare_name = _RARE_NAME.fullmatch(entry.name)
     name = rare_name["name"] if rare_name else entry.name
-    level_text = render_words([line.words for line in entry.level_lines], plain=True)
-    level = _LEVEL_LINE.fullmatch(level_text)
+    for note in entry.notes:
+        remark(note)
+    level = _level(render_words([line.words for line in entry.level_lines], plain=True), remark)
     if level is None:
-        remark(f"level line not read: «{level_text}»; not given")
         return None
-    school = level["school"].casefold()
-    if school not in SCHOOLS:
-        remark(f"unknown school «{school}»; not given")
-        return None
-    if level["mark"] == ":":
-        remark(f"level line «{level_text}»: «:» read as «;»")
+    numeric, school, tags = level
     stats: dict[str, str] = {}
     for lines in entry.stats:
         found = _STAT.match(render_words([line.words for line in lines], plain=True))
@@ -386,40 +468,37 @@ def _spell(entry: _Entry, remarks: list[Remark]) -> RawSpell | None:
     if missing:
         remark(f"no {', '.join(missing)}; not given")
         return None
-    components = _COMPONENTS.fullmatch(stats["Components"])
+    components = _components(stats["Components"], remark)
     if components is None:
-        remark(f"components not read: «{stats['Components']}»; not given")
         return None
-    letters = {letter.strip() for letter in components["letters"].split(",")}
-    material_text = (components["material"] or "").strip() or None
-    if "M" in letters and material_text is None:
-        remark("M with no material named")
+    letters, material_text = components
     cost = _COST.search(material_text or "")
     casting = stats["Casting Time"]
     ritual = bool(_RITUAL.search(casting))
     duration = stats["Duration"]
     concentration = _CONCENTRATION.fullmatch(duration)
-    description, higher, variants = _text(entry, level["cantrip"] is not None, remarks, name)
-    numeric = 0 if level["cantrip"] else int(level["level"])
+    description, higher, variants = _text(entry, numeric == 0, remarks, name, layout)
     if higher:
         for above in _ABOVE.finditer(higher):
             if int(above["level"]) != numeric:
                 remark(f"«Cast at Higher Levels» counts from {above[0]!r} for a level {numeric} spell (kept as is)")
     if not description:
         remark("no rules text")
+    if not stats.get("Range"):
+        remark("no Range line: the range left empty")
     return RawSpell(
         name=name,
         page=entry.page,
         level=numeric,
         school=school,
-        tags=[tag.strip() for tag in level["tags"].split(",") if tag.strip()],
+        tags=tags,
         rare=rare_name is not None,
         rare_of=rare_name["of"] if rare_name else None,
         classes=[],
         stated_classes=[word.strip().casefold() for word in stats["Classes"].split(",") if word.strip()],
         casting_time=_RITUAL.sub("", casting),
         ritual=ritual,
-        range=stats["Range"],
+        range=stats.get("Range", ""),
         target=stats.get("Target"),
         area=stats.get("Area"),
         saving_throw=stats.get("Saving Throw"),
@@ -437,15 +516,65 @@ def _spell(entry: _Entry, remarks: list[Remark]) -> RawSpell | None:
     )
 
 
-def _text(entry: _Entry, cantrip: bool, remarks: list[Remark], name: str) -> tuple[str, str | None, list[str]]:
+def _level(text: str, remark: Callable[[str], None]) -> tuple[int, str, list[str]] | None:
+    """The level line → the level (0 for a cantrip), the school and the tags; None (remarked) when not read."""
+    level = _LEVEL_LINE.fullmatch(text)
+    if level is None and (level := _LEVEL_LINE_SCHOOL_OUTSIDE.fullmatch(text)):
+        remark(f"level line «{text}»: the school before the parenthesis")
+    if level is None:
+        remark(f"level line not read: «{text}»; not given")
+        return None
+    if level["ordinal"] == "h":
+        remark(f"level line «{text}»: «{level['level']}h» read as level {level['level']}")
+    school = level["school"].casefold()
+    if school in SCHOOL_FIXES:
+        remark(f"school «{school}» read as «{SCHOOL_FIXES[school]}» (`tools.open5e.map.SCHOOL_FIXES`)")
+        school = SCHOOL_FIXES[school]
+    if school not in SCHOOLS:
+        remark(f"unknown school «{school}»; not given")
+        return None
+    if level.groupdict().get("mark") == ":":
+        remark(f"level line «{text}»: «:» read as «;»")
+    tags = [tag.strip() for tag in level["tags"].split(",") if tag.strip()]
+    return (0 if level["cantrip"] else int(level["level"])), school, tags
+
+
+def _components(text: str, remark: Callable[[str], None]) -> tuple[set[str], str | None] | None:
+    """The Components line → its letters and the material's text; None (remarked) when not read."""
+    components = _COMPONENTS.fullmatch(text)
+    if components is None:
+        remark(f"components not read: «{text}»; not given")
+        return None
+    letters = set(re.findall(r"[VSM]", components["letters"]))
+    if len(letters) > 1 and "," not in components["letters"]:
+        remark(f"components «{components['letters']}» read as {', '.join(sorted(letters, key='VSM'.index))}")
+    material_text = (components["material"] or "").strip() or None
+    if "M" in letters and material_text is None:
+        remark("M with no material named")
+    return letters, material_text
+
+
+def _text(
+    entry: _Entry, cantrip: bool, remarks: list[Remark], name: str, layout: SpellLayout = DDG
+) -> tuple[str, str | None, list[str]]:
     """The rules text as Markdown paragraphs, the higher-levels text taken out, and the rare variants named."""
-    paragraphs: list[str] = []
-    for lines in _paragraphs(entry.body):
-        text = _markdown(lines)
-        if paragraphs and _NUMBERED.match(text) and _NUMBERED.match(paragraphs[-1].rsplit("\n", 1)[-1]):
-            paragraphs[-1] += "\n" + text  # the items of one numbered list together
+    found: list[str | _TableBlock] = []
+    for kind, items in _segments(entry.body, layout):
+        if kind == "caption":
+            found.append(f"**{title_case(items[0].text)}**")  # type: ignore[union-attr]
+        elif kind == "table":
+            _table(found, items[0])  # type: ignore[arg-type]
+        elif kind == "stat block":
+            found += _stat_block(items, layout)  # type: ignore[arg-type]
         else:
-            paragraphs.append(text)
+            for lines in _paragraphs(items, layout):  # type: ignore[arg-type]
+                text = _markdown(lines)
+                last = found[-1] if found else None
+                if isinstance(last, str) and _NUMBERED.match(text) and _NUMBERED.match(last.rsplit("\n", 1)[-1]):
+                    found[-1] = last + "\n" + text  # the items of one numbered list together
+                else:
+                    found.append(text)
+    paragraphs = [p if isinstance(p, str) else p.markdown() for p in found]
     higher: str | None = None
     kept = []
     for paragraph in paragraphs:
@@ -461,28 +590,127 @@ def _text(entry: _Entry, cantrip: bool, remarks: list[Remark], name: str) -> tup
     return "\n\n".join(kept), higher, variants
 
 
+def _caps(line: Line) -> bool:
+    letters = [char for char in line.text if char.isalpha()]
+    return len(letters) > 1 and all(char.isupper() for char in letters)
+
+
+def _segments(body: Sequence[Line | Table], layout: SpellLayout) -> list[tuple[str, list]]:
+    """The body in runs: «lines» (paragraphs), a table's «caption» line, a «table», and a «stat block» (from a line
+    in bold capitals at the edge to the spell's end). Without the layout's `tables` and `stat_blocks`: one run of
+    lines, as before."""
+    out: list[tuple[str, list]] = []
+    for item in body:
+        if isinstance(item, Table):
+            out.append(("table", [item]))
+        elif out and out[-1][0] == "stat block":
+            out[-1][1].append(item)
+        elif layout.tables and item.starts == "B" and _caps(item) and item.text.upper().startswith("TABLE:"):
+            out.append(("caption", [item]))
+        elif layout.stat_blocks and _caps(item) and all(w.style == "B" for w in item.words) and item.indent < 5:
+            out.append(("stat block", [item]))
+        elif out and out[-1][0] == "lines":
+            out[-1][1].append(item)
+        else:
+            out.append(("lines", [item]))
+    return out
+
+
+def _table(found: list, table: Table) -> None:
+    """A table of the spell's into `found` (a `_TableBlock`, its header title-cased): its own «TABLE: …» first row as
+    a bold caption line before it; a table with no header goes on the table before it (a column or page break)."""
+    rows = [list(row) for row in table.rows if any(cell.strip() for cell in row)]
+    header = table.header
+    if rows and rows[0][0].upper().startswith("**TABLE:") and not any(cell.strip() for cell in rows[0][1:]):
+        found.append(f"**{title_case(rows[0][0].replace('**', '').strip())}**")
+        rows = rows[1:]
+        header = bool(rows) and all(cell.startswith("**") for cell in rows[0] if cell.strip())
+    previous = found[-1] if found else None
+    if not header and isinstance(previous, _TableBlock):
+        if rows and not rows[0][0].strip() and previous.rows:
+            last = previous.rows[-1]
+            for index, cell in enumerate(rows[0]):
+                if index < len(last) and cell.strip():
+                    last[index] = f"{last[index]} {cell}".strip()
+            rows = rows[1:]
+        previous.rows.extend(rows)
+        return
+    if rows:
+        found.append(_TableBlock(rows, header))
+
+
+#: A stat block's headings in capitals (set upright, not bold).
+_STAT_HEADINGS = frozenset({"ACTIONS", "TRAITS", "BONUS ACTIONS", "REACTIONS", "LEGENDARY ACTIONS"})
+_ABILITY = re.compile(r"\b(STR|DEX|CON|INT|WIS|CHA)\s+(\d+\s*\([+\-–−]\s*\d+\)|[+\-–−]\s*\d+)")
+
+
+def _stat_block(lines: Sequence[Line], layout: SpellLayout) -> list[str]:
+    """A conjured creature's stat block (chapter 11's Conjure spells, Forest Army) as paragraphs, as Conjure
+    Aberration's reads in the DDG: the name in bold capitals, its type line in italics, «**Armor Class** 18 …» lines
+    (a wrap hangs), the abilities as a table, «**ACTIONS**», bold run-in actions."""
+    entries: list[list[Line]] = []
+    for line in lines:
+        if entries and _stat_goes_on(entries[-1], line, layout):
+            entries[-1].append(line)
+        else:
+            entries.append([line])
+    return [_stat_entry(entry, index) for index, entry in enumerate(entries)]
+
+
+def _stat_goes_on(entry: list[Line], line: Line, layout: SpellLayout) -> bool:
+    first, text = entry[0], " ".join(found.text for found in entry)
+    if layout.hanging_indent is not None and line.indent >= layout.hanging_indent:
+        return True
+    if first.text.startswith("STR") and len(_ABILITY.findall(text)) < len(_ABILITIES):
+        return True  # «STR +7 DEX –2 CON +4 INT +0 WIS +0» / «CHA –2»
+    if line.starts == "B":
+        return False
+    if _caps(line):  # a type line in capitals goes on in capitals; a heading stands alone
+        return first.starts != "B" and _caps(first) and text not in _STAT_HEADINGS and line.text not in _STAT_HEADINGS
+    return True
+
+
+def _stat_entry(entry: list[Line], index: int) -> str:
+    plain = render_words([line.words for line in entry], plain=True)
+    if index == 0:
+        return f"**{plain}**"
+    if all(line.starts != "B" and _caps(line) for line in entry):
+        return f"**{plain}**" if plain in _STAT_HEADINGS else f"*{plain}*"
+    abilities = _ABILITY.findall(plain)
+    if plain.startswith("STR") and len(abilities) == len(_ABILITIES):
+        values = [" ".join(value.split()) for _, value in abilities]
+        return "\n".join(
+            ["| " + " | ".join(_ABILITIES) + " |", "|" + "---|" * len(_ABILITIES), "| " + " | ".join(values) + " |"]
+        )
+    return render_words([line.words for line in entry])
+
+
 _SENTENCE_END = re.compile(r"[.:!?][”’\")*]*$")
 _NUMBERED = re.compile(r"^\d+\.\s")
 
 
-def _paragraphs(lines: Sequence[Line]) -> list[list[Line]]:
+def _paragraphs(lines: Sequence[Line], layout: SpellLayout = DDG) -> list[list[Line]]:
     """The body's lines in paragraphs (see the module's docstring)."""
     out: list[list[Line]] = []
     for line in lines:
-        if out and not _opens(out[-1], line):
+        if out and not _opens(out[-1], line, layout):
             out[-1].append(line)
         else:
             out.append([line])
     return out
 
 
-def _opens(paragraph: list[Line], line: Line) -> bool:
+def _opens(paragraph: list[Line], line: Line, layout: SpellLayout = DDG) -> bool:
     last = paragraph[-1]
     if last.page == line.page and last.column == line.column and line.top - last.top > PARAGRAPH_GAP:
         return True
     if _NUMBERED.match(line.text) or line.words[0].text.startswith(BULLET):
         return True
-    if line.indent >= FIRST_INDENT:
+    # chapter 11: a hanging line goes on, and so does a line at the edge (a word in bold too): paragraphs open indented
+    edge = layout.hanging_indent is not None and line.indent < layout.first_indent
+    if _hangs(line, layout) or edge:
+        return False
+    if line.indent >= layout.first_indent:
         return True
     if line.starts == "B":
         # a bold heading that wraps goes on in bold («**Rare: Vornift’s Ecstatic Conjure**» / «**Aberration.** …»)
@@ -520,16 +748,48 @@ def _markdown(lines: list[Line]) -> str:
 # --- classes --------------------------------------------------------------------------------------------------------
 
 
-def parse_spells(blocks: Sequence[Block]) -> ParsedSpells:
-    """The chapter's blocks (`chapter_blocks`) → its spells with their classes from the lists, the lists, remarks."""
-    reader = _Reader()
-    for block in blocks:
+def parse_spells(blocks: Sequence[Block], layout: SpellLayout = DDG) -> ParsedSpells:
+    """The chapter's blocks (`chapter_blocks`) → its spells with their classes (from the lists, or from each entry's
+    own line where the layout has no lists), the lists, remarks."""
+    reader = _Reader(layout)
+    for block in _names_set_small(blocks, reader.remarks) if layout.bold_names else blocks:
         reader.feed(block)
     reader.finish()
     remarks = reader.remarks
-    spells = [spell for spell in (_spell(entry, remarks) for entry in reader.entries) if spell is not None]
-    _classes(spells, reader.lists, remarks)
+    spells = [spell for spell in (_spell(entry, remarks, layout) for entry in reader.entries) if spell is not None]
+    if layout.lists:
+        _classes(spells, reader.lists, remarks)
+    else:
+        _stated_classes(spells, remarks)
     return ParsedSpells(spells, reader.lists, remarks)
+
+
+_LEVEL_OPENING = re.compile(r"(?:Cantrip|\d(?:st|nd|rd|th|h)-level)\b", re.IGNORECASE)
+
+
+def _names_set_small(blocks: Sequence[Block], remarks: list[Remark]) -> list[Block]:
+    """The blocks with a spell name set in the text's bold (a line all bold, an italic level line after it) raised to
+    a name's size, remarked."""
+    found = list(blocks)
+    for i, (block, after) in enumerate(itertools.pairwise(found)):
+        if not isinstance(block, Line) or not isinstance(after, Line) or block.size >= NAME_SIZE or not block.words:
+            continue
+        if all(word.style == "B" for word in block.words) and after.starts == "I" and _LEVEL_OPENING.match(after.text):
+            found[i] = replace(block, size=NAME_SIZE)
+            remarks.append(Remark(block.page, block.text, "its name set in the text's bold: read as a spell's name"))
+    return found
+
+
+def _stated_classes(spells: list[RawSpell], remarks: list[Remark]) -> None:
+    """Each spell's classes from its own «Classes:» line: dnd-sheet's class keys (`v1_classes`: A5E's Herald as the
+    Paladin, `CLASS_COUNTERPARTS`); a class dnd-sheet lacks is dropped and remarked."""
+    for spell in spells:
+        keys, unknown = v1_classes(", ".join(spell.stated_classes))
+        spell.classes = keys
+        for word in unknown:
+            remarks.append(Remark(spell.page, spell.name, f"the class «{word}» is not dnd-sheet's: dropped"))
+        if not keys:
+            remarks.append(Remark(spell.page, spell.name, "no dnd-sheet class in its «Classes:» line"))
 
 
 def _classes(spells: list[RawSpell], lists: list[ListEntry], remarks: list[Remark]) -> None:
@@ -547,11 +807,12 @@ def _classes(spells: list[RawSpell], lists: list[ListEntry], remarks: list[Remar
             remarks.append(Remark(entry.page, spell.name, f"the {entry.class_key} list gives school «{entry.school}»"))
         if entry.summary.casefold().startswith("rare spell") != spell.rare:
             remarks.append(Remark(entry.page, spell.name, f"the {entry.class_key} list differs on «rare spell»"))
-        if entry.class_key not in CLASS_KEYS:
+        class_key = CLASS_COUNTERPARTS.get(entry.class_key, entry.class_key)
+        if class_key not in CLASS_KEYS:
             dropped = f"the class «{entry.class_key}» is not dnd-sheet's: dropped"
             remarks.append(Remark(entry.page, spell.name, dropped))
-        elif entry.class_key not in spell.classes:
-            spell.classes.append(entry.class_key)
+        elif class_key not in spell.classes:
+            spell.classes.append(class_key)
     for spell in spells:
         spell.classes.sort()
         if not spell.classes:
@@ -571,10 +832,15 @@ def _classes(spells: list[RawSpell], lists: list[ListEntry], remarks: list[Remar
 # --- the PDFs -------------------------------------------------------------------------------------------------------
 
 
-def read_spells(path: Path = RAW_PDF) -> ParsedSpells:
+def read_spells(path: Path = RAW_PDF, layout: SpellLayout = DDG) -> ParsedSpells:
     from tools.a5esrd.pdf import read_blocks  # noqa: PLC0415 (pdfplumber is a dev-only dependency)
 
-    return parse_spells(chapter_blocks(read_blocks(path)))
+    return parse_spells(chapter_blocks(read_blocks(path), layout.part, to_end=layout.to_end), layout)
+
+
+def read_chapter_11(path: Path = RAW_CHAPTER_11) -> ParsedSpells:
+    """The A5E SRD's chapter 11 «Spellcasting»: its part «Spells» (the Adventurer's Guide's spells)."""
+    return read_spells(path, CHAPTER_11)
 
 
 def _item_json(item) -> dict:

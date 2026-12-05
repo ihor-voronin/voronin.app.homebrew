@@ -45,11 +45,16 @@ INCLUDED = (
     "wz",
     "kp",
 )
-#: Documents taken from elsewhere than Open5e, whose batches (`content/open5e/<kind>/<document>-NNN.en.json`) another
-#: tool writes: the Open5e mapper never removes them as stale (`map.write_batches`). Each has its license notice in
-#: `translation/licenses/<document>.md` like the `INCLUDED` ones. `a5e-tt`: A5E's magic items («Trials & Treasures»,
-#: the A5E SRD's chapter «Enchanted Gear»; Open5e has none of them), `tools.a5esrd` (owner's decision 2026-12-04).
+#: Documents taken from elsewhere than Open5e. Each has its license notice in `translation/licenses/<document>.md` like
+#: the `INCLUDED` ones. `a5e-tt`: A5E's magic items («Trials & Treasures», the A5E SRD's chapter «Enchanted Gear»;
+#: Open5e has none of them), `tools.a5esrd` (owner's decision 2026-12-04).
 PARSED_DOCUMENTS = ("a5e-tt",)
+#: The batches (`content/open5e/<kind>/<document>-NNN.en.json`, by kind and document) another tool writes from the A5E
+#: SRD's PDFs, `tools.a5esrd`: the Open5e mapper never writes or removes them (`map.write_batches`), and `tools.a5esrd`
+#: none but these. Ownership is per (kind, document): Open5e has the Dungeon Delver's Guide's and the Gate Pass
+#: Gazette's backgrounds (the Open5e mapper's `background/a5e-ddg-*`, `background/a5e-gpg-*`) but not their spells and
+#: magic items, parsed from the PDFs (2026-12-05): A5E's magic items (`a5e-tt`), the DDG's spells, the Gazette's items.
+PARSED_BATCHES = frozenset({("item", "a5e-tt"), ("spell", "a5e-ddg"), ("item", "a5e-gpg")})
 #: Open5e v1's document (`/v1/documents/` `slug`) for a taken v2 document whose spells v2 lists without classes:
 #: `map.py` takes a spell's classes from v1's `dnd_class` of the same spell (same name and level) of this document,
 #: where v2's `classes` is empty, and (only Paladin) where v2 lists classes without it.
@@ -196,6 +201,12 @@ A5E_RENAMED_SUFFIX = " (A5E)"
 #: mechanics (`tools.a5esrd.spell_dedupe`, which writes it): Open5e key → `name`, `take` (other rules: imported as
 #: «<Name> (A5E)») and `reason`. Committed, so the mapper needs no dnd-sheet checkout.
 A5E_SPELL_DECISIONS = Path(__file__).resolve().parent / "a5e_spells.json"
+#: What the A5E SRD's spell chapter (chapter 11, `tools.a5esrd.spell_fill`, which writes it) gives the `a5e-ag` spells
+#: that Open5e's records leave out: Open5e key → the PDF's `name`, `page`, `target`, `area`, `saving_throw`,
+#: `material_text`, `material_cost` (gp), `material_consumed` and `classes` (dnd-sheet's keys; A5E's Herald as the
+#: Paladin). Committed, so the mapper needs no PDF. The mapper puts the Target, Area and Saving Throw lines at the
+#: text's head, the material into the components (owner-side ruling, 2026-12-05) and the classes where Open5e has none.
+A5E_SPELL_FILL = Path(__file__).resolve().parent / "a5e_spell_fill.json"
 
 #: Records whose name dnd-sheet also has, but which are other things: imported all the same (the report lists
 #: them; the translation keeps their own name instead of dnd-sheet's, and `check` does not ask for dnd-sheet's).

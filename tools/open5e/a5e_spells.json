@@ -1,8 +1,8 @@
 {
   "a5e-ag_acid-arrow": {
     "name": "Acid Arrow",
-    "take": true,
-    "reason": "only the range differs (A5E 120 feet, dnd-sheet 90 feet): same attack, 4d4 acid and 2d4 a round later, half on a miss, same scaling (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 90 feet), a minor edit: same attack, 4d4 acid and 2d4 a round later, half on a miss, same scaling (checked by hand)"
   },
   "a5e-ag_acid-splash": {
     "name": "Acid Splash",
@@ -11,8 +11,8 @@
   },
   "a5e-ag_aid": {
     "name": "Aid",
-    "take": true,
-    "reason": "only the range differs (A5E 60 feet, dnd-sheet 30 feet): same 5 more hit points (maximum and current) per target, same scaling (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 60 feet, dnd-sheet 30 feet), a minor edit: same 5 more hit points (maximum and current) per target, same scaling (checked by hand)"
   },
   "a5e-ag_alarm": {
     "name": "Alarm",
@@ -41,13 +41,13 @@
   },
   "a5e-ag_animate-dead": {
     "name": "Animate Dead",
-    "take": true,
-    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet): same skeleton or zombie, 24-hour control, 4 reasserted, 2 more per slot (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet), a minor edit: same skeleton or zombie, 24-hour control, 4 reasserted, 2 more per slot (checked by hand)"
   },
   "a5e-ag_animate-objects": {
     "name": "Animate Objects",
     "take": true,
-    "reason": "up to 6 objects (sizes count 2/3/6), no size table, swarms of 4 or more (checked by hand)"
+    "reason": "up to 6 objects (sizes count 2/3/6), A5E's own size table, swarms of 4 or more (checked by hand)"
   },
   "a5e-ag_antilife-shell": {
     "name": "Antilife Shell",
@@ -66,8 +66,8 @@
   },
   "a5e-ag_arcane-eye": {
     "name": "Arcane Eye",
-    "take": true,
-    "reason": "only the range differs (A5E 60 feet, dnd-sheet 30 feet): the same invisible eye with darkvision 30 feet, moved 30 feet an action (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 60 feet, dnd-sheet 30 feet), a minor edit: the same invisible eye with darkvision 30 feet, moved 30 feet an action (checked by hand)"
   },
   "a5e-ag_arcane-hand": {
     "name": "Arcane Hand",
@@ -91,8 +91,8 @@
   },
   "a5e-ag_astral-projection": {
     "name": "Astral Projection",
-    "take": true,
-    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet): the same astral travel, tether and ending rules (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet), a minor edit: the same astral travel, tether and ending rules (checked by hand)"
   },
   "a5e-ag_augury": {
     "name": "Augury",
@@ -171,8 +171,8 @@
   },
   "a5e-ag_call-lightning": {
     "name": "Call Lightning",
-    "take": true,
-    "reason": "only the range differs (A5E 100 feet, dnd-sheet 120 feet): the same storm cloud, 3d10 bolts, storm bonus and scaling (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E special, dnd-sheet 120 feet), a minor edit: the same storm cloud, 3d10 bolts, storm bonus and scaling (checked by hand)"
   },
   "a5e-ag_calm-emotions": {
     "name": "Calm Emotions",
@@ -186,13 +186,13 @@
   },
   "a5e-ag_chain-lightning": {
     "name": "Chain Lightning",
-    "take": true,
-    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 10d8, three more arcs and one more per slot level (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet), a minor edit: the same 10d8, three more arcs and one more per slot level (checked by hand)"
   },
   "a5e-ag_charm-monster": {
     "name": "Charm Monster",
-    "take": true,
-    "reason": "only the range differs (A5E 60 feet, dnd-sheet 30 feet): the same charm with advantage in a fight and one more target per slot level (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 60 feet, dnd-sheet 30 feet), a minor edit: the same charm with advantage in a fight and one more target per slot level (checked by hand)"
   },
   "a5e-ag_charm-person": {
     "name": "Charm Person",
@@ -376,8 +376,8 @@
   },
   "a5e-ag_delayed-blast-fireball": {
     "name": "Delayed Blast Fireball",
-    "take": true,
-    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 12d6 growing bead and scaling (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet), a minor edit: the same 12d6 growing bead and scaling (checked by hand)"
   },
   "a5e-ag_demiplane": {
     "name": "Demiplane",
@@ -486,8 +486,8 @@
   },
   "a5e-ag_entangle": {
     "name": "Entangle",
-    "take": true,
-    "reason": "only the range differs (A5E 120 feet, dnd-sheet 90 feet): the same restraining plants and Strength check (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 90 feet), a minor edit: the same restraining plants and Strength check (checked by hand)"
   },
   "a5e-ag_enthrall": {
     "name": "Enthrall",
@@ -541,13 +541,13 @@
   },
   "a5e-ag_feeblemind": {
     "name": "Feeblemind",
-    "take": true,
-    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 4d6 psychic, Intelligence and Charisma 1, 30-day resaves (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet), a minor edit: the same 4d6 psychic, Intelligence and Charisma 1, 30-day resaves (checked by hand)"
   },
   "a5e-ag_find-familiar": {
     "name": "Find Familiar",
-    "take": true,
-    "reason": "only the range differs (A5E 30 feet, dnd-sheet 10 feet): the same familiar, senses, pocket dimension and touch delivery (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 30 feet, dnd-sheet 10 feet), a minor edit: the same familiar, senses, pocket dimension and touch delivery (checked by hand)"
   },
   "a5e-ag_find-steed": {
     "name": "Find Steed",
@@ -581,8 +581,8 @@
   },
   "a5e-ag_fire-storm": {
     "name": "Fire Storm",
-    "take": true,
-    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 7d10 fire in ten cubes, plus 1d10 per slot level (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet), a minor edit: the same 7d10 fire in ten cubes, plus 1d10 per slot level (checked by hand)"
   },
   "a5e-ag_fireball": {
     "name": "Fireball",
@@ -791,8 +791,8 @@
   },
   "a5e-ag_hold-monster": {
     "name": "Hold Monster",
-    "take": true,
-    "reason": "only the range differs (A5E 60 feet, dnd-sheet 90 feet): the same paralysis, resave each turn and one more target per slot level (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 60 feet, dnd-sheet 90 feet), a minor edit: the same paralysis, resave each turn and one more target per slot level (checked by hand)"
   },
   "a5e-ag_hold-person": {
     "name": "Hold Person",
@@ -806,8 +806,8 @@
   },
   "a5e-ag_hypnotic-pattern": {
     "name": "Hypnotic Pattern",
-    "take": false,
-    "reason": "the same charm, incapacitation and ending on damage or a shake (checked by hand)"
+    "take": true,
+    "reason": "a 20-foot cube (the A5E SRD's Area line), not 30; the same charm otherwise (checked by hand)"
   },
   "a5e-ag_ice-storm": {
     "name": "Ice Storm",
@@ -831,8 +831,8 @@
   },
   "a5e-ag_incendiary-cloud": {
     "name": "Incendiary Cloud",
-    "take": true,
-    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 10d8 fire cloud moving 10 feet a turn (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet), a minor edit: the same 10d8 fire cloud moving 10 feet a turn (checked by hand)"
   },
   "a5e-ag_inflict-wounds": {
     "name": "Inflict Wounds",
@@ -926,13 +926,13 @@
   },
   "a5e-ag_magic-circle": {
     "name": "Magic Circle",
-    "take": true,
-    "reason": "only the range differs (A5E 30 feet, dnd-sheet 10 feet): the same barred types, disadvantage, charisma save and 1 more hour per slot (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 30 feet, dnd-sheet 10 feet), a minor edit: the same barred types, disadvantage, charisma save and 1 more hour per slot (checked by hand)"
   },
   "a5e-ag_magic-jar": {
     "name": "Magic Jar",
-    "take": true,
-    "reason": "only the range differs (A5E 120 feet, dnd-sheet self): the same possession rules; the soul reaches 120 feet, not 100 (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet self), a minor edit: the same possession rules; the soul reaches 120 feet, not 100 (checked by hand)"
   },
   "a5e-ag_magic-missile": {
     "name": "Magic Missile",
@@ -941,8 +941,8 @@
   },
   "a5e-ag_magic-mouth": {
     "name": "Magic Mouth",
-    "take": false,
-    "reason": "the same 25-word message on a trigger within 30 feet (checked by hand)"
+    "take": true,
+    "reason": "its material is not consumed and costs nothing; dnd-sheet's 10 gp one is consumed (checked by hand)"
   },
   "a5e-ag_magic-weapon": {
     "name": "Magic Weapon",
@@ -952,7 +952,7 @@
   "a5e-ag_magnificent-mansion": {
     "name": "Magnificent Mansion",
     "take": false,
-    "reason": "the same 50-cube mansion with servants; A5E's food counts Supply (checked by hand)"
+    "reason": "only a material's price differs, a minor edit: its material is worth 300 gp, not three items of 5 gp; the same mansion (checked by hand)"
   },
   "a5e-ag_major-image": {
     "name": "Major Image",
@@ -1091,8 +1091,8 @@
   },
   "a5e-ag_plant-growth": {
     "name": "Plant Growth",
-    "take": true,
-    "reason": "both uses take an action (no 8-hour casting); range 120 feet, not 150 (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet), a minor edit: the book casts it in 1 action or 8 hours too; the enrichment states no year (checked by hand)"
   },
   "a5e-ag_polymorph": {
     "name": "Polymorph",
@@ -1117,7 +1117,7 @@
   "a5e-ag_prestidigitation": {
     "name": "Prestidigitation",
     "take": true,
-    "reason": "only the range differs (A5E 30 feet, dnd-sheet 10 feet): the same small tricks, up to three at a time (checked by hand)"
+    "reason": "a bonus action, not an action (the book's casting time); range 30 feet, not 10 (checked by hand)"
   },
   "a5e-ag_prismatic-spray": {
     "name": "Prismatic Spray",
@@ -1147,7 +1147,7 @@
   "a5e-ag_project-image": {
     "name": "Project Image",
     "take": false,
-    "reason": "the same illusory double and senses (A5E's record lacks the range) (checked by hand)"
+    "reason": "the same illusory double and senses, 500 miles away (checked by hand)"
   },
   "a5e-ag_protection-from-energy": {
     "name": "Protection from Energy",
@@ -1192,7 +1192,7 @@
   "a5e-ag_reincarnate": {
     "name": "Reincarnate",
     "take": false,
-    "reason": "the same new body and the same rules (checked by hand)"
+    "reason": "the same new body; its d100 table rolls A5E's heritages, an A5E-only rider (checked by hand)"
   },
   "a5e-ag_remove-curse": {
     "name": "Remove Curse",
@@ -1212,12 +1212,12 @@
   "a5e-ag_resurrection": {
     "name": "Resurrection",
     "take": false,
-    "reason": "the same return, -4 penalty and toll for a long-dead creature (checked by hand)"
+    "reason": "only a material's price differs, a minor edit: the diamond is worth 2,500 gp, not 1,000, consumed alike; the same return (checked by hand)"
   },
   "a5e-ag_reverse-gravity": {
     "name": "Reverse Gravity",
-    "take": true,
-    "reason": "only the range differs (A5E 120 feet, dnd-sheet 100 feet): the same reversed gravity and Dexterity save to hold on (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 100 feet), a minor edit: the same reversed gravity and Dexterity save to hold on (checked by hand)"
   },
   "a5e-ag_revivify": {
     "name": "Revivify",
@@ -1226,8 +1226,8 @@
   },
   "a5e-ag_rope-trick": {
     "name": "Rope Trick",
-    "take": false,
-    "reason": "the same extradimensional space for eight (checked by hand)"
+    "take": true,
+    "reason": "its material, a 50 gp silver chain, is consumed; dnd-sheet's is not (checked by hand)"
   },
   "a5e-ag_sacred-flame": {
     "name": "Sacred Flame",
@@ -1247,7 +1247,7 @@
   "a5e-ag_scrying": {
     "name": "Scrying",
     "take": false,
-    "reason": "the same save modifiers and sensor (checked by hand)"
+    "reason": "only a material's price differs, a minor edit: a crystal focus of no set price, not 1,000 gp; the book's DC table mirrors the save table (checked by hand)"
   },
   "a5e-ag_secret-chest": {
     "name": "Secret Chest",
@@ -1346,8 +1346,8 @@
   },
   "a5e-ag_speak-with-dead": {
     "name": "Speak with Dead",
-    "take": true,
-    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet): the same five questions (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet), a minor edit: the same five questions (checked by hand)"
   },
   "a5e-ag_speak-with-plants": {
     "name": "Speak with Plants",
@@ -1361,8 +1361,8 @@
   },
   "a5e-ag_spike-growth": {
     "name": "Spike Growth",
-    "take": true,
-    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 2d4 per 5 feet and the hidden spikes (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet), a minor edit: the same 2d4 per 5 feet and the hidden spikes (checked by hand)"
   },
   "a5e-ag_spirit-guardians": {
     "name": "Spirit Guardians",
@@ -1427,12 +1427,12 @@
   "a5e-ag_teleport": {
     "name": "Teleport",
     "take": true,
-    "reason": "a ritual in A5E's record (dnd-sheet's is not); the same familiarity outcomes (checked by hand)"
+    "reason": "a ritual in A5E's record (dnd-sheet's is not) and other familiarity odds in its table (checked by hand)"
   },
   "a5e-ag_teleportation-circle": {
     "name": "Teleportation Circle",
-    "take": true,
-    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet): the same portal to a known circle (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet), a minor edit: the same portal to a known circle (checked by hand)"
   },
   "a5e-ag_thaumaturgy": {
     "name": "Thaumaturgy",
@@ -1461,8 +1461,8 @@
   },
   "a5e-ag_transport-via-plants": {
     "name": "Transport via Plants",
-    "take": true,
-    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet): the same path between plants (checked by hand)"
+    "take": false,
+    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet), a minor edit: the same path between plants (checked by hand)"
   },
   "a5e-ag_tree-stride": {
     "name": "Tree Stride",
@@ -1472,7 +1472,7 @@
   "a5e-ag_true-polymorph": {
     "name": "True Polymorph",
     "take": false,
-    "reason": "the same three transformations and permanence (checked by hand)"
+    "reason": "the same three transformations; a save against an A5E alignment trait is A5E-only (checked by hand)"
   },
   "a5e-ag_true-resurrection": {
     "name": "True Resurrection",

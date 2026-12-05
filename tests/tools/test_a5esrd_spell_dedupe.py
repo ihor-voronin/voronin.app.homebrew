@@ -8,11 +8,14 @@ from tools.a5esrd.dedupe import SPELL_EFFECTS, Compared, decide, mechanics
 from tools.a5esrd.spell_dedupe import (
     A5E,
     NEAR,
+    PRICE,
     RANGE,
     REVIEWED,
+    DdgRun,
     SpellDecision,
     a5e_spell,
     casting,
+    ddg_decision,
     decision,
     decisions_json,
     dedupe_report,
@@ -22,6 +25,7 @@ from tools.a5esrd.spell_dedupe import (
     read_decisions,
     spell_range,
 )
+from tools.a5esrd.spells import RawSpell
 from tools.open5e.common import A5E_SPELL_DECISIONS, write_json
 
 
@@ -101,6 +105,34 @@ def test_spell_texts_name_their_saving_throw_attack_and_healing_items_do_not():
     assert Compared("x").facts == frozenset() and Compared("x").extra is None
 
 
+def test_the_a5e_srd_fill_completes_the_record_so_save_area_and_material_count(monkeypatch):
+    fill = {
+        "area": "20-foot radius sphere",
+        "saving_throw": "Constitution halves",
+        "material_text": "a silver chain worth at least 50 gold, consumed by the spell",
+        "material_cost": 50,
+        "material_consumed": True,
+    }
+    record = open5e_spell(material=True, desc="Sparks burst, dealing 2d6 lightning damage.")
+    bare, filled = a5e_spell(record), a5e_spell(record, fill)
+    assert filled.text.startswith("**Area:** 20-foot radius sphere\n**Saving Throw:** Constitution halves\n\n")
+    assert {"save constitution", "range 20 ft"} <= set(mechanics(filled.text, extra=SPELL_EFFECTS))
+    # a material's price alone is a minor edit (`MATERIAL_PRICE_IS_MINOR`, 2026-12-05); its consumption counts
+    assert "material consumed" in filled.facts() and "material worth 50 gp" not in filled.facts()
+    assert "material consumed" not in bare.facts()
+    # dnd-sheet's side reads its material from the components
+    costly = dnd_spell(
+        sheet_spell(data={"components": "V, S, M (a ruby worth at least 1,000 gp, which the spell consumes)"})
+    )
+    assert "material consumed" in costly.facts() and costly.material_cost == 1000
+    monkeypatch.setattr(spell_dedupe, "MATERIAL_PRICE_IS_MINOR", False)
+    assert {"material worth 50 gp", "material worth 1000 gp"} <= filled.facts() | costly.facts()
+    assert spell_dedupe.material_cost("10 gp worth of charcoal") == 10
+    assert spell_dedupe.material_cost("a feather") is None
+    # a material Open5e does not have is not added: Open5e's letters stay
+    assert a5e_spell(open5e_spell(material=False), fill).material_cost is None
+
+
 def test_names_are_found_as_the_mapper_finds_them():
     names = {"melfs acid arrow": "Melf’s Acid Arrow", "eyebite": "Eyebite"}
     assert dnd_name("Acid Arrow", names) == "Melf’s Acid Arrow"  # the SRD's name of the handbook's spell
@@ -122,14 +154,25 @@ def test_the_token_comparison_decides_where_no_ruling_is():
     assert decision("a5e-ag_spark-burst", "Spark Burst", other, []).take is True  # no text to compare
 
 
-def test_another_range_alone_is_taken_unless_range_is_minor(monkeypatch):
+def test_another_range_alone_is_a_minor_edit_unless_range_is_not_minor(monkeypatch):
     farther = a5e_spell(open5e_spell(range_text="120 feet"))
+    minor = decision("a5e-ag_spark-burst", "Spark Burst", farther, [dnd_spell(sheet_spell())])
+    assert minor.take is False and "a minor edit" in minor.reason  # owner-side ruling, 2026-12-05
+    assert minor.reason.startswith("only the range differs (A5E 120 feet, dnd-sheet 60 feet)")
+    monkeypatch.setattr(spell_dedupe, "RANGE_IS_MINOR", False)
     found = decision("a5e-ag_spark-burst", "Spark Burst", farther, [dnd_spell(sheet_spell())])
     assert found.take is True
     assert found.reason.startswith("only the range differs (A5E 120 feet, dnd-sheet 60 feet)")
-    monkeypatch.setattr(spell_dedupe, "RANGE_IS_MINOR", True)
-    minor = decision("a5e-ag_spark-burst", "Spark Burst", farther, [dnd_spell(sheet_spell())])
-    assert minor.take is False and "a minor edit" in minor.reason
+
+
+def test_a_price_ruling_is_a_minor_edit_unless_material_price_is_not_minor(monkeypatch):
+    monkeypatch.setattr(spell_dedupe, "REVIEWED", {"a5e-ag_spark-burst": (PRICE, "a 50 gp ruby, not 10 gp")})
+    ours, theirs = a5e_spell(open5e_spell()), [dnd_spell(sheet_spell())]
+    minor = decision("a5e-ag_spark-burst", "Spark Burst", ours, theirs)
+    assert minor.take is False
+    assert minor.reason == "only a material's price differs, a minor edit: a 50 gp ruby, not 10 gp (checked by hand)"
+    monkeypatch.setattr(spell_dedupe, "MATERIAL_PRICE_IS_MINOR", False)
+    assert decision("a5e-ag_spark-burst", "Spark Burst", ours, theirs).take is True
 
 
 def test_a_hand_ruling_overrides_the_tokens(monkeypatch):
@@ -146,7 +189,7 @@ def test_a_hand_ruling_overrides_the_tokens(monkeypatch):
     same = decision("a5e-ag_same", "Same", ours, theirs)
     assert (same.take, same.by_hand, same.reason) == (False, True, "same sparks, reworded (checked by hand)")
     far = decision("a5e-ag_far", "Far", a5e_spell(open5e_spell(range_text="30 feet")), theirs)
-    assert far.take is True and far.reason.startswith("only the range differs (A5E 30 feet, dnd-sheet 60 feet)")
+    assert far.take is False and far.reason.startswith("only the range differs (A5E 30 feet, dnd-sheet 60 feet)")
     near_after_all = decision("a5e-ag_far", "Far", a5e_spell(open5e_spell()), theirs)  # the same range now
     assert near_after_all.take is False
     other = decision("a5e-ag_other", "Other", a5e_spell(open5e_spell()), theirs)
@@ -182,6 +225,77 @@ def test_the_report_lists_names_and_reasons_with_the_counts_at_the_top():
     assert "## Skipped as near-duplicates (1)\n\n- Glow: same light\n" in report
 
 
+def ddg_spell(name: str = "Spark Wall", rare_of: str | None = None) -> RawSpell:
+    """A made-up Dungeon Delver's Guide spell as `tools.a5esrd.spells` gives it."""
+    return RawSpell(
+        name=name,
+        page=40,
+        level=1,
+        school="evocation",
+        tags=["arcane"],
+        rare=rare_of is not None,
+        rare_of=rare_of,
+        classes=["wizard"],
+        stated_classes=["wizard"],
+        casting_time="1 action",
+        ritual=False,
+        range="Medium (60 feet)",
+        target=None,
+        area="10-foot cube",
+        saving_throw="Dexterity halves",
+        verbal=True,
+        somatic=True,
+        material=False,
+        material_text=None,
+        material_cost=None,
+        material_consumed=False,
+        duration="Instantaneous",
+        concentration=False,
+        description="A wall of sparks deals 2d6 lightning damage.",
+        higher_levels=None,
+    )
+
+
+def test_a_ddg_spell_is_new_unless_a_name_it_has_or_its_spell_has_is_taken(monkeypatch):
+    names = {"spark burst": "Spark Burst"}
+    a5e = {"glow": {"key": "a5e-ag_glow", "name": "Glow"}}
+    opened = {"old sparks": "deepm_old-sparks"}
+    new = ddg_decision(ddg_spell(), names, a5e, opened)
+    assert (new.key, new.take, new.by_hand) == ("a5e-ddg_spark-wall", True, False)
+    assert new.reason.startswith("new")
+    # a rare spell is checked by its spell's name too; with no hand ruling it is not taken
+    rare = ddg_decision(ddg_spell("Zed’s Spark Burst", rare_of="Spark Burst"), names, a5e, opened)
+    assert rare.take is False and "dnd-sheet has «Spark Burst»" in rare.reason and "not read by hand" in rare.reason
+    for name, hit in (("Glow", "`a5e-ag_glow`"), ("Old Sparks", "`deepm_old-sparks`")):
+        found = ddg_decision(ddg_spell(name), names, a5e, opened)
+        assert found.take is False and hit in found.reason
+    monkeypatch.setattr(spell_dedupe, "DDG_REVIEWED", {"a5e-ddg_zeds-spark-burst": (NEAR, "same sparks")})
+    ruled = ddg_decision(ddg_spell("Zed’s Spark Burst", rare_of="Spark Burst"), names, a5e, opened)
+    assert ruled.take is False and ruled.by_hand and ruled.reason.endswith("same sparks (checked by hand)")
+
+
+def test_the_amber_princes_shocking_grasp_ruling_is_recorded():
+    kind, reason = spell_dedupe.DDG_REVIEWED["a5e-ddg_amber-princes-shocking-grasp"]
+    assert kind == NEAR and "owner-side ruling 2026-12-05" in reason
+
+
+def test_the_report_ends_with_the_ddg_section():
+    ddg = DdgRun(
+        [
+            SpellDecision("a5e-ddg_spark-wall", "Spark Wall", True, "new: …"),
+            SpellDecision("a5e-ddg_x", "X", False, "same"),
+        ],
+        [],
+        ["Spark Wall (p. 40): a remark"],
+    )
+    report = dedupe_report([SpellDecision("a5e-ag_a", "Spark Burst", True, "3d6", True)], ddg)
+    section = report.split("## The Dungeon Delver's Guide's spells (`a5e-ddg`)", 1)[1]
+    assert "Spells read: 2; taken: 1; skipped: 1; could not be mapped: 0." in section
+    assert "### Taken (1)\n\n- Spark Wall: new: …\n" in section
+    assert "### Skipped (1)\n\n- X: same\n" in section
+    assert "- Spark Wall (p. 40): a remark" in section
+
+
 # --- the committed rulings and list ---------------------------------------------------------------------------------
 
 
@@ -189,17 +303,19 @@ def test_every_ruling_has_a_kind_and_a_reason_in_our_own_words():
     assert len(REVIEWED) == 316
     for key, (kind, reason) in REVIEWED.items():
         assert key.startswith("a5e-ag_"), key
-        assert kind in (NEAR, RANGE, A5E), key
+        assert kind in (NEAR, RANGE, PRICE, A5E), key
         assert reason.strip() and len(reason) <= 110, key
         assert not re.search(r"[\"“”]", reason), key  # no quoted text
 
 
 def test_the_committed_list_is_the_rulings():
     """`tools/open5e/a5e_spells.json` (what the Open5e mapper reads) holds a decision for every ruled spell, each
-    made by hand; a ruling's kind is what the list says (a `RANGE` one is taken: `RANGE_IS_MINOR` is off)."""
+    made by hand; a ruling's kind is what the list says (a `RANGE` one is skipped: `RANGE_IS_MINOR` is on, the
+    owner-side ruling of 2026-12-05)."""
     committed = read_decisions(A5E_SPELL_DECISIONS)
     assert set(committed) == set(REVIEWED)
-    assert spell_dedupe.RANGE_IS_MINOR is False
+    assert spell_dedupe.RANGE_IS_MINOR is True
+    assert spell_dedupe.MATERIAL_PRICE_IS_MINOR is True
     for key, (kind, _) in REVIEWED.items():
-        assert committed[key]["take"] is (kind != NEAR), key
+        assert committed[key]["take"] is (kind == A5E), key
         assert committed[key]["reason"].endswith("(checked by hand)"), key

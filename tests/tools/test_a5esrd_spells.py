@@ -6,7 +6,17 @@ import re
 import pytest
 
 from tools.a5esrd.parse import Line, Table, Word
-from tools.a5esrd.spells import RAW_PDF, chapter_blocks, name_key, parse_spells, read_spells
+from tools.a5esrd.spells import (
+    CHAPTER_11,
+    DDG,
+    RAW_CHAPTER_11,
+    RAW_PDF,
+    chapter_blocks,
+    name_key,
+    parse_spells,
+    read_chapter_11,
+    read_spells,
+)
 from tools.open5e.map import map_spell
 
 TOKEN = re.compile(r"\*\*[^*]+\*\*|\*[^*]+\*|\S+")
@@ -278,3 +288,198 @@ def test_the_cached_pdf_gives_the_13_spells_with_classes_from_the_lists():
     assert all(spell.classes == sorted(spell.stated_classes) for spell in parsed.spells)
     assert {spell.name for spell in parsed.spells if spell.rare} == {"Amber Prince’s Shocking Grasp"}
     assert not any("not read" in remark.what or "not given" in remark.what for remark in parsed.remarks)
+
+
+def test_the_open5e_record_opens_its_text_with_the_target_area_and_save_lines():
+    bolt = parse_spells([*lists(), *thunderbolt()]).spells[0]
+    desc = bolt.open5e_record()["desc"]
+    assert desc.startswith(
+        "**Area:** 20-foot-radius sphere\n**Saving Throw:** Dexterity halves and negates deafness\n\nA peal of thunder"
+    )
+    assert bolt.description.startswith("A peal of thunder")  # the parse itself keeps them as fields
+
+
+# --- chapter 11 «Spellcasting» (the Adventurer's Guide's spells) ----------------------------------------------------
+
+
+def accelerando() -> list[Line]:
+    """Chapter 11's layout: a 20-point name, stats at 7 points, wraps hanging at 14, paragraphs at the edge."""
+    return [
+        line("Spells", size=26, page=6),
+        line("Accelerando", size=20, page=6),
+        line("*4th-level (transmutation; enhancement,*", indent=7, page=6),
+        line("*movement, sound, time)*", indent=14, page=6),
+        line("**Classes:** Bard, herald", indent=7, page=6),
+        line("**Casting Time:** 1 action", indent=7, page=6),
+        line("**Range:** Short (30 feet)", indent=7, page=6),
+        line("**Target:** Up to six willing creatures within 5 feet of", indent=7, page=6),
+        line("Each other", indent=14, page=6),  # a hanging wrap, even capitalised
+        line("**Components:** V, S, M (licorice worth 25 gold, consumed", indent=7, page=7),
+        line("by the spell)", indent=14, page=7),
+        line("**Duration:** Concentration (6 rounds)", indent=7, page=7),
+        line("**Saving Throw:** Dexterity negates", indent=7, page=7),
+        line("You play a complex and quick piece that gets", indent=7, page=7),
+        line("faster, and **haste** spreads among the", page=7),  # a word in bold at the edge goes on
+        line("targets.", page=7),
+        line("**1 Round:** Double Speed.", indent=17, page=7),
+        line("**3 Rounds:** Advantage on Dexterity", indent=17, page=7),
+        line("saving throws.", indent=17, page=7),
+        line("Cast At Higher Levels: You may concentrate 2", indent=7, page=7),
+        line("rounds more for each slot level above 4th.", page=7),
+        line("**Rare: Agile Accelerando.** A target can escape", indent=7, page=7),
+        line("a grapple with its extra action.", indent=14, page=7),
+        line("**Arcane Sword**", page=7),  # a name set in the text's bold
+        line("*7th-level (evocation; arcane, force)*", indent=7, page=7),
+        line("Classes: Wizard", indent=7, page=7),  # a stat set in regular type
+        line("**Casting Time:** 1 action", indent=7, page=7),
+        line("**Range:** Medium (60 feet)", indent=7, page=7),
+        line("**Target:** One creature of Medium or", indent=7, page=7),
+        line("Small size", indent=7, page=7),  # a wrap at the stats' indent before Components and Duration
+        line("**Components:** V S", indent=7, page=7),
+        line("**Duration:** Concentration (1 minute)", indent=7, page=7),
+        line("You summon a sword.", indent=7, page=7),
+    ]
+
+
+def test_chapter_11_reads_its_own_layout():
+    blocks = chapter_blocks(accelerando(), CHAPTER_11.part, to_end=True)
+    parsed = parse_spells(blocks, CHAPTER_11)
+    accel, sword = parsed.spells
+    assert (accel.name, accel.level, accel.school, accel.tags) == (
+        "Accelerando",
+        4,
+        "transmutation",
+        ["enhancement", "movement", "sound", "time"],
+    )
+    assert accel.stated_classes == ["bard", "herald"]
+    assert accel.classes == ["bard", "paladin"]  # A5E's Herald is the Paladin (owner-side ruling, 2026-12-05)
+    assert accel.target == "Up to six willing creatures within 5 feet of Each other"
+    assert (accel.material_text, accel.material_cost, accel.material_consumed) == (
+        "licorice worth 25 gold, consumed by the spell",
+        25,
+        True,
+    )
+    assert (accel.duration, accel.concentration, accel.saving_throw) == ("6 rounds", True, "Dexterity negates")
+    assert accel.description.split("\n\n") == [
+        "You play a complex and quick piece that gets faster, and **haste** spreads among the targets.",
+        "**1 Round:** Double Speed.",
+        "**3 Rounds:** Advantage on Dexterity saving throws.",
+        "**Rare: Agile Accelerando.** A target can escape a grapple with its extra action.",
+    ]
+    assert accel.higher_levels == "You may concentrate 2 rounds more for each slot level above 4th."
+    assert accel.rare_variants == ["Agile Accelerando"]
+    assert (sword.name, sword.classes, sword.target) == (
+        "Arcane Sword",
+        ["wizard"],
+        "One creature of Medium or Small size",
+    )
+    assert (sword.verbal, sword.somatic, sword.material) == (True, True, False)
+    assert [remark.what for remark in parsed.remarks] == [
+        "its name set in the text's bold: read as a spell's name",
+        "«Classes:» set in regular type, read as a stat",
+        "components «V S» read as V, S",
+    ]
+
+
+def test_chapter_11_s_slips_are_read_with_a_remark():
+    def spell(level_line: str, *stats: str) -> list[Line]:
+        return [
+            line("Odd Spell", size=20),
+            line(f"*{level_line}*", indent=7),
+            *(line(stat, indent=7) for stat in stats),
+            line("It works.", indent=7),
+        ]
+
+    standard = ("**Classes:** Wizard", "**Casting Time:** 1 action", "**Components:** V", "**Duration:** 1 round")
+    found = parse_spells(spell("5h-level (abjuration; arcane)", *standard), CHAPTER_11)
+    assert found.spells[0].level == 5 and "«5h» read as level 5" in found.remarks[0].what
+    found = parse_spells(spell("1st-level conjuration (arcane, utility)", *standard), CHAPTER_11)
+    assert found.spells[0].school == "conjuration" and "the school before the parenthesis" in found.remarks[0].what
+    found = parse_spells(spell("3rd-level (transformation; time)", *standard), CHAPTER_11)
+    assert found.spells[0].school == "transmutation" and "read as «transmutation»" in found.remarks[0].what
+    assert parse_spells(spell("3rd-level (evocation; fire)", *standard), CHAPTER_11).spells[0].range == ""
+    found = parse_spells(spell("3rd-level (evocation; fire)", *standard, "Saving Throw: Wisdom negates"), CHAPTER_11)
+    assert found.spells[0].saving_throw == "Wisdom negates"
+
+
+def test_the_ddg_layout_is_not_chapter_11_s():
+    # the DDG's spells are unchanged by chapter 11's options: a line at the edge in bold opens a paragraph there
+    assert DDG.hanging_indent is None and not DDG.bold_names and DDG.lists and not DDG.to_end
+    bolt = parse_spells([*lists(), *thunderbolt()]).spells[0]
+    assert "**Walls and Ceilings:**" in bolt.description.split("\n\n")[1]
+
+
+@pytest.mark.skipif(not RAW_CHAPTER_11.exists(), reason="the A5E SRD's chapter 11 PDF is not cached (var/a5esrd/raw/)")
+def test_the_cached_chapter_11_gives_370_spells_each_with_classes():
+    parsed = read_chapter_11()
+    assert len(parsed.spells) == 370
+    assert len({spell.name for spell in parsed.spells}) == 370
+    assert all(spell.classes for spell in parsed.spells)
+    assert not any("not given" in remark.what for remark in parsed.remarks)
+    by_name = {spell.name: spell for spell in parsed.spells}
+    fireball = by_name["Fireball"]
+    assert (fireball.area, fireball.saving_throw, fireball.material_text) == (
+        "20-foot radius sphere",
+        "Dexterity halves",
+        "bat guano and sulfur",
+    )
+    assert by_name["Find Steed"].classes == ["paladin"]
+    assert "Arcane Sword" in by_name and "Guardian of Faith" not in by_name  # the chapter has no Guardian of Faith
+
+
+def test_chapter_11_reads_tables_and_a_conjured_creature_s_stat_block():
+    blocks = [
+        line("Odd Swarm", size=20),
+        line("*5th-level (conjuration; summoning)*", indent=7),
+        line("**Classes:** Druid", indent=7),
+        line("**Casting Time:** 1 action", indent=7),
+        line("**Components:** V", indent=7),
+        line("**Duration:** 1 hour", indent=7),
+        line("You call a swarm; roll on the table.", indent=7),
+        line("**TABLE: SWARMS**"),
+        Table(40, 0, 300.0, (("**D6**", "**SWARM**"), ("1", "Bees")), True),
+        Table(41, 0, 80.0, (("2", "Wasps"),), False),  # the table goes on on the next page
+        Table(41, 0, 90.0, (("**TABLE: SIZES**", ""), ("**SIZE**", "**HP**"), ("Tiny", "5")), True),
+        line("**Rare: Loud Swarm.** It buzzes.", indent=7),
+        line("**GROVE SWARM**", indent=2),
+        line("TITANIC SWARM OF LARGE", indent=2),
+        line("PLANTS", indent=2),
+        line("**AC** 16 (natural armor)", indent=7),
+        line("**Immunities** charmed, frightened,", indent=7),
+        line("grappled, prone", indent=11),
+        line("**STR +7 DEX –2 CON +4 INT +0 WIS +0**", indent=2),
+        line("**CHA –2**", indent=2),
+        line("ACTIONS", indent=2),
+        line("**Thrash (all creatures in the swarm’s**", indent=7),
+        line("**space).** +12 to hit, 24 (5d6+7) slashing", indent=11),
+        line("damage.", indent=11),
+    ]
+    (spell,) = parse_spells(blocks, CHAPTER_11).spells
+    assert spell.description.split("\n\n") == [
+        "You call a swarm; roll on the table.",
+        "**Table: Swarms**",
+        "| d6 | Swarm |\n|---|---|\n| 1 | Bees |\n| 2 | Wasps |",
+        "**Table: Sizes**",
+        "| Size | HP |\n|---|---|\n| Tiny | 5 |",
+        "**Rare: Loud Swarm.** It buzzes.",
+        "**GROVE SWARM**",
+        "*TITANIC SWARM OF LARGE PLANTS*",
+        "**AC** 16 (natural armor)",
+        "**Immunities** charmed, frightened, grappled, prone",
+        "| STR | DEX | CON | INT | WIS | CHA |\n|---|---|---|---|---|---|\n| +7 | –2 | +4 | +0 | +0 | –2 |",
+        "**ACTIONS**",
+        "**Thrash (all creatures in the swarm’s space).** +12 to hit, 24 (5d6+7) slashing damage.",
+    ]
+    # the DDG's layout remarks a table, as before
+    remarks = parse_spells([*lists(), *thunderbolt(), Table(46, 1, 600.0, (("a",),), True)]).remarks
+    assert any(remark.what.startswith("a table not read") for remark in remarks)
+
+
+@pytest.mark.skipif(not RAW_CHAPTER_11.exists(), reason="the A5E SRD's chapter 11 PDF is not cached (var/a5esrd/raw/)")
+def test_the_cached_chapter_11_reads_its_tables_and_stat_blocks():
+    by_name = {spell.name: spell for spell in read_chapter_11().spells}
+    assert "| Tiny | 5 | 14 | +6 to hit, 1d4 – 3 damage | 4 | 18 |" in by_name["Animate Objects"].description
+    assert by_name["Control Weather"].description.count("**Table: ") == 3
+    celestial = by_name["Conjure Celestial"].description
+    assert "**CELESTIAL CREATURE**" in celestial and "| +4 | +2 | +3 | +0 | +2 | +4 |" in celestial
+    assert "**GROVE SWARM**" in by_name["Forest Army"].description

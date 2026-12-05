@@ -11,15 +11,23 @@ as «<Name> (A5E)». Wording, flavour, A5E's «rare spell» flag and its class l
 exhaustion (fatigue, strife) and its expertise die where the effect is otherwise the same are minor edits.
 
 The token comparison is triage: every spell it calls different was read by hand against dnd-sheet's text, and the
-ruling is in `REVIEWED` (Open5e key → kind and a one-line reason in our own words). Open5e's A5E texts leave out the
-stat block's header lines (the area, the target, often the saving throw): what A5E's record does not say is not a
-difference. A spell whose rules are the same but whose range differs (A5E puts most ranges on its 30/60/120-foot
-bands) is taken unless `RANGE_IS_MINOR`.
+ruling is in `REVIEWED` (Open5e key → kind and a one-line reason in our own words). Open5e's A5E records leave out the
+stat block's header lines (the area, the target, often the saving throw) and the material's text, cost and
+consumption: they are completed from the A5E SRD's spell chapter (`A5E_SPELL_FILL`, `tools.a5esrd.spell_fill`) as the
+mapper completes them, so the save, the area and the material's cost and consumption count (2026-12-05). A spell
+whose rules are the same but whose range differs (A5E puts most ranges on its 30/60/120-foot bands) is a
+near-duplicate (`RANGE_IS_MINOR`, owner-side ruling 2026-12-05).
 
 Writes `tools/open5e/a5e_spells.json` (`A5E_SPELL_DECISIONS`: Open5e key → name, take, reason), which the Open5e
 mapper reads (it needs no dnd-sheet checkout), and `content/open5e/spell/a5e-ag-dedupe.md` (names and reasons only).
 dnd-sheet's texts are read from `../dnd-sheet/content/compendium/*/spell.jsonl`, read-only and in memory only: nothing
 of them is written anywhere.
+
+The Dungeon Delver's Guide's spells (`run_ddg`; not in Open5e) are parsed from its PDF (`tools.a5esrd.spells`) and
+checked by name against dnd-sheet's spells, the Adventurer's Guide's (taken or not) and the open batches (a rare
+spell by its spell's name too); one that shares a name is read by hand (`DDG_REVIEWED`). The taken ones are written
+to `content/open5e/spell/a5e-ddg-NNN.en.json` (this tool owns those batches: `PARSED_BATCHES`); the decisions are a
+section of the report. Run order: `tools.a5esrd.spell_fill`, this, then `tools.open5e.map`.
 """
 
 import argparse
@@ -31,10 +39,15 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
+from homebrew.imports.open5e import SOURCE_FIELDS
 from tools.a5esrd.dedupe import SPELL_EFFECTS, Compared, decide
+from tools.a5esrd.spells import PDF as DDG_PDF
+from tools.a5esrd.spells import RAW_PDF, RawSpell, read_spells
 from tools.open5e.common import (
     A5E_RENAMED_SUFFIX,
     A5E_SPELL_DECISIONS,
+    A5E_SPELL_FILL,
     DND_NAMES,
     OUT_DIR,
     RAW_DIR,
@@ -45,6 +58,7 @@ from tools.open5e.common import (
     read_json,
     write_json,
 )
+from tools.open5e.map import Outcome, Unmappable, check_record, map_spell, with_pdf_fill, write_batches
 
 logger = logging.getLogger("tools.a5esrd.spell_dedupe")
 
@@ -52,13 +66,19 @@ DOCUMENT = "a5e-ag"
 RAW = RAW_DIR / "spells" / f"{DOCUMENT}.json"
 DND_SHEET = REPO.parent / "dnd-sheet"
 REPORT_NAME = f"{DOCUMENT}-dedupe.md"
-#: Whether a spell whose only difference is its range is a near-duplicate (a minor edit). The brief (2026-12-05)
-#: counts range among a spell's mechanics: a spell cast from another distance is taken.
-RANGE_IS_MINOR = False
+#: Whether a spell whose only difference is its range is a near-duplicate (a minor edit). Owner-side ruling
+#: (2026-12-05, after Task A took the 23 range-only ones): yes — A5E's 30/60/120-foot range bands re-describe the same
+#: spell, so a spell whose rules are dnd-sheet's but for its range is not taken.
+RANGE_IS_MINOR = True
+#: Whether a spell whose only difference is a material's price (its gp value) is a near-duplicate. Controller's ruling
+#: (2026-12-05), as the items' rule that prices do not count: yes. A material consumed or not, or one only one side
+#: needs, still counts.
+MATERIAL_PRICE_IS_MINOR = True
 
 #: A ruling's kinds: the same spell; the same rules cast from another range (`RANGE_IS_MINOR`); other rules.
 NEAR = "near-duplicate"
 RANGE = "range"
+PRICE = "price"
 A5E = "a5e"
 
 
@@ -75,10 +95,12 @@ class Spell:
     ritual: bool
     components: str  # "VSM"
     text: str
+    material_cost: int | None = None  # gp, the first price the material names
+    material_consumed: bool = False
 
     def facts(self) -> frozenset[str]:
-        """The fields as tokens. Not the range (compared apart: `RANGE_IS_MINOR`), nor a material's cost or whether
-        it is consumed: Open5e's A5E records carry neither (no material text, cost or consumed flag in any of 371)."""
+        """The fields as tokens, a material's cost and consumption too (the A5E spells' from the A5E SRD:
+        `A5E_SPELL_FILL`). Not the range (compared apart: `RANGE_IS_MINOR`)."""
         found = {
             f"level {self.level}",
             f"school {self.school}",
@@ -88,6 +110,10 @@ class Spell:
             "ritual" if self.ritual else "no ritual",
             f"components {self.components}",
         }
+        if self.material_cost is not None and not MATERIAL_PRICE_IS_MINOR:
+            found.add(f"material worth {self.material_cost} gp")
+        if self.material_consumed:
+            found.add("material consumed")
         return frozenset(found)
 
     def compared(self) -> Compared:
@@ -154,10 +180,25 @@ def _higher(text: str | None) -> str:
     return _HIGHER_PREFIX.sub("", (text or "").strip()).strip()
 
 
-def a5e_spell(record: dict) -> Spell:
-    """An Open5e v2 `a5e-ag` spell record as compared."""
+_PRICE = re.compile(r"(\d[\d,]*)\s*(?:gp|gold)\b", re.IGNORECASE)
+_CONSUMES = re.compile(r"consum", re.IGNORECASE)
+
+
+def material_cost(text: str | None) -> int | None:
+    """The first price a material's text names, in gp («worth at least 1,000 gp» → 1000), or None."""
+    found = _PRICE.search(text or "")
+    return int(found[1].replace(",", "")) if found else None
+
+
+def a5e_spell(record: dict, fill: dict | None = None) -> Spell:
+    """An Open5e v2 `a5e-ag` spell record as compared, completed from the A5E SRD (`fill`, `A5E_SPELL_FILL`'s entry:
+    the Target, Area and Saving Throw lines open the text, as the mapper's `with_pdf_fill` puts them; the material's
+    cost and consumption)."""
+    if fill:
+        record = with_pdf_fill(record, fill)
     flags = zip("VSM", ("verbal", "somatic", "material"), strict=True)
     components = "".join(letter for letter, flag in flags if record.get(flag))
+    material = record.get("material_specified") if record.get("material") else None
     return Spell(
         level=int(record["level"]),
         school=str((record.get("school") or {}).get("key", "")),
@@ -170,6 +211,8 @@ def a5e_spell(record: dict) -> Spell:
         text="\n\n".join(
             part for part in ((record.get("desc") or "").strip(), _higher(record.get("higher_level"))) if part
         ),
+        material_cost=material_cost(material),
+        material_consumed=bool(material and _CONSUMES.search(material)) or bool(record.get("material_consumed")),
     )
 
 
@@ -185,6 +228,7 @@ def dnd_spell(entry: dict) -> Spell:
     components = "".join(sorted(set(re.findall(r"[VSM]", letters[1])), key="VSM".index)) if letters else ""
     body = str(entry.get("text_en") or "").strip().split("\n", 1)
     text = body[1].strip() if len(body) > 1 else ""
+    material = raw_components.split("(", 1)[1] if "M" in components and "(" in raw_components else None
     return Spell(
         level=int(data.get("level") or 0),
         school=str(data.get("school") or "").casefold(),
@@ -195,6 +239,8 @@ def dnd_spell(entry: dict) -> Spell:
         ritual=bool(data.get("ritual")),
         components=components,
         text="\n\n".join(part for part in (text, _higher(data.get("at_higher_levels"))) if part),
+        material_cost=material_cost(material),
+        material_consumed=bool(material and _CONSUMES.search(material)),
     )
 
 
@@ -243,7 +289,8 @@ def dnd_name(name: str, names: dict[str, str]) -> str | None:
 
 def decision(key: str, name: str, ours: Spell, theirs: Sequence[Spell]) -> SpellDecision:
     """One same-name spell's decision: `REVIEWED`'s ruling where it was read by hand, else the token comparison's
-    (the same tokens but another range: `RANGE`). A `RANGE` one is taken unless `RANGE_IS_MINOR`."""
+    (the same tokens but another range: `RANGE`). A `RANGE` one is taken unless `RANGE_IS_MINOR`, a `PRICE` one (the
+    same rules but a material's price) unless `MATERIAL_PRICE_IS_MINOR`."""
     if not theirs:
         return SpellDecision(key, name, True, "dnd-sheet has the name but its compendium no English text of it")
     same_range = ours.range in {spell.range for spell in theirs}
@@ -261,11 +308,19 @@ def decision(key: str, name: str, ours: Spell, theirs: Sequence[Spell]) -> Spell
         if RANGE_IS_MINOR:
             return SpellDecision(key, name, False, f"{other}, a minor edit: {reason}", by_hand)
         return SpellDecision(key, name, True, f"{other}: {reason}", by_hand)
+    if kind == PRICE:
+        other = "only a material's price differs"
+        if MATERIAL_PRICE_IS_MINOR:
+            return SpellDecision(key, name, False, f"{other}, a minor edit: {reason}", by_hand)
+        return SpellDecision(key, name, True, f"{other}: {reason}", by_hand)
     return SpellDecision(key, name, kind == A5E, reason, by_hand)
 
 
-def decide_all(records: Iterable[dict], names: dict[str, str], dnd: dict[str, list[Spell]]) -> list[SpellDecision]:
-    """Every `a5e-ag` spell whose name dnd-sheet has: its decision, sorted by key."""
+def decide_all(
+    records: Iterable[dict], names: dict[str, str], dnd: dict[str, list[Spell]], fill: dict[str, dict] | None = None
+) -> list[SpellDecision]:
+    """Every `a5e-ag` spell whose name dnd-sheet has: its decision (the record completed from the A5E SRD, `fill`),
+    sorted by key."""
     found: list[SpellDecision] = []
     for record in sorted(records, key=lambda r: r["key"]):
         name = (record.get("name") or "").strip()
@@ -273,7 +328,8 @@ def decide_all(records: Iterable[dict], names: dict[str, str], dnd: dict[str, li
         if listed is None:
             continue
         theirs = dnd.get(normalise_name(listed)) or dnd.get(compact_name(listed)) or []
-        found.append(decision(record["key"], name, a5e_spell(record), theirs))
+        ours = a5e_spell(record, (fill or {}).get(record["key"]))
+        found.append(decision(record["key"], name, ours, theirs))
     return found
 
 
@@ -293,8 +349,144 @@ def read_decisions(path: Path = A5E_SPELL_DECISIONS) -> dict[str, dict]:
     return content
 
 
-def dedupe_report(decisions: Sequence[SpellDecision]) -> str:
-    """`a5e-ag-dedupe.md`: every decision, names and reasons only (no text of dnd-sheet's)."""
+# --- the Dungeon Delver's Guide's spells (`a5e-ddg`, parsed from the PDF) -------------------------------------------
+
+DDG_DOCUMENT = "a5e-ddg"
+DDG_SOURCE = {
+    "document_key": DDG_DOCUMENT,
+    "document_title": "Dungeon Delver’s Guide",
+    "publisher": "EN Publishing",
+    "authors": "EN Publishing",
+    "game_system": "a5e",
+    "license": "CC-BY-4.0",
+    "url": DDG_PDF,
+}
+assert tuple(DDG_SOURCE) == SOURCE_FIELDS
+#: The DDG's spells whose name (or, for a rare spell, its spell's name) dnd-sheet, the A5E Adventurer's Guide or an
+#: open batch has, read by hand: Open5e-style key → (kind, one-line reason in our own words). One with no ruling here
+#: is not taken until it is read.
+DDG_REVIEWED: dict[str, tuple[str, str]] = {
+    "a5e-ddg_amber-princes-shocking-grasp": (
+        NEAR,
+        "a rare version of Shocking Grasp with its rules (1d8 lightning, no reactions, advantage against metal armor, "
+        "the same cantrip scaling), cast as a ranged attack from 30 feet: a range difference, minor (owner-side "
+        "ruling 2026-12-05)",
+    ),
+}
+
+
+@dataclass(frozen=True)
+class DdgRun:
+    """The DDG's spells: each one's decision, what could not be mapped (name, why) and the parser's remarks."""
+
+    decisions: list[SpellDecision]
+    unmapped: list[tuple[str, str]]
+    remarks: list[str]
+
+
+def ddg_decision(
+    spell: RawSpell, names: dict[str, str], a5e: dict[str, dict], opened: dict[str, str]
+) -> SpellDecision:
+    """A DDG spell's same-name decision: against dnd-sheet's spell names (`names`), the A5E Adventurer's Guide's
+    (`a5e`: Open5e's `a5e-ag` records by `normalise_name`, taken or not) and the open batches' (`opened`); a rare
+    spell against its spell's name too. No such name: taken as new. Else `DDG_REVIEWED`'s ruling, or not taken until
+    read by hand."""
+    key = spell.open5e_record()["key"]
+    hits: list[str] = []
+    for name in [spell.name, *([spell.rare_of] if spell.rare_of else [])]:
+        if found := dnd_name(name, names):
+            hits.append(f"dnd-sheet has «{found}»")
+        if record := a5e.get(normalise_name(name)):
+            hits.append(f"the A5E Adventurer's Guide has «{record['name']}» (`{record['key']}`)")
+        if other := opened.get(normalise_name(name)):
+            hits.append(f"an open batch has «{name}» (`{other}`)")
+    if not hits:
+        return SpellDecision(key, spell.name, True, "new: no spell of the name in dnd-sheet, A5E's or the batches")
+    if key in DDG_REVIEWED:
+        kind, why = DDG_REVIEWED[key]
+        return SpellDecision(key, spell.name, kind != NEAR, f"{'; '.join(hits)}: {why} (checked by hand)", True)
+    logger.warning("%s: %s; not read by hand (`DDG_REVIEWED`): not taken", key, "; ".join(hits))
+    return SpellDecision(key, spell.name, False, f"{'; '.join(hits)}: not read by hand yet, not taken until it is")
+
+
+def open_spell_names(out_dir: Path) -> dict[str, str]:
+    """The open spell batches' English names (not the DDG's own) by `normalise_name` → source key."""
+    found: dict[str, str] = {}
+    for path in sorted((out_dir / "spell").glob("*.en.json")):
+        if path.name.startswith(f"{DDG_DOCUMENT}-"):
+            continue
+        for record in read_json(path)["records"]:
+            found.setdefault(normalise_name(record["draft"]["name_en"]), record["source_key"])
+    return found
+
+
+def run_ddg(pdf: Path, a5e_records: Iterable[dict], out_dir: Path, names: dict[str, str] | None = None) -> DdgRun:
+    """Parses the DDG's spells, decides each, writes `spell/a5e-ddg-NNN.en.json` under `out_dir` (the batches of
+    `("spell", "a5e-ddg")` only: `PARSED_BATCHES`)."""
+    parsed = read_spells(pdf)
+    a5e = {normalise_name(record["name"]): record for record in a5e_records}
+    names = dnd_spell_names() if names is None else names
+    opened = open_spell_names(out_dir)
+    contract = JsonFormatContract.load(repo_contract_dir())
+    decisions, unmapped, outcomes = [], [], []
+    for spell in parsed.spells:
+        found = ddg_decision(spell, names, a5e, opened)
+        decisions.append(found)
+        if not found.take:
+            continue
+        try:
+            draft = map_spell(spell.open5e_record())
+        except Unmappable as error:
+            unmapped.append((spell.name, f"(p. {spell.page}): {error}"))
+            continue
+        record = {"source_key": found.key, "kind": "spell", "draft": draft, "source": dict(DDG_SOURCE)}
+        if problems := check_record(record, contract):
+            unmapped.append((spell.name, f"(p. {spell.page}): {'; '.join(problems)}"))
+            continue
+        outcomes.append(Outcome("spell", DDG_DOCUMENT, found.key, spell.name, record=record))
+    write_batches(out_dir, outcomes, owned={("spell", DDG_DOCUMENT)})
+    remarks = [f"{r.name or '(outside a spell)'} (p. {r.page}): {r.what}" for r in parsed.remarks]
+    return DdgRun(sorted(decisions, key=lambda d: d.key), unmapped, remarks)
+
+
+def _ddg_section(ddg: DdgRun) -> list[str]:
+    left_out = {name for name, _ in ddg.unmapped}
+    taken = [d for d in ddg.decisions if d.take and d.name not in left_out]
+    skipped = [d for d in ddg.decisions if not d.take]
+    lines = [
+        "",
+        "## The Dungeon Delver's Guide's spells (`a5e-ddg`)",
+        "",
+        f"Parsed from the A5E SRD's «Exploring the Dungeon» ({DDG_PDF}) by `tools.a5esrd.spells` and written to",
+        "`content/open5e/spell/a5e-ddg-NNN.en.json` by this command. A spell whose name (a rare spell: its spell's",
+        "name too) dnd-sheet, the Adventurer's Guide (taken or not) or an open batch has is read by hand",
+        "(`DDG_REVIEWED`); the others are new.",
+        "",
+        f"Spells read: {len(ddg.decisions)}; taken: {len(taken)}; skipped: {len(skipped)}; "
+        f"could not be mapped: {len(ddg.unmapped)}.",
+        "",
+        f"### Taken ({len(taken)})",
+        "",
+        *[f"- {d.name}: {d.reason}" for d in taken],
+        "",
+        f"### Skipped ({len(skipped)})",
+        "",
+        *([f"- {d.name}: {d.reason}" for d in skipped] or ["None."]),
+        "",
+        f"### Could not be mapped ({len(ddg.unmapped)})",
+        "",
+        *([f"- {name} {why}" for name, why in ddg.unmapped] or ["None."]),
+        "",
+        f"### Read with a remark ({len(ddg.remarks)})",
+        "",
+        *([f"- {remark}" for remark in ddg.remarks] or ["None."]),
+    ]
+    return lines
+
+
+def dedupe_report(decisions: Sequence[SpellDecision], ddg: DdgRun | None = None) -> str:
+    """`a5e-ag-dedupe.md`: every decision, names and reasons only (no text of dnd-sheet's); the DDG's spells'
+    (`run_ddg`) at the end."""
     found = sorted(decisions, key=lambda d: d.name.casefold())
     taken = [d for d in found if d.take]
     skipped = [d for d in found if not d.take]
@@ -308,12 +500,16 @@ def dedupe_report(decisions: Sequence[SpellDecision]) -> str:
         "time, range, components V/S/M, duration, concentration, ritual, saving throws, attacks, dice, damage types,",
         "conditions, effects, the higher-levels scaling; not wording, flavour, A5E's rare flag or class lists): the",
         "same → not taken (a near-duplicate); different → taken by the Open5e mapper as «<Name> (A5E)». A5E's",
-        "fatigue/strife for exhaustion and its expertise die for the same bonus are minor edits. Open5e's A5E texts",
-        "leave out the stat block's header (area, target, often the save) and every material component's text,",
-        "cost and consumption: what they do not say is no difference. «checked by hand» marks a ruling made reading",
-        "both texts (`REVIEWED`, `tools/a5esrd/spell_dedupe.py`); the others are the token comparison's",
-        "(`tools/a5esrd/dedupe.py`). A spell whose rules are the same but whose range differs (A5E's 30/60/120-foot",
-        f"bands) is {'a near-duplicate' if RANGE_IS_MINOR else 'taken'} (`RANGE_IS_MINOR`).",
+        "fatigue/strife for exhaustion and its expertise die for the same bonus are minor edits. Open5e's A5E records",
+        "are completed and corrected from the A5E SRD's spell chapter (Target, Area and Saving Throw lines, the",
+        "material's text, cost and consumption; the book's casting time, range, duration, rules text, tables and stat",
+        "blocks where they disagree: `content/open5e/spell/a5e-ag-pdf.md`), so these count. «checked by hand» marks a",
+        "ruling made reading both texts (`REVIEWED`, `tools/a5esrd/spell_dedupe.py`); the others are the token",
+        "comparison's (`tools/a5esrd/dedupe.py`). A spell whose rules are the same but whose range differs (A5E's",
+        f"30/60/120-foot bands) is {'a near-duplicate (a minor edit)' if RANGE_IS_MINOR else 'taken'}",
+        "(`RANGE_IS_MINOR`); so is one that differs only in a material's price",
+        f"({'a near-duplicate' if MATERIAL_PRICE_IS_MINOR else 'taken'}, `MATERIAL_PRICE_IS_MINOR`); a material",
+        "consumed on one side only, or needed on one side only, still counts.",
         "",
         f"Spells compared: {len(found)}; taken as «(A5E)»: {len(taken)}; skipped as near-duplicates: {len(skipped)};",
         f"checked by hand: {by_hand}.",
@@ -326,17 +522,34 @@ def dedupe_report(decisions: Sequence[SpellDecision]) -> str:
         "",
         *[f"- {d.name}: {d.reason}" for d in skipped],
     ]
+    if ddg is not None:
+        lines += _ddg_section(ddg)
     return "\n".join(lines) + "\n"
 
 
-def run(raw: Path, dnd_sheet: Path, decisions_path: Path, report_path: Path) -> list[SpellDecision]:
+def run(  # noqa: PLR0913 (the run's inputs; the last three optional)
+    raw: Path,
+    dnd_sheet: Path,
+    decisions_path: Path,
+    report_path: Path,
+    *,
+    fill_path: Path = A5E_SPELL_FILL,
+    ddg_pdf: Path | None = None,
+    out_dir: Path = OUT_DIR,
+) -> tuple[list[SpellDecision], DdgRun | None]:
+    """Decides the `a5e-ag` spells (completed from the A5E SRD: `fill_path`) and, with `ddg_pdf`, the DDG's spells
+    (writing their batches under `out_dir`); writes the decisions and the report."""
     content = read_json(raw)
     assert isinstance(content, dict)
-    found = decide_all(content["results"], dnd_spell_names(), dnd_spells(dnd_sheet))
+    fill = read_json(fill_path) if fill_path.exists() else {}
+    assert isinstance(fill, dict)
+    names = dnd_spell_names()
+    found = decide_all(content["results"], names, dnd_spells(dnd_sheet), fill)
+    ddg = run_ddg(ddg_pdf, content["results"], out_dir, names) if ddg_pdf is not None else None
     write_json(decisions_path, decisions_json(found))
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_bytes(dedupe_report(found).encode("utf-8"))
-    return found
+    report_path.write_bytes(dedupe_report(found, ddg).encode("utf-8"))
+    return found, ddg
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -345,23 +558,38 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--dnd-sheet", type=Path, default=DND_SHEET, help="a dnd-sheet checkout (read-only)")
     parser.add_argument("--out", type=Path, default=A5E_SPELL_DECISIONS, help="the decisions file")
     parser.add_argument("--report", type=Path, default=OUT_DIR / "spell" / REPORT_NAME, help="the report")
+    parser.add_argument(
+        "--fill", type=Path, default=A5E_SPELL_FILL, help="the A5E SRD's fill (tools.a5esrd.spell_fill)"
+    )
+    parser.add_argument("--ddg", type=Path, default=RAW_PDF, help="the Dungeon Delver's Guide PDF (var/a5esrd/raw)")
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR, help="where the DDG's batches go (content/open5e)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    if not args.raw.exists():
-        logger.error("%s is missing: run `python -m tools.open5e.fetch` first", args.raw)
-        return 1
+    for path, how in (
+        (args.raw, "run `python -m tools.open5e.fetch` first"),
+        (args.fill, "run `python -m tools.a5esrd.spell_fill` first"),
+        (args.ddg, f"download {DDG_PDF} there first"),
+    ):
+        if not path.exists():
+            logger.error("%s is missing: %s", path, how)
+            return 1
     if not (args.dnd_sheet / "content" / "compendium").is_dir():
         logger.error("%s has no content/compendium: the comparison needs dnd-sheet's English texts", args.dnd_sheet)
         return 1
-    found = run(args.raw, args.dnd_sheet, args.out, args.report)
+    found, ddg = run(
+        args.raw, args.dnd_sheet, args.out, args.report, fill_path=args.fill, ddg_pdf=args.ddg, out_dir=args.out_dir
+    )
     taken = sum(d.take for d in found)
     logger.info(
         "spells %d: taken %d, skipped %d, by hand %d",
-        len(found),
-        taken,
-        len(found) - taken,
-        sum(d.by_hand for d in found),
+        *(len(found), taken, len(found) - taken, sum(d.by_hand for d in found)),
     )
+    if ddg is not None:
+        ddg_taken = sum(d.take for d in ddg.decisions) - len(ddg.unmapped)
+        logger.info(
+            "DDG spells %d: taken %d, skipped %d, unmapped %d",
+            *(len(ddg.decisions), ddg_taken, sum(not d.take for d in ddg.decisions), len(ddg.unmapped)),
+        )
     return 0
 
 
@@ -381,7 +609,7 @@ REVIEWED: dict[str, tuple[str, str]] = {
     "a5e-ag_animal-messenger": (NEAR, "same 25-word message, 50 or 25 miles a day, 48 more hours per slot"),
     "a5e-ag_animal-shapes": (NEAR, "the same beast forms up to CR 4, hit points and reverting"),
     "a5e-ag_animate-dead": (RANGE, "same skeleton or zombie, 24-hour control, 4 reasserted, 2 more per slot"),
-    "a5e-ag_animate-objects": (A5E, "up to 6 objects (sizes count 2/3/6), no size table, swarms of 4 or more"),
+    "a5e-ag_animate-objects": (A5E, "up to 6 objects (sizes count 2/3/6), A5E's own size table, swarms of 4 or more"),
     "a5e-ag_antilife-shell": (NEAR, "the same barrier against all but undead and constructs, ended the same way"),
     "a5e-ag_antimagic-field": (NEAR, "the same suppression of spells, items, summons and travel in the sphere"),
     "a5e-ag_antipathysympathy": (NEAR, "the same Wisdom saves, fear or attraction within 60 feet, 1-minute immunity"),
@@ -608,7 +836,7 @@ REVIEWED: dict[str, tuple[str, str]] = {
         NEAR,
         "the same light, advantage on saves, disadvantage to hit and blinding of fiends and undead",
     ),
-    "a5e-ag_hypnotic-pattern": (NEAR, "the same charm, incapacitation and ending on damage or a shake"),
+    "a5e-ag_hypnotic-pattern": (A5E, "a 20-foot cube (the A5E SRD's Area line), not 30; the same charm otherwise"),
     "a5e-ag_ice-storm": (NEAR, "the same 2d8 bludgeoning and 4d6 cold and scaling"),
     "a5e-ag_identify": (NEAR, "the same properties, attunement, charges and spells learned"),
     "a5e-ag_illusory-script": (A5E, "no ritual in A5E's record (dnd-sheet's is a ritual); the same script otherwise"),
@@ -641,9 +869,9 @@ REVIEWED: dict[str, tuple[str, str]] = {
     "a5e-ag_magic-circle": (RANGE, "the same barred types, disadvantage, charisma save and 1 more hour per slot"),
     "a5e-ag_magic-jar": (RANGE, "the same possession rules; the soul reaches 120 feet, not 100"),
     "a5e-ag_magic-missile": (NEAR, "the same three 1d4 + 1 force darts and one more per slot level"),
-    "a5e-ag_magic-mouth": (NEAR, "the same 25-word message on a trigger within 30 feet"),
+    "a5e-ag_magic-mouth": (A5E, "its material is not consumed and costs nothing; dnd-sheet's 10 gp one is consumed"),
     "a5e-ag_magic-weapon": (NEAR, "the same +1, +2 at 4th and +3 at 6th level"),
-    "a5e-ag_magnificent-mansion": (NEAR, "the same 50-cube mansion with servants; A5E's food counts Supply"),
+    "a5e-ag_magnificent-mansion": (PRICE, "its material is worth 300 gp, not three items of 5 gp; the same mansion"),
     "a5e-ag_major-image": (NEAR, "the same illusion and the same until-dispelled 6th-level casting"),
     "a5e-ag_mass-cure-wounds": (NEAR, "the same 3d8 + modifier healing and scaling"),
     "a5e-ag_mass-heal": (A5E, "unused healing can be handed out with a bonus action over the next minute"),
@@ -671,18 +899,18 @@ REVIEWED: dict[str, tuple[str, str]] = {
     "a5e-ag_planar-ally": (NEAR, "the same bargaining and payment per minute, hour or day"),
     "a5e-ag_planar-binding": (NEAR, "the same binding and the same durations by slot"),
     "a5e-ag_plane-shift": (A5E, "a banished creature comes back unless you concentrate for a minute"),
-    "a5e-ag_plant-growth": (A5E, "both uses take an action (no 8-hour casting); range 120 feet, not 150"),
+    "a5e-ag_plant-growth": (RANGE, "the book casts it in 1 action or 8 hours too; the enrichment states no year"),
     "a5e-ag_polymorph": (NEAR, "the same beast form by CR or level"),
     "a5e-ag_power-word-kill": (A5E, "a creature over 100 hit points takes 50 damage instead of nothing"),
     "a5e-ag_power-word-stun": (A5E, "a creature over 150 hit points is rattled instead of unaffected"),
     "a5e-ag_prayer-of-healing": (NEAR, "the same 2d8 + modifier healing and scaling"),
-    "a5e-ag_prestidigitation": (RANGE, "the same small tricks, up to three at a time"),
+    "a5e-ag_prestidigitation": (A5E, "a bonus action, not an action (the book's casting time); range 30 feet, not 10"),
     "a5e-ag_prismatic-spray": (A5E, "the indigo ray petrifies after two failed saves, not three"),
     "a5e-ag_prismatic-wall": (NEAR, "the same seven layers, damage and ways to destroy them"),
     "a5e-ag_private-sanctum": (NEAR, "the same protections and 100 feet more per slot level"),
     "a5e-ag_produce-flame": (NEAR, "the same light and 1d8 fire throw, same cantrip scaling"),
     "a5e-ag_programmed-illusion": (NEAR, "the same triggered 5-minute performance and 10-minute rest"),
-    "a5e-ag_project-image": (NEAR, "the same illusory double and senses (A5E's record lacks the range)"),
+    "a5e-ag_project-image": (NEAR, "the same illusory double and senses, 500 miles away"),
     "a5e-ag_protection-from-energy": (
         A5E,
         "2nd level and 1 minute, not 3rd and 1 hour; more resistances per slot level",
@@ -697,18 +925,21 @@ REVIEWED: dict[str, tuple[str, str]] = {
     "a5e-ag_ray-of-enfeeblement": (A5E, "the target ends it with a Strength save, not a Constitution save"),
     "a5e-ag_ray-of-frost": (NEAR, "the same 1d8 cold and 10 feet off speed, same cantrip scaling"),
     "a5e-ag_regenerate": (NEAR, "the same 4d8 + 15 and a hit point each turn, limbs regrown"),
-    "a5e-ag_reincarnate": (NEAR, "the same new body and the same rules"),
+    "a5e-ag_reincarnate": (NEAR, "the same new body; its d100 table rolls A5E's heritages, an A5E-only rider"),
     "a5e-ag_remove-curse": (A5E, "ends only curses up to a spell level or CR, both growing per slot level"),
     "a5e-ag_resilient-sphere": (A5E, "broken by 15 force damage or a 4th-level dispel, not only disintegrate"),
     "a5e-ag_resistance": (NEAR, "an expertise die for dnd-sheet's d4 on one save (a minor edit)"),
-    "a5e-ag_resurrection": (NEAR, "the same return, -4 penalty and toll for a long-dead creature"),
+    "a5e-ag_resurrection": (PRICE, "the diamond is worth 2,500 gp, not 1,000, consumed alike; the same return"),
     "a5e-ag_reverse-gravity": (RANGE, "the same reversed gravity and Dexterity save to hold on"),
     "a5e-ag_revivify": (NEAR, "the same return with 1 hit point"),
-    "a5e-ag_rope-trick": (NEAR, "the same extradimensional space for eight"),
+    "a5e-ag_rope-trick": (A5E, "its material, a 50 gp silver chain, is consumed; dnd-sheet's is not"),
     "a5e-ag_sacred-flame": (NEAR, "the same 1d8 radiant ignoring cover and cantrip scaling"),
     "a5e-ag_sanctuary": (NEAR, "the same Wisdom save to attack the warded creature"),
     "a5e-ag_scorching-ray": (NEAR, "the same three 2d6 fire rays and one more per slot level"),
-    "a5e-ag_scrying": (NEAR, "the same save modifiers and sensor"),
+    "a5e-ag_scrying": (
+        PRICE,
+        "a crystal focus of no set price, not 1,000 gp; the book's DC table mirrors the save table",
+    ),
     "a5e-ag_secret-chest": (NEAR, "the same ethereal chest and 5% a day after 60 days"),
     "a5e-ag_see-invisibility": (NEAR, "the same sight of the invisible and the Ethereal Plane"),
     "a5e-ag_seeming": (NEAR, "the same disguise of many creatures"),
@@ -747,7 +978,7 @@ REVIEWED: dict[str, tuple[str, str]] = {
         "the target checks against your spell save DC, not a contest; no concentration at 8th",
     ),
     "a5e-ag_telepathic-bond": (A5E, "evocation, not divination, and 1d4 more hours per slot level"),
-    "a5e-ag_teleport": (A5E, "a ritual in A5E's record (dnd-sheet's is not); the same familiarity outcomes"),
+    "a5e-ag_teleport": (A5E, "a ritual in A5E's record (dnd-sheet's is not) and other familiarity odds in its table"),
     "a5e-ag_teleportation-circle": (RANGE, "the same portal to a known circle"),
     "a5e-ag_thaumaturgy": (NEAR, "the same minor wonders"),
     "a5e-ag_thunderwave": (NEAR, "the same 2d8 thunder and 10-foot push and scaling"),
@@ -759,7 +990,10 @@ REVIEWED: dict[str, tuple[str, str]] = {
     "a5e-ag_tongues": (NEAR, "the same understanding and being understood"),
     "a5e-ag_transport-via-plants": (RANGE, "the same path between plants"),
     "a5e-ag_tree-stride": (A5E, "one more creature within reach per slot level above 5th"),
-    "a5e-ag_true-polymorph": (NEAR, "the same three transformations and permanence"),
+    "a5e-ag_true-polymorph": (
+        NEAR,
+        "the same three transformations; a save against an A5E alignment trait is A5E-only",
+    ),
     "a5e-ag_true-resurrection": (A5E, "a new body costs 50,000 gp of diamonds, consumed"),
     "a5e-ag_true-seeing": (NEAR, "the same 120-foot truesight and secret doors"),
     "a5e-ag_true-strike": (NEAR, "the same advantage on your first attack against the target"),
