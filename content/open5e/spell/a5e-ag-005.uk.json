@@ -1,0 +1,1428 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_meteor-swarm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Метеоритний дощ (A5E)",
+        "name_en": "Meteor Swarm (A5E)",
+        "text_uk": "**Область:** Чотири сфери радіусом 40 футів\n**Рятівний кидок:** Спритність зменшує урон удвічі\n\nПалючі сфери полум’я вдаряють у землю в 4 різних точках у межах дистанції. Ефекти сфери поширюються за кути. Істоти й предмети в області отримують 14d6 вогняного урону й 14d6 дробильного урону, а займисті предмети, яких ніхто не носить і не тримає, спалахують. Якщо істота перебуває в області більш ніж однієї сфери, на неї це діє лише один раз.",
+        "data": {
+          "level": 9,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "1 миля",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_meteor-swarm"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mirror-image",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Дзеркальне відображення (A5E)",
+        "name_en": "Mirror Image (A5E)",
+        "text_uk": "У вашому просторі з’являються загалом 3 ілюзорні копії вас. Протягом тривалості закляття ці копії рухаються разом із вами й повторюють ваші дії, через що важко зрозуміти, яка з них справжня.\n\nВи можете дією розвіяти їх.\n\nЩоразу, коли ви стаєте ціллю атаки істоти, киньте d20, щоб визначити, чи атака націлена на вас, чи на одну з ваших копій.\n\nЯкщо копій 3, результат 6 або більше означає, що ціллю стає копія. Якщо копій дві, результат 8 або більше спрямовує атаку на копію, а якщо копія 1, на неї атаку спрямовує результат 11 або більше.\n\nКЗ копії дорівнює 10 + ваш модифікатор Спритності, і коли атака влучає в копію, та знищується.\n\nЇї можна знищити лише атакою, яка в неї влучає.\n\nУвесь інший урон та ефекти на неї не впливають.\n\nЦе закляття не діє на істот, що атакують, якщо вони мають істинний зір, не можуть бачити, мають сліпе чуття або покладаються на інші чуття, крім зору.",
+        "data": {
+          "level": 2,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "1 хвилина",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо використовується комірка закляття 5-го рівня, тривалість змінюється на концентрацію (1 година)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_mirror-image"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mislead",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Обман (A5E)",
+        "name_en": "Mislead (A5E)",
+        "text_uk": "Ви стаєте невидимими. Водночас там, де ви стоїте, з’являється ваша ілюзорна копія.\n\nЦя невидимість закінчується, коли ви чаруєте закляття, але копія існує, доки закляття не закінчиться.\n\nВи можете дією перемістити копію на відстань до подвоєної вашої швидкості, змусити її говорити, жестикулювати чи поводитися як завгодно.\n\nВи можете бачити й чути через свою копію. Доки закляття не закінчиться, ви можете бонусною дією перемикатися з чуттів копії на власні й назад. Поки ви користуєтеся чуттями копії, ви сліпі й глухі до того, що оточує ваше тіло.\n\nЗа будь-якої фізичної взаємодії стає зрозуміло, що копія — ілюзія, адже тверді предмети й істоти проходять крізь неї.",
+        "data": {
+          "level": 5,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "С",
+          "duration": "Концентрація, до 1 години",
+          "classes": [
+            "bard",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_mislead"
+      }
+    },
+    {
+      "source_key": "a5e-ag_pass-without-trace",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Пройти без сліду (A5E)",
+        "name_en": "Pass Without Trace (A5E)",
+        "text_uk": "**Область:** Радіус 30 футів\n\nВи й союзники в області отримуєте перевагу й кість експертизи на перевірки Спритності (Скритність), бо вас огортає аура таємності. Істоти в області не залишають по собі жодних слідів свого проходу.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (попіл омели й ялини)",
+          "duration": "Концентрація, до 1 години",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_pass-without-trace"
+      }
+    },
+    {
+      "source_key": "a5e-ag_phantasmal-killer",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Примарний убивця (A5E)",
+        "name_en": "Phantasmal Killer (A5E)",
+        "text_uk": "**Ціль:** Одна істота\n\nВи створюєте ілюзію, яка пробуджує найглибші страхи цілі. Лише ціль може бачити цю ілюзію.\n\nКоли ви чаруєте закляття, а також наприкінці кожного свого ходу ціль робить рятівний кидок Мудрості, інакше отримує 4d10 психічного урону й стає переляканою.\n\nЗакляття закінчується достроково, коли ціль досягає успіху в рятівному кидку. Ціль, яка досягла успіху в першому рятівному кидку, отримує половину урону.",
+        "data": {
+          "level": 4,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": "Урон зростає на 1d10 за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_phantasmal-killer"
+      }
+    },
+    {
+      "source_key": "a5e-ag_plane-shift",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Переміщення між планами (A5E)",
+        "name_en": "Plane Shift (A5E)",
+        "text_uk": "**Ціль:** Одна істота або ви й до 8 згодних істот, які взялися за руки й утворили коло\n\nЗгодні цілі переносяться на обраний вами план існування. Якщо місце призначення описано загалом, цілі прибувають поблизу нього в місце, яке обирає Оповідач. Якщо ви знаєте правильну послідовність наявного кола телепортації (див. коло телепортації), ви можете обрати його місцем призначення (коли визначене коло замале, щоб усі цілі вмістилися, зайві цілі переносяться до найближчого вільного простору).\n\nКрім того, це закляття можна використати наступально, щоб вигнати незгодну ціль. Ви робите атаку закляттям ближнього бою, і в разі влучання ціль робить рятівний кидок Харизми, інакше переноситься у випадкове місце на обраному вами плані існування. Після перенесення ви мусите витратити 1 хвилину на концентрацію, підтримуючи це закляття, інакше ціль повертається в останній простір, який займала (якщо ж ні, вона мусить самостійно шукати дорогу назад).",
+        "data": {
+          "level": 7,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (металевий стрижень вартістю 250 зм, настроєний на певний план існування)",
+          "duration": "Миттєва або концентрація (1 хвилина)",
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_plane-shift"
+      }
+    },
+    {
+      "source_key": "a5e-ag_power-word-kill",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Слово сили: смерть (A5E)",
+        "name_en": "Power Word Kill (A5E)",
+        "text_uk": "**Ціль:** Одна істота\n\nОдним лише словом ви гасите життя цілі, і вона негайно помирає. Якщо ви чаруєте це закляття на істоту, яка має понад 100 хітів, вона отримує урон у 50 хітів.",
+        "data": {
+          "level": 9,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_power-word-kill"
+      }
+    },
+    {
+      "source_key": "a5e-ag_power-word-stun",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Слово сили: приголомшення (A5E)",
+        "name_en": "Power Word Stun (A5E)",
+        "text_uk": "**Ціль:** Одна істота\n\nВи вимовляєте могутнє слово, яке приголомшує ціль, що має 150 хітів або менше. Наприкінці свого ходу ціль робить рятівний кидок Статури, щоб завершити ефект. Якщо ціль має понад 150 хітів, натомість вона стає збентеженою до кінця свого наступного ходу.",
+        "data": {
+          "level": 8,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_power-word-stun"
+      }
+    },
+    {
+      "source_key": "a5e-ag_prestidigitation",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Дрібні чари (A5E)",
+        "name_en": "Prestidigitation (A5E)",
+        "text_uk": "Ви керуєте магічною енергією, щоб створювати незначні ефекти. Оберіть один із таких:\n\n* створити один сплеск магії, який сприймає одне з чуттів (наприклад, сплеск звуку, іскри чи дивний запах).\n* очистити або забруднити предмет об’ємом 1 кубічний фут або менше.\n* запалити або загасити полум’я.\n* охолодити, зігріти або надати смаку неживому матеріалу об’ємом 1 кубічний фут або менше на 1 годину.\n* надати кольору чи позначку предмету або поверхні на 1 годину.\n* створити звичайну дрібничку або ілюзорне зображення, яке вміщається у вашій руці й існує 1 раунд.\n\nВи можете чарувати це закляття кілька разів, але водночас можуть діяти лише три ефекти. Щоб розвіяти кожен ефект, потрібна дія.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 бонусна дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "1 година",
+          "classes": [
+            "artificer",
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_prestidigitation"
+      }
+    },
+    {
+      "source_key": "a5e-ag_prismatic-spray",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Призматичний промінь (A5E)",
+        "name_en": "Prismatic Spray (A5E)",
+        "text_uk": "**Область:** Конус 60 футів\n**Рятівний кидок:** Спритність зменшує урон удвічі або скасовує стан\n\nВи випускаєте 8 променів світла, кожен із власним призначенням і ефектом. Для кожної цілі в області киньте d8, щоб визначити, який промінь на неї діє.\n\n1—Червоний: ціль отримує 10d6 вогняного урону.\n\n2—Помаранчевий: ціль отримує 10d6 кислотного урону.\n\n3—Жовтий: ціль отримує 10d6 урону блискавкою.\n\n4—Зелений: ціль отримує 10d6 отруйного урону.\n\n5—Синій: ціль отримує 10d6 урону холодом.\n\n6—Індиго: ціль стає стриманою й наприкінці кожного свого ходу робить рятівний кидок Статури. Щойно вона накопичить два провали, вона назавжди обертається на камінь, а коли накопичить два успіхи, ефект закінчується.\n\n7—Фіолетовий: ціль стає засліпленою. На початку вашого наступного ходу ціль робить рятівний кидок Мудрості, і в разі успіху ефект закінчується.\n\nУ разі провалу ціль виганяє на інший випадковий план, і вона більше не сліпа. Якщо вона походить з іншого плану, вона повертається туди, а інших істот зазвичай закидає на Астральний план чи Ефірний план.\n\n8—Особливий: у ціль влучають два промені.\n\nКиньте d8 двічі, щоб визначити, які саме промені, перекидаючи кожну вісімку.",
+        "data": {
+          "level": 7,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_prismatic-spray"
+      }
+    },
+    {
+      "source_key": "a5e-ag_protection-from-energy",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Захист від енергії (A5E)",
+        "name_en": "Protection from Energy (A5E)",
+        "text_uk": "**Ціль:** Одна згодна істота\n\nДоки закляття не закінчиться, ціль має опір до одного з таких типів урону: кислотного, холодом, вогняного, блискавкою, громового.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "artificer",
+            "cleric",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "За кожен рівень комірки вище 2-го ціль отримує опір до ще одного з наведених вище типів урону, але не більше типів, ніж ваш модифікатор здібності чарування."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_protection-from-energy"
+      }
+    },
+    {
+      "source_key": "a5e-ag_purify-food-and-drink",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Очищення їжі та напоїв (A5E)",
+        "name_en": "Purify Food and Drink (A5E)",
+        "text_uk": "**Область:** Сфера радіусом 5 футів\n\nВи видаляєте всю отруту й хвороби з кількості Припасів, що дорівнює вашому бонусу майстерності.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "artificer",
+            "druid",
+            "paladin"
+          ],
+          "at_higher_levels": "Видаліть усю отруту й хвороби ще з одного Припасу за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_purify-food-and-drink"
+      }
+    },
+    {
+      "source_key": "a5e-ag_raise-dead",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Воскресіння мертвих (A5E)",
+        "name_en": "Raise Dead (A5E)",
+        "text_uk": "**Ціль:** Одна істота, яка померла протягом останніх 10 днів\n\nВи повертаєте ціль до життя, якщо її душа бажає й може повернутися до свого тіла. Істота повертається до життя з 1 хітом. Закляття не може повернути до життя нежить.\n\nЗакляття виліковує всі отрути й немагічні хвороби, які вражали істоту на момент смерті. Воно не знімає магічних хвороб, прокльонів чи інших магічних ефектів; їх треба зняти до того, як чарують закляття, інакше вони негайно починають діяти, коли істота повертається до життя.\n\nЗакляття не відрощує кінцівок чи органів і автоматично зазнає невдачі, якщо в цілі бракує будь-якої частини тіла, необхідної для життя (як-от серця чи голови).\n\nПовернення з мертвих дається тілу, розуму й духу дорогою ціною. Ціль отримує 3 рівні стомлення й розладу. Наприкінці кожного тривалого відпочинку ціль позбувається одного рівня стомлення й розладу, доки повністю не відновиться.",
+        "data": {
+          "level": 5,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 година",
+          "range": "Дотик",
+          "components": "В, С, М (діамант вартістю щонайменше 500 зм, який закляття поглинає)",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "cleric",
+            "paladin"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_raise-dead"
+      }
+    },
+    {
+      "source_key": "a5e-ag_ray-of-enfeeblement",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Промінь слабкості (A5E)",
+        "name_en": "Ray of Enfeeblement (A5E)",
+        "text_uk": "**Ціль:** Одна істота\n**Рятівний кидок:** Сила (особливий)\n\nЧорний промінь некротичної енергії вилітає з кінчика вашого пальця. Зробіть дистанційну атаку закляттям по цілі. У разі влучання ціль стає ослабленою й завдає лише половину урону атаками зброєю, які використовують Силу.\n\nНаприкінці кожного свого ходу ціль може зробити рятівний кидок Сили, і в разі успіху закляття закінчується.",
+        "data": {
+          "level": 2,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_ray-of-enfeeblement"
+      }
+    },
+    {
+      "source_key": "a5e-ag_remove-curse",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Зняття прокляття (A5E)",
+        "name_en": "Remove Curse (A5E)",
+        "text_uk": "**Ціль:** Одна істота або предмет\n\nЦе закляття знімає прокляття, накладене за допомогою комірки закляття 3-го рівня або нижче. Якщо ж прокляття наклали вмінням чи особливістю, закляття знімає прокляття, накладене істотою з показником небезпеки 6 або нижче. Якщо закляття чарують на проклятий предмет рідкісної чи нижчої рідкості, воно розриває настроювання власника на предмет (хоча й не знімає прокляття з самого предмета).",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С",
+          "duration": "Миттєва",
+          "classes": [
+            "cleric",
+            "paladin",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "За кожен рівень комірки вище 3-го закляття знімає прокляття, накладене або закляттям на один рівень вищим, або істотою з показником небезпеки на два вищим. Якщо використовується комірка закляття 6-го рівня, закляття розриває настроювання власника на дуже рідкісний предмет.\n\nЯкщо використовується комірка закляття 9-го рівня, закляття розриває настроювання власника на легендарний предмет."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_remove-curse"
+      }
+    },
+    {
+      "source_key": "a5e-ag_resilient-sphere",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Стійка сфера Отілука (A5E)",
+        "name_en": "Resilient Sphere (A5E)",
+        "text_uk": "**Ціль:** Одна істота або предмет великого розміру чи менший\n**Рятівний кидок:** Спритність скасовує\n\nПрозора сфера сили оточує ціль.\n\nСфера невагома й саме такого розміру, щоб ціль вмістилася всередині. Сферу можна знищити, не завдавши шкоди тим, хто всередині, якщо завдати їй щонайменше 15 силового урону за раз або обрати її ціллю закляття розвіювання магії, зачарованого з комірки закляття 4-го рівня або вище. Сфера має імунітет до будь-якого іншого урону, і крізь неї не можуть пройти ні ефекти заклять, ні фізичні предмети, ні будь-що інше, хоча ціль усередині може дихати. Ціль не може отримати урону від жодних атак чи ефектів, що походять ззовні сфери, і сама не може завдати урону нічому поза нею.\n\nЦіль може дією котити сферу зі швидкістю, що дорівнює половині її швидкості. Так само інші істоти можуть підняти й перемістити сферу.",
+        "data": {
+          "level": 4,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (кулястий шматок прозорого кришталю)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_resilient-sphere"
+      }
+    },
+    {
+      "source_key": "a5e-ag_rope-trick",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Мотузковий трюк (A5E)",
+        "name_en": "Rope Trick (A5E)",
+        "text_uk": "**Ціль:** Мотузка завдовжки до 60 футів\n\nОдин кінець мотузки-цілі піднімається в повітря, доки мотузка не повисне перпендикулярно до землі. На верхньому кінці відкривається майже непомітний вхід до позавимірного простору, у якому можуть уміститися до 8 істот середнього розміру чи менших. До входу можна дістатися, вилізши мотузкою. Опинившись усередині, мотузку можна втягнути в позавимірний простір.\n\nЖодні закляття чи атаки не можуть проникнути в позавимірний простір або вийти з нього. Істоти в позавимірному просторі можуть бачити назовні крізь вікно 3 на 5 футів із центром на вході. Істоти поза простором можуть помітити вхід перевіркою Спостережливості проти КС рятівного кидка від вашого закляття. Якщо істоти можуть дістатися до входу, вони можуть входити в простір і виходити з нього.\n\nКоли закляття закінчується, усе, що є в позавимірному просторі, падає на землю.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (плетений срібний ланцюжок вартістю щонайменше 50 зм, який закляття поглинає)",
+          "duration": "1 година",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_rope-trick"
+      }
+    },
+    {
+      "source_key": "a5e-ag_shield-of-faith",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Щит віри (A5E)",
+        "name_en": "Shield of Faith (A5E)",
+        "text_uk": "**Ціль:** Одна істота\n\nДоки закляття не закінчиться, бар’єр божественної енергії огортає ціль і збільшує її КЗ на +2.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 бонусна дія",
+          "range": "60 футів",
+          "components": "В, С, М (клаптик зі священним письмом)",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
+          "at_higher_levels": "Бонус до КЗ зростає на +1 за кожні три рівні комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_shield-of-faith"
+      }
+    },
+    {
+      "source_key": "a5e-ag_simulacrum",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Симулякр (A5E)",
+        "name_en": "Simulacrum (A5E)",
+        "text_uk": "**Ціль:** Один звір або гуманоїд, який увесь час чарування перебуває в межах дистанції\n\nВи ліпите з льоду й снігу ілюзорного двійника цілі. Двійник виглядає точнісінько як ціль і використовує всі характеристики оригіналу, хоча створюється без жодного спорядження й має лише половину максимуму хітів цілі. Двійник є істотою, може виконувати дії й зазнавати впливу, як будь-яка інша істота. Якщо ціль здатна чарувати закляття, двійник не може чарувати закляття 7-го рівня або вище.\n\nДвійник дружній до вас і визначених вами істот. Він виконує ваші усні команди, а в бою рухається й діє у ваш хід. Це незмінна істота: вона не навчається, не старіє й не росте, тож ніколи не підвищує рівень і не може відновити витрачені комірки заклять.\n\nКоли симулякр отримує урон, ви можете полагодити його в алхімічній лабораторії за допомогою компонентів вартістю 100 зм за кожен хіт, який він відновлює. Симулякр існує, доки його хіти не знизяться до 0, після чого він розсипається снігом і негайно тане.\n\nЯкщо ви чаруєте це закляття знову, будь-який наявний симулякр, створений вами цим закляттям, миттєво знищується.",
+        "data": {
+          "level": 7,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "12 годин",
+          "range": "Дотик",
+          "components": "В, С, М (копія цілі зі снігу чи льоду, частинка тіла цілі, вміщена всередину снігу чи льоду, і рубіновий порошок вартістю 1 500 зм, розсипаний по двійнику; закляття поглинає все це)",
+          "duration": "Постійна",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_simulacrum"
+      }
+    },
+    {
+      "source_key": "a5e-ag_sleep",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сон (A5E)",
+        "name_en": "Sleep (A5E)",
+        "text_uk": "**Ціль:** Істоти із сукупними 4d10 хітами\n**Область:** Радіус 20 футів\n\nВи занурюєте своїх ворогів у магічний сон.\n\nПочинаючи з цілі з найменшою кількістю хітів (ігноруючи непритомних істот), цілі в області непритомніють у порядку зростання їхніх хітів. Сплячі істоти сплять, доки закляття не закінчиться, доки вони не отримають урону або доки хтось дією фізично не розбудить їх.\n\nКоли кожна ціль засинає, відніміть її хіти від загальної суми, перш ніж переходити до наступної цілі.\n\nХіти цілі мають дорівнювати залишку загальної суми або бути меншими за нього, щоб закляття мало будь-який ефект.\n\nЯкщо закляття не присипляє жодної істоти, істота в області з найменшою сумою хітів стає збентеженою до початку свого наступного ходу.\n\nНа конструктів і нежить це закляття не діє.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (дрібка піску)",
+          "duration": "1 хвилина",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "Закляття діє на істот із додатковими 2d10 хітами за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_sleep"
+      }
+    },
+    {
+      "source_key": "a5e-ag_sleet-storm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Буря з мокрим снігом (A5E)",
+        "name_en": "Sleet Storm (A5E)",
+        "text_uk": "**Область:** Циліндр радіусом 40 футів і заввишки 20 футів\n\nВи викликаєте в області бурю з крижаного дощу й мокрого снігу. Земля в області вкривається слизькою кригою, через яку стає складною місцевістю, відкрите полум’я в області гасне, а область сильно затемнена.\n\nКоли істота вперше за хід входить в область або починає там свій хід, вона робить рятівний кидок Спритності, інакше падає й стає збитою з ніг.\n\nКоли істота, що концентрується, щоб підтримувати закляття, починає свій хід в області або вперше за хід входить у неї, вона робить рятівний кидок Статури, інакше втрачає концентрацію.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М (кілька крапель талого снігу)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_sleet-storm"
+      }
+    },
+    {
+      "source_key": "a5e-ag_slow",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сповільнення (A5E)",
+        "name_en": "Slow (A5E)",
+        "text_uk": "**Ціль:** До шести істот на ваш вибір\n**Область:** Куб зі стороною 40 футів\n**Рятівний кидок:** Мудрість скасовує\n\nВи змінюєте плин часу навколо своїх цілей, і вони стають сповільненими. У разі успішного рятівного кидка ціль стає збентеженою до кінця свого наступного ходу.\n\nКрім того, якщо сповільнена ціль чарує закляття з часом чарування 1 дія, киньте d20. Якщо випаде 11 або більше, ціль не завершує чарування до свого наступного ходу. У тому ході ціль мусить використати свою дію, щоб завершити закляття, інакше закляття зазнає невдачі.\n\nНаприкінці кожного свого ходу сповільнена ціль повторює рятівний кидок, щоб закінчити дію закляття на неї.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М (крапля патоки)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_slow"
+      }
+    },
+    {
+      "source_key": "a5e-ag_spider-climb",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Павуче лазіння (A5E)",
+        "name_en": "Spider Climb (A5E)",
+        "text_uk": "**Ціль:** Одна згодна істота\n\nЦіль отримує здатність ходити по стінах і вниз головою по стелі, а також швидкість лазіння, що дорівнює її базовій швидкості.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (павутинка й маленький дерев’яний черевичок)",
+          "duration": "Концентрація, до 1 години",
+          "classes": [
+            "artificer",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Ви можете вплинути на одну додаткову ціль за кожен рівень комірки вище 2-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_spider-climb"
+      }
+    },
+    {
+      "source_key": "a5e-ag_spirit-guardians",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Духовні охоронці (A5E)",
+        "name_en": "Spirit Guardians (A5E)",
+        "text_uk": "**Область:** Радіус 10 футів\n**Рятівний кидок:** Мудрість зменшує урон удвічі\n\nВи закликаєте духів божественної люті, які заповнюють область мерехтливими примарними постатями. Ви обираєте, якої форми набувають духи.\n\nІстоти на ваш вибір, перебуваючи в області, мають удвічі меншу швидкість. Коли істота вперше за хід входить в область або починає там свій хід, вона отримує 3d6 променистого або некротичного урону (на ваш вибір).",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (священний символ)",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": "Урон зростає на 1d6 за кожен рівень комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_spirit-guardians"
+      }
+    },
+    {
+      "source_key": "a5e-ag_stinking-cloud",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Смердюча хмара (A5E)",
+        "name_en": "Stinking Cloud (A5E)",
+        "text_uk": "**Область:** Сфера радіусом 20 футів\n\nВи створюєте клубчасту отруйну хмару, яка заважає істотам і викликає в них блювотні позиви. Хмара поширюється за кути й тримається в повітрі, доки закляття не закінчиться.\n\nОбласть сильно затемнена. Істота, яка на початку свого ходу перебуває в області, робить рятівний кидок Статури, інакше витрачає свою дію на те, щоб блювати й хитатися.\n\nІстоти, яким не потрібно дихати або які мають імунітет до отрути, автоматично досягають успіху в рятівному кидку.\n\nПомірний вітер (10 миль на годину) розвіює хмару за 4 раунди, сильний вітер (20 миль на годину) — за 1 раунд.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М (тухле яйце або суха риб’яча луска)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "Область закляття збільшується на 5 футів за кожні 2 рівні комірки вище 3-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_stinking-cloud"
+      }
+    },
+    {
+      "source_key": "a5e-ag_stone-shape",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Формування каменю (A5E)",
+        "name_en": "Stone Shape (A5E)",
+        "text_uk": "**Ціль:** Один кам’яний предмет середнього розміру чи менший або ділянка каменю завбільшки 5 футів\n\nВи надаєте цілі будь-якої форми на свій вибір.\n\nНаприклад, ви можете перетворити великий камінь на зброю, статую чи скриню, зробити невеликий прохід крізь стіну (якщо її товщина не перевищує 5 футів), запечатати кам’яні двері або створити схованку. Ціль може мати до двох завіс і засувку, але дрібніші механічні деталі неможливі.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (м’яка глина, якій під час чарування надають форму)",
+          "duration": "Миттєва",
+          "classes": [
+            "artificer",
+            "cleric",
+            "druid",
+            "wizard"
+          ],
+          "at_higher_levels": "Ви можете обрати одну додаткову ціль за кожен рівень комірки вище 4-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_stone-shape"
+      }
+    },
+    {
+      "source_key": "a5e-ag_stoneskin",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Кам’яна шкіра (A5E)",
+        "name_en": "Stoneskin (A5E)",
+        "text_uk": "**Ціль:** Одна згодна істота\n\nДоки закляття не закінчиться, плоть цілі стає твердою, як камінь, і ціль отримує опір до немагічного дробильного, колотого й рубаного урону.",
+        "data": {
+          "level": 4,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "Дотик",
+          "components": "В, С, М (діамантовий пил вартістю 100 зм, який закляття поглинає)",
+          "duration": "Концентрація, до 1 години",
+          "classes": [
+            "artificer",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо використовується комірка закляття 7-го рівня, ціль отримує опір до магічного дробильного, колотого й рубаного урону."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_stoneskin"
+      }
+    },
+    {
+      "source_key": "a5e-ag_suggestion",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Навіювання (A5E)",
+        "name_en": "Suggestion (A5E)",
+        "text_uk": "**Ціль:** Одна істота\n**Рятівний кидок:** Мудрість скасовує\n\nІстоти, яких не можна зачарувати, мають імунітет до цього закляття. Запропонуйте певну діяльність, сформульовану одним-двома реченнями. Ціль під магічним впливом схиляється до цієї діяльності. Навіювання має бути сформульоване так, щоб звучати розумно. Якщо попросити ціль зробити щось очевидно шкідливе для неї, закляття закінчується.\n\nЦіль якнайкраще виконує запропоновану вами діяльність. Діяльність може тривати впродовж тривалості закляття, а якщо потребує менше часу, закляття закінчується, коли ціль її виконає.\n\nВи можете вказати умови, за яких ціль займеться певною діяльністю, поки діє закляття. Наприклад, ви можете навіяти цілі, що наступного разу, коли вона побачить водойму, вона роздягнеться й пірне. Якщо ціль не побачить водойми до кінця дії закляття, ця діяльність не виконується.\n\nБудь-який урон, завданий цілі вами чи союзником, закінчує закляття для цієї істоти.",
+        "data": {
+          "level": 2,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, М (мініатюрна пляшечка червоного вина й трохи мила)",
+          "duration": "Концентрація, до 8 годин",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо використовується комірка закляття 4-го рівня, тривалість — концентрація, до 24 годин. Якщо використовується комірка закляття 5-го рівня, тривалість — 7 днів. Якщо використовується комірка закляття 7-го рівня, тривалість — 1 рік. Якщо використовується комірка закляття 9-го рівня, навіювання діє, доки його не розвіють.\n\nБудь-яке використання комірки закляття 5-го рівня або вище дає тривалість, яка не потребує концентрації."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_suggestion"
+      }
+    },
+    {
+      "source_key": "a5e-ag_sunbeam",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сонячний промінь (A5E)",
+        "name_en": "Sunbeam (A5E)",
+        "text_uk": "**Область:** Лінія завдовжки 60 футів і завширшки 5 футів\n**Рятівний кидок:** Статура зменшує урон удвічі й скасовує засліплення\n\nСлизи й нежить мають заваду на рятівні кидки проти цього закляття. З вашої руки вистрілює промінь сяйливого сонячного світла. Кожна істота в області отримує 6d8 променистого урону й стає засліпленою на 1 раунд.\n\nДоки закляття не закінчиться, ви можете в наступних ходах дією створювати новий промінь сонячного світла, а на вашій руці тримається цятка яскравого сяйва, що випромінює яскраве світло в радіусі 30 футів і тьмяне світло ще на 30 футів. Це світло є сонячним.",
+        "data": {
+          "level": 6,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С, М (маленька призма з прозорого скла)",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо використовується комірка закляття 8-го рівня, урон зростає на 1d8."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_sunbeam"
+      }
+    },
+    {
+      "source_key": "a5e-ag_sunburst",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Сонячний спалах (A5E)",
+        "name_en": "Sunburst (A5E)",
+        "text_uk": "**Область:** Радіус 60 футів\n**Рятівний кидок:** Статура зменшує урон удвічі й скасовує засліплення\n\nСлизи й нежить мають заваду на рятівні кидки проти цього закляття. Ви створюєте спалах сяйливого сонячного світла, який заповнює область. Кожна істота в області отримує 12d6 променистого урону й стає засліпленою на 1 хвилину. Істота, засліплена цим закляттям, повторює рятівний кидок наприкінці кожного свого ходу й у разі успіху позбувається засліплення.\n\nЦе закляття розвіює будь-яку магічну темряву у своїй області.",
+        "data": {
+          "level": 8,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М (шматок сонячного каменю й намистина з кольорового скла)",
+          "duration": "Миттєва",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо використовується комірка закляття 9-го рівня, урон зростає на 2d6."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_sunburst"
+      }
+    },
+    {
+      "source_key": "a5e-ag_symbol",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Символ (A5E)",
+        "name_en": "Symbol (A5E)",
+        "text_uk": "**Ціль:** Один предмет або поверхня діаметром не більше 10 футів\n\nВи наносите на ціль могутній гліф, улаштовуючи магічну пастку для своїх ворогів. Якщо гліф перемістять більш ніж на 10 футів від початкового місця або якщо він опиниться в межах 20 футів від іншого гліфа, який ви зачарували, закляття закінчується. Щоб знайти крихітний гліф, потрібна перевірка Розслідування проти КС рятівного кидка від вашого закляття.\n\nОпишіть дії, які істота мусить виконати, щоб активувати закляття, як-от наблизитися на певну відстань, відкрити предмет, на якому нанесено гліф, чи торкнутися його, або побачити чи прочитати гліф. Щоб активувати гліф, істота мусить мати до нього вільний шлях. Ви можете вказати певних істот, які не активують закляття, як-от тих, хто має певний вигляд, чи тих, хто вимовить певну фразу. Щойно гліф активовано, закляття закінчується.\n\nПісля активації гліф випромінює тьмяне світло в радіусі 60 футів упродовж 10 хвилин, після чого закляття закінчується. Ціллю гліфа стає кожна істота в області сфери, а також істоти, які вперше за хід входять у сферу.\n\nКоли ви чаруєте закляття, оберіть один із таких ефектів.\n\nСмерть: істоти в області роблять рятівний кидок Статури й отримують 10d10 некротичного урону в разі провалу або половину цього урону в разі успіху.\n\nРозбрат: істоти в області роблять рятівний кидок Статури, інакше 1 хвилину сперечаються й сваряться з іншими істотами. Сперечаючись, істота не здатна до осмисленого спілкування й має заваду на кидки атаки та перевірки характеристик.\n\nСпантеличення: істоти в області роблять рятівний кидок Інтелекту, інакше стають спантеличеними на 1 хвилину.\n\nСтрах: істоти в області роблять рятівний кидок Мудрості, інакше стають переляканими на 1 хвилину.\n\nБудучи переляканою, істота кидає все, що тримає, і в кожен свій хід мусить відходити від гліфа щонайменше на 30 футів.\n\nБезнадія: істоти в області роблять рятівний кидок Харизми, інакше на 1 хвилину їх охоплює відчай. Поки істота у відчаї, вона не може атакувати жодну істоту чи обирати її ціллю шкідливих умінь, заклять, особливостей чи інших магічних ефектів.\n\nБіль: істоти в області роблять рятівний кидок Статури, інакше стають недієздатними на 1 хвилину.\n\nСон: істоти в області роблять рятівний кидок Мудрості, інакше непритомніють на 10 хвилин.\n\nСпляча істота прокидається, якщо отримує урон або якщо хтось дією розбудить її.\n\nПриголомшення: істоти в області роблять рятівний кидок Мудрості, інакше стають приголомшеними на 1 хвилину.",
+        "data": {
+          "level": 7,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "Дотик",
+          "components": "В, С, М (алхімічні інгредієнти й порошок із самоцвітів загальною вартістю щонайменше 1 000 зм, які закляття поглинає)",
+          "duration": "Постійна",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_symbol"
+      }
+    },
+    {
+      "source_key": "a5e-ag_telekinesis",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Телекінез (A5E)",
+        "name_en": "Telekinesis (A5E)",
+        "text_uk": "**Ціль:** Одна істота або предмет величезного розміру чи менший (до 1 000 фунтів)\n\nВи переміщуєте ціль силою свого розуму.\n\nДоки закляття не закінчиться, ви можете в наступних ходах дією обрати нову ціль або продовжити впливати на ту саму. Залежно від того, чи ви обираєте ціллю істоту, чи предмет, закляття має такі ефекти:\n\n**Істота.** Ціль робить перевірку Сили проти КС рятівного кидка від вашого закляття, інакше переміщується на відстань до 30 футів у будь-якому напрямку й стає стриманою (навіть у повітрі) до кінця вашого наступного ходу. Ви не можете перемістити ціль за межі дистанції закляття.\n\n**Предмет.** Ви переміщуєте ціль на 30 футів у будь-якому напрямку. Якщо предмет носить чи несе істота, вона може зробити перевірку Сили проти КС рятівного кидка від вашого закляття. Якщо ціль зазнає невдачі, ви відбираєте предмет у цієї істоти й можете перемістити його на відстань до 30 футів у будь-якому напрямку, але не за межі дистанції закляття.\n\nВи можете використовувати телекінез, щоб тонко маніпулювати предметами, ніби користуєтеся ними самі, — можете відчиняти двері й відкручувати кришки, вмочати перо в чорнило й змушувати його писати тощо.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "Якщо використовується комірка закляття 8-го рівня, це закляття не потребує вашої концентрації."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_telekinesis"
+      }
+    },
+    {
+      "source_key": "a5e-ag_telepathic-bond",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Телепатичний зв’язок Рарі (A5E)",
+        "name_en": "Telepathic Bond (A5E)",
+        "text_uk": "**Ціль:** До восьми згодних істот з Інтелектом 3 або вище\n\nДоки закляття не закінчиться, телепатичний зв’язок поєднує розуми цілей. Поки вони перебувають на тому самому плані існування, цілі можуть телепатично спілкуватися одна з одною незалежно від мови й на будь-якій відстані.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "30 футів",
+          "components": "В, С, М (дві однакові карти з різних колод)",
+          "duration": "1 година",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": "Тривалість закляття збільшується на 1d4 години за кожен рівень комірки вище 5-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_telepathic-bond"
+      }
+    },
+    {
+      "source_key": "a5e-ag_teleport",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Телепортація (A5E)",
+        "name_en": "Teleport (A5E)",
+        "text_uk": "**Ціль:** Ви й до 8 згодних істот у межах 10 футів від вас або один предмет, який ніхто не носить і не тримає і який повністю вміщається в куб зі стороною 10 футів\n\nВи миттєво телепортуєте цілі на величезні відстані. Коли ви чаруєте це закляття, оберіть місце призначення. Ви мусите знати місце, куди телепортуєтеся, і воно має бути на тому самому плані існування.\n\nТелепортація — складна магія, і ви можете прибути повз ціль або взагалі в інше місце залежно від того, наскільки добре знаєте місце, куди телепортуєтеся. Коли ви телепортуєтеся, Оповідач кидає 1d100 і звіряється з таблицею «Знайомість із місцем телепортації».\n\nЗнайомість визначають так: Постійне коло: постійне коло телепортації, послідовність знаків якого ви знаєте (див. коло телепортації).\n\nПов’язаний предмет: ви маєте предмет, узятий із цільового місця протягом останніх 6 місяців, як-от шматок дерева з лави у величному храмі чи дрібку могильного пилу з таємного сховку вампіра.\n\nДуже знайоме: місце, де ви часто бували, яке ретельно вивчили або яке бачите, коли чаруєте закляття.\n\nБачене мимохідь: місце, яке ви бачили більше одного разу, але не знаєте добре. Це може бути замок, повз який ви проходили, але ніколи в ньому не бували, або ферми, на які ви дивитеся згори зі своєї вежі зі слонової кістки.\n\nБачене один раз: місце, яке ви бачили один раз, особисто чи за допомогою магії.\n\nОпис: місце, яке ви знаєте лише з чужого опису (усного, письмового чи навіть позначеного на мапі).\n\nХибне місце призначення: місце, якого насправді не існує. Зазвичай так буває, коли хтось вас обманює, навмисно (як-от чарівник, що створює ілюзію, щоб приховати свою справжню вежу) або ненавмисно (наприклад, коли місця, до якого ви намагаєтеся телепортуватися, більше не існує).\n\nВаше прибуття визначають так: Точно в ціль: ви й ваші цілі прибуваєте точно туди, куди збиралися.\n\nПовз ціль: ви й ваші цілі прибуваєте на певній відстані від місця призначення у випадковому напрямку. Що далі ви подорожуєте, то далі, найімовірніше, прибудете. Ви відхиляєтеся від цілі на кількість миль, що дорівнює 1d10 × 1d10 відсотків від загальної відстані вашої подорожі.\n\nЯкщо ви намагалися подолати 1 000 миль і на десятигранних кістках випали 2 і 4, ви відхиляєтеся від цілі на 6 відсотків і прибуваєте за 60 миль від бажаного місця призначення у випадковому напрямку. Киньте 1d8, щоб випадково визначити напрямок: 1 — північ, 2 — північний схід, 3 — схід, 4 — південний схід, 5 — південь, 6 — південний захід, 7 — захід, 8 — північний захід.\n\nСхоже місце: ви й ваші цілі прибуваєте в інше місце, якимось чином схоже на цільове. Якщо ви намагалися телепортуватися до улюбленого заїзду, ви можете опинитися в іншому заїзді або в кімнаті з багатьма такими самими прикрасами.\n\nЗазвичай ви з’являєтеся в найближчому схожому місці, але так буває не завжди.\n\nНевдача: магія закляття збивається, і кожна істота чи предмет, що телепортується, отримує 3d10 силового урону. Оповідач знову кидає за таблицею, щоб визначити, куди ви прибуваєте. Якщо стається кілька невдач, цілі отримують урон щоразу.\n\n**Таблиця: Знайомість із місцем телепортації**\n\n| Знайомість | Точно в ціль | Повз ціль | Схоже місце | Невдача |\n|---|---|---|---|---|\n| Постійне коло | 1–100 | — | — | — |\n| Пов’язаний предмет | 1–85 | 86–95 | 96–100 | — |\n| Дуже знайоме | 1–76 | 77–87 | 88–95 | 96–100 |\n| Бачене мимохідь | 1–47 | 48–57 | 58–67 | 68–100 |\n| Бачене один раз | 1–27 | 28–47 | 48–57 | 58–100 |\n| Опис | 1–27 | 28–47 | 48–57 | 58–100 |\n| Хибне місце призначення | — | — | 01–50 | 51–100 |",
+        "data": {
+          "level": 7,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "Той самий план",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_teleport"
+      }
+    },
+    {
+      "source_key": "a5e-ag_tiny-hut",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Крихітний намет Леомунда (A5E)",
+        "name_en": "Tiny Hut (A5E)",
+        "text_uk": "**Область:** Півсфера радіусом 10 футів\n\nВи створюєте нерухомий купол захисної сили, який дає укриття й може слугувати безпечним притулком (розділ 4 «Дослідження» у «Випробуваннях і скарбах»). Купол має колір на ваш вибір, ззовні крізь нього нічого не видно, зсередини він прозорий, і в ньому вміщається до 10 істот середнього розміру (включно з вами).\n\nКупол не пропускає негоди й ефектів довкілля, хоча істоти й предмети можуть вільно проходити крізь нього. Закляття й інші магічні ефекти не можуть перетнути купол у жодному напрямку, а всередині купола завжди сухо й затишно, хоч би які умови були ззовні. Ви можете будь-коли у свій хід наказати, щоб усередині стало тьмяне світло або темрява.\n\nЗакляття зазнає невдачі, якщо в куполі є істота великого розміру або понад 10 істот. Закляття закінчується, коли ви виходите з купола.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 хвилина",
+          "range": "На себе",
+          "components": "В, С, М (шматок солом’яної стріхи, сплетений у купол, і скульптура божества-захисника вартістю 200 зм, які закляття поглинає)",
+          "duration": "8 годин",
+          "classes": [
+            "bard",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_tiny-hut"
+      }
+    },
+    {
+      "source_key": "a5e-ag_tree-stride",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Крок крізь дерева (A5E)",
+        "name_en": "Tree Stride (A5E)",
+        "text_uk": "Доки закляття не закінчиться, раз за раунд ви можете витратити 5 футів переміщення, щоб увійти в живе дерево й переміститися всередину іншого живого дерева того самого виду в межах 500 футів, якщо закінчуєте свій хід поза деревом. Обидва дерева мають бути щонайменше вашого розміру. Ви миттєво дізнаєтеся розташування всіх інших дерев того самого виду в межах 500 футів. Ви можете вийти назад з початкового дерева або витратити ще 5 футів переміщення, щоб з’явитися в обраному вами місці в межах 5 футів від дерева призначення. Якщо у вас не лишилося переміщення, ви з’являєтеся в межах 5 футів від дерева, у яке ввійшли.",
+        "data": {
+          "level": 5,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "На себе",
+          "components": "В, С",
+          "duration": "Концентрація, до 1 хвилини",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": "Оберіть ціллю одну додаткову істоту в межах досяжності за кожен рівень комірки вище 5-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_tree-stride"
+      }
+    },
+    {
+      "source_key": "a5e-ag_true-resurrection",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Істинне воскресіння (A5E)",
+        "name_en": "True Resurrection (A5E)",
+        "text_uk": "**Ціль:** Одна істота, яка померла протягом останніх 200 років не від старості\n\nЯкщо душа цілі бажає й може повернутися до свого тіла, ціль повертається до життя з усіма своїми хітами.\n\nЗакляття виліковує всі отрути й хвороби, які вражали ціль на момент смерті, закриває всі смертельні рани й відновлює всі відсутні частини тіла.\n\nЯкщо тіла (чи частин тіла) немає, ви однаково можете чарувати закляття, але мусите вимовити ім’я істоти. Тоді істота з’являється у вільному просторі на ваш вибір у межах 10 футів від вас. Цей варіант потребує діамантів вартістю щонайменше 50 000 зм (закляття їх поглинає).",
+        "data": {
+          "level": 9,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 година",
+          "range": "Дотик",
+          "components": "В, С, М (свята вода й діаманти вартістю щонайменше 25 000 зм, які закляття поглинає)",
+          "duration": "Миттєва",
+          "classes": [
+            "cleric",
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_true-resurrection"
+      }
+    },
+    {
+      "source_key": "a5e-ag_unseen-servant",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Невидимий слуга (A5E)",
+        "name_en": "Unseen Servant (A5E)",
+        "text_uk": "Ви створюєте невидиму, безтямну, безформну силу, яка виконує прості завдання. Слуга з’являється у вільному просторі на землі, який ви бачите, і існує, доки не отримає урону, не відійде від вас більш ніж на 60 футів або доки закляття не закінчиться. Він має КЗ 10, Силу 2 і не може атакувати.\n\nВи можете бонусною дією подумки наказати йому переміститися на відстань до 15 футів і взаємодіяти з предметом.\n\nСлуга може робити все, що може робити слуга-гуманоїд, — приносити речі, прибирати, лагодити, складати одяг, розпалювати вогонь, подавати їжу, наливати вино тощо. Отримавши наказ, слуга якнайкраще виконує завдання, доки не завершить його, а тоді чекає наступного наказу.",
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В, С, М (мотузка й дерево)",
+          "duration": "1 година",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Ви створюєте одного додаткового слугу за кожен рівень комірки вище 1-го."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_unseen-servant"
+      }
+    },
+    {
+      "source_key": "a5e-ag_vicious-mockery",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Злісна насмішка (A5E)",
+        "name_en": "Vicious Mockery (A5E)",
+        "text_uk": "**Ціль:** Одна істота\n**Рятівний кидок:** Мудрість скасовує\n\nВи словесно ображаєте чи висміюєте ціль так злісно, що її розум палає. Якщо ціль чує вас (розуміти ваші слова їй не потрібно), вона отримує 1d6 психічного урону й має заваду на перший кидок атаки, який робить до кінця свого наступного ходу.",
+        "data": {
+          "level": 0,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 дія",
+          "range": "60 футів",
+          "components": "В",
+          "duration": "Миттєва",
+          "classes": [
+            "bard"
+          ],
+          "at_higher_levels": "Урон закляття зростає на 1d6, коли ви досягаєте 5-го рівня (2d6), 11-го рівня (3d6) і 17-го рівня (4d6)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_vicious-mockery"
+      }
+    },
+    {
+      "source_key": "a5e-ag_wall-of-force",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Стіна сили (A5E)",
+        "name_en": "Wall of Force (A5E)",
+        "text_uk": "**Область:** Особлива\n\nВи створюєте невидиму стіну сили в обраній вами точці. Стіна є горизонтальним чи вертикальним бар’єром або розташована під кутом. Вона може вільно висіти в повітрі або стояти на твердій поверхні. Ви можете надати їй форму півсферичного купола чи сфери радіусом до 10 футів. Ви також можете створити пласку поверхню з десяти суміжних квадратних секцій зі стороною 10 футів. Товщина стіни — 1/4 дюйма.\n\nЯкщо стіна з’являється в просторі істоти, істоту відштовхує на один бік стіни (на ваш вибір), але якщо істоту з усіх боків оточила б стіна (або стіна й інша тверда поверхня), вона може реакцією зробити рятівний кидок Спритності, щоб переміститися на відстань до своєї швидкості й вибратися. Будь-яка істота без особливого чуття, як-от сліпого чуття, має заваду на цей рятівний кидок.\n\nНіщо не може фізично пройти крізь стіну.\n\nЇї можна знищити закляттям розвіювання магії, зачарованим з комірки закляття щонайменше 5-го рівня, або завдавши їй щонайменше 25 силового урону за раз. Інакше вона має імунітет до урону. Стіна також простягається на Ефірний план, блокуючи ефірні подорожі крізь неї.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 дія",
+          "range": "120 футів",
+          "components": "В, С, М (порошок із подрібненого прозорого самоцвіту)",
+          "duration": "Концентрація, до 10 хвилин",
+          "classes": [
+            "artificer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_wall-of-force"
+      }
+    }
+  ]
+}
