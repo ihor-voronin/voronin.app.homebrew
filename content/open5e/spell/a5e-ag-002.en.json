@@ -14,7 +14,7 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "S, M",
+          "components": "S, M (tumbleweed, pinecone, or sunflower head)",
           "duration": "1 minute",
           "classes": [
             "druid",
@@ -41,7 +41,7 @@
       "draft": {
         "name_uk": "Shattering Barrage",
         "name_en": "Shattering Barrage",
-        "text_uk": "You create three orbs of jagged broken glass and hurl them at targets within range. You can hurl them at one target or several.\n\nMake a ranged spell attack for each orb. On a hit, the target takes 2d4 slashing damage and the shards of broken glass remain suspended in midair, filling the area they occupy (or 5 feet of the space they occupy if the creature is Large-sized or larger) with shards of suspended broken glass. Whenever a creature enters an area of broken glass for the first time or starts its turn there, it must succeed on a Dexterity saving throw or take 2d4 slashing damage.\n\nThe shards of broken glass dissolve into harmless wisps of sand and blow away after 1 minute.",
+        "text_uk": "**Target:** Up to three creatures\n\nYou create three orbs of jagged broken glass and hurl them at targets within range. You can hurl them at one target or several.\n\nMake a ranged spell attack for each orb. On a hit, the target takes 2d4 slashing damage and the shards of broken glass remain suspended in midair, filling the area they occupy (or 5 feet of the space they occupy if the creature is Large-sized or larger) with shards of suspended broken glass. Whenever a creature enters an area of broken glass for the first time or starts its turn there, it must succeed on a Dexterity saving throw or take 2d4 slashing damage.\n\nThe shards of broken glass dissolve into harmless wisps of sand and blow away after 1 minute.",
         "data": {
           "level": 2,
           "school": "evocation",
@@ -49,7 +49,7 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "120 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (handful of clean sand)",
           "duration": "Instantaneous",
           "classes": [
             "bard",
@@ -79,7 +79,7 @@
       "draft": {
         "name_uk": "Soulwrought Fists",
         "name_en": "Soulwrought Fists",
-        "text_uk": "The target's hands harden with inner power, turning dexterous fingers into magical iron cudgels.\n\nUntil the spell ends, the target drops anything it is holding and cannot use its hands to grasp objects or perform complex tasks. A target can still cast any spell that does not specifically require its hands.\n\nWhen making unarmed strikes, the target can use its spellcasting ability or Dexterity (its choice) instead of Strength for the attack and damage rolls of unarmed strikes. In addition, the target's unarmed strikes deal 1d8 bludgeoning damage and count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.",
+        "text_uk": "**Target:** One creature\n**Saving Throw:** Constitution negates\n\nThe target's hands harden with inner power, turning dexterous fingers into magical iron cudgels.\n\nUntil the spell ends, the target drops anything it is holding and cannot use its hands to grasp objects or perform complex tasks. A target can still cast any spell that does not specifically require its hands.\n\nWhen making unarmed strikes, the target can use its spellcasting ability or Dexterity (its choice) instead of Strength for the attack and damage rolls of unarmed strikes. In addition, the target's unarmed strikes deal 1d8 bludgeoning damage and count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.",
         "data": {
           "level": 2,
           "school": "transmutation",
@@ -87,7 +87,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "Touch",
-          "components": "V, S, M",
+          "components": "V, S, M (handful of iron filings)",
           "duration": "Concentration, up to 1 minute",
           "classes": [
             "cleric",
@@ -115,7 +115,7 @@
       "draft": {
         "name_uk": "Sporesight",
         "name_en": "Sporesight",
-        "text_uk": "You throw a mushroom at a point within range and detonate it, creating a cloud of spores that fills the area. The cloud of spores travels around corners, and the area is considered lightly obscured for everyone except you. Creatures and objects within the area are covered in spores.\n\nUntil the spell ends, you know the exact location of all affected objects and creatures. Any attack roll you make against an affected creature or object has advantage, and the affected creatures and objects can't benefit from being invisible.",
+        "text_uk": "**Area:** 50-foot radius sphere\n\nYou throw a mushroom at a point within range and detonate it, creating a cloud of spores that fills the area. The cloud of spores travels around corners, and the area is considered lightly obscured for everyone except you. Creatures and objects within the area are covered in spores.\n\nUntil the spell ends, you know the exact location of all affected objects and creatures. Any attack roll you make against an affected creature or object has advantage, and the affected creatures and objects can't benefit from being invisible.",
         "data": {
           "level": 7,
           "school": "evocation",
@@ -123,7 +123,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "60 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (toadstool)",
           "duration": "Concentration, up to 10 minutes",
           "classes": [
             "druid",
@@ -152,7 +152,7 @@
       "draft": {
         "name_uk": "Storm Kick",
         "name_en": "Storm Kick",
-        "text_uk": "You must be able to move in order to cast this spell.\n\nYou leap into the air and flash across the battlefield, arriving feet-first with the force of a thunderbolt. As part of casting this spell, make a ranged spell attack against a creature you can see within range. If you hit, you instantly flash to an open space of your choosing adjacent to the target, dealing bludgeoning damage equal to 1d6 + your spellcasting modifier plus 3d8 thunder damage and 6d8 lightning damage. If your unarmed strike normally uses a larger die, use that instead of a d6\\. If you miss, you may still choose to teleport next to the target.",
+        "text_uk": "**Target:** One creature\n\nYou must be able to move in order to cast this spell.\n\nYou leap into the air and flash across the battlefield, arriving feet-first with the force of a thunderbolt. As part of casting this spell, make a ranged spell attack against a creature you can see within range. If you hit, you instantly flash to an open space of your choosing adjacent to the target, dealing bludgeoning damage equal to 1d6 + your spellcasting modifier plus 3d8 thunder damage and 6d8 lightning damage. If your unarmed strike normally uses a larger die, use that instead of a d6\\. If you miss, you may still choose to teleport next to the target.",
         "data": {
           "level": 5,
           "school": "transmutation",
@@ -190,7 +190,7 @@
       "draft": {
         "name_uk": "Tearful Sonnet",
         "name_en": "Tearful Sonnet",
-        "text_uk": "You quietly play a tragedy, a song that fills those around you with magical sorrow. Each creature in the area makes a Charisma saving throw at the start of its turn. On a failed save, a creature takes 2d4 psychic damage, it spends its action that turn crying, and it can't take reactions until the start of its next turn. Creatures that are immune to the charmed condition automatically succeed on this saving throw.\n\nIf a creature other than you hears the entire song (remaining within the spell's area from the casting through the duration) it is so wracked with sadness that it is stunned for 1d4 rounds.\n\nYou cannot cast another spell through your spellcasting focus while concentrating on this spell.",
+        "text_uk": "**Area:** 20-foot radius\n\nYou quietly play a tragedy, a song that fills those around you with magical sorrow. Each creature in the area makes a Charisma saving throw at the start of its turn. On a failed save, a creature takes 2d4 psychic damage, it spends its action that turn crying, and it can't take reactions until the start of its next turn. Creatures that are immune to the charmed condition automatically succeed on this saving throw.\n\nIf a creature other than you hears the entire song (remaining within the spell's area from the casting through the duration) it is so wracked with sadness that it is stunned for 1d4 rounds.\n\nYou cannot cast another spell through your spellcasting focus while concentrating on this spell.",
         "data": {
           "level": 4,
           "school": "enchantment",
@@ -198,7 +198,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (whole onion)",
           "duration": "Concentration, up to 3 rounds",
           "classes": [
             "bard"
@@ -224,7 +224,7 @@
       "draft": {
         "name_uk": "Traveler's Ward",
         "name_en": "Traveler's Ward",
-        "text_uk": "Until the spell ends, creatures have disadvantage on Sleight of Hand checks made against the target.\n\nIf a creature fails a Sleight of Hand check to steal from the target, the ward creates a loud noise and a flash of bright light easily heard and seen by creatures within 100 feet.",
+        "text_uk": "**Target:** One creature\n\nUntil the spell ends, creatures have disadvantage on Sleight of Hand checks made against the target.\n\nIf a creature fails a Sleight of Hand check to steal from the target, the ward creates a loud noise and a flash of bright light easily heard and seen by creatures within 100 feet.",
         "data": {
           "level": 1,
           "school": "abjuration",
@@ -232,9 +232,14 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Touch",
-          "components": "V, S, M",
+          "components": "V, S, M (well-polished ball bearing)",
           "duration": "8 hours",
-          "classes": null,
+          "classes": [
+            "bard",
+            "cleric",
+            "paladin",
+            "wizard"
+          ],
           "at_higher_levels": null
         },
         "mechanics": null,
@@ -256,7 +261,7 @@
       "draft": {
         "name_uk": "Unholy Star",
         "name_en": "Unholy Star",
-        "text_uk": "A meteor ripped from diabolical skies streaks through the air and explodes at a point you can see 100 feet directly above you. The spell fails if you can't see the point where the meteor explodes.\n\nEach creature within range that can see the meteor (other than you) makes a Dexterity saving throw or is blinded until the end of your next turn. Fiery chunks of the meteor then plummet to the ground at different areas you choose within range. Each creature in an area makes a Dexterity saving throw, taking 6d6 fire damage and 6d6 necrotic damage on a failed save, or half as much damage on a successful one. A creature in more than one area is affected only once.\n\nThe spell damages objects in the area and ignites flammable objects that aren't being worn or carried.",
+        "text_uk": "**Area:** Four 5-foot radius spheres\n\nA meteor ripped from diabolical skies streaks through the air and explodes at a point you can see 100 feet directly above you. The spell fails if you can't see the point where the meteor explodes.\n\nEach creature within range that can see the meteor (other than you) makes a Dexterity saving throw or is blinded until the end of your next turn. Fiery chunks of the meteor then plummet to the ground at different areas you choose within range. Each creature in an area makes a Dexterity saving throw, taking 6d6 fire damage and 6d6 necrotic damage on a failed save, or half as much damage on a successful one. A creature in more than one area is affected only once.\n\nThe spell damages objects in the area and ignites flammable objects that aren't being worn or carried.",
         "data": {
           "level": 7,
           "school": "conjuration",
@@ -292,7 +297,7 @@
       "draft": {
         "name_uk": "Venomous Succor",
         "name_en": "Venomous Succor",
-        "text_uk": "You cause a searing poison to burn quickly through the target's wounds, dealing 1d6 poison damage. The target regains 2d4 hit points at the start of each of its turns for the next 1d4+1 rounds.",
+        "text_uk": "**Target:** One creature\n**Saving Throw:** Constitution negates\n\nYou cause a searing poison to burn quickly through the target's wounds, dealing 1d6 poison damage. The target regains 2d4 hit points at the start of each of its turns for the next 1d4+1 rounds.",
         "data": {
           "level": 3,
           "school": "evocation",
@@ -326,7 +331,7 @@
       "draft": {
         "name_uk": "Wall of Flesh",
         "name_en": "Wall of Flesh",
-        "text_uk": "A squirming wall of bodies, groping arms and tentacles, and moaning, biting mouths heaves itself up from the ground at a point you choose. The wall is 6 inches thick and is made up of a contiguous group of ten 10-foot square sections. The wall can have any shape you desire.\n\nIf the wall enters a creature's space when it appears, the creature makes a Dexterity saving throw, and on a success it moves up to its Speed to escape. On a failed save, it is swallowed by the wall (as below).\n\nWhen a creature enters the area for the first time on a turn or starts its turn within 10 feet of the wall, tentacles and arms reach out to grab it. The creature makes a Dexterity saving throw or takes 5d8 bludgeoning damage and becomes grappled. If the creature was already grappled by the wall at the start of its turn and fails its saving throw, a mouth opens in the wall and swallows the creature.\n\nA creature swallowed by the wall takes 5d8 ongoing bludgeoning damage and is blinded, deafened, and restrained.\n\nA creature grappled or restrained by the wall can use its action to make a Strength saving throw against your spell save DC. On a success, a grappled creature frees itself and a restrained creature claws its way out of the wall's space, exiting to an empty space next to the wall and still grappled.",
+        "text_uk": "**Area:** Special\n\nA squirming wall of bodies, groping arms and tentacles, and moaning, biting mouths heaves itself up from the ground at a point you choose. The wall is 6 inches thick and is made up of a contiguous group of ten 10-foot square sections. The wall can have any shape you desire.\n\nIf the wall enters a creature's space when it appears, the creature makes a Dexterity saving throw, and on a success it moves up to its Speed to escape. On a failed save, it is swallowed by the wall (as below).\n\nWhen a creature enters the area for the first time on a turn or starts its turn within 10 feet of the wall, tentacles and arms reach out to grab it. The creature makes a Dexterity saving throw or takes 5d8 bludgeoning damage and becomes grappled. If the creature was already grappled by the wall at the start of its turn and fails its saving throw, a mouth opens in the wall and swallows the creature.\n\nA creature swallowed by the wall takes 5d8 ongoing bludgeoning damage and is blinded, deafened, and restrained.\n\nA creature grappled or restrained by the wall can use its action to make a Strength saving throw against your spell save DC. On a success, a grappled creature frees itself and a restrained creature claws its way out of the wall's space, exiting to an empty space next to the wall and still grappled.",
         "data": {
           "level": 6,
           "school": "evocation",
@@ -334,7 +339,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "120 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (piece of bone)",
           "duration": "Concentration, up to 10 minutes",
           "classes": [
             "warlock",
@@ -369,9 +374,13 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (headband)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
           "at_higher_levels": "For each slot level above 5th, you can also apply this spell's benefits to an additional creature you can see within 30 feet."
         },
         "mechanics": null,
@@ -393,7 +402,7 @@
       "draft": {
         "name_uk": "Whirlwind Kick",
         "name_en": "Whirlwind Kick",
-        "text_uk": "You must be able to move in order to cast this spell. You leap into the air and spin like a tornado, striking foes all around you with supernatural force as you fly up to 60 feet in a straight line. Your movement (which does not provoke attacks of opportunity) must end on a surface that can support your weight or you fall as normal.\n\nAs part of the casting of this spell, make a melee spell attack against any number of creatures in the area. On a hit, you deal your unarmed strike damage plus 2d6 thunder damage. In addition, creatures in the area make a Dexterity saving throw or are either pulled 10 feet closer to you or pushed 10 feet away (your choice).",
+        "text_uk": "**Area:** Line up to 60 feet long and 15 feet wide\n\nYou must be able to move in order to cast this spell. You leap into the air and spin like a tornado, striking foes all around you with supernatural force as you fly up to 60 feet in a straight line. Your movement (which does not provoke attacks of opportunity) must end on a surface that can support your weight or you fall as normal.\n\nAs part of the casting of this spell, make a melee spell attack against any number of creatures in the area. On a hit, you deal your unarmed strike damage plus 2d6 thunder damage. In addition, creatures in the area make a Dexterity saving throw or are either pulled 10 feet closer to you or pushed 10 feet away (your choice).",
         "data": {
           "level": 3,
           "school": "transmutation",
@@ -441,6 +450,7 @@
           "duration": "8 hours",
           "classes": [
             "cleric",
+            "paladin",
             "sorcerer",
             "warlock",
             "wizard"
@@ -466,7 +476,7 @@
       "draft": {
         "name_uk": "Wormway",
         "name_en": "Wormway",
-        "text_uk": "You call a Gargantuan monstrosity from the depths of the world to carry you and your allies across great distances. When you cast this spell, the nearest purple worm within range is charmed by you and begins moving toward a point on the ground that you can see. If there are no purple worms within range, the spell fails. The earth rumbles slightly as it approaches and breaks through the surface. Any creatures within 20 feet of that point must make a Dexterity saving throw or be knocked prone and pushed 10 feet away from it.\n\nUpon emerging, the purple worm lays down before you and opens its maw. Targets can climb inside where they are enclosed in an impervious hemispherical dome of force.\n\nOnce targets are loaded into the purple worm, nothing—not physical objects, energy, or other spell effects —can pass through the barrier, in or out, though targets in the sphere can breathe there. The hemisphere is immune to all damage, and creatures and objects inside can't be damaged by attacks or effects originating from outside, nor can a target inside the hemisphere damage anything outside it.\n\nThe atmosphere inside the dome is comfortable and dry regardless of conditions outside it.\n\nThe purple worm waits until you give it a mental command to depart, at which point it dives back into the ground and travels, without need for rest or food, as directly as possible while avoiding obstacles to a destination known to you. It travels 150 miles per day.\n\nWhen the purple worm reaches its destination it surfaces, the dome vanishes, and it disgorges the targets in its mouth before diving back into the depths again.\n\nThe purple worm remains charmed by you until it has delivered you to your destination and returned to the depths, or until it is attacked at which point the charm ends, it vomits its targets in the nearest unoccupied space as soon as possible, and then retreats to safety.",
+        "text_uk": "**Target:** You and up to 50 willing creatures of Large size or smaller\n\nYou call a Gargantuan monstrosity from the depths of the world to carry you and your allies across great distances. When you cast this spell, the nearest purple worm within range is charmed by you and begins moving toward a point on the ground that you can see. If there are no purple worms within range, the spell fails. The earth rumbles slightly as it approaches and breaks through the surface. Any creatures within 20 feet of that point must make a Dexterity saving throw or be knocked prone and pushed 10 feet away from it.\n\nUpon emerging, the purple worm lays down before you and opens its maw. Targets can climb inside where they are enclosed in an impervious hemispherical dome of force.\n\nOnce targets are loaded into the purple worm, nothing—not physical objects, energy, or other spell effects —can pass through the barrier, in or out, though targets in the sphere can breathe there. The hemisphere is immune to all damage, and creatures and objects inside can't be damaged by attacks or effects originating from outside, nor can a target inside the hemisphere damage anything outside it.\n\nThe atmosphere inside the dome is comfortable and dry regardless of conditions outside it.\n\nThe purple worm waits until you give it a mental command to depart, at which point it dives back into the ground and travels, without need for rest or food, as directly as possible while avoiding obstacles to a destination known to you. It travels 150 miles per day.\n\nWhen the purple worm reaches its destination it surfaces, the dome vanishes, and it disgorges the targets in its mouth before diving back into the depths again.\n\nThe purple worm remains charmed by you until it has delivered you to your destination and returned to the depths, or until it is attacked at which point the charm ends, it vomits its targets in the nearest unoccupied space as soon as possible, and then retreats to safety.",
         "data": {
           "level": 6,
           "school": "enchantment",
@@ -512,7 +522,7 @@
           "concentration": false,
           "casting_time": "1 week",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (coffin filled with worms, consumed by the spell)",
           "duration": "Instantaneous",
           "classes": [
             "warlock",

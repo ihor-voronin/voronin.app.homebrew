@@ -6,6 +6,9 @@
 - Ліцензія: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/); A5E SRD має також OGL-1.0a — на картці
   CC-BY-4.0
 - Оригінал: https://a5esrd.com/a5esrd
+- Частина тексту записів — з PDF A5E SRD на a5esrd.com (розділ 11 «Spellcasting»,
+  https://a5esrd.com/s/a5e_srd_11.pdf: рядки цілі, області й рятівного кидка, матеріальні компоненти, класи, яких
+  немає в Open5e), CC BY 4.0; перекладено й адаптовано
 - Звідки атрибуція: https://a5esrd.com/a5esrd (розділ про ліцензію: «The A5E System Reference Document (A5ESRD) by
   EN Publishing is licensed under a Creative Commons Attribution 4.0 International License», атрибуція нижче; там же:
   «The A5E System Reference Document (A5ESRD) is also licensed under the Open Game License v1.0a»), той самий текст —

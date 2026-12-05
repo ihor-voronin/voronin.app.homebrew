@@ -10,6 +10,8 @@ Run everything from the repo root:
 ```sh
 uv run python -m tools.open5e.fetch            # API → var/open5e/raw/ (git-ignored cache)
 uv run python -m tools.open5e.map              # raw → content/open5e/<kind>/<document>-NNN.en.json + report.md
+uv run python -m tools.a5esrd.spell_fill     # the A5E SRD's spell chapter → tools/open5e/a5e_spell_fill.json (then:)
+uv run python -m tools.a5esrd.spell_dedupe --dnd-sheet ../dnd-sheet  # re-decide the A5E spells dnd-sheet has a name of (then map)
 uv run python -m tools.open5e.dnd              # re-pin dnd-sheet's names (../dnd-sheet's contract/dnd-reference.json), then map again
 uv run python -m tools.open5e.check FILE.uk.json   # a translated batch against its English one (translation/BRIEF.md)
 uv run python -m tools.open5e.terms_report        # content/open5e/terms-report.md from translation/terms-homebrew.yml
@@ -65,6 +67,29 @@ Every fetched record gets exactly one outcome, counted per document and kind in 
   (`Bigby's Hand`): `SRD_SPELL_NAMES` in `common.py`. Exceptions: `SAME_NAME_AS_DND` in `common.py` lists records that
   share a dnd-sheet name but are other things (vom's Feather Token and Spider Staff); they are imported and the
   report lists them, so the translation keeps their own name instead of dnd-sheet's.
+  A5E's Adventurer's Guide spells (`a5e-ag`, owner's rule 2026-12-05 «дуплікати з незначними правками — не
+  додаємо») follow `tools/open5e/a5e_spells.json` (`A5E_SPELL_DECISIONS`: Open5e key → `name`, `take`, `reason`;
+  written by `python -m tools.a5esrd.spell_dedupe`, which compares each with dnd-sheet's English text by mechanics,
+  every one ruled by hand; see `tools/a5esrd/README.md`): one whose rules differ is **mapped** as «<Name> (A5E)»
+  (`A5E_RENAMED_SUFFIX`, like the A5E backgrounds; the source key stays Open5e's) with a note in the report's
+  «Imported although the name is shared»; one the list skips stays here with the list's reason after dnd-sheet's
+  name; one the list does not name stays here as before, with a warning. The list is committed, so the mapper needs
+  no dnd-sheet checkout. Taken on 2026-12-05: 145 of the 316; re-decided the same day with the records completed
+  from the A5E SRD (below), the book's corrections, and a range-only or material-price-only difference ruled
+  minor (`RANGE_IS_MINOR`, `MATERIAL_PRICE_IS_MINOR`): 125 (`spell/a5e-ag-003` … `-006`; the 55 of wave 1 keep
+  `a5e-ag-001`, `-002`).
+  The `a5e-ag` spells are **completed from the A5E SRD's spell chapter** (`tools/open5e/a5e_spell_fill.json`,
+  `A5E_SPELL_FILL`, written by `python -m tools.a5esrd.spell_fill` from the cached `a5e_srd_11.pdf`; owner-side ruling
+  2026-12-05): Open5e's records leave out the Target, Area and Saving Throw lines and every material's text, cost and
+  consumption. `with_pdf_fill` puts the lines at the head of the text as bold run-ins, one a line
+  (`header_paragraph`: «**Target:** …», «**Area:** …», «**Saving Throw:** …»), and, where Open5e has a material
+  component, the PDF's text, cost and consumption into the record's material fields (the components as for any
+  document). A spell neither v2 nor v1 gives classes takes the PDF's (`classes_from` «a5e srd», the report's column).
+  Where the book and Open5e disagree on a rule, the book wins (controller's ruling 2026-12-05): its casting time
+  (in its words where Open5e has no key for it: `BOOK_CASTING`), range, duration and component letters; its rules
+  text where Open5e's lacks a rule (read by hand); its tables and the conjured creatures' stat blocks Open5e's text
+  lacks, after the text. A text worded otherwise stays Open5e's; the book's rare versions are left out, as Open5e
+  leaves them out. `content/open5e/spell/a5e-ag-pdf.md` lists what was taken and what was kept, with why.
 - **skipped (duplicate)** — a reprint: another taken document has a mapped record with the same name (same keys as
   above), a text at least 80% alike (`REPRINT_RATIO`, `difflib`) and the same key facts (level and school, type and
   rarity, or prerequisite). The document listed first in `INCLUDED` keeps it (the original books before the reference
@@ -84,8 +109,10 @@ a record already in a `<document>-NNN.en.json` is written to that file again, on
 left empty is deleted), and a new record goes to new files after the document's last one (Tome of Heroes' three
 subclasses taken on 2026-12-04 are `subclass/toh-008`, though they sort between `toh-001`'s records). So a fresh run
 (no batches yet) gives the plain sorted split, and a re-run over its own output the same bytes. It deletes `*.en.json`
-files it no longer writes and never touches `*.uk.json`, nor the batches of `PARSED_DOCUMENTS` (`common.py`: documents
-another tool writes, `a5e-tt` by `tools/a5esrd`, A5E's magic items from the SRD's PDF; `write_batches`' `documents`).
+files it no longer writes and never touches `*.uk.json`, nor the batches of `PARSED_BATCHES` (`common.py`: per kind and
+document, the batches `tools/a5esrd` writes from the A5E SRD's PDFs: `item/a5e-tt-*`, `spell/a5e-ddg-*`,
+`item/a5e-gpg-*`; the DDG's and the Gazette's backgrounds stay this mapper's; `write_batches`' `owned`, and a run
+refuses a record of a batch it does not own).
 
 ### Fields
 
@@ -93,15 +120,17 @@ Text is Open5e's Markdown (CRLF → LF, trailing spaces trimmed); the HTML some 
 spells: 3 in the description, 6 in the higher-levels text; tables, headings, lists, bold/italic, quotes) becomes
 Markdown, any other tag makes the record unmappable.
 
-Spells → `level`, `school` (the eight schools; anything else is unmappable), `ritual`, `concentration`, `casting_time`
+Spells → `level`, `school` (the eight schools; Open5e's «transformation» of A5E's Haste is transmutation, `SCHOOL_FIXES`;
+anything else is unmappable), `ritual`, `concentration`, `casting_time`
 (`1 action`, `1 bonus action`, `1 reaction, which you take when …` with the reaction's trigger, `10 minutes`, …),
 `range` (`range_text`), `components` (`V, S, M (material)`; a material text is kept even where Open5e's `material` flag
 is off; Open5e's `material_cost` and `material_consumed` are added in the book's words, `worth at least 50 gp`, `which
 the spell consumes`, where the material text does not say them already), `duration` (`Concentration, up to 1 minute` for
 concentration spells), `classes` (`srd_wizard` → `wizard`; other class keys dropped; where v2 lists none, Open5e
 v1's `dnd_class` of the spell with the same name, level and school in the same book (a v1 list holding under 90%
-of a v2 book's spells by name and level stops the run; a spell v1 does not match gets a remark), `Sorceror` read as sorcerer, a word naming
-no dnd-sheet class (A5E's Herald) reported, not taken; none → null; where v2 lists classes without Paladin and v1's `dnd_class` names it, Paladin is added, no other v1 class: v2's lists come from a v1 field with no paladin list), `at_higher_levels`
+of a v2 book's spells by name and level stops the run; a spell v1 does not match gets a remark), `Sorceror` read as sorcerer, A5E's Herald
+as the Paladin (`CLASS_COUNTERPARTS`, owner-side ruling 2026-12-05: the Herald is A5E's paladin; Adept, Berserker and
+Marshal cast no spells), a word naming no dnd-sheet class (Anti-Paladin) reported, not taken; none → null; where v2 lists classes without Paladin and v1's `dnd_class` names it, Paladin is added, no other v1 class: v2's lists come from a v1 field with no paladin list), `at_higher_levels`
 (`higher_level`; when a book gives none, Open5e's per-level option texts as a list). Not copied: `target_type`,
 `target_count`, `range` (number), `shape_*`, `saving_throw_ability`, `attack_roll`, `damage_roll`, `damage_types` and
 the options' numbers — Open5e's machine-readable restatement of the description, which is kept whole.

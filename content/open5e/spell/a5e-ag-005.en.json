@@ -1,0 +1,1428 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_meteor-swarm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Meteor Swarm (A5E)",
+        "name_en": "Meteor Swarm (A5E)",
+        "text_uk": "**Area:** Four 40-foot radius spheres\n**Saving Throw:** Dexterity halves\n\nScorching spheres of flame strike the ground at 4 different points within range. The effects of a sphere reach around corners. Creatures and objects in the area take 14d6 fire damage and 14d6 bludgeoning damage, and flammable unattended objects catch on fire. If a creature is in the area of more than one sphere, it is affected only once.",
+        "data": {
+          "level": 9,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "1 mile",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_meteor-swarm"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mirror-image",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mirror Image (A5E)",
+        "name_en": "Mirror Image (A5E)",
+        "text_uk": "A total of 3 illusory copies of yourself appear in your space. For the duration, these copies move with you and mimic your actions, creating confusion as to which is real.\n\nYou can use an action to dismiss them.\n\nEach time you're targeted by a creature's attack, roll a d20 to see if it targets you or one of your copies.\n\nWith 3 copies, a roll of 6 or higher means a copy is targeted. With two copies, a roll of 8 or higher targets a copy, and with 1 copy a roll of 11 or higher targets the copy.\n\nA copy's AC is 10 + your Dexterity modifier, and when it is hit by an attack a copy is destroyed.\n\nIt may be destroyed only by an attack that hits it.\n\nAll other damage and effects have no impact.\n\nAttacking creatures that have truesight, cannot see, have blindsight, or rely on other nonvisual senses are unaffected by this spell.",
+        "data": {
+          "level": 2,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "1 minute",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 5th-level spell slot, the duration increases to concentration (1 hour)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_mirror-image"
+      }
+    },
+    {
+      "source_key": "a5e-ag_mislead",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Mislead (A5E)",
+        "name_en": "Mislead (A5E)",
+        "text_uk": "You become invisible. At the same time, an illusory copy of you appears where you're standing.\n\nThis invisibility ends when you cast a spell but the copy lasts until the spell ends.\n\nYou can use an action to move your copy up to twice your Speed, have it speak, make gestures, or behave however you'd like.\n\nYou may see and hear through your copy. Until the spell ends, you can use a bonus action to switch between your copy's senses and your own, or back again. While using your copy's senses you are blind and deaf to your body's surroundings.\n\nThe copy is revealed as an illusion with any physical interaction, as solid objects and creatures pass through it.",
+        "data": {
+          "level": 5,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "S",
+          "duration": "Concentration, up to 1 hour",
+          "classes": [
+            "bard",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_mislead"
+      }
+    },
+    {
+      "source_key": "a5e-ag_pass-without-trace",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Pass Without Trace (A5E)",
+        "name_en": "Pass Without Trace (A5E)",
+        "text_uk": "**Area:** 30-foot radius\n\nYou and allies within the area gain advantage and an expertise die on Dexterity (Stealth) checks as an aura of secrecy enshrouds you. Creatures in the area leave behind no evidence of their passage.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M (ashes of mistletoe and spruce)",
+          "duration": "Concentration, up to 1 hour",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_pass-without-trace"
+      }
+    },
+    {
+      "source_key": "a5e-ag_phantasmal-killer",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Phantasmal Killer (A5E)",
+        "name_en": "Phantasmal Killer (A5E)",
+        "text_uk": "**Target:** One creature\n\nYou create an illusion that invokes the target's deepest fears. Only the target can see this illusion.\n\nWhen the spell is cast and at the end of each of its turns, the target makes a Wisdom saving throw or takes 4d10 psychic damage and becomes frightened.\n\nThe spell ends early when the target succeeds on its saving throw. A target that succeeds on its initial saving throw takes half damage.",
+        "data": {
+          "level": 4,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": "The damage increases by 1d10 for each slot level above the 4th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_phantasmal-killer"
+      }
+    },
+    {
+      "source_key": "a5e-ag_plane-shift",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Plane Shift (A5E)",
+        "name_en": "Plane Shift (A5E)",
+        "text_uk": "**Target:** One creature, or you and up to 8 willing creatures linking hands in a circle\n\nWilling targets are transported to a plane of existence that you choose. If the destination is generally described, targets arrive near that destination in a location chosen by the Narrator. If you know the correct sequence of an existing teleportation circle (see teleportation circle), you can choose it as the destination (when the designated circle is too small for all targets to fit, any additional targets are shunted to the closest unoccupied spaces).\n\nAlternatively this spell can be used offensively to banish an unwilling target. You make a melee spell attack and on a hit the target makes a Charisma saving throw or is transported to a random location on a plane of existence that you choose. Once transported, you must spend 1 minute concentrating on this spell or the target returns to the last space it occupied (otherwise it must find its own way back).",
+        "data": {
+          "level": 7,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (metal rod attuned to a particular plane of existence worth 250 gold)",
+          "duration": "Instantaneous or Concentration (1 minute)",
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_plane-shift"
+      }
+    },
+    {
+      "source_key": "a5e-ag_power-word-kill",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Power Word Kill (A5E)",
+        "name_en": "Power Word Kill (A5E)",
+        "text_uk": "**Target:** One creature\n\nWith but a word you snuff out the target's life and it immediately dies. If you cast this on a creature with more than 100 hit points, it takes 50 hit points of damage.",
+        "data": {
+          "level": 9,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_power-word-kill"
+      }
+    },
+    {
+      "source_key": "a5e-ag_power-word-stun",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Power Word Stun (A5E)",
+        "name_en": "Power Word Stun (A5E)",
+        "text_uk": "**Target:** One creature\n\nYou utter a powerful word that stuns a target with 150 hit points or less. At the end of the target's turn, it makes a Constitution saving throw to end the effect. If the target has more than 150 hit points, it is instead rattled until the end of its next turn.",
+        "data": {
+          "level": 8,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_power-word-stun"
+      }
+    },
+    {
+      "source_key": "a5e-ag_prestidigitation",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Prestidigitation (A5E)",
+        "name_en": "Prestidigitation (A5E)",
+        "text_uk": "You wield arcane energies to produce minor effects. Choose one of the following:\n\n* create a single burst of magic that manifests to one of the senses (for example a burst of sound, sparks, or an odd odor).\n* clean or soil an object of 1 cubic foot or less.\n* light or snuff a flame.\n* chill, warm, or flavor nonliving material of 1 cubic foot or less for 1 hour.\n* color or mark an object or surface for 1 hour.\n* create an ordinary trinket or illusionary image that fits in your hand and lasts for 1 round.\n\nYou may cast this spell multiple times, though only three effects may be active at a time. Dismissing each effect requires an action.",
+        "data": {
+          "level": 0,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 bonus action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "1 hour",
+          "classes": [
+            "artificer",
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_prestidigitation"
+      }
+    },
+    {
+      "source_key": "a5e-ag_prismatic-spray",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Prismatic Spray (A5E)",
+        "name_en": "Prismatic Spray (A5E)",
+        "text_uk": "**Area:** 60-foot cone\n**Saving Throw:** Dexterity halves damage or negates a condition\n\nYou unleash 8 rays of light, each with a different purpose and effect. For each target in the area, roll a d8 to determine the ray that affects it.\n\n1—Red: The target takes 10d6 fire damage.\n\n2—Orange: The target takes 10d6 acid damage.\n\n3—Yellow: The target takes 10d6 lightning damage.\n\n4—Green: The target takes 10d6 poison damage.\n\n5—Blue: The target takes 10d6 cold damage.\n\n6—Indigo: The target is restrained and at the end of each of its turns it makes a Constitution saving throw. Once it accumulates two failed saves it permanently turns to stone, or when it accumulates two successful saves the effect ends.\n\n7—Violet: The target is blinded. At the start of your next turn, the target makes a Wisdom saving throw, ending the effect on a success.\n\nOn a failed save, the target is banished to another random plane and is no longer blind. If it originated from another plane it returns there, while other creatures are generally cast into the Astral Plane or Ethereal Plane.\n\n8—Special: The target is hit by two rays.\n\nRoll a d8 twice to determine which rays, rerolling any 8s.",
+        "data": {
+          "level": 7,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_prismatic-spray"
+      }
+    },
+    {
+      "source_key": "a5e-ag_protection-from-energy",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Protection from Energy (A5E)",
+        "name_en": "Protection from Energy (A5E)",
+        "text_uk": "**Target:** One willing creature\n\nUntil the spell ends, the target has resistance to one of the following damage types: acid, cold, fire, lightning, thunder.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "artificer",
+            "cleric",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "For each slot level above 2nd, the target gains resistance to one additional type of damage listed above, with a maximum number equal to your spellcasting ability modifier."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_protection-from-energy"
+      }
+    },
+    {
+      "source_key": "a5e-ag_purify-food-and-drink",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Purify Food and Drink (A5E)",
+        "name_en": "Purify Food and Drink (A5E)",
+        "text_uk": "**Area:** 5-foot radius sphere\n\nYou remove all poison and disease from a number of Supply equal to your proficiency bonus.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "artificer",
+            "druid",
+            "paladin"
+          ],
+          "at_higher_levels": "Remove all poison and disease from an additional Supply for each slot level above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_purify-food-and-drink"
+      }
+    },
+    {
+      "source_key": "a5e-ag_raise-dead",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Raise Dead (A5E)",
+        "name_en": "Raise Dead (A5E)",
+        "text_uk": "**Target:** One creature that died within the last 10 days\n\nYou return the target to life, provided its soul is willing and able to return to its body. The creature returns to life with 1 hit point. The spell cannot return an undead creature to life.\n\nThe spell cures any poisons and nonmagical diseases that affected the creature at the time of death. It does not remove any magical diseases, curses, or other magical effects; these must be removed prior to the spell being cast, otherwise they immediately take effect when the creature returns to life.\n\nThe spell does not regrow limbs or organs, and it automatically fails if the target is missing any body parts necessary for life (like its heart or head).\n\nBeing raised from the dead takes a toll on the body, mind, and spirit. The target suffers 3 levels of fatigue and strife. At the conclusion of each long rest, the target removes one level of fatigue and strife until the target completely recovers.",
+        "data": {
+          "level": 5,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 hour",
+          "range": "Touch",
+          "components": "V, S, M (diamond worth at least 500 gold, consumed by the spell)",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard",
+            "cleric",
+            "paladin"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_raise-dead"
+      }
+    },
+    {
+      "source_key": "a5e-ag_ray-of-enfeeblement",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Ray of Enfeeblement (A5E)",
+        "name_en": "Ray of Enfeeblement (A5E)",
+        "text_uk": "**Target:** One creature\n**Saving Throw:** Strength (special)\n\nA black ray of necrotic energy shoots from your fingertip. Make a ranged spell attack against the target. On a hit, the target is weakened and only deals half damage with weapon attacks that use Strength.\n\nAt the end of each of the target's turns, it can make a Strength saving throw, ending the spell on a success.",
+        "data": {
+          "level": 2,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_ray-of-enfeeblement"
+      }
+    },
+    {
+      "source_key": "a5e-ag_remove-curse",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Remove Curse (A5E)",
+        "name_en": "Remove Curse (A5E)",
+        "text_uk": "**Target:** One creature or object\n\nThis spell ends a curse inflicted with a spell slot of 3rd-level or lower. If the curse was instead inflicted by a feature or trait, the spell ends a curse inflicted by a creature of Challenge Rating 6 or lower. If cast on a cursed object of Rare or lesser rarity, this spell breaks the owner's attunement to the item (although it does not end the curse on the object).",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "cleric",
+            "paladin",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "For each slot level above 3rd, the spell ends a curse inflicted either by a spell one level higher or by a creature with a Challenge Rating two higher. When using a 6th-level spell slot, the spell breaks the owner's attunement to a Very Rare item.\n\nWhen using a 9th-level spell slot, the spell breaks the owner's attunement to a Legendary item."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_remove-curse"
+      }
+    },
+    {
+      "source_key": "a5e-ag_resilient-sphere",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Resilient Sphere (A5E)",
+        "name_en": "Resilient Sphere (A5E)",
+        "text_uk": "**Target:** One creature or object of Large size or smaller\n**Saving Throw:** Dexterity negates\n\nA transparent sphere of force encloses the target.\n\nThe sphere is weightless and just large enough for the target to fit inside. The sphere can be destroyed without harming anyone inside by being dealt at least 15 force damage at once or by being targeted with a dispel magic spell cast using a 4th-level or higher spell slot. The sphere is immune to all other damage, and no spell effects, physical objects, or anything else can pass through, though a target can breathe while inside it. The target cannot be damaged by any attacks or effects originating from outside the sphere, and the target cannot damage anything outside of it.\n\nThe target can use an action to roll the sphere at half its Speed. Similarly, the sphere can be picked up and moved by other creatures.",
+        "data": {
+          "level": 4,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M (spherical piece of clear crystal)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_resilient-sphere"
+      }
+    },
+    {
+      "source_key": "a5e-ag_rope-trick",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Rope Trick (A5E)",
+        "name_en": "Rope Trick (A5E)",
+        "text_uk": "**Target:** Rope that is up to 60 feet long\n\nOne end of the target rope rises into the air until it hangs perpendicular to the ground. At the upper end, a nearly imperceptible entrance opens to an extradimensional space that can fit up to 8 Medium or smaller creatures. The entrance can be reached by climbing the rope. Once inside, the rope can be pulled into the extradimensional space.\n\nNo spells or attacks can cross into or out of the extradimensional space. Creatures inside the extradimensional space can see out of a 3-foot-by- 5-foot window centered on its entrance. Creatures outside the space can spot the entrance with a Perception check against your spell save DC. If they can reach it, creatures can pass in and out of the space.\n\nWhen the spell ends, anything inside the extradimensional space falls to the ground.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (braided silver chain of at least 50 gold, which the spell consumes)",
+          "duration": "1 hour",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_rope-trick"
+      }
+    },
+    {
+      "source_key": "a5e-ag_shield-of-faith",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Shield of Faith (A5E)",
+        "name_en": "Shield of Faith (A5E)",
+        "text_uk": "**Target:** One creature\n\nUntil the spell ends, a barrier of divine energy envelops the target and increases its AC by +2.",
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 bonus action",
+          "range": "60 feet",
+          "components": "V, S, M (scrap of holy writings)",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "cleric",
+            "paladin"
+          ],
+          "at_higher_levels": "The bonus to AC increases by +1 for every three slot levels above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_shield-of-faith"
+      }
+    },
+    {
+      "source_key": "a5e-ag_simulacrum",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Simulacrum (A5E)",
+        "name_en": "Simulacrum (A5E)",
+        "text_uk": "**Target:** One beast or humanoid that is within range for the entire casting time\n\nYou sculpt an illusory duplicate of the target from ice and snow. The duplicate looks exactly like the target and uses all the statistics of the original, though it is formed without any gear, and has only half of the target's hit point maximum. The duplicate is a creature, can take actions, and be affected like any other creature. If the target is able to cast spells, the duplicate cannot cast spells of 7th-level or higher.\n\nThe duplicate is friendly to you and creatures you designate. It follows your spoken commands, and moves and acts on your turn in combat. It is a static creature and it does not learn, age, or grow, so it never increases in levels and cannot regain any spent spell slots.\n\nWhen the simulacrum is damaged you can repair it in an alchemy lab using components worth 100 gold per hit point it regains. The simulacrum remains until it is reduced to 0 hit points, at which point it crumbles into snow and melts away immediately.\n\nIf you cast this spell again, any existing simulacrum you have created with this spell is instantly destroyed.",
+        "data": {
+          "level": 7,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "12 hours",
+          "range": "Touch",
+          "components": "V, S, M (a snow or ice copy of the target, a piece of the target’s body placed inside the snow or ice, and powdered ruby worth 1,500 gold spread over the duplicate, all consumed by the spell)",
+          "duration": "Permanent",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_simulacrum"
+      }
+    },
+    {
+      "source_key": "a5e-ag_sleep",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Sleep (A5E)",
+        "name_en": "Sleep (A5E)",
+        "text_uk": "**Target:** 4d10 hit points worth of creatures\n**Area:** 20-foot radius\n\nYou send your enemies into a magical slumber.\n\nStarting with the target with the lowest hit points (ignoring unconscious creatures), targets within the area fall unconscious in ascending order according to their hit points. Slumbering creatures stay asleep until the spell ends, they take damage, or someone uses an action to physically wake them.\n\nAs each target falls asleep, subtract its hit points from the total before moving on to the next target.\n\nA target's hit points must be equal to or less than the total remaining for the spell to have any effect.\n\nIf the spell puts no creatures to sleep, the creature in the area with the lowest hit point total is rattled until the beginning of its next turn.\n\nConstructs and undead are not affected by this spell.",
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S, M (pinch of sand)",
+          "duration": "1 minute",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "The spell affects an additional 2d10 hit points worth of creatures for each slot level above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_sleep"
+      }
+    },
+    {
+      "source_key": "a5e-ag_sleet-storm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Sleet Storm (A5E)",
+        "name_en": "Sleet Storm (A5E)",
+        "text_uk": "**Area:** 40-foot radius cylinder that is 20 feet high\n\nYou conjure a storm of freezing rain and sleet in the area. The ground in the area is covered with slick ice that makes it difficult terrain, exposed flames in the area are doused, and the area is heavily obscured.\n\nWhen a creature enters the area for the first time on a turn or starts its turn there, it makes a Dexterity saving throw or falls prone.\n\nWhen a creature concentrating on a spell starts its turn in the area or first enters into the area on a turn, it makes a Constitution saving throw or loses concentration.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M (few drops of melted snow)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_sleet-storm"
+      }
+    },
+    {
+      "source_key": "a5e-ag_slow",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Slow (A5E)",
+        "name_en": "Slow (A5E)",
+        "text_uk": "**Target:** Up to six creatures of your choice\n**Area:** 40-foot cube\n**Saving Throw:** Wisdom negates\n\nYou alter the flow of time around your targets and they become slowed. On a successful saving throw, a target is rattled until the end of its next turn.\n\nIn addition, if a slowed target casts a spell with a casting time of 1 action, roll a d20\\. On an 11 or higher, the target doesn't finish casting the spell until its next turn. The target must use its action on that turn to complete the spell or the spell fails.\n\nAt the end of each of its turns, a slowed target repeats the saving throw to end the spell's effect on it.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M (drop of molasses)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_slow"
+      }
+    },
+    {
+      "source_key": "a5e-ag_spider-climb",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Spider Climb (A5E)",
+        "name_en": "Spider Climb (A5E)",
+        "text_uk": "**Target:** One willing creature\n\nThe target gains the ability to walk on walls and upside down on ceilings, as well as a climbing speed equal to its base Speed.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (cobweb and small wooden shoe)",
+          "duration": "Concentration, up to 1 hour",
+          "classes": [
+            "artificer",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "You can affect one additional target for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_spider-climb"
+      }
+    },
+    {
+      "source_key": "a5e-ag_spirit-guardians",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Spirit Guardians (A5E)",
+        "name_en": "Spirit Guardians (A5E)",
+        "text_uk": "**Area:** 10-foot radius\n**Saving Throw:** Wisdom halves damage\n\nYou call down spirits of divine fury, filling the area with flitting spectral forms. You choose the form taken by the spirits.\n\nCreatures of your choice halve their Speed while in the area. When a creature enters the area for the first time on a turn or starts its turn there, it takes 3d6 radiant or necrotic damage (your choice).",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M (holy symbol)",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": "The damage increases by 1d6 for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_spirit-guardians"
+      }
+    },
+    {
+      "source_key": "a5e-ag_stinking-cloud",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Stinking Cloud (A5E)",
+        "name_en": "Stinking Cloud (A5E)",
+        "text_uk": "**Area:** 20-foot radius sphere\n\nYou create a roiling, noxious cloud that hinders creatures and leaves them retching. The cloud spreads around corners and lingers in the air until the spell ends.\n\nThe area is heavily obscured. A creature in the area at the start of its turn makes a Constitution saving throw or uses its action to retch and reel.\n\nCreatures that don't need to breathe or are immune to poison automatically succeed on the save.\n\nA moderate wind (10 miles per hour) disperses the cloud after 4 rounds, a strong wind (20 miles per hour) after 1 round.",
+        "data": {
+          "level": 3,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M (rotten egg or dried fish scale)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "The spell's area increases by 5 feet for every 2 slot levels above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_stinking-cloud"
+      }
+    },
+    {
+      "source_key": "a5e-ag_stone-shape",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Stone Shape (A5E)",
+        "name_en": "Stone Shape (A5E)",
+        "text_uk": "**Target:** One stone object of Medium size or smaller, or a 5-foot section of stone\n\nYou reshape the target into any form you choose.\n\nFor example, you could shape a large rock into a weapon, statue, or chest, make a small passage through a wall (as long as it isn't more than 5 feet thick), seal a stone door shut, or create a hiding place. The target can have up to two hinges and a latch, but finer mechanical detail isn't possible.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (soft clay shaped as part of the spell)",
+          "duration": "Instantaneous",
+          "classes": [
+            "artificer",
+            "cleric",
+            "druid",
+            "wizard"
+          ],
+          "at_higher_levels": "You may select one additional target for every slot level above 4th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_stone-shape"
+      }
+    },
+    {
+      "source_key": "a5e-ag_stoneskin",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Stoneskin (A5E)",
+        "name_en": "Stoneskin (A5E)",
+        "text_uk": "**Target:** One willing creature\n\nUntil the spell ends, the target's flesh becomes as hard as stone and it gains resistance to nonmagical bludgeoning, piercing, and slashing damage.",
+        "data": {
+          "level": 4,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (diamond dust worth 100 gold, consumed by the spell)",
+          "duration": "Concentration, up to 1 hour",
+          "classes": [
+            "artificer",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 7th-level spell slot, the target gains resistance to magical bludgeoning, piercing, and slashing damage."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_stoneskin"
+      }
+    },
+    {
+      "source_key": "a5e-ag_suggestion",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Suggestion (A5E)",
+        "name_en": "Suggestion (A5E)",
+        "text_uk": "**Target:** One creature\n**Saving Throw:** Wisdom negates\n\nCreatures that cannot be charmed are immune to this spell. Suggest an activity phrased in a sentence or two. The target is magically influenced to follow that course of activity. The suggestion must be worded to sound reasonable. Asking the target to perform an action that is obviously harmful to it ends the spell.\n\nThe target carries out the activity suggested by you as well as it can. The activity can last for the duration of the spell, and if it requires less time the spell ends after the target has carried out the activity.\n\nYou may specify trigger conditions that cause the target to perform a specific activity while the spell lasts. For example, you may suggest that the target takes off its clothes and dives the next time it sees a body of water. If the target does not see a body of water before the spell ends, the specific activity isn't performed.\n\nAny damage done to the target by you or an ally ends the spell for that creature.",
+        "data": {
+          "level": 2,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, M (miniature bottle of red wine and some soap)",
+          "duration": "Concentration, up to 8 hours",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 4th-level spell slot, the duration is concentration, up to 24 hours. When using a 5th-level spell slot, the duration is 7 days. When using a 7th-level spell slot, the duration is 1 year. When using a 9th-level spell slot, the suggestion lasts until it is dispelled.\n\nAny use of a 5th-level or higher spell slot grants a duration that doesn't require concentration."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_suggestion"
+      }
+    },
+    {
+      "source_key": "a5e-ag_sunbeam",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Sunbeam (A5E)",
+        "name_en": "Sunbeam (A5E)",
+        "text_uk": "**Area:** Line 60 feet long and 5 feet wide\n**Saving Throw:** Constitution halves and negates blindness\n\nOozes and undead have disadvantage on saving throws made to resist this spell. A beam of radiant sunlight streaks from your hand. Each creature in the area takes 6d8 radiant damage and is blinded for 1 round.\n\nUntil the spell ends, you can use an action on subsequent turns to create a new beam of sunlight and a mote of brilliant radiance lingers on your hand, shedding bright light in a 30-foot radius and dim light an additional 30 feet. This light is sunlight.",
+        "data": {
+          "level": 6,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M (small prism of clear glass)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using an 8th-level spell slot the damage increases by 1d8."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_sunbeam"
+      }
+    },
+    {
+      "source_key": "a5e-ag_sunburst",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Sunburst (A5E)",
+        "name_en": "Sunburst (A5E)",
+        "text_uk": "**Area:** 60-foot radius\n**Saving Throw:** Constitution halves and negates blindness\n\nOozes and undead have disadvantage on saving throws made to resist this spell. You create a burst of radiant sunlight that fills the area. Each creature in the area takes 12d6 radiant damage and is blinded for 1 minute. A creature blinded by this spell repeats its saving throw at the end of each of its turns, ending the blindness on a successful save.\n\nThis spell dispels any magical darkness in its area.",
+        "data": {
+          "level": 8,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M (piece of sunstone and a bead of stained glass)",
+          "duration": "Instantaneous",
+          "classes": [
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 9th-level spell slot the damage increases by 2d6."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_sunburst"
+      }
+    },
+    {
+      "source_key": "a5e-ag_symbol",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Symbol (A5E)",
+        "name_en": "Symbol (A5E)",
+        "text_uk": "**Target:** One object or a surface no larger than 10 feet in diameter\n\nYou inscribe a potent glyph on the target, setting a magical trap for your enemies. If the glyph is moved more than 10 feet from its original position, or if it comes within 20 feet of another glyph that you have cast, the spell ends. Finding the Tiny glyph requires an Investigation check against your spell save DC.\n\nDescribe the actions a creature must perform to trigger the spell, such as approaching within a certain distance, opening or touching the object the glyph is inscribed on, or seeing or reading the glyph. The creature must have a clear path to the glyph to trigger it. You can specify certain creatures which don't trigger the spell, such as those with a certain appearance or those who speak a certain phrase. Once the glyph is triggered, the spell ends.\n\nWhen triggered, the glyph sheds dim light in a 60-foot radius for 10 minutes, after which the spell ends. Each creature within the sphere's area is targeted by the glyph, as are creatures that enter the sphere for the first time on a turn.\n\nWhen you cast the spell, choose one of the following effects.\n\nDeath: Creatures in the area make a Constitution saving throw, taking 10d10 necrotic damage on a failed save, or half as much on a successful save.\n\nDiscord: Creatures in the area make a Constitution saving throw or bicker and argue with other creatures for 1 minute. While bickering, a creature cannot meaningfully communicate and it has disadvantage on attack rolls and ability checks.\n\nConfused: Creatures in the area make an Intelligence saving throw or become confused for 1 minute.\n\nFear: Creatures in the area make a Wisdom saving throw or are frightened for 1 minute.\n\nWhile frightened, a creature drops whatever it is holding and must move at least 30 feet away from the glyph on each of its turns.\n\nHopelessness: Creatures in the area make a Charisma saving throw or become overwhelmed with despair for 1 minute. While despairing, a creature can't attack or target any creature with harmful features, spells, traits, or other magical effects.\n\nPain: Creatures in the area make a Constitution saving throw or become incapacitated for 1 minute.\n\nSleep: Creatures in the area make a Wisdom saving throw or fall unconscious for 10 minutes.\n\nA sleeping creature awakens if it takes damage or an action is used to wake it.\n\nStunning: Creatures in the area make a Wisdom saving throw or become stunned for 1 minute.",
+        "data": {
+          "level": 7,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "Touch",
+          "components": "V, S, M (alchemical ingredients and powdered gemstones with a total value of at least 1,000 gold, consumed by the spell)",
+          "duration": "Permanent",
+          "classes": [
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_symbol"
+      }
+    },
+    {
+      "source_key": "a5e-ag_telekinesis",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Telekinesis (A5E)",
+        "name_en": "Telekinesis (A5E)",
+        "text_uk": "**Target:** One Huge or smaller creature or object (up to 1,000 pounds)\n\nYou move the target with the power of your mind.\n\nUntil the spell ends you can use an action on subsequent turns to pick a new target or continue to affect the same target. Depending on whether you target a creature or an object, the spell has the following effects:\n\n**Creature.** The target makes a Strength check against your spell save DC or it is moved up to 30 feet in any direction and restrained (even in mid-air) until the end of your next turn. You cannot move a target beyond the range of the spell.\n\n**Object.** You move the target 30 feet in any direction. If the object is worn or carried by a creature, that creature can make a Strength check against your spell save DC. If the target fails, you pull the object away from that creature and can move it up to 30 feet in any direction, but not beyond the range of the spell.\n\nYou can use telekinesis to finely manipulate objects as though you were using them yourself—you can open doors and unscrew lids, dip a quill in ink and make it write, and so on.",
+        "data": {
+          "level": 5,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using an 8th-level spell slot, this spell does not require your concentration."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_telekinesis"
+      }
+    },
+    {
+      "source_key": "a5e-ag_telepathic-bond",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Telepathic Bond (A5E)",
+        "name_en": "Telepathic Bond (A5E)",
+        "text_uk": "**Target:** Up to eight willing creatures of Intelligence 3 or higher\n\nUntil the spell ends, a telepathic link connects the minds of the targets. So long as they remain on the same plane of existence, targets may communicate telepathically with each other regardless of language and across any distance.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M (two matching cards from different decks)",
+          "duration": "1 hour",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": "The spell's duration increases by 1d4 hours for each slot level above 5th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_telepathic-bond"
+      }
+    },
+    {
+      "source_key": "a5e-ag_teleport",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Teleport (A5E)",
+        "name_en": "Teleport (A5E)",
+        "text_uk": "**Target:** You and up to 8 willing creatures within 10 feet of you, or a single unattended object that fits entirely inside a 10-foot cube\n\nYou teleport the targets instantly across vast distances. When you cast this spell, choose a destination. You must know the location you're teleporting to, and it must be on the same plane of existence.\n\nTeleportation is difficult magic and you may arrive off-target or somewhere else entirely depending on how familiar you are with the location you're teleporting to. When you teleport, the Narrator rolls 1d100 and consults Table: Teleport Familiarity.\n\nFamiliarity is determined as follows: Permanent Circle: A permanent teleportation circle whose sigil sequence you know (see teleportation circle).\n\nAssociated Object: You have an object taken from the target location within the last 6 months, such as a piece of wood from the pew in a grand temple or a pinch of grave dust from a vampire's hidden redoubt.\n\nVery Familiar: A place you have frequented, carefully studied, or can see at the time you cast the spell.\n\nSeen Casually: A place you have seen more than once but don't know well. This could be a castle you've passed by but never visited, or the farms you look down on from your tower of ivory.\n\nViewed Once: A place you have seen once, either in person or via magic.\n\nDescription: A place you only know from someone else's description (whether spoken, written, or even marked on a map).\n\nFalse Destination: A place that doesn't actually exist. This typically happens when someone deceives you, either intentionally (like a wizard creating an illusion to hide their actual tower) or unintentionally (such as when the location you attempt to teleport to no longer exists).\n\nYour arrival is determined as follows: On Target: You and your targets arrive exactly where you mean to.\n\nOff Target: You and your targets arrive some distance away from the target in a random direction. The further you travel, the further away you are likely to arrive. You arrive off target by a number of miles equal to 1d10 × 1d10 percent of the total distance of your trip.\n\nIf you tried to travel 1,000 miles and roll a 2 and 4 on the d10s, you land 6 percent off target and arrive 60 miles away from your intended destination in a random direction. Roll 1d8 to randomly determine the direction: 1—north, 2 —northeast, 3 —east, 4 —southeast, 5—south, 6 —southwest, 7—west, 8—northwest.\n\nSimilar Location: You and your targets arrive in a different location that somehow resembles the target area. If you tried to teleport to your favorite inn, you might end up at a different inn, or in a room with much of the same decor.\n\nTypically you appear at the closest similar location, but that is not always the case.\n\nMishap: The spell's magic goes awry, and each teleporting creature or object takes 3d10 force damage. The Narrator rerolls on the table to determine where you arrive. When multiple mishaps occur targets take damage each time.\n\n**Table: Teleport Familiarity**\n\n| Familiarity | On Target | Off Target | Similar Location | Mishap |\n|---|---|---|---|---|\n| Permanent circle | 1–100 | — | — | — |\n| Associated object | 1–85 | 86–95 | 96–100 | — |\n| Very familiar | 1–76 | 77–87 | 88–95 | 96–100 |\n| Seen casually | 1–47 | 48–57 | 58–67 | 68–100 |\n| Viewed once | 1–27 | 28–47 | 48–57 | 58–100 |\n| Description | 1–27 | 28–47 | 48–57 | 58–100 |\n| False destination | — | — | 01–50 | 51–100 |",
+        "data": {
+          "level": 7,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Same plane",
+          "components": "V",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_teleport"
+      }
+    },
+    {
+      "source_key": "a5e-ag_tiny-hut",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Tiny Hut (A5E)",
+        "name_en": "Tiny Hut (A5E)",
+        "text_uk": "**Area:** 10-foot radius hemisphere\n\nYou create an immobile dome of protective force that provides shelter and can be used as a safe haven (Chapter 4: Exploration in Trials & Treasures). The dome is of a color of your choosing, can't be seen through from the outside, is transparent on the inside, and can fit up to 10 Medium creatures (including you) within.\n\nThe dome prevents inclement weather and environmental effects from passing through it, though creatures and objects may pass through freely. Spells and other magical effects can't cross the dome in either direction, and the dome provides a comfortable dry interior no matter the conditions outside of it. You can command the interior to become dimly lit or dark at any time on your turn.\n\nThe spell fails if a Large creature or more than 10 creatures are inside the dome. The spell ends when you leave the dome.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "Self",
+          "components": "V, S, M (piece of thatched roof woven into a dome and a sculpture of a protective deity worth 200 gold, consumed by the spell)",
+          "duration": "8 hours",
+          "classes": [
+            "bard",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_tiny-hut"
+      }
+    },
+    {
+      "source_key": "a5e-ag_tree-stride",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Tree Stride (A5E)",
+        "name_en": "Tree Stride (A5E)",
+        "text_uk": "Until the spell ends, once per round you can use 5 feet of movement to enter a living tree and move to inside another living tree of the same kind within 500 feet so long as you end your turn outside of a tree. Both trees must be at least your size. You instantly know the location of all other trees of the same kind within 500 feet. You may step back outside of the original tree or spend 5 more feet of movement to appear within a spot of your choice within 5 feet of the destination tree. If you have no movement left, you appear within 5 feet of the tree you entered.",
+        "data": {
+          "level": 5,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": "Target one additional creature within reach for each slot level above 5th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_tree-stride"
+      }
+    },
+    {
+      "source_key": "a5e-ag_true-resurrection",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "True Resurrection (A5E)",
+        "name_en": "True Resurrection (A5E)",
+        "text_uk": "**Target:** One creature that died within the last 200 years from something other than old age\n\nProvided the target's soul is willing and able to return to its body, it returns to life with all of its hit points.\n\nThe spell cures any poisons and diseases that affected the target at the time of death, closes all mortal wounds, and restores any missing body parts.\n\nIf no body (or body parts) exist, you can still cast the spell but must speak the creature's name. The creature then appears in an unoccupied space you choose within 10 feet of you. This option requires diamonds worth at least 50,000 gold (consumed by the spell).",
+        "data": {
+          "level": 9,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 hour",
+          "range": "Touch",
+          "components": "V, S, M (holy water and diamonds worth at least 25,000 gold, consumed by the spell)",
+          "duration": "Instantaneous",
+          "classes": [
+            "cleric",
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_true-resurrection"
+      }
+    },
+    {
+      "source_key": "a5e-ag_unseen-servant",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Unseen Servant (A5E)",
+        "name_en": "Unseen Servant (A5E)",
+        "text_uk": "You create an invisible, mindless, shapeless force to perform simple tasks. The servant appears in an unoccupied space on the ground that you can see and endures until it takes damage, moves more than 60 feet away from you, or the spell ends. It has AC 10, a Strength of 2, and it can't attack.\n\nYou can use a bonus action to mentally command it to move up to 15 feet and interact with an object.\n\nThe servant can do anything a humanoid servant can do —fetching things, cleaning, mending, folding clothes, lighting fires, serving food, pouring wine, and so on. Once given a command the servant performs the task to the best of its ability until the task is completed, then waits for its next command.",
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S, M (string and wood)",
+          "duration": "1 hour",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "You create an additional servant for each slot level above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_unseen-servant"
+      }
+    },
+    {
+      "source_key": "a5e-ag_vicious-mockery",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Vicious Mockery (A5E)",
+        "name_en": "Vicious Mockery (A5E)",
+        "text_uk": "**Target:** One creature\n**Saving Throw:** Wisdom negates\n\nYou verbally insult or mock the target so viciously its mind is seared. As long as the target hears you (understanding your words is not required) it takes 1d6 psychic damage and has disadvantage on the first attack roll it makes before the end of its next turn.",
+        "data": {
+          "level": 0,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard"
+          ],
+          "at_higher_levels": "The spell's damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6)."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_vicious-mockery"
+      }
+    },
+    {
+      "source_key": "a5e-ag_wall-of-force",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Wall of Force (A5E)",
+        "name_en": "Wall of Force (A5E)",
+        "text_uk": "**Area:** Special\n\nYou create an invisible wall of force at a point you choose. The wall is a horizontal or vertical barrier, or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a sphere, either with a radius of up to 10 feet. You may also choose to create a flat surface made up of a contiguous group of ten 10-foot square sections. The wall is 1/4 inch thick.\n\nIf the wall enters a creature's space when it appears, the creature is pushed to one side of the wall (your choice), but when a creature would be surrounded on all sides by the wall (or the wall and another solid surface), it can use its reaction to make a Dexterity saving throw to move up to its Speed to escape. Any creature without a special sense like blindsight has disadvantage on this saving throw.\n\nNothing can physically pass through the wall.\n\nIt can be destroyed with dispel magic cast using a spell slot of at least 5th-level or by being dealt at least 25 force damage at once. It is otherwise immune to damage. The wall also extends into the Ethereal Plane, blocking ethereal travel through it.",
+        "data": {
+          "level": 5,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M (powder of crushed clear gemstone)",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "artificer",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_wall-of-force"
+      }
+    }
+  ]
+}

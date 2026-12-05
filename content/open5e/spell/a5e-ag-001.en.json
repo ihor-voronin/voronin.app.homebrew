@@ -6,7 +6,7 @@
       "draft": {
         "name_uk": "Accelerando",
         "name_en": "Accelerando",
-        "text_uk": "You play a complex and quick up-tempo piece that gradually gets faster and more complex, instilling the targets with its speed. You cannot cast another spell through your spellcasting focus while concentrating on this spell.\n\nUntil the spell ends, targets gain cumulative benefits the longer you maintain concentration on this spell (including the turn you cast it).\n\n* **1 Round:** Double Speed.\n* **2 Rounds:** +2 bonus to AC.\n* **3 Rounds:** Advantage on Dexterity saving throws.\n* **4 Rounds:** An additional action each turn. This action can be used only to take the Attack (one weapon attack only), Dash, Disengage, Hide, or Use an Object action.\n\nWhen the spell ends, a target can't move or take actions until after its next turn as the impact of their frenetic speed catches up to it.",
+        "text_uk": "**Target:** Up to six willing creatures\n\nYou play a complex and quick up-tempo piece that gradually gets faster and more complex, instilling the targets with its speed. You cannot cast another spell through your spellcasting focus while concentrating on this spell.\n\nUntil the spell ends, targets gain cumulative benefits the longer you maintain concentration on this spell (including the turn you cast it).\n\n* **1 Round:** Double Speed.\n* **2 Rounds:** +2 bonus to AC.\n* **3 Rounds:** Advantage on Dexterity saving throws.\n* **4 Rounds:** An additional action each turn. This action can be used only to take the Attack (one weapon attack only), Dash, Disengage, Hide, or Use an Object action.\n\nWhen the spell ends, a target can't move or take actions until after its next turn as the impact of their frenetic speed catches up to it.",
         "data": {
           "level": 4,
           "school": "transmutation",
@@ -14,7 +14,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "30 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (licorice)",
           "duration": "Concentration, up to 6 rounds",
           "classes": [
             "bard"
@@ -40,7 +40,7 @@
       "draft": {
         "name_uk": "Air Wave",
         "name_en": "Air Wave",
-        "text_uk": "Your deft weapon swing sends a wave of cutting air to assault a creature within range. Make a melee weapon attack against the target. If you are wielding one weapon in each hand, your attack deals an additional 1d6 damage. Regardless of the weapon you are wielding, your attack deals slashing damage.",
+        "text_uk": "**Target:** One creature\n\nYour deft weapon swing sends a wave of cutting air to assault a creature within range. Make a melee weapon attack against the target. If you are wielding one weapon in each hand, your attack deals an additional 1d6 damage. Regardless of the weapon you are wielding, your attack deals slashing damage.",
         "data": {
           "level": 1,
           "school": "conjuration",
@@ -84,11 +84,12 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (piece of the desired material)",
           "duration": "1 round",
           "classes": [
             "artificer",
             "bard",
+            "paladin",
             "sorcerer",
             "wizard"
           ],
@@ -113,7 +114,7 @@
       "draft": {
         "name_uk": "Angel Paradox",
         "name_en": "Angel Paradox",
-        "text_uk": "The target is bombarded with a fraction of energy stolen from some slumbering, deific source, immediately taking 40 radiant damage. This spell ignores resistances but does not ignore immunities. A creature killed by this spell does not decay and cannot become undead for the spell's duration. Days spent under the influence of this spell don't count against the time limit of spells such as _raise dead_. This effect ends early if the corpse takes necrotic damage.",
+        "text_uk": "**Target:** One non-celestial creature\n\nThe target is bombarded with a fraction of energy stolen from some slumbering, deific source, immediately taking 40 radiant damage. This spell ignores resistances but does not ignore immunities. A creature killed by this spell does not decay and cannot become undead for the spell's duration. Days spent under the influence of this spell don't count against the time limit of spells such as _raise dead_. This effect ends early if the corpse takes necrotic damage.",
         "data": {
           "level": 7,
           "school": "evocation",
@@ -161,6 +162,7 @@
           "classes": [
             "artificer",
             "cleric",
+            "paladin",
             "sorcerer",
             "wizard"
           ],
@@ -257,7 +259,7 @@
       "draft": {
         "name_uk": "Battlecry Ballad",
         "name_en": "Battlecry Ballad",
-        "text_uk": "You fill your allies with a thirst for glory and battle using your triumphant rallying cry. Expend and roll a Bardic Inspiration die to determine the number of rounds you can maintain concentration on this spell (minimum 1 round). Each target gains a bonus to attack and damage rolls equal to the number of rounds you have maintained concentration on this spell (maximum +4).\n\nYou cannot cast another spell through your spellcasting focus while concentrating on this spell.",
+        "text_uk": "**Target:** Any number of creatures\n\nYou fill your allies with a thirst for glory and battle using your triumphant rallying cry. Expend and roll a Bardic Inspiration die to determine the number of rounds you can maintain concentration on this spell (minimum 1 round). Each target gains a bonus to attack and damage rolls equal to the number of rounds you have maintained concentration on this spell (maximum +4).\n\nYou cannot cast another spell through your spellcasting focus while concentrating on this spell.",
         "data": {
           "level": 3,
           "school": "abjuration",
@@ -265,7 +267,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "30 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (banner or flag)",
           "duration": "Concentration, up to special",
           "classes": [
             "bard"
@@ -291,7 +293,7 @@
       "draft": {
         "name_uk": "Blood-Writ Bargain",
         "name_en": "Blood-Writ Bargain",
-        "text_uk": "This spell creates a pact which is enforced by celestial or fiendish forces. You and another willing creature commit to a mutual agreement, clearly declaring your parts of the agreement during the casting.\n\nUntil the spell ends, if for any reason either participant breaks the agreement or fails to uphold their part of the bargain, beings of celestial or fiendish origin appear within unoccupied spaces as close as possible to the participant who broke the bargain. The beings are hostile to the deal-breaking participant and attempt to kill them, as well as any creatures that defend them. When the dealbreaking participant is killed, or the spell's duration ends, the beings disappear in a flash of smoke.\n\nThe spellcaster chooses whether the beings are celestial or fiendish while casting the spell, and the Narrator chooses the exact creatures summoned (such as a couatl or 5 imps). There may be any number of beings, but their combined Challenge Rating can't exceed 5.",
+        "text_uk": "**Target:** One willing creature\n\nThis spell creates a pact which is enforced by celestial or fiendish forces. You and another willing creature commit to a mutual agreement, clearly declaring your parts of the agreement during the casting.\n\nUntil the spell ends, if for any reason either participant breaks the agreement or fails to uphold their part of the bargain, beings of celestial or fiendish origin appear within unoccupied spaces as close as possible to the participant who broke the bargain. The beings are hostile to the deal-breaking participant and attempt to kill them, as well as any creatures that defend them. When the dealbreaking participant is killed, or the spell's duration ends, the beings disappear in a flash of smoke.\n\nThe spellcaster chooses whether the beings are celestial or fiendish while casting the spell, and the Narrator chooses the exact creatures summoned (such as a couatl or 5 imps). There may be any number of beings, but their combined Challenge Rating can't exceed 5.",
         "data": {
           "level": 3,
           "school": "conjuration",
@@ -299,10 +301,11 @@
           "concentration": false,
           "casting_time": "1 minute",
           "range": "Touch",
-          "components": "V, S, M",
+          "components": "V, S, M (drop of blood from both participants)",
           "duration": "13 days",
           "classes": [
             "cleric",
+            "paladin",
             "warlock",
             "wizard"
           ],
@@ -372,11 +375,12 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (executioner’s hood)",
           "duration": "Concentration, up to 1 minute",
           "classes": [
             "artificer",
             "cleric",
+            "paladin",
             "warlock"
           ],
           "at_higher_levels": "You may use your reaction to halve the damage of an attack against you up to a number of times equal to the level of the spell slot used, gaining a retribution charge each time that lasts until 1 round after the spell ends.\n\nYou must still make Constitution saving throws to maintain your concentration on this spell, but you do so with advantage, or if you already have advantage, you automatically succeed."
@@ -408,7 +412,7 @@
           "concentration": false,
           "casting_time": "1 bonus action",
           "range": "Self",
-          "components": "S, M",
+          "components": "S, M (long breath of clean air)",
           "duration": "5 minutes",
           "classes": [
             "bard"
@@ -442,9 +446,11 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "S, M",
+          "components": "S, M (poisonous snake’s fang)",
           "duration": "Concentration, up to 1 minute",
-          "classes": null,
+          "classes": [
+            "druid"
+          ],
           "at_higher_levels": "The damage increases by 1d8 for each slot level above 3rd."
         },
         "mechanics": null,
@@ -466,7 +472,7 @@
       "draft": {
         "name_uk": "Corpse Explosion",
         "name_en": "Corpse Explosion",
-        "text_uk": "A corpse explodes in a poisonous cloud. Each creature in a 10-foot radius of the corpse must make a Constitution saving throw. A creature takes 3d6 thunder damage and is poisoned for 1 minute on a failed save, or it takes half as much damage and is not poisoned on a successful one. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect for itself on a success.",
+        "text_uk": "**Target:** One corpse within range\n**Saving Throw:** Constitution halves and negates poisoned\n\nA corpse explodes in a poisonous cloud. Each creature in a 10-foot radius of the corpse must make a Constitution saving throw. A creature takes 3d6 thunder damage and is poisoned for 1 minute on a failed save, or it takes half as much damage and is not poisoned on a successful one. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect for itself on a success.",
         "data": {
           "level": 1,
           "school": "evocation",
@@ -504,7 +510,7 @@
       "draft": {
         "name_uk": "Crushing Haymaker",
         "name_en": "Crushing Haymaker",
-        "text_uk": "Your fist reverberates with destructive energy, and woe betide whatever it strikes. As part of casting the spell, make a melee spell attack against a creature or object within 5 feet. If you hit, the target of your attack takes 7d6 thunder damage, and must make a Constitution saving throw or be knocked prone and stunned until the end of its next turn. This spell's damage is doubled against objects and structures.",
+        "text_uk": "**Saving Throw:** Special\n\nYour fist reverberates with destructive energy, and woe betide whatever it strikes. As part of casting the spell, make a melee spell attack against a creature or object within 5 feet. If you hit, the target of your attack takes 7d6 thunder damage, and must make a Constitution saving throw or be knocked prone and stunned until the end of its next turn. This spell's damage is doubled against objects and structures.",
         "data": {
           "level": 3,
           "school": "evocation",
@@ -512,11 +518,12 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (set of brass knuckles)",
           "duration": "Instantaneous",
           "classes": [
             "artificer",
             "cleric",
+            "paladin",
             "sorcerer",
             "warlock"
           ],
@@ -549,7 +556,7 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (torch coated with pitch)",
           "duration": "8 hours",
           "classes": [
             "druid",
@@ -577,7 +584,7 @@
       "draft": {
         "name_uk": "Deadweight",
         "name_en": "Deadweight",
-        "text_uk": "The target object's weight is greatly increased. Any creature holding the object must succeed on a Strength saving throw or drop it. A creature which doesn't drop the object has disadvantage on attack rolls until the start of your next turn as it figures out the object's new balance.\n\nCreatures that attempt to push, drag, or lift the object must succeed on a Strength check against your spell save DC to do so.",
+        "text_uk": "**Target:** Medium or smaller object\n\nThe target object's weight is greatly increased. Any creature holding the object must succeed on a Strength saving throw or drop it. A creature which doesn't drop the object has disadvantage on attack rolls until the start of your next turn as it figures out the object's new balance.\n\nCreatures that attempt to push, drag, or lift the object must succeed on a Strength check against your spell save DC to do so.",
         "data": {
           "level": 2,
           "school": "transmutation",
@@ -590,6 +597,7 @@
           "classes": [
             "artificer",
             "druid",
+            "paladin",
             "sorcerer",
             "wizard"
           ],
@@ -614,7 +622,7 @@
       "draft": {
         "name_uk": "Dramatic Sting",
         "name_en": "Dramatic Sting",
-        "text_uk": "You frighten the target by echoing its movements with ominous music and terrifying sound effects. It takes 1d4 psychic damage and becomes frightened of you until the spell ends.\n\nAt the end of each of the creature's turns, it can make another Wisdom saving throw, ending the effect on itself on a success. On a failed save, the creature takes 1d4 psychic damage.\n\nYou cannot cast another spell through your spellcasting focus while concentrating on this spell.",
+        "text_uk": "**Target:** One creature\n**Saving Throw:** Wisdom negates\n\nYou frighten the target by echoing its movements with ominous music and terrifying sound effects. It takes 1d4 psychic damage and becomes frightened of you until the spell ends.\n\nAt the end of each of the creature's turns, it can make another Wisdom saving throw, ending the effect on itself on a success. On a failed save, the creature takes 1d4 psychic damage.\n\nYou cannot cast another spell through your spellcasting focus while concentrating on this spell.",
         "data": {
           "level": 1,
           "school": "enchantment",
@@ -622,7 +630,7 @@
           "concentration": true,
           "casting_time": "1 bonus action",
           "range": "30 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (broken violin string and a wasp’s stinger)",
           "duration": "Concentration, up to 1 minute",
           "classes": [
             "bard"
@@ -682,7 +690,7 @@
       "draft": {
         "name_uk": "Eldritch Cube",
         "name_en": "Eldritch Cube",
-        "text_uk": "A black, nonreflective, incorporeal 10-foot cube appears in an unoccupied space that you can see. Its space can be in midair if you so desire. When a creature starts its turn in the cube or enters the cube for the first time on its turn it must make an Intelligence saving throw, taking 5d6 psychic damage on a failed save, or half damage on a success.\n\nAs a bonus action, you can move the cube up to 10 feet in any direction to a space you can see. The cube cannot be made to pass through other creatures in this way.",
+        "text_uk": "**Saving Throw:** Special\n\nA black, nonreflective, incorporeal 10-foot cube appears in an unoccupied space that you can see. Its space can be in midair if you so desire. When a creature starts its turn in the cube or enters the cube for the first time on its turn it must make an Intelligence saving throw, taking 5d6 psychic damage on a failed save, or half damage on a success.\n\nAs a bonus action, you can move the cube up to 10 feet in any direction to a space you can see. The cube cannot be made to pass through other creatures in this way.",
         "data": {
           "level": 5,
           "school": "conjuration",
@@ -718,7 +726,7 @@
       "draft": {
         "name_uk": "Enrage Architecture",
         "name_en": "Enrage Architecture",
-        "text_uk": "You animate and enrage a target building that lashes out at its inhabitants and surroundings. As a bonus action you may command the target to open, close, lock, or unlock any nonmagical doors or windows, or to thrash about and attempt to crush its inhabitants. While the target is thrashing, any creature inside or within 30 feet of it must make a Dexterity saving throw, taking 2d10+5 bludgeoning damage on a failed save or half as much on a successful one. When the spell ends, the target returns to its previous state, magically repairing any damage it sustained during the spell's duration.",
+        "text_uk": "**Target:** One artificial nonmagical structure with a foundation area of no more than 3,000 square feet.\n\nYou animate and enrage a target building that lashes out at its inhabitants and surroundings. As a bonus action you may command the target to open, close, lock, or unlock any nonmagical doors or windows, or to thrash about and attempt to crush its inhabitants. While the target is thrashing, any creature inside or within 30 feet of it must make a Dexterity saving throw, taking 2d10+5 bludgeoning damage on a failed save or half as much on a successful one. When the spell ends, the target returns to its previous state, magically repairing any damage it sustained during the spell's duration.",
         "data": {
           "level": 7,
           "school": "transmutation",
@@ -726,7 +734,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "120 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (stone or timber removed from a structure at least 100 years old)",
           "duration": "Concentration, up to 1 minute",
           "classes": [
             "cleric",
@@ -755,7 +763,7 @@
       "draft": {
         "name_uk": "Flex",
         "name_en": "Flex",
-        "text_uk": "You bestow a glamor upon a creature that highlights its physique to show a stunning idealized form. For the spell's duration, the target adds both its Strength modifier and Charisma modifier to any Charisma checks it makes.",
+        "text_uk": "**Target:** One creature\n\nYou bestow a glamor upon a creature that highlights its physique to show a stunning idealized form. For the spell's duration, the target adds both its Strength modifier and Charisma modifier to any Charisma checks it makes.",
         "data": {
           "level": 2,
           "school": "illusion",
@@ -763,7 +771,7 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "Touch",
-          "components": "S, M",
+          "components": "S, M (drop of oil)",
           "duration": "1 hour",
           "classes": [
             "bard",
@@ -803,7 +811,8 @@
           "duration": "Instantaneous",
           "classes": [
             "cleric",
-            "druid"
+            "druid",
+            "paladin"
           ],
           "at_higher_levels": "The damage is reduced by an additional 1d10 for each slot level above 2nd."
         },
@@ -826,7 +835,7 @@
       "draft": {
         "name_uk": "Force Punch",
         "name_en": "Force Punch",
-        "text_uk": "Make a melee spell attack. On a hit, the target takes 3d8 force damage.",
+        "text_uk": "**Target:** One creature or object within your reach\n\nMake a melee spell attack. On a hit, the target takes 3d8 force damage.",
         "data": {
           "level": 1,
           "school": "evocation",
@@ -862,7 +871,7 @@
       "draft": {
         "name_uk": "Forest Army",
         "name_en": "Forest Army",
-        "text_uk": "While casting and concentrating on this spell, you enter a deep trance and awaken an army of trees and plants within range. These plants rise up under your control as a grove swarm and act on your initiative. Although you are in a trance and deaf and blind with regard to your own senses, you see and hear through your grove swarm's senses. You can command your grove swarm telepathically, ordering it to advance, attack, or retreat. If the grove swarm enters your space, you can order it to carry you.\n\nIf you take any action other than continuing to concentrate on this spell, the spell ends and the trees and plants set down roots wherever they are currently located.",
+        "text_uk": "While casting and concentrating on this spell, you enter a deep trance and awaken an army of trees and plants within range. These plants rise up under your control as a grove swarm and act on your initiative. Although you are in a trance and deaf and blind with regard to your own senses, you see and hear through your grove swarm's senses. You can command your grove swarm telepathically, ordering it to advance, attack, or retreat. If the grove swarm enters your space, you can order it to carry you.\n\nIf you take any action other than continuing to concentrate on this spell, the spell ends and the trees and plants set down roots wherever they are currently located.\n\n**GROVE SWARM**\n\n*TITANIC SWARM OF LARGE PLANTS*\n\n**AC** 16 (natural armor)\n\n**HP** 217 (15d20 + 60)\n\n**Speed** 50 ft., climb 30 ft.\n\n| STR | DEX | CON | INT | WIS | CHA |\n|---|---|---|---|---|---|\n| +7 | –2 | +4 | +0 | +0 | –2 |\n\n**Vulnerabilities** fire\n\n**Resistances** bludgeoning, piercing\n\n**Immunities** charmed, frightened, grappled, petrified, prone, restrained, stunned\n\n**Senses** passive Perception 10\n\n**Languages** Druidic, Sylvan\n\n**Challenge** —; **Proficiency** +5\n\n**TRAITS**\n\n**Magic Resistance.** The swarm has advantage on saving throws made against spells and other magical effects.\n\n**Regeneration.** The swarm regains 10 hit points at the start of its turn if it has at least 1 hit point.\n\n**Swarm.** The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Large plant. The swarm can’t regain hit points from spells or potions, and it cannot gain temporary hit points.\n\n**Titanic.** The swarm fills a 100-foot radius circle and ignores difficult terrain.\n\n**ACTIONS**\n\n**Thrash (all creatures in the swarm’s space).** +12 to hit, 24 (5d6+7) magical slashing damage and the target is grappled (escape DC equal to your spell save DC).",
         "data": {
           "level": 9,
           "school": "conjuration",
@@ -870,7 +879,7 @@
           "concentration": true,
           "casting_time": "1 hour",
           "range": "120 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (emerald worth at least 10,000 gold)",
           "duration": "Concentration, up to 8 hours",
           "classes": [
             "druid"
@@ -938,7 +947,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (the written lyrics of a duet)",
           "duration": "Concentration, up to 1 minute",
           "classes": [
             "bard"
@@ -972,7 +981,7 @@
           "concentration": false,
           "casting_time": "10 minutes",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (replica iron heart worth at least 1,000 gold)",
           "duration": "24 hours",
           "classes": [
             "warlock",
@@ -999,7 +1008,7 @@
       "draft": {
         "name_uk": "Inescapable Malady",
         "name_en": "Inescapable Malady",
-        "text_uk": "You infect your target with an arcane disease. At any time after you cast this spell, as long as you are on the same plane of existence as the target, you can use an action to deal 7d10 necrotic damage to the target. If this damage would reduce the target to 0 hit points, you can choose to leave it with 1 hit point.\n\nAs part of dealing the damage, you may expend a 7th-level spell slot to sustain the disease. Otherwise, the spell ends. The spell ends when you die.\n\nCasting remove curse, greater restoration, or heal on the target allows the target to make a Constitution saving throw against the disease. Otherwise the disease can only be cured by a wish spell.",
+        "text_uk": "**Target:** One creature\n\nYou infect your target with an arcane disease. At any time after you cast this spell, as long as you are on the same plane of existence as the target, you can use an action to deal 7d10 necrotic damage to the target. If this damage would reduce the target to 0 hit points, you can choose to leave it with 1 hit point.\n\nAs part of dealing the damage, you may expend a 7th-level spell slot to sustain the disease. Otherwise, the spell ends. The spell ends when you die.\n\nCasting remove curse, greater restoration, or heal on the target allows the target to make a Constitution saving throw against the disease. Otherwise the disease can only be cured by a wish spell.",
         "data": {
           "level": 7,
           "school": "necromancy",
@@ -1007,7 +1016,7 @@
           "concentration": false,
           "casting_time": "1 action",
           "range": "60 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (hair, fingernail clippings, or some other piece of the target)",
           "duration": "Special",
           "classes": [
             "sorcerer",
@@ -1068,7 +1077,7 @@
       "draft": {
         "name_uk": "Invigorated Strikes",
         "name_en": "Invigorated Strikes",
-        "text_uk": "You allow long-forgotten fighting instincts to boil up to the surface. For the duration of the spell, whenever the target deals damage with an unarmed strike or natural weapon, it deals 1d4 extra damage.",
+        "text_uk": "**Target:** One creature\n\nYou allow long-forgotten fighting instincts to boil up to the surface. For the duration of the spell, whenever the target deals damage with an unarmed strike or natural weapon, it deals 1d4 extra damage.",
         "data": {
           "level": 2,
           "school": "transmutation",
@@ -1076,7 +1085,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "Touch",
-          "components": "V, S, M",
+          "components": "V, S, M (pair of claws)",
           "duration": "Concentration, up to 10 minutes",
           "classes": [
             "artificer",
@@ -1149,10 +1158,11 @@
           "concentration": true,
           "casting_time": "1 bonus action",
           "range": "60 feet",
-          "components": "V, S, M",
+          "components": "V, S, M (rusted manacle)",
           "duration": "Concentration, up to 1 minute",
           "classes": [
             "cleric",
+            "paladin",
             "sorcerer",
             "warlock",
             "wizard"
@@ -1178,7 +1188,7 @@
       "draft": {
         "name_uk": "Mindshield",
         "name_en": "Mindshield",
-        "text_uk": "The target has resistance to psychic damage and advantage on saving throws made to resist being charmed or frightened.",
+        "text_uk": "**Target:** One creature\n\nThe target has resistance to psychic damage and advantage on saving throws made to resist being charmed or frightened.",
         "data": {
           "level": 4,
           "school": "abjuration",
@@ -1215,7 +1225,7 @@
       "draft": {
         "name_uk": "Pestilence",
         "name_en": "Pestilence",
-        "text_uk": "A swarm of insects fills the area. Creatures that begin their turn within the spell's area or who enter the area for the first time on their turn must make a Constitution saving throw or take 1d4 piercing damage. The pests also ravage any unattended organic material within their radius, such as plant, wood, or fabric.",
+        "text_uk": "**Area:** 10-foot sphere\n\nA swarm of insects fills the area. Creatures that begin their turn within the spell's area or who enter the area for the first time on their turn must make a Constitution saving throw or take 1d4 piercing damage. The pests also ravage any unattended organic material within their radius, such as plant, wood, or fabric.",
         "data": {
           "level": 0,
           "school": "conjuration",
@@ -1288,7 +1298,7 @@
       "draft": {
         "name_uk": "Poison Skin",
         "name_en": "Poison Skin",
-        "text_uk": "The target becomes poisonous to the touch. Until the spell ends, whenever a creature within 5 feet of the target damages the target with a melee weapon attack, the creature makes a Constitution saving throw. On a failed save, the creature becomes poisoned and takes 1d6 ongoing poison damage.\n\nA poisoned creature can make a Constitution saving throw at the end of each of its turns, ending the effect on itself on a success.\n\nThe target of the spell also becomes bright and multicolored like a poisonous dart frog, giving it disadvantage on Dexterity (Stealth) checks.",
+        "text_uk": "**Target:** One creature\n\nThe target becomes poisonous to the touch. Until the spell ends, whenever a creature within 5 feet of the target damages the target with a melee weapon attack, the creature makes a Constitution saving throw. On a failed save, the creature becomes poisoned and takes 1d6 ongoing poison damage.\n\nA poisoned creature can make a Constitution saving throw at the end of each of its turns, ending the effect on itself on a success.\n\nThe target of the spell also becomes bright and multicolored like a poisonous dart frog, giving it disadvantage on Dexterity (Stealth) checks.",
         "data": {
           "level": 3,
           "school": "abjuration",
@@ -1296,7 +1306,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "Touch",
-          "components": "V, S, M",
+          "components": "V, S, M (handful of frog spawn)",
           "duration": "Concentration, up to 10 minutes",
           "classes": [
             "druid",
@@ -1332,7 +1342,7 @@
           "concentration": false,
           "casting_time": "1 bonus action",
           "range": "Self",
-          "components": "V, M",
+          "components": "V, M (bauble, curio, or toy worth at least 20 gold, consumed by the spell)",
           "duration": "1 minute",
           "classes": [
             "artificer",
@@ -1359,7 +1369,7 @@
       "draft": {
         "name_uk": "Raise Hell",
         "name_en": "Raise Hell",
-        "text_uk": "You transform the land around you into a blasted hellscape. When you cast the spell, all nonmagical vegetation in the area immediately dies. In addition, you can create any of the following effects within the area. Fiends are immune to these effects, as are any creatures you specify at the time you cast the spell. A successful dispel magic ends a single effect, not the entire area.\n\nBrimstone Rubble. You can fill any number of unoccupied 5-foot squares in the area with smoldering brimstone. These spaces become difficult terrain. A creature that enters an affected square or starts its turn there takes 2d10 fire damage.\n\nField of Fear. Dread pervades the entire area.\n\nA creature that starts its turn in the area must make a successful Wisdom saving throw or be frightened until the start its next turn. While frightened, a creature must take the Dash action to escape the area by the safest available route on each of its turns. On a successful save, the creature becomes immune to this effect for 24 hours.\n\nSpawning Pits. The ground opens to create up to 6 pits filled with poisonous bile. Each pit fills a 10-foot cube that drops beneath the ground.\n\nWhen this spell is cast, any creature whose space is on a pit may make a Dexterity saving throw, moving to an unoccupied space next to the pit on a success. A creature that enters a pit or starts its turn there takes 15d6 poison damage, or half as much damage on a successful Constitution saving throw. A creature reduced to 0 hit points by this damage immediately dies and rises as a lemure at the start of its next turn. Lemures created this way obey your verbal commands, but they disappear when the spell ends or if they leave the area for any reason.\n\nUnhallowed Spires. Up to four spires of black ice rise from the ground in unoccupied 10-foot squares within the area. Each spire can be up to 66 feet tall and is immune to all damage and magical effects. Whenever a creature within 30 feet of a spire would regain hit points, it does not regain hit points and instead takes 3d6 necrotic damage.\n\nIf you maintain concentration on the spell for the full duration, the effects are permanent until dispelled.",
+        "text_uk": "**Area:** Up to a 300-foot sphere\n\nYou transform the land around you into a blasted hellscape. When you cast the spell, all nonmagical vegetation in the area immediately dies. In addition, you can create any of the following effects within the area. Fiends are immune to these effects, as are any creatures you specify at the time you cast the spell. A successful dispel magic ends a single effect, not the entire area.\n\nBrimstone Rubble. You can fill any number of unoccupied 5-foot squares in the area with smoldering brimstone. These spaces become difficult terrain. A creature that enters an affected square or starts its turn there takes 2d10 fire damage.\n\nField of Fear. Dread pervades the entire area.\n\nA creature that starts its turn in the area must make a successful Wisdom saving throw or be frightened until the start its next turn. While frightened, a creature must take the Dash action to escape the area by the safest available route on each of its turns. On a successful save, the creature becomes immune to this effect for 24 hours.\n\nSpawning Pits. The ground opens to create up to 6 pits filled with poisonous bile. Each pit fills a 10-foot cube that drops beneath the ground.\n\nWhen this spell is cast, any creature whose space is on a pit may make a Dexterity saving throw, moving to an unoccupied space next to the pit on a success. A creature that enters a pit or starts its turn there takes 15d6 poison damage, or half as much damage on a successful Constitution saving throw. A creature reduced to 0 hit points by this damage immediately dies and rises as a lemure at the start of its next turn. Lemures created this way obey your verbal commands, but they disappear when the spell ends or if they leave the area for any reason.\n\nUnhallowed Spires. Up to four spires of black ice rise from the ground in unoccupied 10-foot squares within the area. Each spire can be up to 66 feet tall and is immune to all damage and magical effects. Whenever a creature within 30 feet of a spire would regain hit points, it does not regain hit points and instead takes 3d6 necrotic damage.\n\nIf you maintain concentration on the spell for the full duration, the effects are permanent until dispelled.",
         "data": {
           "level": 9,
           "school": "transmutation",
@@ -1367,7 +1377,7 @@
           "concentration": true,
           "casting_time": "1 action",
           "range": "Self",
-          "components": "V, S, M",
+          "components": "V, S, M (drop of blood from a fallen angel, consumed by the spell)",
           "duration": "Concentration, up to 24 hours",
           "classes": [
             "warlock",
@@ -1394,7 +1404,7 @@
       "draft": {
         "name_uk": "Searing Equation",
         "name_en": "Searing Equation",
-        "text_uk": "You briefly go into a magical trance and whisper an alien equation which you never fully remember once the spell is complete. Each creature in the area takes 3d4 psychic damage and is deafened for 1 round.\n\nCreatures who are unable to hear the equation, immune to psychic damage, or who have an Intelligence score lower than 4 are immune to this spell.",
+        "text_uk": "**Area:** 15-foot cone\n**Saving Throw:** Intelligence halves and negates deafened\n\nYou briefly go into a magical trance and whisper an alien equation which you never fully remember once the spell is complete. Each creature in the area takes 3d4 psychic damage and is deafened for 1 round.\n\nCreatures who are unable to hear the equation, immune to psychic damage, or who have an Intelligence score lower than 4 are immune to this spell.",
         "data": {
           "level": 1,
           "school": "enchantment",

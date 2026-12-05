@@ -1,0 +1,181 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_warding-bond",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Warding Bond (A5E)",
+        "name_en": "Warding Bond (A5E)",
+        "text_uk": "**Target:** One creature\n\nUntil the spell ends, the target is warded by a mystic connection between it and you. While the target is within 60 feet it gains a +1 bonus to AC and saving throws, and it has resistance to all damage. Each time it takes damage, you take an equal amount of damage.\n\nThe spell ends if you are reduced to 0 hit points or if you and the target become separated by more than 60 feet. It also ends if you use an action to dismiss it, or if the spell is cast again on either you or the target.",
+        "data": {
+          "level": 2,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M (pair of platinum rings worth at least 50 gold each, which you and the target must wear for the duration)",
+          "duration": "1 hour",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": "The duration increases by 1 hour for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_warding-bond"
+      }
+    },
+    {
+      "source_key": "a5e-ag_water-walk",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Water Walk (A5E)",
+        "name_en": "Water Walk (A5E)",
+        "text_uk": "**Target:** Up to ten willing creatures you can see\n\nUntil the spell ends, the targets are able to move across any liquid surface (such as water, acid, mud, snow, quicksand, or lava) as if it was solid ground.\n\nCreatures can still take damage from surfaces that would deliver damage from corrosion or extreme temperatures, but they do not sink while moving across it.\n\nA target submerged in a liquid is moved to the surface of the liquid at a rate of 60 feet per round.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M (piece of cork)",
+          "duration": "1 hour",
+          "classes": [
+            "artificer",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "The duration increases by 1 hour for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_water-walk"
+      }
+    },
+    {
+      "source_key": "a5e-ag_web",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Web (A5E)",
+        "name_en": "Web (A5E)",
+        "text_uk": "**Area:** 20-foot cube\n**Saving Throw:** Dexterity negates\n\nThick, sticky webs fill the area, lightly obscuring it and making it difficult terrain.\n\nYou must anchor the webs between two solid masses (such as walls or trees) or layer them across a flat surface. If you don't the conjured webs collapse and at the start of your next turn the spell ends.\n\nWebs layered over a flat surface are 5 feet deep.\n\nEach creature that starts its turn in the webs or that enters them during its turn makes a Dexterity saving throw or it is restrained as long as it remains in the webs (or until the creature breaks free).\n\nA creature restrained by the webs can escape by using its action to make a Strength check against your spell save DC.\n\nAny 5-foot cube of webs exposed to fire burns away in 1 round, dealing 2d4 fire damage to any creature that starts its turn in the fire.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S, M (spiderweb)",
+          "duration": "Concentration, up to 1 hour",
+          "classes": [
+            "artificer",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 4th-level spell slot, you also summon a giant wolf spider in an unoccupied space within the web's area. When using a 6th-level spell slot, you summon up to two spiders.\n\nWhen using a 7th-level spell slot, you summon up to three spiders. The spiders are friendly to you and your companions. Roll initiative for the spiders as a group, which have their own turns. The spiders obey your verbal commands, but they disappear when the spell ends or when they leave the web's area."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_web"
+      }
+    },
+    {
+      "source_key": "a5e-ag_wind-wall",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Wind Wall (A5E)",
+        "name_en": "Wind Wall (A5E)",
+        "text_uk": "**Area:** Special\n\nA wall of strong wind rises from the ground at a point you choose. You can make the wall up to 50 feet long, 15 feet high, and 1 foot thick. You can shape the wall in any way you choose so long as it makes one continuous path along the ground.\n\nWhen the wall appears, each creature within its area makes a Strength saving throw, taking 3d8 bludgeoning damage on a failed save, or half as much damage on a successful one.\n\nThe wall keeps fog, smoke, and other gases (including creatures in gaseous form) at bay. Small or smaller flying creatures or objects can't pass through. Loose, lightweight materials brought into the area fly upward. Arrows, bolts, and other ordinary projectiles launched at targets behind the wall are deflected upward and automatically miss (larger projectiles such as boulders and siege engine attacks are unaffected).",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M (an ivory flute)",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": "The damage increases by 1d8 for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_wind-wall"
+      }
+    },
+    {
+      "source_key": "a5e-ag_zone-of-truth",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Zone of Truth (A5E)",
+        "name_en": "Zone of Truth (A5E)",
+        "text_uk": "**Area:** 15-foot sphere\n\nYou create a zone that minimizes deception. Any creature that is able to be charmed can't speak a deliberate lie while in the area.\n\nAn affected creature is aware of the spell and can choose not to speak, or it might be evasive in its communications. A creature that enters the zone for the first time on its turn or starts its turn there must make a Charisma saving throw. On a failed save, the creature takes 2d4 psychic damage when it intentionally tries to mislead or occlude important information. Each time the spell damages a creature, it makes a Deception check (DC 8 + the damage dealt) or its suffering is obvious. You know whether a creature succeeds on its saving throw",
+        "data": {
+          "level": 2,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "10 minutes",
+          "classes": [
+            "bard",
+            "cleric",
+            "paladin"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_zone-of-truth"
+      }
+    }
+  ]
+}

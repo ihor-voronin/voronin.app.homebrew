@@ -2773,6 +2773,135 @@ terms:
   variants: []
   context: Scimitar — «Шабля» (dnd), тому A5E saber — «кавалерійська шабля».
   note: a5e-tt_schooled-weapon, a5e-tt_sword-of-three-traditions
+- id: conditions.rattled
+  group: conditions
+  en: rattled (A5E)
+  uk: збентежений
+  variants: []
+  note: a5e-ag (fear-breaker, confusion, contagion, sleep, slow, power-word-stun); хвиля заклять A5E, 2026-12-05
+- id: conditions.confused-a5e
+  group: conditions
+  en: confused (A5E)
+  uk: спантеличений
+  variants: []
+  context: A5E-стан (Confusion — «Замішання», назва dnd). «спантеличення» — ефект «Confused» закляття Symbol.
+  note: a5e-tt, a5e-ag (confusion, contagion, symbol); хвиля заклять A5E, 2026-12-05
+- id: conditions.slowed
+  group: conditions
+  en: slowed (A5E)
+  uk: сповільнений
+  variants: []
+  context: Лише A5E-стан; дієслово slow down в інших пакетах — «сповільнюватися».
+  note: a5e-ag (infernal-weapon, flesh-to-stone, slow); хвиля заклять A5E, 2026-12-05
+- id: conditions.weakened
+  group: conditions
+  en: weakened (A5E)
+  uk: ослаблений
+  variants: []
+  note: a5e-ag_ray-of-enfeeblement; хвиля заклять A5E, 2026-12-05
+- id: rules.escape-dc
+  group: rules
+  en: escape DC
+  uk: КС вивільнення
+  variants: []
+  note: deepm, vom, a5e-tt, a5e-ag_forest-army, a5e-ddg_conjure-aberration («КС вивільнення — ваш КС рятівного кидка від
+    закляття»)
+- id: rules.save-halves
+  group: rules
+  en: halves (A5E spell run-in «Saving Throw:»)
+  uk: зменшує урон удвічі
+  variants:
+  - уполовинює
+  - вдвічі зменшує урон
+  context: 'Рядок на початку A5E-закляття: «**Рятівний кидок:** Спритність зменшує урон удвічі», «… зменшує урон удвічі
+    й скасовує стан «засліплений»», «… зменшує урон удвічі або скасовує стан»; X negates — «X скасовує», Special —
+    «Особливий», «Мудрість (особливий)». Область: «Сфера радіусом N футів», «Куб зі стороною N футів», «Конус N футів»,
+    «Квадрат N футів», «Радіус N футів», «Циліндр радіусом N футів і заввишки N футів», «Лінія завдовжки N футів і
+    завширшки N футів», «Особлива»; Target: Self — «**Ціль:** На себе».'
+  note: хвиля заклять A5E (tE, 2026-12-05); куб і циліндр — як тексти заклять dnd («куб зі стороною», «циліндр радіусом»)
+- id: rules.rare-spell
+  group: rules
+  en: 'Rare: <Name> (A5E rare spell version)'
+  uk: 'Рідкісне закляття: <Назва>'
+  variants: []
+  note: a5e-ddg (conjure-aberration, skeletal-hands, thunderbolt)
+- id: rules.prestige
+  group: rules
+  en: Prestige Rating; Prestige bonus (A5E)
+  uk: рейтинг престижу; бонус престижу
+  variants: []
+  note: як backgrounds.prestige-center («Центр престижу»); a5e-gpg_crown-of-the-crystal-sovereign
+- id: rules.destiny
+  group: rules
+  en: Destiny (A5E); Destiny features
+  uk: Доля; вміння Долі
+  variants: []
+  context: З великої як назва системи A5E; Dominion (доля) — «Панування». fateholder — «тримач доль».
+  note: a5e-gpg_crown-of-the-crystal-sovereign
+- id: rules.journey-activity
+  group: rules
+  en: journey activity (A5E)
+  uk: заняття в подорожі
+  variants: []
+  note: a5e-gpg_glorys-glaive
+- id: rules.squad
+  group: rules
+  en: squad (A5E)
+  uk: загін
+  variants: []
+  note: a5e-ddg_escapee-from-below, a5e-gpg_ring-of-battered-courage
+- id: rules.safe-haven
+  group: rules
+  en: safe haven (A5E rest)
+  uk: безпечний притулок
+  variants: []
+  context: shelter — «укриття».
+  note: a5e-ag_tiny-hut
+- id: rules.titanic
+  group: sizes
+  en: Titanic (A5E swarm size)
+  uk: титанічний
+  variants: []
+  note: a5e-ag_forest-army («*ТИТАНІЧНИЙ РІЙ ВЕЛИКИХ РОСЛИН*», «**Титанічний.**»)
+- id: rules.labyrinthine-recall
+  group: rules
+  en: Labyrinthine Recall (minotaur trait)
+  uk: Лабіринтова пам’ять
+  variants: []
+  note: у dnd-sheet перекладу немає (мінотавр — лише англійський compendium); a5e-ag_maze
+- id: rules.stonecunning
+  group: rules
+  en: Stonecunning (dwarf trait)
+  uk: Кам’яна кмітливість
+  variants:
+  - Знання каменю
+  note: dnd content/translations/species/names.json, content/effects/phb-2014/species.jsonl (dwarf); a5e-ddg_stonesense
+- id: rules.mithral
+  group: srd_items
+  en: mithral; mithril
+  uk: міфрил
+  variants:
+  - мітрил
+  note: dnd content/translations (міфрил 2×, мітрил 1×); a5e-tt, deepm, vom зведено
+- id: weapons_armor.a5e-properties
+  group: weapons_armor
+  en: 'A5E weapon properties: vicious; flamboyant'
+  uk: жорстока; показна
+  variants: []
+  context: Властивість зброї (жіночий рід, як «Спритна», «Дворучна»); Vicious Mockery — закляття «Злісна насмішка».
+  note: a5e-gpg (cipher-sword, glorys-glaive)
+- id: books.trials-and-treasures
+  group: books
+  en: Trials & Treasures (A5E)
+  uk: «Випробування й скарби»
+  variants: []
+  note: a5e-ag_tiny-hut («розділ 4 «Дослідження» у «Випробуваннях і скарбах»»)
+- id: monsters.a5e-conjured
+  group: monsters
+  en: blink dog; satyr; sprite; redcap; ankheg; intellect devourer; azer
+  uk: мерехтливий пес; сатир; спрайт; червоний ковпак; анкхеґ; пожирач інтелекту; азер
+  variants: []
+  note: у dnd немає (немає істот); a5e-ag (conjure-fey, conjure-woodland-beings, giant-insect), a5e-gpg, toh, a5e-tt
 spells:
 - en: Abhorrent Apparition
   uk: Огидне видіння
@@ -2811,6 +2940,9 @@ spells:
 - en: Air Wave
   uk: Повітряна хвиля
   source_key: a5e-ag_air-wave
+- en: Alarm (A5E)
+  uk: Тривога (A5E)
+  source_key: a5e-ag_alarm
 - en: Alchemical Form
   uk: Алхімічна форма
   source_key: deepm_alchemical-form
@@ -2826,6 +2958,9 @@ spells:
 - en: Alter Arrow’s Fortune
   uk: Зміна долі стріли
   source_key: deepm_alter-arrows-fortune
+- en: Alter Self (A5E)
+  uk: Зміна форми (A5E)
+  source_key: a5e-ag_alter-self
 - en: Alter Weather
   uk: Зміна погоди
   source_key: spells-that-dont-suck_alter-weather
@@ -2883,6 +3018,9 @@ spells:
 - en: Animate Greater Undead
   uk: Оживлення вищої нежиті
   source_key: deepm_animate-greater-undead
+- en: Animate Objects (A5E)
+  uk: Оживлення предметів (A5E)
+  source_key: a5e-ag_animate-objects
 - en: Animated Scroll
   uk: Оживлений сувій
   source_key: deepm_animated-scroll
@@ -2898,6 +3036,18 @@ spells:
 - en: Anticipate Weakness
   uk: Передбачення слабкості
   source_key: deepm_anticipate-weakness
+- en: Antimagic Zone
+  uk: Зона антимагії
+  source_key: a5e-ddg_antimagic-zone
+- en: Arcane Hand (A5E)
+  uk: Рука Біґбі (A5E)
+  source_key: a5e-ag_arcane-hand
+- en: Arcane Lock (A5E)
+  uk: Чарівний замок (A5E)
+  source_key: a5e-ag_arcane-lock
+- en: Arcane Mirror
+  uk: Чарівне дзеркало
+  source_key: a5e-ddg_arcane-mirror
 - en: Arcane Muscles
   uk: Чарівні м’язи
   source_key: a5e-ag_arcane-muscles
@@ -2913,6 +3063,9 @@ spells:
 - en: Arcane Wall
   uk: Чарівна стіна
   source_key: spells-that-dont-suck_arcane-wall
+- en: Arcanist's Magic Aura (A5E)
+  uk: Магічна аура Ністула (A5E)
+  source_key: a5e-ag_arcanists-magic-aura
 - en: Arcanist's Sword
   uk: Меч арканіста
   source_key: spells-that-dont-suck_arcanists-sword
@@ -2946,6 +3099,9 @@ spells:
 - en: Assemble
   uk: Складання
   source_key: spells-that-dont-suck_assemble
+- en: Augury (A5E)
+  uk: Ворожба (A5E)
+  source_key: a5e-ag_augury
 - en: Aura of Concealment
   uk: Аура приховування
   source_key: spells-that-dont-suck_aura-of-concealment
@@ -2967,21 +3123,33 @@ spells:
 - en: Avronin’s Astral Assembly
   uk: Астральне зібрання Авроніна
   source_key: deepm_avronins-astral-assembly
+- en: Awaken (A5E)
+  uk: Пробудження (A5E)
+  source_key: a5e-ag_awaken
 - en: Awaken Object
   uk: Пробудження предмета
   source_key: deepm_awaken-object
+- en: Awaken Portal
+  uk: Пробудження порталу
+  source_key: a5e-ddg_awaken-portal
 - en: Babble
   uk: Белькотіння
   source_key: toh_babble
 - en: Bad Timing
   uk: Невчасність
   source_key: deepm_bad-timing
+- en: Banishment (A5E)
+  uk: Вигнання (A5E)
+  source_key: a5e-ag_banishment
 - en: Banshee Wail
   uk: Зойк банші
   source_key: deepmx_banshee-wail
 - en: Bardo
   uk: Бардо
   source_key: wz_bardo
+- en: Barkskin (A5E)
+  uk: Дубова шкіра (A5E)
+  source_key: a5e-ag_barkskin
 - en: Batsense
   uk: Чуття кажана
   source_key: deepm_batsense
@@ -3028,6 +3196,9 @@ spells:
 - en: Bestial Fury
   uk: Звіряча лють
   source_key: deepm_bestial-fury
+- en: Bestow Curse (A5E)
+  uk: Накласти прокляття (A5E)
+  source_key: a5e-ag_bestow-curse
 - en: Betraying Bauble
   uk: Зрадлива цяцька
   source_key: toh_betraying-bauble
@@ -3063,9 +3234,15 @@ spells:
 - en: Black Swan Storm
   uk: Буря чорного лебедя
   source_key: deepm_black-swan-storm
+- en: Black Tentacles (A5E)
+  uk: Чорні щупальця Еварда (A5E)
+  source_key: a5e-ag_black-tentacles
 - en: Black Well
   uk: Чорна криниця
   source_key: deepm_black-well
+- en: Blade Barrier (A5E)
+  uk: Бар’єр лез (A5E)
+  source_key: a5e-ag_blade-barrier
 - en: Blade Burst
   uk: Вибух клинків
   source_key: spells-that-dont-suck_blade-burst
@@ -3152,6 +3329,9 @@ spells:
 - en: Blunted Edge
   uk: Затуплене лезо
   source_key: toh_blunted-edge
+- en: Blur (A5E)
+  uk: Розмиття (A5E)
+  source_key: a5e-ag_blur
 - en: Boiling Blood
   uk: Кипляча кров
   source_key: deepm_boiling-blood
@@ -3236,6 +3416,9 @@ spells:
 - en: Calm Beasts
   uk: Заспокоєння звірів
   source_key: toh_calm-beasts
+- en: Calm Emotions (A5E)
+  uk: Заспокоєння емоцій (A5E)
+  source_key: a5e-ag_calm-emotions
 - en: Calm of the Storm
   uk: Спокій бурі
   source_key: deepm_calm-of-the-storm
@@ -3266,6 +3449,9 @@ spells:
 - en: Celebration
   uk: Святкування
   source_key: deepm_celebration
+- en: Ceremony (A5E)
+  uk: Церемонія (A5E)
+  source_key: a5e-ag_ceremony
 - en: Chains of the Goddess
   uk: Ланцюги богині
   source_key: deepm_chains-of-the-goddess
@@ -3296,6 +3482,9 @@ spells:
 - en: Chronal Lance
   uk: Спис часу
   source_key: deepm_chronal-lance
+- en: Circle of Death (A5E)
+  uk: Коло смерті (A5E)
+  source_key: a5e-ag_circle-of-death
 - en: Circle of Devestation
   uk: Коло руйнування
   source_key: deepmx_circle-of-devestation
@@ -3346,6 +3535,9 @@ spells:
 - en: Cold Snap
   uk: Холодний спалах
   source_key: spells-that-dont-suck_cold-snap
+- en: Color Spray (A5E)
+  uk: Різнобарвний сплеск (A5E)
+  source_key: a5e-ag_color-spray
 - en: Command Beast
   uk: Наказ звіру
   source_key: spells-that-dont-suck_command-beast
@@ -3363,6 +3555,9 @@ spells:
   source_key: deepm_compelling-fate
   variants:
   - примусова доля
+- en: Comprehend Languages (A5E)
+  uk: Розуміння мов (A5E)
+  source_key: a5e-ag_comprehend-languages
 - en: Comprehend Wild Shape
   uk: Розуміння дикої форми
   source_key: deepm_comprehend-wild-shape
@@ -3379,12 +3574,30 @@ spells:
   source_key: deepm_confound-senses
   variants:
   - збентеження чуттів
+- en: Confusion (A5E)
+  uk: Замішання (A5E)
+  source_key: a5e-ag_confusion
+- en: Conjure Aberration
+  uk: Виклик аберації
+  source_key: a5e-ddg_conjure-aberration
+- en: Conjure Animals (A5E)
+  uk: Виклик тварин (A5E)
+  source_key: a5e-ag_conjure-animals
 - en: Conjure Beast Pack
   uk: Виклик зграї звірів
   source_key: spells-that-dont-suck_conjure-beast-pack
+- en: Conjure Celestial (A5E)
+  uk: Виклик небожителя (A5E)
+  source_key: a5e-ag_conjure-celestial
 - en: Conjure Construct
   uk: Виклик конструкта
   source_key: toh_conjure-construct
+- en: Conjure Elemental (A5E)
+  uk: Виклик елементаля (A5E)
+  source_key: a5e-ag_conjure-elemental
+- en: Conjure Fey (A5E)
+  uk: Виклик феї (A5E)
+  source_key: a5e-ag_conjure-fey
 - en: Conjure Fey Hound
   uk: Виклик гончака фей
   source_key: deepm_conjure-fey-hound
@@ -3400,6 +3613,9 @@ spells:
 - en: Conjure Manabane Swarm
   uk: Виклик манозгубного рою
   source_key: kp_conjure-manabane-swarm
+- en: Conjure Minor Elementals (A5E)
+  uk: Виклик нижчих елементалів (A5E)
+  source_key: a5e-ag_conjure-minor-elementals
 - en: Conjure Minor Fiends
   uk: Виклик дрібних дияволів
   source_key: spells-that-dont-suck_conjure-minor-fiends
@@ -3426,9 +3642,21 @@ spells:
 - en: Conjure Voidborn
   uk: Виклик породження Порожнечі
   source_key: deepm_conjure-voidborn
+- en: Conjure Woodland Beings (A5E)
+  uk: Виклик лісових істот (A5E)
+  source_key: a5e-ag_conjure-woodland-beings
 - en: Consult the Storm
   uk: Порада бурі
   source_key: deepm_consult-the-storm
+- en: Contact Other Plane (A5E)
+  uk: Контакт з іншим планом (A5E)
+  source_key: a5e-ag_contact-other-plane
+- en: Contagion (A5E)
+  uk: Зараза (A5E)
+  source_key: a5e-ag_contagion
+- en: Control Water (A5E)
+  uk: Керування водою (A5E)
+  source_key: a5e-ag_control-water
 - en: Converse With Dragon
   uk: Розмова з драконом
   source_key: deepm_converse-with-dragon
@@ -3450,12 +3678,21 @@ spells:
 - en: Costly Victory
   uk: Дорога перемога
   source_key: deepm_costly-victory
+- en: Counterspell (A5E)
+  uk: Контрзакляття (A5E)
+  source_key: a5e-ag_counterspell
+- en: Create Food and Water (A5E)
+  uk: Створення їжі та води (A5E)
+  source_key: a5e-ag_create-food-and-water
 - en: Create Ring Servant
   uk: Створення кільцевого слуги
   source_key: deepm_create-ring-servant
 - en: Create Thunderstaff
   uk: Створення громового посоха
   source_key: deepm_create-thunderstaff
+- en: Create Undead (A5E)
+  uk: Створення нежиті (A5E)
+  source_key: a5e-ag_create-undead
 - en: Creeping Ice
   uk: Повзучий лід
   source_key: deepm_creeping-ice
@@ -3535,6 +3772,9 @@ spells:
 - en: Darklight
   uk: Темне світло
   source_key: a5e-ag_darklight
+- en: Darkvision (A5E)
+  uk: Темний зір (A5E)
+  source_key: a5e-ag_darkvision
 - en: Dazzle
   uk: Засліплення
   source_key: spells-that-dont-suck_dazzle
@@ -3595,12 +3835,24 @@ spells:
 - en: Detect Dragons
   uk: Виявлення драконів
   source_key: deepm_detect-dragons
+- en: Detect Evil and Good (A5E)
+  uk: Виявлення зла та добра (A5E)
+  source_key: a5e-ag_detect-evil-and-good
 - en: Detect Hazards
   uk: Виявлення небезпек
   source_key: spells-that-dont-suck_detect-hazards
+- en: Detect Magic (A5E)
+  uk: Виявлення магії (A5E)
+  source_key: a5e-ag_detect-magic
 - en: Detect Otherworldly Influence
   uk: Виявлення потойбічного впливу
   source_key: spells-that-dont-suck_detect-otherworldly-influence
+- en: Detect Poison and Disease (A5E)
+  uk: Виявлення отрут та хвороб (A5E)
+  source_key: a5e-ag_detect-poison-and-disease
+- en: Detect Thoughts (A5E)
+  uk: Виявлення думок (A5E)
+  source_key: a5e-ag_detect-thoughts
 - en: Deva’s Wings
   uk: Крила дева
   source_key: deepm_devas-wings
@@ -3613,6 +3865,12 @@ spells:
 - en: Dimensional Shove
   uk: Вимірний поштовх
   source_key: deepm_dimensional-shove
+- en: Disguise Self (A5E)
+  uk: Маскування (A5E)
+  source_key: a5e-ag_disguise-self
+- en: Dispel Evil and Good (A5E)
+  uk: Розвіювання зла та добра (A5E)
+  source_key: a5e-ag_dispel-evil-and-good
 - en: Disquieting Gaze
   uk: Тривожний погляд
   source_key: deepm_disquieting-gaze
@@ -3687,6 +3945,9 @@ spells:
 - en: Dramatic Sting
   uk: Драматичний акорд
   source_key: a5e-ag_dramatic-sting
+- en: Dream (A5E)
+  uk: Сновидіння (A5E)
+  source_key: a5e-ag_dream
 - en: Dreamwine
   uk: Вино сновидінь
   source_key: toh_dreamwine
@@ -3784,12 +4045,18 @@ spells:
 - en: Energy Foreknowledge
   uk: Передбачення енергії
   source_key: deepm_energy-foreknowledge
+- en: Enhance Ability (A5E)
+  uk: Посилення характеристики (A5E)
+  source_key: a5e-ag_enhance-ability
 - en: Enhance Greed
   uk: Посилення жадібності
   source_key: deepm_enhance-greed
 - en: Enkindle
   uk: Розпалення
   source_key: spells-that-dont-suck_enkindle
+- en: Enlarge/Reduce (A5E)
+  uk: Збільшення/зменшення (A5E)
+  source_key: a5e-ag_enlargereduce
 - en: Enrage Architecture
   uk: Розлючення будівлі
   source_key: a5e-ag_enrage-architecture
@@ -3805,6 +4072,9 @@ spells:
 - en: Eruption
   uk: Виверження
   source_key: toh_eruption
+- en: Escape
+  uk: Втеча
+  source_key: a5e-ddg_escape
 - en: Essence Instability
   uk: Нестабільність сутності
   source_key: deepm_essence-instability
@@ -3823,6 +4093,9 @@ spells:
 - en: Exchanged Knowledge
   uk: Обмін знаннями
   source_key: wz_exchanged-knowledge
+- en: Expeditious Retreat (A5E)
+  uk: Швидкий відступ (A5E)
+  source_key: a5e-ag_expeditious-retreat
 - en: Expose Weakness
   uk: Викриття слабкості
   source_key: spells-that-dont-suck_expose-weakness
@@ -3841,6 +4114,9 @@ spells:
 - en: Extract Knowledge
   uk: Вилучення знань
   source_key: deepm_extract-knowledge
+- en: Faithful Hound (A5E)
+  uk: Вірний пес Морденкайнена (A5E)
+  source_key: a5e-ag_faithful-hound
 - en: False Death
   uk: Хибна смерть
   source_key: spells-that-dont-suck_false-death
@@ -3856,6 +4132,9 @@ spells:
 - en: Fearsome Visage
   uk: Жахливий лик
   source_key: spells-that-dont-suck_fearsome-visage
+- en: Feather Fall (A5E)
+  uk: Легкість пір’їнки (A5E)
+  source_key: a5e-ag_feather-fall
 - en: Feather Field
   uk: Пір’яне поле
   source_key: deepm_feather-field
@@ -3889,15 +4168,33 @@ spells:
 - en: Find Kin
   uk: Пошук рідні
   source_key: deepm_find-kin
+- en: Find Steed (A5E)
+  uk: Знайти скакуна (A5E)
+  source_key: a5e-ag_find-steed
 - en: Find the Flaw
   uk: Пошук вади
   source_key: deepmx_find-the-flaw
+- en: Find the Path (A5E)
+  uk: Знайти дорогу (A5E)
+  source_key: a5e-ag_find-the-path
+- en: Find Traps (A5E)
+  uk: Виявлення пасток (A5E)
+  source_key: a5e-ag_find-traps
+- en: Finger of Death (A5E)
+  uk: Смертельний дотик (A5E)
+  source_key: a5e-ag_finger-of-death
 - en: Fire Darts
   uk: Вогняні дротики
   source_key: deepm_fire-darts
+- en: Fire Shield (A5E)
+  uk: Вогняний щит (A5E)
+  source_key: a5e-ag_fire-shield
 - en: Fire Under the Tongue
   uk: Вогонь під язиком
   source_key: deepm_fire-under-the-tongue
+- en: Fireball (A5E)
+  uk: Вогняна куля (A5E)
+  source_key: a5e-ag_fireball
 - en: Fireblast
   uk: Вогняний вибух
   source_key: spells-that-dont-suck_fireblast
@@ -3916,6 +4213,9 @@ spells:
 - en: Flesh to Paper
   uk: Плоть у папір
   source_key: deepm_flesh-to-paper
+- en: Flesh to Stone (A5E)
+  uk: Плоть у камінь (A5E)
+  source_key: a5e-ag_flesh-to-stone
 - en: Flex
   uk: Напруження
   source_key: a5e-ag_flex
@@ -3925,6 +4225,9 @@ spells:
 - en: Flickering Strikes
   uk: Мерехтливі удари
   source_key: spells-that-dont-suck_flickering-strikes
+- en: Floating Disk (A5E)
+  uk: Завислий диск Тензера (A5E)
+  source_key: a5e-ag_floating-disk
 - en: Fluctuating Alignment
   uk: Мінливий світогляд
   source_key: deepm_fluctuating-alignment
@@ -3942,6 +4245,9 @@ spells:
 - en: Force Weapon
   uk: Силова зброя
   source_key: spells-that-dont-suck_force-weapon
+- en: Forcecage (A5E)
+  uk: В’язниця сили (A5E)
+  source_key: a5e-ag_forcecage
 - en: Forced Reposition
   uk: Примусове переміщення
   source_key: toh_forced-reposition
@@ -3978,6 +4284,9 @@ spells:
 - en: Fortune
   uk: Фортуна
   source_key: spells-that-dont-suck_fortune
+- en: Freedom of Movement (A5E)
+  uk: Свобода руху (A5E)
+  source_key: a5e-ag_freedom-of-movement
 - en: Freeze Blood
   uk: Замороження крові
   source_key: deepm_freeze-blood
@@ -3989,9 +4298,15 @@ spells:
   source_key: deepm_freezing-fog
   variants:
   - крижаний туман
+- en: Freezing Sphere (A5E)
+  uk: Крижана сфера Отілука (A5E)
+  source_key: a5e-ag_freezing-sphere
 - en: Frenzied Bolt
   uk: Несамовитий промінь
   source_key: deepm_frenzied-bolt
+- en: Friends (A5E)
+  uk: Друзі (A5E)
+  source_key: a5e-ag_friends
 - en: Frost Shuriken
   uk: Крижаний сюрікен
   source_key: spells-that-dont-suck_frost-shuriken
@@ -4019,12 +4334,21 @@ spells:
   uk: Буревій
   source_key: toh_gale
   note: не плутати з spells-that-dont-suck_tempest («Буря»)
+- en: Gaseous Form (A5E)
+  uk: Газоподібна форма (A5E)
+  source_key: a5e-ag_gaseous-form
 - en: Gear Barrage
   uk: Шестерінний обстріл
   source_key: deepm_gear-barrage
 - en: Gear Shield
   uk: Шестерінний щит
   source_key: deepmx_gear-shield
+- en: Geas (A5E)
+  uk: Ґеас (A5E)
+  source_key: a5e-ag_geas
+- en: Gentle Repose (A5E)
+  uk: Тихий спочинок (A5E)
+  source_key: a5e-ag_gentle-repose
 - en: Ghost Lights
   uk: Примарні вогні
   source_key: spells-that-dont-suck_ghost-lights
@@ -4034,6 +4358,9 @@ spells:
 - en: Ghoul King’s Cloak
   uk: Плащ короля гулів
   source_key: deepm_ghoul-kings-cloak
+- en: Giant Insect (A5E)
+  uk: Гігантська комаха (A5E)
+  source_key: a5e-ag_giant-insect
 - en: Gift of Azathoth
   uk: Дар Азатота
   source_key: deepmx_gift-of-azathoth
@@ -4070,12 +4397,18 @@ spells:
 - en: Glyph of Shifting
   uk: Гліф зсуву
   source_key: deepm_glyph-of-shifting
+- en: Glyph of Warding (A5E)
+  uk: Гліф захисту (A5E)
+  source_key: a5e-ag_glyph-of-warding
 - en: Goat's Hoof Charm
   uk: Оберіг козиного копита
   source_key: deepm_goats-hoof-charm
 - en: Going in Circles
   uk: Ходіння колами
   source_key: deepm_going-in-circles
+- en: Goodberry (A5E)
+  uk: Чарівна ягода (A5E)
+  source_key: a5e-ag_goodberry
 - en: Gordolay’s Pleasant Aroma
   uk: Приємний аромат Ґордолея
   source_key: deepm_gordolays-pleasant-aroma
@@ -4129,12 +4462,18 @@ spells:
 - en: Hallucination
   uk: Галюцинація
   source_key: spells-that-dont-suck_hallucination
+- en: Hallucinatory Terrain (A5E)
+  uk: Ілюзорний ландшафт (A5E)
+  source_key: a5e-ag_hallucinatory-terrain
 - en: Hamstring
   uk: Підрізання сухожилля
   source_key: deepm_hamstring
 - en: Hard Heart
   uk: Черстве серце
   source_key: deepm_hard-heart
+- en: Harm (A5E)
+  uk: Шкода (A5E)
+  source_key: a5e-ag_harm
 - en: Harmonic Resonance
   uk: Гармонійний резонанс
   source_key: a5e-ag_harmonic-resonance
@@ -4147,6 +4486,9 @@ spells:
 - en: Harsh Light of Summer’s Glare
   uk: Різке світло літнього сяйва
   source_key: deepm_harsh-light-of-summers-glare
+- en: Haste (A5E)
+  uk: Прискорення (A5E)
+  source_key: a5e-ag_haste
 - en: Heart of Dis
   uk: Серце Діса
   source_key: a5e-ag_heart-of-dis
@@ -4186,9 +4528,15 @@ spells:
 - en: Hero's Steel
   uk: Сталь героя
   source_key: deepm_heros-steel
+- en: Heroes' Feast (A5E)
+  uk: Бенкет героїв (A5E)
+  source_key: a5e-ag_heroes-feast
 - en: Hide in One’s Shadow
   uk: Сховатися у власній тіні
   source_key: deepm_hide-in-ones-shadow
+- en: Hideous Laughter (A5E)
+  uk: Жахливий сміх Таші (A5E)
+  source_key: a5e-ag_hideous-laughter
 - en: High Ground
   uk: Висота
   source_key: toh_high-ground
@@ -4233,6 +4581,9 @@ spells:
 - en: Hypnic Jerk
   uk: Гіпнічне здригання
   source_key: wz_hypnic-jerk
+- en: Hypnotic Pattern (A5E)
+  uk: Гіпнотичний візерунок (A5E)
+  source_key: a5e-ag_hypnotic-pattern
 - en: Ice Fortress
   uk: Крижана фортеця
   source_key: deepm_ice-fortress
@@ -4257,6 +4608,9 @@ spells:
 - en: Illuminate Spoor
   uk: Освітлення слідів
   source_key: deepm_illuminate-spoor
+- en: Illusory Script (A5E)
+  uk: Ілюзорний текст (A5E)
+  source_key: a5e-ag_illusory-script
 - en: Imbue Element
   uk: Наділення стихією
   source_key: spells-that-dont-suck_imbue-element
@@ -4325,6 +4679,9 @@ spells:
 - en: Invigorated Strikes
   uk: Бадьорі удари
   source_key: a5e-ag_invigorated-strikes
+- en: Invisible Object
+  uk: Невидимий предмет
+  source_key: a5e-ddg_invisible-object
 - en: Ire of the Mountain
   uk: Гнів гори
   source_key: deepm_ire-of-the-mountain
@@ -4337,6 +4694,9 @@ spells:
 - en: Irradiate
   uk: Опромінення
   source_key: spells-that-dont-suck_irradiate
+- en: Irresistible Dance (A5E)
+  uk: Непоборний танець Отто (A5E)
+  source_key: a5e-ag_irresistible-dance
 - en: Jagged Forcelance
   uk: Зубчастий спис сили
   source_key: toh_jagged-forcelance
@@ -4349,6 +4709,9 @@ spells:
 - en: Jotun's Jest
   uk: Жарт йотуна
   source_key: deepmx_jotuns-jest
+- en: Jump (A5E)
+  uk: Стрибок (A5E)
+  source_key: a5e-ag_jump
 - en: Kareef’s Entreaty
   uk: Благання Каріфа
   source_key: deepm_kareefs-entreaty
@@ -4361,6 +4724,9 @@ spells:
 - en: Kiss of the Succubus
   uk: Поцілунок суккуба
   source_key: deepm_kiss-of-the-succubus
+- en: Knock (A5E)
+  uk: Відмикання (A5E)
+  source_key: a5e-ag_knock
 - en: Kobold’s Fury
   uk: Лють кобольда
   source_key: deepm_kobolds-fury
@@ -4397,6 +4763,9 @@ spells:
 - en: Legend Killer
   uk: Убивця легенд
   source_key: deepm_legend-killer
+- en: Legend Lore (A5E)
+  uk: Знання легенд (A5E)
+  source_key: a5e-ag_legend-lore
 - en: Legion
   uk: Легіон
   source_key: deepm_legion
@@ -4418,6 +4787,9 @@ spells:
 - en: Lesser Maze
   uk: Нижчий лабіринт
   source_key: deepm_lesser-maze
+- en: Levitate (A5E)
+  uk: Левітація (A5E)
+  source_key: a5e-ag_levitate
 - en: Ley Disruption
   uk: Лей-збурення
   source_key: deepmx_ley-disruption
@@ -4525,9 +4897,18 @@ spells:
   source_key: deepm_maddening-whispers
   variants:
   - безумні шепоти
+- en: Mage Armor (A5E)
+  uk: Чарівна броня (A5E)
+  source_key: a5e-ag_mage-armor
 - en: Magic Fruit
   uk: Чарівні плоди
   source_key: spells-that-dont-suck_magic-fruit
+- en: Magic Map
+  uk: Магічна мапа
+  source_key: a5e-ddg_magic-map
+- en: Magic Mouth (A5E)
+  uk: Магічний рот (A5E)
+  source_key: a5e-ag_magic-mouth
 - en: Magic Net
   uk: Чарівна сітка
   source_key: spells-that-dont-suck_magic-net
@@ -4579,6 +4960,9 @@ spells:
 - en: Mass Freeze
   uk: Масове заморожування
   source_key: spells-that-dont-suck_mass-freeze
+- en: Mass Heal (A5E)
+  uk: Масове зцілення (A5E)
+  source_key: a5e-ag_mass-heal
 - en: Mass Hobble Mount
   uk: Масове спутування скакунів
   source_key: deepm_mass-hobble-mount
@@ -4593,9 +4977,15 @@ spells:
 - en: Maw of Needles
   uk: Паща з голок
   source_key: deepm_maw-of-needles
+- en: Maze (A5E)
+  uk: Лабіринт (A5E)
+  source_key: a5e-ag_maze
 - en: Mechanical Union
   uk: Механічне єднання
   source_key: deepmx_mechanical-union
+- en: Meld Into Stone (A5E)
+  uk: Злиття з каменем (A5E)
+  source_key: a5e-ag_meld-into-stone
 - en: Memento Mori
   uk: Пам’ятай про смерть
   source_key: deepm_memento-mori
@@ -4605,6 +4995,12 @@ spells:
 - en: Mephitic Croak
   uk: Смердюче кумкання
   source_key: deepm_mephitic-croak
+- en: Metabolic Stasis
+  uk: Метаболічний стазис
+  source_key: a5e-ddg_metabolic-stasis
+- en: Meteor Swarm (A5E)
+  uk: Метеоритний дощ (A5E)
+  source_key: a5e-ag_meteor-swarm
 - en: Mind Exchange
   uk: Обмін розумами
   source_key: deepm_mind-exchange
@@ -4623,6 +5019,9 @@ spells:
 - en: Mire
   uk: Драговина
   source_key: deepm_mire
+- en: Mirror Image (A5E)
+  uk: Дзеркальне відображення (A5E)
+  source_key: a5e-ag_mirror-image
 - en: Mirror Realm
   uk: Дзеркальне царство
   source_key: wz_mirror-realm
@@ -4637,6 +5036,9 @@ spells:
 - en: Misfortune
   uk: Нещастя
   source_key: spells-that-dont-suck_misfortune
+- en: Mislead (A5E)
+  uk: Обман (A5E)
+  source_key: a5e-ag_mislead
 - en: Misstep
   uk: Хибний крок
   source_key: deepm_misstep
@@ -4755,6 +5157,9 @@ spells:
 - en: Paragon of Chaos
   uk: Взірець хаосу
   source_key: deepm_paragon-of-chaos
+- en: Pass Without Trace (A5E)
+  uk: Пройти без сліду (A5E)
+  source_key: a5e-ag_pass-without-trace
 - en: Pendulum
   uk: Маятник
   source_key: deepm_pendulum
@@ -4773,6 +5178,9 @@ spells:
 - en: Phantasmal Horror
   uk: Фантасмальний жах
   source_key: spells-that-dont-suck_phantasmal-horror
+- en: Phantasmal Killer (A5E)
+  uk: Примарний убивця (A5E)
+  source_key: a5e-ag_phantasmal-killer
 - en: Phantasmal Nightmares
   uk: Фантасмальні кошмари
   source_key: spells-that-dont-suck_phantasmal-nightmares
@@ -4794,6 +5202,9 @@ spells:
 - en: Pitfall
   uk: Яма-пастка
   source_key: deepm_pitfall
+- en: Plane Shift (A5E)
+  uk: Переміщення між планами (A5E)
+  source_key: a5e-ag_plane-shift
 - en: Poison Fang
   uk: Отруйне ікло
   source_key: spells-that-dont-suck_poison-fang
@@ -4815,6 +5226,9 @@ spells:
 - en: Power Word Fling
   uk: 'Слово сили: кидок'
   source_key: toh_power-word-fling
+- en: Power Word Kill (A5E)
+  uk: 'Слово сили: смерть (A5E)'
+  source_key: a5e-ag_power-word-kill
 - en: Power Word Kneel
   uk: 'Слово сили: навколішки'
   source_key: deepm_power-word-kneel
@@ -4827,9 +5241,15 @@ spells:
 - en: Power Word Restore
   uk: 'Слово сили: відновлення'
   source_key: deepmx_power-word-restore
+- en: Power Word Stun (A5E)
+  uk: 'Слово сили: приголомшення (A5E)'
+  source_key: a5e-ag_power-word-stun
 - en: Pratfall
   uk: Конфуз
   source_key: wz_pratfall
+- en: Prestidigitation (A5E)
+  uk: Дрібні чари (A5E)
+  source_key: a5e-ag_prestidigitation
 - en: Primal Infusion
   uk: Первісне вливання
   source_key: deepm_primal-infusion
@@ -4839,6 +5259,12 @@ spells:
 - en: Prismatic Ray
   uk: Призматичний промінь
   source_key: deepm_prismatic-ray
+- en: Prismatic Spray (A5E)
+  uk: Призматичний промінь (A5E)
+  source_key: a5e-ag_prismatic-spray
+- en: Protection from Energy (A5E)
+  uk: Захист від енергії (A5E)
+  source_key: a5e-ag_protection-from-energy
 - en: Protection from the Void
   uk: Захист від Порожнечі
   source_key: deepm_protection-from-the-void
@@ -4859,6 +5285,9 @@ spells:
   source_key: deepm_pummelstone
   variants:
   - камінний кулак
+- en: Purify Food and Drink (A5E)
+  uk: Очищення їжі та напоїв (A5E)
+  source_key: a5e-ag_purify-food-and-drink
 - en: Putrescent Faerie Circle
   uk: Гнилісне коло фей
   source_key: wz_putrescent-faerie-circle
@@ -4891,12 +5320,21 @@ spells:
 - en: Rain of Fire
   uk: Вогняний дощ
   source_key: spells-that-dont-suck_rain-of-fire
+- en: Raise Dead (A5E)
+  uk: Воскресіння мертвих (A5E)
+  source_key: a5e-ag_raise-dead
 - en: Raise Hell
   uk: Влаштувати пекло
   source_key: a5e-ag_raise-hell
+- en: Ravaging Roots
+  uk: Нищівне коріння
+  source_key: a5e-ddg_ravaging-roots
 - en: Ray of Alchemical Negation
   uk: Промінь алхімічного заперечення
   source_key: deepm_ray-of-alchemical-negation
+- en: Ray of Enfeeblement (A5E)
+  uk: Промінь слабкості (A5E)
+  source_key: a5e-ag_ray-of-enfeeblement
 - en: Ray of Life Suppression
   uk: Промінь пригнічення життя
   source_key: deepm_ray-of-life-suppression
@@ -4927,6 +5365,9 @@ spells:
 - en: Rejuvenation
   uk: Омолодження
   source_key: spells-that-dont-suck_rejuvenation
+- en: Remove Curse (A5E)
+  uk: Зняття прокляття (A5E)
+  source_key: a5e-ag_remove-curse
 - en: Remove Insulation
   uk: Зняття ізоляції
   source_key: wz_remove-insulation
@@ -4945,6 +5386,9 @@ spells:
 - en: Reset Red Portal
   uk: Перенаправлення Червоного порталу
   source_key: kp_reset-red-portal
+- en: Resilient Sphere (A5E)
+  uk: Стійка сфера Отілука (A5E)
+  source_key: a5e-ag_resilient-sphere
 - en: Retribution
   uk: Відплата
   source_key: toh_retribution
@@ -4992,6 +5436,9 @@ spells:
 - en: Rolling Thunder
   uk: Розкотистий грім
   source_key: deepm_rolling-thunder
+- en: Rope Trick (A5E)
+  uk: Мотузковий трюк (A5E)
+  source_key: a5e-ag_rope-trick
 - en: Rot
   uk: Гниль
   source_key: spells-that-dont-suck_rot
@@ -5160,6 +5607,9 @@ spells:
 - en: Sheen of Ice
   uk: Блиск криги
   source_key: deepm_sheen-of-ice
+- en: Shield of Faith (A5E)
+  uk: Щит віри (A5E)
+  source_key: a5e-ag_shield-of-faith
 - en: Shield of Star and Shadow
   uk: Щит зірок і тіні
   source_key: deepmx_shield-of-star-and-shadow
@@ -5190,21 +5640,33 @@ spells:
 - en: Silvershout
   uk: Срібний крик
   source_key: toh_silvershout
+- en: Simulacrum (A5E)
+  uk: Симулякр (A5E)
+  source_key: a5e-ag_simulacrum
 - en: Siphon Life
   uk: Відкачування життя
   source_key: spells-that-dont-suck_siphon-life
 - en: Sir Mittinz’s Move Curse
   uk: Прокляття переміщення сера Міттінза
   source_key: deepm_sir-mittinzs-move-curse
+- en: Skeletal Hands
+  uk: Кістляві руки
+  source_key: a5e-ddg_skeletal-hands
 - en: Skull Road
   uk: Дорога черепів
   source_key: wz_skull-road
 - en: Sky Omen
   uk: Небесна ознака
   source_key: spells-that-dont-suck_sky-omen
+- en: Sleep (A5E)
+  uk: Сон (A5E)
+  source_key: a5e-ag_sleep
 - en: Sleep of the Deep
   uk: Сон глибин
   source_key: deepm_sleep-of-the-deep
+- en: Sleet Storm (A5E)
+  uk: Буря з мокрим снігом (A5E)
+  source_key: a5e-ag_sleet-storm
 - en: Slippery Fingers
   uk: Слизькі пальці
   source_key: deepm_slippery-fingers
@@ -5215,6 +5677,9 @@ spells:
   - ковзання
   context: «ковзання» — помилка лише як назва закляття Slither. Skating, glide («Зілля ковзання», «Сандалі піщаного ковзання»,
     «Зимове ковзання», «Кам’яне ковзання») — правильно.
+- en: Slow (A5E)
+  uk: Сповільнення (A5E)
+  source_key: a5e-ag_slow
 - en: Smelting Blast
   uk: Плавильний розряд
   source_key: toh_smelting-blast
@@ -5275,6 +5740,9 @@ spells:
 - en: Sphere of Order
   uk: Сфера порядку
   source_key: deepmx_sphere-of-order
+- en: Spider Climb (A5E)
+  uk: Павуче лазіння (A5E)
+  source_key: a5e-ag_spider-climb
 - en: Spiked Barricade
   uk: Барикада з шипів
   source_key: toh_spiked-barricade
@@ -5287,6 +5755,9 @@ spells:
 - en: Spire of Stone
   uk: Кам’яний шпиль
   source_key: deepmx_spire-of-stone
+- en: Spirit Guardians (A5E)
+  uk: Духовні охоронці (A5E)
+  source_key: a5e-ag_spirit-guardians
 - en: Spirit Remnant
   uk: Залишок духу
   source_key: spells-that-dont-suck_spirit-remnant
@@ -5344,6 +5815,9 @@ spells:
 - en: Stinging Insects
   uk: Жальні комахи
   source_key: spells-that-dont-suck_stinging-insects
+- en: Stinking Cloud (A5E)
+  uk: Смердюча хмара (A5E)
+  source_key: a5e-ag_stinking-cloud
 - en: Stone Aegis
   uk: Кам’яна егіда
   source_key: toh_stone-aegis
@@ -5353,6 +5827,15 @@ spells:
 - en: Stone Pact
   uk: Кам’яна угода
   source_key: spells-that-dont-suck_stone-pact
+- en: Stone Shape (A5E)
+  uk: Формування каменю (A5E)
+  source_key: a5e-ag_stone-shape
+- en: Stonesense
+  uk: Чуття каменю
+  source_key: a5e-ddg_stonesense
+- en: Stoneskin (A5E)
+  uk: Кам’яна шкіра (A5E)
+  source_key: a5e-ag_stoneskin
 - en: Storm Kick
   uk: Грозовий удар ногою
   source_key: a5e-ag_storm-kick
@@ -5383,6 +5866,9 @@ spells:
 - en: Sudden Stampede
   uk: Раптовий тупіт копит
   source_key: toh_sudden-stampede
+- en: Suggestion (A5E)
+  uk: Навіювання (A5E)
+  source_key: a5e-ag_suggestion
 - en: Summon Animal Spirit
   uk: Виклик духа звіра
   source_key: spells-that-dont-suck_summon-animal-spirit
@@ -5404,6 +5890,12 @@ spells:
 - en: Summon Star
   uk: Виклик зорі
   source_key: deepm_summon-star
+- en: Sunbeam (A5E)
+  uk: Сонячний промінь (A5E)
+  source_key: a5e-ag_sunbeam
+- en: Sunburst (A5E)
+  uk: Сонячний спалах (A5E)
+  source_key: a5e-ag_sunburst
 - en: Suppress Regeneration
   uk: Придушення регенерації
   source_key: wz_suppress-regeneration
@@ -5413,6 +5905,9 @@ spells:
 - en: Surprise Blessing
   uk: Несподіване благословення
   source_key: deepm_surprise-blessing
+- en: Symbol (A5E)
+  uk: Символ (A5E)
+  source_key: a5e-ag_symbol
 - en: Symbol of Resilience
   uk: Символ стійкості
   source_key: spells-that-dont-suck_symbol-of-resilience
@@ -5434,6 +5929,15 @@ spells:
 - en: Tearful Sonnet
   uk: Плаксивий сонет
   source_key: a5e-ag_tearful-sonnet
+- en: Telekinesis (A5E)
+  uk: Телекінез (A5E)
+  source_key: a5e-ag_telekinesis
+- en: Telepathic Bond (A5E)
+  uk: Телепатичний зв’язок Рарі (A5E)
+  source_key: a5e-ag_telepathic-bond
+- en: Teleport (A5E)
+  uk: Телепортація (A5E)
+  source_key: a5e-ag_teleport
 - en: Tempest
   uk: Буря
   source_key: spells-that-dont-suck_tempest
@@ -5462,6 +5966,9 @@ spells:
 - en: Thunder Burst
   uk: Громовий вибух
   source_key: spells-that-dont-suck_thunder-burst
+- en: Thunderbolt
+  uk: Громовиця
+  source_key: a5e-ddg_thunderbolt
 - en: Thunderous Charge
   uk: Громовий натиск
   source_key: deepm_thunderous-charge
@@ -5504,6 +6011,9 @@ spells:
 - en: Timely Distraction
   uk: Вчасне відволікання
   source_key: deepm_timely-distraction
+- en: Tiny Hut (A5E)
+  uk: Крихітний намет Леомунда (A5E)
+  source_key: a5e-ag_tiny-hut
 - en: Tireless
   uk: Невтомність
   source_key: deepm_tireless
@@ -5549,6 +6059,9 @@ spells:
 - en: Tree Speak
   uk: Розмова з деревом
   source_key: deepm_tree-speak
+- en: Tree Stride (A5E)
+  uk: Крок крізь дерева (A5E)
+  source_key: a5e-ag_tree-stride
 - en: Trench
   uk: Рів
   source_key: deepm_trench
@@ -5561,6 +6074,9 @@ spells:
 - en: Trollish Charge
   uk: Тролячий натиск
   source_key: toh_trollish-charge
+- en: True Resurrection (A5E)
+  uk: Істинне воскресіння (A5E)
+  source_key: a5e-ag_true-resurrection
 - en: Twist the Skein
   uk: Скручування пасма
   source_key: deepm_twist-the-skein
@@ -5597,6 +6113,9 @@ spells:
 - en: Unluck On That
   uk: Невдача на це
   source_key: deepm_unluck-on-that
+- en: Unseen Servant (A5E)
+  uk: Невидимий слуга (A5E)
+  source_key: a5e-ag_unseen-servant
 - en: Unseen Strangler
   uk: Невидимий душитель
   source_key: deepm_unseen-strangler
@@ -5609,6 +6128,9 @@ spells:
 - en: Venomous Succor
   uk: Отруйне полегшення
   source_key: a5e-ag_venomous-succor
+- en: Vicious Mockery (A5E)
+  uk: Злісна насмішка (A5E)
+  source_key: a5e-ag_vicious-mockery
 - en: Vine Carpet
   uk: Килим із лози
   source_key: toh_vine-carpet
@@ -5655,12 +6177,18 @@ spells:
 - en: Wall of Flesh
   uk: Стіна плоті
   source_key: a5e-ag_wall-of-flesh
+- en: Wall of Force (A5E)
+  uk: Стіна сили (A5E)
+  source_key: a5e-ag_wall-of-force
 - en: Wall of Time
   uk: Стіна часу
   source_key: deepm_wall-of-time
 - en: War Horn
   uk: Бойовий ріг
   source_key: toh_war-horn
+- en: Warding Bond (A5E)
+  uk: Захисний зв’язок (A5E)
+  source_key: a5e-ag_warding-bond
 - en: Warding Sigil
   uk: Захисна печатка
   source_key: spells-that-dont-suck_warding-sigil
@@ -5675,6 +6203,9 @@ spells:
 - en: Warrior's Instincts
   uk: Інстинкти воїна
   source_key: a5e-ag_warriors-instincts
+- en: Water Walk (A5E)
+  uk: Ходіння по воді (A5E)
+  source_key: a5e-ag_water-walk
 - en: Water Wall
   uk: Водяна стіна
   source_key: spells-that-dont-suck_water-wall
@@ -5684,6 +6215,9 @@ spells:
 - en: Weapon of Blood
   uk: Зброя з крові
   source_key: deepm_weapon-of-blood
+- en: Web (A5E)
+  uk: Павутиння (A5E)
+  source_key: a5e-ag_web
 - en: Weiler’s Ward
   uk: Захист Вайлера
   source_key: deepm_weilers-ward
@@ -5726,6 +6260,9 @@ spells:
 - en: Wind Up
   uk: Накрутка
   source_key: a5e-ag_wind-up
+- en: Wind Wall (A5E)
+  uk: Стіна вітру (A5E)
+  source_key: a5e-ag_wind-wall
 - en: Winding Key
   uk: Заводний ключ
   source_key: deepmx_winding-key
@@ -5779,6 +6316,9 @@ spells:
 - en: Yellow Sign
   uk: Жовтий знак
   source_key: deepm_yellow-sign
+- en: Zone of Truth (A5E)
+  uk: Зона істини (A5E)
+  source_key: a5e-ag_zone-of-truth
 - en: Zymurgic Aura
   uk: Аура бродіння
   source_key: wz_zymurgic-aura
@@ -5794,7 +6334,7 @@ dnd_spells:
   referenced: 3
 - en: Alter Self
   uk: Зміна форми
-  referenced: 5
+  referenced: 6
 - en: Animal Friendship
   uk: Дружба з тваринами
   referenced: 2
@@ -5803,22 +6343,22 @@ dnd_spells:
   referenced: 2
 - en: Animate Dead
   uk: Оживлення мертвих
-  referenced: 2
+  referenced: 3
 - en: Animate Objects
   uk: Оживлення предметів
-  referenced: 4
+  referenced: 6
 - en: Antilife Shell
   uk: Антижиттєвий бар’єр
   referenced: 1
 - en: Antimagic Field
   uk: Поле антимагії
-  referenced: 0
+  referenced: 1
 - en: Arcane Eye
   uk: Таємне око
   referenced: 1
 - en: Arcane Lock
   uk: Чарівний замок
-  referenced: 17
+  referenced: 19
 - en: Astral Projection
   uk: Астральна проекція
   referenced: 1
@@ -5839,9 +6379,12 @@ dnd_spells:
   referenced: 3
 - en: Bestow Curse
   uk: Накласти прокляття
-  referenced: 8
+  referenced: 10
 - en: Bigby’s Hand
   uk: Рука Біґбі
+  referenced: 2
+- en: Blade Barrier
+  uk: Бар’єр лез
   referenced: 1
 - en: Bless
   uk: Благословення
@@ -5869,7 +6412,7 @@ dnd_spells:
   referenced: 2
 - en: Calm Emotions
   uk: Заспокоєння емоцій
-  referenced: 4
+  referenced: 5
 - en: Charm Monster
   uk: Зачарування чудовиська
   referenced: 1
@@ -5881,16 +6424,16 @@ dnd_spells:
   referenced: 5
 - en: Circle of Death
   uk: Коло смерті
-  referenced: 2
+  referenced: 3
 - en: Clairvoyance
   uk: Ясновидіння
-  referenced: 3
+  referenced: 4
 - en: Cloudkill
   uk: Смертельна хмара
   referenced: 6
 - en: Color Spray
   uk: Різнобарвний сплеск
-  referenced: 3
+  referenced: 4
 - en: Command
   uk: Наказ
   referenced: 3
@@ -5899,7 +6442,7 @@ dnd_spells:
   referenced: 4
 - en: Comprehend Languages
   uk: Розуміння мов
-  referenced: 5
+  referenced: 6
 - en: Compulsion
   uk: Примус
   referenced: 1
@@ -5911,22 +6454,25 @@ dnd_spells:
   referenced: 8
 - en: Conjure Animals
   uk: Виклик тварин
-  referenced: 8
+  referenced: 9
+- en: Conjure Celestial
+  uk: Виклик небожителя
+  referenced: 1
 - en: Conjure Elemental
   uk: Виклик елементаля
-  referenced: 6
+  referenced: 7
 - en: Conjure Fey
   uk: Виклик феї
-  referenced: 0
+  referenced: 1
 - en: Conjure Minor Elementals
   uk: Виклик нижчих елементалів
-  referenced: 3
+  referenced: 4
 - en: Conjure Woodland Beings
   uk: Виклик лісових істот
-  referenced: 3
+  referenced: 4
 - en: Contact Other Plane
   uk: Контакт з іншим планом
-  referenced: 1
+  referenced: 2
 - en: Contagion
   uk: Зараза
   referenced: 4
@@ -5935,7 +6481,7 @@ dnd_spells:
   referenced: 1
 - en: Control Water
   uk: Керування водою
-  referenced: 3
+  referenced: 4
 - en: Control Weather
   uk: Керування погодою
   referenced: 4
@@ -5944,10 +6490,10 @@ dnd_spells:
   referenced: 2
 - en: Create Food and Water
   uk: Створення їжі та води
-  referenced: 1
+  referenced: 2
 - en: Create Undead
   uk: Створення нежиті
-  referenced: 2
+  referenced: 3
 - en: Creation
   uk: Створення
   referenced: 2
@@ -5977,31 +6523,31 @@ dnd_spells:
   referenced: 1
 - en: Detect Evil and Good
   uk: Виявлення зла та добра
-  referenced: 3
+  referenced: 4
 - en: Detect Magic
   uk: Виявлення магії
-  referenced: 15
+  referenced: 16
 - en: Detect Poison and Disease
   uk: Виявлення отрут та хвороб
-  referenced: 7
+  referenced: 8
 - en: Detect Thoughts
   uk: Виявлення думок
-  referenced: 10
+  referenced: 11
 - en: Dimension Door
   uk: Двері вимірів
   referenced: 12
 - en: Disguise Self
   uk: Маскування
-  referenced: 5
+  referenced: 6
 - en: Disintegrate
   uk: Розпад
   referenced: 9
 - en: Dispel Evil and Good
   uk: Розвіювання зла та добра
-  referenced: 3
+  referenced: 4
 - en: Dispel Magic
   uk: Розвіювання магії
-  referenced: 28
+  referenced: 32
 - en: Divination
   uk: Ворожіння
   referenced: 15
@@ -6034,10 +6580,10 @@ dnd_spells:
   referenced: 4
 - en: Enhance Ability
   uk: Посилення характеристики
-  referenced: 1
+  referenced: 2
 - en: Enlarge/Reduce
   uk: Збільшення/зменшення
-  referenced: 8
+  referenced: 9
 - en: Entangle
   uk: Сплутування
   referenced: 6
@@ -6046,10 +6592,10 @@ dnd_spells:
   referenced: 3
 - en: Evard’s Black Tentacles
   uk: Чорні щупальця Еварда
-  referenced: 5
+  referenced: 6
 - en: Expeditious Retreat
   uk: Швидкий відступ
-  referenced: 1
+  referenced: 2
 - en: Fabricate
   uk: Виготовлення
   referenced: 1
@@ -6064,15 +6610,27 @@ dnd_spells:
   referenced: 5
 - en: Feather Fall
   uk: Легкість пір’їнки
-  referenced: 5
+  referenced: 6
 - en: Find Familiar
   uk: Знайти фамільяра
   referenced: 8
+- en: Find Steed
+  uk: Знайти скакуна
+  referenced: 1
+- en: Find Traps
+  uk: Виявлення пасток
+  referenced: 1
 - en: Find the Path
   uk: Знайти дорогу
-  referenced: 2
+  referenced: 3
+- en: Finger of Death
+  uk: Смертельний дотик
+  referenced: 1
 - en: Fire Bolt
   uk: Вогняна стріла
+  referenced: 1
+- en: Fire Shield
+  uk: Вогняний щит
   referenced: 1
 - en: Fireball
   uk: Вогняна куля
@@ -6090,7 +6648,7 @@ dnd_spells:
   - палаюча сфера
 - en: Flesh to Stone
   uk: Плоть у камінь
-  referenced: 1
+  referenced: 2
 - en: Fly
   uk: Політ
   referenced: 6
@@ -6102,13 +6660,13 @@ dnd_spells:
   referenced: 2
 - en: Freedom of Movement
   uk: Свобода руху
-  referenced: 7
+  referenced: 8
 - en: Frostbite
   uk: Обмороження
   referenced: 1
 - en: Gaseous Form
   uk: Газоподібна форма
-  referenced: 2
+  referenced: 3
 - en: Gate
   uk: Брама
   referenced: 4
@@ -6117,13 +6675,13 @@ dnd_spells:
   referenced: 4
 - en: Gentle Repose
   uk: Тихий спочинок
-  referenced: 10
+  referenced: 11
 - en: Giant Insect
   uk: Гігантська комаха
-  referenced: 5
+  referenced: 6
 - en: Glyph of Warding
   uk: Гліф захисту
-  referenced: 3
+  referenced: 5
 - en: Goodberry
   uk: Чарівна ягода
   referenced: 7
@@ -6138,7 +6696,7 @@ dnd_spells:
   referenced: 2
 - en: Greater Restoration
   uk: Вище відновлення
-  referenced: 30
+  referenced: 33
 - en: Guardian of Faith
   uk: Охоронець віри
   referenced: 2
@@ -6156,7 +6714,7 @@ dnd_spells:
   referenced: 3
 - en: Hallucinatory Terrain
   uk: Ілюзорний ландшафт
-  referenced: 2
+  referenced: 3
 - en: Harm
   uk: Шкода
   referenced: 2
@@ -6174,7 +6732,7 @@ dnd_spells:
   referenced: 1
 - en: Heroes’ Feast
   uk: Бенкет героїв
-  referenced: 1
+  referenced: 2
   variants:
   - героїчний бенкет
 - en: Heroism
@@ -6188,7 +6746,7 @@ dnd_spells:
   referenced: 6
 - en: Hypnotic Pattern
   uk: Гіпнотичний візерунок
-  referenced: 5
+  referenced: 6
 - en: Ice Storm
   uk: Крижана буря
   referenced: 5
@@ -6200,7 +6758,7 @@ dnd_spells:
   referenced: 0
 - en: Illusory Script
   uk: Ілюзорний текст
-  referenced: 1
+  referenced: 2
 - en: Inflict Wounds
   uk: Завдати ран
   referenced: 3
@@ -6209,7 +6767,7 @@ dnd_spells:
   referenced: 4
 - en: Invisibility
   uk: Невидимість
-  referenced: 8
+  referenced: 9
 - en: Invulnerability
   uk: Невразливість
   referenced: 1
@@ -6218,13 +6776,13 @@ dnd_spells:
   referenced: 4
 - en: Knock
   uk: Відмикання
-  referenced: 19
+  referenced: 22
 - en: Legend Lore
   uk: Знання легенд
-  referenced: 2
+  referenced: 4
 - en: Leomund’s Tiny Hut
   uk: Крихітний намет Леомунда
-  referenced: 1
+  referenced: 2
 - en: Lesser Restoration
   uk: Менше відновлення
   referenced: 12
@@ -6254,7 +6812,7 @@ dnd_spells:
   referenced: 3
 - en: Mage Armor
   uk: Чарівна броня
-  referenced: 3
+  referenced: 4
 - en: Mage Hand
   uk: Магічна рука
   referenced: 4
@@ -6266,7 +6824,7 @@ dnd_spells:
   referenced: 7
 - en: Magic Mouth
   uk: Магічний рот
-  referenced: 3
+  referenced: 4
   variants:
   - чарівні вуста
 - en: Magic Stone
@@ -6280,7 +6838,7 @@ dnd_spells:
   referenced: 2
 - en: Mass Heal
   uk: Масове зцілення
-  referenced: 1
+  referenced: 2
 - en: Maze
   uk: Лабіринт
   referenced: 4
@@ -6298,13 +6856,13 @@ dnd_spells:
   referenced: 5
 - en: Meteor Swarm
   uk: Метеоритний дощ
-  referenced: 1
+  referenced: 2
 - en: Minor Illusion
   uk: Мала ілюзія
   referenced: 3
 - en: Mirror Image
   uk: Дзеркальне відображення
-  referenced: 3
+  referenced: 4
 - en: Mislead
   uk: Обман
   referenced: 2
@@ -6322,22 +6880,31 @@ dnd_spells:
   referenced: 1
 - en: Mordenkainen’s Faithful Hound
   uk: Вірний пес Морденкайнена
-  referenced: 1
+  referenced: 2
 - en: Nondetection
   uk: Невиявлення
   referenced: 4
+- en: Nystul’s Magic Aura
+  uk: Магічна аура Ністула
+  referenced: 1
 - en: Otiluke’s Freezing Sphere
   uk: Крижана сфера Отілука
-  referenced: 2
+  referenced: 3
+- en: Otiluke’s Resilient Sphere
+  uk: Стійка сфера Отілука
+  referenced: 1
 - en: Otto’s Irresistible Dance
   uk: Непоборний танець Отто
-  referenced: 1
+  referenced: 2
 - en: Pass without Trace
   uk: Пройти без сліду
   referenced: 5
 - en: Passwall
   uk: Прохід у стіні
   referenced: 3
+- en: Phantasmal Killer
+  uk: Примарний убивця
+  referenced: 1
 - en: Phantom Steed
   uk: Примарний кінь
   referenced: 1
@@ -6346,7 +6913,7 @@ dnd_spells:
   referenced: 1
 - en: Plane Shift
   uk: Переміщення між планами
-  referenced: 6
+  referenced: 7
 - en: Plant Growth
   uk: Ріст рослин
   referenced: 1
@@ -6356,33 +6923,42 @@ dnd_spells:
 - en: Polymorph
   uk: Перевтілення
   referenced: 27
+- en: Power Word Kill
+  uk: 'Слово сили: смерть'
+  referenced: 1
+- en: Power Word Stun
+  uk: 'Слово сили: приголомшення'
+  referenced: 1
 - en: Prestidigitation
   uk: Дрібні чари
   referenced: 2
 - en: Prismatic Spray
   uk: Призматичний промінь
-  referenced: 1
+  referenced: 2
 - en: Produce Flame
   uk: Створення вогню
   referenced: 2
 - en: Protection from Energy
   uk: Захист від енергії
-  referenced: 5
+  referenced: 6
 - en: Protection from Evil and Good
   uk: Захист від зла та добра
   referenced: 18
 - en: Protection from Poison
   uk: Захист від отрути
   referenced: 10
+- en: Purify Food and Drink
+  uk: Очищення їжі та напоїв
+  referenced: 1
 - en: Raise Dead
   uk: Воскресіння мертвих
-  referenced: 7
+  referenced: 8
 - en: Rary’s Telepathic Bond
   uk: Телепатичний зв’язок Рарі
-  referenced: 2
+  referenced: 3
 - en: Ray of Enfeeblement
   uk: Промінь слабкості
-  referenced: 3
+  referenced: 4
 - en: Ray of Frost
   uk: Морозний промінь
   referenced: 5
@@ -6397,7 +6973,7 @@ dnd_spells:
   referenced: 2
 - en: Remove Curse
   uk: Зняття прокляття
-  referenced: 28
+  referenced: 33
 - en: Resistance
   uk: Опір
   referenced: 3
@@ -6412,7 +6988,7 @@ dnd_spells:
   referenced: 5
 - en: Rope Trick
   uk: Мотузковий трюк
-  referenced: 3
+  referenced: 4
 - en: Sacred Flame
   uk: Священне полум’я
   referenced: 2
@@ -6424,13 +7000,13 @@ dnd_spells:
   referenced: 4
 - en: Scrying
   uk: Спостереження
-  referenced: 8
+  referenced: 9
 - en: See Invisibility
   uk: Бачення невидимого
   referenced: 2
 - en: Seeming
   uk: Удавана зовнішність
-  referenced: 1
+  referenced: 2
 - en: Sending
   uk: Послання
   referenced: 4
@@ -6445,7 +7021,7 @@ dnd_spells:
   referenced: 2
 - en: Shield of Faith
   uk: Щит віри
-  referenced: 3
+  referenced: 4
 - en: Shillelagh
   uk: Дубинка
   referenced: 8
@@ -6466,7 +7042,7 @@ dnd_spells:
   referenced: 5
 - en: Sleet Storm
   uk: Буря з мокрим снігом
-  referenced: 4
+  referenced: 5
 - en: Slow
   uk: Сповільнення
   referenced: 5
@@ -6486,22 +7062,22 @@ dnd_spells:
   referenced: 8
 - en: Spider Climb
   uk: Павуче лазіння
-  referenced: 4
+  referenced: 5
 - en: Spike Growth
   uk: Ріст шипів
   referenced: 5
 - en: Spirit Guardians
   uk: Духовні охоронці
-  referenced: 3
+  referenced: 4
 - en: Spiritual Weapon
   uk: Духовна зброя
   referenced: 1
 - en: Stinking Cloud
   uk: Смердюча хмара
-  referenced: 3
+  referenced: 4
 - en: Stone Shape
   uk: Формування каменю
-  referenced: 4
+  referenced: 5
 - en: Stoneskin
   uk: Кам’яна шкіра
   referenced: 4
@@ -6516,10 +7092,10 @@ dnd_spells:
   referenced: 1
 - en: Symbol
   uk: Символ
-  referenced: 1
+  referenced: 3
 - en: Tasha’s Hideous Laughter
   uk: Жахливий сміх Таші
-  referenced: 4
+  referenced: 5
 - en: Telekinesis
   uk: Телекінез
   referenced: 3
@@ -6531,7 +7107,7 @@ dnd_spells:
   referenced: 1
 - en: Tenser’s Floating Disk
   uk: Завислий диск Тензера
-  referenced: 2
+  referenced: 3
   variants:
   - літаючий диск Тензера
   note: referenced пораховано вручну (item/vom-022, item/vom-023; англійською там «floating disk»).
@@ -6549,12 +7125,12 @@ dnd_spells:
   referenced: 2
 - en: Tree Stride
   uk: Крок крізь дерева
-  referenced: 4
+  referenced: 5
   variants:
   - хода деревами
 - en: True Resurrection
   uk: Істинне воскресіння
-  referenced: 10
+  referenced: 11
 - en: True Seeing
   uk: Істинне бачення
   referenced: 5
@@ -6563,22 +7139,22 @@ dnd_spells:
   referenced: 4
 - en: Unseen Servant
   uk: Невидимий слуга
-  referenced: 1
+  referenced: 2
 - en: Vampiric Touch
   uk: Вампірський дотик
   referenced: 1
 - en: Vicious Mockery
   uk: Злісна насмішка
-  referenced: 5
+  referenced: 6
 - en: Wall of Fire
   uk: Стіна вогню
   referenced: 4
 - en: Wall of Force
   uk: Стіна сили
-  referenced: 4
+  referenced: 5
 - en: Wall of Ice
   uk: Стіна льоду
-  referenced: 1
+  referenced: 2
 - en: Wall of Light
   uk: Стіна світла
   referenced: 0
@@ -6591,12 +7167,15 @@ dnd_spells:
 - en: Wall of Water
   uk: Стіна води
   referenced: 0
+- en: Warding Bond
+  uk: Захисний зв’язок
+  referenced: 1
 - en: Water Breathing
   uk: Дихання під водою
   referenced: 3
 - en: Water Walk
   uk: Ходіння по воді
-  referenced: 2
+  referenced: 3
 - en: Web
   uk: Павутиння
   referenced: 3
@@ -6605,13 +7184,13 @@ dnd_spells:
   referenced: 2
 - en: Wind Wall
   uk: Стіна вітру
-  referenced: 2
+  referenced: 3
 - en: Wish
   uk: Бажання
-  referenced: 30
+  referenced: 34
 - en: Word of Recall
   uk: Слово повернення
   referenced: 1
 - en: Zone of Truth
   uk: Зона істини
-  referenced: 1
+  referenced: 2

@@ -9,11 +9,14 @@ and a few effect words (advantage, resistance, temporary hit points, expertise d
 any other wording do not count. Two texts have the same mechanics when they name the same set of these.
 
 The texts compared are kept in memory only: nothing of dnd-sheet's text is written anywhere (it is not open).
+
+Spells share the reader (`tools.a5esrd.spell_dedupe`): a spell's text is read with `SPELL_EFFECTS` too (`mechanics`'
+`extra`) and its fields come as tokens (`Compared.facts`); an item is read as before, so its decisions do not change.
 """
 
 import re
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 DAMAGE_TYPES = (
@@ -138,8 +141,23 @@ _SENTENCE = re.compile(r"(?<=[.;:!?])\s+|\n+")
 _DAMAGE_CONTEXT = re.compile(r"\bdamage\b|resistan|immun|vulnerab|\bweapons?\b|\bammunition\b", re.IGNORECASE)
 
 
-def mechanics(text: str) -> Counter[str]:
-    """The mechanics tokens of an English text (Markdown or plain), counted."""
+#: What a spell's text names beyond an item's (`mechanics(text, extra=SPELL_EFFECTS)`): the saving throw's ability,
+#: a spell attack, half damage on a save, healing. Items are read without them, so their decisions stay as they were.
+#: The A5E SRD's stat line «Saving Throw: Dexterity halves» (at the head of an A5E spell's text) reads as the same.
+SPELL_EFFECTS = {
+    **{
+        rf"{ability} (?:saving throws?|saves?)|saving throw:\s*{ability}": f"save {ability}"
+        for ability in ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
+    },
+    r"(?:melee |ranged )?spell attacks?": "spell attack",
+    r"half as much damage|half (?:the )?damage|saving throw:\s*\w+\s+halves": "half damage",
+    r"regains?": "healing",  # «regains hit points» (the number already read as `hp 5`)
+}
+
+
+def mechanics(text: str, *, extra: Mapping[str, str] | None = None) -> Counter[str]:
+    """The mechanics tokens of an English text (Markdown or plain), counted. `extra`: more effect patterns (a regex
+    over the lowercased text, whole words) → their tokens, read like `EFFECTS` (`SPELL_EFFECTS` for a spell)."""
     text = _PRICE.sub(" ", text)
     found_in_tables = _table_numbers(text)
     text = _MARKUP.sub(" ", text.replace("’", "'"))
@@ -182,8 +200,8 @@ def mechanics(text: str) -> Counter[str]:
     for word in CONDITIONS:
         if re.search(rf"\b{word}\b", _NOT_CONDITION.sub(" ", text), re.IGNORECASE):
             found[word] += 1
-    for pattern, token in EFFECTS.items():
-        if re.search(rf"\b{pattern}\b", lower):
+    for pattern, token in {**EFFECTS, **(extra or {})}.items():
+        if re.search(rf"\b(?:{pattern})\b", lower):
             found[token] += 1
     return found
 
@@ -246,12 +264,16 @@ class Compared:
     text: str
     attunement: bool | None = None
     attunement_by: str | None = None
+    #: Tokens a record's own fields give beside its text (a spell's level, school, casting time, …: `spell_dedupe`).
+    facts: frozenset[str] = frozenset()
+    #: More effect patterns its text is read with (`mechanics`' `extra`: `SPELL_EFFECTS` for a spell).
+    extra: Mapping[str, str] | None = None
 
 
 def _signature(item: str | Compared, other: str | Compared) -> set[str]:
     found = Compared(item) if isinstance(item, str) else item
     paired = Compared(other) if isinstance(other, str) else other
-    tokens = set(mechanics(found.text))
+    tokens = set(mechanics(found.text, extra=found.extra)) | found.facts
     if found.attunement is not None and paired.attunement is not None:
         tokens.add("attunement" if found.attunement else "no attunement")
         if found.attunement and paired.attunement:

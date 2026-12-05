@@ -20,8 +20,18 @@ from tools.a5esrd.map import (
     name_keys,
     slug,
 )
-from tools.a5esrd.parse import Line, Table, TypeLineError, Word, parse, parse_type_line, render_words
-from tools.open5e.common import PARSED_DOCUMENTS, write_json
+from tools.a5esrd.parse import (
+    CHAPTER_18,
+    Line,
+    Table,
+    TypeLineError,
+    Word,
+    gazette_issue,
+    parse,
+    parse_type_line,
+    render_words,
+)
+from tools.open5e.common import PARSED_BATCHES, PARSED_DOCUMENTS, write_json
 from tools.open5e.map import check_record, write_batches
 
 CONTRACT = JsonFormatContract.load(repo_contract_dir())
@@ -496,13 +506,13 @@ def test_slugs_and_name_keys():
 def test_batches_of_40_keep_their_records_and_the_open5e_mapper_leaves_them(tmp_path: Path):
     records = [batch_record(shield()) | {"source_key": f"a5e-tt_item-{n:02d}"} for n in range(45)]
     outcomes = [_outcome(record) for record in records]
-    written = write_batches(tmp_path, outcomes, documents=(DOCUMENT,))
+    written = write_batches(tmp_path, outcomes, owned={("item", DOCUMENT)})
     assert [path.name for path in written] == ["a5e-tt-001.en.json", "a5e-tt-002.en.json"]
     first = json.loads((tmp_path / "item" / "a5e-tt-001.en.json").read_text(encoding="utf-8"))["records"]
     assert len(first) == 40 and first[0]["source_key"] == "a5e-tt_item-00"
     # a re-run with one more record: the old ones stay where they are, the new one goes after the last batch
     outcomes.insert(0, _outcome(batch_record(shield()) | {"source_key": "a5e-tt_aaa"}))
-    write_batches(tmp_path, outcomes, documents=(DOCUMENT,))
+    write_batches(tmp_path, outcomes, owned={("item", DOCUMENT)})
     assert (
         json.loads((tmp_path / "item" / "a5e-tt-003.en.json").read_text(encoding="utf-8"))["records"][0]["source_key"]
         == "a5e-tt_aaa"
@@ -514,9 +524,45 @@ def test_batches_of_40_keep_their_records_and_the_open5e_mapper_leaves_them(tmp_
     assert (tmp_path / "item" / "a5e-tt-001.en.json").exists()
     # and a5e's run never removes the Open5e mapper's
     write_json(tmp_path / "item" / "vom-001.en.json", {"records": []})
-    write_batches(tmp_path, outcomes, documents=(DOCUMENT,))
+    write_batches(tmp_path, outcomes, owned={("item", DOCUMENT)})
     assert (tmp_path / "item" / "vom-001.en.json").exists()
     assert DOCUMENT in PARSED_DOCUMENTS
+    assert ("item", DOCUMENT) in PARSED_BATCHES
+
+
+def _empty(path: Path) -> Path:
+    write_json(path, {"records": []})
+    return path
+
+
+def test_batch_ownership_is_per_kind_and_document(tmp_path: Path):
+    # Open5e has the DDG's and the Gazette's backgrounds; tools.a5esrd parses their spells and magic items (2026-12-05)
+    assert {("spell", "a5e-ddg"), ("item", "a5e-gpg"), ("item", "a5e-tt")} <= PARSED_BATCHES
+    assert ("background", "a5e-ddg") not in PARSED_BATCHES and ("background", "a5e-gpg") not in PARSED_BATCHES
+    open5e_owned = [_empty(tmp_path / "background" / "a5e-ddg-001.en.json")]
+    open5e_owned.append(_empty(tmp_path / "background" / "a5e-gpg-001.en.json"))
+    parsed = [_empty(tmp_path / "spell" / "a5e-ddg-001.en.json"), _empty(tmp_path / "item" / "a5e-gpg-001.en.json")]
+    parsed.append(_empty(tmp_path / "item" / "a5e-tt-001.en.json"))
+    # tools.a5esrd's runs (nothing to write) remove their own stale batches only
+    write_batches(tmp_path, [], owned={("spell", "a5e-ddg")})
+    write_batches(tmp_path, [], owned={("item", "a5e-gpg")})
+    assert not parsed[0].exists() and not parsed[1].exists()
+    assert all(path.exists() for path in [*open5e_owned, parsed[2]])
+    # the Open5e mapper's run removes its stale backgrounds of the same documents, never tools.a5esrd's batches
+    parsed = [_empty(tmp_path / "spell" / "a5e-ddg-001.en.json"), _empty(tmp_path / "item" / "a5e-gpg-001.en.json")]
+    write_batches(tmp_path, [])
+    assert not any(path.exists() for path in open5e_owned)
+    assert all(path.exists() for path in parsed)
+
+
+def test_a_run_refuses_records_of_a_batch_another_tool_owns(tmp_path: Path):
+    from tools.open5e.map import Outcome
+
+    record = batch_record(shield())
+    with pytest.raises(ValueError, match="another tool's"):
+        write_batches(tmp_path, [Outcome("item", DOCUMENT, record["source_key"], "x", record=record)])
+    with pytest.raises(ValueError, match="another tool's"):
+        write_batches(tmp_path, [_outcome(record)], owned={("spell", "a5e-ddg")})
 
 
 def _outcome(record: dict):
@@ -600,6 +646,66 @@ def test_the_dedupe_report_lists_names_and_reasons_only():
         "## Taken as «(A5E)» (1)" in report and "- Wand of Sparks (A5E): A5E: dice 3d6; dnd-sheet: dice 2d6" in report
     )
     assert "## Skipped as near-duplicates (1)" in report and "- Cloak of Protection: same mechanics" in report
+
+
+# --- the Gate Pass Gazette's magic items (`a5e-gpg`) ----------------------------------------------------------------
+
+
+def test_a_gazette_item_is_a5e_gpg_s_with_its_issue_s_pdf():
+    from tools.a5esrd.map import GAZETTE_DOCUMENT, gazette_source
+
+    source = gazette_source("GPG-Issue-2-SRD.pdf")
+    assert source["document_key"] == GAZETTE_DOCUMENT == "a5e-gpg"
+    assert source["document_title"] == "Gate Pass Gazette"
+    assert source["url"] == "https://a5esrd.com/s/GPG-Issue-2-SRD.pdf"
+    record = batch_record(shield(), source=source)
+    assert record["source_key"] == "a5e-gpg_arrow-catching-shield" and record["source"] == source
+    assert check_record(record, CONTRACT) == []
+    assert batch_record(shield())["source"]["document_key"] == DOCUMENT  # the chapter's as before
+
+
+def test_gazette_outcomes_are_a5e_gpg_s_and_compared_with_a5e_s_magic_items(tmp_path: Path):
+    from tools.a5esrd.map import gazette_source, open_texts, outcomes_of
+    from tools.a5esrd.parse import Parsed
+
+    item = shield()
+    decisions = {item.name: Decision(item.name, "new", True, "new")}
+    sources = {item.name: gazette_source("GPG-Issue-1-SRD.pdf")}
+    (outcome,), unmapped = outcomes_of(Parsed([item], [], []), decisions, CONTRACT, sources)
+    assert (outcome.document, outcome.key, unmapped) == ("a5e-gpg", "a5e-gpg_arrow-catching-shield", [])
+    for name in ("a5e-tt-001", "a5e-gpg-001", "vom-001"):
+        record = batch_record(shield()) | {"source_key": f"{name}_x"}
+        record["draft"] = {**record["draft"], "name_en": name}
+        write_json(tmp_path / "item" / f"{name}.en.json", {"records": [record]})
+    keys = lambda found: {key for key in found if "001" in key}  # noqa: E731
+    assert keys(open_texts(tmp_path)) == {"vom 001", "vom001"}  # the chapter: neither A5E document's
+    assert keys(open_texts(tmp_path, left_out=("a5e-gpg",))) == {"vom 001", "vom001", "a5e tt 001", "a5ett001"}
+
+
+def test_the_gazette_report_lists_decisions_and_each_issue_s_sections():
+    from tools.a5esrd.map import gazette_report
+    from tools.a5esrd.parse import GazetteIssue
+
+    issues = {1: GazetteIssue([shield()], ["p3 «Odd»: no type"], ["p4 «Mindblade»: a remark"], ["Monsters: Pixie"])}
+    report = gazette_report([Decision("Arrow-Catching Shield", "new", True, "new")], [], issues)
+    assert report.startswith("# Gate Pass Gazette magic items (issues 1–3): same-name decisions\n")
+    assert "https://a5esrd.com/s/GPG-Issue-1-SRD.pdf" in report
+    assert "## Taken as new (1)\n\n- Arrow-Catching Shield\n" in report
+    section = report.split("## Issue 1: 1 items\n\n", 1)[1]
+    assert section == (
+        "- Not read: p3 «Odd»: no type\n- Read with a remark: p4 «Mindblade»: a remark\n"
+        "- A section, no item: Monsters: Pixie\n"
+    )
+
+
+def test_the_committed_gazette_batch_keeps_the_book_s_types():
+    path = Path(__file__).resolve().parents[2] / "content" / "open5e" / "item" / "a5e-gpg-001.en.json"
+    records = {record["source_key"]: record for record in json.loads(path.read_text(encoding="utf-8"))["records"]}
+    assert len(records) == 15
+    assert all(record["source"]["document_key"] == "a5e-gpg" for record in records.values())
+    # the book's «Wondrous item», though its name says ring (2026-12-05)
+    assert records["a5e-gpg_ring-of-battered-courage"]["draft"]["data"]["item_type"] == "wondrous item"
+    assert records["a5e-gpg_ring-of-inspiration-storing"]["draft"]["data"]["item_type"] == "ring"
 
 
 # --- the cached PDF -------------------------------------------------------------------------------------------------
@@ -714,3 +820,134 @@ def test_a_table_cell_joins_back_a_cut_number_or_word_even_when_more_words_follo
 def test_a_style_changing_inside_a_word_keeps_the_words_first_style_and_no_space_before_closing_marks():
     assert render_words([words("wearing th ~*e Veil of Fate* ~.")]) == "wearing the *Veil of Fate*."
     assert render_words([words("the *Adventurere's Guide* ).")]) == "the *Adventurere's Guide*)."
+
+
+# --- the Gate Pass Gazette ------------------------------------------------------------------------------------------
+
+
+def test_costs_worded_costs_are_read():
+    kind = parse_type_line("Weapon (any sword), very rare (requires attunement, costs 18,750 gp)")
+    assert (kind.base_item, kind.rarity, kind.attunement, kind.attunement_detail, kind.cost) == (
+        "any sword",
+        "very rare",
+        True,
+        None,
+        "18,750 gp",
+    )
+
+
+def gazette_lines() -> list[Line]:
+    """A Gazette page: a 14.5-point part, items with 13-point names, type lines at 4.5 hanging at 13.5, paragraphs
+    with a 9-point first-line indent, a curse indented 18 hanging at 9; then a monster variant (no item)."""
+    return [
+        line("Magic Items", size=14.5),
+        line("Gloam Bread", size=13),
+        line("*Wondrous item, common (cost 45 gold)*", indent=4.5),
+        line("**Crafting Components:** The ashes of a", indent=4.5),
+        line("creature that died of starvation", indent=13.5),
+        line("These dark, dense bread rolls leave an"),
+        line("unpleasant, greasy taste in your mouth"),
+        line("Each piece of Gloam Bread is considered", indent=9),
+        line("one Supply."),
+        line("**Curse.** While you are using its flying", indent=18),
+        line("speed the bell rings of its own accord.", indent=9),
+        line("Monster Variants", size=14.5),
+        line("Pixie Variant: Askwise Keeper", size=13),
+        line("Askwise keepers have darkvision out to 60"),
+    ]
+
+
+def test_a_gazette_item_parses_with_the_gazette_layout():
+    issue = gazette_issue(gazette_lines())
+    assert [item.name for item in issue.items] == ["Gloam Bread"]
+    item = issue.items[0]
+    assert item.chapter == "Magic Items"
+    assert parse_type_line(item.type_line).cost == "45 gold"
+    assert item.crafting == "**Crafting Components:** The ashes of a creature that died of starvation"
+    assert item.paragraphs == [
+        "These dark, dense bread rolls leave an unpleasant, greasy taste in your mouth",
+        "Each piece of Gloam Bread is considered one Supply.",
+        "**Curse.** While you are using its flying speed the bell rings of its own accord.",
+    ]
+    assert issue.not_read == [] and issue.remarks == []
+    assert issue.sections == ["Monster Variants: Pixie Variant: Askwise Keeper"]
+
+
+def test_a_gazette_upright_type_line_a_crafting_line_going_on_and_a_header_note():
+    issue = gazette_issue(
+        [
+            line("Weaving Prophecy", size=18),
+            line("Ring of Inspiration Storing", size=13),
+            line("Ring, rare (cost 3,000 gp)"),
+            line("**Crafting Components:** Vitrified heart of a"),
+            line("khalkoi, webbing from a fateholder"),
+            line("Though all of them look slightly different."),
+            line("Crown of the Crystal Sovereign", size=13),
+            line("*Wondrous item, artifact (requires*", indent=4.5),
+            line("*attunement)*", indent=13.5),
+            line("Unique (uncraftable)", indent=4.5),
+            line("This crown looks like a braid of pure crystal."),
+        ]
+    )
+    ring, crown = issue.items
+    assert ring.type_line == "Ring, rare (cost 3,000 gp)"
+    assert ring.crafting == "**Crafting Components:** Vitrified heart of a khalkoi, webbing from a fateholder"
+    assert ring.paragraphs == ["Though all of them look slightly different."]
+    assert crown.type_line == "Wondrous item, artifact (requires attunement)"
+    assert crown.paragraphs == ["Unique (uncraftable)", "This crown looks like a braid of pure crystal."]
+
+
+def test_a_gazette_heading_followed_by_no_known_type_is_a_section_and_a_wrapped_part_title_is_whole():
+    issue = gazette_issue(
+        [
+            line("Charging Shield (Fighter", size=14.5),
+            line("Archetype)", size=14.5),
+            line("Shield Fighting", size=13),
+            line("*Fighter* archetype feature text."),
+            line("Glory’s Glaive", size=13),
+            line("*Weapon (glaive), uncommon (400 gp)*", indent=4.5),
+            line("A red sash adorns the haft."),
+        ]
+    )
+    assert [item.name for item in issue.items] == ["Glory’s Glaive"]
+    assert issue.items[0].chapter == "Charging Shield (Fighter Archetype)"
+    assert issue.sections == ["Charging Shield (Fighter Archetype): Shield Fighting"]
+
+
+def test_the_chapters_layout_is_unchanged_an_upright_line_after_a_name_is_no_type_line():
+    parsed = parse([line("Ring Thing", size=16), line("Ring, rare (cost 3,000 gp)"), line("Text.")])
+    assert parsed.items == []
+    assert parse([line("Ring Thing", size=16), line("*Ring, rare (cost 3,000 gp)*"), line("Text.")], CHAPTER_18).items
+
+
+GAZETTE_PDFS = CACHED.parent
+
+
+@pytest.mark.skipif(
+    not all((GAZETTE_PDFS / f"GPG-Issue-{n}-SRD.pdf").exists() for n in (1, 2, 3)),
+    reason="the Gate Pass Gazette PDFs are not cached (var/a5esrd/raw/)",
+)
+def test_the_cached_gazette_pdfs_give_their_magic_items():
+    from tools.a5esrd.pdf import read_gazette
+
+    issues = read_gazette(GAZETTE_PDFS)
+    names = {number: [item.name for item in issue.items] for number, issue in issues.items()}
+    assert names == {
+        1: ["Ring of Inspiration Storing", "Bloodiron Band", "Gloam Bread", "Mindblade"],
+        2: [
+            "Defensive Umbrella",
+            "Bicycle Bell of Flight",
+            "Murderous Straight Razor",
+            "Spectral Camera",
+            "Spirit-Trapping Camera",
+            "Useful Top Hat",
+        ],
+        3: [
+            "Cipher Sword",
+            "Circlet of the Apprentice",
+            "Crown of the Crystal Sovereign",
+            "Glory’s Glaive",
+            "Ring of Battered Courage",
+        ],
+    }
+    assert all(not issue.not_read and not issue.remarks for issue in issues.values())

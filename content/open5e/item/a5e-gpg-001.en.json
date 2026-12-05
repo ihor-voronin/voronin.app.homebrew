@@ -1,0 +1,529 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-gpg_bicycle-bell-of-flight",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bicycle Bell of Flight",
+        "name_en": "Bicycle Bell of Flight",
+        "text_uk": "This beautifully-filigreed bell can turn into a mundane bicycle of Small or Medium size (chosen at the time of creation) when you activate it as an action. Returning the bicycle to bell form also requires an action.\n\nWhile riding this bicycle, you can ring its bell to gain a flying speed of 50 feet and the ability to hover. You can use the bike to fly for 2 hours, expending at least 10 minutes worth of time with each use. If you are flying when the time runs out, you fall at a rate of 60 feet and take no damage from landing. The bell regains 1 hour of flying time for every 12 hours it is not in use, regardless of which form it is in.\n\n**Curse.** While you are using its flying speed the bell frequently rings of its own accord, giving you disadvantage on Stealth checks.\n\n**Crafting Components:** A bicycle bell made of fine mithral and inlaid with gold filigree",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "3,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-2-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_bloodiron-band",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Bloodiron Band",
+        "name_en": "Bloodiron Band",
+        "text_uk": "The Bloodiron Band gleams a metallic crimson and is set with dozens of spikes on the inside so that it pierces the skin as it closes on the forearm during attunement. Wearing this band increases your Strength to 20. It has no effect if your Strength is equal to or greater than 20.\n\n**Curse.** Because of the horrific materials required in its construction, each band comes with a terrible cost. While attuned to the bloodiron band, your maximum hit points are reduced by a number equal to twice your level. Additionally, at the start of your turn, if another creature within 15 feet of you is bloodied, you must make a DC 15 Wisdom saving throw (gaining advantage if the creature is an ally). On a failure, you must attempt to move to a space within reach and take the attack action against that creature.\n\n**Crafting Components:** Celestial blood harvested from pools deep beneath the Fellspire.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "2,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-1-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_cipher-sword",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Cipher Sword",
+        "name_en": "Cipher Sword",
+        "text_uk": "This sword’s blade is plated with alchemical silver, its hilt stylized to resemble an open book from which the blade emerges. Despite its masterfully-crafted appearance, however, a *cipher sword* is uncomfortable to hold and strangely unwieldy. It has the two-handed and heavy properties and deals 2d8 slashing damage on a hit, but you feel this is only a fraction of its potential.\n\n**Curse.** There are other *cipher swords* owned by a variety of creatures across the planes. Most wielders consider themselves part of an exclusive group and expect the loyalty and cooperation of those with less mastery, regardless of other alliances. Attaining even a novice level of mastery attracts the attention of other wielders, who may have expectations of you.\n\nThe cipher sword also has the following properties:\n\n- You are not considered proficient with this weapon.\n- While wielding this weapon, you don’t benefit from any feature that would grant you additional attacks.\n\n**Escalation.** This weapon is immensely powerful for those willing to solve the riddle of its use. Once per week, if you’ve successfully reduced a dangerous enemy (as determined by the Narrator) to 0 hit points with it since the last time you finished a long rest, make a DC 14 Intelligence check to meditate on the sword’s secrets. On a failure, you gain +1 to future attempts at this check. On a success, your level of mastery increases, you lose any bonus gained from failed attempts, the DC to advance again increases by 4, and the time between attempts increases by 1 week. If you ever willingly end your attunement to this weapon, you take 8 (4d4) psychic damage that cannot be negated or reduced and lose all mastery you’ve gained.\n\nThe levels of mastery are as follows:\n\n*Novice:* You now are proficient with this weapon, and it gains the finesse property. However, wielding anything else begins to feel wrong to you, and you suffer disadvantage on all melee weapon attacks made with a different weapon.\n\n*Apprentice:* You gain +1 to attack and damage rolls with this weapon. You can also now attack twice, instead of once, when you take the Attack action with this weapon on your turn. Additionally, you now suffer disadvantage on all weapon attacks with other weapons.\n\n*Expert:* Your bonus to attack and damage rolls with this weapon increases to +2 and it gains the Vicious property. When you make a weapon attack with a different weapon, you now also take 4 (2d4) psychic damage. This damage cannot be negated or reduced by any means.\n\n*Master:* Your bonus to attack and damage rolls with this weapon increases to +3, and you can summon it to your hand as a bonus action so long as you are on the same plane as it. Additionally, once per short rest, when you successfully attack a creature with it, you immediately learn about any special defenses or weaknesses that creature possesses as the blade imparts the wisdom of previous wielders. Additionally, the psychic damage you take from making a weapon attack with a different weapon increases to 8 (4d4).\n\n**Crafting Components:** A quill from a phoenix, pressed in the pages of a spellbook with no fewer than three spells of 7th level or higher, which it consumes in fire over the course of a month.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "any sword",
+          "group": null,
+          "cost": "18,750 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-3-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_circlet-of-the-apprentice",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Circlet of the Apprentice",
+        "name_en": "Circlet of the Apprentice",
+        "text_uk": "This simple circlet has the color of lightly-rusted iron and is highlighted by a large violet gem in its center, which appears to contain a slowly-moving metallic fluid.\n\nWhile attuned to this circlet, you gain a +1 bonus to all saving throws. Additionally, when you fail a saving throw, you can choose to succeed instead. You can’t use this property again until the following dawn.\n\n**Curse.** The true name of the creature who crafted this circlet is forever instilled within it, and it becomes aware of you upon attunement. If that creature forces you to make a saving throw, you automatically fail, and you can’t use this circlet to succeed. You can learn the name of the creature with *legend lore* or similar magic. Short of powerful magic (such as *wish*), only the maker’s willing touch or death (yours or theirs) allows you to end your attunement to the circlet. If you willingly end your attunement after the maker’s death, the circlet loses all magical properties.\n\n**Crafting Components:** Iron from shackles that a prisoner died wearing, powdered and combined with quicksilver.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "2,200 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-3-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_crown-of-the-crystal-sovereign",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Crown of the Crystal Sovereign",
+        "name_en": "Crown of the Crystal Sovereign",
+        "text_uk": "Unique (uncraftable)\n\nThis crown looks like a braid of pure crystal and its front is a set of three pointed, curling spires that give its wearer an imposing, regal silhouette. Once worn by the monarch of an ancient crystal palace deep underground, the crown was lost after its wearer’s grasping schemes brought calamity on their people. The power, ambition, and ruthless might of the Crystal Sovereign of Coranaal still lingers, granting the wearer the following properties:\n\n**Crystal Skin.** Your skin takes on a jagged, shimmering appearance and feels firm and cold to the touch. You gain +2 to your Armor Class. Additionally, when you’re hit by a ranged spell attack, roll 1d4. On a 3, you are unaffected and the spell is reflected back at its caster, rolling again to see if it hits.\n\n**All-Seeing.** You gain truesight out to 30 feet. Additionally, you can use this trait to cast *clairvoyance* at will, using the crown as your material component.\n\n**Lord Under The Mountain.** Your Prestige Rating is increased by 2, or 4 if you’re underground.\n\n**Regal Bearing.** A number of times per day equal to your Charisma modifier you can, as an action, target one creature that can see you within 60 feet. It must succeed on a Wisdom saving throw (DC = 8 + your proficiency modifier + your Charisma modifier) or use its next turn to fall prone in supplication, taking no other actions. Additionally, when you’re targeted with any attack by a creature within 10 feet of you, you can force it to make this saving throw as a reaction. On a failure it has disadvantage on the attack and then falls prone as above.\n\n**Greed of Coronaal.** It’s said that, even as their palace crumbled, the Crystal Sovereign still coveted and guarded their treasures. You can use an action to summon an item from the hoard of Coronaal, an endlessly enormous extra dimensional space that you can access remotely. You instinctively know what’s inside, and when you first access the hoard, roll on Treasure for Challenge Ratings 23-30 to determine what’s already there. This doesn’t mean that you have any desire to share, however, and must make a DC 14 Wisdom saving throw to willingly part, even temporarily, with any item that has been in the hoard.\n\nYou can also use an action to touch an item of up to Large size and send it to the hoard. However, the crown shuns items it deems unworthy, casting them into the Astral Plane if you attempt to store them. This includes magic items of common or uncommon rarity and any mundane items worth less than 500 gp. Additionally, as a security feature, creatures cannot enter this space; even the wearer can only access it remotely.\n\nOtherwise, the hoard has the limitations of any other interdimensional space in regards to Supply and dead creatures. Placing another interdimensional item, such as a *portable hole*, in the hoard destroys the lesser item, scattering its contents across the Astral Plane. Additionally, 4 (2d4) random valuables from the horde are also lost in this way, though the *crown of the crystal sovereign* is otherwise unaffected.\n\n**Curse.** When you attune to this crown, your Destiny immediately changes to Dominion if it’s not already, and you can only fulfill it by reclaiming the Crystal Palace of Coronaal, which is lost to time and overtaken by creatures from the depths. You lose any existing Destiny features. In addition, if you have a chance to advance this Destiny (as determined by the Narrator) and do not take it, you lose all benefits from the crown and suffer a level of strife each week until you pursue the opportunity, at which point you lose all strife gained this way and regain the benefits of the crown. These levels of strife cannot otherwise be removed.\n\nThe crown remains firmly affixed to your head and cannot be removed in any way, nor can your attunement be broken, unless you are beheaded, at which point you can never attune to the item again, even if you are brought back to life. The only other exception is if you reclaim the Crystal Palace and then choose to, in the presence of 4 sentient creatures, formally renounce your title while sitting on the throne of Coronaal, at which point the palace and crown begin to crumble, ending your attunement and destroying the item.\n\n**Escalation.** When you fulfill this destiny, the save DC of Regal Bearing and the Armor Class bonus of Crystal Skin increase by 2, while the range of your truesight increases by 60 ft, your Prestige bonus is increased by 2, and you can cast *scrying* at will using the crown as a focus.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "artifact",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": null,
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-3-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_defensive-umbrella",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Defensive Umbrella",
+        "name_en": "Defensive Umbrella",
+        "text_uk": "This is an unassuming-looking black umbrella, but it can provide impressive protection when needed. As a bonus action when the umbrella is open, you can press a button in the handle. The canopy immediately flattens and hardens into a *+1 light shield* and the handle transforms into a *+1 rapier*. You count as already wielding both and are considered proficient as long as you are attuned to the *defensive umbrella*. You can return the sword and shield to umbrella form as an action by bringing the two parts together and speaking the command word. Opening or closing the umbrella requires an action.\n\n**Crafting Components:** Shards of a +1 weapon",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "1,800 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-2-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_gloam-bread",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Gloam Bread",
+        "name_en": "Gloam Bread",
+        "text_uk": "These dark, dense bread rolls are incredibly filling, but leave an unpleasant, greasy taste in your mouth\n\nEach piece of Gloam Bread is considered one Supply. When consumed, you have advantage on Wisdom saving throws against the Fellspire Gloaming challenge for 24 hours. In addition, you can make a DC 16 Wisdom saving throw, reducing your strife by one level on a success. Once a creature reduces its strife in this way it cannot do so again until it has had a long rest.\n\n**Crafting Components:** The ashes of a creature that died of starvation",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "common",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "45 gold",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-1-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_glorys-glaive",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Glory’s Glaive",
+        "name_en": "Glory’s Glaive",
+        "text_uk": "A red sash with gold trim adorns the haft of this glaive, the steel head of which is always polished to a mirror shine. The counterweight is made of brass and resembles a snarling lion, giving the weapon a regal appearance that belies its prideful, capricious nature.\n\nThis glaive’s blade is dull, and cannot be sharpened by any whetstone, causing it to deal only 1d6 bludgeoning damage on a hit. As a bonus action, you can attempt to flatter the weapon with a DC 13 Persuasion check. On a failure, you take 1d4 psychic damage that cannot be reduced or negated. On a success, the blade becomes sharp for 10 minutes. While sharp, it deals 1d12 slashing damage, grants +1 to attack and damage rolls made with it, and gains the flamboyant property. If it’s used in inglorious ways, such as for the execution of an unarmed foe or being used to cut down brush, it will immediately turn dull and refuse to become sharp until properly placated, as determined by the Narrator.\n\nYou can forgo your journey activity to spend time polishing, admiring, or training with *glory’s glaive* to gain a bonus equal to your Proficiency bonus on Persuasion checks to flatter it for the next 24 hours.\n\n**Escalation.** If you strike the killing blow in battle with a mighty or storied foe (as determined by the Narrator) with *glory’s glaive*, its ego can grow a maximum of twice. When its ego grows, its bonus to attack and damage rolls increases by +1, the DC to flatter it increases by 3, and the psychic damage taken on a failure increases by 1d4.\n\n**Crafting Components:** Hair from the mane of a lion, taken while it’s feeding on a fresh kill.",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": "glaive",
+          "group": "martial weapon",
+          "cost": "400 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-3-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_mindblade",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Mindblade",
+        "name_en": "Mindblade",
+        "text_uk": "This item appears to be a dagger hilt. While grasping the hilt, you can use a bonus action to cause a blade of purple flames to spring into existence, or make the blade disappear.\n\nYou gain a +2 bonus to attack and damage rolls made with this weapon, which deals psychic damage instead of piercing damage. When a fey, giant, or humanoid creature is slain using this weapon, for the next 1d4+2 days the resulting corpse can be possessed (such as by magic jar or a ghost) as though it were still alive.\n\nAlternatively, during that time you may expend a charge to use the dagger to animate the corpse as animate dead with a casting time of 1 action. You must reassert your control over the undead creature within 24 hours using 1 charge, or it ceases obeying any commands. Casting the animate dead spell on such a creature has no effect. Regardless, it reverts to a corpse when the allotted time is up and cannot be reanimated in this way again. The dagger has 4 charges and regains 1d4 expended charges each dawn.\n\n**Crafting Components:** An intellect devourer’s tongue",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "dagger",
+          "group": "simple weapon",
+          "cost": "6,000 gold",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-1-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_murderous-straight-razor",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Murderous Straight Razor",
+        "name_en": "Murderous Straight Razor",
+        "text_uk": "This otherwise gleaming implement has dark stains that cannot be polished or scrubbed off. You gain a +2 bonus to attack and damage rolls made with this razor. A number of times per day equal to half your proficiency bonus, when you hit with a melee attack you can use a bonus action to channel the inherent hatred of the razor, dealing 2d6 necrotic damage.\n\n**Curse.** Once attuned to this weapon, you are cursed until you are targeted by *remove curse* or similar magic. Your appearance and manner have a hint of murderous rage at all times, giving you disadvantage on Charisma checks and making beasts hostile towards you. Additionally, you have disadvantage on attack rolls with any other weapon and must make a DC 14 Wisdom saving throw to willingly part with the razor, even temporarily.\n\n**Crafting Components:** A vial of blood taken by force from an innocent",
+        "data": {
+          "item_type": "weapon",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": "straight razor",
+          "group": null,
+          "cost": "3,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-2-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_ring-of-battered-courage",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ring of Battered Courage",
+        "name_en": "Ring of Battered Courage",
+        "text_uk": "This jagged black ring made of volcanic rock is streaked with orange veins and uncomfortable to wear. While wearing this ring, you are immune to the frightened condition. Additionally, while you are bloodied, it grows hotter and grants the following benefits:\n\n- Your AC increases by 1 for each hostile creature (squads and swarms count as single creatures for this purpose) within 5 feet of you, to a maximum of +5.\n- When you hit a creature with a melee weapon attack, roll 1d8. Add the result to the attack’s damage and gain the same amount of temporary hit points.\n\n**Curse.** You fail death saving throws on a roll of 12 or lower. Additionally, this ring despises what it sees as cowardice. If you don armor or use a shield defensively, you lose all benefits of this ring for 1 week.\n\n**Escalation.** When you show extraordinary courage in the face of certain death and emerge victorious, this ring’s power can evolve, gaining one of the following features. For each power it gains, the threshold for successful death saving throws increases by 2.\n\n*Charge Into Danger.* As a bonus action while bloodied, you can move up to your movement speed toward a hostile creature.\n\n*Coward’s Bane.* Creatures never gain advantage from being unseen on attack rolls against you and you always have resistance to poison damage.\n\n**Crafting Components:** The heart of an azer forgemaster killed in battle, encased in obsidian.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": true,
+          "base_item": null,
+          "group": null,
+          "cost": "2,500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-3-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_ring-of-inspiration-storing",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Ring of Inspiration Storing",
+        "name_en": "Ring of Inspiration Storing",
+        "text_uk": "Though all of them look slightly different, at the core of these rings is a strand of destiny spun by a fateholder to subtly empower and guide its pawns.\n\nThis ring stores inspiration and holds it for later use. While wearing this ring, you can choose to gain and use the inspiration stored within it. Once the inspiration is used, it is no longer stored within the ring.\n\nWhen found, the ring contains 1d4 – 1 inspiration, as determined by the Narrator. The ring can store up to 4 inspiration at a time. To store inspiration, a creature with inspiration spends a short rest wearing the ring and chooses to bestow it. The inspiration has no immediate effect.\n\nIn addition, whenever inspiration from within the ring is used the Narrator may choose to grant a vision of possible future events of great import.\n\n**Crafting Components:** Vitrified heart of a khalkoi, webbing from a fateholder",
+        "data": {
+          "item_type": "ring",
+          "rarity": "rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "3,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-1-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_spectral-camera",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Spectral Camera",
+        "name_en": "Spectral Camera",
+        "text_uk": "Favored by those who deal with hauntings, a *spectral camera* can capture the image of spirits on film. Any creature with incorporeal movement or on the Ethereal Plane (visible or not) that passes in front of the camera’s open aperture (up to 30 feet away) will trigger the camera to immediately take a monochrome picture. This has no effect on creatures affected by an *invisibility* spell. You can also take a picture manually as a reaction. Once a picture is taken, you must spend an action to prepare the camera for another.\n\nUnlike physical objects, incorporeal beings do not need to stay still to appear on the resulting photo, though the entire process takes 1 minute to complete. Such photos do not need to be developed and show ghostly subjects in crisp detail, while all mundane aspects (chairs, corporeal creatures, etc.) are at best mildly blurry.\n\nEach picture taken with a spectral camera costs 2 gp in materials, which are significantly rarer than those for a mundane photograph. (300 gp, 15 lbs.)\n\n**Crafting Components:** A glass lens tempered on the Ethereal Plane",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "500 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-2-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_spirit-trapping-camera",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Spirit-Trapping Camera",
+        "name_en": "Spirit-Trapping Camera",
+        "text_uk": "Not to be mistaken for a simple *spectral camera*, this plain-looking but obviously finely-made piece gives off a subtle but reassuring feeling of peace. As an action, you can use one charge to focus the camera’s lens on a single creature within 30 feet and take its picture. If the targeted creature is an undead or a fiend, it must make a DC 17 Charisma saving throw or be instantly captured in a glass photographic plate. If the target is not an undead or fiendish creature the charge is wasted. Any other creatures shown in the photograph are unaffected, even if they are undead or fiends. The *spirit-trapping camera* can produce as many plates as it has charges, though each must be removed as a bonus action before you can use another charge.\n\nA trapped creature can be released by breaking the plate or it can be sent to its final judgment (in the case of an undead creature) or back to its native plane (in the case of a fiend) by immersing the plate in holy water for 1 hour, at which point it disappears. Creatures banished in this way cannot return to the plane they were sent away from for a year and a day by any means short of divine intervention. If neither of these actions are performed within 24 hours of the photograph being taken, the creature is banished as above, though it has no limitations on returning.\n\nThe *spirit-trapping camera* has 3 charges and regains 1 each dawn. When the last charge is expended, roll a d20. On a 1, it becomes a mundane photochemical camera.\n\n**Crafting Components:** Glass lens immersed in holy water on a Celestial Plane for at least a year and a day, then blessed by a celestial associated with a god of life or protection.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "very rare",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "50,000 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-2-SRD.pdf"
+      }
+    },
+    {
+      "source_key": "a5e-gpg_useful-top-hat",
+      "kind": "item",
+      "draft": {
+        "name_uk": "Useful Top Hat",
+        "name_en": "Useful Top Hat",
+        "text_uk": "This stylish and sturdy top hat conceals a useful feature: a small pocket dimension. You may store up to 50 pounds worth of items in the extradimensional space. Retrieving an item stowed this way requires a bonus action (to remove the hat) and an action (to retrieve the item). If you have never interacted with a specific *useful top hat* before, the first time you use it, it requires 1d4 rounds to take stock of its contents before anything can be retrieved from the bag.\n\nAs with all extra-dimensional storage, food or drink placed inside immediately and permanently loses its nourishing qualities, and a body placed in it cannot be restored to life by *resurrection, revivify,* or similar magic. Living creatures cannot be placed in the space and are merely stowed as though in a mundane top hat if it is attempted. The pocket dimension cannot be accessed until the creature is removed. The hat cannot hold any item that would not fit in a normal hat of its apparent size or any item with the Bulky quality. If the hat is punctured, torn, or otherwise structurally damaged, it ruptures and is destroyed, and the contents are scattered throughout the Astral Plane.\n\nPlacing a *useful top hat* inside another extradimensional storage device such as a *bag of holding* results in planar rift that destroys both items and pulls everything within 10 feet into the Astral Plane. The rift then closes and disappears.\n\n**Crafting Components:** Hatband made of giant spider silk.",
+        "data": {
+          "item_type": "wondrous item",
+          "rarity": "uncommon",
+          "magical": true,
+          "attunement": false,
+          "base_item": null,
+          "group": null,
+          "cost": "250 gp",
+          "weight": null,
+          "armor_class": null,
+          "damage": null,
+          "properties": null,
+          "stealth": null,
+          "strength": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-gpg",
+        "document_title": "Gate Pass Gazette",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://a5esrd.com/s/GPG-Issue-2-SRD.pdf"
+      }
+    }
+  ]
+}

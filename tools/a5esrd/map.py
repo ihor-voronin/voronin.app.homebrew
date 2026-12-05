@@ -17,7 +17,11 @@ the open item's from its batch): the same mechanics → not taken; other mechani
 `content/open5e/item/a5e-tt-dedupe.md`, with what could not be read.
 
 Batches of 40 sorted by `source_key`, written by `tools.open5e.map.write_batches` (a record stays in its batch on a
-re-run, a new one goes to a new batch after the last); the Open5e mapper's runs never touch them (`PARSED_DOCUMENTS`).
+re-run, a new one goes to a new batch after the last); the Open5e mapper's runs never touch them (`PARSED_BATCHES`).
+
+Then the Gate Pass Gazette's magic items (issues 1–3, `run_gazette`): the same mapping and same-name rule (A5E's
+magic items among the open items), document `a5e-gpg`, `content/open5e/item/a5e-gpg-NNN.en.json` and
+`a5e-gpg-dedupe.md`.
 """
 
 import argparse
@@ -30,8 +34,8 @@ from pathlib import Path
 from homebrew.authoring.infrastructure.json_contract import JsonFormatContract, repo_contract_dir
 from homebrew.imports.open5e import SOURCE_FIELDS
 from tools.a5esrd.dedupe import REVIEWED, Compared, Decision, attunement_by, decide
-from tools.a5esrd.parse import Parsed, RawItem, TypeLineError, parse, parse_type_line
-from tools.a5esrd.pdf import read_blocks
+from tools.a5esrd.parse import GazetteIssue, Parsed, RawItem, TypeLineError, parse, parse_type_line
+from tools.a5esrd.pdf import GAZETTE_ISSUES, RAW_DIR, read_blocks, read_gazette
 from tools.open5e.common import A5E_RENAMED_SUFFIX, DND_NAMES, OUT_DIR, REPO, normalise_name, read_json
 from tools.open5e.map import Outcome, check_record, write_batches
 
@@ -142,12 +146,29 @@ def item_draft(item: RawItem, *, renamed: bool = False) -> dict:
     return {"name_uk": name, "name_en": name, "text_uk": text, "data": data, "mechanics": None, "features": []}
 
 
-def batch_record(item: RawItem, *, renamed: bool = False) -> dict:
+#: The Gate Pass Gazette's magic items (issues 1–3, `tools.a5esrd.pdf.read_gazette`): document `a5e-gpg` (Open5e has
+#: its backgrounds, not its items: `PARSED_BATCHES`), each record's url its issue's PDF.
+GAZETTE_DOCUMENT = "a5e-gpg"
+GAZETTE_PDF = "https://a5esrd.com/s/{name}"
+GAZETTE_REPORT_NAME = f"{GAZETTE_DOCUMENT}-dedupe.md"
+
+
+def gazette_source(issue_pdf: str) -> dict:
+    """A Gazette item's `source`: the issue's PDF (`GPG-Issue-1-SRD.pdf`) as its url."""
+    source = {**SOURCE, "document_key": GAZETTE_DOCUMENT, "document_title": "Gate Pass Gazette"}
+    source["url"] = GAZETTE_PDF.format(name=issue_pdf)
+    assert tuple(source) == SOURCE_FIELDS
+    return source
+
+
+def batch_record(item: RawItem, *, renamed: bool = False, source: dict | None = None) -> dict:
+    """The item's batch record; `source`: another document's (a Gazette item's: `gazette_source`), else `SOURCE`."""
+    source = dict(SOURCE if source is None else source)
     return {
-        "source_key": f"{DOCUMENT}_{slug(item.name)}",
+        "source_key": f"{source['document_key']}_{slug(item.name)}",
         "kind": "item",
         "draft": item_draft(item, renamed=renamed),
-        "source": dict(SOURCE),
+        "source": source,
     }
 
 
@@ -179,11 +200,13 @@ def dnd_item_names(path: Path = DND_NAMES) -> set[str]:
     return {key for name in content.get("item", []) for key in name_keys(name)}
 
 
-def open_texts(out_dir: Path) -> dict[str, list[Compared]]:
-    """The English texts of the open items already in the batches (not this document's), by name key."""
+def open_texts(out_dir: Path, left_out: Sequence[str] = (DOCUMENT, GAZETTE_DOCUMENT)) -> dict[str, list[Compared]]:
+    """The English texts of the open items already in the batches, by name key; not the `left_out` documents' (A5E's
+    magic items are compared with every open item but the A5E SRD's own; the Gazette's, taken after them, with
+    A5E's magic items too)."""
     found: dict[str, list[Compared]] = {}
     for path in sorted((out_dir / "item").glob("*.en.json")):
-        if path.name.startswith(f"{DOCUMENT}-"):
+        if any(path.name.startswith(f"{document}-") for document in left_out):
             continue
         for record in read_json(path)["records"]:
             draft = record["draft"]
@@ -243,9 +266,13 @@ def _texts(keys: set[str], texts: dict[str, list[Compared]]) -> list[Compared]:
 
 
 def outcomes_of(
-    parsed: Parsed, decisions: dict[str, Decision], contract: JsonFormatContract
+    parsed: Parsed,
+    decisions: dict[str, Decision],
+    contract: JsonFormatContract,
+    sources: dict[str, dict] | None = None,
 ) -> tuple[list[Outcome], list[str]]:
-    """The mapped items as the Open5e mapper's outcomes (for `write_batches`) and what could not be mapped."""
+    """The mapped items as the Open5e mapper's outcomes (for `write_batches`) and what could not be mapped.
+    `sources`: each item's `source` by name (the Gazette's: `gazette_source`); `SOURCE` otherwise."""
     outcomes: list[Outcome] = []
     unmapped: list[tuple[str, str]] = []
     seen: dict[str, str] = {}
@@ -254,7 +281,7 @@ def outcomes_of(
         if not found.taken:
             continue
         try:
-            record = batch_record(item, renamed=found.kind == "a5e")
+            record = batch_record(item, renamed=found.kind == "a5e", source=(sources or {}).get(item.name))
         except TypeLineError as error:
             unmapped.append((item.name, f"(p. {item.page}): {error}"))
             continue
@@ -266,7 +293,8 @@ def outcomes_of(
             unmapped.append((item.name, f"(p. {item.page}): {'; '.join(problems)}"))
             continue
         seen[key] = item.name
-        outcomes.append(Outcome("item", DOCUMENT, key, record["draft"]["name_en"], record=record))
+        document = record["source"]["document_key"]
+        outcomes.append(Outcome("item", document, key, record["draft"]["name_en"], record=record))
     return outcomes, unmapped
 
 
@@ -274,19 +302,24 @@ def dedupe_report(
     decisions: Iterable[Decision],
     unmapped: Sequence[tuple[str, str]] = (),
     parsed: Parsed | None = None,
+    head: Sequence[str] | None = None,
 ) -> str:
     """`a5e-tt-dedupe.md`: every same-name decision (names and reasons only: no text of dnd-sheet's), what could not
-    be mapped (`unmapped`: name, why; not counted as taken) and what the parser could not read cleanly."""
+    be mapped (`unmapped`: name, why; not counted as taken) and what the parser could not read cleanly. `head`: the
+    title and source lines (the Gazette's: `gazette_report`); the chapter's otherwise."""
     found = sorted(decisions, key=lambda d: d.name.casefold())
     left_out = {name for name, _ in unmapped}
     new = [d for d in found if d.kind == "new" and d.name not in left_out]
     a5e = [d for d in found if d.kind == "a5e" and d.name not in left_out]
     skipped = [d for d in found if d.kind == "near-duplicate"]
-    lines = [
+    chapter = (
         "# A5E magic items (Trials & Treasures): same-name decisions",
         "",
         "Written by `uv run python -m tools.a5esrd.map` from the A5E SRD's chapter «Enchanted Gear»",
         f"({PDF}).",
+    )
+    lines = [
+        *(chapter if head is None else head),
         "Do not edit: run it again. The owner's rule (2026-12-04): an item whose English name dnd-sheet or an open",
         "item already has is compared with that item's English text by its mechanics (bonuses, dice, charges, DCs,",
         "AC, distances, durations, uses, table values, damage types, conditions, effects; not price or wording):",
@@ -333,34 +366,91 @@ def run(
     decisions = {item.name: decision(item, names, dnd, opened) for item in parsed.items}
     contract = JsonFormatContract.load(repo_contract_dir())
     outcomes, unmapped = outcomes_of(parsed, decisions, contract)
-    write_batches(out_dir, outcomes, documents=(DOCUMENT,))
+    write_batches(out_dir, outcomes, owned={("item", DOCUMENT)})
     found = list(decisions.values())
     (out_dir / "item").mkdir(parents=True, exist_ok=True)
     (out_dir / "item" / REPORT_NAME).write_bytes(dedupe_report(found, unmapped, parsed).encode("utf-8"))
     return found, unmapped
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m tools.a5esrd.map", description=__doc__.split("\n")[0])
-    parser.add_argument("--pdf", type=Path, default=RAW_PDF, help="the chapter's PDF (default: var/a5esrd/raw/)")
-    parser.add_argument("--out-dir", type=Path, default=OUT_DIR, help="where to write (default: content/open5e)")
-    parser.add_argument("--dnd-sheet", type=Path, default=DND_SHEET, help="a dnd-sheet checkout (read-only)")
-    args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(message)s")
-    if not args.pdf.exists():
-        logger.error("%s is missing: download %s there first", args.pdf, PDF)
-        return 1
-    if not (args.dnd_sheet / "content" / "compendium").is_dir():
-        logger.error("%s has no content/compendium: same-name items need dnd-sheet's English texts", args.dnd_sheet)
-        return 1
-    found, unmapped = run(args.pdf, args.out_dir, args.dnd_sheet)
+def gazette_report(
+    decisions: Iterable[Decision], unmapped: Sequence[tuple[str, str]], issues: dict[int, GazetteIssue]
+) -> str:
+    """`a5e-gpg-dedupe.md`: the Gazette items' same-name decisions (as `dedupe_report`), then per issue what was not
+    read, what was read with a remark and the sections that are no items."""
+    head = (
+        "# Gate Pass Gazette magic items (issues 1–3): same-name decisions",
+        "",
+        "Written by `uv run python -m tools.a5esrd.map` from the A5E SRD's Gate Pass Gazette issues",
+        f"({', '.join(GAZETTE_PDF.format(name=GAZETTE_ISSUES[n]) for n in sorted(issues))});",
+        "compared with dnd-sheet's items and the open items, A5E's magic items (`a5e-tt`) included.",
+    )
+    lines = [dedupe_report(decisions, unmapped, head=head).rstrip("\n")]
+    for number, issue in sorted(issues.items()):
+        lines += ["", f"## Issue {number}: {len(issue.items)} items", ""]
+        lines += [f"- Not read: {what}" for what in issue.not_read]
+        lines += [f"- Read with a remark: {what}" for what in issue.remarks]
+        lines += [f"- A section, no item: {section}" for section in issue.sections]
+    return "\n".join(lines) + "\n"
+
+
+def run_gazette(
+    raw_dir: Path, out_dir: Path, dnd_sheet: Path, dnd_names_path: Path = DND_NAMES
+) -> tuple[list[Decision], list[tuple[str, str]]]:
+    """The Gate Pass Gazette's magic items (`read_gazette`): each decided as the chapter's are (against dnd-sheet's
+    items and the open items, A5E's magic items included), the taken ones written to `item/a5e-gpg-NNN.en.json` (the
+    batches of `("item", "a5e-gpg")` only: `PARSED_BATCHES`), the decisions to `item/a5e-gpg-dedupe.md`. The type is
+    the book's (Ring of Battered Courage stays a «Wondrous item»)."""
+    issues = read_gazette(raw_dir)
+    items = [item for _, issue in sorted(issues.items()) for item in issue.items]
+    sources = {
+        item.name: gazette_source(GAZETTE_ISSUES[number])
+        for number, issue in sorted(issues.items())
+        for item in issue.items
+    }
+    names = dnd_item_names(dnd_names_path)
+    dnd = dnd_texts(dnd_sheet)
+    opened = open_texts(out_dir, left_out=(GAZETTE_DOCUMENT,))
+    decisions = {item.name: decision(item, names, dnd, opened) for item in items}
+    contract = JsonFormatContract.load(repo_contract_dir())
+    outcomes, unmapped = outcomes_of(Parsed(items, [], []), decisions, contract, sources)
+    write_batches(out_dir, outcomes, owned={("item", GAZETTE_DOCUMENT)})
+    found = list(decisions.values())
+    (out_dir / "item").mkdir(parents=True, exist_ok=True)
+    (out_dir / "item" / GAZETTE_REPORT_NAME).write_bytes(gazette_report(found, unmapped, issues).encode("utf-8"))
+    return found, unmapped
+
+
+def _log(what: str, found: Sequence[Decision], unmapped: Sequence[tuple[str, str]]) -> None:
     left_out = {name for name, _ in unmapped}
     kinds = {kind: sum(d.kind == kind and d.name not in left_out for d in found) for kind in ("new", "a5e")}
     skipped = sum(d.kind == "near-duplicate" for d in found)
     logger.info(
-        "items %d: new %d, (A5E) %d, skipped %d, unmapped %d",
-        *(len(found), kinds["new"], kinds["a5e"], skipped, len(unmapped)),
+        "%s %d: new %d, (A5E) %d, skipped %d, unmapped %d",
+        *(what, len(found), kinds["new"], kinds["a5e"], skipped, len(unmapped)),
     )
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m tools.a5esrd.map", description=__doc__.split("\n")[0])
+    parser.add_argument("--pdf", type=Path, default=RAW_PDF, help="the chapter's PDF (default: var/a5esrd/raw/)")
+    parser.add_argument("--raw-dir", type=Path, default=RAW_DIR, help="the Gazette's PDFs (default: var/a5esrd/raw/)")
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR, help="where to write (default: content/open5e)")
+    parser.add_argument("--dnd-sheet", type=Path, default=DND_SHEET, help="a dnd-sheet checkout (read-only)")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    needed = [(args.pdf, PDF)] + [
+        (args.raw_dir / name, GAZETTE_PDF.format(name=name)) for name in GAZETTE_ISSUES.values()
+    ]
+    for path, url in needed:
+        if not path.exists():
+            logger.error("%s is missing: download %s there first", path, url)
+            return 1
+    if not (args.dnd_sheet / "content" / "compendium").is_dir():
+        logger.error("%s has no content/compendium: same-name items need dnd-sheet's English texts", args.dnd_sheet)
+        return 1
+    _log("items", *run(args.pdf, args.out_dir, args.dnd_sheet))
+    _log("gazette items", *run_gazette(args.raw_dir, args.out_dir, args.dnd_sheet))
     return 0
 
 
