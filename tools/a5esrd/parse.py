@@ -32,6 +32,49 @@ BULLET = "●"
 
 
 @dataclass(frozen=True)
+class Layout:
+    """A book's heading sizes and indents (points); the defaults are the magic items chapter's (`CHAPTER_18`).
+
+    `chapter`: a line this size or bigger is a chapter (it closes the item); `name`: an item's name, or a section
+    when no type line follows; `subheading`: the smallest heading. `gap`: a vertical gap that opens a paragraph.
+    `hanging`: the indent of a type line's or crafting paragraph's next lines. `plain_type_lines`: a type line may be
+    set upright too (the Gazette's «Ring, rare (cost 3,000 gp)»), when it opens with a known type; `known_types`: a
+    heading opens an item only when the line after it opens with a known type («Wondrous item, …»), else it is a
+    section (a Gazette's monster variants, archetype features). `crafting_goes_on`: a crafting paragraph cut
+    mid-sentence goes on in a lower-case line at any indent («Crafting Components: Vitrified heart of a» /
+    «khalkoi, …»). `first_indent`: when set, a capitalised line at this indent from the paragraph's margin opens a
+    paragraph even after a line cut mid-sentence (the Gazette's «… taste in your mouth» / «Each piece of …», its
+    period missing). `header_notes`: an upright line at the type line's own indent after it (before the rules
+    text, not a crafting line) is a paragraph of its own (the Gazette's «Unique (uncraftable)»)."""
+
+    chapter: float = CHAPTER_SIZE
+    name: float = NAME_SIZE
+    subheading: float = SUBHEADING_SIZE
+    gap: float = PARAGRAPH_GAP
+    hanging: float = HANGING
+    plain_type_lines: bool = False
+    known_types: bool = False
+    crafting_goes_on: bool = False
+    first_indent: float | None = None
+    header_notes: bool = False
+
+
+CHAPTER_18 = Layout()
+#: The Gate Pass Gazette (issues 1–3): articles 18–20 points, their parts 14.5 (both close an item), item names and
+#: other sections 13, type lines hanging at 13.5.
+GAZETTE = Layout(
+    chapter=14.0,
+    name=12.5,
+    subheading=12.5,
+    plain_type_lines=True,
+    known_types=True,
+    crafting_goes_on=True,
+    first_indent=9.0,
+    header_notes=True,
+)
+
+
+@dataclass(frozen=True)
 class Word:
     text: str
     style: str  # "R" regular, "I" italic, "B" bold
@@ -146,10 +189,11 @@ RARITIES = {
 _TYPE = re.compile(
     r"(?P<type>[A-Za-z ]+?)\s*(?:\((?P<sub>[^)]*)\))?\s*,\s*(?:\((?P<sub2>[^)]*)\)\s*)?,?\s*(?P<rest>.+)", re.S
 )
+_TYPE_OPENING = re.compile(r"(?P<type>[A-Za-z ]+?)\s*(?:\([^)]*\))?\s*,")
 _RARITY = re.compile(r"\b(very rare|uncommon|common|rare|legendary|artifacts?)\b", re.IGNORECASE)
 _VARIES = re.compile(r"^(?:rarity varies|varies|rarity by [a-z]+)\b", re.IGNORECASE)
 _PAREN = re.compile(r"\(((?:[^()]|\([^)]*\))*)\)")
-_ATTUNEMENT = re.compile(r"requires attunement\s*(?P<detail>.*?)\s*(?:;|,\s*cost\b|$)", re.IGNORECASE)
+_ATTUNEMENT = re.compile(r"requires attunement\s*(?P<detail>.*?)\s*(?:;|,\s*costs?\b|$)", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -206,12 +250,12 @@ def parse_type_line(text: str) -> TypeLine:
 
 
 def _cost(paren: str) -> str | None:
-    parts = [part.strip() for part in re.split(r";|,\s*(?=cost\b)", paren) if part.strip()]
+    parts = [part.strip() for part in re.split(r";|,\s*(?=costs?\b)", paren) if part.strip()]
     found = []
     for part in parts:
         if re.match(r"requires attunement\b", part, re.IGNORECASE):
             continue
-        found.append(re.sub(r"^cost\s*:?\s*", "", part, flags=re.IGNORECASE))
+        found.append(re.sub(r"^costs?\s*:?\s*", "", part, flags=re.IGNORECASE))
     return "; ".join(found) or None
 
 
@@ -298,7 +342,8 @@ class _Paragraph:
     """Lines of one paragraph or list item, with its first line's indent and its next lines' (`cont`). `margin`: the
     indent the text around it runs at (0, or an indented block's), where a paragraph may start unindented."""
 
-    def __init__(self, line: Line, margin: float = 0.0) -> None:
+    def __init__(self, line: Line, margin: float = 0.0, layout: Layout = CHAPTER_18) -> None:
+        self.layout = layout
         self.lines = [line]
         self.bullet = _is_bullet(line)
         self.first = line.indent
@@ -308,12 +353,14 @@ class _Paragraph:
     def takes(self, line: Line) -> bool:  # noqa: PLR0911 (one return per layout rule)
         last = self.lines[-1]
         mid_sentence = not _SENTENCE_END.search(last.text.rstrip())
-        if _is_bullet(line) or line.size >= SUBHEADING_SIZE:
+        if _is_bullet(line) or line.size >= self.layout.subheading:
             return False
         if line.starts == "B" and not (mid_sentence and line.text[:1].islower()):
             return False  # a bold run-in heading («**Cursed.**», «**Armor Class**»), not a bold word going on a
             # sentence («… uses the statistics of a» / «**cambion**, but …»)
-        if last.page == line.page and last.column == line.column and line.top - last.top > PARAGRAPH_GAP:
+        if last.page == line.page and last.column == line.column and line.top - last.top > self.layout.gap:
+            return False
+        if mid_sentence and self._opens_at_first_indent(line):
             return False
         if mid_sentence:
             # mid-sentence: the next line goes on, but a capitalised line at a bold-headed paragraph's own indent
@@ -331,6 +378,15 @@ class _Paragraph:
         # a first-line indent's next line is back at the margin; a short line's next one may hang a little further
         # in («**Speed:** 30 ft. (both are 0 ft.» / «without legs …»)
         return line.indent < self.first - 2 or self.first + 2 < line.indent <= self.first + 8
+
+    def _opens_at_first_indent(self, line: Line) -> bool:
+        """`Layout.first_indent`: a capitalised line at the first-line indent, not at the paragraph's own next-line
+        indent nor at its last line's."""
+        indent = self.layout.first_indent
+        if indent is None or not line.text[:1].isupper():
+            return False
+        own = [found for found in (self.cont, self.lines[-1].indent) if found is not None]
+        return abs(line.indent - self.margin - indent) <= 1 and all(abs(line.indent - found) > 2 for found in own)
 
     def add(self, line: Line) -> None:
         self.lines.append(line)
@@ -357,11 +413,13 @@ _CRAFTING = re.compile(r"^\**\s*Crafting (Components?|Materials?)\s*\**\s*:?\s*\
 
 
 class _Parser:
-    def __init__(self) -> None:
+    def __init__(self, layout: Layout = CHAPTER_18) -> None:
+        self.layout = layout
         self.items: list[RawItem] = []
         self.problems: list[Problem] = []
         self.sections: list[str] = []
         self.chapter = ""
+        self.chapter_line: Line | None = None  # the block fed last, when a chapter line
         self.item: RawItem | None = None
         self.heading: list[Line] = []
         self.type_lines: list[Line] | None = None
@@ -374,6 +432,7 @@ class _Parser:
     # the stream
 
     def feed(self, block: Block) -> None:  # noqa: PLR0911, PLR0912 (one branch per kind of line)
+        last_chapter, self.chapter_line = self.chapter_line, None
         if isinstance(block, Table):
             self._resolve_heading(None)
             self._close_header_parts()
@@ -381,12 +440,15 @@ class _Parser:
             return
         if not block.words:
             return
-        if block.size >= CHAPTER_SIZE:
+        if block.size >= self.layout.chapter:
             self._resolve_heading(None)
             self._close_item()
-            self.chapter = block.text
+            place = (block.page, block.column, block.size)
+            wrapped = last_chapter is not None and (last_chapter.page, last_chapter.column, last_chapter.size) == place
+            self.chapter = f"{self.chapter} {block.text}" if wrapped else block.text  # a title wrapped in two lines
+            self.chapter_line = block
             return
-        if block.size >= SUBHEADING_SIZE:
+        if block.size >= self.layout.subheading:
             if self.heading and abs(self.heading[-1].size - block.size) > 1:
                 self._resolve_heading(None)
             if not self.heading:
@@ -399,13 +461,14 @@ class _Parser:
             if self.type_lines is not None:
                 return
         if self.type_lines is not None:
-            if block.starts == "I" and (block.indent >= HANGING or self._type_line_open(block)):
+            if self._type_style(block) and (block.indent >= self.layout.hanging or self._type_line_open(block)):
                 self.type_lines.append(block)
                 return
             self._close_type_line()
         if self.crafting is not None:
             # its next lines hang, or (a few) stay at its first line's indent, going on in lower case
-            hangs = block.indent >= HANGING or (block.indent > 2 and block.text[:1].islower())
+            hangs = block.indent >= self.layout.hanging or (block.indent > 2 and block.text[:1].islower())
+            hangs = hangs or (self.layout.crafting_goes_on and self._crafting_open(block))
             if hangs and not _is_bullet(block) and block.starts != "B":
                 self.crafting.append(block)
                 return
@@ -418,6 +481,10 @@ class _Parser:
         ):
             self._flush()
             self.crafting = [block]
+            return
+        if self._header_note(block):
+            self._flush()
+            self.item.blocks.append(render_words([block.words]))
             return
         self._body(block)
 
@@ -459,7 +526,7 @@ class _Parser:
         name = render_words([line.words for line in self.heading], plain=True)
         first = self.heading[0]
         self.heading = []
-        if after is not None and after.starts == "I" and after.size < SUBHEADING_SIZE:
+        if after is not None and after.size < self.layout.subheading and self._opens_type_line(after):
             self._close_item()
             self.item = RawItem(name, "", first.page, self.chapter)
             self.margin = 0.0
@@ -469,8 +536,38 @@ class _Parser:
             self._flush()
             self.item.blocks.append(f"### {name}")
             self.last_was_table = False
-        elif first.size >= NAME_SIZE:
+        elif first.size >= self.layout.name:
             self.sections.append(f"{self.chapter}: {name}")
+
+    def _type_style(self, line: Line) -> bool:
+        return line.starts == "I" or (self.layout.plain_type_lines and line.starts == "R")
+
+    def _opens_type_line(self, line: Line) -> bool:
+        """`line` (after a heading) opens an item's type line: italic, or (`Layout.plain_type_lines`) upright; with
+        `Layout.known_types` (or upright) only when it opens with a known type («Wondrous item, …», «Weapon (dagger),
+        …»)."""
+        if not self._type_style(line):
+            return False
+        if not (self.layout.known_types or line.starts != "I"):
+            return True
+        found = _TYPE_OPENING.match(line.text)
+        return bool(found) and found["type"].strip().casefold() in ITEM_TYPES
+
+    def _header_note(self, line: Line) -> bool:
+        """`Layout.header_notes`: an upright line at the type line's indent before the rules text."""
+        return (
+            self.layout.header_notes
+            and self.item is not None
+            and not self.item.blocks
+            and self.paragraph is None
+            and line.starts == "R"
+            and 2 < line.indent < self.layout.hanging
+        )
+
+    def _crafting_open(self, line: Line) -> bool:
+        """The crafting paragraph stops mid-sentence and `line` goes on in lower case."""
+        text = render_words([found.words for found in self.crafting or []], plain=True)
+        return not _SENTENCE_END.search(text.rstrip()) and line.text[:1].islower()
 
     def _type_line_open(self, after: Line) -> bool:
         """A type line whose next line is at its own indent still goes on: a parenthesis open, or the next line
@@ -526,7 +623,7 @@ class _Parser:
             self.paragraph.add(line)
             return
         self._flush()
-        self.paragraph = _Paragraph(line, self.margin)
+        self.paragraph = _Paragraph(line, self.margin, self.layout)
 
     def _flush(self) -> None:
         """Closes the open paragraph or caption into the item's blocks (list items of one list together)."""
@@ -591,8 +688,36 @@ def _caption_key(name: str) -> str:
     return " ".join(w[:-1] if len(w) > 3 and w.endswith("s") and w[-2] not in "su" else w for w in words)
 
 
-def parse(blocks: Sequence[Block]) -> Parsed:
-    parser = _Parser()
+def parse(blocks: Sequence[Block], layout: Layout = CHAPTER_18) -> Parsed:
+    parser = _Parser(layout)
     for block in blocks:
         parser.feed(block)
     return parser.finish()
+
+
+@dataclass
+class GazetteIssue:
+    """A Gate Pass Gazette issue's magic items. `not_read`: the item-like entries refused (their type line names no
+    known type, or is not «<type>, <rarity> (…)»); `remarks`: what was read with a remark (`Parsed.problems`);
+    `sections`: the headings that are no item (archetype features, monsters, challenges …)."""
+
+    items: list[RawItem]
+    not_read: list[str]
+    remarks: list[str]
+    sections: list[str]
+
+
+def gazette_issue(blocks: Sequence[Block]) -> GazetteIssue:
+    """An issue's blocks (all its pages) → its magic items: a 13-point name with a type line after it (`GAZETTE`);
+    monsters, traps, archetypes, mundane gear and the rest have none, and are listed as sections."""
+    parsed = parse(blocks, GAZETTE)
+    items, not_read = [], []
+    for item in parsed.items:
+        try:
+            parse_type_line(item.type_line)
+        except TypeLineError as error:
+            not_read.append(f"p{item.page} «{item.name}»: {error}")
+            continue
+        items.append(item)
+    remarks = [f"p{problem.page} «{problem.name}»: {problem.what}" for problem in parsed.problems]
+    return GazetteIssue(items, not_read, remarks, parsed.sections)

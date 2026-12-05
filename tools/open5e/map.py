@@ -10,7 +10,9 @@ to translate; a record whose parent is another Open5e record of the run has its 
   passes the import command's own parser, so a batch never carries a record the import would refuse for its shape.
 - `skipped-dnd`: dnd-sheet's compendium has an entry of the same kind with the same (normalised) English name, or
   dnd-sheet offers it under another name (an Open5e Original, `DND_HAS`, `DND_PEOPLE`). An A5E background is the
-  exception: it is another background, mapped as «<Name> (A5E)» (`A5E_RENAMED_SUFFIX`) with a note.
+  exception: it is another background, mapped as «<Name> (A5E)» (`A5E_RENAMED_SUFFIX`) with a note. So is an A5E
+  Adventurer's Guide spell whose rules differ from dnd-sheet's spell (`A5E_SPELL_DECISIONS`, written by
+  `tools.a5esrd.spell_dedupe`): mapped as «<Name> (A5E)» with a note; one the list skips keeps its reason.
 - `skipped-dup`: another taken document has the same name; the one listed first in `INCLUDED` keeps it.
 - `unmappable`: the mapper cannot say it in homebrew's format (an unknown school, no level, …): listed with the reason.
 - `held`: it maps, but `HELD_OUT` keeps it out of the batches until the owner decides: listed with the reason.
@@ -46,6 +48,7 @@ from tools.open5e.backgrounds import LANGUAGES as DND_LANGUAGES
 from tools.open5e.backgrounds import SECRET_LANGUAGES, apply_fixes, read_benefits
 from tools.open5e.common import (
     A5E_RENAMED_SUFFIX,
+    A5E_SPELL_DECISIONS,
     AUTHORS,
     CATEGORIES,
     CLASS,
@@ -108,6 +111,12 @@ SCHOOLS = (
     "necromancy",
     "transmutation",
 )
+#: Open5e's misspelt school keys → the school: `a5e-ag_haste` (v1 and v2 alike) is «transformation», a school 5e
+#: and A5E do not have; the spell is the PHB's transmutation.
+SCHOOL_FIXES = {"transformation": "transmutation"}
+#: The document whose spells `A5E_SPELL_DECISIONS` lists: one whose English name dnd-sheet has is imported as
+#: «<Name> (A5E)» where the list says its rules differ, else skipped with the list's reason.
+A5E_SPELLS_DOCUMENT = "a5e-ag"
 #: Open5e's class keys → dnd-sheet's; any other class is dropped (dnd-sheet has no such list).
 CLASSES = {
     f"srd_{name}": name for name in ("bard", "cleric", "druid", "paladin", "ranger", "sorcerer", "warlock", "wizard")
@@ -146,6 +155,7 @@ def map_spell(record: dict, v1_dnd_class: str | None = None) -> dict:
     if not isinstance(level, int) or isinstance(level, bool):
         raise Unmappable(f"no level ({level!r})")
     school = _key(record.get("school"))
+    school = SCHOOL_FIXES.get(school or "", school)
     if school is None:
         raise Unmappable("no school")
     if school not in SCHOOLS:
@@ -1125,9 +1135,10 @@ def map_background(record: dict, document: str) -> dict:
 
 
 def renamed(draft: dict, suffix: str) -> dict:
-    """The draft under its name with `suffix` (`name_en`, `name_uk` and the mechanics' `name_en`)."""
+    """The draft under its name with `suffix` (`name_en`, `name_uk` and the mechanics' `name_en`, if it has
+    mechanics: a spell has none)."""
     name = draft["name_en"] + suffix
-    mechanics = draft["mechanics"] | {"name_en": name}
+    mechanics = None if draft["mechanics"] is None else draft["mechanics"] | {"name_en": name}
     return draft | {"name_uk": name, "name_en": name, "mechanics": mechanics}
 
 
@@ -1429,15 +1440,18 @@ def as_imported(record: dict) -> dict:
     return resolve(record, source_entry_id)
 
 
-def map_records(
+def map_records(  # noqa: PLR0913 (the run's inputs, the last two optional)
     raw: dict[tuple[str, str], list[dict]],
     documents: dict[str, Document],
     dnd_names: dict[str, dict[str, str]],
     contract: FormatContract,
     v1_spells: dict[str, dict[str, dict | None]] | None = None,
+    *,
+    a5e_spells: dict[str, dict] | None = None,
 ) -> list[Outcome]:
     """Every fetched record's outcome. `raw`: records by (endpoint, document); `v1_spells`: Open5e v1's spells
-    (`load_v1_spells`), where a spell v2 lists without classes takes them from. Spells, items and feats first (their
+    (`load_v1_spells`), where a spell v2 lists without classes takes them from; `a5e_spells`: the decisions on the
+    A5E spells whose name dnd-sheet has (`load_a5e_spells`; none: all skipped). Spells, items and feats first (their
     reprints settled), so a subclass's spells can name this run's wave-1 spells; within species and classes, the
     records with no parent first, so a subspecies or a subclass of a book class knows whether its parent is
     imported."""
@@ -1457,7 +1471,7 @@ def map_records(
         ]
         records.sort(key=lambda pair: _parent_of(kind, pair[1]) is not None)  # stable: parents first
         for document, record in records:
-            context = Context(dnd_names, contract, book or SpellBook({}), by_key, v1_spells or {})
+            context = Context(dnd_names, contract, book or SpellBook({}), by_key, v1_spells or {}, a5e_spells or {})
             outcome = _map_one(kind, record, documents[document], context)
             if outcome.key in by_key:  # source keys must be unique across kinds: the entry id hashes it
                 outcome.status, outcome.reason, outcome.record = (
@@ -1510,13 +1524,15 @@ def wave1_spells(outcomes: Iterable[Outcome]) -> dict[str, str | None]:
 @dataclass(frozen=True)
 class Context:
     """What mapping one record may consult: dnd-sheet's names, the contract, the spells a subclass may name, the
-    outcomes so far by source key (a parent's) and Open5e v1's spells of the taken books (`load_v1_spells`)."""
+    outcomes so far by source key (a parent's), Open5e v1's spells of the taken books (`load_v1_spells`) and the
+    decisions on the A5E spells whose name dnd-sheet has (`load_a5e_spells`)."""
 
     dnd_names: dict[str, dict[str, str]]
     contract: FormatContract
     book: SpellBook
     outcomes: dict[str, Outcome]
     v1_spells: dict[str, dict[str, dict | None]] = field(default_factory=dict)
+    a5e_spells: dict[str, dict] = field(default_factory=dict)
 
 
 def _category(kind: Kind, record: dict) -> str:
@@ -1535,17 +1551,11 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
     category = _category(kind, record)
     name = (record.get("name") or "").strip()
     outcome = Outcome(category, document.key, record["key"], name)
-    suffix = ""
+    suffix: str | None = ""
     if reason := _dnd_offers(kind, record) or _dnd_has(category, name, context.dnd_names.get(category, {})):
-        if category == "background" and document.key.startswith("a5e-"):
-            suffix = A5E_RENAMED_SUFFIX
-            outcome.name += suffix
-            outcome.note = f"{reason}: A5E's is another background, imported as «{outcome.name}»"
-        elif record["key"] not in SAME_NAME_AS_DND:
-            outcome.status, outcome.reason = "skipped-dnd", reason
+        suffix = _same_name_as_dnd(record, reason, context, outcome)
+        if suffix is None:
             return outcome
-        else:
-            outcome.note = f"{reason}, but this is another one: {SAME_NAME_AS_DND[record['key']]}"
     if document.license is None:
         outcome.status, outcome.reason = (
             "unmappable",
@@ -1585,6 +1595,33 @@ def _map_one(kind: Kind, record: dict, document: Document, context: Context) -> 
     if category == "spell":
         _note_classes(outcome, draft["data"]["classes"], v1_class, v2_classes(record))
     return outcome
+
+
+def _same_name_as_dnd(record: dict, reason: str, context: Context, outcome: Outcome) -> str | None:
+    """A record dnd-sheet already has (`reason`): the suffix it is imported under (an A5E background; an A5E spell
+    whose rules `A5E_SPELL_DECISIONS` says differ; "" for a `SAME_NAME_AS_DND` record), the outcome's name and note
+    set; or None, the outcome skipped (`skipped-dnd`, the decisions' reason added for an A5E spell)."""
+    if outcome.category == "background" and outcome.document.startswith("a5e-"):
+        outcome.name += A5E_RENAMED_SUFFIX
+        outcome.note = f"{reason}: A5E's is another background, imported as «{outcome.name}»"
+        return A5E_RENAMED_SUFFIX
+    if outcome.category == "spell" and outcome.document == A5E_SPELLS_DOCUMENT:
+        listed = context.a5e_spells.get(record["key"])
+        if listed is None:
+            logger.warning("%s: not in %s: skipped as dnd-sheet has the name", record["key"], A5E_SPELL_DECISIONS.name)
+            outcome.status, outcome.reason = "skipped-dnd", reason
+            return None
+        if not listed["take"]:
+            outcome.status, outcome.reason = "skipped-dnd", f"{reason}; {listed['reason']}"
+            return None
+        outcome.name += A5E_RENAMED_SUFFIX
+        outcome.note = f"{reason}, but A5E's rules differ, imported as «{outcome.name}»: {listed['reason']}"
+        return A5E_RENAMED_SUFFIX
+    if record["key"] in SAME_NAME_AS_DND:
+        outcome.note = f"{reason}, but this is another one: {SAME_NAME_AS_DND[record['key']]}"
+        return ""
+    outcome.status, outcome.reason = "skipped-dnd", reason
+    return None
 
 
 def _note_classes(outcome: Outcome, classes: list[str] | None, v1_class: str | None, v2_listed: list[str]) -> None:
@@ -1786,6 +1823,21 @@ def load_v1_spells(raw_dir: Path) -> dict[str, dict[str, dict | None]]:
             by_name[name] = None if name in by_name else spell
         found[document] = by_name
     return found
+
+
+def load_a5e_spells(path: Path = A5E_SPELL_DECISIONS) -> dict[str, dict]:
+    """The decisions on the A5E spells whose name dnd-sheet has (`A5E_SPELL_DECISIONS`): Open5e key → `name`, `take`,
+    `reason`. None when the file is missing (every such spell is then skipped, each with a warning)."""
+    if not path.exists():
+        return {}
+    content = read_json(path)
+    assert isinstance(content, dict)
+    for key, decision in content.items():
+        if not isinstance(decision, dict) or not isinstance(decision.get("take"), bool):
+            raise ValueError(f"{path.name}: {key}: no `take` true or false")
+        if not isinstance(decision.get("reason"), str) or not decision["reason"].strip():
+            raise ValueError(f"{path.name}: {key}: no `reason`")
+    return content
 
 
 def load_dnd_names(path: Path) -> tuple[dict[str, dict[str, str]], str]:
@@ -1999,12 +2051,17 @@ def _count_row(document: str, kind: str, row: Counter, *, bold: bool = False) ->
     return f"| {document} | {kind} | " + " | ".join(cells) + " |"
 
 
-def run_map(raw_dir: Path, out_dir: Path, dnd_names_path: Path = DND_NAMES) -> list[Outcome]:
+def run_map(
+    raw_dir: Path, out_dir: Path, dnd_names_path: Path = DND_NAMES, a5e_spells_path: Path = A5E_SPELL_DECISIONS
+) -> list[Outcome]:
     """Maps everything fetched under `raw_dir`, writes the batches and `report.md` under `out_dir`."""
     contract = JsonFormatContract.load(repo_contract_dir())
     dnd_names, dnd_commit = load_dnd_names(dnd_names_path)
     documents = load_documents(raw_dir)
-    outcomes = map_records(load_raw(raw_dir), documents, dnd_names, contract, load_v1_spells(raw_dir))
+    a5e_spells = load_a5e_spells(a5e_spells_path)
+    outcomes = map_records(
+        load_raw(raw_dir), documents, dnd_names, contract, load_v1_spells(raw_dir), a5e_spells=a5e_spells
+    )
     batches = write_batches(out_dir, outcomes)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "report.md").write_bytes(report(outcomes, dnd_commit, batches, documents).encode("utf-8"))

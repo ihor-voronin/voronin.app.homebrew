@@ -49,6 +49,50 @@ dropped. A style that changes inside a word (`th` / `*e Veil of Fate*`) keeps th
 Everything read with a remark (a table without a header, a table moved) and every section that is no item are
 listed in the report.
 
+The sizes and indents are a `Layout` (`parse(blocks, layout)`): `CHAPTER_18` (the defaults above) and `GAZETTE`.
+
+## The Gate Pass Gazette's magic items (`parse.gazette_issue`, `pdf.read_gazette`)
+
+Issues 1–3 (`var/a5esrd/raw/GPG-Issue-{1,2,3}-SRD.pdf`, git-ignored; https://a5esrd.com/s/<name>) are set on the
+chapter's two columns, in their own sizes (`GAZETTE`): articles 18–20 points and their parts 14.5 close an item (a
+title wrapped in two lines is one), item names and every other section 13. A 13-point heading is an item only when
+the line after it opens with a known item type («Wondrous item, …», «Weapon (dagger), …»): italic, or upright (issue
+1's «Ring, rare (cost 3,000 gp)»); archetype features, monsters, challenges and the rest are sections (listed), and
+mundane gear has no headings at all. Type lines hang at 13.5; «cost»/«costs»/a bare «(400 gp)» are read; a crafting
+line cut mid-sentence goes on in a lower-case line at any indent; a paragraph opens at the 9-point first-line indent
+even after a line missing its period («… taste in your mouth» / «Each piece …»); an upright line at the type line's
+indent («Unique (uncraftable)») is a paragraph of its own. `read_gazette()` gives each issue's `GazetteIssue`:
+its items (`RawItem`, as the chapter's), the item-like entries whose type line was refused (`not_read`), the
+parser's remarks and the sections. 15 items: issue 1 Ring of Inspiration Storing, Bloodiron Band, Gloam Bread,
+Mindblade; issue 2 Defensive Umbrella, Bicycle Bell of Flight, Murderous Straight Razor, Spectral Camera,
+Spirit-Trapping Camera, Useful Top Hat; issue 3 Cipher Sword, Circlet of the Apprentice, Crown of the Crystal
+Sovereign, Glory’s Glaive, Ring of Battered Courage. The chapter parses to the same items as before (checked against
+a dump of `parse(read_blocks(chapter 18))` and by `git status content/open5e/item` after a run of the mapper).
+
+## The Dungeon Delver's Guide's spells (`spells.py`)
+
+`var/a5esrd/raw/A5E-SRD-DDG-1-Player-Options.pdf` (https://a5esrd.com/s/A5E-SRD-DDG-1-Player-Options.pdf), its part
+«Dungeon Spells» (`chapter_blocks`: from the 26-point title to the next one), read by `pdf.read_blocks` as it is.
+`parse_spells` (pure) reads the class lists («<Class> Spells» 16 points, level headings 14, entries «**Name** (abj):
+summary») and the spell entries (a 16-point name, «Shocking Grasp rare spell: Amber Prince’s Shocking Grasp» a rare
+spell of Shocking Grasp; an italic level line «4th-level (divination; tags)»; bold-labelled stat lines Classes,
+Casting Time, Range, Target, Area, Components, Duration, Saving Throw, running on in a lower-case line or inside an
+open parenthesis; the rules text in paragraphs by the 36-point first-line indent, bold run-in headings, numbered
+items and gaps) into `RawSpell`s: level, school, A5E tags, rare flag, classes **from the lists** (the entry's own
+«Classes:» line kept as `stated_classes`; any difference listed), casting time and ritual, range as printed, target,
+area, saving throw, V/S/M with the material's text, gp cost and «consumed», duration and concentration, the text, the
+«Cast at Higher Levels» text (a cantrip's «This spell’s damage increases …» too, as Open5e has A5E's cantrips) and
+the «Rare: …» variants named (kept in the text). `RawSpell.open5e_record()` is the Open5e v2 record
+`tools.open5e.map.map_spell` maps (A5E's «Medium (60 feet)» as Open5e's «60 feet»). Remarks: list names, levels,
+schools or the rare flag the entry gives otherwise, a list entry with no spell, a spell in no list, a higher-levels
+text counting from another level, the level line's «:» for «;», tables and anything not read (such a spell is not
+given). All 13 read; the remarks are the book's: «Thunder Bolt» in the lists, «:» in Conjure Aberration's level line,
+and Conjure Aberration (6th) and Thunderbolt (4th) counting their higher levels «above 5th» / «above 3rd».
+
+```sh
+uv run python -m tools.a5esrd.spells [--json var/a5esrd/survey/parsed.json]  # what both parse to
+```
+
 ## Mapping and same-name items (`map.py`, `dedupe.py`)
 
 Drafts have the Open5e item shape (`tools/open5e/map.py` `map_item`; a weapon's or armor's `group` from its base
@@ -83,5 +127,33 @@ with that item's English text — dnd-sheet's compendium texts, read in memory o
 
 ## Tests
 
-`tests/tools/test_a5esrd.py`: inline text, type lines, the parser on hand-made lines and tables, drafts and records,
-batches, the dedupe, the report, the license file; one test reads the cached PDF when it is there.
+`tests/tools/test_a5esrd.py`: inline text, type lines, the parser on hand-made lines and tables (the chapter's and
+the Gazette's layout), drafts and records, batches, the dedupe, the report, the license file; tests read the cached
+PDFs when they are there. `tests/tools/test_a5esrd_spells.py`: class lists, spell blocks, remarks and refusals, the
+Open5e record through `map_spell`; one test reads the cached DDG PDF.
+
+## A5E spells dnd-sheet has a name of (`spell_dedupe.py`)
+
+```sh
+uv run python -m tools.a5esrd.spell_dedupe --dnd-sheet ../dnd-sheet   # then: uv run python -m tools.open5e.map
+```
+
+Open5e's `a5e-ag` (the Adventurer's Guide, 371 spells, `var/open5e/raw/spells/a5e-ag.json`) has 316 spells whose
+English name dnd-sheet has (as the Open5e mapper finds names: the pinned `tools/open5e/dnd_names/`, the SRD's renamed
+spells too). Each is compared with dnd-sheet's spell (`../dnd-sheet/content/compendium/*/spell.jsonl`, read-only and
+in memory only): the fields as fields (level, school, casting time, range, V/S/M, duration, concentration, ritual;
+dnd-sheet's first text line «3rd-level evocation» and its «At Higher Levels. When you cast this spell using a spell
+slot of …» are no mechanics) and the text with the higher-levels text through the items' reader (`dedupe.mechanics`
+with `extra=SPELL_EFFECTS`: saving throw abilities, spell attacks, half damage, healing; items are read without them,
+so their decisions are unchanged). Open5e's A5E records leave out the stat block's header (area, target, often the
+save) and every material's text, cost and consumption: what they do not say is no difference.
+
+The token comparison is triage only: all 316 were read by hand, both texts side by side (`REVIEWED`: kind and a
+one-line reason in our own words). `NEAR` — the same rules (wording, A5E's Supply bookkeeping, fatigue/strife for
+exhaustion, an expertise die for the same d4 are minor); `RANGE` — the same rules cast from another range (A5E puts
+ranges on 30/60/120-foot bands): taken unless `RANGE_IS_MINOR` (off: the brief counts range); `A5E` — other rules
+(other numbers, effects, scaling, casting time, duration, concentration, ritual, components, save). Writes
+`tools/open5e/a5e_spells.json` (Open5e key → `name`, `take`, `reason`; committed, read by the Open5e mapper) and
+`content/open5e/spell/a5e-ag-dedupe.md` (names and reasons only, counts at the top). 2026-12-05: 145 taken (122 other
+rules, 23 another range only), 171 skipped. Tests: `tests/tools/test_a5esrd_spell_dedupe.py` (made-up texts) and the
+mapper's in `tests/tools/test_open5e_map.py`.

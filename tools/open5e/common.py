@@ -192,6 +192,10 @@ SRD_SPELL_NAMES = {
 #: An A5E background whose English name dnd-sheet has is another background, not a reprint: imported with this suffix
 #: (`map.py`), which its Ukrainian name keeps too (`check.py`).
 A5E_RENAMED_SUFFIX = " (A5E)"
+#: The A5E Adventurer's Guide spells (`a5e-ag`) whose English name dnd-sheet has, compared with dnd-sheet's spell by
+#: mechanics (`tools.a5esrd.spell_dedupe`, which writes it): Open5e key → `name`, `take` (other rules: imported as
+#: «<Name> (A5E)») and `reason`. Committed, so the mapper needs no dnd-sheet checkout.
+A5E_SPELL_DECISIONS = Path(__file__).resolve().parent / "a5e_spells.json"
 
 #: Records whose name dnd-sheet also has, but which are other things: imported all the same (the report lists
 #: them; the translation keeps their own name instead of dnd-sheet's, and `check` does not ask for dnd-sheet's).

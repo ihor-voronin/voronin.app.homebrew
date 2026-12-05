@@ -16,8 +16,12 @@ from pathlib import Path
 
 import pdfplumber
 
-from tools.a5esrd.parse import Block, Line, Table, Word, render_words
+from tools.a5esrd.parse import Block, GazetteIssue, Line, Table, Word, gazette_issue, render_words
 
+RAW_DIR = Path(__file__).resolve().parents[2] / "var" / "a5esrd" / "raw"
+#: The Gate Pass Gazette's issues with magic items (issue 0 has none) and their cached PDFs (`RAW_DIR`, git-ignored;
+#: https://a5esrd.com/s/<name>).
+GAZETTE_ISSUES = {1: "GPG-Issue-1-SRD.pdf", 2: "GPG-Issue-2-SRD.pdf", 3: "GPG-Issue-3-SRD.pdf"}
 MIDDLE = 306.0
 COLUMN_LEFT = (72.0, 324.0)
 FOOTER_TOP = 720.0
@@ -37,6 +41,13 @@ def read_blocks(path: Path) -> list[Block]:
 
 
 _LETTERS = re.compile(r"[A-Za-z]+")
+
+
+def read_gazette(raw_dir: Path = RAW_DIR, issues: dict[int, str] | None = None) -> dict[int, GazetteIssue]:
+    """Each Gazette issue's magic items (`tools.a5esrd.parse.gazette_issue`), with what was not read; the pages are
+    set as the items chapter's (two columns from x 72 and 324, no running footer)."""
+    issues = GAZETTE_ISSUES if issues is None else issues
+    return {number: gazette_issue(read_blocks(raw_dir / name)) for number, name in sorted(issues.items())}
 
 
 def page_words(page) -> list[dict]:

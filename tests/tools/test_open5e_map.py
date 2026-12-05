@@ -33,6 +33,7 @@ from tools.open5e.map import (
     Unmappable,
     V1BookMismatch,
     check_record,
+    load_a5e_spells,
     load_documents,
     map_background,
     map_class,
@@ -116,9 +117,14 @@ def raw_dir(
     return raw
 
 
-def run(tmp_path: Path, **records):
+def run(tmp_path: Path, a5e_spells: dict | None = None, **records):
+    """The mapper over the given records, with the fixture's dnd-sheet names and `a5e_spells` as the decisions on
+    the A5E spells dnd-sheet has a name of (none: every such spell skipped, as before the decisions)."""
     out = tmp_path / "out"
-    return run_map(raw_dir(tmp_path, **records), out, FIXTURES / "dnd_names.json"), out
+    decisions = tmp_path / "a5e_spells.json"
+    if a5e_spells is not None:
+        write_json(decisions, a5e_spells)
+    return run_map(raw_dir(tmp_path, **records), out, FIXTURES / "dnd_names.json", decisions), out
 
 
 def batch(out: Path, relative: str) -> list[dict]:
@@ -406,7 +412,7 @@ def test_spell_casting_options_fill_higher_levels_only_when_the_book_text_is_mis
 @pytest.mark.parametrize(
     ("changes", "reason"),
     [
-        ({"school": {"name": "Transformation", "key": "transformation"}}, "unknown school 'transformation'"),
+        ({"school": {"name": "Chronomancy", "key": "chronomancy"}}, "unknown school 'chronomancy'"),
         ({"school": None}, "no school"),
         ({"level": None}, "level"),
         ({"casting_time": "fortnight"}, "unknown casting time 'fortnight'"),
@@ -635,12 +641,20 @@ def test_listed_same_name_items_are_imported_and_reported(tmp_path: Path):
     assert [record["source_key"] for record in batch(out, "item/vom-001.en.json")] == ["vom_feather-token"]
 
 
+def test_open5e_s_transformation_school_is_transmutation():
+    """Open5e's A5E Haste (v1 and v2) is of the school «transformation», which neither 5e nor A5E has."""
+    assert map_spell(SPELLS["a5e-ag_haste"])["data"]["school"] == "transmutation"
+
+
 def test_unmappable_records_go_to_the_report_never_to_a_batch(tmp_path: Path):
     too_high = variant(SPELLS["kp_ambush"], "kp_too-high", "kp", name="Too High", level=12)
-    outcomes, out = run(tmp_path, spells=[SPELLS["a5e-ag_haste"], too_high, SPELLS["kp_ambush"]])
+    haste = variant(
+        SPELLS["a5e-ag_haste"], "a5e-ag_haste", "a5e-ag", school={"name": "Chronomancy", "key": "chronomancy"}
+    )
+    outcomes, out = run(tmp_path, spells=[haste, too_high, SPELLS["kp_ambush"]])
     by_key = {outcome.key: outcome for outcome in outcomes}
     assert by_key["a5e-ag_haste"].status == "unmappable"
-    assert "transformation" in by_key["a5e-ag_haste"].reason
+    assert "chronomancy" in by_key["a5e-ag_haste"].reason
     # Mapped, but the real builder and contract refuse it: unmappable too.
     assert by_key["kp_too-high"].status == "unmappable"
     assert "data.level" in by_key["kp_too-high"].reason
@@ -651,7 +665,7 @@ def test_unmappable_records_go_to_the_report_never_to_a_batch(tmp_path: Path):
     ]
     assert keys == ["kp_ambush"]
     report = (out / "report.md").read_text(encoding="utf-8")
-    assert "`a5e-ag_haste` Haste: unknown school 'transformation'" in report
+    assert "`a5e-ag_haste` Haste: unknown school 'chronomancy'" in report
     assert "`kp_too-high`" in report
 
 
@@ -707,6 +721,94 @@ def test_a_held_out_record_is_mapped_but_kept_out_of_the_batches(tmp_path: Path,
     assert "| kp | spell | 1 | 0 | 0 | 0 | 0 | 1 |" in report
     assert "## Held out until the owner decides (1)" in report
     assert "- `kp_ambush` Ambush: same name as `x`, other content" in report
+
+
+#: A made-up A5E spell under a name the fixture's dnd-sheet names have (made-up text: no dnd-sheet text in tests).
+MADE_UP_FIREBALL = variant(
+    SPELLS["a5e-ag_fireball"],
+    "a5e-ag_fireball",
+    "a5e-ag",
+    desc="A made-up burst: each creature takes 5d6 fire damage.",
+)
+
+
+def test_an_a5e_spell_the_list_takes_is_imported_as_a5e_with_a_note(tmp_path: Path):
+    """An `a5e-ag` spell whose name dnd-sheet has and whose rules `a5e_spells.json` says differ: «<Name> (A5E)»."""
+    decisions = {"a5e-ag_fireball": {"name": "Fireball", "take": True, "reason": "5d6 fire, not 8d6 (made up)"}}
+    outcomes, out = run(tmp_path, a5e_spells=decisions, spells=[MADE_UP_FIREBALL])
+    found = outcomes[0]
+    assert (found.status, found.name) == ("mapped", f"Fireball{A5E_RENAMED_SUFFIX}")
+    assert found.note == (
+        "dnd-sheet has a spell named 'Fireball', but A5E's rules differ, imported as «Fireball (A5E)»: "
+        "5d6 fire, not 8d6 (made up)"
+    )
+    (record,) = batch(out, "spell/a5e-ag-001.en.json")
+    assert record["source_key"] == "a5e-ag_fireball"  # the key stays Open5e's
+    draft = record["draft"]
+    assert draft["name_en"] == draft["name_uk"] == "Fireball (A5E)" and draft["mechanics"] is None
+    assert draft["text_uk"] == "A made-up burst: each creature takes 5d6 fire damage."
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "- `a5e-ag_fireball` Fireball (A5E): dnd-sheet has a spell named 'Fireball', but A5E's rules" in report
+
+
+def test_an_a5e_spell_the_list_skips_keeps_the_list_s_reason(tmp_path: Path):
+    decisions = {"a5e-ag_fireball": {"name": "Fireball", "take": False, "reason": "same blast (made up)"}}
+    outcomes, out = run(tmp_path, a5e_spells=decisions, spells=[MADE_UP_FIREBALL])
+    assert (outcomes[0].status, outcomes[0].reason) == (
+        "skipped-dnd",
+        "dnd-sheet has a spell named 'Fireball'; same blast (made up)",
+    )
+    assert not list(out.glob("spell/*.en.json"))
+
+
+def test_an_a5e_spell_the_list_does_not_name_is_skipped_with_a_warning(tmp_path: Path, caplog):
+    outcomes, _ = run(tmp_path, a5e_spells={}, spells=[MADE_UP_FIREBALL])
+    assert (outcomes[0].status, outcomes[0].reason) == ("skipped-dnd", "dnd-sheet has a spell named 'Fireball'")
+    assert "a5e-ag_fireball: not in a5e_spells.json" in caplog.text
+
+
+def test_the_list_takes_only_a5e_ag_spells_dnd_sheet_has_a_name_of(tmp_path: Path):
+    """Another document's same-name spell, and an A5E spell dnd-sheet has no name of, are as before the list."""
+    decisions = {
+        "kp_fireball": {"name": "Fireball", "take": True, "reason": "x"},
+        "a5e-ag_arcane-riposte": {"name": "Arcane Riposte", "take": True, "reason": "x"},
+    }
+    kp = variant(MADE_UP_FIREBALL, "kp_fireball", "kp")
+    outcomes, _ = run(tmp_path, a5e_spells=decisions, spells=[kp, SPELLS["a5e-ag_arcane-riposte"]])
+    by_key = {outcome.key: outcome for outcome in outcomes}
+    assert by_key["kp_fireball"].status == "skipped-dnd"
+    assert (by_key["a5e-ag_arcane-riposte"].status, by_key["a5e-ag_arcane-riposte"].name) == (
+        "mapped",
+        "Arcane Riposte",
+    )
+
+
+@pytest.mark.parametrize(
+    ("decision", "message"),
+    [({"name": "F", "reason": "r"}, "no `take`"), ({"name": "F", "take": True, "reason": " "}, "no `reason`")],
+)
+def test_a_decision_without_take_or_reason_is_refused(tmp_path: Path, decision: dict, message: str):
+    path = tmp_path / "a5e_spells.json"
+    write_json(path, {"a5e-ag_fireball": decision})
+    with pytest.raises(ValueError, match=message):
+        load_a5e_spells(path)
+    assert load_a5e_spells(tmp_path / "missing.json") == {}
+
+
+def test_the_committed_a5e_spell_list_is_read_and_its_taken_spells_are_in_new_batches():
+    """`tools/open5e/a5e_spells.json` (written by `tools.a5esrd.spell_dedupe`): 316 decisions; the taken ones in
+    `spell/a5e-ag-003` on (the 55 of wave 1 keep `a5e-ag-001`, `-002`), each named «<Name> (A5E)»."""
+    decisions = load_a5e_spells()
+    assert len(decisions) == 316 and all(key.startswith("a5e-ag_") for key in decisions)
+    taken = {key for key, decision in decisions.items() if decision["take"]}
+    batched = {}
+    for path in sorted((OUT_DIR / "spell").glob("a5e-ag-*.en.json")):
+        for record in batch(OUT_DIR, f"spell/{path.name}"):
+            batched[record["source_key"]] = (path.name, record["draft"]["name_en"])
+    assert taken <= set(batched)
+    assert all(batched[key][0] >= "a5e-ag-003" for key in taken)
+    assert all(batched[key][1].endswith(A5E_RENAMED_SUFFIX) for key in taken)
+    assert not set(decisions) - taken & set(batched)
 
 
 def test_a_record_held_out_that_would_not_map_keeps_its_own_outcome(tmp_path: Path, monkeypatch):
@@ -778,7 +880,11 @@ def test_stale_english_batches_are_removed_translations_kept(tmp_path: Path):
 def test_report_counts_per_document_and_kind(tmp_path: Path):
     _, out = run(
         tmp_path,
-        spells=[SPELLS["a5e-ag_fireball"], SPELLS["a5e-ag_haste"], SPELLS["a5e-ag_arcane-riposte"]],
+        spells=[
+            SPELLS["a5e-ag_fireball"],
+            variant(SPELLS["a5e-ag_haste"], "a5e-ag_haste", "a5e-ag", school={"key": "chronomancy"}),
+            SPELLS["a5e-ag_arcane-riposte"],
+        ],
         feats=[FEATS["a5e-ag_ace-driver"]],
     )
     report = (out / "report.md").read_text(encoding="utf-8")

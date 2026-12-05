@@ -10,6 +10,7 @@ Run everything from the repo root:
 ```sh
 uv run python -m tools.open5e.fetch            # API → var/open5e/raw/ (git-ignored cache)
 uv run python -m tools.open5e.map              # raw → content/open5e/<kind>/<document>-NNN.en.json + report.md
+uv run python -m tools.a5esrd.spell_dedupe --dnd-sheet ../dnd-sheet  # re-decide the A5E spells dnd-sheet has a name of (then map)
 uv run python -m tools.open5e.dnd              # re-pin dnd-sheet's names (../dnd-sheet's contract/dnd-reference.json), then map again
 uv run python -m tools.open5e.check FILE.uk.json   # a translated batch against its English one (translation/BRIEF.md)
 uv run python -m tools.open5e.terms_report        # content/open5e/terms-report.md from translation/terms-homebrew.yml
@@ -65,6 +66,15 @@ Every fetched record gets exactly one outcome, counted per document and kind in 
   (`Bigby's Hand`): `SRD_SPELL_NAMES` in `common.py`. Exceptions: `SAME_NAME_AS_DND` in `common.py` lists records that
   share a dnd-sheet name but are other things (vom's Feather Token and Spider Staff); they are imported and the
   report lists them, so the translation keeps their own name instead of dnd-sheet's.
+  A5E's Adventurer's Guide spells (`a5e-ag`, owner's rule 2026-12-05 «дуплікати з незначними правками — не
+  додаємо») follow `tools/open5e/a5e_spells.json` (`A5E_SPELL_DECISIONS`: Open5e key → `name`, `take`, `reason`;
+  written by `python -m tools.a5esrd.spell_dedupe`, which compares each with dnd-sheet's English text by mechanics,
+  every one ruled by hand; see `tools/a5esrd/README.md`): one whose rules differ is **mapped** as «<Name> (A5E)»
+  (`A5E_RENAMED_SUFFIX`, like the A5E backgrounds; the source key stays Open5e's) with a note in the report's
+  «Imported although the name is shared»; one the list skips stays here with the list's reason after dnd-sheet's
+  name; one the list does not name stays here as before, with a warning. The list is committed, so the mapper needs
+  no dnd-sheet checkout. Taken on 2026-12-05: 145 of the 316 (`spell/a5e-ag-003` … `-006`; the 55 of wave 1 keep
+  `a5e-ag-001`, `-002`).
 - **skipped (duplicate)** — a reprint: another taken document has a mapped record with the same name (same keys as
   above), a text at least 80% alike (`REPRINT_RATIO`, `difflib`) and the same key facts (level and school, type and
   rarity, or prerequisite). The document listed first in `INCLUDED` keeps it (the original books before the reference
@@ -93,7 +103,8 @@ Text is Open5e's Markdown (CRLF → LF, trailing spaces trimmed); the HTML some 
 spells: 3 in the description, 6 in the higher-levels text; tables, headings, lists, bold/italic, quotes) becomes
 Markdown, any other tag makes the record unmappable.
 
-Spells → `level`, `school` (the eight schools; anything else is unmappable), `ritual`, `concentration`, `casting_time`
+Spells → `level`, `school` (the eight schools; Open5e's «transformation» of A5E's Haste is transmutation, `SCHOOL_FIXES`;
+anything else is unmappable), `ritual`, `concentration`, `casting_time`
 (`1 action`, `1 bonus action`, `1 reaction, which you take when …` with the reaction's trigger, `10 minutes`, …),
 `range` (`range_text`), `components` (`V, S, M (material)`; a material text is kept even where Open5e's `material` flag
 is off; Open5e's `material_cost` and `material_consumed` are added in the book's words, `worth at least 50 gp`, `which

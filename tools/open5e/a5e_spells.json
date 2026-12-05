@@ -1,0 +1,1582 @@
+{
+  "a5e-ag_acid-arrow": {
+    "name": "Acid Arrow",
+    "take": true,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 90 feet): same attack, 4d4 acid and 2d4 a round later, half on a miss, same scaling (checked by hand)"
+  },
+  "a5e-ag_acid-splash": {
+    "name": "Acid Splash",
+    "take": false,
+    "reason": "same 1d6 acid on one or two targets and the same cantrip scaling (checked by hand)"
+  },
+  "a5e-ag_aid": {
+    "name": "Aid",
+    "take": true,
+    "reason": "only the range differs (A5E 60 feet, dnd-sheet 30 feet): same 5 more hit points (maximum and current) per target, same scaling (checked by hand)"
+  },
+  "a5e-ag_alarm": {
+    "name": "Alarm",
+    "take": true,
+    "reason": "higher slots add alarms or options (600-foot range, 24 hours, louder or planar alarm) (checked by hand)"
+  },
+  "a5e-ag_alter-self": {
+    "name": "Alter Self",
+    "take": true,
+    "reason": "a 5th-level slot adds forms (stronger natural weapons, undead mask, wings) (checked by hand)"
+  },
+  "a5e-ag_animal-friendship": {
+    "name": "Animal Friendship",
+    "take": false,
+    "reason": "the same charm of a beast and one more beast per slot level (checked by hand)"
+  },
+  "a5e-ag_animal-messenger": {
+    "name": "Animal Messenger",
+    "take": false,
+    "reason": "same 25-word message, 50 or 25 miles a day, 48 more hours per slot (checked by hand)"
+  },
+  "a5e-ag_animal-shapes": {
+    "name": "Animal Shapes",
+    "take": false,
+    "reason": "the same beast forms up to CR 4, hit points and reverting (checked by hand)"
+  },
+  "a5e-ag_animate-dead": {
+    "name": "Animate Dead",
+    "take": true,
+    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet): same skeleton or zombie, 24-hour control, 4 reasserted, 2 more per slot (checked by hand)"
+  },
+  "a5e-ag_animate-objects": {
+    "name": "Animate Objects",
+    "take": true,
+    "reason": "up to 6 objects (sizes count 2/3/6), no size table, swarms of 4 or more (checked by hand)"
+  },
+  "a5e-ag_antilife-shell": {
+    "name": "Antilife Shell",
+    "take": false,
+    "reason": "the same barrier against all but undead and constructs, ended the same way (checked by hand)"
+  },
+  "a5e-ag_antimagic-field": {
+    "name": "Antimagic Field",
+    "take": false,
+    "reason": "the same suppression of spells, items, summons and travel in the sphere (checked by hand)"
+  },
+  "a5e-ag_antipathysympathy": {
+    "name": "Antipathy/Sympathy",
+    "take": false,
+    "reason": "the same Wisdom saves, fear or attraction within 60 feet, 1-minute immunity (checked by hand)"
+  },
+  "a5e-ag_arcane-eye": {
+    "name": "Arcane Eye",
+    "take": true,
+    "reason": "only the range differs (A5E 60 feet, dnd-sheet 30 feet): the same invisible eye with darkvision 30 feet, moved 30 feet an action (checked by hand)"
+  },
+  "a5e-ag_arcane-hand": {
+    "name": "Arcane Hand",
+    "take": true,
+    "reason": "shove and grab are saves against a maneuver DC 18, not contests; the stop gives 3/4 cover (checked by hand)"
+  },
+  "a5e-ag_arcane-lock": {
+    "name": "Arcane Lock",
+    "take": true,
+    "reason": "the lock's DC rises by 2 per slot level and is at least 20; dnd-sheet's has no scaling (checked by hand)"
+  },
+  "a5e-ag_arcane-sword": {
+    "name": "Arcane Sword",
+    "take": false,
+    "reason": "the same 3d10 force sword moved 20 feet a bonus action (checked by hand)"
+  },
+  "a5e-ag_arcanists-magic-aura": {
+    "name": "Arcanist's Magic Aura",
+    "take": true,
+    "reason": "cast with a 6th-level slot it lasts until dispelled at once (checked by hand)"
+  },
+  "a5e-ag_astral-projection": {
+    "name": "Astral Projection",
+    "take": true,
+    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet): the same astral travel, tether and ending rules (checked by hand)"
+  },
+  "a5e-ag_augury": {
+    "name": "Augury",
+    "take": true,
+    "reason": "no ritual in A5E's record (dnd-sheet's is a ritual); the omens and the 25% per recast match (checked by hand)"
+  },
+  "a5e-ag_awaken": {
+    "name": "Awaken",
+    "take": true,
+    "reason": "one more target per slot level above 5th (checked by hand)"
+  },
+  "a5e-ag_bane": {
+    "name": "Bane",
+    "take": false,
+    "reason": "the same d4 off attacks and saves for three targets, one more per slot level (checked by hand)"
+  },
+  "a5e-ag_banishment": {
+    "name": "Banishment",
+    "take": true,
+    "reason": "lasts 1d4+2 rounds with a save each turn at a growing penalty; a slot adds a round, not a target (checked by hand)"
+  },
+  "a5e-ag_barkskin": {
+    "name": "Barkskin",
+    "take": true,
+    "reason": "no concentration, and the AC grows by 1 for every two slot levels above 2nd (checked by hand)"
+  },
+  "a5e-ag_beacon-of-hope": {
+    "name": "Beacon of Hope",
+    "take": false,
+    "reason": "the same advantage on Wisdom and death saves and maximum healing (checked by hand)"
+  },
+  "a5e-ag_bestow-curse": {
+    "name": "Bestow Curse",
+    "take": true,
+    "reason": "no until-dispelled curse at 9th level; remove curse must use a slot as high as the curse (checked by hand)"
+  },
+  "a5e-ag_black-tentacles": {
+    "name": "Black Tentacles",
+    "take": true,
+    "reason": "the damage grows by 1d6 every two slot levels above 4th; range 60 feet, not 90 (checked by hand)"
+  },
+  "a5e-ag_blade-barrier": {
+    "name": "Blade Barrier",
+    "take": true,
+    "reason": "the damage grows by 1d10 per slot level above 6th; range 120 feet, not 90 (checked by hand)"
+  },
+  "a5e-ag_bless": {
+    "name": "Bless",
+    "take": false,
+    "reason": "the same d4 on attacks and saves and one more target per slot level (checked by hand)"
+  },
+  "a5e-ag_blight": {
+    "name": "Blight",
+    "take": false,
+    "reason": "the same 8d8 necrotic, plants worst hit, undead and constructs unaffected, same scaling (checked by hand)"
+  },
+  "a5e-ag_blindnessdeafness": {
+    "name": "Blindness/Deafness",
+    "take": false,
+    "reason": "the same blinding or deafening, resaves and scaling (checked by hand)"
+  },
+  "a5e-ag_blink": {
+    "name": "Blink",
+    "take": false,
+    "reason": "the same d20 roll of 11 or higher into the Ethereal Plane (checked by hand)"
+  },
+  "a5e-ag_blur": {
+    "name": "Blur",
+    "take": true,
+    "reason": "higher slots blur one more willing creature each, within 30 feet (checked by hand)"
+  },
+  "a5e-ag_burning-hands": {
+    "name": "Burning Hands",
+    "take": false,
+    "reason": "the same 3d6 fire and the same scaling (checked by hand)"
+  },
+  "a5e-ag_call-lightning": {
+    "name": "Call Lightning",
+    "take": true,
+    "reason": "only the range differs (A5E 100 feet, dnd-sheet 120 feet): the same storm cloud, 3d10 bolts, storm bonus and scaling (checked by hand)"
+  },
+  "a5e-ag_calm-emotions": {
+    "name": "Calm Emotions",
+    "take": true,
+    "reason": "the area grows by 10 feet per slot level above 2nd (checked by hand)"
+  },
+  "a5e-ag_ceremony": {
+    "name": "Ceremony",
+    "take": true,
+    "reason": "evocation, range 30 feet and other rites (offering with an expertise die, purification, passage) (checked by hand)"
+  },
+  "a5e-ag_chain-lightning": {
+    "name": "Chain Lightning",
+    "take": true,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 10d8, three more arcs and one more per slot level (checked by hand)"
+  },
+  "a5e-ag_charm-monster": {
+    "name": "Charm Monster",
+    "take": true,
+    "reason": "only the range differs (A5E 60 feet, dnd-sheet 30 feet): the same charm with advantage in a fight and one more target per slot level (checked by hand)"
+  },
+  "a5e-ag_charm-person": {
+    "name": "Charm Person",
+    "take": false,
+    "reason": "the same charm with advantage in a fight and one more target per slot level (checked by hand)"
+  },
+  "a5e-ag_chill-touch": {
+    "name": "Chill Touch",
+    "take": false,
+    "reason": "the same 1d8 necrotic, no healing, undead hindered, same cantrip scaling (checked by hand)"
+  },
+  "a5e-ag_circle-of-death": {
+    "name": "Circle of Death",
+    "take": true,
+    "reason": "9d6 necrotic, not 8d6; range 120 feet, not 150 (checked by hand)"
+  },
+  "a5e-ag_clairvoyance": {
+    "name": "Clairvoyance",
+    "take": false,
+    "reason": "the same invisible sensor for sight or hearing (checked by hand)"
+  },
+  "a5e-ag_clone": {
+    "name": "Clone",
+    "take": false,
+    "reason": "the same clone maturing in 120 days (checked by hand)"
+  },
+  "a5e-ag_cloudkill": {
+    "name": "Cloudkill",
+    "take": false,
+    "reason": "the same 5d8 poison fog moving 10 feet a turn, same scaling (checked by hand)"
+  },
+  "a5e-ag_color-spray": {
+    "name": "Color Spray",
+    "take": true,
+    "reason": "blinds until the start of your next turn, not its end (checked by hand)"
+  },
+  "a5e-ag_command": {
+    "name": "Command",
+    "take": false,
+    "reason": "the same one-word commands and one more target per slot level (checked by hand)"
+  },
+  "a5e-ag_commune": {
+    "name": "Commune",
+    "take": false,
+    "reason": "the same three questions and the same 25% per recast (checked by hand)"
+  },
+  "a5e-ag_commune-with-nature": {
+    "name": "Commune with Nature",
+    "take": false,
+    "reason": "the same 3 miles (300 feet underground) and three facts (checked by hand)"
+  },
+  "a5e-ag_comprehend-languages": {
+    "name": "Comprehend Languages",
+    "take": true,
+    "reason": "a +10 Insight bonus against DCs (+5 per slot level), not plain understanding (checked by hand)"
+  },
+  "a5e-ag_cone-of-cold": {
+    "name": "Cone of Cold",
+    "take": false,
+    "reason": "the same 8d8 cold and scaling, frozen statues alike (checked by hand)"
+  },
+  "a5e-ag_confusion": {
+    "name": "Confusion",
+    "take": true,
+    "reason": "A5E's confused condition (no d10 table) and rattled on a success; range 120 feet, not 90 (checked by hand)"
+  },
+  "a5e-ag_conjure-animals": {
+    "name": "Conjure Animals",
+    "take": true,
+    "reason": "summons up to three beasts and raises their CR a step per slot level, not more beasts (checked by hand)"
+  },
+  "a5e-ag_conjure-celestial": {
+    "name": "Conjure Celestial",
+    "take": true,
+    "reason": "A5E's own celestial stat block (three angels) growing per slot level, not CR 4 (checked by hand)"
+  },
+  "a5e-ag_conjure-elemental": {
+    "name": "Conjure Elemental",
+    "take": true,
+    "reason": "A5E's own elemental stat block growing per slot level, not CR 5 plus 1 per slot (checked by hand)"
+  },
+  "a5e-ag_conjure-fey": {
+    "name": "Conjure Fey",
+    "take": true,
+    "reason": "A5E's own fey stat block (hag, hound, redcap) growing per slot level, not CR 6 (checked by hand)"
+  },
+  "a5e-ag_conjure-minor-elementals": {
+    "name": "Conjure Minor Elementals",
+    "take": true,
+    "reason": "up to three minor elementals of A5E's own stat block, not 1 to 8 by CR (checked by hand)"
+  },
+  "a5e-ag_conjure-woodland-beings": {
+    "name": "Conjure Woodland Beings",
+    "take": true,
+    "reason": "up to three woodland beings of A5E's own stat block, not 1 to 8 fey by CR (checked by hand)"
+  },
+  "a5e-ag_contact-other-plane": {
+    "name": "Contact Other Plane",
+    "take": true,
+    "reason": "a failed save gives four levels of strife, not insanity (checked by hand)"
+  },
+  "a5e-ag_contagion": {
+    "name": "Contagion",
+    "take": true,
+    "reason": "the disease takes hold on a hit (no poisoned stage first); rattled and confused diseases (checked by hand)"
+  },
+  "a5e-ag_contingency": {
+    "name": "Contingency",
+    "take": false,
+    "reason": "the same stored spell of 5th level or lower and trigger (checked by hand)"
+  },
+  "a5e-ag_continual-flame": {
+    "name": "Continual Flame",
+    "take": false,
+    "reason": "the same heatless flame that cannot be put out (checked by hand)"
+  },
+  "a5e-ag_control-water": {
+    "name": "Control Water",
+    "take": true,
+    "reason": "the whirlpool pulls only on a failed check and holds no one; range 120 feet, not 300 (checked by hand)"
+  },
+  "a5e-ag_control-weather": {
+    "name": "Control Weather",
+    "take": false,
+    "reason": "the same weather stages and timing (checked by hand)"
+  },
+  "a5e-ag_counterspell": {
+    "name": "Counterspell",
+    "take": true,
+    "reason": "stops spells of 2nd level or lower outright, the caster may recast, other upcast rule (checked by hand)"
+  },
+  "a5e-ag_create-food-and-water": {
+    "name": "Create Food and Water",
+    "take": true,
+    "reason": "turns a serving into 3 Supply (2 more per slot level), not 45 pounds of food (checked by hand)"
+  },
+  "a5e-ag_create-or-destroy-water": {
+    "name": "Create or Destroy Water",
+    "take": false,
+    "reason": "the same 10 gallons, rain or fog and scaling; A5E's Supply is bookkeeping (checked by hand)"
+  },
+  "a5e-ag_create-undead": {
+    "name": "Create Undead",
+    "take": true,
+    "reason": "castable anywhere out of sunlight, not only at night; range 30 feet, not 10 (checked by hand)"
+  },
+  "a5e-ag_creation": {
+    "name": "Creation",
+    "take": false,
+    "reason": "the same object, durations by material and scaling (checked by hand)"
+  },
+  "a5e-ag_cure-wounds": {
+    "name": "Cure Wounds",
+    "take": false,
+    "reason": "the same 1d8 + modifier healing and scaling (checked by hand)"
+  },
+  "a5e-ag_dancing-lights": {
+    "name": "Dancing Lights",
+    "take": false,
+    "reason": "the same four lights moved 60 feet a bonus action (checked by hand)"
+  },
+  "a5e-ag_darkness": {
+    "name": "Darkness",
+    "take": false,
+    "reason": "the same magical darkness and its dispelling of low-level light (checked by hand)"
+  },
+  "a5e-ag_darkvision": {
+    "name": "Darkvision",
+    "take": true,
+    "reason": "higher slots give 120-foot darkvision and one more target per slot level (checked by hand)"
+  },
+  "a5e-ag_daylight": {
+    "name": "Daylight",
+    "take": false,
+    "reason": "the same 60-foot light dispelling darkness of 3rd level or lower (checked by hand)"
+  },
+  "a5e-ag_death-ward": {
+    "name": "Death Ward",
+    "take": false,
+    "reason": "the same drop to 1 hit point or negated instant death (checked by hand)"
+  },
+  "a5e-ag_delayed-blast-fireball": {
+    "name": "Delayed Blast Fireball",
+    "take": true,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 12d6 growing bead and scaling (checked by hand)"
+  },
+  "a5e-ag_demiplane": {
+    "name": "Demiplane",
+    "take": false,
+    "reason": "the same door to a 30-foot room (checked by hand)"
+  },
+  "a5e-ag_detect-evil-and-good": {
+    "name": "Detect Evil and Good",
+    "take": true,
+    "reason": "a Religion check against passive Deception to sense each creature (checked by hand)"
+  },
+  "a5e-ag_detect-magic": {
+    "name": "Detect Magic",
+    "take": true,
+    "reason": "higher slots drop concentration and lengthen it to 1 or 8 hours (checked by hand)"
+  },
+  "a5e-ag_detect-poison-and-disease": {
+    "name": "Detect Poison and Disease",
+    "take": true,
+    "reason": "a Perception check against DCs per affliction, not automatic (checked by hand)"
+  },
+  "a5e-ag_detect-thoughts": {
+    "name": "Detect Thoughts",
+    "take": true,
+    "reason": "a save even for surface thoughts; higher slots reach 1, 10 or 1,000 miles (checked by hand)"
+  },
+  "a5e-ag_dimension-door": {
+    "name": "Dimension Door",
+    "take": false,
+    "reason": "the same 500 feet, one passenger and 4d6 force on a failure (checked by hand)"
+  },
+  "a5e-ag_disguise-self": {
+    "name": "Disguise Self",
+    "take": true,
+    "reason": "with a 3rd-level slot it works as seeming for 10 minutes (checked by hand)"
+  },
+  "a5e-ag_disintegrate": {
+    "name": "Disintegrate",
+    "take": false,
+    "reason": "the same 10d6 + 40 force, dust and scaling (checked by hand)"
+  },
+  "a5e-ag_dispel-evil-and-good": {
+    "name": "Dispel Evil and Good",
+    "take": true,
+    "reason": "ending it deals 7d8 and stuns or lets three allies resave, scaling; no banishing (checked by hand)"
+  },
+  "a5e-ag_dispel-magic": {
+    "name": "Dispel Magic",
+    "take": false,
+    "reason": "the same automatic end up to 3rd level, checks above and scaling (checked by hand)"
+  },
+  "a5e-ag_divination": {
+    "name": "Divination",
+    "take": false,
+    "reason": "the same single question about the next 7 days and the same 25% per recast (checked by hand)"
+  },
+  "a5e-ag_divine-favor": {
+    "name": "Divine Favor",
+    "take": false,
+    "reason": "the same extra 1d4 radiant on weapon attacks (checked by hand)"
+  },
+  "a5e-ag_divine-word": {
+    "name": "Divine Word",
+    "take": false,
+    "reason": "the same hit point thresholds and banishing of outsiders (checked by hand)"
+  },
+  "a5e-ag_dominate-beast": {
+    "name": "Dominate Beast",
+    "take": false,
+    "reason": "the same charm, commands and durations by slot level (checked by hand)"
+  },
+  "a5e-ag_dominate-monster": {
+    "name": "Dominate Monster",
+    "take": false,
+    "reason": "the same charm, commands, direct control and resave on damage; 8 hours as at 9th (checked by hand)"
+  },
+  "a5e-ag_dominate-person": {
+    "name": "Dominate Person",
+    "take": false,
+    "reason": "the same charm, commands and durations by slot level (checked by hand)"
+  },
+  "a5e-ag_dream": {
+    "name": "Dream",
+    "take": true,
+    "reason": "a nightmare gives a level of fatigue or strife, not 3d6 psychic damage (checked by hand)"
+  },
+  "a5e-ag_druidcraft": {
+    "name": "Druidcraft",
+    "take": false,
+    "reason": "the same four small nature effects (checked by hand)"
+  },
+  "a5e-ag_earthquake": {
+    "name": "Earthquake",
+    "take": false,
+    "reason": "the same tremor, fissures and 50 damage to structures (checked by hand)"
+  },
+  "a5e-ag_enhance-ability": {
+    "name": "Enhance Ability",
+    "take": true,
+    "reason": "each option adds a rider (falls, cleaning, gaming sets, 30-foot darkvision) (checked by hand)"
+  },
+  "a5e-ag_enlargereduce": {
+    "name": "Enlarge/Reduce",
+    "take": true,
+    "reason": "a 4th-level slot grows the target two sizes with 2d4 extra damage (checked by hand)"
+  },
+  "a5e-ag_entangle": {
+    "name": "Entangle",
+    "take": true,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 90 feet): the same restraining plants and Strength check (checked by hand)"
+  },
+  "a5e-ag_enthrall": {
+    "name": "Enthrall",
+    "take": false,
+    "reason": "the same disadvantage on Perception for others (checked by hand)"
+  },
+  "a5e-ag_etherealness": {
+    "name": "Etherealness",
+    "take": false,
+    "reason": "the same ethereal step and three more creatures per slot level (checked by hand)"
+  },
+  "a5e-ag_expeditious-retreat": {
+    "name": "Expeditious Retreat",
+    "take": true,
+    "reason": "your speed grows by 10 feet per slot level above 1st (checked by hand)"
+  },
+  "a5e-ag_eyebite": {
+    "name": "Eyebite",
+    "take": false,
+    "reason": "the same asleep, panicked or sickened effects each turn (checked by hand)"
+  },
+  "a5e-ag_fabricate": {
+    "name": "Fabricate",
+    "take": false,
+    "reason": "the same object sizes and craft limits (checked by hand)"
+  },
+  "a5e-ag_faerie-fire": {
+    "name": "Faerie Fire",
+    "take": false,
+    "reason": "the same outline, dim light and advantage (checked by hand)"
+  },
+  "a5e-ag_faithful-hound": {
+    "name": "Faithful Hound",
+    "take": true,
+    "reason": "the hound bites any hostile creature in the warded area, not one next to it (checked by hand)"
+  },
+  "a5e-ag_false-life": {
+    "name": "False Life",
+    "take": false,
+    "reason": "the same 1d4 + 4 temporary hit points and 5 more per slot level (checked by hand)"
+  },
+  "a5e-ag_fear": {
+    "name": "Fear",
+    "take": false,
+    "reason": "the same fear, dropped items, dashing away and resave out of sight (checked by hand)"
+  },
+  "a5e-ag_feather-fall": {
+    "name": "Feather Fall",
+    "take": true,
+    "reason": "a 2nd-level slot lets the targets glide (checked by hand)"
+  },
+  "a5e-ag_feeblemind": {
+    "name": "Feeblemind",
+    "take": true,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 4d6 psychic, Intelligence and Charisma 1, 30-day resaves (checked by hand)"
+  },
+  "a5e-ag_find-familiar": {
+    "name": "Find Familiar",
+    "take": true,
+    "reason": "only the range differs (A5E 30 feet, dnd-sheet 10 feet): the same familiar, senses, pocket dimension and touch delivery (checked by hand)"
+  },
+  "a5e-ag_find-steed": {
+    "name": "Find Steed",
+    "take": true,
+    "reason": "20 more hit points per slot level and a swim or fly speed from 4th level (checked by hand)"
+  },
+  "a5e-ag_find-the-path": {
+    "name": "Find the Path",
+    "take": true,
+    "reason": "advantage on checks to find the way, not knowing the shortest path outright (checked by hand)"
+  },
+  "a5e-ag_find-traps": {
+    "name": "Find Traps",
+    "take": true,
+    "reason": "a 1-minute cast that tells only that a trap is there, not its nature (checked by hand)"
+  },
+  "a5e-ag_finger-of-death": {
+    "name": "Finger of Death",
+    "take": true,
+    "reason": "the damage grows by 2d8 per slot level above 7th (checked by hand)"
+  },
+  "a5e-ag_fire-bolt": {
+    "name": "Fire Bolt",
+    "take": false,
+    "reason": "the same 1d10 fire and cantrip scaling (checked by hand)"
+  },
+  "a5e-ag_fire-shield": {
+    "name": "Fire Shield",
+    "take": true,
+    "reason": "lasts 1 hour with a 6th-level slot or 8 hours with an 8th (checked by hand)"
+  },
+  "a5e-ag_fire-storm": {
+    "name": "Fire Storm",
+    "take": true,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 7d10 fire in ten cubes, plus 1d10 per slot level (checked by hand)"
+  },
+  "a5e-ag_fireball": {
+    "name": "Fireball",
+    "take": true,
+    "reason": "6d6 fire, not 8d6; range 120 feet, not 150 (checked by hand)"
+  },
+  "a5e-ag_flame-blade": {
+    "name": "Flame Blade",
+    "take": false,
+    "reason": "the same 3d6 fire blade and 1d6 per two slot levels (checked by hand)"
+  },
+  "a5e-ag_flame-strike": {
+    "name": "Flame Strike",
+    "take": false,
+    "reason": "the same 4d6 fire and 4d6 radiant and scaling (checked by hand)"
+  },
+  "a5e-ag_flaming-sphere": {
+    "name": "Flaming Sphere",
+    "take": false,
+    "reason": "the same 2d6 fire sphere moved 30 feet and scaling (checked by hand)"
+  },
+  "a5e-ag_flesh-to-stone": {
+    "name": "Flesh to Stone",
+    "take": true,
+    "reason": "no verbal component; petrified on the second failed save, slowed on a success, more targets at 8th (checked by hand)"
+  },
+  "a5e-ag_floating-disk": {
+    "name": "Floating Disk",
+    "take": true,
+    "reason": "teleports as a bonus action, can be ridden, and grows with 3rd and 6th-level slots (checked by hand)"
+  },
+  "a5e-ag_fly": {
+    "name": "Fly",
+    "take": false,
+    "reason": "the same 60-foot fly speed and one more target per slot level (checked by hand)"
+  },
+  "a5e-ag_fog-cloud": {
+    "name": "Fog Cloud",
+    "take": false,
+    "reason": "the same fog growing 20 feet per slot level (checked by hand)"
+  },
+  "a5e-ag_forbiddance": {
+    "name": "Forbiddance",
+    "take": false,
+    "reason": "the same ward against travel, 5d10 damage, password and 30 days (checked by hand)"
+  },
+  "a5e-ag_forcecage": {
+    "name": "Forcecage",
+    "take": true,
+    "reason": "one opaque box, a Dexterity save to escape, broken by 25 force damage or high dispel (checked by hand)"
+  },
+  "a5e-ag_foresight": {
+    "name": "Foresight",
+    "take": false,
+    "reason": "the same no surprise, advantage and disadvantage to be hit (checked by hand)"
+  },
+  "a5e-ag_freedom-of-movement": {
+    "name": "Freedom of Movement",
+    "take": true,
+    "reason": "lasts 8 hours with a 6th-level slot or 24 with an 8th (checked by hand)"
+  },
+  "a5e-ag_freezing-sphere": {
+    "name": "Freezing Sphere",
+    "take": true,
+    "reason": "the held globe is thrown 60 feet, not 40; range 120 feet, not 300 (checked by hand)"
+  },
+  "a5e-ag_friends": {
+    "name": "Friends",
+    "take": true,
+    "reason": "a bonus action, an expertise die on one check, no concentration, not a minute of advantage (checked by hand)"
+  },
+  "a5e-ag_gaseous-form": {
+    "name": "Gaseous Form",
+    "take": true,
+    "reason": "the fly speed grows by 10 feet per slot level above 3rd (checked by hand)"
+  },
+  "a5e-ag_gate": {
+    "name": "Gate",
+    "take": false,
+    "reason": "the same portal and calling by true name; a portal up to 25 feet across, not 20 (checked by hand)"
+  },
+  "a5e-ag_geas": {
+    "name": "Geas",
+    "take": true,
+    "reason": "somatic too, and the spells that end it must use a slot as high as its own (checked by hand)"
+  },
+  "a5e-ag_gentle-repose": {
+    "name": "Gentle Repose",
+    "take": true,
+    "reason": "lasts a year with a 3rd-level slot and until dispelled with a 4th (checked by hand)"
+  },
+  "a5e-ag_giant-insect": {
+    "name": "Giant Insect",
+    "take": true,
+    "reason": "other insects (ants, ankhegs, a centipede) and longer durations with higher slots (checked by hand)"
+  },
+  "a5e-ag_glibness": {
+    "name": "Glibness",
+    "take": false,
+    "reason": "the same 15 on Charisma checks and protection from lie detection (checked by hand)"
+  },
+  "a5e-ag_globe-of-invulnerability": {
+    "name": "Globe of Invulnerability",
+    "take": false,
+    "reason": "the same barrier against 5th-level spells and the same scaling (checked by hand)"
+  },
+  "a5e-ag_glyph-of-warding": {
+    "name": "Glyph of Warding",
+    "take": true,
+    "reason": "only harmful stored spells, glyphs 20 feet apart, the material cost grows per slot level (checked by hand)"
+  },
+  "a5e-ag_goodberry": {
+    "name": "Goodberry",
+    "take": true,
+    "reason": "2d4 berries (1d4 more every two slot levels) that do not nourish, not ten (checked by hand)"
+  },
+  "a5e-ag_grease": {
+    "name": "Grease",
+    "take": false,
+    "reason": "the same slick difficult terrain and Dexterity saves (checked by hand)"
+  },
+  "a5e-ag_greater-invisibility": {
+    "name": "Greater Invisibility",
+    "take": false,
+    "reason": "the same invisibility that does not end on attacks (checked by hand)"
+  },
+  "a5e-ag_greater-restoration": {
+    "name": "Greater Restoration",
+    "take": false,
+    "reason": "the same cures; fatigue and strife stand for exhaustion (a minor edit) (checked by hand)"
+  },
+  "a5e-ag_guardian-of-faith": {
+    "name": "Guardian of Faith",
+    "take": false,
+    "reason": "the same guardian dealing 20 radiant up to 60 in all (checked by hand)"
+  },
+  "a5e-ag_guards-and-wards": {
+    "name": "Guards and Wards",
+    "take": false,
+    "reason": "the same corridor, door and stair wards and extra effects (checked by hand)"
+  },
+  "a5e-ag_guidance": {
+    "name": "Guidance",
+    "take": false,
+    "reason": "an expertise die for dnd-sheet's d4 on one check (a minor edit) (checked by hand)"
+  },
+  "a5e-ag_guiding-bolt": {
+    "name": "Guiding Bolt",
+    "take": false,
+    "reason": "the same 4d6 radiant, advantage on the next attack, scaling (checked by hand)"
+  },
+  "a5e-ag_gust-of-wind": {
+    "name": "Gust of Wind",
+    "take": false,
+    "reason": "the same 15-foot push, doubled cost to approach and bonus-action turn (checked by hand)"
+  },
+  "a5e-ag_hallow": {
+    "name": "Hallow",
+    "take": false,
+    "reason": "the same barred creature types and the same list of extra effects (checked by hand)"
+  },
+  "a5e-ag_hallucinatory-terrain": {
+    "name": "Hallucinatory Terrain",
+    "take": true,
+    "reason": "one more 50-foot cube per slot level above 4th (checked by hand)"
+  },
+  "a5e-ag_harm": {
+    "name": "Harm",
+    "take": true,
+    "reason": "the damage grows by 2d6 per slot level above 6th (checked by hand)"
+  },
+  "a5e-ag_haste": {
+    "name": "Haste",
+    "take": true,
+    "reason": "one more target per slot level above 3rd (checked by hand)"
+  },
+  "a5e-ag_heal": {
+    "name": "Heal",
+    "take": false,
+    "reason": "the same 70 hit points, cures and 10 more per slot level (checked by hand)"
+  },
+  "a5e-ag_healing-word": {
+    "name": "Healing Word",
+    "take": false,
+    "reason": "the same 1d4 + modifier healing and scaling (checked by hand)"
+  },
+  "a5e-ag_heat-metal": {
+    "name": "Heat Metal",
+    "take": false,
+    "reason": "the same 2d8 fire each bonus action, dropping or disadvantage, scaling (checked by hand)"
+  },
+  "a5e-ag_heroes-feast": {
+    "name": "Heroes' Feast",
+    "take": true,
+    "reason": "feeds twice your proficiency bonus, resistance (not immunity) to poison, advantage on saves (checked by hand)"
+  },
+  "a5e-ag_heroism": {
+    "name": "Heroism",
+    "take": false,
+    "reason": "the same fearlessness, temporary hit points each turn and one more target per slot (checked by hand)"
+  },
+  "a5e-ag_hideous-laughter": {
+    "name": "Hideous Laughter",
+    "take": true,
+    "reason": "one more target per slot level above 1st (checked by hand)"
+  },
+  "a5e-ag_hold-monster": {
+    "name": "Hold Monster",
+    "take": true,
+    "reason": "only the range differs (A5E 60 feet, dnd-sheet 90 feet): the same paralysis, resave each turn and one more target per slot level (checked by hand)"
+  },
+  "a5e-ag_hold-person": {
+    "name": "Hold Person",
+    "take": false,
+    "reason": "the same paralysis, resave each turn and one more target per slot level (checked by hand)"
+  },
+  "a5e-ag_holy-aura": {
+    "name": "Holy Aura",
+    "take": false,
+    "reason": "the same light, advantage on saves, disadvantage to hit and blinding of fiends and undead (checked by hand)"
+  },
+  "a5e-ag_hypnotic-pattern": {
+    "name": "Hypnotic Pattern",
+    "take": false,
+    "reason": "the same charm, incapacitation and ending on damage or a shake (checked by hand)"
+  },
+  "a5e-ag_ice-storm": {
+    "name": "Ice Storm",
+    "take": false,
+    "reason": "the same 2d8 bludgeoning and 4d6 cold and scaling (checked by hand)"
+  },
+  "a5e-ag_identify": {
+    "name": "Identify",
+    "take": false,
+    "reason": "the same properties, attunement, charges and spells learned (checked by hand)"
+  },
+  "a5e-ag_illusory-script": {
+    "name": "Illusory Script",
+    "take": true,
+    "reason": "no ritual in A5E's record (dnd-sheet's is a ritual); the same script otherwise (checked by hand)"
+  },
+  "a5e-ag_imprisonment": {
+    "name": "Imprisonment",
+    "take": false,
+    "reason": "the same five prisons, components and ending conditions (checked by hand)"
+  },
+  "a5e-ag_incendiary-cloud": {
+    "name": "Incendiary Cloud",
+    "take": true,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 10d8 fire cloud moving 10 feet a turn (checked by hand)"
+  },
+  "a5e-ag_inflict-wounds": {
+    "name": "Inflict Wounds",
+    "take": false,
+    "reason": "the same melee spell attack for 3d10 necrotic and scaling (checked by hand)"
+  },
+  "a5e-ag_insect-plague": {
+    "name": "Insect Plague",
+    "take": false,
+    "reason": "the same 4d10 piercing swarm and scaling (checked by hand)"
+  },
+  "a5e-ag_instant-summons": {
+    "name": "Instant Summons",
+    "take": false,
+    "reason": "the same bond, summoning and knowing who holds the item (checked by hand)"
+  },
+  "a5e-ag_invisibility": {
+    "name": "Invisibility",
+    "take": false,
+    "reason": "the same invisibility ending on attacks or spells and scaling (checked by hand)"
+  },
+  "a5e-ag_irresistible-dance": {
+    "name": "Irresistible Dance",
+    "take": true,
+    "reason": "disadvantage on all saves, not only Dexterity, and one more target per slot level (checked by hand)"
+  },
+  "a5e-ag_jump": {
+    "name": "Jump",
+    "take": true,
+    "reason": "a bonus action adding 15 feet up and 30 across (5 more per slot level), not tripling (checked by hand)"
+  },
+  "a5e-ag_knock": {
+    "name": "Knock",
+    "take": true,
+    "reason": "a check with your spell attack bonus, triggers traps, upcast against higher arcane locks (checked by hand)"
+  },
+  "a5e-ag_legend-lore": {
+    "name": "Legend Lore",
+    "take": true,
+    "reason": "advantage on an Investigation check per slot level above 6th (checked by hand)"
+  },
+  "a5e-ag_lesser-restoration": {
+    "name": "Lesser Restoration",
+    "take": false,
+    "reason": "the same cure of one disease or condition (checked by hand)"
+  },
+  "a5e-ag_levitate": {
+    "name": "Levitate",
+    "take": true,
+    "reason": "a 5th-level slot lets the target float at will, a 7th lasts an hour without concentration (checked by hand)"
+  },
+  "a5e-ag_light": {
+    "name": "Light",
+    "take": false,
+    "reason": "the same 20-foot bright and 20-foot dim light (checked by hand)"
+  },
+  "a5e-ag_lightning-bolt": {
+    "name": "Lightning Bolt",
+    "take": false,
+    "reason": "the same 8d6 lightning line and scaling (checked by hand)"
+  },
+  "a5e-ag_locate-animals-or-plants": {
+    "name": "Locate Animals or Plants",
+    "take": false,
+    "reason": "the same 5-mile search (its range is dnd-sheet's distance) (checked by hand)"
+  },
+  "a5e-ag_locate-creature": {
+    "name": "Locate Creature",
+    "take": false,
+    "reason": "the same 1,000-foot search and running-water limit (checked by hand)"
+  },
+  "a5e-ag_locate-object": {
+    "name": "Locate Object",
+    "take": false,
+    "reason": "the same 1,000-foot search and lead limit (checked by hand)"
+  },
+  "a5e-ag_longstrider": {
+    "name": "Longstrider",
+    "take": false,
+    "reason": "the same 10 feet of speed and one more target per slot level (checked by hand)"
+  },
+  "a5e-ag_mage-armor": {
+    "name": "Mage Armor",
+    "take": true,
+    "reason": "5 temporary hit points per slot level above 1st (checked by hand)"
+  },
+  "a5e-ag_mage-hand": {
+    "name": "Mage Hand",
+    "take": false,
+    "reason": "the same hand within 30 feet carrying 10 pounds (checked by hand)"
+  },
+  "a5e-ag_magic-circle": {
+    "name": "Magic Circle",
+    "take": true,
+    "reason": "only the range differs (A5E 30 feet, dnd-sheet 10 feet): the same barred types, disadvantage, charisma save and 1 more hour per slot (checked by hand)"
+  },
+  "a5e-ag_magic-jar": {
+    "name": "Magic Jar",
+    "take": true,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet self): the same possession rules; the soul reaches 120 feet, not 100 (checked by hand)"
+  },
+  "a5e-ag_magic-missile": {
+    "name": "Magic Missile",
+    "take": false,
+    "reason": "the same three 1d4 + 1 force darts and one more per slot level (checked by hand)"
+  },
+  "a5e-ag_magic-mouth": {
+    "name": "Magic Mouth",
+    "take": false,
+    "reason": "the same 25-word message on a trigger within 30 feet (checked by hand)"
+  },
+  "a5e-ag_magic-weapon": {
+    "name": "Magic Weapon",
+    "take": false,
+    "reason": "the same +1, +2 at 4th and +3 at 6th level (checked by hand)"
+  },
+  "a5e-ag_magnificent-mansion": {
+    "name": "Magnificent Mansion",
+    "take": false,
+    "reason": "the same 50-cube mansion with servants; A5E's food counts Supply (checked by hand)"
+  },
+  "a5e-ag_major-image": {
+    "name": "Major Image",
+    "take": false,
+    "reason": "the same illusion and the same until-dispelled 6th-level casting (checked by hand)"
+  },
+  "a5e-ag_mass-cure-wounds": {
+    "name": "Mass Cure Wounds",
+    "take": false,
+    "reason": "the same 3d8 + modifier healing and scaling (checked by hand)"
+  },
+  "a5e-ag_mass-heal": {
+    "name": "Mass Heal",
+    "take": true,
+    "reason": "unused healing can be handed out with a bonus action over the next minute (checked by hand)"
+  },
+  "a5e-ag_mass-healing-word": {
+    "name": "Mass Healing Word",
+    "take": false,
+    "reason": "the same 1d4 + modifier healing and scaling (checked by hand)"
+  },
+  "a5e-ag_mass-suggestion": {
+    "name": "Mass Suggestion",
+    "take": false,
+    "reason": "the same suggestion and the same durations by slot level (checked by hand)"
+  },
+  "a5e-ag_maze": {
+    "name": "Maze",
+    "take": true,
+    "reason": "escape is an Intelligence saving throw, not a DC 20 Intelligence check (checked by hand)"
+  },
+  "a5e-ag_meld-into-stone": {
+    "name": "Meld Into Stone",
+    "take": true,
+    "reason": "no ritual in A5E's record; a 5th-level slot allows attacks from inside (checked by hand)"
+  },
+  "a5e-ag_mending": {
+    "name": "Mending",
+    "take": false,
+    "reason": "the same mending; A5E adds only an expertise die on upkeep checks (checked by hand)"
+  },
+  "a5e-ag_message": {
+    "name": "Message",
+    "take": false,
+    "reason": "the same whispered message and what blocks it (checked by hand)"
+  },
+  "a5e-ag_meteor-swarm": {
+    "name": "Meteor Swarm",
+    "take": true,
+    "reason": "14d6 fire and 14d6 bludgeoning, not 20d6 each (checked by hand)"
+  },
+  "a5e-ag_mind-blank": {
+    "name": "Mind Blank",
+    "take": false,
+    "reason": "the same immunities against the mind and divination (checked by hand)"
+  },
+  "a5e-ag_minor-illusion": {
+    "name": "Minor Illusion",
+    "take": false,
+    "reason": "the same sound or image (checked by hand)"
+  },
+  "a5e-ag_mirage-arcane": {
+    "name": "Mirage Arcane",
+    "take": false,
+    "reason": "the same tangible terrain illusion (checked by hand)"
+  },
+  "a5e-ag_mirror-image": {
+    "name": "Mirror Image",
+    "take": true,
+    "reason": "a 5th-level slot makes it a concentration spell of up to 1 hour (checked by hand)"
+  },
+  "a5e-ag_mislead": {
+    "name": "Mislead",
+    "take": true,
+    "reason": "the invisibility ends only when you cast a spell, not when you attack (checked by hand)"
+  },
+  "a5e-ag_misty-step": {
+    "name": "Misty Step",
+    "take": false,
+    "reason": "the same 30-foot teleport (checked by hand)"
+  },
+  "a5e-ag_modify-memory": {
+    "name": "Modify Memory",
+    "take": false,
+    "reason": "the same memory changes and scaling; A5E adds only a Persuasion note (checked by hand)"
+  },
+  "a5e-ag_moonbeam": {
+    "name": "Moonbeam",
+    "take": false,
+    "reason": "the same 2d10 radiant beam, shapechangers and scaling (checked by hand)"
+  },
+  "a5e-ag_move-earth": {
+    "name": "Move Earth",
+    "take": false,
+    "reason": "the same reshaping of earth every 10 minutes (checked by hand)"
+  },
+  "a5e-ag_nondetection": {
+    "name": "Nondetection",
+    "take": false,
+    "reason": "the same hiding from divination (checked by hand)"
+  },
+  "a5e-ag_pass-without-trace": {
+    "name": "Pass Without Trace",
+    "take": true,
+    "reason": "advantage and an expertise die on Stealth, not a +10 bonus (checked by hand)"
+  },
+  "a5e-ag_passwall": {
+    "name": "Passwall",
+    "take": false,
+    "reason": "the same 5 by 8 by 20-foot passage (checked by hand)"
+  },
+  "a5e-ag_phantasmal-killer": {
+    "name": "Phantasmal Killer",
+    "take": true,
+    "reason": "the first failed save already deals 4d10 psychic (half on a success) (checked by hand)"
+  },
+  "a5e-ag_phantom-steed": {
+    "name": "Phantom Steed",
+    "take": false,
+    "reason": "the same steed with 100-foot speed (checked by hand)"
+  },
+  "a5e-ag_planar-ally": {
+    "name": "Planar Ally",
+    "take": false,
+    "reason": "the same bargaining and payment per minute, hour or day (checked by hand)"
+  },
+  "a5e-ag_planar-binding": {
+    "name": "Planar Binding",
+    "take": false,
+    "reason": "the same binding and the same durations by slot (checked by hand)"
+  },
+  "a5e-ag_plane-shift": {
+    "name": "Plane Shift",
+    "take": true,
+    "reason": "a banished creature comes back unless you concentrate for a minute (checked by hand)"
+  },
+  "a5e-ag_plant-growth": {
+    "name": "Plant Growth",
+    "take": true,
+    "reason": "both uses take an action (no 8-hour casting); range 120 feet, not 150 (checked by hand)"
+  },
+  "a5e-ag_polymorph": {
+    "name": "Polymorph",
+    "take": false,
+    "reason": "the same beast form by CR or level (checked by hand)"
+  },
+  "a5e-ag_power-word-kill": {
+    "name": "Power Word Kill",
+    "take": true,
+    "reason": "a creature over 100 hit points takes 50 damage instead of nothing (checked by hand)"
+  },
+  "a5e-ag_power-word-stun": {
+    "name": "Power Word Stun",
+    "take": true,
+    "reason": "a creature over 150 hit points is rattled instead of unaffected (checked by hand)"
+  },
+  "a5e-ag_prayer-of-healing": {
+    "name": "Prayer of Healing",
+    "take": false,
+    "reason": "the same 2d8 + modifier healing and scaling (checked by hand)"
+  },
+  "a5e-ag_prestidigitation": {
+    "name": "Prestidigitation",
+    "take": true,
+    "reason": "only the range differs (A5E 30 feet, dnd-sheet 10 feet): the same small tricks, up to three at a time (checked by hand)"
+  },
+  "a5e-ag_prismatic-spray": {
+    "name": "Prismatic Spray",
+    "take": true,
+    "reason": "the indigo ray petrifies after two failed saves, not three (checked by hand)"
+  },
+  "a5e-ag_prismatic-wall": {
+    "name": "Prismatic Wall",
+    "take": false,
+    "reason": "the same seven layers, damage and ways to destroy them (checked by hand)"
+  },
+  "a5e-ag_private-sanctum": {
+    "name": "Private Sanctum",
+    "take": false,
+    "reason": "the same protections and 100 feet more per slot level (checked by hand)"
+  },
+  "a5e-ag_produce-flame": {
+    "name": "Produce Flame",
+    "take": false,
+    "reason": "the same light and 1d8 fire throw, same cantrip scaling (checked by hand)"
+  },
+  "a5e-ag_programmed-illusion": {
+    "name": "Programmed Illusion",
+    "take": false,
+    "reason": "the same triggered 5-minute performance and 10-minute rest (checked by hand)"
+  },
+  "a5e-ag_project-image": {
+    "name": "Project Image",
+    "take": false,
+    "reason": "the same illusory double and senses (A5E's record lacks the range) (checked by hand)"
+  },
+  "a5e-ag_protection-from-energy": {
+    "name": "Protection from Energy",
+    "take": true,
+    "reason": "2nd level and 1 minute, not 3rd and 1 hour; more resistances per slot level (checked by hand)"
+  },
+  "a5e-ag_protection-from-evil-and-good": {
+    "name": "Protection from Evil and Good",
+    "take": false,
+    "reason": "the same protection against six creature types (checked by hand)"
+  },
+  "a5e-ag_protection-from-poison": {
+    "name": "Protection from Poison",
+    "take": false,
+    "reason": "the same cure of one poison, advantage and resistance (checked by hand)"
+  },
+  "a5e-ag_purify-food-and-drink": {
+    "name": "Purify Food and Drink",
+    "take": true,
+    "reason": "purifies Supply by your proficiency bonus, one more per slot; range 30 feet (checked by hand)"
+  },
+  "a5e-ag_raise-dead": {
+    "name": "Raise Dead",
+    "take": true,
+    "reason": "the returned creature has 3 levels of fatigue and strife, not a -4 penalty (checked by hand)"
+  },
+  "a5e-ag_ray-of-enfeeblement": {
+    "name": "Ray of Enfeeblement",
+    "take": true,
+    "reason": "the target ends it with a Strength save, not a Constitution save (checked by hand)"
+  },
+  "a5e-ag_ray-of-frost": {
+    "name": "Ray of Frost",
+    "take": false,
+    "reason": "the same 1d8 cold and 10 feet off speed, same cantrip scaling (checked by hand)"
+  },
+  "a5e-ag_regenerate": {
+    "name": "Regenerate",
+    "take": false,
+    "reason": "the same 4d8 + 15 and a hit point each turn, limbs regrown (checked by hand)"
+  },
+  "a5e-ag_reincarnate": {
+    "name": "Reincarnate",
+    "take": false,
+    "reason": "the same new body and the same rules (checked by hand)"
+  },
+  "a5e-ag_remove-curse": {
+    "name": "Remove Curse",
+    "take": true,
+    "reason": "ends only curses up to a spell level or CR, both growing per slot level (checked by hand)"
+  },
+  "a5e-ag_resilient-sphere": {
+    "name": "Resilient Sphere",
+    "take": true,
+    "reason": "broken by 15 force damage or a 4th-level dispel, not only disintegrate (checked by hand)"
+  },
+  "a5e-ag_resistance": {
+    "name": "Resistance",
+    "take": false,
+    "reason": "an expertise die for dnd-sheet's d4 on one save (a minor edit) (checked by hand)"
+  },
+  "a5e-ag_resurrection": {
+    "name": "Resurrection",
+    "take": false,
+    "reason": "the same return, -4 penalty and toll for a long-dead creature (checked by hand)"
+  },
+  "a5e-ag_reverse-gravity": {
+    "name": "Reverse Gravity",
+    "take": true,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 100 feet): the same reversed gravity and Dexterity save to hold on (checked by hand)"
+  },
+  "a5e-ag_revivify": {
+    "name": "Revivify",
+    "take": false,
+    "reason": "the same return with 1 hit point (checked by hand)"
+  },
+  "a5e-ag_rope-trick": {
+    "name": "Rope Trick",
+    "take": false,
+    "reason": "the same extradimensional space for eight (checked by hand)"
+  },
+  "a5e-ag_sacred-flame": {
+    "name": "Sacred Flame",
+    "take": false,
+    "reason": "the same 1d8 radiant ignoring cover and cantrip scaling (checked by hand)"
+  },
+  "a5e-ag_sanctuary": {
+    "name": "Sanctuary",
+    "take": false,
+    "reason": "the same Wisdom save to attack the warded creature (checked by hand)"
+  },
+  "a5e-ag_scorching-ray": {
+    "name": "Scorching Ray",
+    "take": false,
+    "reason": "the same three 2d6 fire rays and one more per slot level (checked by hand)"
+  },
+  "a5e-ag_scrying": {
+    "name": "Scrying",
+    "take": false,
+    "reason": "the same save modifiers and sensor (checked by hand)"
+  },
+  "a5e-ag_secret-chest": {
+    "name": "Secret Chest",
+    "take": false,
+    "reason": "the same ethereal chest and 5% a day after 60 days (checked by hand)"
+  },
+  "a5e-ag_see-invisibility": {
+    "name": "See Invisibility",
+    "take": false,
+    "reason": "the same sight of the invisible and the Ethereal Plane (checked by hand)"
+  },
+  "a5e-ag_seeming": {
+    "name": "Seeming",
+    "take": false,
+    "reason": "the same disguise of many creatures (checked by hand)"
+  },
+  "a5e-ag_sending": {
+    "name": "Sending",
+    "take": false,
+    "reason": "the same 25 words anywhere and 5% across planes (checked by hand)"
+  },
+  "a5e-ag_sequester": {
+    "name": "Sequester",
+    "take": false,
+    "reason": "the same hiding and suspended animation (checked by hand)"
+  },
+  "a5e-ag_shapechange": {
+    "name": "Shapechange",
+    "take": false,
+    "reason": "the same forms by CR, proficiencies and reverting (checked by hand)"
+  },
+  "a5e-ag_shatter": {
+    "name": "Shatter",
+    "take": false,
+    "reason": "the same 3d8 thunder and scaling (checked by hand)"
+  },
+  "a5e-ag_shield": {
+    "name": "Shield",
+    "take": false,
+    "reason": "the same +5 AC and magic missile protection (checked by hand)"
+  },
+  "a5e-ag_shield-of-faith": {
+    "name": "Shield of Faith",
+    "take": true,
+    "reason": "the AC bonus grows by 1 every three slot levels above 1st (checked by hand)"
+  },
+  "a5e-ag_shillelagh": {
+    "name": "Shillelagh",
+    "take": false,
+    "reason": "the same d8 magic weapon using your spellcasting ability (checked by hand)"
+  },
+  "a5e-ag_shocking-grasp": {
+    "name": "Shocking Grasp",
+    "take": false,
+    "reason": "the same 1d8 lightning, no reactions, advantage against metal (checked by hand)"
+  },
+  "a5e-ag_silence": {
+    "name": "Silence",
+    "take": false,
+    "reason": "the same silence, deafness and thunder immunity (checked by hand)"
+  },
+  "a5e-ag_silent-image": {
+    "name": "Silent Image",
+    "take": false,
+    "reason": "the same purely visual illusion (checked by hand)"
+  },
+  "a5e-ag_simulacrum": {
+    "name": "Simulacrum",
+    "take": true,
+    "reason": "the duplicate cannot cast spells of 7th level or higher (checked by hand)"
+  },
+  "a5e-ag_sleep": {
+    "name": "Sleep",
+    "take": true,
+    "reason": "2d10 more hit points per slot level, not 2d8; rattles if it sleeps no one; range 60 feet (checked by hand)"
+  },
+  "a5e-ag_sleet-storm": {
+    "name": "Sleet Storm",
+    "take": true,
+    "reason": "2nd level, not 3rd; range 120 feet, not 150 (checked by hand)"
+  },
+  "a5e-ag_slow": {
+    "name": "Slow",
+    "take": true,
+    "reason": "A5E's slowed condition and rattled on a success, not dnd-sheet's list of penalties (checked by hand)"
+  },
+  "a5e-ag_spare-the-dying": {
+    "name": "Spare the Dying",
+    "take": false,
+    "reason": "the same stabilizing (checked by hand)"
+  },
+  "a5e-ag_speak-with-animals": {
+    "name": "Speak with Animals",
+    "take": false,
+    "reason": "the same speech with beasts (checked by hand)"
+  },
+  "a5e-ag_speak-with-dead": {
+    "name": "Speak with Dead",
+    "take": true,
+    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet): the same five questions (checked by hand)"
+  },
+  "a5e-ag_speak-with-plants": {
+    "name": "Speak with Plants",
+    "take": false,
+    "reason": "the same plant speech and terrain change (checked by hand)"
+  },
+  "a5e-ag_spider-climb": {
+    "name": "Spider Climb",
+    "take": true,
+    "reason": "one more target per slot level above 2nd (checked by hand)"
+  },
+  "a5e-ag_spike-growth": {
+    "name": "Spike Growth",
+    "take": true,
+    "reason": "only the range differs (A5E 120 feet, dnd-sheet 150 feet): the same 2d4 per 5 feet and the hidden spikes (checked by hand)"
+  },
+  "a5e-ag_spirit-guardians": {
+    "name": "Spirit Guardians",
+    "take": true,
+    "reason": "3d6 (1d6 per slot level), not 3d8 (1d8 per slot level) (checked by hand)"
+  },
+  "a5e-ag_spiritual-weapon": {
+    "name": "Spiritual Weapon",
+    "take": false,
+    "reason": "the same 1d8 + modifier force weapon and 1d8 per two slot levels (checked by hand)"
+  },
+  "a5e-ag_stinking-cloud": {
+    "name": "Stinking Cloud",
+    "take": true,
+    "reason": "the area grows 5 feet every two slot levels; range 120 feet, not 90 (checked by hand)"
+  },
+  "a5e-ag_stone-shape": {
+    "name": "Stone Shape",
+    "take": true,
+    "reason": "one more target per slot level above 4th (checked by hand)"
+  },
+  "a5e-ag_stoneskin": {
+    "name": "Stoneskin",
+    "take": true,
+    "reason": "a 7th-level slot adds resistance to magical weapon damage (checked by hand)"
+  },
+  "a5e-ag_storm-of-vengeance": {
+    "name": "Storm of Vengeance",
+    "take": false,
+    "reason": "the same storm rounds and damage (checked by hand)"
+  },
+  "a5e-ag_suggestion": {
+    "name": "Suggestion",
+    "take": true,
+    "reason": "higher slots lengthen it from 24 hours up to until dispelled (checked by hand)"
+  },
+  "a5e-ag_sunbeam": {
+    "name": "Sunbeam",
+    "take": true,
+    "reason": "an 8th-level slot adds 1d8 damage (checked by hand)"
+  },
+  "a5e-ag_sunburst": {
+    "name": "Sunburst",
+    "take": true,
+    "reason": "a 9th-level slot adds 2d6 damage; range 120 feet, not 150 (checked by hand)"
+  },
+  "a5e-ag_symbol": {
+    "name": "Symbol",
+    "take": true,
+    "reason": "a confusion glyph (A5E's confused condition) instead of insanity; glyphs 20 feet apart (checked by hand)"
+  },
+  "a5e-ag_telekinesis": {
+    "name": "Telekinesis",
+    "take": true,
+    "reason": "the target checks against your spell save DC, not a contest; no concentration at 8th (checked by hand)"
+  },
+  "a5e-ag_telepathic-bond": {
+    "name": "Telepathic Bond",
+    "take": true,
+    "reason": "evocation, not divination, and 1d4 more hours per slot level (checked by hand)"
+  },
+  "a5e-ag_teleport": {
+    "name": "Teleport",
+    "take": true,
+    "reason": "a ritual in A5E's record (dnd-sheet's is not); the same familiarity outcomes (checked by hand)"
+  },
+  "a5e-ag_teleportation-circle": {
+    "name": "Teleportation Circle",
+    "take": true,
+    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet): the same portal to a known circle (checked by hand)"
+  },
+  "a5e-ag_thaumaturgy": {
+    "name": "Thaumaturgy",
+    "take": false,
+    "reason": "the same minor wonders (checked by hand)"
+  },
+  "a5e-ag_thunderwave": {
+    "name": "Thunderwave",
+    "take": false,
+    "reason": "the same 2d8 thunder and 10-foot push and scaling (checked by hand)"
+  },
+  "a5e-ag_time-stop": {
+    "name": "Time Stop",
+    "take": false,
+    "reason": "the same 1d4 + 1 turns and the same end conditions (checked by hand)"
+  },
+  "a5e-ag_tiny-hut": {
+    "name": "Tiny Hut",
+    "take": true,
+    "reason": "creatures and objects pass through the dome freely; it keeps out only weather and magic (checked by hand)"
+  },
+  "a5e-ag_tongues": {
+    "name": "Tongues",
+    "take": false,
+    "reason": "the same understanding and being understood (checked by hand)"
+  },
+  "a5e-ag_transport-via-plants": {
+    "name": "Transport via Plants",
+    "take": true,
+    "reason": "only the range differs (A5E touch, dnd-sheet 10 feet): the same path between plants (checked by hand)"
+  },
+  "a5e-ag_tree-stride": {
+    "name": "Tree Stride",
+    "take": true,
+    "reason": "one more creature within reach per slot level above 5th (checked by hand)"
+  },
+  "a5e-ag_true-polymorph": {
+    "name": "True Polymorph",
+    "take": false,
+    "reason": "the same three transformations and permanence (checked by hand)"
+  },
+  "a5e-ag_true-resurrection": {
+    "name": "True Resurrection",
+    "take": true,
+    "reason": "a new body costs 50,000 gp of diamonds, consumed (checked by hand)"
+  },
+  "a5e-ag_true-seeing": {
+    "name": "True Seeing",
+    "take": false,
+    "reason": "the same 120-foot truesight and secret doors (checked by hand)"
+  },
+  "a5e-ag_true-strike": {
+    "name": "True Strike",
+    "take": false,
+    "reason": "the same advantage on your first attack against the target (checked by hand)"
+  },
+  "a5e-ag_unseen-servant": {
+    "name": "Unseen Servant",
+    "take": true,
+    "reason": "one more servant per slot level above 1st (checked by hand)"
+  },
+  "a5e-ag_vampiric-touch": {
+    "name": "Vampiric Touch",
+    "take": false,
+    "reason": "the same 3d6 necrotic healing you by half, scaling (checked by hand)"
+  },
+  "a5e-ag_vicious-mockery": {
+    "name": "Vicious Mockery",
+    "take": true,
+    "reason": "1d6 psychic per die, not 1d4 (checked by hand)"
+  },
+  "a5e-ag_wall-of-fire": {
+    "name": "Wall of Fire",
+    "take": false,
+    "reason": "the same 5d8 fire wall and scaling (checked by hand)"
+  },
+  "a5e-ag_wall-of-force": {
+    "name": "Wall of Force",
+    "take": true,
+    "reason": "broken by 25 force damage or a 5th-level dispel; an enclosed creature may escape (checked by hand)"
+  },
+  "a5e-ag_wall-of-ice": {
+    "name": "Wall of Ice",
+    "take": false,
+    "reason": "the same 10d6 and 5d6 cold and scaling (checked by hand)"
+  },
+  "a5e-ag_wall-of-stone": {
+    "name": "Wall of Stone",
+    "take": false,
+    "reason": "the same panels, hit points and permanence (checked by hand)"
+  },
+  "a5e-ag_wall-of-thorns": {
+    "name": "Wall of Thorns",
+    "take": false,
+    "reason": "the same 7d8 piercing and slashing and scaling (checked by hand)"
+  },
+  "a5e-ag_warding-bond": {
+    "name": "Warding Bond",
+    "take": true,
+    "reason": "1 more hour per slot level above 2nd (checked by hand)"
+  },
+  "a5e-ag_water-breathing": {
+    "name": "Water Breathing",
+    "take": false,
+    "reason": "the same water breathing for 24 hours (checked by hand)"
+  },
+  "a5e-ag_water-walk": {
+    "name": "Water Walk",
+    "take": true,
+    "reason": "no ritual in A5E's record and 1 more hour per slot level (checked by hand)"
+  },
+  "a5e-ag_web": {
+    "name": "Web",
+    "take": true,
+    "reason": "higher slots summon one to three giant wolf spiders (checked by hand)"
+  },
+  "a5e-ag_weird": {
+    "name": "Weird",
+    "take": false,
+    "reason": "the same fear and 4d10 psychic each turn (checked by hand)"
+  },
+  "a5e-ag_wind-walk": {
+    "name": "Wind Walk",
+    "take": false,
+    "reason": "the same cloud form at 300 feet and the same reverting (checked by hand)"
+  },
+  "a5e-ag_wind-wall": {
+    "name": "Wind Wall",
+    "take": true,
+    "reason": "the damage grows by 1d8 per slot level above 3rd (checked by hand)"
+  },
+  "a5e-ag_wish": {
+    "name": "Wish",
+    "take": false,
+    "reason": "the same uses and the same stress (checked by hand)"
+  },
+  "a5e-ag_word-of-recall": {
+    "name": "Word of Recall",
+    "take": false,
+    "reason": "the same teleport to your sanctuary (checked by hand)"
+  },
+  "a5e-ag_zone-of-truth": {
+    "name": "Zone of Truth",
+    "take": true,
+    "reason": "liars take 2d4 psychic damage and may give themselves away (checked by hand)"
+  }
+}

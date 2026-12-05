@@ -20,7 +20,17 @@ from tools.a5esrd.map import (
     name_keys,
     slug,
 )
-from tools.a5esrd.parse import Line, Table, TypeLineError, Word, parse, parse_type_line, render_words
+from tools.a5esrd.parse import (
+    CHAPTER_18,
+    Line,
+    Table,
+    TypeLineError,
+    Word,
+    gazette_issue,
+    parse,
+    parse_type_line,
+    render_words,
+)
 from tools.open5e.common import PARSED_DOCUMENTS, write_json
 from tools.open5e.map import check_record, write_batches
 
@@ -714,3 +724,134 @@ def test_a_table_cell_joins_back_a_cut_number_or_word_even_when_more_words_follo
 def test_a_style_changing_inside_a_word_keeps_the_words_first_style_and_no_space_before_closing_marks():
     assert render_words([words("wearing th ~*e Veil of Fate* ~.")]) == "wearing the *Veil of Fate*."
     assert render_words([words("the *Adventurere's Guide* ).")]) == "the *Adventurere's Guide*)."
+
+
+# --- the Gate Pass Gazette ------------------------------------------------------------------------------------------
+
+
+def test_costs_worded_costs_are_read():
+    kind = parse_type_line("Weapon (any sword), very rare (requires attunement, costs 18,750 gp)")
+    assert (kind.base_item, kind.rarity, kind.attunement, kind.attunement_detail, kind.cost) == (
+        "any sword",
+        "very rare",
+        True,
+        None,
+        "18,750 gp",
+    )
+
+
+def gazette_lines() -> list[Line]:
+    """A Gazette page: a 14.5-point part, items with 13-point names, type lines at 4.5 hanging at 13.5, paragraphs
+    with a 9-point first-line indent, a curse indented 18 hanging at 9; then a monster variant (no item)."""
+    return [
+        line("Magic Items", size=14.5),
+        line("Gloam Bread", size=13),
+        line("*Wondrous item, common (cost 45 gold)*", indent=4.5),
+        line("**Crafting Components:** The ashes of a", indent=4.5),
+        line("creature that died of starvation", indent=13.5),
+        line("These dark, dense bread rolls leave an"),
+        line("unpleasant, greasy taste in your mouth"),
+        line("Each piece of Gloam Bread is considered", indent=9),
+        line("one Supply."),
+        line("**Curse.** While you are using its flying", indent=18),
+        line("speed the bell rings of its own accord.", indent=9),
+        line("Monster Variants", size=14.5),
+        line("Pixie Variant: Askwise Keeper", size=13),
+        line("Askwise keepers have darkvision out to 60"),
+    ]
+
+
+def test_a_gazette_item_parses_with_the_gazette_layout():
+    issue = gazette_issue(gazette_lines())
+    assert [item.name for item in issue.items] == ["Gloam Bread"]
+    item = issue.items[0]
+    assert item.chapter == "Magic Items"
+    assert parse_type_line(item.type_line).cost == "45 gold"
+    assert item.crafting == "**Crafting Components:** The ashes of a creature that died of starvation"
+    assert item.paragraphs == [
+        "These dark, dense bread rolls leave an unpleasant, greasy taste in your mouth",
+        "Each piece of Gloam Bread is considered one Supply.",
+        "**Curse.** While you are using its flying speed the bell rings of its own accord.",
+    ]
+    assert issue.not_read == [] and issue.remarks == []
+    assert issue.sections == ["Monster Variants: Pixie Variant: Askwise Keeper"]
+
+
+def test_a_gazette_upright_type_line_a_crafting_line_going_on_and_a_header_note():
+    issue = gazette_issue(
+        [
+            line("Weaving Prophecy", size=18),
+            line("Ring of Inspiration Storing", size=13),
+            line("Ring, rare (cost 3,000 gp)"),
+            line("**Crafting Components:** Vitrified heart of a"),
+            line("khalkoi, webbing from a fateholder"),
+            line("Though all of them look slightly different."),
+            line("Crown of the Crystal Sovereign", size=13),
+            line("*Wondrous item, artifact (requires*", indent=4.5),
+            line("*attunement)*", indent=13.5),
+            line("Unique (uncraftable)", indent=4.5),
+            line("This crown looks like a braid of pure crystal."),
+        ]
+    )
+    ring, crown = issue.items
+    assert ring.type_line == "Ring, rare (cost 3,000 gp)"
+    assert ring.crafting == "**Crafting Components:** Vitrified heart of a khalkoi, webbing from a fateholder"
+    assert ring.paragraphs == ["Though all of them look slightly different."]
+    assert crown.type_line == "Wondrous item, artifact (requires attunement)"
+    assert crown.paragraphs == ["Unique (uncraftable)", "This crown looks like a braid of pure crystal."]
+
+
+def test_a_gazette_heading_followed_by_no_known_type_is_a_section_and_a_wrapped_part_title_is_whole():
+    issue = gazette_issue(
+        [
+            line("Charging Shield (Fighter", size=14.5),
+            line("Archetype)", size=14.5),
+            line("Shield Fighting", size=13),
+            line("*Fighter* archetype feature text."),
+            line("Glory’s Glaive", size=13),
+            line("*Weapon (glaive), uncommon (400 gp)*", indent=4.5),
+            line("A red sash adorns the haft."),
+        ]
+    )
+    assert [item.name for item in issue.items] == ["Glory’s Glaive"]
+    assert issue.items[0].chapter == "Charging Shield (Fighter Archetype)"
+    assert issue.sections == ["Charging Shield (Fighter Archetype): Shield Fighting"]
+
+
+def test_the_chapters_layout_is_unchanged_an_upright_line_after_a_name_is_no_type_line():
+    parsed = parse([line("Ring Thing", size=16), line("Ring, rare (cost 3,000 gp)"), line("Text.")])
+    assert parsed.items == []
+    assert parse([line("Ring Thing", size=16), line("*Ring, rare (cost 3,000 gp)*"), line("Text.")], CHAPTER_18).items
+
+
+GAZETTE_PDFS = CACHED.parent
+
+
+@pytest.mark.skipif(
+    not all((GAZETTE_PDFS / f"GPG-Issue-{n}-SRD.pdf").exists() for n in (1, 2, 3)),
+    reason="the Gate Pass Gazette PDFs are not cached (var/a5esrd/raw/)",
+)
+def test_the_cached_gazette_pdfs_give_their_magic_items():
+    from tools.a5esrd.pdf import read_gazette
+
+    issues = read_gazette(GAZETTE_PDFS)
+    names = {number: [item.name for item in issue.items] for number, issue in issues.items()}
+    assert names == {
+        1: ["Ring of Inspiration Storing", "Bloodiron Band", "Gloam Bread", "Mindblade"],
+        2: [
+            "Defensive Umbrella",
+            "Bicycle Bell of Flight",
+            "Murderous Straight Razor",
+            "Spectral Camera",
+            "Spirit-Trapping Camera",
+            "Useful Top Hat",
+        ],
+        3: [
+            "Cipher Sword",
+            "Circlet of the Apprentice",
+            "Crown of the Crystal Sovereign",
+            "Glory’s Glaive",
+            "Ring of Battered Courage",
+        ],
+    }
+    assert all(not issue.not_read and not issue.remarks for issue in issues.values())

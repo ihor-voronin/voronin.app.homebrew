@@ -1,0 +1,1425 @@
+{
+  "records": [
+    {
+      "source_key": "a5e-ag_darkvision",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Darkvision (A5E)",
+        "name_en": "Darkvision (A5E)",
+        "text_uk": "The target gains darkvision out to a range of 60 feet.",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "8 hours",
+          "classes": [
+            "artificer",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "The range of the target's darkvision increases to 120 feet. In addition, for each slot level above 3rd you may choose an additional target."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_darkvision"
+      }
+    },
+    {
+      "source_key": "a5e-ag_delayed-blast-fireball",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Delayed Blast Fireball (A5E)",
+        "name_en": "Delayed Blast Fireball (A5E)",
+        "text_uk": "A glowing bead of yellow light flies from your finger and lingers at a point at the center of the area until you end the spell—either because your concentration is broken or because you choose to end it—and the bead detonates. Each creature in the area takes 12d6 fire damage. If at the end of your turn the bead has not yet detonated, the damage increases by 1d6.\n\nIf touched before the spell ends, the creature touching the bead makes a Dexterity saving throw or the bead detonates. On a successful save, the creature can use an action to throw the bead up to 40 feet, moving the area with it. If the bead strikes a creature or solid object, the bead detonates.\n\nThe fire spreads around corners, and it damages and ignites any flammable unattended objects in the area.",
+        "data": {
+          "level": 7,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "The damage increases by 1d6 for each slot level above 7th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_delayed-blast-fireball"
+      }
+    },
+    {
+      "source_key": "a5e-ag_detect-evil-and-good",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Detect Evil and Good (A5E)",
+        "name_en": "Detect Evil and Good (A5E)",
+        "text_uk": "You attempt to sense the presence of otherworldly forces. You automatically know if there is a place or object within range that has been magically consecrated or desecrated. In addition, on the round you cast it and as an action on subsequent turns until the spell ends, you may make a Wisdom (Religion) check against the passive Deception score of any aberration, celestial, elemental, fey, fiend, or undead creature within range. On a success, you sense the creature's presence, as well as where the creature is located.\n\nThe spell penetrates most barriers but is blocked by 3 feet of wood or dirt, 1 foot of stone, 1 inch of common metal, or a thin sheet of lead.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_detect-evil-and-good"
+      }
+    },
+    {
+      "source_key": "a5e-ag_detect-magic",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Detect Magic (A5E)",
+        "name_en": "Detect Magic (A5E)",
+        "text_uk": "Until the spell ends, you automatically sense the presence of magic within range, and you can use an action to study the aura of a magic effect to learn its schools of magic (if any).\n\nThe spell penetrates most barriers but is blocked by 3 feet of wood or dirt, 1 foot of stone, 1 inch of common metal, or a thin sheet of lead.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": true,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "artificer",
+            "bard",
+            "cleric",
+            "druid",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 2nd-level spell slot or higher, the spell no longer requires your concentration. When using a 3rd-level spell slot or higher, the duration increases to 1 hour. When using a 4th-level spell slot or higher, the duration increases to 8 hours."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_detect-magic"
+      }
+    },
+    {
+      "source_key": "a5e-ag_detect-poison-and-disease",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Detect Poison and Disease (A5E)",
+        "name_en": "Detect Poison and Disease (A5E)",
+        "text_uk": "On the round you cast it, and as an action on subsequent turns until the spell ends, you can attempt to sense the presence of poisons, poisonous creatures, and disease by making a Perception check. On a success you identify the type of each poison or disease within range. Typically noticing and identifying a poison or disease is a DC 10 check, but the Narrator may use DC 15 for uncommon afflictions, DC 20 for rare afflictions, or DC 25 for afflictions that are truly unique. On a failed check, this casting of the spell cannot sense that specific poison or disease.\n\nThe spell penetrates most barriers but is blocked by 3 feet of wood or dirt, 1 foot of stone, 1 inch of common metal, or a thin sheet of lead.",
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "ritual": true,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "artificer",
+            "cleric",
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_detect-poison-and-disease"
+      }
+    },
+    {
+      "source_key": "a5e-ag_detect-thoughts",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Detect Thoughts (A5E)",
+        "name_en": "Detect Thoughts (A5E)",
+        "text_uk": "On the round you cast it, and as an action on subsequent turns until the spell ends, you can probe a creature's mind to read its thoughts by focusing on one creature you can see within range. The creature makes a Wisdom saving throw. Creatures with an Intelligence score of 3 or less or that don't speak any languages are unaffected. On a failed save, you learn the creature's surface thoughts —what is most on its mind in that moment. On a successful save, you fail to read the creature's thoughts and can't attempt to probe its mind for the duration. Conversation naturally shapes the course of a creature's thoughts and what it is thinking about may change based on questions verbally directed at it.\n\nOnce you have read a creature's surface thoughts, you can use an action to probe deeper into its mind. The creature makes a second Wisdom saving throw. On a successful save, you fail to read the creature's deeper thoughts and the spell ends. On a failure, you gain insight into the creature's motivations, emotional state, and something that looms large in its mind.\n\nThe creature then becomes aware you are probing its mind and can use an action to make an Intelligence check contested by your Intelligence check, ending the spell if it succeeds.\n\nAdditionally, you can use an action to scan for thinking creatures within range that you can't see.\n\nOnce you detect the presence of a thinking creature, so long as it remains within range you can attempt to read its thoughts as described above (even if you can't see it).\n\nThe spell penetrates most barriers but is blocked by 2 feet of stone, 2 inches of common metal, or a thin sheet of lead.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 5th-level spell slot, increase the spell's range to 1 mile. When using a 7th-level spell slot, increase the range to 10 miles.\n\nWhen using a 9th-level spell slot, increase the range to 1, 000 miles."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_detect-thoughts"
+      }
+    },
+    {
+      "source_key": "a5e-ag_disguise-self",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Disguise Self (A5E)",
+        "name_en": "Disguise Self (A5E)",
+        "text_uk": "Until the spell ends or you use an action to dismiss it, you and your gear are cloaked by an illusory disguise that makes you appear like another creature of your general size and body type, including but not limited to: your heritage, 1 foot of height, weight, clothing, tattoos, piercings, facial features, hair style and length, skin and eye coloration, sex, and any other distinguishing features. You cannot disguise yourself as a creature of a different size category, and your limb structure remains the same; for example if you're bipedal, you can't use this spell to appear as a quadruped.\n\nThe disguise does not hold up to physical inspection. A creature that tries to grab an illusory hat, for example, finds its hand passes straight through the figment. To see through your disguise without such an inspection, a creature must use its action to make an Investigation check against your spell save DC.",
+        "data": {
+          "level": 1,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "1 hour",
+          "classes": [
+            "artificer",
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 3rd-level spell slot or higher, this spell functions identically to the seeming spell, except the spell's duration is 10 minutes."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_disguise-self"
+      }
+    },
+    {
+      "source_key": "a5e-ag_dispel-evil-and-good",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Dispel Evil and Good (A5E)",
+        "name_en": "Dispel Evil and Good (A5E)",
+        "text_uk": "A nimbus of power surrounds you, making you more able to resist and destroy beings from beyond the realms material.\n\nUntil the spell ends, celestials, elementals, fey, fiends, and undead have disadvantage on attack rolls against you.\n\nYou can end the spell early by using an action to do either of the following.\n\n* **Mental Resistance:** Choose up to 3 friendly creatures within 60 feet. Each of those creatures that is charmed, frightened, or possessed by a celestial, elemental, fey, fiend, or undead may make an immediate saving throw with advantage against the condition or possession, ending it on a success.\n* **Retribution:** Make a melee spell attack against a celestial, elemental, fey, fiend, or undead within reach. On a hit, the creature takes 7d8 radiant or necrotic damage (your choice) and is stunned until the beginning of your next turn.",
+        "data": {
+          "level": 5,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": "Mental Resistance targets one additional creature for each slot level above 5th, and Retribution's damage increases by 1d8 for each slot level above 5th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_dispel-evil-and-good"
+      }
+    },
+    {
+      "source_key": "a5e-ag_dream",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Dream (A5E)",
+        "name_en": "Dream (A5E)",
+        "text_uk": "Until the spell ends, you manipulate the dreams of another creature. You designate a messenger, which may be you or a willing creature you touch, to enter a trance. The messenger remains aware of its surroundings while in the trance but cannot take actions or move.\n\nIf the target is sleeping the messenger appears in its dreams and can converse with the target as long as it remains asleep and the spell remains active. The messenger can also manipulate the dream, creating objects, landscapes, and various other sensory sensations. The messenger can choose to end the trance at any time, ending the spell. The target remembers the dream in perfect detail when it wakes. The messenger knows if the target is awake when you cast the spell and can either end the trance (and the spell) or wait for the target to fall asleep, at which point the spell works as described.\n\nYou can choose to let the messenger terrorize the target. The messenger can deliver a message of 10 words or fewer and the target must make a Wisdom saving throw. If you have a portion of the target's body (some hair or a drop of blood) it has disadvantage on its saving throw. On a failed save, echoes of the messenger's fearful aspect create a nightmare that lasts the duration of the target's sleep and prevents it from gaining any benefit from the rest. In addition, upon waking the target suffers a level of fatigue or strife (your choice), up to a maximum of 3 in either condition.\n\nCreatures that don't sleep or don't dream (such as elves) cannot be contacted by this spell.",
+        "data": {
+          "level": 5,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "Special",
+          "components": "V, S, M",
+          "duration": "8 hours",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_dream"
+      }
+    },
+    {
+      "source_key": "a5e-ag_enhance-ability",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Enhance Ability (A5E)",
+        "name_en": "Enhance Ability (A5E)",
+        "text_uk": "You bestow a magical enhancement on the target. Choose one of the following effects for the target to receive until the spell ends.\n\n* **Bear's Endurance:** The target has advantage on Constitution checks and it gains 2d6 temporary hit points (lost when the spell ends).\n* **Bull's Strength:** The target has advantage on Strength checks and doubles its carrying capacity.\n* **Cat's Grace:** The target has advantage on Dexterity checks and it reduces any falling damage it takes by 10 unless it is incapacitated.\n* **Eagle's Splendor:** The target has advantage on Charisma checks and is instantly cleaned (as if it had just bathed and put on fresh clothing).\n* **Fox's Cunning:** The target has advantage on Intelligence checks and on checks using gaming sets.\n* **Owl's Wisdom:** The target has advantage on Wisdom checks and it gains darkvision to a range of 30 feet (or extends its existing darkvision by 30 feet).",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 hour",
+          "classes": [
+            "artificer",
+            "bard",
+            "cleric",
+            "druid",
+            "wizard"
+          ],
+          "at_higher_levels": "You target one additional creature for each slot level above 2nd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_enhance-ability"
+      }
+    },
+    {
+      "source_key": "a5e-ag_enlargereduce",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Enlarge/Reduce (A5E)",
+        "name_en": "Enlarge/Reduce (A5E)",
+        "text_uk": "You cause the target to grow or shrink. An unwilling target may attempt a saving throw to resist the spell.\n\nIf the target is a creature, all items worn or carried by it also change size with it, but an item dropped by the target immediately returns to normal size.\n\n* **Enlarge:** Until the spell ends, the target's size increases by one size category. Its size doubles in all dimensions and its weight increases eightfold. The target also has advantage on Strength checks and Strength saving throws. Its weapons also enlarge, dealing an extra 1d4 damage.\n* **Reduce:** Until the spell ends, the target's size decreases one size category. Its size is halved in all dimensions and its weight decreases to one-eighth of its normal value. The target has disadvantage on Strength checks and Strength saving throws and its weapons shrink, dealing 1d4 less damage (its attacks deal a minimum of 1 damage).",
+        "data": {
+          "level": 2,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "artificer",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a spell slot of 4th-level, you can cause the target and its gear to increase by two size categories—from Medium to Huge, for example. Until the spell ends, the target's size is quadrupled in all dimensions, multiplying its weight twentyfold. The target has advantage on Strength checks and Strength saving throws. Its weapons also enlarge, dealing an extra 2d4 damage."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_enlargereduce"
+      }
+    },
+    {
+      "source_key": "a5e-ag_entangle",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Entangle (A5E)",
+        "name_en": "Entangle (A5E)",
+        "text_uk": "Constraining plants erupt from the ground in the spell's area, wrapping vines and tendrils around creatures. Until the spell ends, the area is difficult terrain.\n\nA creature in the area when you cast the spell makes a Strength saving throw or it becomes restrained as the plants wrap around it. A creature restrained in this way can use its action to make a Strength check against your spell save DC, freeing itself on a success.\n\nWhen the spell ends, the plants wither away.",
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_entangle"
+      }
+    },
+    {
+      "source_key": "a5e-ag_expeditious-retreat",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Expeditious Retreat (A5E)",
+        "name_en": "Expeditious Retreat (A5E)",
+        "text_uk": "Until the spell ends, you're able to move with incredible speed. When you cast the spell and as a bonus action on subsequent turns, you can take the Dash action.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 bonus action",
+          "range": "Self",
+          "components": "V, S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Your Speed increases by 10 feet for each slot level above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_expeditious-retreat"
+      }
+    },
+    {
+      "source_key": "a5e-ag_faithful-hound",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Faithful Hound (A5E)",
+        "name_en": "Faithful Hound (A5E)",
+        "text_uk": "You conjure a phantasmal watchdog. Until the spell ends, the hound remains in the area unless you spend an action to dismiss it or you move more than 100 feet away from it.\n\nThe hound is invisible except to you and can't be harmed. When a Small or larger creature enters the area without speaking a password you specify when casting the spell, the hound starts barking loudly. The hound sees invisible creatures, can see into the Ethereal Plane, and is immune to illusions.\n\nAt the start of each of your turns, the hound makes a bite attack against a hostile creature of your choice that is within the area, using your spell attack bonus and dealing 4d8 piercing damage on a hit.",
+        "data": {
+          "level": 4,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "8 hours",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_faithful-hound"
+      }
+    },
+    {
+      "source_key": "a5e-ag_feather-fall",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Feather Fall (A5E)",
+        "name_en": "Feather Fall (A5E)",
+        "text_uk": "Magic slows the descent of each target. Until the spell ends, a target's rate of descent slows to 60 feet per round. If a target lands before the spell ends, it takes no falling damage and can land on its feet, ending the spell for that target.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 reaction, which you take when you or a creature within range falls",
+          "range": "60 feet",
+          "components": "V, M",
+          "duration": "1 minute",
+          "classes": [
+            "artificer",
+            "bard",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "When using a 2nd-level spell slot, targets can move horizontally 1 foot for every 1 foot they descend, effectively gliding through the air until they land or the spell ends."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_feather-fall"
+      }
+    },
+    {
+      "source_key": "a5e-ag_feeblemind",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Feeblemind (A5E)",
+        "name_en": "Feeblemind (A5E)",
+        "text_uk": "You blast the target's mind, attempting to crush its intellect and sense of self. The target takes 4d6 psychic damage.\n\nOn a failed save, until the spell ends the creature's Intelligence and Charisma scores are both reduced to 1\\. The creature can't cast spells, activate magic items, understand language, or communicate in any intelligible way, but it is still able to recognize, follow, and even protect its allies.\n\nAt the end of every 30 days, the creature can repeat its saving throw against this spell, ending it on a success.\n\n_Greater restoration_, _heal_, or _wish_ can also be used to end the spell.",
+        "data": {
+          "level": 8,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M",
+          "duration": "Instantaneous",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_feeblemind"
+      }
+    },
+    {
+      "source_key": "a5e-ag_find-familiar",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Find Familiar (A5E)",
+        "name_en": "Find Familiar (A5E)",
+        "text_uk": "Your familiar, a spirit that takes the form of any CR 0 beast of Small or Tiny size, appears in an unoccupied space within range. It has the statistics of the chosen form, but is your choice of a celestial, fey, or fiend (instead of a beast).\n\nYour familiar is an independent creature that rolls its own initiative and acts on its own turn in combat (but cannot take the Attack action). However, it is loyal to you and always obeys your commands.\n\nWhen the familiar drops to 0 hit points, it vanishes without a trace. Casting the spell again causes it to reappear.\n\nYou are able to communicate telepathically with your familiar when it is within 100 feet. As long as it is within this range, you can use an action to see through your familiar's eyes and hear through its ears until the beginning of your next turn, gaining the benefit of any special senses it has. During this time, you are blind and deaf to your body's surroundings.\n\nYou can use an action to either permanently dismiss your familiar or temporarily dismiss it to a pocket dimension where it awaits your summons. While it is temporarily dismissed, you can use an action to call it back, causing it to appear in any unoccupied space within 30 feet of you.\n\nYou can't have more than one familiar at a time, but if you cast this spell while you already have a familiar, you can cause it to adopt a different form.\n\nFinally, when you cast a spell with a range of Touch and your familiar is within 100 feet of you, it can deliver the spell as if it was the spellcaster. Your familiar must use its reaction to deliver the spell when you cast it. If the spell requires an attack roll, use your attack bonus for the spell.",
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 hour",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "Instantaneous",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_find-familiar"
+      }
+    },
+    {
+      "source_key": "a5e-ag_find-steed",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Find Steed (A5E)",
+        "name_en": "Find Steed (A5E)",
+        "text_uk": "You summon a spirit that takes the form of a loyal mount, creating a lasting bond with it. You decide on the steed's appearance, and choose whether it uses the statistics of an elk, giant lizard, panther, warhorse, or wolf (the Narrator may offer additional options.) Its statistics change in the following ways:\n\n* Its type is your choice of celestial, fey, or fiend.\n* Its size is your choice of Medium or Large.\n* Its Intelligence is 6.\n* You can communicate with it telepathically while it's within 1 mile.\n* It understands one language that you speak.\n\nWhile mounted on your steed, when you cast a spell that targets only yourself, you may also target the steed.\n\nWhen you use an action to dismiss the steed, or when it drops to 0 hit points, it temporarily disappears. Casting this spell again resummons the steed, fully healed and with all conditions removed. You can't summon a different steed unless you spend an action to release your current steed from its bond, permanently dismissing it.",
+        "data": {
+          "level": 2,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "10 minutes",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": "The steed has an additional 20 hit points for each slot level above 2nd. When using a 4th-level spell slot or higher, you may grant the steed either a swim speed or fly speed equal to its base Speed."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_find-steed"
+      }
+    },
+    {
+      "source_key": "a5e-ag_find-the-path",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Find the Path (A5E)",
+        "name_en": "Find the Path (A5E)",
+        "text_uk": "Name a specific, immovable location that you have visited before. If no such location is within range, the spell fails. For the duration, you know the location's direction and distance. While you are traveling there, you have advantage on ability checks made to determine the shortest path.",
+        "data": {
+          "level": 6,
+          "school": "divination",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 minute",
+          "range": "Special",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 day",
+          "classes": [
+            "bard",
+            "cleric",
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_find-the-path"
+      }
+    },
+    {
+      "source_key": "a5e-ag_find-traps",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Find Traps (A5E)",
+        "name_en": "Find Traps (A5E)",
+        "text_uk": "This spell reveals whether there is at least one trap within range and within line of sight. You don't learn the number, location, or kind of traps detected. For the purpose of this spell, a trap is a hidden mechanical device or magical effect which is designed to harm you or put you in danger, such as a pit trap, symbol spell, or alarm bell on a door, but not a natural hazard.",
+        "data": {
+          "level": 2,
+          "school": "divination",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "120 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "artificer",
+            "cleric",
+            "druid"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_find-traps"
+      }
+    },
+    {
+      "source_key": "a5e-ag_finger-of-death",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Finger of Death (A5E)",
+        "name_en": "Finger of Death (A5E)",
+        "text_uk": "Negative energy wracks the target and deals 7d8 + 30 necrotic damage. A humanoid killed by this spell turns into a zombie at the start of your next turn. It is permanently under your control and follows your spoken commands.",
+        "data": {
+          "level": 7,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "The damage increases by 2d8 for each slot level above 7th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_finger-of-death"
+      }
+    },
+    {
+      "source_key": "a5e-ag_fire-shield",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Fire Shield (A5E)",
+        "name_en": "Fire Shield (A5E)",
+        "text_uk": "Until the spell ends, flames envelop your body, casting bright light in a 10-foot radius and dim light for an additional 10 feet. You can use an action to end the spell early. Choose one of the following options:\n\n* **Chill Shield:** You have resistance to fire damage. A creature within 5 feet of you takes 2d8 cold damage when it hits you with a melee attack.\n* **Warm Shield:** You have resistance to cold damage. A creature within 5 feet of you takes 2d8 fire damage when it hits you with a melee attack.",
+        "data": {
+          "level": 4,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "duration": "10 minutes",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": "The duration increases to 1 hour when using a 6th-level spell slot, or 8 hours when using an 8th-level spell slot."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_fire-shield"
+      }
+    },
+    {
+      "source_key": "a5e-ag_fire-storm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Fire Storm (A5E)",
+        "name_en": "Fire Storm (A5E)",
+        "text_uk": "Flames roar, dealing 7d10 fire damage to creatures and objects in the area and igniting unattended flammable objects. If you choose, plant life in the area is unaffected. This spell's area consists of a contiguous group of ten 10-foot cubes in an arrangement you choose, with each cube adjacent to at least one other cube.",
+        "data": {
+          "level": 7,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "cleric",
+            "druid",
+            "sorcerer"
+          ],
+          "at_higher_levels": "The damage increases by 1d10 for each slot level above 7th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_fire-storm"
+      }
+    },
+    {
+      "source_key": "a5e-ag_fireball",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Fireball (A5E)",
+        "name_en": "Fireball (A5E)",
+        "text_uk": "A fiery mote streaks to a point within range and explodes in a burst of flame. The fire spreads around corners and ignites unattended flammable objects. Each creature in the area takes 6d6 fire damage.",
+        "data": {
+          "level": 3,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M",
+          "duration": "Instantaneous",
+          "classes": [
+            "artificer",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "The damage increases by 1d6 for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_fireball"
+      }
+    },
+    {
+      "source_key": "a5e-ag_flesh-to-stone",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Flesh to Stone (A5E)",
+        "name_en": "Flesh to Stone (A5E)",
+        "text_uk": "The target becomes restrained as it begins to turn to stone. On a successful saving throw, the target is instead slowed until the end of its next turn and the spell ends.\n\nA creature restrained by this spell makes a second saving throw at the end of its turn. On a success, the spell ends. On a failure, the target is petrified for the duration. If you maintain concentration for the maximum duration of the spell, this petrification is permanent.\n\nAny pieces removed from a petrified creature are missing when the petrification ends.",
+        "data": {
+          "level": 6,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "Target one additional creature when you cast this spell with an 8th-level spell slot."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_flesh-to-stone"
+      }
+    },
+    {
+      "source_key": "a5e-ag_floating-disk",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Floating Disk (A5E)",
+        "name_en": "Floating Disk (A5E)",
+        "text_uk": "A metallic disc made of force, 3 feet in diameter and hovering 3 feet off the ground, appears within range. It can support up to 500 pounds. If it is overloaded, or if you move more than 100 feet away from it, the spell ends. You can end the spell as an action. While it is not carrying anything, you can use a bonus action to teleport the disk to an unoccupied space within range.\n\nWhile you are within 20 feet of the disk, it is immobile. If you move more than 20 feet away, it tries to follow you, remaining 20 feet away. It can traverse stairs, slopes, and obstacles up to 3 feet high.\n\nAdditionally, you can ride the disc, spending your movement on your turn to move the disc up to 30 feet (following the movement rules above).\n\nMoving the disk in this way is just as tiring as walking for the same amount of time.",
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "1 hour",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": "When you use a 3rd-level spell slot, either the spell's duration increases to 8 hours or the disk's diameter is 10 feet, it can support up to 2, 000 pounds, and it can traverse obstacles up to 10 feet high. When you use a 6th-level spell slot, the disk's diameter is 20 feet, it can support up to 16, 000 pounds, and it can traverse obstacles up to 20 feet high."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_floating-disk"
+      }
+    },
+    {
+      "source_key": "a5e-ag_forcecage",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Forcecage (A5E)",
+        "name_en": "Forcecage (A5E)",
+        "text_uk": "An opaque cube of banded force surrounds the area, preventing any matter or spells from passing through it, though creatures can breathe inside it. Creatures that make a Dexterity saving throw and creatures that are only partially inside the area are pushed out of the area. Any other creature is trapped and can't leave by nonmagical means. The cage also traps creatures on the Ethereal Plane, and can only be destroyed by being dealt at least 25 force damage at once or by a _dispel magic_ spell cast using an 8th-level or higher spell slot.\n\nIf a trapped creature tries to teleport or travel to another plane, it makes a Charisma saving throw. On a failure, the attempt fails and the spell or effect is wasted.",
+        "data": {
+          "level": 7,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M",
+          "duration": "1 hour",
+          "classes": [
+            "bard",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "The spell's area increases to a 20-foot cube when using a 9th-level spell slot."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_forcecage"
+      }
+    },
+    {
+      "source_key": "a5e-ag_freedom-of-movement",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Freedom of Movement (A5E)",
+        "name_en": "Freedom of Movement (A5E)",
+        "text_uk": "The target ignores difficult terrain. Spells and magical effects can't reduce its speed or cause it to be paralyzed or restrained. It can spend 5 feet of movement to escape from nonmagical restraints or grapples. The target's movement and attacks aren't penalized from being underwater.",
+        "data": {
+          "level": 4,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "1 hour",
+          "classes": [
+            "artificer",
+            "bard",
+            "cleric",
+            "druid"
+          ],
+          "at_higher_levels": "When using a 6th-level spell slot the duration is 8 hours. When using an 8th-level spell slot the duration is 24 hours."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_freedom-of-movement"
+      }
+    },
+    {
+      "source_key": "a5e-ag_freezing-sphere",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Freezing Sphere (A5E)",
+        "name_en": "Freezing Sphere (A5E)",
+        "text_uk": "A freezing globe streaks to a point within range and explodes, dealing 10d6 cold damage to creatures in the area. Liquid in the area is frozen to a depth of 6 inches for 1 minute. Any creature caught in the ice can use an action to make a Strength check against your spell save DC to escape.\n\nInstead of firing the globe, you can hold it in your hand. If you handle it carefully, it won't explode until a minute after you cast the spell. At any time, you or another creature can strike the globe, throw it up to 60 feet, or use it as a slingstone, causing it to explode on impact.",
+        "data": {
+          "level": 6,
+          "school": "evocation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "120 feet",
+          "components": "V, S, M",
+          "duration": "Instantaneous",
+          "classes": [
+            "wizard"
+          ],
+          "at_higher_levels": "The damage increases by 1d6 for each slot level above 6th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_freezing-sphere"
+      }
+    },
+    {
+      "source_key": "a5e-ag_friends",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Friends (A5E)",
+        "name_en": "Friends (A5E)",
+        "text_uk": "Once before the start of your next turn, when you make a Charisma ability check against the target, you gain an expertise die. If you roll a 1 on the ability or skill check, the target realizes its judgment was influenced by magic and may become hostile.",
+        "data": {
+          "level": 0,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 bonus action",
+          "range": "30 feet",
+          "components": "S",
+          "duration": "1 round",
+          "classes": [
+            "bard",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_friends"
+      }
+    },
+    {
+      "source_key": "a5e-ag_gaseous-form",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Gaseous Form (A5E)",
+        "name_en": "Gaseous Form (A5E)",
+        "text_uk": "The target, along with anything it's wearing and carrying, becomes a hovering, wispy cloud. In this form, it can't attack, use or drop objects, talk, or cast spells.\n\nAs a cloud, the target's base Speed is 0 and it gains a flying speed of 10 feet. It can enter another creature's space, and can pass through small holes and cracks, but not through liquid. It is resistant to nonmagical damage, has advantage on Strength, Dexterity, and Constitution saving throws, and can't fall.\n\nThe spell ends if the creature drops to 0 hit points.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 hour",
+          "classes": [
+            "artificer",
+            "sorcerer",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "The target's fly speed increases by 10 feet for each slot level above 3rd."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_gaseous-form"
+      }
+    },
+    {
+      "source_key": "a5e-ag_geas",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Geas (A5E)",
+        "name_en": "Geas (A5E)",
+        "text_uk": "You give a command to a target which can understand you. It becomes charmed by you.\n\nWhile charmed in this way, it takes 5d10 psychic damage the first time each day that it disobeys your command. Your command can be any course of action or inaction that wouldn't result in the target's death. The spell ends if the command is suicidal or you use an action to dismiss the spell. Alternatively, a _remove curse_, _greater restoration_, or _wish_ spell cast on the target using a spell slot at least as high as the slot used to cast this spell also ends it.",
+        "data": {
+          "level": 5,
+          "school": "enchantment",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 minute",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "30 days",
+          "classes": [
+            "bard",
+            "cleric",
+            "druid",
+            "wizard"
+          ],
+          "at_higher_levels": "The spell's duration is 1 year when using a 7th-level spell slot, or permanent until dispelled when using a 9th-level spell slot."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_geas"
+      }
+    },
+    {
+      "source_key": "a5e-ag_gentle-repose",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Gentle Repose (A5E)",
+        "name_en": "Gentle Repose (A5E)",
+        "text_uk": "The target can't become undead and doesn't decay. Days spent under the influence of this spell don't count towards the time limit of spells which raise the dead.",
+        "data": {
+          "level": 2,
+          "school": "necromancy",
+          "ritual": true,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "10 days",
+          "classes": [
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": "The spell's duration is 1 year when using a 3rd-level spell slot, or permanent until dispelled when using a 4th-level spell slot."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_gentle-repose"
+      }
+    },
+    {
+      "source_key": "a5e-ag_giant-insect",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Giant Insect (A5E)",
+        "name_en": "Giant Insect (A5E)",
+        "text_uk": "You transform insects and other vermin into monstrous versions of themselves. Until the spell ends, up to 3 spiders become giant spiders, 2 ants become giant ants, 2 crickets or mantises become ankhegs, a centipede becomes a giant centipede, or a scorpion becomes a giant scorpion. The spell ends for a creature when it dies or when you use an action to end the effect on it.\n\nWhile it is within 60 feet you can use a bonus action to mentally command the insects. When you command multiple insects using this spell, you may simultaneously give them all the same command.",
+        "data": {
+          "level": 4,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S",
+          "duration": "Concentration, up to 10 minutes",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": "The spell's duration is 1 hour when using a 5th-level spell slot, or 8 hours when using a 6th-level spell slot."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_giant-insect"
+      }
+    },
+    {
+      "source_key": "a5e-ag_glyph-of-warding",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Glyph of Warding (A5E)",
+        "name_en": "Glyph of Warding (A5E)",
+        "text_uk": "You trace a glyph on the target. If the glyph is moved more than 10 feet from its original position, or if it comes within 20 feet of another glyph that you have cast, the spell ends. Finding the Tiny glyph requires an Investigation check against your spell save DC.\n\nDescribe the actions a creature must perform to trigger the spell, such as approaching within a certain distance, opening or touching the object the glyph is inscribed on, or seeing or reading the glyph. The creature must have a clear path to the glyph to trigger it. You can specify certain creatures which don't trigger the spell, such as those with a certain appearance or those who speak a certain phrase. Once the glyph is triggered, the spell ends.\n\nWhen you cast the spell, choose Explosive Runes or Spell Glyph.\n\n* **Explosive Runes:** When triggered, the glyph explodes. Creatures in a 20-foot radius sphere make a Dexterity saving throw or take 5d8 acid, cold, fire, lightning, or thunder damage (your choice when you cast the spell), or half damage on a successful save. The explosion spreads around corners.\n* **Spell Glyph:** You store a spell of 3rd-level or lower as part of creating the glyph, expending its spell slot. The stored spell must target a single creature or area with a non-beneficial effect and it is cast when the glyph is triggered. A spell that targets a creature targets the triggering creature. A spell with an area is centered on the targeting creature. A creation or conjuration spell affects an area next to that creature, and targets it with any harmful effects. Spells requiring concentration last for their full duration.",
+        "data": {
+          "level": 3,
+          "school": "abjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 hour",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "Permanent",
+          "classes": [
+            "artificer",
+            "bard",
+            "cleric",
+            "wizard"
+          ],
+          "at_higher_levels": "The cost of the material component increases by 200 gold for each slot level above 3rd. For Explosive Runes, the damage increases by 1d8 for each slot level above 3rd, and for Spell Glyph you can store a spell of up to the same level as the spell slot used to cast glyph of warding."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_glyph-of-warding"
+      }
+    },
+    {
+      "source_key": "a5e-ag_goodberry",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Goodberry (A5E)",
+        "name_en": "Goodberry (A5E)",
+        "text_uk": "You transform the components into 2d4 berries.\n\nFor the next 24 hours, any creature that consumes one of these berries regains 1 hit point. Eating or administering a berry is an action. The berries do not provide any nourishment or sate hunger.",
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "Touch",
+          "components": "V, S, M",
+          "duration": "Instantaneous",
+          "classes": [
+            "druid"
+          ],
+          "at_higher_levels": "You create 1d4 additional berries for every 2 slot levels above 1st."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_goodberry"
+      }
+    },
+    {
+      "source_key": "a5e-ag_hallucinatory-terrain",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Hallucinatory Terrain (A5E)",
+        "name_en": "Hallucinatory Terrain (A5E)",
+        "text_uk": "You weave a veil over the natural terrain within the area, making it look, sound, or smell like another sort of terrain. A small lake could be made to look like a grassy glade. A path or trail could be made to look like an impassable swamp. A cliff face could even appear as a gentle slope or seem to extend further than it does. This spell does not affect any manufactured structures, equipment, or creatures.\n\nOnly the visual, auditory, and olfactory components of the terrain are changed. Any creature that enters or attempts to interact with the illusion feels the real terrain below. If given sufficient reason, a creature may make an Investigation check against your spell save DC to disbelieve it. On a successful save, the creature sees the illusion superimposed over the actual terrain.",
+        "data": {
+          "level": 4,
+          "school": "illusion",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "10 minutes",
+          "range": "300 feet",
+          "components": "V, S, M",
+          "duration": "24 hours",
+          "classes": [
+            "bard",
+            "druid",
+            "warlock",
+            "wizard"
+          ],
+          "at_higher_levels": "The spell targets an additional 50-foot cube for each slot level above 4th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_hallucinatory-terrain"
+      }
+    },
+    {
+      "source_key": "a5e-ag_harm",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Harm (A5E)",
+        "name_en": "Harm (A5E)",
+        "text_uk": "You assail a target with an agonizing disease. The target takes 14d6 necrotic damage. If it fails its saving throw its hit point maximum is reduced by an amount equal to the damage taken for 1 hour or until the disease is magically cured. This spell cannot reduce a target to less than 1 hit point.",
+        "data": {
+          "level": 6,
+          "school": "necromancy",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "1 action",
+          "range": "60 feet",
+          "components": "V, S",
+          "duration": "Instantaneous",
+          "classes": [
+            "cleric"
+          ],
+          "at_higher_levels": "Increase the damage by 2d6 for each slot level above 6th."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_harm"
+      }
+    },
+    {
+      "source_key": "a5e-ag_haste",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Haste (A5E)",
+        "name_en": "Haste (A5E)",
+        "text_uk": "Until the spell ends, the target's Speed is doubled, it gains a +2 bonus to AC, it has advantage on Dexterity saving throws, and it gains one additional action on each of its turns. This action can be used to make a single weapon attack, or to take the Dash, Disengage, Hide, or Use an Object action.\n\nWhen the spell ends, the target is tired and cannot move or take actions until after its next turn.",
+        "data": {
+          "level": 3,
+          "school": "transmutation",
+          "ritual": false,
+          "concentration": true,
+          "casting_time": "1 action",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "Concentration, up to 1 minute",
+          "classes": [
+            "artificer",
+            "sorcerer",
+            "wizard"
+          ],
+          "at_higher_levels": "Target one additional creature for each slot level above 3rd. All targets of this spell must be within 30 feet of each other."
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_haste"
+      }
+    },
+    {
+      "source_key": "a5e-ag_heroes-feast",
+      "kind": "spell",
+      "draft": {
+        "name_uk": "Heroes' Feast (A5E)",
+        "name_en": "Heroes' Feast (A5E)",
+        "text_uk": "The spell summons forth a sumptuous feast with a cuisine of your choosing that provides 1 Supply for a number of creatures equal to twice your proficiency bonus. Consuming the food takes 1 hour and leaves a creature feeling nourished—it immediately makes a saving throw with advantage against any disease or poison it is suffering from, and it is cured of any effect that frightens it.\n\nFor up to 24 hours afterward the feast's participants have advantage on Wisdom saving throws, advantage on saving throws made against disease and poison, resistance against damage from poison and disease, and each increases its hit point maximum by 2d10.",
+        "data": {
+          "level": 6,
+          "school": "conjuration",
+          "ritual": false,
+          "concentration": false,
+          "casting_time": "10 minutes",
+          "range": "30 feet",
+          "components": "V, S, M",
+          "duration": "Instantaneous",
+          "classes": null,
+          "at_higher_levels": null
+        },
+        "mechanics": null,
+        "features": []
+      },
+      "source": {
+        "document_key": "a5e-ag",
+        "document_title": "Adventurer's Guide",
+        "publisher": "EN Publishing",
+        "authors": "EN Publishing",
+        "game_system": "a5e",
+        "license": "CC-BY-4.0",
+        "url": "https://open5e.com/spells/a5e-ag_heroes-feast"
+      }
+    }
+  ]
+}
