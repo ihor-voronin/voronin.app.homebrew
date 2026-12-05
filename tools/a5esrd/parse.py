@@ -562,6 +562,9 @@ class _Parser:
             and self.paragraph is None
             and line.starts == "R"
             and 2 < line.indent < self.layout.hanging
+            # a note is one whole line («Unique (uncraftable)»); a line stopping mid-sentence opens the rules text at
+            # its first-line indent («Not to be mistaken for a simple *spectral*» / «*camera*, this …»)
+            and (bool(_SENTENCE_END.search(line.text.rstrip())) or line.text.rstrip().endswith(")"))
         )
 
     def _crafting_open(self, line: Line) -> bool:

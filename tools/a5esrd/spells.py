@@ -682,9 +682,11 @@ def _stat_entry(entry: list[Line], index: int) -> str:
         return "\n".join(
             ["| " + " | ".join(_ABILITIES) + " |", "|" + "---|" * len(_ABILITIES), "| " + " | ".join(values) + " |"]
         )
-    return render_words([line.words for line in entry])
+    return _HIT_COMMA.sub(" ", render_words([line.words for line in entry]))
 
 
+#: A stat block's «+4 to hit,6 (2d4 + 1)…»: the book's missing space after «hit,».
+_HIT_COMMA = re.compile(r"(?<=to hit,)(?=\d)")
 _SENTENCE_END = re.compile(r"[.:!?][”’\")*]*$")
 _NUMBERED = re.compile(r"^\d+\.\s")
 

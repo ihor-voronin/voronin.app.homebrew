@@ -1272,7 +1272,13 @@ def _text(value: object) -> str:
         return ""
     text = html_to_markdown(value.replace("\r\n", "\n").replace("\r", "\n"))
     text = "\n".join(line.rstrip() for line in text.split("\n"))
+    text = THOUSANDS_SPACE.sub(",", text)
     return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+#: Open5e's A5E texts write some thousands with a space after the comma («2, 000 pounds», «50, 000 gold»): joined
+#: back. Only before a three-digit group starting with 0, which no list of numbers has.
+THOUSANDS_SPACE = re.compile(r"(?<=\d), (?=0\d\d(?!\d))")
 
 
 #: An HTML tag (`<` and a letter or `/`: `5 < 6` has none).
