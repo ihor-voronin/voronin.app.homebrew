@@ -452,6 +452,23 @@
           }
         },
         {
+          "name": "Improved Temporal Strike",
+          "level": 10,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "note-1",
+                "type": "note",
+                "place": "attacks",
+                "text": "Покращений часовий удар: На 10-му рівні, коли ви використовуєте вміння «Часовий удар», ви можете обрати один із таких додаткових варіантів: * **Часовий розтин.** Ви негайно здійснюєте атаку зброєю по іншій цілі в межах дистанції. * **Часовий щит.** Ви додаєте свій бонус майстерності до свого КЗ до початку вашого наступного ходу."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
           "name": "Continuity Rift",
           "level": 15,
           "index": 3,
@@ -749,6 +766,131 @@
           }
         },
         {
+          "name": "Vermin Domain Spells",
+          "level": 1,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-1",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Detect Poison and Disease"
+                },
+                "level": 1,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-2",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Speak with Animals"
+                },
+                "level": 1,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-3",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Spider Climb"
+                },
+                "level": 3,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-4",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Web"
+                },
+                "level": 3,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-5",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Conjure Animals"
+                },
+                "level": 5,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-6",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Fear"
+                },
+                "level": 5,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-7",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Dominate Beast"
+                },
+                "level": 7,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-8",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Giant Insect"
+                },
+                "level": 7,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-9",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Contagion"
+                },
+                "level": 9,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-10",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Insect Plague"
+                },
+                "level": 9,
+                "always_prepared": true
+              },
+              {
+                "id": "note-2",
+                "type": "note",
+                "place": "spells",
+                "text": "Закляття домену Шкідників: «Розмова з тваринами», «Виклик тварин» і «Панування над звіром» діють для вас лише на шкідників."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Channel Divinity: Swarm Step",
+          "level": 2,
+          "index": 2,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-2",
+                "type": "action",
+                "activation": "special",
+                "name": "Канал божественності: Крок рою",
+                "text": "Починаючи з 2-го рівня, ви можете використовувати свій канал божественності, щоб ухилятися від нападників. Бонусною дією або реакцією, коли вас атакують, ви перетворюєтеся на рій шкідників і переміщуєтеся на відстань до 30 футів у вільний простір, який ви бачите. Це переміщення не провокує атак нагоди. Коли ви прибуваєте до місця призначення, ви повертаєтеся до своєї звичайної форми."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
           "name": "Legion of Bites",
           "level": 6,
           "index": 3,
@@ -786,10 +928,30 @@
             ],
             "coverage": "full"
           }
+        },
+        {
+          "name": "Verminform Blessing",
+          "level": 17,
+          "index": 5,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "action-3",
+                "type": "action",
+                "activation": "special",
+                "name": "Благословення шкідничої подоби",
+                "text": "На 17-му рівні ви стаєте природним лікантропом. Ви використовуєте характеристики щура-перевертня, хоча ваша форма може набувати комахоподібних рис, як-от жвали, складні очі чи вусики, замість щурячих рис, — тих, що найкраще пасують вашому божеству. Ваш світогляд не змінюється внаслідок цієї лікантропії, і ви не можете поширювати хворобу лікантропії."
+              }
+            ],
+            "coverage": "partial"
+          }
         }
       ],
-      "coverage": "full",
-      "notes": []
+      "coverage": "partial",
+      "notes": [
+        "Благословення шкідничої подоби: характеристики щура-перевертня лишаються текстом"
+      ]
     },
     {
       "source_key": "toh_wasteland-strider",
@@ -807,6 +969,62 @@
                 "name": "Хаотичні удари",
                 "activation": "bonus",
                 "text": "Ви можете бонусною дією наповнити свою зброю хаотичною енергією на 1 хвилину. Киньте d8 і зверніться до таблиці «Хаотичні удари», щоб визначити, який тип енергії вкладено у вашу зброю. Поки ваша зброя наповнена хаотичною енергією, вона завдає додатково 1d4 урону обраного типу будь-якій цілі, у яку ви нею влучаєте. Якщо ви більше не тримаєте і не несете зброю або якщо стаєте непритомним, цей ефект закінчується. Таблиця «Хаотичні удари»: 1 — вогняний, 2 — холодом, 3 — блискавкою, 4 — психічний, 5 — некротичний, 6 — отруйний, 7 — променистий, 8 — силовий."
+              }
+            ],
+            "coverage": "full"
+          }
+        },
+        {
+          "name": "Wasteland Strider Magic",
+          "level": 3,
+          "index": 1,
+          "effects": {
+            "format": 1,
+            "grants": [
+              {
+                "id": "spell-2",
+                "type": "spell",
+                "spell": {
+                  "open5e": "deepm_protection-from-the-void"
+                },
+                "level": 3,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-3",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Calm Emotions"
+                },
+                "level": 5,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-4",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Dispel Magic"
+                },
+                "level": 9,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-5",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Banishment"
+                },
+                "level": 13,
+                "always_prepared": true
+              },
+              {
+                "id": "spell-6",
+                "type": "spell",
+                "spell": {
+                  "name_en": "Hold Monster"
+                },
+                "level": 17,
+                "always_prepared": true
               }
             ],
             "coverage": "full"
